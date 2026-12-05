@@ -36,9 +36,9 @@ Deno.serve(async req=>{
   const digest=await sha256(JSON.stringify([cat.digest,c.model,audioLocales.map(l=>c.voices[l]??"")]));
   const enabled=c.enabled&&c.keyPresent&&c.modelValid&&c.budgetValid&&c.approved===digest&&audioLocales.every(l=>!!c.voices[l]);
   if(body.action==="plan"){
-   const ledger=await admin.from("audio_generation_ledger").select("asset_key,state,bytes").limit(10000);if(ledger.error)return reply({error:"ledger"},503);
-   const map=new Map(ledger.data.map(row=>[row.asset_key,row.state]));
-   return reply({admin:true,enabled,keyConfigured:c.keyPresent,model:c.model,pricePerMillion:c.modelValid?c.pricePerMillion:null,voices:audioLocales.map(l=>({locale:l,configured:!!c.voices[l]})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:cat.rows.map(r=>({...r,state:map.get(r.key)??"missing"}))});
+   const ledger=await admin.from("audio_generation_ledger").select("asset_key,state,bytes,model,voice_id").limit(10000);if(ledger.error)return reply({error:"ledger"},503);
+   const map=new Map(ledger.data.map(row=>[row.asset_key,row]));
+   return reply({admin:true,enabled,keyConfigured:c.keyPresent,model:c.model,pricePerMillion:c.modelValid?c.pricePerMillion:null,voices:audioLocales.map(l=>({locale:l,configured:!!c.voices[l]})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:cat.rows.map(r=>{const previous=map.get(r.key);return {...r,state:previous?.state??"missing",generatedModel:previous?.model??null,configurationChanged:!!previous&&(previous.model!==c.model||previous.voice_id!==c.voices[r.locale])};})});
   }
   if(body.action!=="generate"||typeof body.key!=="string"||body.confirm!==true)return reply({error:"action"},400);
   if(!enabled)return reply({error:"generation_disabled"},409);
