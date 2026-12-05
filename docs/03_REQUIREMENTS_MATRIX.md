@@ -100,3 +100,7 @@ O aluno pode escolher onde manter os arquivos de intercâmbio IA: repositório G
 
 | PED-027 | Fases 9–12, leitura graduada e Guardião escrito cumulativo, reforço/retensão | SQL/CI verificados nas 4 variantes; E2E, oral e validação humana pendentes | 10.4 |
 | AI-014 | Quatro opções de integração configuráveis para piloto comparativo (manual, MCP, Drive, GitHub) | autorizado, implementação e elegibilidade pendentes | 10.5a |
+
+| AI-014 (atualização) | Quatro opções de transporte | preferências e fluxo manual implementados/CI e SQL; Drive conector testado; MCP/Drive/GitHub no app pendentes | 10.5a |
+| PED-028 | Plano diário, comandos e ajuda condicional, interesses opcionais, relatórios pós-prática | base implementada e testada; imersão ampla e personalização futura pendentes | 10.5b |
+| UX-015 | Salvar configurações sem metadados imutáveis e primeira missão IA autossuficiente | código/SQL/CI aprovados; deploy e reteste E2E pendentes | piloto 10.5 |
