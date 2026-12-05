@@ -1,0 +1,514 @@
+{
+  "version": "0.1.0",
+  "phases": [
+    {
+      "id": "island.state",
+      "title": [
+        "Como você está?",
+        "How are you?"
+      ],
+      "objective": [
+        "Perguntar e dizer como se sente.",
+        "Ask and say how you feel."
+      ],
+      "notes": [
+        [
+          "I am → I'm; para perguntar, inverta you are: Are you…? Use not para negar.",
+          "I am → I'm; invert you are in questions: Are you…? Use not to make a negative."
+        ],
+        [
+          "Para estado, use estar: estoy bien, estoy cansado/cansada. Não confunda ser com estar.",
+          "Use estar for a state: estoy bien, estoy cansado/cansada. Distinguish ser from estar."
+        ]
+      ],
+      "prereq": [
+        "island.name",
+        "island.repair"
+      ],
+      "grammar": [
+        "en.be.present",
+        "es.estar.present",
+        "es.adjective.agreement"
+      ],
+      "chunks": [
+        [
+          "how",
+          "How are you?",
+          "¿Cómo estás?",
+          "Como você está?",
+          "Asking how someone is",
+          "Pergunte como a pessoa está.",
+          "Ask how someone is.",
+          [
+            "How are you doing"
+          ],
+          [
+            "Cómo está usted",
+            "Cómo está"
+          ],
+          [
+            "Você reencontra uma colega. Pergunte como ela está.",
+            "You meet a colleague again. Ask how she is.",
+            "Um amigo chega. Pergunte como ele está.",
+            "A friend arrives. Ask how he is."
+          ]
+        ],
+        [
+          "fine",
+          "I'm fine.",
+          "Estoy bien.",
+          "Estou bem",
+          "Saying you are fine",
+          "Diga que você está bem.",
+          "Say you are fine.",
+          [
+            "I am fine",
+            "I'm well",
+            "I'm good",
+            "I am well",
+            "I am good"
+          ],
+          [
+            "Me encuentro bien"
+          ],
+          [
+            "Você está bem e responde à pergunta sobre seu estado.",
+            "You feel fine; answer the question about how you are.",
+            "Uma pessoa pergunta como você está; diga que está bem.",
+            "Someone asks how you are; say you are fine."
+          ]
+        ],
+        [
+          "tired",
+          "I'm tired.",
+          "Estoy cansado.",
+          "Estou cansado/a",
+          "Saying you are tired",
+          "Diga que está cansado/a.",
+          "Say you are tired.",
+          [
+            "I am tired"
+          ],
+          [
+            "Estoy cansada",
+            "Me siento cansado",
+            "Me siento cansada"
+          ],
+          [
+            "Após um dia de caminhada, diga que está cansado/a.",
+            "After a day of walking, say you are tired.",
+            "Você trabalhou o dia inteiro. Diga que está cansado/a.",
+            "You worked all day. Say you are tired."
+          ]
+        ],
+        [
+          "not-well",
+          "I'm not well.",
+          "No estoy bien.",
+          "Não estou bem",
+          "Saying you are not well",
+          "Diga que não está bem.",
+          "Say you are not well.",
+          [
+            "I am not well",
+            "I'm not fine",
+            "I am not fine",
+            "I'm not feeling well"
+          ],
+          [
+            "No me encuentro bien",
+            "No me siento bien"
+          ],
+          [
+            "Uma pessoa pergunta como você se sente. Você não está bem.",
+            "Someone asks how you feel. You are not well.",
+            "Você não se sente bem. Diga isso a um amigo.",
+            "You do not feel well. Tell a friend."
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "island.identify",
+      "title": [
+        "Identificar objetos",
+        "Identifying objects"
+      ],
+      "objective": [
+        "Perguntar o que é algo e identificar objetos úteis.",
+        "Ask what something is and identify useful objects."
+      ],
+      "notes": [
+        [
+          "What's = what is; it's = it is. Use a antes de map/ticket e não antes de water.",
+          "What's = what is; it's = it is. Use a before map/ticket, but not before water."
+        ],
+        [
+          "Use ser para identificar: es. Mapa é masculino (un mapa), água é agua; aqui sem artigo. Billete e boleto variam por região.",
+          "Use ser to identify: es. Mapa is masculine (un mapa); agua here has no article. Billete and boleto vary by region."
+        ]
+      ],
+      "prereq": [
+        "island.courtesy"
+      ],
+      "grammar": [
+        "en.be.identify",
+        "en.article.a",
+        "es.ser.identify",
+        "es.article.gender"
+      ],
+      "chunks": [
+        [
+          "what-this",
+          "What's this?",
+          "¿Qué es esto?",
+          "O que é isto?",
+          "Asking what something is",
+          "Aponte um objeto desconhecido e pergunte o que é.",
+          "Point at an unfamiliar object and ask what it is.",
+          [
+            "What is this"
+          ],
+          [
+            "Qué es esto"
+          ],
+          [
+            "Você encontra um objeto que não reconhece. Pergunte o que é.",
+            "You find an unfamiliar object. Ask what it is.",
+            "Mostram um objeto desconhecido. Pergunte o que é.",
+            "Someone shows you an unfamiliar object. Ask what it is."
+          ]
+        ],
+        [
+          "water",
+          "It's water.",
+          "Es agua.",
+          "É água",
+          "Identifying water",
+          "Identifique a água.",
+          "Identify water.",
+          [
+            "It is water",
+            "This is water",
+            "That's water",
+            "That is water"
+          ],
+          [
+            "Esto es agua",
+            "Eso es agua"
+          ],
+          [
+            "Perguntam o que há no copo. É água.",
+            "Someone asks what is in the glass. It is water.",
+            "Você mostra o líquido de uma garrafa. Diga que é água.",
+            "You show the liquid in a bottle. Say it is water."
+          ]
+        ],
+        [
+          "map",
+          "It's a map.",
+          "Es un mapa.",
+          "É um mapa",
+          "Identifying a map",
+          "Identifique o mapa.",
+          "Identify the map.",
+          [
+            "It is a map",
+            "This is a map",
+            "That's a map",
+            "That is a map"
+          ],
+          [
+            "Esto es un mapa",
+            "Eso es un mapa"
+          ],
+          [
+            "Uma pessoa aponta um mapa de papel. Identifique-o.",
+            "Someone points to a paper map. Identify it.",
+            "Mostre um mapa a um amigo e diga o que é.",
+            "Show a friend a map and say what it is."
+          ]
+        ],
+        [
+          "ticket",
+          "It's a ticket.",
+          "Es un billete.",
+          "É uma passagem/bilhete",
+          "Identifying a travel ticket",
+          "Identifique uma passagem de transporte.",
+          "Identify a travel ticket.",
+          [
+            "It is a ticket",
+            "This is a ticket",
+            "That's a ticket"
+          ],
+          [
+            "Es un boleto",
+            "Es un pasaje",
+            "Esto es un billete",
+            "Esto es un boleto"
+          ],
+          [
+            "Você mostra uma passagem de trem. Diga o que é.",
+            "You show a train ticket. Say what it is.",
+            "Uma pessoa aponta sua passagem de ônibus. Identifique-a.",
+            "Someone points to your bus ticket. Identify it."
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "island.have",
+      "title": [
+        "Ter e não ter",
+        "Having things"
+      ],
+      "objective": [
+        "Dizer o que tem e perguntar sobre posse.",
+        "Say what you have and ask about possession."
+      ],
+      "notes": [
+        [
+          "Have indica posse. Do you have…? pergunta; Yes, I do / No, I don't responde. Have you got…? também é natural, especialmente no inglês britânico.",
+          "Have expresses possession. Do you have…? asks; Yes, I do / No, I don't answers. Have you got…? is also natural, especially in British English."
+        ],
+        [
+          "Tengo = eu tenho; tienes = você tem (informal). Para negar: no tengo. O sujeito pode ficar implícito.",
+          "Tengo = I have; tienes = you have (informal). Use no tengo to negate. The subject can be omitted."
+        ]
+      ],
+      "prereq": [
+        "island.identify"
+      ],
+      "grammar": [
+        "en.have.present",
+        "en.do.question",
+        "es.tener.present",
+        "es.no.negation"
+      ],
+      "chunks": [
+        [
+          "have-map",
+          "I have a map.",
+          "Tengo un mapa.",
+          "Tenho um mapa",
+          "Saying you have a map",
+          "Diga que tem um mapa.",
+          "Say you have a map.",
+          [
+            "I've got a map",
+            "I have got a map"
+          ],
+          [
+            "Yo tengo un mapa"
+          ],
+          [
+            "Você tem um mapa na mochila. Diga isso.",
+            "There is a map in your bag. Say you have one.",
+            "Antes de sair, diga que tem um mapa.",
+            "Before leaving, say you have a map."
+          ]
+        ],
+        [
+          "have-water",
+          "Do you have water?",
+          "¿Tienes agua?",
+          "Você tem água?",
+          "Asking whether someone has water",
+          "Pergunte se a pessoa tem água.",
+          "Ask whether someone has water.",
+          [
+            "Do you have any water",
+            "Have you got water",
+            "Have you got any water"
+          ],
+          [
+            "Tiene agua",
+            "Tú tienes agua",
+            "Usted tiene agua"
+          ],
+          [
+            "Antes de uma caminhada, pergunte se a pessoa tem água.",
+            "Before a walk, ask whether someone has water.",
+            "Você está com um amigo. Pergunte se ele tem água.",
+            "You are with a friend. Ask whether he has water."
+          ]
+        ],
+        [
+          "yes-have",
+          "Yes, I do.",
+          "Sí.",
+          "Sim (tenho)",
+          "Answering a possession question positively",
+          "Perguntam se você tem água. Responda que sim.",
+          "Someone asks if you have water. Answer yes.",
+          [
+            "Yes I have",
+            "Yes I have water",
+            "Yes",
+            "I do",
+            "Yes I've got water"
+          ],
+          [
+            "Sí tengo",
+            "Sí tengo agua"
+          ],
+          [
+            "Perguntam se você tem um mapa. Responda afirmativamente sem nomear outro objeto.",
+            "Someone asks if you have a map. Answer yes without naming another object.",
+            "Perguntam se tem água. Dê uma resposta afirmativa curta.",
+            "Someone asks if you have water. Give a short positive answer."
+          ]
+        ],
+        [
+          "no-have",
+          "No, I don't.",
+          "No.",
+          "Não (não tenho)",
+          "Answering a possession question negatively",
+          "Perguntam se você tem água. Responda que não.",
+          "Someone asks if you have water. Answer no.",
+          [
+            "No I do not",
+            "No I haven't",
+            "No",
+            "I don't",
+            "No I don't have water"
+          ],
+          [
+            "No tengo",
+            "No tengo agua"
+          ],
+          [
+            "Perguntam se você tem um mapa. Responda negativamente de forma curta.",
+            "Someone asks if you have a map. Give a short negative answer.",
+            "Perguntam se você tem água. Responda que não tem.",
+            "Someone asks if you have water. Say you do not have any."
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "island.need",
+      "title": [
+        "Precisar, querer e pedir",
+        "Needs and requests"
+      ],
+      "objective": [
+        "Expressar necessidade, vontade e pedido educado.",
+        "Express needs, wants and polite requests."
+      ],
+      "notes": [
+        [
+          "Need indica necessidade; want, vontade; I'd like é um pedido educado (I would like). Use do em Do you need…?",
+          "Need expresses necessity; want expresses desire; I'd like is a polite request (I would like). Use do in Do you need…?"
+        ],
+        [
+          "Necesito = preciso; quiero = quero; quisiera é uma forma educada de pedir. ¿Necesitas…? é informal.",
+          "Necesito = I need; quiero = I want; quisiera is a polite request. ¿Necesitas…? is informal."
+        ]
+      ],
+      "prereq": [
+        "island.have",
+        "island.courtesy"
+      ],
+      "grammar": [
+        "en.need.want.present",
+        "en.would.like.chunk",
+        "es.necesitar.querer.present",
+        "es.quisiera.chunk"
+      ],
+      "chunks": [
+        [
+          "need-water",
+          "I need water.",
+          "Necesito agua.",
+          "Preciso de água",
+          "Expressing a need for water",
+          "Diga que precisa de água.",
+          "Say you need water.",
+          [
+            "I need some water"
+          ],
+          [
+            "Yo necesito agua"
+          ],
+          [
+            "Você ficou sem água e precisa dela. Diga isso.",
+            "You have run out of water and need some. Say so.",
+            "Você está com sede. Diga que precisa de água.",
+            "You are thirsty. Say you need water."
+          ]
+        ],
+        [
+          "like-water",
+          "I'd like water, please.",
+          "Quisiera agua, por favor.",
+          "Gostaria de água, por favor",
+          "Ordering water politely",
+          "Faça um pedido educado de água.",
+          "Politely order water.",
+          [
+            "I would like water please",
+            "I'd like some water please",
+            "I would like some water please",
+            "Can I have water please",
+            "Could I have some water please"
+          ],
+          [
+            "Me gustaría agua por favor",
+            "Querría agua por favor",
+            "Agua por favor",
+            "Quisiera un poco de agua por favor"
+          ],
+          [
+            "No café, peça água educadamente.",
+            "At a café, order water politely.",
+            "No restaurante, faça um pedido educado de água.",
+            "At a restaurant, order water politely."
+          ]
+        ],
+        [
+          "want-map",
+          "I want a map.",
+          "Quiero un mapa.",
+          "Quero um mapa",
+          "Expressing a desire for a map",
+          "Diga que quer um mapa.",
+          "Say you want a map.",
+          [],
+          [
+            "Yo quiero un mapa"
+          ],
+          [
+            "Você quer explorar o bairro e deseja um mapa. Diga o que quer.",
+            "You want to explore the neighbourhood and want a map. Say what you want.",
+            "Você vê mapas no balcão. Diga que quer um.",
+            "You see maps on the counter. Say you want one."
+          ]
+        ],
+        [
+          "need-help-question",
+          "Do you need help?",
+          "¿Necesitas ayuda?",
+          "Você precisa de ajuda?",
+          "Offering help by asking if it is needed",
+          "Pergunte se alguém precisa de ajuda.",
+          "Ask whether someone needs help.",
+          [],
+          [
+            "Necesita ayuda",
+            "Tú necesitas ayuda",
+            "Usted necesita ayuda"
+          ],
+          [
+            "Uma pessoa parece perdida. Pergunte se precisa de ajuda.",
+            "Someone looks lost. Ask if they need help.",
+            "Um visitante parece confuso. Pergunte se precisa de ajuda.",
+            "A visitor looks confused. Ask if they need help."
+          ]
+        ]
+      ]
+    }
+  ]
+}

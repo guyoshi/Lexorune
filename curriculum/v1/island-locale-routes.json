@@ -81,7 +81,7 @@
           "I'm fine.",
           "I'm tired."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.identify",
@@ -96,7 +96,7 @@
           "It's water.",
           "It's a map."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.have",
@@ -111,7 +111,7 @@
           "Do you have water?",
           "Yes, I do."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.need",
@@ -129,7 +129,7 @@
           "I'd like water, please.",
           "I want a map."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.location",
@@ -316,7 +316,7 @@
           "I'm fine.",
           "I'm tired."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.identify",
@@ -331,7 +331,7 @@
           "It's water.",
           "It's a map."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.have",
@@ -346,7 +346,7 @@
           "Do you have water?",
           "Yes, I do."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.need",
@@ -364,7 +364,7 @@
           "I'd like water, please.",
           "I want a map."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.location",
@@ -551,7 +551,7 @@
           "Estoy bien.",
           "Estoy cansado/cansada."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.identify",
@@ -566,7 +566,7 @@
           "Es agua.",
           "Es un mapa."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.have",
@@ -581,7 +581,7 @@
           "¿Tienes agua?",
           "Sí."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.need",
@@ -599,7 +599,7 @@
           "Quisiera agua, por favor.",
           "Quiero un mapa."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.location",
@@ -786,7 +786,7 @@
           "Estoy bien.",
           "Estoy cansado/cansada."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.identify",
@@ -801,7 +801,7 @@
           "Es agua.",
           "Es un mapa."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.have",
@@ -816,7 +816,7 @@
           "¿Tienes agua?",
           "Sí."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.need",
@@ -834,7 +834,7 @@
           "Quisiera agua, por favor.",
           "Quiero un mapa."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.location",
