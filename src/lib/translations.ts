@@ -278,6 +278,7 @@ export const english:Record<string,string>={
   "Uma jornada começa com uma palavra.": "Every journey begins with a word.",
   "Prática anterior": "Previous practice",
   "Retomar prática anterior": "Resume previous practice",
+  "Ilha: aplicação escrita inicial concluída. Continue revisando.": "Island: initial written application complete. Keep reviewing.",
   "Aplicação escrita aprovada": "Written application passed",
   "Guardião do Porto": "Harbour Guardian",
   "Vamos descobrir suas primeiras expressões.": "Let's discover your first phrases.",

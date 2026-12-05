@@ -14,3 +14,5 @@ ADR-0012: rota por locale/versão é autoridade de quantidade, ordem e grupos de
 ADR-0013: núcleo por língua, overlays mínimos de variante; rotas locale derivadas, preservar evidências. Antes de autorar cada aula, declarar IDs de vocabulário/comandos/gramática, itens novos e condições de compreensão. Gradual alvo prioritário, apoio disponível; cultura plural como aplicação real, fatos revisados e fontes. Ver ADR-0013.
 
 10.3: quatro competências adicionais autoradas EN/ES, overlay en-GB have got e es-MX boleto; chaves estáveis e comandos de aula em alvo com apoio visível. Não inferir compreensão por exposição. Currículo específico por língua, não duplicar variante; cultura factual graduada ainda deve ser autorada com fontes.
+
+10.4: dez fases de chunks de sobrevivência, leitura com bilhetes distintos por modo, Guardião escrito com cenários cumulativos, retenção e feedback de habilidade. 303 tarefas por variante; não suficiente para certificar A0/A1. Avaliação oral independente, revisão humana e próximo mundo permanecem pendentes. Não usar apenas aprovação escrita para declarar domínio.

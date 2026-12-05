@@ -16,3 +16,5 @@ ADR-0012: primeiro conjunto integrado, 15 chunks de sobrevivência, 75 práticas
 ADR-0013: ensinar comandos úteis de aula desde início; progredir ao alvo com evidência de compreensão e itens conhecidos, não nível fixo nem quota. Metas de exposição são hipóteses; contar prática real e transferência, apoio opcional não penalizado. Cultura expande vocabulário útil sem substituir núcleo de frequência; variantes por overlay e áudio preferido, aceitar formas legítimas. Ver ADR-0013.
 
 10.3: 31 chunks cumulativos, 217 atividades por variante, ainda início de sobrevivência. Modelos em alvo, instruções bilíngues, gramática funcional e revisão escrita; não é evidência de fluência. Compreensão de comandos e imersão adaptativa completa serão calibradas em 10.5/16.
+
+10.4: 39 chunks de alta utilidade, 303 atividades por variante incluindo leitura graduada e Guardião escrito. Não equivalem a 39 palavras, nem certificação; compreensão e produção precisam de generalização, revisão e conversação real.
