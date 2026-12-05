@@ -30,3 +30,5 @@ ADR-0011: mapa principal da jornada inicial mostra 15 mundos A0–B2, seis avan�
 Proposta do criador: companheiro recorrente como voz principal das aulas, balões, retrato, áudio opcional, narrativa simples e surpresas com valor pedagógico. Nome/arte pendentes; ver COMPANION_PROPOSAL.md. Não prejudicar acessibilidade ou progressão.
 
 Rune aprovado como companheiro didático (nome definitivo, arte posterior); componente compartilhado de diálogo e feedback com monograma temporário. Priorizar a expressão alvo, instruções mínimas, texto/áudio acessíveis. História é suporte à prática e consistência, nunca quota de estudo; sem mecânicas coercivas.
+
+ADR-0012: mapa local consome grafo da rota do idioma, usa ordem própria, quantidade dinâmica, fase autorizada pelo servidor. Mundos compartilhados. Rune apresenta exercícios e feedback; desafios escritos sem modelo. Mostrar acesso a pack quando faltante, preservar prática legada sem falso avanço.

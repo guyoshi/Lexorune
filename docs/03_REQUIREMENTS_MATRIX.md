@@ -62,9 +62,9 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | UX-016 | Confirmação e recuperação/redefinição visual de senha | implementado no código; CI, redirect e E2E pendentes | 9.1 |
 
 | UX-017 | Navegação icon-first e cartões de fase interativos acessíveis | CI aprovado; browser pendente | 10.1 |
-| PED-016 | Motor multi-fase e desbloqueio validado no servidor | parcial: grafo AND/OR, pré-requisitos mundo, gate pack e recibos testados SQL; importação real, aprovação, rotas reais e E2E pendentes | 10.1 |
+| PED-016 | Motor multi-fase e desbloqueio validado no servidor | núcleo de rotas por locale, pack mínimo, sessões/recibos e aplicação escrita testados SQL/CI; E2E, concorrência real e avaliação multimodal pendentes | 10.1 |
 
-| AI-007 | World pack completo pré-mundo, inclusive Ilha; slots versionados | aprovado, planejado; FLP v1 anterior ainda vigente no runtime | 10.1/10.5 |
+| AI-007 | World pack completo pré-mundo, inclusive Ilha; slots versionados | pack mínimo v2 com contexto+frase para toda rota, validação SQL/CI; geração ampla e slots futuros 10.5; E2E pendente | 10.1/10.5 |
 | DATA-004 | Perfil de aprendizagem próprio, minimização e prévia; sem memória GPT | planejado | 10.5/13 |
 | PED-017 | Diagnóstico adaptativo e nível automático por habilidade | planejado | 10.1/10.5 |
 | PED-018 | Auditoria CEFR, missões por fase e volume flexível | planejado | 10/15 |
@@ -80,4 +80,7 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | AI-010 | Rascunho dos 12 contextos da Ilha, prévia e importação | migração e SQL verificados; UI e build em CI aprovados; E2E pendente; não é pack de ensino | 10.1 |
 | UX-019 | Companheiro recorrente, fala didática e narrativa pedagógica simples | nome aprovado, componente e build verificados; E2E e arte/eventos pendentes | 10.2–11 |
 
-| PED-020 | Quatro fases EN/ES em laboratório isolado; prática útil e apoio breve | conteúdo e lab testados em CI; navegador e integração persistente pendentes | 10.2 |
+| PED-020 | Quatro fases EN/ES em laboratório isolado; prática útil e apoio breve | quatro fases integradas à rota autenticada, testes SQL/CI quatro variantes; deploy/browser/áudio/revisão humana pendentes | 10.2 |
+
+| PED-021 | Currículo, sequência, número de fases e chaves específicos de locale/versão | implementado e testado com 4 variantes e fase sintética extra ES-MX | 10.1/15 |
+| PED-022 | Prática, aplicação escrita independente e retenção tardia separadas | SQL/CI aprovados; critérios provisórios, oral e E2E pendentes | 10.1/10.2 |

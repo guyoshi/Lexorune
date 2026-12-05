@@ -16,3 +16,6 @@ World pack completo pré-mundo + troca FLP ao terminar cada sessão/aula complet
 ADR-0011: packs devem manter todos IDs essenciais de vocabulário, estruturas e competências (núcleo obrigatório), sem substituição por tema pessoal. Session_exchange recebe alvos de prática oral e registra observado/erro/evitação/sem oportunidade; evidência externa auxiliar, sem nota de domínio ou pronúncia por transcrição. Sugerir revisão por ID.
 
 Incremento 10.1: world_pack_requests/world_pack_context_drafts permitem somente rascunhos de contexto de 12 fases (enum de seis temas). Não representam conteúdo integral ou aprovação. Não enviar ID da aventura à IA; só token request_id e metadados mínimos. Conteúdo definitivo e liberação permanecem pendentes.
+
+## ADR-0012 — pack mínimo implementado
+world_teaching_packs v2, contexto enum + frase aprovada por fase, conjunto exato derivado da rota por locale/versão (não fixo em 12). Prévia/confirmação, solicitação escopada, trigger privado atômico, autorização vinculada à aventura e locale/versão; rejeitar velho/duplicado/inválido, preservar versão existente. Usa conteúdo real de prática e enunciado contextualizado. Primeira versão imutável; não equivale a todo material autorado e ainda não permite slots livres, atualização de memórias ou session_exchange. 10.5 amplia contrato e valida revisão sem apagar progresso. Ver ADR-0012.

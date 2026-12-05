@@ -28,3 +28,5 @@ Objetivo: ser o sistema principal e completo de aprendizagem, do primeiro contat
 20. Nível inferido por competência observada e avaliação adaptativa; contagem de fases flexível, missão dentro da fase, auditoria de cobertura CEFR. Etapa final 16 de simulação, avaliação, correção e repetição; eficácia real exige humanos. ADR-0008.
 
 21. Fluência funcional primeiro (A0–B2, B1 marco de autonomia); C1/C2 e demais idiomas como expansão posterior. Núcleo de vocabulário frequente/útil e estruturas comunicativas obrigatório por idioma, personalização complementar, avaliação e revisão por evidência. ADR-0011.
+
+22. Mundos e metas gerais compartilhados, currículos/grafos/fases/exercícios próprios de cada idioma/variante, quantidade e ordem variáveis; evidência por locale/versão. ADR-0012.

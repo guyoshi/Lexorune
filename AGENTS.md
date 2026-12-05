@@ -22,3 +22,5 @@ ADR-0011: priorizar A0–B2 EN/ES, B1 autonomia/B2 fluência funcional, C1/C2 e 
 Proposta narrativa em docs/game/COMPANION_PROPOSAL.md: preparar camada de apresentação do companheiro recorrente nas aulas, nome/arte provisórios até aprovação; eventos pedagógicos e opcionais, não introduzir minigames sem autorização.
 
 Rune é nome oficial aprovado; usar componente compartilhado com monograma até arte definitiva. Aprendizagem antes de narrativa; priorizar idioma-alvo útil, apoio conciso e progressivo. Laboratório dev de 4 fases não autoriza avanço nem substitui gates de 10.1; não declarar fases 2–4 lançadas.
+
+ADR-0012 obrigatório: mundos comuns, quantidade/ordem de fases, grafo, atividades e evidências próprios de locale/versão. Consultar docs/decisions/0012-locale-routes-and-study-gate.md. Não usar grafo global como única autoridade nem traduzir mecanicamente; manter ensino primeiro. Não confundir aplicação escrita inicial/retida com domínio, não liberar curso inteiro sem validação.

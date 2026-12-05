@@ -20,3 +20,5 @@ Atualização aprovada: interface e explicações são o mesmo idioma; escolha �
 Preparar todos os slots obrigatórios do primeiro mundo e dos seguintes via JSON IA antes da entrada; personalização desde início, ampliação fase 3. Perfil próprio editável, sem importar memória do GPT. Mundo > fase > missões; quantidade por competência e evidência. Nivelamento automático por habilidade; etapa final 16 com três perfis simulados, avaliação, correções e reexecução, complementada por testes humanos.
 
 ADR-0011: primeira jornada A0–B2 EN/ES; maestria C1/C2 posterior. 50 verbos/100 palavras iniciais como marcos, expansão lexical e gramática contextual obrigatórias. Conversação observa uso real e orienta revisão, sem promessas de prazo.
+
+ADR-0012: preservar mundos, adaptar quantidade e ordem de fases e conceitos por língua, incluindo escrita/fonética/gramática onde necessário. As quatro primeiras competências comunicativas EN/ES são comuns por utilidade; não impor simetria futura.
