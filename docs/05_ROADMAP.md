@@ -27,3 +27,5 @@ Retomada atual: 10.1 em desenvolvimento (fundação cliente); pendências de dep
 ADR-0008: 10.1 deve prever fase > missões, diagnóstico adaptativo, gate de pack e preservação de legado; antecipar world pack para antes do primeiro mundo, implementar e testar antes de liberar novas aulas personalizadas (10.2–10.5). 16 final não substitui piloto 14 nem regressão contínua. Sem integração de memória GPT.
 
 ADR-0009: 10.1: modelo world/phase/mission, revelação distinta de disponibilidade, progressão servidor; 9/10.1: substituir grade por dois mapas; 10.5: perguntas e compilação pedagógica em packs; 13: privacidade; 16: testar rotas, retomada, perguntas ignoradas, revogação, personalização e patches sem perda de progresso. Sem custos autorizados; documentação apenas.
+
+ADR-0010: intercâmbio por sessão completa (10.5), subperguntas ramificadas e conteúdo pedagógico; caminhos alternativos (10.1), regressão 16. Incremento servidor 10.1 aplicado; critérios de aprovação e gate pack pendentes.

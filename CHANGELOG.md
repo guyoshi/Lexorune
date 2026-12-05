@@ -50,3 +50,7 @@
 
 ## Planejamento ADR-0009
 - Mapa de mundos e caminho local progressivo; memória pedagógica por perguntas opcionais. Documentação apenas.
+
+## 0.0.7-dev — incremento servidor 10.1
+- Catálogo de mundos/fases/missão e grafo AND, RPC de acesso e recibos graduados no servidor; migração aditiva testada com rollback, sem aprovação automática de domínio.
+- Cliente utiliza recibo de prática. CI/E2E pendentes. ADR-0010: sessão + subperguntas e caminhos alternativos.

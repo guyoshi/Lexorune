@@ -62,7 +62,7 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | UX-016 | Confirmação e recuperação/redefinição visual de senha | implementado no código; CI, redirect e E2E pendentes | 9.1 |
 
 | UX-017 | Navegação icon-first e cartões de fase interativos acessíveis | CI aprovado; browser pendente | 10.1 |
-| PED-016 | Motor multi-fase e desbloqueio validado no servidor | parcial: registro e validador genérico testados; histórico/RPC/migração pendentes | 10.1 |
+| PED-016 | Motor multi-fase e desbloqueio validado no servidor | parcial: catálogo, grafo AND, RPC acesso e recibos testados SQL; aprovação real, pack, OR e E2E pendentes | 10.1 |
 
 | AI-007 | World pack completo pré-mundo, inclusive Ilha; slots versionados | aprovado, planejado; FLP v1 anterior ainda vigente no runtime | 10.1/10.5 |
 | DATA-004 | Perfil de aprendizagem próprio, minimização e prévia; sem memória GPT | planejado | 10.5/13 |
@@ -72,3 +72,5 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 
 | UX-018 | Dois mapas com caminhos e revelação progressiva; substituir grade | planejado, aprovado pelo criador | 9/10.1 |
 | AI-008 | Memória conversacional opcional e compilação em conteúdo pedagógico por nível | planejado | 10.5 |
+
+| AI-009 | Árvores de subperguntas pedagógicas e intercâmbio FLP por sessão completa | planejado, ADR-0010 | 10.5 |

@@ -57,3 +57,6 @@ Percorrer todos os módulos, idiomas/variantes e rotas com usuários sintéticos
 ## ADR-0009 — atualização vinculante
 10.1: modelo world/phase/mission, revelação distinta de disponibilidade, progressão servidor; 9/10.1: substituir grade por dois mapas; 10.5: perguntas e compilação pedagógica em packs; 13: privacidade; 16: testar rotas, retomada, perguntas ignoradas, revogação, personalização e patches sem perda de progresso. Sem custos autorizados; documentação apenas.
 Ler decisions/0009-progressive-maps-and-learning-memory.md, DESIGN_SYSTEM.md e WORLD_PACK_SPEC.md. Não avançar artificialmente de etapa.
+
+## Incremento 10.1 servidor / ADR-0010
+Migração 20261205212141 aplicada, testes SQL passaram (handoff). Cliente envia respostas objetivas ao servidor e recebe recibos, não promove domínio. Manter checkpoint legado. Terminar gate pack, evidências independentes/retidas e aprovação servidor; modelar alternativas AND/OR e mapas progressivos. Em 10.5 implementar árvore de subperguntas e session_exchange ao fim da sessão completa, sem trocar JSON por microatividade, em adição ao world_pack obrigatório. Validar pedagogia, privacidade e slots futuros; ADR-0010. 16 cobre regressão.

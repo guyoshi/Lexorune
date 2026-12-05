@@ -14,3 +14,5 @@ Direção visual do criador: interface icon-first, bandeiras e elementos interat
 ADR-0008 obrigatório: leia docs/technical/WORLD_PACK_SPEC.md e docs/pedagogy/LEARNING_LAB.md antes de 10.1–10.5, expansão e etapa 16. Pack IA completo pré-mundo inclusive Ilha; não implementar acesso à memória GPT. Não fixar contagem de fases ou nível por clique; nível automático por evidência. Etapa 16 final de simulação e correção iterativa, não prova aprendizagem humana.
 
 ADR-0009: seguir docs/decisions/0009-progressive-maps-and-learning-memory.md. Mapa local progressivo e mapa principal, sem grade; memória própria por perguntas opcionais, compilação pedagógica por nível. Sem acesso à memória GPT.
+
+ADR-0010: ler docs/decisions/0010-session-exchange-and-follow-up-questions.md. Pack pré-mundo e intercâmbio por sessão completa; memória em árvore, toda personalização pedagógica; rotas alternativas explicitamente validadas.

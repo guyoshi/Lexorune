@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from "react";
 import {GuidePortrait,RuneMedal} from "./WorldArt";
 import {supabase} from "./lib/supabase";
 import type {Adventure} from "./lib/onboarding";
-import {PHASE_ID,CONTENT_VERSION,emptySnapshot,validSnapshot,advance,phrase,meaning,gradeRecall,supportLanguage,lessonText} from "./lib/practice";
+import {PHASE_ID,CONTENT_VERSION,emptySnapshot,validSnapshot,advance,phrase,meaning,supportLanguage,lessonText} from "./lib/practice";
 import type {Snapshot,Outcome} from "./lib/practice";
 import {findVoice,stopSpeech} from "./lib/speech";
 import {useUi} from "./lib/i18n";
@@ -14,6 +14,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
  const [snapshot,setSnapshot]=useState<Snapshot>(emptySnapshot),[revision,setRevision]=useState(0),[loading,setLoading]=useState(true),[loadFailed,setLoadFailed]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(""),[retry,setRetry]=useState(0);
  const [answer,setAnswer]=useState(""),[feedback,setFeedback]=useState<Outcome|null>(null),[audioPlayed,setAudioPlayed]=useState(false),[fallback,setFallback]=useState(false),[voiceLabel,setVoiceLabel]=useState(""),[speaking,setSpeaking]=useState(false);
  const mounted=useRef(true);
+ const receipt=useRef<{id:string;step:string;answer:string}|null>(null);
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;stopSpeech();};},[]);
  useEffect(()=>{let active=true;setLoading(true);setLoadFailed(false);setError("");async function load(){try{
   if(!supabase)throw Error();
@@ -25,7 +26,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
   setAnswer("");setFeedback(null);setAudioPlayed(false);setFallback(false);
  }catch{if(active){setLoadFailed(true);setError(t("Não conseguimos carregar a prática."));}}finally{if(active)setLoading(false);}}
  void load();return()=>{active=false;};},[adventure.id,retry]);
- useEffect(()=>{setAnswer("");setFeedback(null);setAudioPlayed(false);setFallback(false);setVoiceLabel("");setSpeaking(false);stopSpeech();},[snapshot.cursor]);
+ useEffect(()=>{receipt.current=null;setAnswer("");setFeedback(null);setAudioPlayed(false);setFallback(false);setVoiceLabel("");setSpeaking(false);stopSpeech();},[snapshot.cursor]);
  const step=content.steps[snapshot.cursor];
  function play(){
   if(!step||speaking)return;
@@ -49,10 +50,18 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
   }catch{if(mounted.current)setError(t("Não conseguimos salvar. Tente novamente ou recarregue o progresso."));}finally{if(mounted.current)setBusy(false);}
  }
  function record(o:Outcome){void persist(advance(snapshot,o,content.steps));}
- function check(){
-  if(!step||feedback||!answer.trim())return;
-  const result=step.kind==="recall"?gradeRecall(step.chunk,adventure.target_locale,answer):Number(answer)===step.chunk?"correct":"incorrect";
-  setFeedback({id:step.id,modality:step.kind==="recall"?"writing":step.kind==="listen"&&!fallback?"listening":"reading",result,assisted:fallback});
+ async function check(){
+  if(!step||feedback||!answer.trim()||busy||!supabase)return;
+  if(!receipt.current||receipt.current.step!==step.id||receipt.current.answer!==answer)receipt.current={id:crypto.randomUUID(),step:step.id,answer};
+  const key=receipt.current;
+  setBusy(true);setError("");
+  try{
+   const payload={id:key.id,adventure_id:adventure.id,mission_id:"island.greet.core",content_version:content.version,step_id:step.id,answer};
+   let r=await supabase.from("practice_attempts").insert(payload).select("id,adventure_id,mission_id,content_version,step_id,result").single();
+   if(r.error?.code==="23505")r=await supabase.from("practice_attempts").select("id,adventure_id,mission_id,content_version,step_id,result").eq("id",key.id).single();
+   if(r.error||!r.data||r.data.id!==key.id||r.data.adventure_id!==adventure.id||r.data.mission_id!==payload.mission_id||r.data.content_version!==content.version||r.data.step_id!==step.id||!["correct","incorrect"].includes(r.data.result))throw Error("invalid receipt");
+   if(mounted.current)setFeedback({id:step.id,modality:step.kind==="recall"?"writing":step.kind==="listen"&&!fallback?"listening":"reading",result:r.data.result as Outcome["result"],assisted:fallback});
+  }catch{if(mounted.current)setError(t("Não conseguimos salvar. Tente novamente ou recarregue o progresso."));}finally{if(mounted.current)setBusy(false);}
  }
  const leave=()=>{stopSpeech();onExit();};
  if(loading)return <h2 id="heading" role="status">{t("Carregando prática…")}</h2>;

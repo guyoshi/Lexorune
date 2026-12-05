@@ -26,3 +26,6 @@ Verificação do incremento cliente 10.1: commit 726b07a9ac4e1d6ef4667218748cb01
 Auditoria: 21 mundos, 64 macrocompetências, só 12 fases da Ilha detalhadas. Não há evidência de suficiência CEFR. World pack inicial obrigatório planejado, perfil próprio sem memória externa, diagnóstico automático e etapa 16 final. FLP v1 no runtime permanece restrito; não implementar ou alegar teste concluído nesta atualização documental. 10.1 servidor continua próxima unidade.
 
 ADR-0009: mapa de dois níveis, caminhos progressivos e memória conversacional planejados. Grade atual ainda não substituída; código e DB inalterados.
+
+## Incremento servidor 10.1
+Migração aplicada 20261205212141; 21 mundos, 12 fases e grafo AND, missão inicial; RLS e catálogos read-only, RPC de acesso, recibos de prática graduados no servidor. Testes SQL sintéticos com rollback passaram, nenhum dado antigo alterado. Cliente usa recibos, CI/browser pendentes. Nenhuma aprovação de domínio emitida; gate pack, transferência/retenção, OR e mapas ainda pendentes. ADR-0010 formaliza árvore e intercâmbio por sessão.
