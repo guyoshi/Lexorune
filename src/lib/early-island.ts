@@ -110,3 +110,9 @@ export function contextualPracticePrompt(a:EarlyActivity,context:string,ui:Suppo
  };
  return prompts[a.chunk.id]?.[loc]??support(a.chunk.context,ui);
 }
+
+// Oral practice prompt for the selected phase. No identity or history is exported.
+export function phaseConversationPrompt(phase:EarlyPhase,variant:TargetLocale,ui:SupportLocale,context:string){
+ const en=ui==="en-GB";
+ return [en?"Act as my Lexorune conversation partner.": "Seja meu parceiro de conversação no Lexorune.",en?"Target: "+variant+". Explanations: "+ui+". Situation: "+context+".":"Idioma-alvo: "+variant+". Explicações: "+ui+". Situação: "+context+".",en?"Practise these useful expressions. Use a short original dialogue, one turn at a time; let me answer, give brief feedback and then ask a new question. Use the target language as much as I can understand. Do not collect personal data; use fictional names. Do not claim acoustic pronunciation accuracy from a transcript or certify mastery.":"Pratique estas expressões úteis. Faça um diálogo original e curto, uma interação de cada vez; aguarde minha resposta, dê uma correção breve e faça outra pergunta. Use o idioma-alvo tanto quanto eu consiga compreender. Não recolha dados pessoais; use nomes fictícios. Não certifique domínio nem avalie pronúncia por transcrição.",phase.chunks.map(c=>target(c,variant)).join(" / "),en?"Finish with a brief summary of what to practise again.":"Termine com um resumo breve do que devo praticar de novo."].join("\n\n");
+}

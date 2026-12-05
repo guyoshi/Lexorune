@@ -279,7 +279,6 @@ export const english:Record<string,string>={
   "Prática anterior": "Previous practice",
   "Retomar prática anterior": "Resume previous practice",
   "Aplicação escrita aprovada": "Written application passed",
-  "Bloqueada": "Locked",
   "Guardião do Porto": "Harbour Guardian",
   "Vamos descobrir suas primeiras expressões.": "Let's discover your first phrases.",
   "Agradecer e pedir licença": "Say thank you and excuse me",
