@@ -15,14 +15,14 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | PED-011 | Missão de retorno, reforço, teste de avanço | retorno/reforço inicial; teste de avanço pendente | 8 |
 | PED-012 | 15/30 min e emergência 5 min | revisão limitada + emergência; sessão completa pendente | 8 |
 | PED-013 | Conteúdo essencial completo dentro do app | aprovado | 10 |
-| GAME-001 | Capítulos/mundos/fases; caminhos paralelos | aprovado | 9 |
-| GAME-002 | Skins culturais, fases variáveis | aprovado | 9 |
+| GAME-001 | Capítulos/mundos/fases; caminhos paralelos | mapa da ilha inicial; caminhos paralelos pendentes | 9 |
+| GAME-002 | Skins culturais, fases variáveis | arte inicial variante; conteúdo cultural pendente | 9 |
 | GAME-003 | NPCs, tutorial orgânico, minichefe/boss | aprovado | 10 |
 | GAME-004 | Surpresas, segredos, mistérios | aprovado | 11 |
 | GAME-005 | Catálogo de minigames, aprovação individual | aprovado | 11 |
 | GAME-006 | Moedas e colecionáveis sem bloquear ensino | aprovado | 11 |
 | GAME-007 | Música original/licenciada | proposto | 11 |
-| UX-001 | Continuar aventura/mapa/mochila | aprovado | 9 |
+| UX-001 | Continuar aventura/mapa/mochila | implementado; browser pendente | 9 |
 | UX-002 | Onboarding por telas, opções e campo livre | implementado (CI aprovado, E2E pendente) | 4 |
 | UX-003 | Configurações gerais e por aventura | parcial (tema/som/IA/perfil/aventura) | 4 |
 | UX-004 | Minhas habilidades com revisão | protótipo por modalidade; CI/E2E pendentes | 8 |
@@ -42,7 +42,7 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | BIZ-001 | Freemium + plano pago | aprovado | 15 |
 | BIZ-002 | Preço proposto e validação marca | proposto | 15 |
 | DOC-001 | Constituição, visão, matriz, handoff, registros | implementado (documentos, revisão pendente) | 2 |
-| UX-006 | Caminho principal único evidente e tarefas simples | aprovado | 9 |
+| UX-006 | Caminho principal único evidente e tarefas simples | implementado no dashboard inicial; browser pendente | 9 |
 | PED-014 | Livros graduados com compreensão testada | aprovado | 10 |
 | AI-006 | JSON temporário, fluxo guiado sem jargão | aprovado | 7 |
 | TECH-006 | Scaffold, auth opcional, manifest, CI | build e testes iniciais aprovados; runtime parcial | 3 |
@@ -52,6 +52,8 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | UX-008 | Interface PT/EN e expansão FR/IT/DE | inicial implementado; CI aprovado, browser pendente | 6 |
 | DOC-002 | Pesquisa e fontes antes de cada etapa | aprovado | contínuo |
 | UX-009 | Interface e explicações unificadas | implementado; CI aprovado; E2E pendente | 7 |
-| UX-010 | Origem e residência por seleção de países; busca opcional | implementado; CI/browser pendentes | 9 |
-| UX-011 | Escolha explícita da interface/explicações após nome | implementado; CI/browser pendentes | 9 |
-| UX-012 | Sugestão de língua materna pelo país de origem, sem etapa obrigatória | implementado; CI/browser pendentes | 9 |
+| UX-010 | Origem e residência por seleção de países; busca opcional | implementado; CI aprovado, browser pendente | 9 |
+| UX-011 | Escolha explícita da interface/explicações após nome | implementado; CI aprovado, browser pendente | 9 |
+| UX-012 | Sugestão de língua materna pelo país de origem, sem etapa obrigatória | implementado; CI aprovado, browser pendente | 9 |
+| UX-013 | Identidade Terras de Rune híbrida e navegação responsiva | implementado; browser pendente | 9 |
+| UX-014 | Idioma explícito no login e edição durante criação de aventura | implementado; CI aprovado, browser pendente | 9 |

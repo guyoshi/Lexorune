@@ -6,3 +6,5 @@ Atualização: aprovação visual recebida: Terras de Rune + paisagens/cultura d
 Novo ajuste: idioma da interface e explicações é passo 2 de 6 do perfil, com confirmação explícita, troca imediata e migração de rascunho. Contas já concluídas não reiniciam cadastro. Testar CI, fluxo PT→EN e EN→PT, voltar, recarregar e salvar.
 
 Onboarding agora cinco passos; país sugere língua materna quando há mapeamento conservador, desconhecido quando ambíguo, edição nas configurações. CI anterior aprovado 47557240238; validar novo CI, drafts v2→v3 e navegador. Visual aprovado ainda pendente de implementação.
+
+Etapa 9: implementação visual 0.0.7-dev em WorldArt.tsx, AdventureView.tsx, styles.css, App/LearnerApp/Practice/Review. CI visual aprovado run 47558831114; correção idioma CI 47558567286 aprovado. Confirmar CI final, deploy, fluxo de idioma PT→EN/login/cadastro/refresh e troca no wizard, mapa e desktop/mobile (inclusive temas e acessibilidade). Arte vetorial original; primeiras skins limitadas à paleta/arquitetura de telhados. Não declarar visual validado sem E2E; etapa 10 só após aceite/bloqueio documentado. Sem mudança no Supabase schema.

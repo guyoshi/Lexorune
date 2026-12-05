@@ -1,4 +1,8 @@
 # Changelog
+## 0.0.7-dev — 2026-12-05
+- Identidade Terras de Rune híbrida: mapa, arte original SVG, navegação, guia, tema e telas responsivas.
+- Corrige prioridade de idioma explícito no acesso; edição durante criação de aventura; testes de locale/mapa.
+
 ## 0.0.6-dev — simplificação do perfil
 - Língua materna sugerida pelo país de origem, sem pergunta obrigatória; correção opcional nas configurações, rascunhos preservados.
 
