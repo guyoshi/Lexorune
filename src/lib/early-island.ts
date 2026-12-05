@@ -33,7 +33,7 @@ export const support=(v:Bilingual,locale:SupportLocale)=>locale==="en-GB"?v.en:v
 export const target=(chunk:CoreChunk,locale:TargetLocale)=>locale.startsWith("es")?chunk.es:chunk.en;
 function canonical(s:string){return s.normalize("NFC").toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?¡¿,;:]/g,"").replace(/\s+/g," ").trim();}
 export function makeActivities(phase:EarlyPhase):EarlyActivity[]{
- const make=(kind:ActivityKind,chunk:CoreChunk,i:number):EarlyActivity=>({id:phase.id+"."+kind+"."+chunk.id,kind,chunk,options:kind==="listen"||kind==="choose"?[...phase.chunks.slice(i+1),...phase.chunks.slice(0,i+1)]:[]});
+ const make=(kind:ActivityKind,chunk:CoreChunk,_i:number):EarlyActivity=>{const offset=kind==="listen"?1:phase.chunks.length-1;return {id:phase.id+"."+kind+"."+chunk.id,kind,chunk,options:kind==="listen"||kind==="choose"?[...phase.chunks.slice(offset),...phase.chunks.slice(0,offset)]:[]};};
  return [...phase.chunks.flatMap((x,i)=>[make("discover",x,i),make("repeat",x,i)]),...phase.chunks.map((x,i)=>make("listen",x,i)),...phase.chunks.map((x,i)=>make("choose",x,i)),...phase.chunks.map((x,i)=>make("recall",x,i))];
 }
 export function gradeActivity(activity:EarlyActivity,locale:TargetLocale,answer:string):"correct"|"incorrect"|"ungraded"{

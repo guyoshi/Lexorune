@@ -71,8 +71,9 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
  const target=phrase(step.chunk,adventure.target_locale),translation=meaning(step.chunk,locale,adventure.target_locale);
  return <div className="practice">
  <div className="progress-label"><span>{snapshot.cursor+1}/{content.steps.length}</span><progress max={content.steps.length} value={snapshot.cursor+1}/></div>
- <RuneCompanion><h2 id="heading">{step.kind==="listen"&&fallback?text.read:text[step.kind]}</h2>{step.situation&&<p>{text[step.situation]}</p>}</RuneCompanion>
- {(step.kind==="discover"||step.kind==="repeat")&&<><RuneCompanion><div className="phrase" lang={adventure.target_locale}>{target}</div><p>{translation}</p><p className="hint">{step.kind==="repeat"?text.repeatNote:[text.noteHello,text.noteMorning,text.noteBye][step.chunk]}</p></RuneCompanion></>}
+ <RuneCompanion><h2 id="heading">{step.kind==="listen"&&fallback?text.read:text[step.kind]}</h2>{step.situation&&<p>{text[step.situation]}</p>}
+ {(step.kind==="discover"||step.kind==="repeat")&&<><div className="phrase" lang={adventure.target_locale}>{target}</div><p>{translation}</p><p className="hint">{step.kind==="repeat"?text.repeatNote:[text.noteHello,text.noteMorning,text.noteBye][step.chunk]}</p></>}
+ </RuneCompanion>
  {(step.kind==="discover"||step.kind==="repeat"||step.kind==="listen")&&<><button className="secondary icon-action" disabled={speaking||busy} onClick={play}><RuneIcon name="sound"/>{speaking?t("Reproduzindo…"):t("Ouvir")}</button>{voiceLabel&&<p className="hint">{t("Voz alternativa")}: {voiceLabel}</p>}{fallback&&<p role="status" className="hint">{text.listenUnavailable}</p>}</>}
  {step.kind==="listen"&&fallback&&<p className="phrase" lang={adventure.target_locale}>{target}</p>}
  {step.options&&(step.kind!=="listen"||audioPlayed||fallback)&&<div className="choices">{step.options.map(n=><button key={n} className={"choice "+(answer===String(n)?"selected":"")} aria-pressed={answer===String(n)} disabled={!!feedback||busy} onClick={()=>setAnswer(String(n))}>{step.kind==="listen"?meaning(n,locale,adventure.target_locale):phrase(n,adventure.target_locale)}</button>)}</div>}
