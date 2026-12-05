@@ -5,3 +5,5 @@
 4. Valide alterações com testes e atualize registros. Não invente status.
 O novo produto não é uma extensão obrigatória do antigo servidor local. A branch de arquivo contém código e dados históricos; não redistribua dados pessoais.
 
+
+**Para continuar em nova conversa:** leia [Plano de retomada e critérios de parada](07_RESUME_PLAN.md) e o handoff atual. O plano detalha as próximas unidades sem reiniciar as anteriores.

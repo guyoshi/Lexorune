@@ -6,3 +6,5 @@ Gate visual obrigatório: antes de implementar o design definitivo na etapa 9, a
 Antes de cada etapa, pesquise referências pedagógicas e técnicas relevantes e atualizadas, registre fontes/limites e verifique decisões. Escopo inicial EN/ES como alvos e PT/EN como interface; não exibir idiomas futuros como cursos disponíveis.
 
 Interface e explicações usam o mesmo locale global do perfil (PT/EN inicialmente); não reintroduzir escolha separada. ADR-0006 supersede decisões anteriores.
+
+Retomada: ler também docs/07_RESUME_PLAN.md integralmente. Um pedido 'siga' executa somente a próxima unidade detalhada; encerrar com testes, evidências, bloqueios, atualização do handoff e próxima unidade. Não confundir plano ou CI com deploy/validação de navegador. Aprovação visual híbrida já recebida; finalizar 9.1 antes de 10.1. Não repetir perguntas respondidas nem apagar progresso. Minigames ainda exigem aprovação individual.

@@ -18,3 +18,5 @@
 | 15 Expansão | A1/A2 e níveis seguintes, japonês/outros idiomas, pesquisa de eficácia, IA integrada e comercialização |
 Marcos: 0.0.1 fundação (1–3); 0.0.2 protótipo (4–6); 0.0.3 estudo (7–8); 0.1.0 primeiro mundo (9–14). Não esperar todo C2 para testar verticalmente. Não implementar etapa seguinte sem critério de saída ou bloqueio documentado.
 
+
+Detalhamento executável das etapas restantes, gates e pontos de parada: [07_RESUME_PLAN.md](07_RESUME_PLAN.md). Referência atual: 9.1 fechamento visual/auth/flags antes de 10.1. Versão de código 0.0.7-dev; CI final aprovado, deploy/E2E não confirmados. Numeração original mantida.
