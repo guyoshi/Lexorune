@@ -34,3 +34,5 @@ Verificação do commit cbf0e362df1a71d470e374d4b4f5b061940020f1: CI concluído 
 
 ## Incremento 10.1 — mapa e escopo
 ADR-0011 prioriza A0–B2; 21 mundos preservados, 15 na primeira jornada. Mapa local progressivo com próximos ramos do grafo, mapa principal, consulta RPC de acesso; não libera fase diferente da missão existente. UI/CI/browser pendentes de validação. Nenhuma migração neste incremento; gate de pack, aprovação independente, OR e E2E continuam pendentes.
+
+Verificação do mapa progressivo: commit 75b55ba28d85c5722b032be3ded838b0481b1999, CI 47571284790 concluído com sucesso, 38/38 testes, build aprovado, npm audit --omit=dev sem vulnerabilidades reportadas. Testes verificam catálogo completo e 15 mundos da primeira jornada, janela local, ramos existentes, acesso fechado e validação da resposta RPC. Não verificado no navegador/Cloudflare; gate pack, evidências de transferência/retensão, OR e aprovação real continuam pendentes. Sem alterações no banco neste incremento.

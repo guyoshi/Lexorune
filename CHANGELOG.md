@@ -60,3 +60,5 @@ Verificação do commit cbf0e362df1a71d470e374d4b4f5b061940020f1: CI concluído 
 ## 0.0.7-dev — mapa progressivo e fluência primeiro
 - Atlas A0–B2 e mapa local sem grade, consulta de acesso servidor, prévia de ramos imediatos; somente primeira fase roteável. CI/browser pendentes.
 - ADR-0011, núcleo comunicativo obrigatório e laboratório antes de maestria.
+
+Verificação do mapa progressivo: commit 75b55ba28d85c5722b032be3ded838b0481b1999, CI 47571284790 concluído com sucesso, 38/38 testes, build aprovado, npm audit --omit=dev sem vulnerabilidades reportadas. Testes verificam catálogo completo e 15 mundos da primeira jornada, janela local, ramos existentes, acesso fechado e validação da resposta RPC. Não verificado no navegador/Cloudflare; gate pack, evidências de transferência/retensão, OR e aprovação real continuam pendentes. Sem alterações no banco neste incremento.

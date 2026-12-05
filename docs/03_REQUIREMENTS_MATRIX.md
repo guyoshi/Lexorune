@@ -70,7 +70,7 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | PED-018 | Auditoria CEFR, missões por fase e volume flexível | planejado | 10/15 |
 | QA-001 | Simulação integral, avaliação separada, ajuste e regressão | planejado | 16 |
 
-| UX-018 | Dois mapas com caminhos e revelação progressiva; substituir grade | planejado, aprovado pelo criador | 9/10.1 |
+| UX-018 | Dois mapas com caminhos e revelação progressiva; substituir grade | mapa inicial implementado, CI aprovado; browser, transição real e OR pendentes | 9/10.1 |
 | AI-008 | Memória conversacional opcional e compilação em conteúdo pedagógico por nível | planejado | 10.5 |
 
 | AI-009 | Árvores de subperguntas pedagógicas e intercâmbio FLP por sessão completa | planejado, ADR-0010 | 10.5 |
