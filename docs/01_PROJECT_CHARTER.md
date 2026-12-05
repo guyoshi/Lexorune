@@ -16,3 +16,4 @@ Objetivo: ser o sistema principal e completo de aprendizagem, do primeiro contat
 13. Catálogos de minigames/eventos; minigames sujeitos à aprovação individual do criador.
 14. Medir eficácia real, inclusive transferência e retenção; não confundir popularidade de concorrente com eficácia. Nenhuma alegação comercial sem evidência.
 
+15. Caminho principal único, claro e guiado; opcionais secundários sem distração. Interface compreensível por criança de 8–9 anos, sem assumir que menores são público do piloto. JSON é solução temporária até integração nativa, ocultar jargão e orientar em três ações claras.

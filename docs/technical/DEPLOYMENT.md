@@ -1,3 +1,2 @@
-# Deploy
-Cloudflare Pages + GitHub + Supabase Free isolado são propostas aprovadas, ainda não configuradas. Evitar Vercel Hobby para futuro uso comercial. Meta €0/mês em piloto dentro de limites; planos podem mudar. Confirmar disponibilidade de projeto Supabase, quotas e termos de uso. PWA HTTPS, manifest, service worker sem cache de dados pessoais indevidos. CI antes de publicar; ambientes separados quando viável. Não ativar cobrança ou serviços pagos. 
-
+# Deploy — pendente
+Cloudflare Pages: conectar repositório guyoshi/Lexorune (preferencialmente privado), branch main, build npm run build, output dist, Node 22, VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY do projeto exclusivo. Nunca expor service_role/secret. Supabase Auth: configurar Site URL/redirects exatos para host final e localhost de dev; confirmar email e políticas de senha, desabilitar cadastro aberto se piloto fechado; testar persistência e RLS. Não criar cobrança. Antes de deploy, gerar/commitar lock, npm ci, npm test, npm run build, npm audit e verificar CI. Referência https://developers.cloudflare.com/pages/configuration/build-configuration/ . Nenhuma hospedagem configurada ainda.

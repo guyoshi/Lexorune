@@ -43,3 +43,8 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | BIZ-002 | Preço proposto e validação marca | proposto | 15 |
 | DOC-001 | Constituição, visão, matriz, handoff, registros | implementado (documentos, revisão pendente) | 2 |
 
+| UX-006 | Caminho principal único evidente e tarefas simples | aprovado | 9 |
+| PED-014 | Livros graduados com compreensão testada | aprovado | 10 |
+| AI-006 | JSON temporário, fluxo guiado sem jargão | aprovado | 7 |
+| TECH-006 | Scaffold, auth opcional, manifest, CI | implementado (build/runtime pendentes) | 3 |
+

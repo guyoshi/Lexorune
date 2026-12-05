@@ -1,8 +1,7 @@
-# Pendências conhecidas
-- Legado público contém arquivos potencialmente pessoais no histórico e backup; tratar visibilidade e exposição.
-- Novo app ainda não implementado; nenhum teste de runtime.
-- Marca/domínio sem verificação definitiva; repositório ainda focuslyra.
-- Disponibilidade Supabase e configuração Cloudflare não verificadas.
-- Licenças de código/assets antigos, fontes curriculares, vozes e prompts precisam validação.
-- IA externa pode gerar formato errado, atingir limites ou não avaliar voz; projetar recuperação.
-
+# Pendências
+- Repo público; dados pessoais históricos e backup exigem tratamento.
+- Build, npm lockfile e auditoria de dependências pendentes por DNS local.
+- Supabase Lexorune independente não conectado; única organização/projeto visível Charmhost. Não alterar outros negócios.
+- Cloudflare não configurado, PWA e autenticação real não testadas; nenhum curso.
+- Marca/domínio, licenças de legado, fontes e voz precisam validação.
+- IA externa e JSON temporários podem falhar; projetar recuperação.
