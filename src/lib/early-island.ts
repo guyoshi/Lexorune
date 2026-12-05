@@ -50,7 +50,7 @@ export const earlyPhases:readonly EarlyPhase[]=[
 export type ActivityKind="discover"|"repeat"|"listen"|"choose"|"recall";
 export type EarlyActivity={id:string;kind:ActivityKind;chunk:CoreChunk;options:readonly CoreChunk[]};
 export const support=(v:Bilingual,locale:SupportLocale)=>locale==="en-GB"?v.en:v.pt;
-export const variantOverrides:Partial<Record<TargetLocale,Record<string,string>>>={"en-GB":{"have-water":"Have you got water?"},"es-MX":{"ticket":"Es un boleto."}};
+export const variantOverrides:Partial<Record<TargetLocale,Record<string,string>>>={"en-GB":{"have-water":"Have you got water?","yes-have":"Yes, I have.","no-have":"No, I haven't."},"es-MX":{"ticket":"Es un boleto."}};
 export const target=(chunk:CoreChunk,locale:TargetLocale)=>variantOverrides[locale]?.[chunk.id]??(locale.startsWith("es")?chunk.es:chunk.en);
 function canonical(s:string){return s.normalize("NFC").toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?¡¿,;:]/g,"").replace(/\s+/g," ").trim();}
 export function makeActivities(phase:EarlyPhase):EarlyActivity[]{
