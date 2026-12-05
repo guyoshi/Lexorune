@@ -8,7 +8,7 @@ values('es-MX','island.fixture_es','island','0.1.0',13,false,'[["island.greet","
 set local role authenticated;
 do $$
 declare u uuid;ad uuid;loc text;lang text;req uuid;older uuid;run uuid;slots jsonb;phase jsonb;chunk jsonb;kind text;ord integer;v_result text;phaseid text;v_answer text;receipt uuid;
- fixtures jsonb:='[{"phase":"island.greet","chunks":[{"id":"hello","en":"Hello!","es":"¡Hola!"},{"id":"morning","en":"Good morning!","es":"¡Buenos días!"},{"id":"bye","en":"Goodbye!","es":"¡Adiós!"}]},{"phase":"island.courtesy","chunks":[{"id":"thanks","en":"Thank you.","es":"Gracias."},{"id":"please","en":"Please.","es":"Por favor."},{"id":"excuse","en":"Excuse me.","es":"Perdón."},{"id":"sorry","en":"I''m sorry.","es":"Lo siento."}]},{"phase":"island.name","chunks":[{"id":"my-name","en":"My name is Ana.","es":"Me llamo Ana."},{"id":"your-name","en":"What''s your name?","es":"¿Cómo te llamas?"},{"id":"meet","en":"Nice to meet you.","es":"Mucho gusto."},{"id":"and-you","en":"And you?","es":"¿Y tú?"}]},{"phase":"island.repair","chunks":[{"id":"understand","en":"I don''t understand.","es":"No entiendo."},{"id":"repeat","en":"Can you repeat that, please?","es":"¿Puedes repetirlo, por favor?"},{"id":"slowly","en":"More slowly, please.","es":"Más despacio, por favor."},{"id":"meaning","en":"What does that mean?","es":"¿Qué significa eso?"}]}]'::jsonb;
+ fixtures jsonb:='[{"phase":"island.greet","chunks":[{"id":"hello","en":"Hello!","es":"¡Hola!"},{"id":"morning","en":"Good morning!","es":"¡Buenos días!"},{"id":"bye","en":"Goodbye!","es":"¡Adiós!"}]},{"phase":"island.courtesy","chunks":[{"id":"thanks","en":"Thank you.","es":"Gracias."},{"id":"please","en":"Please.","es":"Por favor."},{"id":"excuse","en":"Excuse me.","es":"Perdón."},{"id":"sorry","en":"I''m sorry.","es":"Lo siento."}]},{"phase":"island.name","chunks":[{"id":"my-name","en":"My name is Ana.","es":"Me llamo Ana."},{"id":"your-name","en":"What''s your name?","es":"¿Cómo te llamas?"},{"id":"meet","en":"Nice to meet you.","es":"Mucho gusto."},{"id":"and-you","en":"And you?","es":"¿Y tú?"}]},{"phase":"island.repair","chunks":[{"id":"understand","en":"I don''t understand.","es":"No entiendo."},{"id":"repeat","en":"Can you repeat that, please?","es":"¿Puedes repetirlo, por favor?"},{"id":"slowly","en":"More slowly, please.","es":"Más despacio, por favor."},{"id":"meaning","en":"What does that mean?","es":"¿Qué significa eso?"}]},{"phase":"island.state","chunks":[{"id":"how","en":"How are you?","es":"¿Cómo estás?"},{"id":"fine","en":"I''m fine.","es":"Estoy bien."},{"id":"tired","en":"I''m tired.","es":"Estoy cansado."},{"id":"not-well","en":"I''m not well.","es":"No estoy bien."}]},{"phase":"island.identify","chunks":[{"id":"what-this","en":"What''s this?","es":"¿Qué es esto?"},{"id":"water","en":"It''s water.","es":"Es agua."},{"id":"map","en":"It''s a map.","es":"Es un mapa."},{"id":"ticket","en":"It''s a ticket.","es":"Es un billete."}]},{"phase":"island.have","chunks":[{"id":"have-map","en":"I have a map.","es":"Tengo un mapa."},{"id":"have-water","en":"Do you have water?","es":"¿Tienes agua?"},{"id":"yes-have","en":"Yes, I do.","es":"Sí."},{"id":"no-have","en":"No, I don''t.","es":"No."}]},{"phase":"island.need","chunks":[{"id":"need-water","en":"I need water.","es":"Necesito agua."},{"id":"like-water","en":"I''d like water, please.","es":"Quisiera agua, por favor."},{"id":"want-map","en":"I want a map.","es":"Quiero un mapa."},{"id":"need-help-question","en":"Do you need help?","es":"¿Necesitas ayuda?"}]}]'::jsonb;
  locs text[]:=array['en-GB','en-US','es-ES','es-MX'];users uuid[]:=array['b3000000-0000-4000-8000-000000000001'::uuid,'b3000000-0000-4000-8000-000000000002'::uuid,'b3000000-0000-4000-8000-000000000003'::uuid,'b3000000-0000-4000-8000-000000000004'::uuid];ads uuid[]:=array['b3000000-0000-4000-8000-000000000011'::uuid,'b3000000-0000-4000-8000-000000000012'::uuid,'b3000000-0000-4000-8000-000000000013'::uuid,'b3000000-0000-4000-8000-000000000014'::uuid];
 begin
  for i in 1..4 loop
@@ -47,7 +47,7 @@ begin
    end loop;
    foreach kind in array array['listen','choose','recall'] loop
     for chunk in select value from jsonb_array_elements(phase->'chunks') loop
-     v_answer:=case when kind='recall' then chunk->>lang else chunk->>'id' end;
+     v_answer:=case when kind<>'recall' then chunk->>'id' when loc='en-GB' and chunk->>'id'='have-water' then 'Have you got water?' when loc='en-GB' and chunk->>'id'='yes-have' then 'Yes, I have.' when loc='en-GB' and chunk->>'id'='no-have' then 'No, I haven''t.' when loc='es-MX' and chunk->>'id'='ticket' then 'Es un boleto.' else chunk->>lang end;
      insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,phaseid||'.'||kind||'.'||(chunk->>'id'),v_answer) returning result into v_result;
      if v_result<>'correct' then raise exception 'incorrect grade % % %',loc,phaseid,kind;end if;ord:=ord+1;
     end loop;
@@ -69,7 +69,7 @@ begin
    if not exists(select 1 from public.locale_phase_approvals where adventure_id=ad and phase_id=phaseid) then raise exception 'no transfer approval';end if;
    begin insert into public.island_study_runs(adventure_id,phase_id,mode) values(ad,phaseid,'retention');raise exception 'retention too early';exception when insufficient_privilege then null;end;
   end loop;
-  if (select count(*) from public.lexorune_locale_route(ad) where state='approved')<>4 then raise exception 'all four not approved';end if;
+  if (select count(*) from public.lexorune_locale_route(ad) where state='approved')<>8 then raise exception 'all eight not approved';end if;
   if exists(select 1 from public.island_study_runs where adventure_id<>ad) or exists(select 1 from public.world_teaching_packs where adventure_id<>ad) then raise exception 'foreign data visible';end if;
  end loop;
 end $$;
@@ -91,5 +91,5 @@ begin
 end $$;
 reset role;
 do $$ begin if exists(select 1 from public.island_study_receipts where answer is not null) then raise exception 'raw answers retained';end if;end $$;
-select '4 variants; 16 phase paths, packs, replay, failed transfer and delayed retention passed; rollback' verification;
+select '4 variants; 32 phase paths, packs, replay, failed transfer and delayed retention passed; rollback' verification;
 rollback;
