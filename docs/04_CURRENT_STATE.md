@@ -19,3 +19,5 @@ Cards de alvo com autônimo, bandeira decorativa e região na escolha, resumo e 
 
 ## Incremento 10.1 — fundação cliente
 Preferência icon-first aprovada. Registro com 12 IDs/pré-requisitos do blueprint, somente fase 1 tem conteúdo executável. Mapa interativo com detalhes de fase, ícones e estados; validador de checkpoint aceita sequência por fase; prática usa registro inicial de conteúdo. CI/browser pendentes. Banco real ainda restrito à fase 1; nenhuma migração ou desbloqueio servidor implementado neste incremento. 9.1 CI 47568083123 aprovado; deploy/recuperação real continuam pendentes. Próximo: terminar 10.1 com persistência versionada, histórico de tentativas, critérios servidor e testes SQL/E2E.
+
+Verificação do incremento cliente 10.1: commit 726b07a9ac4e1d6ef4667218748cb0151e1358da, CI 47568846213 concluído com sucesso, 34/34 testes, build aprovado, npm audit --omit=dev sem vulnerabilidades reportadas. O teste estrutural antigo foi ajustado para verificar o registro canônico e a disponibilidade. Deploy e E2E não verificados; persistência multi-fase e desbloqueio servidor permanecem pendentes.

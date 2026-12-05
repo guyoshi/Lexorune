@@ -61,5 +61,5 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | UX-015 | Cartões de alvo com autônimo, bandeira e região | implementado no código; CI/E2E pendentes | 9.1 |
 | UX-016 | Confirmação e recuperação/redefinição visual de senha | implementado no código; CI, redirect e E2E pendentes | 9.1 |
 
-| UX-017 | Navegação icon-first e cartões de fase interativos acessíveis | implementado no código; CI/browser pendentes | 10.1 |
-| PED-016 | Motor multi-fase e desbloqueio validado no servidor | parcial: registro e validador genérico; histórico/RPC/migração pendentes | 10.1 |
+| UX-017 | Navegação icon-first e cartões de fase interativos acessíveis | CI aprovado; browser pendente | 10.1 |
+| PED-016 | Motor multi-fase e desbloqueio validado no servidor | parcial: registro e validador genérico testados; histórico/RPC/migração pendentes | 10.1 |
