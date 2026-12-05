@@ -1,4 +1,7 @@
 # Changelog
+## 0.0.6-dev — simplificação do perfil
+- Língua materna sugerida pelo país de origem, sem pergunta obrigatória; correção opcional nas configurações, rascunhos preservados.
+
 ## 0.0.6-dev — seleção inicial de idioma
 - Idioma da interface/explicações explicitamente selecionado após nome; atualização imediata, preservação de rascunhos e resumo claro do idioma-alvo.
 

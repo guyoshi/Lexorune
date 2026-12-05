@@ -1,5 +1,5 @@
 export const languages = [
- ['pt-BR','Português (Brasil)'],['pt-PT','Português (Portugal)'],['en-GB','Inglês (Reino Unido)'],['en-US','Inglês (Estados Unidos)'],['es-ES','Espanhol (Espanha)'],['es-MX','Espanhol (México)'],['fr','Francês'],['it','Italiano'],['de','Alemão'],['ja','Japonês'],['zh','Mandarim'],['ko','Coreano'],['ar','Árabe'],['ru','Russo'],['other','Outro']
+ ['pt-BR','Português (Brasil)'],['pt-PT','Português (Portugal)'],['en-GB','Inglês (Reino Unido)'],['en-US','Inglês (Estados Unidos)'],['es-ES','Espanhol (Espanha)'],['es-MX','Espanhol (México)'],['es','Espanhol'],['en','Inglês'],['fr','Francês'],['it','Italiano'],['de','Alemão'],['ja','Japonês'],['zh','Mandarim'],['ko','Coreano'],['ar','Árabe'],['ru','Russo'],['other','Outro']
 ] as const;
 export const supportedInstruction=languages.filter(x=>x[0]==='pt-BR'||x[0]==='en-GB');
 export const goals=[['travel','Viajar'],['work','Trabalhar'],['everyday','Conversar no dia a dia'],['study','Estudar'],['culture','Conhecer outras culturas'],['other','Outro']] as const;
@@ -8,7 +8,7 @@ export const targets=[['en-GB','Inglês britânico'],['en-US','Inglês americano
 export type Profile={user_id:string;interface_locale:'pt-BR'|'en-GB';display_name:string;origin_country:string;residence_country:string;native_language:string;known_languages:string[];preferred_ai:'chatgpt'|'claude'|'other';theme:'auto'|'light'|'dark';sound_enabled:boolean;onboarding_complete:boolean};
 export type AdventureInput={target_language:string;target_locale:string;instruction_locale:string;goal:string;goal_detail:string;self_reported_level:string;daily_minutes:15|30};
 export type Adventure=AdventureInput&{id:string;user_id:string;created_at:string};
-export function defaultProfile(user_id:string):Profile{return {user_id,interface_locale:'pt-BR',display_name:'',origin_country:'',residence_country:'',native_language:'pt-BR',known_languages:[],preferred_ai:'chatgpt',theme:'auto',sound_enabled:true,onboarding_complete:false};}
+export function defaultProfile(user_id:string):Profile{return {user_id,interface_locale:'pt-BR',display_name:'',origin_country:'',residence_country:'',native_language:'other',known_languages:[],preferred_ai:'chatgpt',theme:'auto',sound_enabled:true,onboarding_complete:false};}
 export function defaultAdventure():AdventureInput{return {target_language:'',target_locale:'',instruction_locale:'',goal:'',goal_detail:'',self_reported_level:'',daily_minutes:15};}
 export function langLabel(code:string){return languages.find(x=>x[0]===code)?.[1]??code;}
 export function targetLabel(code:string){return targets.find(x=>x[0]===code)?.[1]??code;}
@@ -25,12 +25,19 @@ export function readDraft<T>(key:string,fallback:T):T{try{const raw=sessionStora
 export function saveDraft(key:string,value:unknown){try{sessionStorage.setItem(key,JSON.stringify(value));}catch{/* storage unavailable */}}
 export function clearDraft(key:string){try{sessionStorage.removeItem(key);}catch{/* storage unavailable */}}
 
+// Conservative suggestion, not a statement of the learner's actual first language.
+// Ambiguous or unsupported countries stay unknown; never infer from residence or UI.
+const countryLanguage:Record<string,string>={BR:"pt-BR",PT:"pt-PT",GB:"en-GB",US:"en-US",ES:"es-ES",MX:"es-MX",AR:"es",CL:"es",CO:"es",PE:"es",UY:"es",EC:"es",VE:"es",CR:"es",PA:"es",CU:"es",DO:"es",HN:"es",SV:"es",NI:"es",AU:"en",NZ:"en",FR:"fr",IT:"it",DE:"de",AT:"de",JP:"ja",KR:"ko",RU:"ru",CN:"zh",SA:"ar",EG:"ar",JO:"ar"};
+export function suggestNativeLanguage(originCode:string):string{return countryLanguage[originCode]??"other";}
 export type ProfileDraft={profile:Profile;step:number;version?:number;localeChosen?:boolean};
-// Older drafts have no language-confirmation step. Retain every answer and return to it.
 export function upgradeProfileDraft(draft:ProfileDraft,initial:Profile):ProfileDraft{
  const profile={...initial,...draft.profile,user_id:initial.user_id};
  profile.interface_locale=profile.interface_locale==='en-GB'?'en-GB':'pt-BR';
- const step=Math.max(0,Math.min(5,Math.trunc(Number(draft.step)||0)));
- const localeChosen=draft.version===2?draft.localeChosen===true:initial.onboarding_complete;
- return {profile,version:2,localeChosen,step:!localeChosen&&step>0?1:draft.version===2?step:step>0?1:0};
+ const previous=Math.max(0,Math.min(draft.version===3?4:5,Math.trunc(Number(draft.step)||0)));
+ const localeChosen=draft.version===2||draft.version===3?draft.localeChosen===true:initial.onboarding_complete;
+ if(!initial.onboarding_complete&&draft.version!==3&&!(draft.version===2&&previous>=4)){
+  profile.native_language=suggestNativeLanguage(profile.origin_country);
+ }
+ const mapped=draft.version===3?previous:draft.version===2?previous>=3?Math.max(3,previous-1):previous:previous>0?1:0;
+ return {profile,version:3,localeChosen,step:!localeChosen&&mapped>0?1:mapped};
 }

@@ -4,3 +4,5 @@ CI etapa 7 aprovado run 47553658757. Etapa 8 fundação: src/lib/review.ts e src
 Atualização: aprovação visual recebida: Terras de Rune + paisagens/cultura da Odisseia Encantada + mapas/diários de Crônicas de Lexorune. Gate cumprido; próxima implementação da etapa 9 deve seguir essa direção. Ajuste de países implementado nesta correção, ainda validar CI/browser. Valores antigos não apagados, escolha nova salva código ISO. CI final etapa 8 aprovado 47554335594.
 
 Novo ajuste: idioma da interface e explicações é passo 2 de 6 do perfil, com confirmação explícita, troca imediata e migração de rascunho. Contas já concluídas não reiniciam cadastro. Testar CI, fluxo PT→EN e EN→PT, voltar, recarregar e salvar.
+
+Onboarding agora cinco passos; país sugere língua materna quando há mapeamento conservador, desconhecido quando ambíguo, edição nas configurações. CI anterior aprovado 47557240238; validar novo CI, drafts v2→v3 e navegador. Visual aprovado ainda pendente de implementação.

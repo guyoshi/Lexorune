@@ -214,7 +214,11 @@ const english:Record<string,string>={
   "Este idioma será usado nos menus, botões e explicações das aulas. Não é o idioma que você vai aprender. Você escolherá o idioma de estudo depois.": "This language will be used for menus, buttons and lesson explanations. It is not the language you will learn. You will choose your study language later.",
   "Idioma da interface": "Interface language",
   "Você poderá mudar essa opção nas configurações.": "You can change this in Settings.",
-  "Idioma que você vai aprender": "Language you will learn"
+  "Idioma que você vai aprender": "Language you will learn",
+  "Língua materna (sugestão pelo país)": "First language (suggested from country)",
+  "Outro idioma ou não informado": "Other language or not specified",
+  "Você pode corrigir o idioma sugerido automaticamente.": "You can correct the automatically suggested language.",
+  "Espanhol": "Spanish"
 };
 export function translate(locale:UiLocale,key:string){return locale==="en-GB"?(english[key]??key):key;}
 export function normaliseUi(value:unknown):UiLocale{return value==="en-GB"?"en-GB":"pt-BR";}

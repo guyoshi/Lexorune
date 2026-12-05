@@ -4,3 +4,5 @@ Infraestrutura publicada, auth básica confirmada pelo criador; CI etapas 3–7 
 Atualização: CI final da etapa 8 aprovado (47554335594). Etapa 9: direção artística híbrida aprovada pelo criador, UI definitiva ainda não implementada. Correção de onboarding: seleção de origem/residência ISO 3166-1, rótulos PT/EN via Intl.DisplayNames, busca opcional, valores existentes preservados. CI e deploy da correção pendentes.
 
 Onboarding ajustado: seleção explícita PT/EN imediatamente após nome, troca de idioma imediata, rascunhos antigos preservados e retornam à escolha, resumo distingue idioma estudado de interface/explicações. CI/deploy do novo ajuste pendentes.
+
+CI seleção de idioma aprovado 47557240238. Novo ajuste: remover pergunta obrigatória de língua materna, sugerir pelo país de origem, fallback outro/não informado, correção opcional em configurações, migração de rascunhos. CI/deploy novo pendente. Design definitivo ainda não implementado.

@@ -54,3 +54,4 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | UX-009 | Interface e explicações unificadas | implementado; CI aprovado; E2E pendente | 7 |
 | UX-010 | Origem e residência por seleção de países; busca opcional | implementado; CI/browser pendentes | 9 |
 | UX-011 | Escolha explícita da interface/explicações após nome | implementado; CI/browser pendentes | 9 |
+| UX-012 | Sugestão de língua materna pelo país de origem, sem etapa obrigatória | implementado; CI/browser pendentes | 9 |
