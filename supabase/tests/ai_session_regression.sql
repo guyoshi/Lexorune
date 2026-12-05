@@ -159,4 +159,22 @@ begin
 end $$;
 reset role;
 select 'AI session scope, partial/final, replay and privacy passed' as verification;
+set local role authenticated;
+do $$
+declare ad uuid:='b3000000-0000-4000-8000-000000000011'; v_correct boolean;
+begin
+ perform set_config('request.jwt.claim.sub','b3000000-0000-4000-8000-000000000001',true);
+ insert into public.study_command_attempts(adventure_id,command_id,form,choice) values(ad,'listen',1,'write') returning correct into v_correct;
+ if v_correct then raise exception 'incorrect command approved';end if;
+ insert into public.study_command_attempts(adventure_id,command_id,form,choice) values(ad,'listen',1,'listen') returning correct into v_correct;
+ if not v_correct then raise exception 'correct command rejected';end if;
+ insert into public.study_command_attempts(adventure_id,command_id,form,choice) values(ad,'listen',2,'listen');
+ if (select count(*) from public.lexorune_command_evidence(ad) where command_id='listen' and correct)<>2 then raise exception 'command evidence incomplete';end if;
+ begin update public.study_command_attempts set correct=true where adventure_id=ad;raise exception 'forged command evidence';exception when insufficient_privilege then null;end;
+ perform set_config('request.jwt.claim.sub','b3000000-0000-4000-8000-000000000002',true);
+ if exists(select 1 from public.lexorune_command_evidence(ad)) then raise exception 'foreign evidence visible';end if;
+ begin insert into public.study_command_attempts(adventure_id,command_id,form,choice) values(ad,'listen',1,'listen');raise exception 'foreign command allowed';exception when insufficient_privilege then null;end;
+end $$;
+reset role;
+select 'Session and command comprehension regression passed' verification;
 rollback;
