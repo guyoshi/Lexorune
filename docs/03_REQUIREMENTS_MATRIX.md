@@ -27,15 +27,15 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | UX-003 | Configurações gerais e por aventura | parcial (tema/som/IA/perfil/aventura) | 4 |
 | UX-004 | Minhas habilidades com revisão | aprovado | 8 |
 | UX-005 | Feedback visual/sonoro conciso e acessível | aprovado | 6 |
-| AI-001 | FLP versionado, prompts autossuficientes | aprovado | 7 |
-| AI-002 | Importação segura, sem sobrescrita antiga | aprovado | 7 |
-| AI-003 | Checkpoints e retomada | aprovado | 7 |
-| AI-004 | Personalização no onboarding e entre mundos | aprovado | 7 |
+| AI-001 | FLP versionado, prompts autossuficientes | dois tipos implementados; CI/E2E pendentes | 7 |
+| AI-002 | Importação segura, sem sobrescrita antiga | RPC SQL testada; E2E pendente | 7 |
+| AI-003 | Checkpoints e retomada | parcial conversa, SQL testado | 7 |
+| AI-004 | Personalização no onboarding e entre mundos | pack fase 3 restrito; integração/gate pendentes | 7 |
 | AI-005 | Conversação voz externa, dúvida e avaliação | aprovado | 7 |
 | DATA-001 | Aventuras independentes, auth/RLS | implementado; RLS SQL testado, E2E pendente | 4 |
 | DATA-002 | Estatísticas internas e privacidade | aprovado | 13 |
 | TECH-001 | PWA + Cloudflare + Supabase isolado | deploy/auth básico confirmado; PWA pendente | 3 |
-| TECH-002 | TTS navegador com fallback e testes | implementado; CI/browser pendentes | 6 |
+| TECH-002 | TTS navegador com fallback e testes | implementado; CI aprovado, browser pendente | 6 |
 | TECH-003 | ICS e prompt de lembrete GPT | aprovado | 12 |
 | TECH-004 | Google OAuth e Web Push | proposto | 12 |
 | TECH-005 | IA/avaliação fonética integrada futura | planejado | 15 |
@@ -48,6 +48,7 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | TECH-006 | Scaffold, auth opcional, manifest, CI | build e testes iniciais aprovados; runtime parcial | 3 |
 | DATA-003 | Administração separada, autorização servidor e troca segura de senha | planejado | 13 |
 | UX-007 | Três alternativas de UI e aprovação antes de design definitivo | aprovado | 9 |
-| PED-015 | Motor de prática inicial com modalidades e checkpoint | implementado; RLS SQL testado, CI/browser pendentes | 6 |
-| UX-008 | Interface PT/EN e expansão FR/IT/DE | inicial implementado; CI/browser pendentes | 6 |
+| PED-015 | Motor de prática inicial com modalidades e checkpoint | implementado; RLS SQL testado, CI aprovado, browser pendente | 6 |
+| UX-008 | Interface PT/EN e expansão FR/IT/DE | inicial implementado; CI aprovado, browser pendente | 6 |
 | DOC-002 | Pesquisa e fontes antes de cada etapa | aprovado | contínuo |
+| UX-009 | Interface e explicações unificadas | implementado; CI/E2E pendentes | 7 |

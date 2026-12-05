@@ -5,3 +5,5 @@ Inglês: TH, bad/bed, beach/bitch, ritmo, auxiliares; espanhol: D aproximante, R
 Perfis iniciais no blueprint: en-GB/en-US/es-ES/es-MX; foco em variantes naturais e inteligibilidade. Instruções PT/EN/ES independentes, contraste com idiomas conhecidos apenas oportuno. Exemplos de referência não são traduções pedagógicas completas de cada combinação; revisar variantes e criar glossário/instruções completos na etapa 6/10. Japonês e demais línguas não disponíveis nesta versão.
 
 Escopo inicial da interface pt-BR/en-GB, separado de idioma de instrução PT/EN/ES e alvo EN/ES. Próximas interfaces FR/IT/DE; próximos alvos FR/IT/DE/JA/ZH/AR. TTS exige voz do idioma, prioriza variante exata e informa alternativa; sem voz apropriada usa leitura e registra modalidade real.
+
+ADR-0006: interface = explicações, PT/EN inicial; esta regra substitui a dimensão de instrução independente. Inglês estudado com interface inglesa usa pistas semânticas simples; não usar traduções idênticas.

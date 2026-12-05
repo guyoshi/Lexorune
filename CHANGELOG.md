@@ -1,4 +1,8 @@
 # Changelog
+## 0.0.5-dev — 2026-12-05
+- Idioma da interface unificado às explicações, etapa extra removida.
+- FLP v1: conversa e pack restrito, RPCs privadas, schemas e importação; testes SQL aprovados. CI e navegador pendentes.
+
 ## 0.0.4-dev — 2026-12-05
 - Motor inicial de cumprimentos EN/ES, feedback, TTS, checkpoint RLS, UI PT/EN.
 - Pesquisa por etapa e escopo de expansão registrados; CI etapa 5 aprovado. Novo CI/browser pendentes.

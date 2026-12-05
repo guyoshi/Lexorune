@@ -13,3 +13,5 @@ Aprovação posterior: aproveitar concorrentes apenas se mantiver caminho princi
 Aprovação visual: na etapa 9 apresentar três alternativas coerentes com a visão, mobile/desktop, home, mapa, fase, NPCs, recompensas e mochila. Aguardar aprovação; UI anterior é provisória.
 
 Escopo revisado pelo criador: interface PT/EN, alvos EN/ES; expansão de interface FR/IT/DE e aprendizagem FR/IT/DE/JA/ZH/AR. Outros idiomas anteriores não fazem parte da expansão prioritária. Pesquisa fundamentada antes de toda etapa.
+
+Atualização aprovada: interface e explicações são o mesmo idioma; escolha única no perfil. O alvo e as línguas conhecidas permanecem separados. Decisão anterior de idioma de instrução independente está superada.

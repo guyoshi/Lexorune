@@ -6,3 +6,5 @@ Critério de usabilidade: criança de 8–9 anos consegue entender a tarefa e os
 Gate etapa 9: propor três direções visuais completas antes de implementar, com home, mapa, exercícios, NPCs, recompensa e mochila em mobile/desktop. Explicar vantagens, acessibilidade e desempenho; criador escolhe ou combina. Nenhuma paleta/arte definitiva sem aprovação.
 
 Etapa 6 apenas UI funcional provisória; interface PT/EN selecionável. Aprovação de três propostas na etapa 9 permanece obrigatória.
+
+Interface e explicações possuem uma configuração única; sem pergunta redundante por aventura. Missão externa em três ações, instruções técnicas opcionais.

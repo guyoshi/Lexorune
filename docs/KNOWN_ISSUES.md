@@ -5,3 +5,5 @@
 - Área administrativa não implementada; separar contas e permissões de servidor, nenhuma senha fraca.
 - Interface pt-BR, inglês/espanhol como alvos; ampliar idiomas, preferências e tradução posteriormente.
 - Marca/domínio, licenças de legado, fontes/voz e IA externa ainda precisam validação.
+
+FLP: somente conversa de cumprimentos e pack contextual fase 3; sem aulas personalizadas executáveis, gate entre mundos, outros relatórios, nomes de arquivos, integração revisão, rate limits dedicados e E2E real. Locale global unificado; rascunhos antigos do wizard de aventura reiniciam em novo namespace.

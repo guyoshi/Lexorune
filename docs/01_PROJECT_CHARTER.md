@@ -21,3 +21,5 @@ Objetivo: ser o sistema principal e completo de aprendizagem, do primeiro contat
 16. Design definitivo da etapa 9 exige apresentação de três alternativas e aprovação explícita do criador antes de implementar; é permitido combinar elementos.
 
 17. Pesquisa prévia em cada etapa, com fontes e limitações registradas. Escopo inicial: ensinar EN/ES, interface PT/EN; futuras interfaces FR/IT/DE, alvos FR/IT/DE/JA/ZH/AR. Instrução continua separada.
+
+18. Por decisão expressa do criador, idioma da interface é o idioma das explicações. Uma configuração global, língua materna e idiomas conhecidos separados do alvo; esta regra substitui a separação de instrução/interface dos itens 9/17.

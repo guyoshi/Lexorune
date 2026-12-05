@@ -4,3 +4,5 @@ Leia docs/00_START_HERE.md, 01_PROJECT_CHARTER.md, 03_REQUIREMENTS_MATRIX.md, 04
 Gate visual obrigatório: antes de implementar o design definitivo na etapa 9, apresentar três alternativas completas alinhadas à visão e obter aprovação explícita do criador. Até lá manter UI provisória funcional.
 
 Antes de cada etapa, pesquise referências pedagógicas e técnicas relevantes e atualizadas, registre fontes/limites e verifique decisões. Escopo inicial EN/ES como alvos e PT/EN como interface; não exibir idiomas futuros como cursos disponíveis.
+
+Interface e explicações usam o mesmo locale global do perfil (PT/EN inicialmente); não reintroduzir escolha separada. ADR-0006 supersede decisões anteriores.
