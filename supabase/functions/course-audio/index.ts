@@ -7,8 +7,9 @@ function config(){
  let voices:Record<string,string>={};try{const v=JSON.parse(Deno.env.get("FISH_AUDIO_VOICES_JSON")??"{}");if(v&&typeof v==="object"&&!Array.isArray(v))voices=Object.fromEntries(audioLocales.filter(l=>typeof v[l]==="string"&&/^[a-zA-Z0-9_-]{1,128}$/.test(v[l])).map(l=>[l,v[l]]));}catch{}
  const model=Deno.env.get("FISH_AUDIO_MODEL")??"";
  const modelValid=["s3-pro","s2.1-pro","s2-pro","drama-3"].includes(model);
+ const pricePerMillion=model==="drama-3"?50:15; // conservative list-price estimate; never depend on promotions
  const maxBytes=Number(Deno.env.get("FISH_AUDIO_MAX_TOTAL_BYTES")??"0");
- return {voices,model,modelValid,maxBytes,budgetValid:Number.isSafeInteger(maxBytes)&&maxBytes>0&&maxBytes<=10000000,keyPresent:!!Deno.env.get("FISH_AUDIO_API_KEY"),enabled:Deno.env.get("FISH_AUDIO_GENERATION_ENABLED")==="true",approved:Deno.env.get("FISH_AUDIO_APPROVED_CATALOG")??""};
+ return {voices,model,modelValid,pricePerMillion,maxBytes,budgetValid:Number.isSafeInteger(maxBytes)&&maxBytes>0&&maxBytes<=10000000,keyPresent:!!Deno.env.get("FISH_AUDIO_API_KEY"),enabled:Deno.env.get("FISH_AUDIO_GENERATION_ENABLED")==="true",approved:Deno.env.get("FISH_AUDIO_APPROVED_CATALOG")??""};
 }
 function adminClient(){
  let secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??"";
@@ -37,7 +38,7 @@ Deno.serve(async req=>{
   if(body.action==="plan"){
    const ledger=await admin.from("audio_generation_ledger").select("asset_key,state,bytes").limit(10000);if(ledger.error)return reply({error:"ledger"},503);
    const map=new Map(ledger.data.map(row=>[row.asset_key,row.state]));
-   return reply({admin:true,enabled,keyConfigured:c.keyPresent,model:c.model,voices:audioLocales.map(l=>({locale:l,configured:!!c.voices[l]})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:cat.rows.map(r=>({...r,state:map.get(r.key)??"missing"}))});
+   return reply({admin:true,enabled,keyConfigured:c.keyPresent,model:c.model,pricePerMillion:c.modelValid?c.pricePerMillion:null,voices:audioLocales.map(l=>({locale:l,configured:!!c.voices[l]})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:cat.rows.map(r=>({...r,state:map.get(r.key)??"missing"}))});
   }
   if(body.action!=="generate"||typeof body.key!=="string"||body.confirm!==true)return reply({error:"action"},400);
   if(!enabled)return reply({error:"generation_disabled"},409);

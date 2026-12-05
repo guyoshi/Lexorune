@@ -13,3 +13,14 @@ export function dailyPlan(route:DailyPhase[],approvals:DueApproval[],minutes:5|1
  const next=[...route].sort((a,b)=>a.order-b.order).find(p=>p.state==="available")??[...route].reverse().find(p=>p.state==="approved");
  return {minutes,review:due[0]?.phase_id??null,learn:minutes===5&&due.length?null:next?.id??null,apply:minutes!==5&&!!next};
 }
+
+export type StageRunSummary={mode:string;completed_at:string|null;passed:boolean|null};
+export function stageNextAction(runs:StageRunSummary[],approved:boolean,due:boolean):"practice"|"transfer"|"retention"|"review"{
+ if(approved)return due?"retention":"review";
+ if(runs.some(r=>r.mode==="practice"&&r.completed_at))return "transfer";
+ return "practice";
+}
+export function completionNextAction(mode:string,passed:boolean|null,approved:boolean):"transfer"|"reinforce"|"map"{
+ if(mode==="practice")return approved?"map":"transfer";
+ return passed?"map":"reinforce";
+}
