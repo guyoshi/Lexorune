@@ -89,3 +89,6 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | PED-024 | Núcleo autoral por língua, overlays regionais, preferência de voz e alternativas legítimas | aprovado; base compartilhada e projeções locale existem; gerador/overrides e fallback de voz explícito pendentes | 10.3–10.5 |
 | PED-025 | Cultura plural verificada integrada aos mundos existentes e objetivos úteis | aprovado, planejado | 10.3–15 |
 | AI-011 | MCP autenticado como transporte preferencial de pack/sessão; sincronização, status, fallback JSON | aprovado, especificado; endpoint, OAuth, publicação e teste real pendentes | 10.5a/b |
+
+| PED-026 | Fases 5–8 núcleo EN/ES e overlays regionais, avaliação e retenção | integração SQL/CI verificada, browser e revisão humana pendentes | 10.3 |
+| AI-012 | Transporte independente de fornecedor; MCP piloto sem custos novos, voz ida/volta e IA interna futura | decisão ADR-0014, especificação, implementação e teste reais pendentes | 10.5/15 |
