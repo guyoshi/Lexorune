@@ -26,3 +26,5 @@ Dois mapas: (1) mapa principal ilustrado com todos os mundos do currículo ativo
 ADR-0010: preservar bifurcações locais, caminhos equivalentes/obrigatórios, reforços e opcionais com convergência definida pelo currículo. Não liberar fases por animação nem revelar ramos futuros indiscriminadamente. Perguntas filhas opcionais em intervalos de sessões.
 
 ADR-0011: mapa principal da jornada inicial mostra 15 mundos A0–B2, seis avançados ficam no catálogo futuro. Mapa local revela apenas a janela de fases imediatas, com caminhos de pré-requisitos; mapa não concede autorização.
+
+Proposta do criador: companheiro recorrente como voz principal das aulas, balões, retrato, áudio opcional, narrativa simples e surpresas com valor pedagógico. Nome/arte pendentes; ver COMPANION_PROPOSAL.md. Não prejudicar acessibilidade ou progressão.

@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {slotIds,parseSlots,parseContextDraft,contextPrompt} from "../src/lib/world-pack-draft.ts";
+const req={id:"draft-id",adventure_id:"private-adventure-id",world_id:"island",curriculum_version:"0.1.0",target_locale:"en-GB",template_version:1};
+const slots=Object.fromEntries(slotIds.map(id=>[id,"travel"]));
+const response={request_id:req.id,world_id:req.world_id,curriculum_version:req.curriculum_version,target_locale:req.target_locale,template_version:1,slots};
+test("context draft covers every island phase in official blueprint",()=>{const j=JSON.parse(readFileSync(new URL("../curriculum/v1/island.blueprint.json",import.meta.url),"utf8"));assert.deepEqual(slotIds,j.phases.map(x=>x.id));assert.deepEqual(parseContextDraft(JSON.stringify(response),req),slots)});
+test("draft rejects missing, additional or arbitrary slots",()=>{const {["island.greet"]:_,...rest}=slots;assert.throws(()=>parseSlots(rest));assert.throws(()=>parseSlots({...slots,extra:"travel"}));assert.throws(()=>parseSlots({...slots,"island.greet":"private information"}))});
+test("draft rejects stale or mismatched identity and exposes no adventure id to AI",()=>{assert.throws(()=>parseContextDraft(JSON.stringify({...response,target_locale:"en-US"}),req));assert.throws(()=>parseContextDraft(JSON.stringify({...response,request_id:"other"}),req));assert.throws(()=>parseContextDraft(JSON.stringify({...response,approved:true}),req));assert.ok(!contextPrompt(req,"private goal","pt-BR").includes("private"));});

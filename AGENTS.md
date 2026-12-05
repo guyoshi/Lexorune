@@ -18,3 +18,5 @@ ADR-0009: seguir docs/decisions/0009-progressive-maps-and-learning-memory.md. Ma
 ADR-0010: ler docs/decisions/0010-session-exchange-and-follow-up-questions.md. Pack pré-mundo e intercâmbio por sessão completa; memória em árvore, toda personalização pedagógica; rotas alternativas explicitamente validadas.
 
 ADR-0011: priorizar A0–B2 EN/ES, B1 autonomia/B2 fluência funcional, C1/C2 e expansão posteriores. Ler docs/pedagogy/CORE_FLUENCY.md; núcleo obrigatório de alta frequência, gramática e conversação não substituível por personalização. Etapa 16 valida primeira jornada antes de maestria.
+
+Proposta narrativa em docs/game/COMPANION_PROPOSAL.md: preparar camada de apresentação do companheiro recorrente nas aulas, nome/arte provisórios até aprovação; eventos pedagógicos e opcionais, não introduzir minigames sem autorização.

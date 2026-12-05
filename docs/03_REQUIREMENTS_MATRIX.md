@@ -76,3 +76,6 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | AI-009 | Árvores de subperguntas pedagógicas e intercâmbio FLP por sessão completa | planejado, ADR-0010 | 10.5 |
 
 | PED-019 | Fluência funcional A0–B2, núcleo lexical/gramatical obrigatório e observação em conversa | planejado, ADR-0011 | 10/15/16 |
+
+| AI-010 | Rascunho dos 12 contextos da Ilha, prévia e importação | migração e SQL verificados; UI/CI pendentes; não é pack de ensino | 10.1 |
+| UX-019 | Companheiro recorrente, fala didática e narrativa pedagógica simples | proposta, nome/arte pendentes | 10.2–11 |

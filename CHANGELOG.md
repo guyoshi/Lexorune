@@ -65,3 +65,6 @@ Verificação do mapa progressivo: commit 75b55ba28d85c5722b032be3ded838b0481b19
 
 ## 0.0.7-dev — gates de progressão
 - Pré-requisitos de mundo, grupos alternativos e autorização de pack por variante/versão; testes SQL com rollback aprovados. Não abre novo conteúdo; importação e aprovação reais pendentes.
+
+## 10.1 — rascunho de contexto da Ilha
+Migração 20261205213221 aplicada (commit ce62c863454611e1a369724b0077ff8606f4d06f). Pedidos e rascunhos próprios, 12 slots de contexto fechados, versão/variante vinculadas. Testes SQL sintéticos com rollback: aceitação completa, rejeição de falta/valor arbitrário/duplicata/conta alheia/variante desatualizada, isolamento e ausência de aprovação automática, todos passaram. UI preparar Ilha com prévia e confirmação, preservar FLP antigo. NÃO é pack de ensino completo: nenhum slot de frases/exercícios autorado, nenhum escritor de aprovação, não libera novas fases. Próximo: completar contrato de conteúdo e importação autorizada, avaliação independente e retenção, retirar exceção greet para novos usuários sem perda de progresso; E2E e concorrência pendentes. Não avançar para 10.2 sem gate real; apenas uma fase jogável. Supabase docs RLS e securing API consultadas; changelog não verificado. Nome/arte do companheiro e narrativa ainda proposta. CI desta alteração pendente.
