@@ -1,4 +1,7 @@
 # Changelog
+## 0.0.7-dev — incremento 9.1
+- Cartões English/Español com bandeiras e regiões; tela inicial e resumo consistentes.
+- Fluxo de confirmação, recuperação e redefinição de senha PT/EN; testes unitários acrescentados. CI/deploy/E2E pendentes.
 ## 0.0.7-dev — 2026-12-05
 - Identidade Terras de Rune híbrida: mapa, arte original SVG, navegação, guia, tema e telas responsivas.
 - Corrige prioridade de idioma explícito no acesso; edição durante criação de aventura; testes de locale/mapa.

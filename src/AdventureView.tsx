@@ -1,9 +1,9 @@
 import type {Adventure,Profile} from "./lib/onboarding";
-import {targetLabel,langLabel} from "./lib/onboarding";
+import {TargetDisplay} from "./TargetDisplay";
+import {langLabel} from "./lib/onboarding";
 import {useUi} from "./lib/i18n";
 import {IslandArt,GuidePortrait} from "./WorldArt";
 export const islandPhases=["Cumprimentar e despedir-se","Agradecer e pedir licença","Dizer e perguntar o nome","Pedir repetição e dizer que não entendeu","Dizer como está","Identificar algo","Dizer o que tem e perguntar","Expressar necessidade e vontade","Perguntar onde fica algo","Pedir ajuda","Ler uma história curta","Encontro com o Guardião do Porto"] as const;
-const flag:Record<string,string>={"en-GB":"🇬🇧","en-US":"🇺🇸","es-ES":"🇪🇸","es-MX":"🇲🇽"};
 type NavProps={current:"home"|"map";onHome:()=>void;onMap:()=>void;onBag:()=>void;onSettings:()=>void};
 function Nav({current,onHome,onMap,onBag,onSettings}:NavProps){
  const {t}=useUi();
@@ -17,10 +17,10 @@ function Progress({progress,total,progressError}:{progress:number|null;total:num
 export function AdventureHome({profile,adventure,adventures,progress,total,progressError,onContinue,onMap,onBag,onSettings,onSelect,onNew,onLogout}:Shared&{profile:Profile;adventures:Adventure[];onSelect:(id:string)=>void;onNew:()=>void;onMap:()=>void;onLogout:()=>void}){
  const {t}=useUi();
  return <div className="adventure-dashboard"><Nav current="home" onHome={()=>{}} onMap={onMap} onBag={onBag} onSettings={onSettings}/><div className="dashboard-body">
- <div className="welcome-line"><div><span className="eyebrow">{t("Sua jornada")}</span><h2 id="heading">{t("Olá")}, {profile.display_name}!</h2></div><div className="language-chip"><span aria-hidden="true">{flag[adventure.target_locale]}</span> {t(targetLabel(adventure.target_locale))}</div></div>
+ <div className="welcome-line"><div><span className="eyebrow">{t("Sua jornada")}</span><h2 id="heading">{t("Olá")}, {profile.display_name}!</h2></div><div className="language-chip"><TargetDisplay code={adventure.target_locale}/></div></div>
  <div className="home-grid"><section className="world-card"><div className="world-visual"><IslandArt variant={adventure.target_locale}/><span className="world-tag">{t("Prólogo")} · A0</span></div><div className="world-info"><span className="eyebrow">{t("Caminho principal")}</span><h3>{t("Ilha das Primeiras Palavras")}</h3><p>{t("Fase 1 · Cumprimentos")}</p><Progress progress={progress} total={total} progressError={progressError}/><button onClick={onContinue}>{t("Continuar aventura")} <span aria-hidden="true">→</span></button><button className="secondary" onClick={onMap}>{t("Explorar mapa")}</button></div></section>
  <div className="dashboard-aside"><section className="guide-card"><GuidePortrait/><div><strong>{t("Guardião do Porto")}</strong><p>{t("A primeira ilha espera por você.")}</p></div></section><section className="side-card"><span className="eyebrow">{t("Estudo diário")}</span><h3>{adventure.daily_minutes} min</h3><p>{t(langLabel(profile.interface_locale))}</p><button className="secondary" onClick={onBag}>{t("Minha mochila")}</button></section>
- <section className="side-card"><h3>{t("Sua aventura atual")}</h3>{adventures.filter(a=>a.id!==adventure.id).map(a=><button key={a.id} className="secondary" onClick={()=>onSelect(a.id)}>{flag[a.target_locale]} {t("Trocar para")} {t(targetLabel(a.target_locale))}</button>)}{adventures.length<2&&<button className="secondary" onClick={onNew}>{t("Nova aventura")}</button>}<button className="text-button" onClick={onLogout}>{t("Sair")}</button></section></div></div></div></div>;
+ <section className="side-card"><h3>{t("Sua aventura atual")}</h3>{adventures.filter(a=>a.id!==adventure.id).map(a=><button key={a.id} className="secondary" onClick={()=>onSelect(a.id)}>{t("Trocar para")} <TargetDisplay code={a.target_locale}/></button>)}{adventures.length<2&&<button className="secondary" onClick={onNew}>{t("Nova aventura")}</button>}<button className="text-button" onClick={onLogout}>{t("Sair")}</button></section></div></div></div></div>;
 }
 export function AdventureMap({adventure,progress,total,progressError,onContinue,onHome,onBag,onSettings}:Shared&{onHome:()=>void}){
  const {t}=useUi();

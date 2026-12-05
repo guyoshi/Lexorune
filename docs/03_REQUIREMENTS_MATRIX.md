@@ -57,3 +57,6 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | UX-012 | Sugestão de língua materna pelo país de origem, sem etapa obrigatória | implementado; CI aprovado, browser pendente | 9 |
 | UX-013 | Identidade Terras de Rune híbrida e navegação responsiva | implementado; browser pendente | 9 |
 | UX-014 | Idioma explícito no login e edição durante criação de aventura | implementado; CI aprovado, browser pendente | 9 |
+
+| UX-015 | Cartões de alvo com autônimo, bandeira e região | implementado no código; CI/E2E pendentes | 9.1 |
+| UX-016 | Confirmação e recuperação/redefinição visual de senha | implementado no código; CI, redirect e E2E pendentes | 9.1 |

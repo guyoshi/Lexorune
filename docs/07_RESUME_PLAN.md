@@ -42,3 +42,6 @@ Interface FR/IT/DE; novos alvos FR/IT/DE/JA/ZH/AR. Aprovar ordem de expansão an
 Investigar eficácia, experiência, custos e privacidade; validar preços e planos Explorador/Aventureiro, limites e conversão antes de cobrar. Integração nativa de IA apenas com autorização de custos e arquitetura segura; manter caminho gratuito essencial, sem bloqueios artificiais ou publicidade intrusiva. Nenhuma compra obrigatória ou alegação de certificação. Parar para aprovação comercial.
 ## Ponto de parada
 Ao concluir 9.1, registrar evidências e status por requisito; não começar 10.1 automaticamente. Nas novas conversas, ler este plano atualizado pelo handoff antes de agir; se já concluído, usar última próxima unidade verificada. Este plano detalha o roadmap existente, não altera sua numeração original.
+
+### Registro incremental 9.1
+Implementação de cartões de alvo e telas de confirmação/recuperação/redefinição adicionada após o ponto de referência acima. CI novo e testes reais ainda não confirmados; manter 9.1 como unidade atual. Ver handoff e pesquisa 9.1. Não refazer código já implementado.

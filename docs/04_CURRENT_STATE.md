@@ -13,3 +13,6 @@ Etapa 9: aprovação visual híbrida recebida, SVG original, logo, mapa/guia/rec
 9.1 em docs/07_RESUME_PLAN.md: concluir visual auth, bandeiras + English/Español, validar deploy, locale/onboarding, mobile/desktop. Depois parar. Etapa 10 começa com 10.1 motor multi-fase; 10.2–10.5 completam a ilha. Demais etapas 11–15 detalhadas no mesmo plano.
 ## Pendências transversais
 Privacidade histórica (prioridade imediata), lockfile, PWA, aviso senha vazada, admin seguro, revisão linguística e E2E, marca/licenças, segurança/quotas e validação pedagógica. Nenhuma senha provisória fraca; não armazenar credenciais. Não tocar outros projetos.
+
+## Incremento 9.1 — implementação em verificação
+Cards de alvo com autônimo, bandeira decorativa e região na escolha, resumo e home; login/registro/confirmar conta/solicitar link/redefinir senha, mensagens PT/EN e testes unitários acrescentados. CI novo, deploy, fluxo de e-mail real, refresh de recuperação e E2E mobile/desktop ainda não confirmados. Referência anterior permanece evidência do CI anterior, não desta alteração. Não iniciar 10.1 até fechar ou aceitar bloqueios de 9.1.

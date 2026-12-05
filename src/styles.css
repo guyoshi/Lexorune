@@ -10,3 +10,5 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 @media(max-width:849px){.auth-shell .brand{order:0}.auth-shell .locale-select{order:1}.auth-shell .panel{order:2}.auth-shell .auth-art{order:3}.auth-shell footer{order:4}.map-trail .trail-future{display:none}.map-visual .map-start{width:48px;height:48px}.auth-art .island-art{max-height:180px}.auth-art h2{font-size:1.35rem}}
+
+.target-display{display:inline-flex;align-items:center;gap:12px;text-align:left;max-width:100%;vertical-align:middle}.target-flag{font-size:1.75rem;line-height:1;flex-shrink:0}.target-text{display:flex;flex-direction:column;gap:3px;min-width:0}.target-text strong{font-size:1rem;line-height:1.25}.target-text small{color:inherit;opacity:.85;font-size:.78rem;line-height:1.3}.target-choice{min-height:74px;text-align:left}.language-chip .target-flag{font-size:1.4rem}.auth-state{display:grid;gap:10px}.auth-state p{margin:0 0 8px}.auth-state .text-button{margin-top:0}

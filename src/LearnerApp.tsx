@@ -2,6 +2,7 @@ import {useEffect,useState} from "react";
 import type {ReactNode} from "react";
 import {supabase} from "./lib/supabase";
 import {Practice} from "./Practice";
+import {TargetDisplay} from "./TargetDisplay";
 import {CountrySelect} from "./CountrySelect";
 import {AdventureHome,AdventureMap} from "./AdventureView";
 import {validSnapshot,steps} from "./lib/practice";
@@ -12,7 +13,7 @@ import {Mission} from "./Mission";
 import {projectInstructions} from "./lib/flp";
 import {useUi,normaliseUi} from "./lib/i18n";
 import type {UiLocale} from "./lib/i18n";
-import {languages,goals,levels,targets,defaultProfile,defaultAdventure,langLabel,targetLabel,chooseTarget,validAdventure,validProfile,readDraft,saveDraft,clearDraft,upgradeProfileDraft,suggestNativeLanguage} from "./lib/onboarding";
+import {languages,goals,levels,targets,defaultProfile,defaultAdventure,langLabel,chooseTarget,validAdventure,validProfile,readDraft,saveDraft,clearDraft,upgradeProfileDraft,suggestNativeLanguage} from "./lib/onboarding";
 import type {Profile,Adventure,AdventureInput,ProfileDraft} from "./lib/onboarding";
 type Pair=readonly [string,string];
 function Choices({items,value,onChange}:{items:readonly Pair[];value:string;onChange:(value:string)=>void}){
@@ -57,11 +58,11 @@ function AdventureWizard({userId,profile,existing,initial,onSave,onCancel}:{user
  const titles=[t("Qual idioma quer aprender?"),t("Por que quer aprender?"),t("O que você já sabe?"),t("Quanto tempo por dia?"),t("Sua aventura está pronta")];
  async function next(){if(!can)return;if(step<4){setDraft({input:a,step:step+1});return;}setBusy(true);setNotice('');try{await onSave(a);clearDraft(key);}catch{setNotice(t("Não conseguimos salvar a aventura. Confira sua conexão e tente novamente."));}finally{setBusy(false);}}
  return <><Wizard step={step} total={5} title={titles[step]} canNext={can} busy={busy} lastLabel={initial?t("Salvar alterações"):t("Criar aventura")} onNext={next} onBack={()=>setDraft({input:a,step:step-1})} notice={notice}>
- {step===0&&<><Choices items={available} value={a.target_locale} onChange={v=>setDraft({input:chooseTarget(a,v),step})}/><p className="hint">{t("Mais idiomas chegarão depois. Inglês e espanhol são os primeiros.")}</p></>}
+ {step===0&&<><div className="choices" role="group" aria-label={t("Qual idioma quer aprender?")}>{available.map(([v])=><button type="button" className={"choice target-choice "+(v===a.target_locale?"selected":"")} aria-pressed={v===a.target_locale} key={v} onClick={()=>setDraft({input:chooseTarget(a,v),step})}><TargetDisplay code={v}/></button>)}</div><p className="hint">{t("Mais idiomas chegarão depois. Inglês e espanhol são os primeiros.")}</p></>}
  {step===1&&<><Choices items={goals} value={a.goal} onChange={v=>set({goal:v})}/><label htmlFor="goal-detail">{t("Algo específico? (opcional)")}</label><textarea id="goal-detail" maxLength={240} placeholder={t("Ex.: trabalhar em um hotel")} value={a.goal_detail} onChange={e=>set({goal_detail:e.target.value})}/></>}
  {step===2&&(initial?<><p>{t(levels.find(x=>x[0]===a.self_reported_level)?.[1]??'')}</p><p className="hint">{t("Seu nível será ajustado pelas avaliações, não por este formulário.")}</p></>:<><Choices items={levels} value={a.self_reported_level} onChange={v=>set({self_reported_level:v})}/><p className="hint">{t("Esta resposta não desbloqueia fases automaticamente.")}</p></>)}
  {step===3&&<><Choices items={[['15',t("15 minutos")],['30',t("30 minutos")]]} value={String(a.daily_minutes)} onChange={v=>set({daily_minutes:v==='30'?30:15})}/><p className="hint">{t("Quando tiver pouco tempo, haverá a missão de 5 minutos.")}</p></>}
- {step===4&&<dl className="summary"><dt>{t("Idioma que você vai aprender")}</dt><dd>{t(targetLabel(a.target_locale))}</dd><dt>{t("Interface e explicações")}</dt><dd>{t(langLabel(a.instruction_locale))}</dd><dt>{t("Objetivo")}</dt><dd>{t(goals.find(x=>x[0]===a.goal)?.[1]??'')}{a.goal_detail&&' · '+a.goal_detail}</dd><dt>{t("Estudo diário")}</dt><dd>{a.daily_minutes} min</dd></dl>}
+ {step===4&&<dl className="summary"><dt>{t("Idioma que você vai aprender")}</dt><dd><TargetDisplay code={a.target_locale}/></dd><dt>{t("Interface e explicações")}</dt><dd>{t(langLabel(a.instruction_locale))}</dd><dt>{t("Objetivo")}</dt><dd>{t(goals.find(x=>x[0]===a.goal)?.[1]??'')}{a.goal_detail&&' · '+a.goal_detail}</dd><dt>{t("Estudo diário")}</dt><dd>{a.daily_minutes} min</dd></dl>}
  </Wizard>{onCancel&&<button className="secondary" disabled={busy} onClick={()=>{clearDraft(key);onCancel();}}>{t("Cancelar")}</button>}</>;
 }
 export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{userId:string;onLogout:()=>Promise<void>;requestedLocale:UiLocale|null;onLocaleApplied:()=>void}){
