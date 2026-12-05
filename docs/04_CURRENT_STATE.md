@@ -24,3 +24,5 @@ Verificação do incremento cliente 10.1: commit 726b07a9ac4e1d6ef4667218748cb01
 
 ## Atualização de planejamento ADR-0008
 Auditoria: 21 mundos, 64 macrocompetências, só 12 fases da Ilha detalhadas. Não há evidência de suficiência CEFR. World pack inicial obrigatório planejado, perfil próprio sem memória externa, diagnóstico automático e etapa 16 final. FLP v1 no runtime permanece restrito; não implementar ou alegar teste concluído nesta atualização documental. 10.1 servidor continua próxima unidade.
+
+ADR-0009: mapa de dois níveis, caminhos progressivos e memória conversacional planejados. Grade atual ainda não substituída; código e DB inalterados.

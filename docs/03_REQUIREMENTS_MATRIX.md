@@ -69,3 +69,6 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | PED-017 | Diagnóstico adaptativo e nível automático por habilidade | planejado | 10.1/10.5 |
 | PED-018 | Auditoria CEFR, missões por fase e volume flexível | planejado | 10/15 |
 | QA-001 | Simulação integral, avaliação separada, ajuste e regressão | planejado | 16 |
+
+| UX-018 | Dois mapas com caminhos e revelação progressiva; substituir grade | planejado, aprovado pelo criador | 9/10.1 |
+| AI-008 | Memória conversacional opcional e compilação em conteúdo pedagógico por nível | planejado | 10.5 |

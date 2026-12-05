@@ -16,3 +16,7 @@ Verificação do incremento cliente 10.1: commit 726b07a9ac4e1d6ef4667218748cb01
 
 ## Atualização de escopo (ADR-0008, documentação)
 Criador solicitou avaliar número de fases, acrescentar laboratório final de IA (etapa 16) e personalização pré-mundo desde Ilha. Especificações em pedagogy/LEARNING_LAB.md, technical/WORLD_PACK_SPEC.md. Decisão conservadora: sem integração/exportação de memória GPT; perfil próprio opcional. Apenas documentação, runtime e DB inalterados. Retomar 10.1 servidor (pendente), prever contrato/versionamento/gate de pack, diagnóstico por habilidade e missões; antes de liberar 10.2 implementar pack completo inicial. Preservar 9.1 E2E e demais gates. Não refazer código cliente testado.
+
+## ADR-0009 (documentação)
+10.1: modelo world/phase/mission, revelação distinta de disponibilidade, progressão servidor; 9/10.1: substituir grade por dois mapas; 10.5: perguntas e compilação pedagógica em packs; 13: privacidade; 16: testar rotas, retomada, perguntas ignoradas, revogação, personalização e patches sem perda de progresso. Sem custos autorizados; documentação apenas.
+Ver decisions/0009-progressive-maps-and-learning-memory.md. A grade atual ainda existe; novo design e memória ainda não implementados. Próxima unidade permanece 10.1 servidor.
