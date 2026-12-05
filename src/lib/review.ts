@@ -18,7 +18,8 @@ export function queue(cursor:number,rows:ReviewRow[],now:Date,mode:ReviewMode,mi
  // Existing overdue and incorrect items first, then new items; no duplicate cards per short session.
  const priority=(x:ReviewKey)=>{const r=map.get(key(x));return !r?2:r.last_result==="incorrect"?0:1;};
  due.sort((a,b)=>priority(a)-priority(b)||(Date.parse(map.get(key(a))?.due_at??"")||0)-(Date.parse(map.get(key(b))?.due_at??"")||0));
- return due.slice(0,mode==="emergency"?3:mode==="return"?4:minutes===30?12:8);
+ const selected=mode==="emergency"&&due.length===0?all:due;
+ return selected.slice(0,mode==="emergency"?3:mode==="return"?4:minutes===30?12:8);
 }
 export function returning(rows:ReviewRow[],now:Date){return rows.length>0&&now.getTime()-Math.max(...rows.map(r=>Date.parse(r.reviewed_at)))>=30*day;}
 export function restoreCard(value:unknown):Card{
