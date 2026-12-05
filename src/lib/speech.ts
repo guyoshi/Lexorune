@@ -7,3 +7,35 @@ export function findVoice(voices:SpeechSynthesisVoice[],locale:string):VoiceChoi
  return same?{voice:same,exact:false}:undefined;
 }
 export function stopSpeech(){if(typeof window!=="undefined"&&"speechSynthesis" in window)window.speechSynthesis.cancel();}
+
+export type AudioState="idle"|"playing"|"played"|"fallback";
+// Keep the utterance alive and ignore late callbacks after cancel, timeout or navigation.
+export function createSpeechPlayer(timeoutMs=12000){
+ let active:{utterance:SpeechSynthesisUtterance;engine:SpeechSynthesis;timer:ReturnType<typeof setTimeout>}|null=null;
+ function stop(){
+  const previous=active;active=null;
+  if(previous){clearTimeout(previous.timer);previous.utterance.onend=null;previous.utterance.onerror=null;try{previous.engine.cancel();}catch{}}
+ }
+ function play(text:string,locale:string,notify:(state:AudioState)=>void){
+  stop();
+  if(typeof window==="undefined"||!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){notify("fallback");return;}
+  try{
+   const engine=window.speechSynthesis,selected=findVoice(engine.getVoices(),locale);
+   if(!selected?.exact){notify("fallback");return;}
+   engine.cancel();
+   if(engine.paused)engine.resume();
+   const utterance=new SpeechSynthesisUtterance(text);
+   utterance.voice=selected.voice;utterance.lang=selected.voice.lang;utterance.rate=.85;
+   const finish=(state:"played"|"fallback")=>{
+    if(active?.utterance!==utterance)return;
+    const previous=active;active=null;clearTimeout(previous.timer);utterance.onend=null;utterance.onerror=null;
+    if(state==="fallback"){try{engine.cancel();}catch{}}
+    notify(state);
+   };
+   active={utterance,engine,timer:setTimeout(()=>finish("fallback"),timeoutMs)};
+   utterance.onend=()=>finish("played");utterance.onerror=()=>finish("fallback");
+   notify("playing");engine.speak(utterance);
+  }catch{stop();notify("fallback");}
+ }
+ return {play,stop};
+}
