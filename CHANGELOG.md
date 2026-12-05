@@ -1,4 +1,8 @@
 # Changelog
+## 0.0.4-dev — 2026-12-05
+- Motor inicial de cumprimentos EN/ES, feedback, TTS, checkpoint RLS, UI PT/EN.
+- Pesquisa por etapa e escopo de expansão registrados; CI etapa 5 aprovado. Novo CI/browser pendentes.
+
 ## 0.0.2-dev — 2026-12-05
 - Supabase exclusivo com duas migrações reais e RLS SQL testado (rollback).
 - Cloudflare e autenticação básica confirmados pelo criador; CI da fundação aprovado.

@@ -5,10 +5,10 @@ export const supportedInstruction=languages.slice(0,6);
 export const goals=[['travel','Viajar'],['work','Trabalhar'],['everyday','Conversar no dia a dia'],['study','Estudar'],['culture','Conhecer outras culturas'],['other','Outro']] as const;
 export const levels=[['beginner','Estou começando do zero'],['some','Sei algumas palavras e frases'],['intermediate','Já consigo conversar um pouco'],['advanced','Já me comunico com facilidade'],['unsure','Não sei ainda']] as const;
 export const targets=[['en-GB','Inglês britânico'],['en-US','Inglês americano'],['es-ES','Espanhol da Espanha'],['es-MX','Espanhol do México']] as const;
-export type Profile={user_id:string;display_name:string;origin_country:string;residence_country:string;native_language:string;known_languages:string[];preferred_ai:'chatgpt'|'claude'|'other';theme:'auto'|'light'|'dark';sound_enabled:boolean;onboarding_complete:boolean};
+export type Profile={user_id:string;interface_locale:'pt-BR'|'en-GB';display_name:string;origin_country:string;residence_country:string;native_language:string;known_languages:string[];preferred_ai:'chatgpt'|'claude'|'other';theme:'auto'|'light'|'dark';sound_enabled:boolean;onboarding_complete:boolean};
 export type AdventureInput={target_language:string;target_locale:string;instruction_locale:string;goal:string;goal_detail:string;self_reported_level:string;daily_minutes:15|30};
 export type Adventure=AdventureInput&{id:string;user_id:string;created_at:string};
-export function defaultProfile(user_id:string):Profile{return {user_id,display_name:'',origin_country:'',residence_country:'',native_language:'pt-BR',known_languages:[],preferred_ai:'chatgpt',theme:'auto',sound_enabled:true,onboarding_complete:false};}
+export function defaultProfile(user_id:string):Profile{return {user_id,interface_locale:'pt-BR',display_name:'',origin_country:'',residence_country:'',native_language:'pt-BR',known_languages:[],preferred_ai:'chatgpt',theme:'auto',sound_enabled:true,onboarding_complete:false};}
 export function defaultAdventure():AdventureInput{return {target_language:'',target_locale:'',instruction_locale:'',goal:'',goal_detail:'',self_reported_level:'',daily_minutes:15};}
 export function langLabel(code:string){return languages.find(x=>x[0]===code)?.[1]??code;}
 export function targetLabel(code:string){return targets.find(x=>x[0]===code)?.[1]??code;}

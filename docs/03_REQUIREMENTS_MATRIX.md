@@ -6,7 +6,7 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | PED-002 | FSRS + recuperação ativa multimodal | aprovado | 8 |
 | PED-003 | Sinônimos progressivos | aprovado | 8 |
 | PED-004 | Fonética, pares mínimos e variantes | aprovado | 10 |
-| PED-005 | Currículo universal A0–C2 com grafo | mapa e blueprint implementados; revisão/CI pendentes | 5 |
+| PED-005 | Currículo universal A0–C2 com grafo | mapa e blueprint implementados; CI aprovado, revisão linguística pendente | 5 |
 | PED-006 | Quatro habilidades e quatro eixos de Nation | aprovado | 5 |
 | PED-007 | Histórias graduadas, diálogos, leitura/escuta extensiva, escrita aberta | aprovado | 10 |
 | PED-008 | Escritas próprias e romanização decrescente | aprovado | 15 |
@@ -35,7 +35,7 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | DATA-001 | Aventuras independentes, auth/RLS | implementado; RLS SQL testado, E2E pendente | 4 |
 | DATA-002 | Estatísticas internas e privacidade | aprovado | 13 |
 | TECH-001 | PWA + Cloudflare + Supabase isolado | deploy/auth básico confirmado; PWA pendente | 3 |
-| TECH-002 | TTS navegador com fallback e testes | aprovado | 6 |
+| TECH-002 | TTS navegador com fallback e testes | implementado; CI/browser pendentes | 6 |
 | TECH-003 | ICS e prompt de lembrete GPT | aprovado | 12 |
 | TECH-004 | Google OAuth e Web Push | proposto | 12 |
 | TECH-005 | IA/avaliação fonética integrada futura | planejado | 15 |
@@ -48,3 +48,6 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | TECH-006 | Scaffold, auth opcional, manifest, CI | build e testes iniciais aprovados; runtime parcial | 3 |
 | DATA-003 | Administração separada, autorização servidor e troca segura de senha | planejado | 13 |
 | UX-007 | Três alternativas de UI e aprovação antes de design definitivo | aprovado | 9 |
+| PED-015 | Motor de prática inicial com modalidades e checkpoint | implementado; RLS SQL testado, CI/browser pendentes | 6 |
+| UX-008 | Interface PT/EN e expansão FR/IT/DE | inicial implementado; CI/browser pendentes | 6 |
+| DOC-002 | Pesquisa e fontes antes de cada etapa | aprovado | contínuo |

@@ -11,3 +11,5 @@ Negócio aprovado em conceito: gratuito + assinatura paga, futuro plano IA; valo
 Aprovação posterior: aproveitar concorrentes apenas se mantiver caminho principal único e claro. Histórias/livros graduados para testar leitura. UX compreensível por criança de 8–9 anos; piloto adulto e avaliação de privacidade antes de oferecer a menores. JSON temporário; interface Copiar missão / Conversar / Importar resultado. Reutilizar legado só quando mais eficaz que nova solução.
 
 Aprovação visual: na etapa 9 apresentar três alternativas coerentes com a visão, mobile/desktop, home, mapa, fase, NPCs, recompensas e mochila. Aguardar aprovação; UI anterior é provisória.
+
+Escopo revisado pelo criador: interface PT/EN, alvos EN/ES; expansão de interface FR/IT/DE e aprendizagem FR/IT/DE/JA/ZH/AR. Outros idiomas anteriores não fazem parte da expansão prioritária. Pesquisa fundamentada antes de toda etapa.

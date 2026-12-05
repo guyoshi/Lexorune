@@ -19,3 +19,5 @@ Objetivo: ser o sistema principal e completo de aprendizagem, do primeiro contat
 15. Caminho principal único, claro e guiado; opcionais secundários sem distração. Interface compreensível por criança de 8–9 anos, sem assumir que menores são público do piloto. JSON é solução temporária até integração nativa, ocultar jargão e orientar em três ações claras.
 
 16. Design definitivo da etapa 9 exige apresentação de três alternativas e aprovação explícita do criador antes de implementar; é permitido combinar elementos.
+
+17. Pesquisa prévia em cada etapa, com fontes e limitações registradas. Escopo inicial: ensinar EN/ES, interface PT/EN; futuras interfaces FR/IT/DE, alvos FR/IT/DE/JA/ZH/AR. Instrução continua separada.
