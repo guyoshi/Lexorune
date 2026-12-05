@@ -1,3 +1,11 @@
+export function parseCopiedJson(raw:string):unknown{
+ const text=raw.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,"").replace(/\s*\x60\x60\x60$/,"");
+ try{return JSON.parse(text);}catch{
+  // Markdown clipboard escapes underscores; preserve valid JSON escapes, including literal backslashes.
+  const repaired=text.replace(/\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}|_)/g,m=>m==="\\_"?"_":m);
+  try{return JSON.parse(repaired);}catch{throw Error("json syntax");}
+ }
+}
 export type RouteState="preparing"|"locked"|"available"|"approved";
 export type RoutePhase={id:string;order:number;groups:string[][];state:RouteState};
 export type PackOption={id:string;order:number;phrases:string[]};
@@ -35,7 +43,7 @@ export function parsePackOptions(value:unknown):PackOption[]{
 export function parseTeachingSlots(value:unknown,options:PackOption[]):TeachingSlots{
  if(!object(value)||!exact(value,options.map(o=>o.id)))throw Error("incomplete pack");
  const output:TeachingSlots=Object.create(null);
- for(const o of options){const s=value[o.id];if(!object(s)||!exact(s,["context","phrase"])||typeof s.context!=="string"||!contexts.some(x=>x===s.context)||typeof s.phrase!=="string"||!o.phrases.includes(s.phrase))throw Error("invalid teaching slot");output[o.id]={context:s.context,phrase:s.phrase};}
+ for(const o of options){const s=value[o.id];if(!object(s)||!exact(s,["context","phrase"])||typeof s.context!=="string"||!contexts.some(x=>x===s.context)||typeof s.phrase!=="string"||!o.phrases.includes(s.phrase))throw Error("invalid teaching slot:"+o.id);output[o.id]={context:s.context,phrase:s.phrase};}
  return output;
 }
 export type TeachingRequest={id:string;target_locale:string;curriculum_version:string;world_id:string};
@@ -55,12 +63,12 @@ export function packPrompt(req:TeachingRequest,options:PackOption[],goal:string,
  en?"FIRST MISSION: prepare personalisation for the Island of First Words, the introductory world. Do not start teaching or chatting yet. Select exactly one context and one approved phrase per listed phase, prioritising my goal and useful everyday language. The application already contains the curriculum; this pack selects context, not an entire generated course.":"PRIMEIRA MISSÃO: preparar a personalização da Ilha das Primeiras Palavras, o mundo introdutório. Ainda não inicie aulas ou conversação. Escolha exatamente um contexto e uma frase aprovada por fase, priorizando meu objetivo e linguagem útil. O aplicativo já contém o currículo; este pack seleciona contextos, não gera o curso inteiro.",
  en?"Allowed context codes: community (social encounters), travel (travel), work (work), study (study), daily_life (everyday life), culture (culture). Keep codes and approved phrases exactly as written.":"Códigos de contexto permitidos: community (encontros sociais), travel (viagens), work (trabalho), study (estudo), daily_life (vida cotidiana), culture (cultura). Preserve códigos e frases aprovadas exatamente como escritos.",
  JSON.stringify(options.map(o=>({phase_id:o.id,objective:objectives[o.id]?.[idx]??o.id,allowed_phrases:o.phrases})),null,2),
- en?"Return only one complete valid JSON object, using the template below. Preserve request_id, world_id, target_locale, curriculum_version, pack_version and every phase key exactly. Change only context and phrase using the allowed choices. Do not invent lessons, add fields, assess mastery, ask questions or include explanations. I will copy your JSON back into Lexorune to preview and confirm.":"Responda apenas com um objeto JSON válido e completo, usando o modelo abaixo. Preserve request_id, world_id, target_locale, curriculum_version, pack_version e todas as chaves de fases exatamente. Altere apenas context e phrase conforme as opções autorizadas. Não invente aulas, acrescente campos, avalie domínio, faça perguntas ou inclua explicações. Vou copiar seu JSON de volta ao Lexorune para visualizar e confirmar.",
+ en?"Return one complete valid JSON object in a single fenced JSON code block (triple backticks with json), using the template below. Never Markdown-escape underscores inside JSON. Preserve request_id, world_id, target_locale, curriculum_version, pack_version and every phase key exactly. Change only context and phrase using the allowed choices. Do not invent lessons, add fields, assess mastery, ask questions or include explanations. I will copy your JSON back into Lexorune to preview and confirm.":"Responda com um objeto JSON válido e completo em um único bloco de código JSON (três crases com json), usando o modelo abaixo. Nunca coloque barras de escape de Markdown antes dos underscores dentro do JSON. Preserve request_id, world_id, target_locale, curriculum_version, pack_version e todas as chaves de fases exatamente. Altere apenas context e phrase conforme as opções autorizadas. Não invente aulas, acrescente campos, avalie domínio, faça perguntas ou inclua explicações. Vou copiar seu JSON de volta ao Lexorune para visualizar e confirmar.",
  JSON.stringify(template,null,2)].join("\n\n");
 }
 export function parseTeachingResponse(raw:string,req:TeachingRequest,options:PackOption[]):TeachingSlots{
  if(new TextEncoder().encode(raw).length>20000)throw Error("size");
- const v:unknown=JSON.parse(raw.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,"").replace(/\s*\x60\x60\x60$/,""));
+ const v=parseCopiedJson(raw);
  if(!object(v)||!exact(v,["request_id","world_id","target_locale","curriculum_version","pack_version","slots"])||v.request_id!==req.id||v.world_id!==req.world_id||v.target_locale!==req.target_locale||v.curriculum_version!==req.curriculum_version||v.pack_version!==2)throw Error("identity");
  return parseTeachingSlots(v.slots,options);
 }

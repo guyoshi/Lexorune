@@ -13,3 +13,17 @@ test("regional overlays retain accepted equivalents and initial commands",()=>{c
 test("book and Guardian use distinct passages and written evidence, not phrase-repetition gates",()=>{for(const id of ["island.book","island.boss"]){const p=earlyPhases.find(x=>x.id===id);const all=["practice","transfer","retention"].map(mode=>studyActivities(p,mode));assert.ok(all.every(a=>a.every(x=>x.kind==="recall")));assert.equal(new Set(all.map(a=>a.find(x=>x.passage).passage.en)).size,3);assert.ok(all.every(a=>a.some(x=>x.skill==="reading")));assert.notEqual(target(all[0][id==="island.book"?0:1].chunk,"en-GB"),target(all[1][id==="island.book"?0:1].chunk,"en-GB"));}});
 
 test("first mission is self-contained, identifies learner context and returns exact existing envelope",()=>{const opts=parsePackOptions(manifest.routes["en-GB"]);const req={id:"synthetic",world_id:"island",target_locale:"en-GB",curriculum_version:"0.1.0"};const p=packPrompt(req,opts,"travel","pt-BR","beginner");for(const term of ["Lexorune","Rune","Ilha das Primeiras Palavras","inglês britânico","começando do zero","viajar","PRIMEIRA MISSÃO","não inicie","JSON"])assert.ok(p.toLowerCase().includes(term.toLowerCase()),term);const template=JSON.parse(p.slice(p.lastIndexOf("\n\n")+2));assert.equal(Object.keys(parseTeachingResponse(JSON.stringify(template),req,opts)).length,12);assert.ok(!p.includes("adventure_id"));assert.ok(!packPrompt(req,opts,"secret","pt-BR","private").includes("private"));const en=packPrompt(req,opts,"travel","en-GB","beginner");assert.ok(en.includes("British English")&&en.includes("Island of First Words")&&en.includes("starting from scratch"));});
+
+test("copied Markdown underscore escapes repaired without relaxing pack validation",()=>{
+ const opts=parsePackOptions(manifest.routes["es-ES"]),req={id:"synthetic",world_id:"island",target_locale:"es-ES",curriculum_version:"0.1.0"};
+ const slots=Object.fromEntries(opts.map(o=>[o.id,{context:"daily_life",phrase:o.phrases[0]}]));
+ const payload={request_id:req.id,world_id:req.world_id,target_locale:req.target_locale,curriculum_version:req.curriculum_version,pack_version:2,slots};
+ const raw=JSON.stringify(payload).replaceAll("_","\\_");
+ assert.equal(Object.keys(parseTeachingResponse(raw,req,opts)).length,12);
+ const fence=String.fromCharCode(96).repeat(3);
+ assert.equal(Object.keys(parseTeachingResponse(fence+"json\n"+raw+"\n"+fence,req,opts)).length,12);
+ assert.throws(()=>parseTeachingResponse(raw.replace("synthetic","stale"),req,opts),/identity/);
+ assert.throws(()=>parseTeachingResponse(raw.replace("¡Hola!","invalid phrase"),req,opts),/invalid teaching slot:island.greet/);
+ assert.throws(()=>parseTeachingResponse(raw.replace("daily\\_life","daily\\\\_life"),req,opts),/invalid teaching slot/);
+ assert.throws(()=>parseTeachingResponse(raw.slice(0,-2),req,opts),/json syntax/);
+});
