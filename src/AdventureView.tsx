@@ -2,7 +2,8 @@ import type {Adventure,Profile} from "./lib/onboarding";
 import {TargetDisplay} from "./TargetDisplay";
 import {langLabel} from "./lib/onboarding";
 import {useUi} from "./lib/i18n";
-import {IslandArt,GuidePortrait} from "./WorldArt";
+import {IslandArt} from "./WorldArt";
+import {RuneCompanion} from "./RuneCompanion";
 import {useEffect,useState} from "react";
 import {supabase} from "./lib/supabase";
 import {firstJourney,localWindow,parsePhaseAccess,canOpenPractice} from "./lib/journey-map";
@@ -25,7 +26,7 @@ export function AdventureHome({profile,adventure,adventures,progress,total,progr
  return <div className="adventure-dashboard"><Nav current="home" onHome={()=>{}} onMap={onMap} onBag={onBag} onSettings={onSettings}/><div className="dashboard-body">
  <div className="welcome-line"><div><span className="eyebrow">{t("Sua jornada")}</span><h2 id="heading">{t("Olá")}, {profile.display_name}!</h2></div><div className="language-chip"><TargetDisplay code={adventure.target_locale}/></div></div>
  <div className="home-grid"><section className="world-card"><div className="world-visual"><IslandArt variant={adventure.target_locale}/><span className="world-tag">{t("Prólogo")} · A0</span></div><div className="world-info"><span className="eyebrow">{t("Caminho principal")}</span><h3>{t("Ilha das Primeiras Palavras")}</h3><p>{t("Fase 1 · Cumprimentos")}</p><Progress progress={progress} total={total} progressError={progressError}/><button onClick={onContinue}>{t("Continuar aventura")} <RuneIcon name="play"/></button><button className="secondary icon-action" onClick={onMap}><RuneIcon name="map"/>{t("Mapa")}</button><button className="secondary icon-action" onClick={onPrepare}><RuneIcon name="book"/>{t("Preparar personalização")}</button></div></section>
- <div className="dashboard-aside"><section className="guide-card"><GuidePortrait/><div><strong>{t("Guardião do Porto")}</strong><p>{t("A primeira ilha espera por você.")}</p></div></section><section className="side-card"><span className="eyebrow">{t("Estudo diário")}</span><h3>{adventure.daily_minutes} min</h3><p>{t(langLabel(profile.interface_locale))}</p><button className="secondary icon-action" onClick={onBag}><RuneIcon name="bag"/>{t("Mochila")}</button></section>
+ <div className="dashboard-aside"><section><RuneCompanion><p>{t("A primeira ilha espera por você.")}</p></RuneCompanion></section><section className="side-card"><span className="eyebrow">{t("Estudo diário")}</span><h3>{adventure.daily_minutes} min</h3><p>{t(langLabel(profile.interface_locale))}</p><button className="secondary icon-action" onClick={onBag}><RuneIcon name="bag"/>{t("Mochila")}</button></section>
  <section className="side-card"><h3>{t("Sua aventura atual")}</h3>{adventures.filter(a=>a.id!==adventure.id).map(a=><button key={a.id} className="secondary" onClick={()=>onSelect(a.id)}>{t("Trocar para")} <TargetDisplay code={a.target_locale}/></button>)}{adventures.length<2&&<button className="secondary" onClick={onNew}>{t("Nova aventura")}</button>}<button className="text-button icon-action" onClick={onLogout}><RuneIcon name="exit"/>{t("Sair")}</button></section></div></div></div></div>;
 }
 export function AdventureMap({adventure,progress,total,progressError,onContinue,onHome,onBag,onSettings}:Shared&{onHome:()=>void}){

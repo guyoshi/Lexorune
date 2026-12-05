@@ -28,3 +28,5 @@ ADR-0010: preservar bifurcações locais, caminhos equivalentes/obrigatórios, r
 ADR-0011: mapa principal da jornada inicial mostra 15 mundos A0–B2, seis avançados ficam no catálogo futuro. Mapa local revela apenas a janela de fases imediatas, com caminhos de pré-requisitos; mapa não concede autorização.
 
 Proposta do criador: companheiro recorrente como voz principal das aulas, balões, retrato, áudio opcional, narrativa simples e surpresas com valor pedagógico. Nome/arte pendentes; ver COMPANION_PROPOSAL.md. Não prejudicar acessibilidade ou progressão.
+
+Rune aprovado como companheiro didático (nome definitivo, arte posterior); componente compartilhado de diálogo e feedback com monograma temporário. Priorizar a expressão alvo, instruções mínimas, texto/áudio acessíveis. História é suporte à prática e consistência, nunca quota de estudo; sem mecânicas coercivas.

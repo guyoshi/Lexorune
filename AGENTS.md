@@ -20,3 +20,5 @@ ADR-0010: ler docs/decisions/0010-session-exchange-and-follow-up-questions.md. P
 ADR-0011: priorizar A0–B2 EN/ES, B1 autonomia/B2 fluência funcional, C1/C2 e expansão posteriores. Ler docs/pedagogy/CORE_FLUENCY.md; núcleo obrigatório de alta frequência, gramática e conversação não substituível por personalização. Etapa 16 valida primeira jornada antes de maestria.
 
 Proposta narrativa em docs/game/COMPANION_PROPOSAL.md: preparar camada de apresentação do companheiro recorrente nas aulas, nome/arte provisórios até aprovação; eventos pedagógicos e opcionais, não introduzir minigames sem autorização.
+
+Rune é nome oficial aprovado; usar componente compartilhado com monograma até arte definitiva. Aprendizagem antes de narrativa; priorizar idioma-alvo útil, apoio conciso e progressivo. Laboratório dev de 4 fases não autoriza avanço nem substitui gates de 10.1; não declarar fases 2–4 lançadas.

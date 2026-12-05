@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from "react";
-import {GuidePortrait,RuneMedal} from "./WorldArt";
+import {RuneMedal} from "./WorldArt";
+import {RuneCompanion} from "./RuneCompanion";
 import {supabase} from "./lib/supabase";
 import type {Adventure} from "./lib/onboarding";
 import {PHASE_ID,CONTENT_VERSION,emptySnapshot,validSnapshot,advance,phrase,meaning,supportLanguage,lessonText} from "./lib/practice";
@@ -66,20 +67,18 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
  const leave=()=>{stopSpeech();onExit();};
  if(loading)return <h2 id="heading" role="status">{t("Carregando prática…")}</h2>;
  if(loadFailed)return <><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button><button className="secondary" onClick={leave}>{t("Voltar")}</button></>;
- if(!step)return <><div className="completion-art"><RuneMedal/><span className="eyebrow">{t("Primeira descoberta")}</span></div><h2 id="heading">{text.finished}</h2><p>{text.finishNote}</p><p>{text.reviewNote}</p><p>{t("Respostas corretas")}: {snapshot.outcomes.filter(o=>o.result==="correct").length}/{snapshot.outcomes.filter(o=>["correct","incorrect"].includes(o.result)).length}</p><button onClick={onMission}>{t("Conversar com IA")}</button><button className="secondary" onClick={onPersonalise}>{t("Preparar personalização")}</button><button className="text-button" onClick={leave}>{t("Voltar à aventura")}</button></>;
+ if(!step)return <><div className="completion-art"><RuneMedal/><span className="eyebrow">{t("Primeira descoberta")}</span></div><h2 id="heading">{text.finished}</h2><RuneCompanion mood="encourage"><p>{text.finishNote}</p><p>{text.reviewNote}</p></RuneCompanion><p>{t("Respostas corretas")}: {snapshot.outcomes.filter(o=>o.result==="correct").length}/{snapshot.outcomes.filter(o=>["correct","incorrect"].includes(o.result)).length}</p><button onClick={onMission}>{t("Conversar com IA")}</button><button className="secondary" onClick={onPersonalise}>{t("Preparar personalização")}</button><button className="text-button" onClick={leave}>{t("Voltar à aventura")}</button></>;
  const target=phrase(step.chunk,adventure.target_locale),translation=meaning(step.chunk,locale,adventure.target_locale);
  return <div className="practice">
  <div className="progress-label"><span>{snapshot.cursor+1}/{content.steps.length}</span><progress max={content.steps.length} value={snapshot.cursor+1}/></div>
- <h2 id="heading">{step.kind==="listen"&&fallback?text.read:text[step.kind]}</h2>
- {snapshot.cursor===0&&<div className="guide-card lesson-guide"><GuidePortrait/><div><strong>{t("Guardião do Porto")}</strong><p>{t("Vamos descobrir suas primeiras expressões.")}</p></div></div>}
- {(step.kind==="discover"||step.kind==="repeat")&&<><div className="phrase" lang={adventure.target_locale}>{target}</div><p>{translation}</p><p className="hint">{step.kind==="repeat"?text.repeatNote:[text.noteHello,text.noteMorning,text.noteBye][step.chunk]}</p></>}
+ <RuneCompanion><h2 id="heading">{step.kind==="listen"&&fallback?text.read:text[step.kind]}</h2>{step.situation&&<p>{text[step.situation]}</p>}</RuneCompanion>
+ {(step.kind==="discover"||step.kind==="repeat")&&<><RuneCompanion><div className="phrase" lang={adventure.target_locale}>{target}</div><p>{translation}</p><p className="hint">{step.kind==="repeat"?text.repeatNote:[text.noteHello,text.noteMorning,text.noteBye][step.chunk]}</p></RuneCompanion></>}
  {(step.kind==="discover"||step.kind==="repeat"||step.kind==="listen")&&<><button className="secondary icon-action" disabled={speaking||busy} onClick={play}><RuneIcon name="sound"/>{speaking?t("Reproduzindo…"):t("Ouvir")}</button>{voiceLabel&&<p className="hint">{t("Voz alternativa")}: {voiceLabel}</p>}{fallback&&<p role="status" className="hint">{text.listenUnavailable}</p>}</>}
  {step.kind==="listen"&&fallback&&<p className="phrase" lang={adventure.target_locale}>{target}</p>}
- {step.situation&&<p>{text[step.situation]}</p>}
  {step.options&&(step.kind!=="listen"||audioPlayed||fallback)&&<div className="choices">{step.options.map(n=><button key={n} className={"choice "+(answer===String(n)?"selected":"")} aria-pressed={answer===String(n)} disabled={!!feedback||busy} onClick={()=>setAnswer(String(n))}>{step.kind==="listen"?meaning(n,locale,adventure.target_locale):phrase(n,adventure.target_locale)}</button>)}</div>}
  {step.kind==="listen"&&!audioPlayed&&!fallback&&<button className="text-button" onClick={()=>{stopSpeech();setFallback(true);setSpeaking(false);}}>{t("Usar alternativa em texto")}</button>}
  {step.kind==="recall"&&<input autoComplete="off" autoCapitalize="off" spellCheck={false} lang={adventure.target_locale} aria-label={text.recall} maxLength={100} disabled={!!feedback||busy} value={answer} onChange={e=>setAnswer(e.target.value)}/>}
- {feedback&&<div className={"notice feedback "+(feedback.result==="correct"?"correct":"incorrect")} role="status">{feedback.result==="correct"?text.correct:<>{text.incorrect} <strong lang={adventure.target_locale}>{target}</strong></>}</div>}
+ {feedback&&<div role="status"><RuneCompanion mood={feedback.result==="correct"?"encourage":"correct"}>{feedback.result==="correct"?text.correct:<>{text.incorrect} <strong lang={adventure.target_locale}>{target}</strong></>}</RuneCompanion></div>}
  {step.kind==="discover"?<button disabled={busy} onClick={()=>record({id:step.id,modality:"exposure",result:"observed",assisted:true})}>{t("Continuar")}</button>:step.kind==="repeat"?<><button disabled={busy} onClick={()=>record({id:step.id,modality:"speaking-self-report",result:"self-reported",assisted:true})}>{t("Já pratiquei")}</button><button className="text-button" disabled={busy} onClick={()=>record({id:step.id,modality:"speaking-self-report",result:"skipped",assisted:true})}>{t("Pular fala por agora")}</button></>:feedback?<button disabled={busy} onClick={()=>record(feedback)}>{busy?t("Salvando…"):t("Continuar")}</button>:<button disabled={busy||!answer.trim()||(step.kind==="listen"&&!audioPlayed&&!fallback)} onClick={check}>{t("Verificar")}</button>}
  {error&&<><p role="alert" className="notice">{error}</p><button className="secondary" disabled={busy} onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button></>}
  <button className="text-button icon-action" disabled={busy} onClick={leave}><RuneIcon name="exit"/>{t("Salvar e sair")}</button><small>{t("Prática inicial, não avaliação de domínio.")}</small>

@@ -78,4 +78,6 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | PED-019 | Fluência funcional A0–B2, núcleo lexical/gramatical obrigatório e observação em conversa | planejado, ADR-0011 | 10/15/16 |
 
 | AI-010 | Rascunho dos 12 contextos da Ilha, prévia e importação | migração e SQL verificados; UI e build em CI aprovados; E2E pendente; não é pack de ensino | 10.1 |
-| UX-019 | Companheiro recorrente, fala didática e narrativa pedagógica simples | proposta, nome/arte pendentes | 10.2–11 |
+| UX-019 | Companheiro recorrente, fala didática e narrativa pedagógica simples | nome aprovado, componente em código; CI/E2E e arte/eventos pendentes | 10.2–11 |
+
+| PED-020 | Quatro fases EN/ES em laboratório isolado; prática útil e apoio breve | conteúdo e lab em código, CI/E2E e integração persistente pendentes | 10.2 |
