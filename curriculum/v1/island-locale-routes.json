@@ -147,7 +147,7 @@
           "Here.",
           "There."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.help",
@@ -168,7 +168,7 @@
           "I need help.",
           "Thank you."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.book",
@@ -190,7 +190,7 @@
         "phrase_options": [
           "Hello. My name is Ana. I have a map. I need water. Where is the station?"
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.boss",
@@ -234,7 +234,7 @@
           "Can you help me?",
           "I need water."
         ],
-        "released": false
+        "released": true
       }
     ],
     "en-US": [
@@ -382,7 +382,7 @@
           "Here.",
           "There."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.help",
@@ -403,7 +403,7 @@
           "I need help.",
           "Thank you."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.book",
@@ -425,7 +425,7 @@
         "phrase_options": [
           "Hello. My name is Ana. I have a map. I need water. Where is the station?"
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.boss",
@@ -469,7 +469,7 @@
           "Can you help me?",
           "I need water."
         ],
-        "released": false
+        "released": true
       }
     ],
     "es-ES": [
@@ -617,7 +617,7 @@
           "Aquí.",
           "Allí."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.help",
@@ -638,7 +638,7 @@
           "Necesito ayuda.",
           "Gracias."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.book",
@@ -660,7 +660,7 @@
         "phrase_options": [
           "Hola. Me llamo Ana. Tengo un mapa. Necesito agua. ¿Dónde está la estación?"
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.boss",
@@ -704,7 +704,7 @@
           "¿Puedes ayudarme?",
           "Necesito agua."
         ],
-        "released": false
+        "released": true
       }
     ],
     "es-MX": [
@@ -852,7 +852,7 @@
           "Aquí.",
           "Allí."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.help",
@@ -873,7 +873,7 @@
           "Necesito ayuda.",
           "Gracias."
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.book",
@@ -895,7 +895,7 @@
         "phrase_options": [
           "Hola. Me llamo Ana. Tengo un mapa. Necesito agua. ¿Dónde está la estación?"
         ],
-        "released": false
+        "released": true
       },
       {
         "phase_id": "island.boss",
@@ -939,7 +939,7 @@
           "¿Puedes ayudarme?",
           "Necesito agua."
         ],
-        "released": false
+        "released": true
       }
     ]
   }

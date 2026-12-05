@@ -1,0 +1,1089 @@
+{
+  "version": "0.1.0",
+  "phases": [
+    {
+      "id": "island.location",
+      "title": [
+        "Localização",
+        "Location"
+      ],
+      "objective": [
+        "Perguntar onde fica algo e indicar localização.",
+        "Ask where things are and indicate location."
+      ],
+      "prereq": [
+        "island.identify",
+        "island.need"
+      ],
+      "grammar": [
+        "en.where.be",
+        "es.donde.estar",
+        "en.es.location.adverbs"
+      ],
+      "notes": [
+        [
+          "Where is…? pergunta localização. Here indica perto de você; there indica outro lugar.",
+          "Where is…? asks for a location. Here means near you; there indicates another place."
+        ],
+        [
+          "Use ¿Dónde está…? para localização. Aquí indica perto; allí/allá indica outro lugar.",
+          "Use ¿Dónde está…? for location. Aquí means near you; allí/allá indicates another place."
+        ]
+      ],
+      "chunks": [
+        [
+          "where-station",
+          "Where is the station?",
+          "¿Dónde está la estación?",
+          "Onde fica a estação?",
+          "Asking where the station is",
+          "Pergunte onde fica a estação.",
+          "Ask where the station is.",
+          [
+            "Where's the station",
+            "Where is the train station",
+            "Where's the train station"
+          ],
+          [
+            "Dónde queda la estación",
+            "Dónde está la estación de tren"
+          ],
+          [
+            "Você chega de viagem e procura a estação. Pergunte onde fica.",
+            "You arrive on a trip and need the station. Ask where it is.",
+            "Você precisa pegar um trem. Pergunte a localização da estação.",
+            "You need to catch a train. Ask where the station is."
+          ]
+        ],
+        [
+          "here",
+          "Here.",
+          "Aquí.",
+          "Aqui",
+          "Indicating a nearby place",
+          "Aponte para o lugar onde você está. Diga que é aqui.",
+          "Point to where you are. Say it is here.",
+          [
+            "It's here",
+            "It is here",
+            "Right here"
+          ],
+          [
+            "Acá",
+            "Está aquí",
+            "Está acá"
+          ],
+          [
+            "A pessoa procura a mochila que está ao seu lado. Indique que está aqui.",
+            "Someone is looking for a bag beside you. Say it is here.",
+            "O mapa está junto de você. Indique que está aqui.",
+            "The map is next to you. Indicate it is here."
+          ]
+        ],
+        [
+          "there",
+          "There.",
+          "Allí.",
+          "Ali",
+          "Indicating another place",
+          "Indique um lugar afastado de você. Diga que é ali.",
+          "Point to a place away from you. Say it is there.",
+          [
+            "Over there",
+            "It's there",
+            "It is there"
+          ],
+          [
+            "Ahí",
+            "Allá",
+            "Está allí",
+            "Está allá",
+            "Está ahí"
+          ],
+          [
+            "A estação está do outro lado da rua. Indique que é ali.",
+            "The station is across the street. Say it is there.",
+            "Aponte um objeto longe de você. Diga que está ali.",
+            "Point to an object far from you. Say it is there."
+          ]
+        ],
+        [
+          "where-water",
+          "Where is the water?",
+          "¿Dónde está el agua?",
+          "Onde está a água?",
+          "Asking where the water is",
+          "Pergunte onde está a água.",
+          "Ask where the water is.",
+          [
+            "Where's the water"
+          ],
+          [
+            "Dónde queda el agua"
+          ],
+          [
+            "Você precisa beber água e não a encontra. Pergunte onde está.",
+            "You need water and cannot find it. Ask where it is.",
+            "Você vê copos, mas não vê água. Pergunte onde está a água.",
+            "You see cups but no water. Ask where the water is."
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "island.help",
+      "title": [
+        "Pedir ajuda",
+        "Asking for help"
+      ],
+      "objective": [
+        "Pedir ajuda, comunicar um problema e agradecer.",
+        "Ask for help, communicate a problem and give thanks."
+      ],
+      "prereq": [
+        "island.repair",
+        "island.need",
+        "island.location"
+      ],
+      "grammar": [
+        "en.can.request",
+        "es.poder.infinitive",
+        "es.object.me"
+      ],
+      "notes": [
+        [
+          "Can you help me? é pedido direto e educado. I need help diz a necessidade; thank you responde à ajuda.",
+          "Can you help me? is a direct polite request. I need help expresses the need; thank you acknowledges help."
+        ],
+        [
+          "Puedes + infinitivo: puedes ayudarme. Me indica a pessoa ajudada; ¿Puede ayudarme? é formal.",
+          "Puedes + infinitive: puedes ayudarme. Me indicates the person receiving help; ¿Puede ayudarme? is formal."
+        ]
+      ],
+      "chunks": [
+        [
+          "can-help",
+          "Can you help me?",
+          "¿Puedes ayudarme?",
+          "Pode me ajudar?",
+          "Asking someone to help you",
+          "Peça ajuda diretamente a alguém.",
+          "Ask someone directly for help.",
+          [
+            "Could you help me",
+            "Can you help me please",
+            "Could you help me please"
+          ],
+          [
+            "Puede ayudarme",
+            "Me puedes ayudar",
+            "Me puede ayudar",
+            "Puedes ayudarme por favor"
+          ],
+          [
+            "Você não sabe usar a máquina de bilhetes. Peça ajuda a alguém.",
+            "You cannot use the ticket machine. Ask someone for help.",
+            "Você não encontra a entrada. Peça a uma pessoa que ajude você.",
+            "You cannot find the entrance. Ask someone to help you."
+          ]
+        ],
+        [
+          "need-help",
+          "I need help.",
+          "Necesito ayuda.",
+          "Preciso de ajuda",
+          "Stating that you need help",
+          "Diga que precisa de ajuda.",
+          "Say you need help.",
+          [
+            "I need some help"
+          ],
+          [
+            "Yo necesito ayuda"
+          ],
+          [
+            "Você não consegue resolver o problema sozinho. Diga que precisa de ajuda.",
+            "You cannot solve the problem alone. Say you need help.",
+            "Você está com dificuldade. Informe que precisa de ajuda.",
+            "You are having difficulty. Say you need help."
+          ]
+        ],
+        [
+          "lost",
+          "I'm lost.",
+          "Estoy perdido.",
+          "Estou perdido/a",
+          "Saying you are lost",
+          "Diga que está perdido/a.",
+          "Say you are lost.",
+          [
+            "I am lost"
+          ],
+          [
+            "Estoy perdida",
+            "Me he perdido",
+            "Me perdí"
+          ],
+          [
+            "Você não sabe onde está. Diga que está perdido/a.",
+            "You do not know where you are. Say you are lost.",
+            "Você não consegue achar o caminho. Diga que está perdido/a.",
+            "You cannot find your way. Say you are lost."
+          ]
+        ],
+        [
+          "help-thanks",
+          "Thank you very much.",
+          "Muchas gracias.",
+          "Muito obrigado/a",
+          "Thanking someone warmly",
+          "A pessoa ajudou. Agradeça muito.",
+          "Someone helped you. Thank them warmly.",
+          [
+            "Thanks very much",
+            "Thanks a lot",
+            "Thank you so much"
+          ],
+          [
+            "Muchísimas gracias",
+            "Mil gracias"
+          ],
+          [
+            "Uma pessoa encontra o caminho para você. Agradeça muito.",
+            "Someone finds the way for you. Thank them warmly.",
+            "Alguém acabou de resolver seu problema. Agradeça muito.",
+            "Someone has just solved your problem. Thank them warmly."
+          ]
+        ]
+      ]
+    }
+  ],
+  "special": {
+    "island.book": {
+      "practice": [
+        {
+          "id": "name",
+          "en": "Ana",
+          "es": "Ana",
+          "meaning": {
+            "pt": "Nome",
+            "en": "Name"
+          },
+          "context": {
+            "pt": "Qual é o nome?",
+            "en": "What is the name?"
+          },
+          "aliasesEn": [
+            "Ana"
+          ],
+          "aliasesEs": [
+            "Ana"
+          ],
+          "passage": {
+            "en": "Hello. My name is Ana. I have a map. I need water. Where is the station?",
+            "es": "Hola. Me llamo Ana. Tengo un mapa. Necesito agua. ¿Dónde está la estación?"
+          },
+          "question": {
+            "en": "What's the name?",
+            "es": "¿Cómo se llama?"
+          },
+          "skill": "reading"
+        },
+        {
+          "id": "item",
+          "en": "a map",
+          "es": "un mapa",
+          "meaning": {
+            "pt": "Objeto",
+            "en": "Item"
+          },
+          "context": {
+            "pt": "O que a pessoa tem?",
+            "en": "What does the person have?"
+          },
+          "aliasesEn": [
+            "a map",
+            "map"
+          ],
+          "aliasesEs": [
+            "un mapa",
+            "mapa"
+          ],
+          "passage": {
+            "en": "Hello. My name is Ana. I have a map. I need water. Where is the station?",
+            "es": "Hola. Me llamo Ana. Tengo un mapa. Necesito agua. ¿Dónde está la estación?"
+          },
+          "question": {
+            "en": "What does the person have?",
+            "es": "¿Qué tiene?"
+          },
+          "skill": "reading"
+        },
+        {
+          "id": "need",
+          "en": "water",
+          "es": "agua",
+          "meaning": {
+            "pt": "Necessidade",
+            "en": "Need"
+          },
+          "context": {
+            "pt": "Do que a pessoa precisa?",
+            "en": "What does the person need?"
+          },
+          "aliasesEn": [
+            "water",
+            "water"
+          ],
+          "aliasesEs": [
+            "agua",
+            "agua"
+          ],
+          "passage": {
+            "en": "Hello. My name is Ana. I have a map. I need water. Where is the station?",
+            "es": "Hola. Me llamo Ana. Tengo un mapa. Necesito agua. ¿Dónde está la estación?"
+          },
+          "question": {
+            "en": "What does the person need?",
+            "es": "¿Qué necesita?"
+          },
+          "skill": "reading"
+        }
+      ],
+      "transfer": [
+        {
+          "id": "name",
+          "en": "Leo",
+          "es": "Leo",
+          "meaning": {
+            "pt": "Nome",
+            "en": "Name"
+          },
+          "context": {
+            "pt": "Qual é o nome?",
+            "en": "What is the name?"
+          },
+          "aliasesEn": [
+            "Leo"
+          ],
+          "aliasesEs": [
+            "Leo"
+          ],
+          "passage": {
+            "en": "Good morning! My name is Leo. I have water. I need a map. I'm tired.",
+            "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa. Estoy cansado."
+          },
+          "question": {
+            "en": "What's the name?",
+            "es": "¿Cómo se llama?"
+          },
+          "skill": "reading"
+        },
+        {
+          "id": "item",
+          "en": "water",
+          "es": "agua",
+          "meaning": {
+            "pt": "Objeto",
+            "en": "Item"
+          },
+          "context": {
+            "pt": "O que a pessoa tem?",
+            "en": "What does the person have?"
+          },
+          "aliasesEn": [
+            "water",
+            "water"
+          ],
+          "aliasesEs": [
+            "agua",
+            "agua"
+          ],
+          "passage": {
+            "en": "Good morning! My name is Leo. I have water. I need a map. I'm tired.",
+            "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa. Estoy cansado."
+          },
+          "question": {
+            "en": "What does the person have?",
+            "es": "¿Qué tiene?"
+          },
+          "skill": "reading"
+        },
+        {
+          "id": "need",
+          "en": "a map",
+          "es": "un mapa",
+          "meaning": {
+            "pt": "Necessidade",
+            "en": "Need"
+          },
+          "context": {
+            "pt": "Do que a pessoa precisa?",
+            "en": "What does the person need?"
+          },
+          "aliasesEn": [
+            "a map",
+            "map"
+          ],
+          "aliasesEs": [
+            "un mapa",
+            "mapa"
+          ],
+          "passage": {
+            "en": "Good morning! My name is Leo. I have water. I need a map. I'm tired.",
+            "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa. Estoy cansado."
+          },
+          "question": {
+            "en": "What does the person need?",
+            "es": "¿Qué necesita?"
+          },
+          "skill": "reading"
+        }
+      ],
+      "retention": [
+        {
+          "id": "name",
+          "en": "Eva",
+          "es": "Eva",
+          "meaning": {
+            "pt": "Nome",
+            "en": "Name"
+          },
+          "context": {
+            "pt": "Qual é o nome?",
+            "en": "What is the name?"
+          },
+          "aliasesEn": [
+            "Eva"
+          ],
+          "aliasesEs": [
+            "Eva"
+          ],
+          "passage": {
+            "en": "Hello! I'm Eva. I have a ticket. I need water. I'm fine.",
+            "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua. Estoy bien."
+          },
+          "question": {
+            "en": "What's the name?",
+            "es": "¿Cómo se llama?"
+          },
+          "skill": "reading"
+        },
+        {
+          "id": "item",
+          "en": "a ticket",
+          "es": "un billete",
+          "meaning": {
+            "pt": "Objeto",
+            "en": "Item"
+          },
+          "context": {
+            "pt": "O que a pessoa tem?",
+            "en": "What does the person have?"
+          },
+          "aliasesEn": [
+            "a ticket",
+            "ticket"
+          ],
+          "aliasesEs": [
+            "un billete",
+            "billete",
+            "un boleto",
+            "boleto",
+            "billete",
+            "pasaje",
+            "un pasaje"
+          ],
+          "passage": {
+            "en": "Hello! I'm Eva. I have a ticket. I need water. I'm fine.",
+            "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua. Estoy bien."
+          },
+          "question": {
+            "en": "What does the person have?",
+            "es": "¿Qué tiene?"
+          },
+          "skill": "reading"
+        },
+        {
+          "id": "need",
+          "en": "water",
+          "es": "agua",
+          "meaning": {
+            "pt": "Necessidade",
+            "en": "Need"
+          },
+          "context": {
+            "pt": "Do que a pessoa precisa?",
+            "en": "What does the person need?"
+          },
+          "aliasesEn": [
+            "water",
+            "water"
+          ],
+          "aliasesEs": [
+            "agua",
+            "agua"
+          ],
+          "passage": {
+            "en": "Hello! I'm Eva. I have a ticket. I need water. I'm fine.",
+            "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua. Estoy bien."
+          },
+          "question": {
+            "en": "What does the person need?",
+            "es": "¿Qué necesita?"
+          },
+          "skill": "reading"
+        }
+      ]
+    },
+    "island.boss": {
+      "practice": [
+        {
+          "id": "greeting",
+          "en": "Hello!",
+          "es": "¡Hola!",
+          "meaning": {
+            "pt": "Cumprimento",
+            "en": "Greeting"
+          },
+          "context": {
+            "pt": "Cumprimente a pessoa sem mencionar horário.",
+            "en": "Greet the person without mentioning the time."
+          },
+          "aliasesEn": [
+            "Hello!",
+            "Hi"
+          ],
+          "aliasesEs": [
+            "¡Hola!"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "greeting"
+        },
+        {
+          "id": "introduce",
+          "en": "My name is Ana.",
+          "es": "Me llamo Ana.",
+          "meaning": {
+            "pt": "Apresentação",
+            "en": "Introduction"
+          },
+          "context": {
+            "pt": "Represente Ana e apresente-se.",
+            "en": "Play Ana and introduce yourself."
+          },
+          "aliasesEn": [
+            "My name is Ana.",
+            "I'm Ana",
+            "I am Ana"
+          ],
+          "aliasesEs": [
+            "Me llamo Ana.",
+            "Soy Ana",
+            "Mi nombre es Ana"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "introduction"
+        },
+        {
+          "id": "request",
+          "en": "I need water.",
+          "es": "Necesito agua.",
+          "meaning": {
+            "pt": "Necessidade",
+            "en": "Need"
+          },
+          "context": {
+            "pt": "Você precisa de água. Diga isso.",
+            "en": "You need water. Say so."
+          },
+          "aliasesEn": [
+            "I need water.",
+            "I need some water"
+          ],
+          "aliasesEs": [
+            "Necesito agua.",
+            "Yo necesito agua"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "needs"
+        },
+        {
+          "id": "location",
+          "en": "Where is the station?",
+          "es": "¿Dónde está la estación?",
+          "meaning": {
+            "pt": "Localização",
+            "en": "Location"
+          },
+          "context": {
+            "pt": "Pergunte onde fica a estação.",
+            "en": "Ask where the station is."
+          },
+          "aliasesEn": [
+            "Where is the station?",
+            "Where's the station",
+            "Where is the train station"
+          ],
+          "aliasesEs": [
+            "¿Dónde está la estación?",
+            "Dónde queda la estación"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "location"
+        },
+        {
+          "id": "repair",
+          "en": "Can you repeat that, please?",
+          "es": "¿Puedes repetirlo, por favor?",
+          "meaning": {
+            "pt": "Esclarecimento",
+            "en": "Clarification"
+          },
+          "context": {
+            "pt": "Não ouviu bem. Peça repetição educadamente.",
+            "en": "You missed what was said. Politely ask for repetition."
+          },
+          "aliasesEn": [
+            "Can you repeat that, please?",
+            "Could you repeat that please",
+            "Can you repeat please",
+            "Can you repeat it please"
+          ],
+          "aliasesEs": [
+            "¿Puedes repetirlo, por favor?",
+            "Puede repetirlo por favor",
+            "Puedes repetir por favor",
+            "Puede repetir por favor"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "repair"
+        },
+        {
+          "id": "help",
+          "en": "Can you help me?",
+          "es": "¿Puedes ayudarme?",
+          "meaning": {
+            "pt": "Ajuda",
+            "en": "Help"
+          },
+          "context": {
+            "pt": "Peça ajuda ao atendente.",
+            "en": "Ask the assistant to help you."
+          },
+          "aliasesEn": [
+            "Can you help me?",
+            "Could you help me",
+            "Can you help me please"
+          ],
+          "aliasesEs": [
+            "¿Puedes ayudarme?",
+            "Puede ayudarme",
+            "Me puedes ayudar",
+            "Me puede ayudar"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "help"
+        },
+        {
+          "id": "read",
+          "en": "a map",
+          "es": "un mapa",
+          "meaning": {
+            "pt": "Compreensão",
+            "en": "Reading"
+          },
+          "context": {
+            "pt": "Do que a pessoa do bilhete precisa?",
+            "en": "What does the person in the note need?"
+          },
+          "aliasesEn": [
+            "a map",
+            "map"
+          ],
+          "aliasesEs": [
+            "un mapa",
+            "mapa"
+          ],
+          "passage": {
+            "en": "Hello. I'm Eva. I have water. I need a map.",
+            "es": "Hola. Soy Eva. Tengo agua. Necesito un mapa."
+          },
+          "question": {
+            "en": "What does the person need?",
+            "es": "¿Qué necesita?"
+          },
+          "skill": "reading"
+        }
+      ],
+      "transfer": [
+        {
+          "id": "greeting",
+          "en": "Good morning!",
+          "es": "¡Buenos días!",
+          "meaning": {
+            "pt": "Cumprimento",
+            "en": "Greeting"
+          },
+          "context": {
+            "pt": "São 8h. Cumprimente o Guardião da manhã.",
+            "en": "It is 8 am. Greet the Guardian for the morning."
+          },
+          "aliasesEn": [
+            "Good morning!"
+          ],
+          "aliasesEs": [
+            "¡Buenos días!"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "greeting"
+        },
+        {
+          "id": "introduce",
+          "en": "My name is Leo.",
+          "es": "Me llamo Leo.",
+          "meaning": {
+            "pt": "Apresentação",
+            "en": "Introduction"
+          },
+          "context": {
+            "pt": "Represente Leo e apresente-se.",
+            "en": "Play Leo and introduce yourself."
+          },
+          "aliasesEn": [
+            "My name is Leo.",
+            "I'm Leo",
+            "I am Leo"
+          ],
+          "aliasesEs": [
+            "Me llamo Leo.",
+            "Soy Leo",
+            "Mi nombre es Leo"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "introduction"
+        },
+        {
+          "id": "request",
+          "en": "I need a map.",
+          "es": "Necesito un mapa.",
+          "meaning": {
+            "pt": "Necessidade",
+            "en": "Need"
+          },
+          "context": {
+            "pt": "Você precisa de um mapa. Diga isso.",
+            "en": "You need a map. Say so."
+          },
+          "aliasesEn": [
+            "I need a map."
+          ],
+          "aliasesEs": [
+            "Necesito un mapa.",
+            "Yo necesito un mapa"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "needs"
+        },
+        {
+          "id": "location",
+          "en": "Where is the station?",
+          "es": "¿Dónde está la estación?",
+          "meaning": {
+            "pt": "Localização",
+            "en": "Location"
+          },
+          "context": {
+            "pt": "Pergunte onde fica a estação.",
+            "en": "Ask where the station is."
+          },
+          "aliasesEn": [
+            "Where is the station?",
+            "Where's the station",
+            "Where is the train station"
+          ],
+          "aliasesEs": [
+            "¿Dónde está la estación?",
+            "Dónde queda la estación"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "location"
+        },
+        {
+          "id": "repair",
+          "en": "Can you repeat that, please?",
+          "es": "¿Puedes repetirlo, por favor?",
+          "meaning": {
+            "pt": "Esclarecimento",
+            "en": "Clarification"
+          },
+          "context": {
+            "pt": "Não ouviu bem. Peça repetição educadamente.",
+            "en": "You missed what was said. Politely ask for repetition."
+          },
+          "aliasesEn": [
+            "Can you repeat that, please?",
+            "Could you repeat that please",
+            "Can you repeat please",
+            "Can you repeat it please"
+          ],
+          "aliasesEs": [
+            "¿Puedes repetirlo, por favor?",
+            "Puede repetirlo por favor",
+            "Puedes repetir por favor",
+            "Puede repetir por favor"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "repair"
+        },
+        {
+          "id": "help",
+          "en": "Can you help me?",
+          "es": "¿Puedes ayudarme?",
+          "meaning": {
+            "pt": "Ajuda",
+            "en": "Help"
+          },
+          "context": {
+            "pt": "Peça ajuda ao atendente.",
+            "en": "Ask the assistant to help you."
+          },
+          "aliasesEn": [
+            "Can you help me?",
+            "Could you help me",
+            "Can you help me please"
+          ],
+          "aliasesEs": [
+            "¿Puedes ayudarme?",
+            "Puede ayudarme",
+            "Me puedes ayudar",
+            "Me puede ayudar"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "help"
+        },
+        {
+          "id": "read",
+          "en": "water",
+          "es": "agua",
+          "meaning": {
+            "pt": "Compreensão",
+            "en": "Reading"
+          },
+          "context": {
+            "pt": "Do que a pessoa do bilhete precisa?",
+            "en": "What does the person in the note need?"
+          },
+          "aliasesEn": [
+            "water"
+          ],
+          "aliasesEs": [
+            "agua"
+          ],
+          "passage": {
+            "en": "Good morning. I'm Ana. I have a map. I need water.",
+            "es": "Buenos días. Soy Ana. Tengo un mapa. Necesito agua."
+          },
+          "question": {
+            "en": "What does the person need?",
+            "es": "¿Qué necesita?"
+          },
+          "skill": "reading"
+        }
+      ],
+      "retention": [
+        {
+          "id": "greeting",
+          "en": "Hello!",
+          "es": "¡Hola!",
+          "meaning": {
+            "pt": "Cumprimento",
+            "en": "Greeting"
+          },
+          "context": {
+            "pt": "Cumprimente a pessoa sem mencionar horário.",
+            "en": "Greet the person without mentioning the time."
+          },
+          "aliasesEn": [
+            "Hello!",
+            "Hi"
+          ],
+          "aliasesEs": [
+            "¡Hola!"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "greeting"
+        },
+        {
+          "id": "introduce",
+          "en": "My name is Eva.",
+          "es": "Me llamo Eva.",
+          "meaning": {
+            "pt": "Apresentação",
+            "en": "Introduction"
+          },
+          "context": {
+            "pt": "Represente Eva e apresente-se.",
+            "en": "Play Eva and introduce yourself."
+          },
+          "aliasesEn": [
+            "My name is Eva.",
+            "I'm Eva",
+            "I am Eva"
+          ],
+          "aliasesEs": [
+            "Me llamo Eva.",
+            "Soy Eva",
+            "Mi nombre es Eva"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "introduction"
+        },
+        {
+          "id": "request",
+          "en": "I need water.",
+          "es": "Necesito agua.",
+          "meaning": {
+            "pt": "Necessidade",
+            "en": "Need"
+          },
+          "context": {
+            "pt": "Você precisa de água. Diga isso.",
+            "en": "You need water. Say so."
+          },
+          "aliasesEn": [
+            "I need water.",
+            "I need some water"
+          ],
+          "aliasesEs": [
+            "Necesito agua.",
+            "Yo necesito agua"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "needs"
+        },
+        {
+          "id": "location",
+          "en": "Where is the station?",
+          "es": "¿Dónde está la estación?",
+          "meaning": {
+            "pt": "Localização",
+            "en": "Location"
+          },
+          "context": {
+            "pt": "Você quer chegar de trem. Pergunte onde fica a estação.",
+            "en": "You want to take a train. Ask where the station is."
+          },
+          "aliasesEn": [
+            "Where is the station?",
+            "Where's the station",
+            "Where is the train station"
+          ],
+          "aliasesEs": [
+            "¿Dónde está la estación?",
+            "Dónde queda la estación"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "location"
+        },
+        {
+          "id": "repair",
+          "en": "I don't understand.",
+          "es": "No entiendo.",
+          "meaning": {
+            "pt": "Esclarecimento",
+            "en": "Clarification"
+          },
+          "context": {
+            "pt": "Não compreendeu o que foi dito. Diga isso.",
+            "en": "You did not understand. Say so."
+          },
+          "aliasesEn": [
+            "I don't understand.",
+            "I do not understand"
+          ],
+          "aliasesEs": [
+            "No entiendo.",
+            "No comprendo"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "repair"
+        },
+        {
+          "id": "help",
+          "en": "Can you help me?",
+          "es": "¿Puedes ayudarme?",
+          "meaning": {
+            "pt": "Ajuda",
+            "en": "Help"
+          },
+          "context": {
+            "pt": "Peça ajuda ao atendente.",
+            "en": "Ask the assistant to help you."
+          },
+          "aliasesEn": [
+            "Can you help me?",
+            "Could you help me",
+            "Can you help me please"
+          ],
+          "aliasesEs": [
+            "¿Puedes ayudarme?",
+            "Puede ayudarme",
+            "Me puedes ayudar",
+            "Me puede ayudar"
+          ],
+          "passage": null,
+          "question": null,
+          "skill": "help"
+        },
+        {
+          "id": "read",
+          "en": "a map",
+          "es": "un mapa",
+          "meaning": {
+            "pt": "Compreensão",
+            "en": "Reading"
+          },
+          "context": {
+            "pt": "Do que a pessoa do bilhete precisa?",
+            "en": "What does the person in the note need?"
+          },
+          "aliasesEn": [
+            "a map",
+            "map"
+          ],
+          "aliasesEs": [
+            "un mapa",
+            "mapa"
+          ],
+          "passage": {
+            "en": "Hello. I'm Leo. I have a ticket. I need a map.",
+            "es": "Hola. Soy Leo. Tengo un billete. Necesito un mapa."
+          },
+          "question": {
+            "en": "What does the person need?",
+            "es": "¿Qué necesita?"
+          },
+          "skill": "reading"
+        }
+      ]
+    }
+  }
+}
