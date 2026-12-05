@@ -84,3 +84,8 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 
 | PED-021 | Currículo, sequência, número de fases e chaves específicos de locale/versão | implementado e testado com 4 variantes e fase sintética extra ES-MX | 10.1/15 |
 | PED-022 | Prática, aplicação escrita independente e retenção tardia separadas | SQL/CI aprovados; critérios provisórios, oral e E2E pendentes | 10.1/10.2 |
+
+| PED-023 | Imersão adaptativa: comandos ensinados, pré-requisitos lexicais/gramaticais e apoio sob demanda | aprovado, planejado ADR-0013 | 10.3–10.5/16 |
+| PED-024 | Núcleo autoral por língua, overlays regionais, preferência de voz e alternativas legítimas | aprovado; base compartilhada e projeções locale existem; gerador/overrides e fallback de voz explícito pendentes | 10.3–10.5 |
+| PED-025 | Cultura plural verificada integrada aos mundos existentes e objetivos úteis | aprovado, planejado | 10.3–15 |
+| AI-011 | MCP autenticado como transporte preferencial de pack/sessão; sincronização, status, fallback JSON | aprovado, especificado; endpoint, OAuth, publicação e teste real pendentes | 10.5a/b |

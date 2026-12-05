@@ -24,3 +24,5 @@ Proposta narrativa em docs/game/COMPANION_PROPOSAL.md: preparar camada de aprese
 Rune é nome oficial aprovado; usar componente compartilhado com monograma até arte definitiva. Aprendizagem antes de narrativa; priorizar idioma-alvo útil, apoio conciso e progressivo. Laboratório dev de 4 fases não autoriza avanço nem substitui gates de 10.1; não declarar fases 2–4 lançadas.
 
 ADR-0012 obrigatório: mundos comuns, quantidade/ordem de fases, grafo, atividades e evidências próprios de locale/versão. Consultar docs/decisions/0012-locale-routes-and-study-gate.md. Não usar grafo global como única autoridade nem traduzir mecanicamente; manter ensino primeiro. Não confundir aplicação escrita inicial/retida com domínio, não liberar curso inteiro sem validação.
+
+ADR-0013 vinculante: ler docs/decisions/0013-immersion-culture-variants-mcp.md antes de autorar 10.3+. Núcleo por língua com overlays, cultura real em mundos existentes, imersão adaptativa com instruções ensinadas e ajuda sob demanda. 10.5a/b: docs/technical/MCP_LEXORUNE.md; MCP preferencial, fallback JSON, sem custo novo, sem alegar tool de voz ou disponibilidade sem teste. Preservar dados e versão.

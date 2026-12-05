@@ -15,3 +15,5 @@ https://www.coe.int/en/web/common-european-framework-reference-languages/key-con
 https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors
 
 ADR-0011: executar etapa 16 após primeira jornada A0–B2 EN/ES, antes de expandir C1/C2/outros idiomas. Medir tempo de estudo real até autonomia, cobertura núcleo lexical/gramatical, uso espontâneo em conversa, revisão de lacunas, retenção e transferência. Não usar ausência de oportunidade como erro nem afirmar aprendizagem humana por simulação. Repetir laboratório a cada expansão.
+
+ADR-0013: testar imersão por evidência vs exposição, compreensão de instruções novas, apoio solicitado sem punição, recuperação e mudança de dificuldade; núcleo/overlays e troca de variante sem perda, reconhecimento de sotaques, seleção exata/fallback informado; cultura factual e utilidade lexical; MCP ida/volta, erro/retry, duas contas, texto/voz, sincronização real e fallback JSON. Não confundir simulação com aprendizagem humana.

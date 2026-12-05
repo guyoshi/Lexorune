@@ -32,3 +32,5 @@ Proposta do criador: companheiro recorrente como voz principal das aulas, balõe
 Rune aprovado como companheiro didático (nome definitivo, arte posterior); componente compartilhado de diálogo e feedback com monograma temporário. Priorizar a expressão alvo, instruções mínimas, texto/áudio acessíveis. História é suporte à prática e consistência, nunca quota de estudo; sem mecânicas coercivas.
 
 ADR-0012: mapa local consome grafo da rota do idioma, usa ordem própria, quantidade dinâmica, fase autorizada pelo servidor. Mundos compartilhados. Rune apresenta exercícios e feedback; desafios escritos sem modelo. Mostrar acesso a pack quando faltante, preservar prática legada sem falso avanço.
+
+ADR-0013: Rune usa alvo compreensível progressivamente; botão de ajuda/tradução com ícone e nome acessível, interface global permanece. Cultura real dentro dos mundos existentes. MCP guia visual Conectar > Estudar > Abrir IA > Enviar resultado > Voltar, estado pendente/em curso/validação/sincronizado/erro, timestamp e retry; não afirmar sucesso antes do servidor. Voz variante exata ou fallback informado/opt-in.

@@ -10,3 +10,5 @@ ADR-0008: fase é objetivo, pode conter várias missões; dimensionar volume por
 ADR-0011: A0–B2 primeira jornada funcional, C1/C2 posterior. Núcleo obrigatório lexical/gramatical por idioma, 50 verbos/100 palavras iniciais, expansão conforme corpus e utilidade, avaliar aplicação e retenção em situações inéditas. Ver CORE_FLUENCY.md.
 
 ADR-0012: rota por locale/versão é autoridade de quantidade, ordem e grupos de pré-requisitos. Mundo comum não impõe tradução ou equivalência de fases. 10.3 e seguintes: auditar conceitos, pré-requisitos, escrita/fonética/cultura e utilidade de cada língua antes de autorar, podendo subdividir/reordenar fases. Primeiras quatro funções EN/ES comuns com dicas específicas; aplicação escrita provisória não equivale a domínio/nível.
+
+ADR-0013: núcleo por língua, overlays mínimos de variante; rotas locale derivadas, preservar evidências. Antes de autorar cada aula, declarar IDs de vocabulário/comandos/gramática, itens novos e condições de compreensão. Gradual alvo prioritário, apoio disponível; cultura plural como aplicação real, fatos revisados e fontes. Ver ADR-0013.

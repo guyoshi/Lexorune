@@ -30,3 +30,5 @@ Objetivo: ser o sistema principal e completo de aprendizagem, do primeiro contat
 21. Fluência funcional primeiro (A0–B2, B1 marco de autonomia); C1/C2 e demais idiomas como expansão posterior. Núcleo de vocabulário frequente/útil e estruturas comunicativas obrigatório por idioma, personalização complementar, avaliação e revisão por evidência. ADR-0011.
 
 22. Mundos e metas gerais compartilhados, currículos/grafos/fases/exercícios próprios de cada idioma/variante, quantidade e ordem variáveis; evidência por locale/versão. ADR-0012.
+
+23. Um currículo autoral por língua, variantes como overlays regionais com voz escolhida, preservando progresso e evidências por locale/versão. Cultura plural verificada, imersão progressiva por compreensão, apoio acessível e núcleo útil. Integração MCP preferencial na 10.5, com autorização, validação, fallback e sem novos custos. ADR-0013 complementa 18/22: interface global não obriga explicações no idioma de apoio quando o aluno já compreende o alvo.

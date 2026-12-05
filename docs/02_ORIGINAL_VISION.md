@@ -22,3 +22,5 @@ Preparar todos os slots obrigatórios do primeiro mundo e dos seguintes via JSON
 ADR-0011: primeira jornada A0–B2 EN/ES; maestria C1/C2 posterior. 50 verbos/100 palavras iniciais como marcos, expansão lexical e gramática contextual obrigatórias. Conversação observa uso real e orienta revisão, sem promessas de prazo.
 
 ADR-0012: preservar mundos, adaptar quantidade e ordem de fases e conceitos por língua, incluindo escrita/fonética/gramática onde necessário. As quatro primeiras competências comunicativas EN/ES são comuns por utilidade; não impor simetria futura.
+
+ADR-0013: cultura de países e regiões como cenário de tarefas úteis, núcleo EN/ES e adaptações regionais; Rune passa ao alvo à medida que evidência de compreensão permite. MCP deve reduzir ida/volta de JSON com fluxo transparente e fallback, sem integração de memória GPT.
