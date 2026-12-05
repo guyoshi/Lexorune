@@ -24,3 +24,13 @@ export function validProfile(p:Profile){return p.display_name.trim().length>0&&p
 export function readDraft<T>(key:string,fallback:T):T{try{const raw=sessionStorage.getItem(key);if(!raw)return fallback;const parsed=JSON.parse(raw);return parsed&&typeof parsed==='object'?{...fallback,...parsed}:fallback;}catch{return fallback;}}
 export function saveDraft(key:string,value:unknown){try{sessionStorage.setItem(key,JSON.stringify(value));}catch{/* storage unavailable */}}
 export function clearDraft(key:string){try{sessionStorage.removeItem(key);}catch{/* storage unavailable */}}
+
+export type ProfileDraft={profile:Profile;step:number;version?:number;localeChosen?:boolean};
+// Older drafts have no language-confirmation step. Retain every answer and return to it.
+export function upgradeProfileDraft(draft:ProfileDraft,initial:Profile):ProfileDraft{
+ const profile={...initial,...draft.profile,user_id:initial.user_id};
+ profile.interface_locale=profile.interface_locale==='en-GB'?'en-GB':'pt-BR';
+ const step=Math.max(0,Math.min(5,Math.trunc(Number(draft.step)||0)));
+ const localeChosen=draft.version===2?draft.localeChosen===true:initial.onboarding_complete;
+ return {profile,version:2,localeChosen,step:!localeChosen&&step>0?1:draft.version===2?step:step>0?1:0};
+}

@@ -8,8 +8,8 @@ import {Mission} from "./Mission";
 import {projectInstructions} from "./lib/flp";
 import {useUi,normaliseUi} from "./lib/i18n";
 import type {UiLocale} from "./lib/i18n";
-import {languages,goals,levels,targets,defaultProfile,defaultAdventure,langLabel,targetLabel,chooseTarget,validAdventure,validProfile,readDraft,saveDraft,clearDraft} from "./lib/onboarding";
-import type {Profile,Adventure,AdventureInput} from "./lib/onboarding";
+import {languages,goals,levels,targets,defaultProfile,defaultAdventure,langLabel,targetLabel,chooseTarget,validAdventure,validProfile,readDraft,saveDraft,clearDraft,upgradeProfileDraft} from "./lib/onboarding";
+import type {Profile,Adventure,AdventureInput,ProfileDraft} from "./lib/onboarding";
 type Pair=readonly [string,string];
 function Choices({items,value,onChange}:{items:readonly Pair[];value:string;onChange:(value:string)=>void}){
  const {t}=useUi();
@@ -20,23 +20,26 @@ function Wizard({step,total,title,children,canNext,busy,lastLabel,onNext,onBack,
  return <div className="wizard"><div className="progress-label"><span>{t("Passo")} {step+1} {t("de")} {total}</span><progress max={total} value={step+1}/></div><h2 id="heading">{title}</h2><div className="step-body">{children}</div>{notice&&<p role="alert" className="notice">{notice}</p>}<button disabled={!canNext||busy} onClick={onNext}>{busy?t("Salvando…"):step===total-1?lastLabel:t("Continuar")}</button>{step>0&&<button className="secondary" disabled={busy} onClick={onBack}>{t("Voltar")}</button>}</div>;
 }
 function ProfileWizard({initial,onSave,onCancel}:{initial:Profile;onSave:(p:Profile)=>Promise<void>;onCancel?:()=>void}){
- const {t}=useUi();
+ const {t,setLocale}=useUi();
  const key='lexorune:profile-draft:'+initial.user_id;
- const [draft,setDraft]=useState(()=>readDraft(key,{profile:initial,step:0}));
+ const [draft,setDraft]=useState(()=>upgradeProfileDraft(readDraft<ProfileDraft>(key,{profile:initial,step:0}),initial));
  const p={...initial,...draft.profile,user_id:initial.user_id,interface_locale:normaliseUi(draft.profile.interface_locale??initial.interface_locale)};
- const step=Math.max(0,Math.min(4,Number(draft.step)||0));
+ const step=Math.max(0,Math.min(5,Number(draft.step)||0));
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState('');
- useEffect(()=>{saveDraft(key,{profile:p,step});},[key,draft]); // draft only, no passwords or tokens
- const set=(change:Partial<Profile>)=>setDraft({profile:{...p,...change},step});
- const titles=[t("Como podemos chamar você?"),t("De onde você vem?"),t("Qual é sua língua materna?"),t("Que outros idiomas você conhece?"),t("Qual IA prefere usar?")];
- async function next(){if(step<4){setDraft({profile:p,step:step+1});return;}if(!validProfile(p))return;setBusy(true);setNotice('');try{await onSave({...p,display_name:p.display_name.trim(),origin_country:p.origin_country.trim(),residence_country:p.residence_country.trim(),onboarding_complete:true});clearDraft(key);}catch{setNotice(t("Não conseguimos salvar. Tente novamente."));}finally{setBusy(false);}}
- return <><Wizard step={step} total={5} title={titles[step]} canNext={step===0?Boolean(p.display_name.trim()):step===2?Boolean(p.native_language):step===4?validProfile(p):true} busy={busy} lastLabel={t("Salvar perfil")} onNext={next} onBack={()=>setDraft({profile:p,step:step-1})} notice={notice}>
+ useEffect(()=>{saveDraft(key,{...draft,profile:p,step});},[key,draft]); // draft only, no passwords or tokens
+ useEffect(()=>{setLocale(p.interface_locale);},[p.interface_locale]);
+ const set=(change:Partial<Profile>)=>setDraft({...draft,profile:{...p,...change},step});
+ const chooseLocale=(value:UiLocale)=>{setDraft({...draft,profile:{...p,interface_locale:value},step,localeChosen:true});setLocale(value);};
+ const titles=[t("Como podemos chamar você?"),t("Qual será o idioma da interface?"),t("De onde você vem?"),t("Qual é sua língua materna?"),t("Que outros idiomas você conhece?"),t("Qual IA prefere usar?")];
+ async function next(){if(step===1&&!draft.localeChosen)return;if(step<5){setDraft({...draft,profile:p,step:step+1});return;}if(!validProfile(p))return;setBusy(true);setNotice('');try{await onSave({...p,display_name:p.display_name.trim(),origin_country:p.origin_country.trim(),residence_country:p.residence_country.trim(),onboarding_complete:true});clearDraft(key);}catch{setNotice(t("Não conseguimos salvar. Tente novamente."));}finally{setBusy(false);}}
+ return <><Wizard step={step} total={6} title={titles[step]} canNext={step===0?Boolean(p.display_name.trim()):step===1?Boolean(draft.localeChosen):step===3?Boolean(p.native_language):step===5?validProfile(p)&&Boolean(draft.localeChosen):true} busy={busy} lastLabel={t("Salvar perfil")} onNext={next} onBack={()=>setDraft({...draft,profile:p,step:step-1})} notice={notice}>
  {step===0&&<input aria-label={t("Seu nome")} maxLength={80} autoComplete="nickname" value={p.display_name} onChange={e=>set({display_name:e.target.value})} placeholder={t("Seu nome ou apelido")}/>}
- {step===1&&<div className="fields"><label htmlFor="origin">{t("País de origem (opcional)")}</label><CountrySelect id="origin" value={p.origin_country} onChange={v=>set({origin_country:v})}/><label htmlFor="residence">{t("Onde mora hoje? (opcional)")}</label><CountrySelect id="residence" value={p.residence_country} onChange={v=>set({residence_country:v})}/></div>}
- {step===2&&<Choices items={languages} value={p.native_language} onChange={v=>set({native_language:v,known_languages:p.known_languages.filter(x=>x!==v)})}/>}
- {step===3&&<><p className="hint">{t("Selecione os idiomas que já consegue usar. Pode pular.")}</p><div className="choices">{languages.filter(x=>x[0]!==p.native_language).map(([v,label])=><button type="button" key={v} aria-pressed={p.known_languages.includes(v)} className={'choice '+(p.known_languages.includes(v)?'selected':'')} disabled={!p.known_languages.includes(v)&&p.known_languages.length>=12} onClick={()=>set({known_languages:p.known_languages.includes(v)?p.known_languages.filter(x=>x!==v):[...p.known_languages,v]})}>{t(label)}</button>)}</div></>}
- {step===4&&<><p className="hint">{t("Para missões de conversação futuras. Você pode mudar depois.")}</p><Choices items={[['chatgpt','ChatGPT'],['claude','Claude'],['other',t("Outra IA")]]} value={p.preferred_ai} onChange={v=>set({preferred_ai:v as Profile['preferred_ai']})}/><details><summary>{t("Configurar um projeto de IA (opcional)")}</summary><textarea readOnly rows={5} value={projectInstructions(p.interface_locale)} onFocus={e=>e.currentTarget.select()}/></details></>}
- </Wizard>{onCancel&&<button className="secondary" disabled={busy} onClick={()=>{clearDraft(key);onCancel();}}>{t("Cancelar")}</button>}</>;
+ {step===1&&<><p className="hint">{t("Este idioma será usado nos menus, botões e explicações das aulas. Não é o idioma que você vai aprender. Você escolherá o idioma de estudo depois.")}</p><div className="choices" role="group" aria-label={t("Idioma da interface")}><button type="button" lang="pt-BR" className={"choice "+(draft.localeChosen&&p.interface_locale==="pt-BR"?"selected":"")} aria-pressed={!!draft.localeChosen&&p.interface_locale==="pt-BR"} onClick={()=>chooseLocale("pt-BR")}>Português</button><button type="button" lang="en-GB" className={"choice "+(draft.localeChosen&&p.interface_locale==="en-GB"?"selected":"")} aria-pressed={!!draft.localeChosen&&p.interface_locale==="en-GB"} onClick={()=>chooseLocale("en-GB")}>English</button></div><p className="hint">{t("Você poderá mudar essa opção nas configurações.")}</p></>}
+ {step===2&&<div className="fields"><label htmlFor="origin">{t("País de origem (opcional)")}</label><CountrySelect id="origin" value={p.origin_country} onChange={v=>set({origin_country:v})}/><label htmlFor="residence">{t("Onde mora hoje? (opcional)")}</label><CountrySelect id="residence" value={p.residence_country} onChange={v=>set({residence_country:v})}/></div>}
+ {step===3&&<Choices items={languages} value={p.native_language} onChange={v=>set({native_language:v,known_languages:p.known_languages.filter(x=>x!==v)})}/>}
+ {step===4&&<><p className="hint">{t("Selecione os idiomas que já consegue usar. Pode pular.")}</p><div className="choices">{languages.filter(x=>x[0]!==p.native_language).map(([v,label])=><button type="button" key={v} aria-pressed={p.known_languages.includes(v)} className={'choice '+(p.known_languages.includes(v)?'selected':'')} disabled={!p.known_languages.includes(v)&&p.known_languages.length>=12} onClick={()=>set({known_languages:p.known_languages.includes(v)?p.known_languages.filter(x=>x!==v):[...p.known_languages,v]})}>{t(label)}</button>)}</div></>}
+ {step===5&&<><p className="hint">{t("Para missões de conversação futuras. Você pode mudar depois.")}</p><Choices items={[['chatgpt','ChatGPT'],['claude','Claude'],['other',t("Outra IA")]]} value={p.preferred_ai} onChange={v=>set({preferred_ai:v as Profile['preferred_ai']})}/><details><summary>{t("Configurar um projeto de IA (opcional)")}</summary><textarea readOnly rows={5} value={projectInstructions(p.interface_locale)} onFocus={e=>e.currentTarget.select()}/></details></>}
+ </Wizard>{onCancel&&<button className="secondary" disabled={busy} onClick={()=>{clearDraft(key);setLocale(initial.interface_locale);onCancel();}}>{t("Cancelar")}</button>}</>;
 }
 function AdventureWizard({userId,profile,existing,initial,onSave,onCancel}:{userId:string;profile:Profile;existing:Adventure[];initial?:Adventure;onSave:(a:AdventureInput)=>Promise<void>;onCancel?:()=>void}){
  const {t}=useUi();
@@ -55,7 +58,7 @@ function AdventureWizard({userId,profile,existing,initial,onSave,onCancel}:{user
  {step===1&&<><Choices items={goals} value={a.goal} onChange={v=>set({goal:v})}/><label htmlFor="goal-detail">{t("Algo específico? (opcional)")}</label><textarea id="goal-detail" maxLength={240} placeholder={t("Ex.: trabalhar em um hotel")} value={a.goal_detail} onChange={e=>set({goal_detail:e.target.value})}/></>}
  {step===2&&(initial?<><p>{t(levels.find(x=>x[0]===a.self_reported_level)?.[1]??'')}</p><p className="hint">{t("Seu nível será ajustado pelas avaliações, não por este formulário.")}</p></>:<><Choices items={levels} value={a.self_reported_level} onChange={v=>set({self_reported_level:v})}/><p className="hint">{t("Esta resposta não desbloqueia fases automaticamente.")}</p></>)}
  {step===3&&<><Choices items={[['15',t("15 minutos")],['30',t("30 minutos")]]} value={String(a.daily_minutes)} onChange={v=>set({daily_minutes:v==='30'?30:15})}/><p className="hint">{t("Quando tiver pouco tempo, haverá a missão de 5 minutos.")}</p></>}
- {step===4&&<dl className="summary"><dt>{t("Idioma")}</dt><dd>{t(targetLabel(a.target_locale))}</dd><dt>{t("Explicações")}</dt><dd>{t(langLabel(a.instruction_locale))}</dd><dt>{t("Objetivo")}</dt><dd>{t(goals.find(x=>x[0]===a.goal)?.[1]??'')}{a.goal_detail&&' · '+a.goal_detail}</dd><dt>{t("Estudo diário")}</dt><dd>{a.daily_minutes} min</dd></dl>}
+ {step===4&&<dl className="summary"><dt>{t("Idioma que você vai aprender")}</dt><dd>{t(targetLabel(a.target_locale))}</dd><dt>{t("Interface e explicações")}</dt><dd>{t(langLabel(a.instruction_locale))}</dd><dt>{t("Objetivo")}</dt><dd>{t(goals.find(x=>x[0]===a.goal)?.[1]??'')}{a.goal_detail&&' · '+a.goal_detail}</dd><dt>{t("Estudo diário")}</dt><dd>{a.daily_minutes} min</dd></dl>}
  </Wizard>{onCancel&&<button className="secondary" disabled={busy} onClick={()=>{clearDraft(key);onCancel();}}>{t("Cancelar")}</button>}</>;
 }
 export function LearnerApp({userId,onLogout}:{userId:string;onLogout:()=>Promise<void>}){

@@ -1,4 +1,7 @@
 # Changelog
+## 0.0.6-dev — seleção inicial de idioma
+- Idioma da interface/explicações explicitamente selecionado após nome; atualização imediata, preservação de rascunhos e resumo claro do idioma-alvo.
+
 ## 0.0.6-dev — ajuste onboarding
 - Seletores de países/territórios com 249 códigos ISO, rótulos traduzidos, busca opcional, compatibilidade com valores antigos. CI/deploy pendentes.
 - Direção artística híbrida Terras de Rune aprovada; implementação definitiva pendente.

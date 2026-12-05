@@ -10,3 +10,5 @@ Etapa 6 apenas UI funcional provisória; interface PT/EN selecionável. Aprovaç
 Interface e explicações possuem uma configuração única; sem pergunta redundante por aventura. Missão externa em três ações, instruções técnicas opcionais.
 
 Aprovação explícita do criador: Terras de Rune como base visual, paisagens naturais e diversidade cultural da Odisseia Encantada, cartografia e diários de Crônicas de Lexorune. Isométrico acolhedor, magia em ambientes vivos e claros, interface limpa; esta direção está aprovada, implementação definitiva ainda pendente. Onboarding: origem e residência por lista selecionável de países/territórios, busca opcional, sem digitação livre como resposta.
+
+Onboarding: nome → idioma da interface e das explicações (escolha explícita PT/EN, tradução imediata, esclarecer que não é idioma-alvo) → origem/residência → língua materna → outros idiomas → IA. O idioma estudado vem no wizard de aventura. Conta existente mantém preferências e pode mudar nas configurações.

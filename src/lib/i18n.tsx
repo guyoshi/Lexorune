@@ -209,7 +209,12 @@ const english:Record<string,string>={
   "Selecione um país": "Select a country",
   "Buscar país na lista": "Search country list",
   "Filtrar países": "Filter countries",
-  "Países na lista": "Countries in list"
+  "Países na lista": "Countries in list",
+  "Qual será o idioma da interface?": "Which language should the interface use?",
+  "Este idioma será usado nos menus, botões e explicações das aulas. Não é o idioma que você vai aprender. Você escolherá o idioma de estudo depois.": "This language will be used for menus, buttons and lesson explanations. It is not the language you will learn. You will choose your study language later.",
+  "Idioma da interface": "Interface language",
+  "Você poderá mudar essa opção nas configurações.": "You can change this in Settings.",
+  "Idioma que você vai aprender": "Language you will learn"
 };
 export function translate(locale:UiLocale,key:string){return locale==="en-GB"?(english[key]??key):key;}
 export function normaliseUi(value:unknown):UiLocale{return value==="en-GB"?"en-GB":"pt-BR";}

@@ -53,3 +53,4 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | DOC-002 | Pesquisa e fontes antes de cada etapa | aprovado | contínuo |
 | UX-009 | Interface e explicações unificadas | implementado; CI aprovado; E2E pendente | 7 |
 | UX-010 | Origem e residência por seleção de países; busca opcional | implementado; CI/browser pendentes | 9 |
+| UX-011 | Escolha explícita da interface/explicações após nome | implementado; CI/browser pendentes | 9 |
