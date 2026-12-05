@@ -41,3 +41,7 @@ export function upgradeProfileDraft(draft:ProfileDraft,initial:Profile):ProfileD
  const mapped=draft.version===3?previous:draft.version===2?previous>=3?Math.max(3,previous-1):previous:previous>0?1:0;
  return {profile,version:3,localeChosen,step:!localeChosen&&mapped>0?1:mapped};
 }
+
+// Never forward database metadata (created_at, user_id, or future read-only columns).
+export function editableProfile(p:Profile){return {display_name:p.display_name,interface_locale:p.interface_locale,origin_country:p.origin_country,residence_country:p.residence_country,native_language:p.native_language,known_languages:p.known_languages,preferred_ai:p.preferred_ai,theme:p.theme,sound_enabled:p.sound_enabled,onboarding_complete:p.onboarding_complete};}
+export function preferencePatch(change:Partial<Profile>){const result:Partial<Pick<Profile,"interface_locale"|"native_language"|"theme"|"sound_enabled">>={};if(change.interface_locale!==undefined)result.interface_locale=change.interface_locale;if(change.native_language!==undefined)result.native_language=change.native_language;if(change.theme!==undefined)result.theme=change.theme;if(change.sound_enabled!==undefined)result.sound_enabled=change.sound_enabled;return result;}

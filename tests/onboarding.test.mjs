@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {defaultAdventure,chooseTarget,validAdventure,defaultProfile,validProfile} from '../src/lib/onboarding.ts';
+import {defaultAdventure,chooseTarget,validAdventure,defaultProfile,validProfile,editableProfile,preferencePatch} from '../src/lib/onboarding.ts';
 test('target selection preserves unified support locale',()=>{
  const a=chooseTarget({...defaultAdventure(),instruction_locale:'en-GB'},'es-ES');
  assert.equal(a.target_language,'es');assert.equal(a.instruction_locale,'en-GB');
@@ -17,3 +17,5 @@ test('profile requires a name and a native language',()=>{
  const p=defaultProfile('test');
  assert.equal(validProfile(p),false);assert.equal(validProfile({...p,display_name:'Aluno'}),true);
 });
+
+test("profile settings never resend read-only database metadata",()=>{const p={...defaultProfile('test'),created_at:'2026-12-05',future_field:123,theme:'dark',interface_locale:'en-GB'};assert.equal(editableProfile(p).theme,'dark');assert.equal(editableProfile(p).interface_locale,'en-GB');assert.ok(!('created_at' in editableProfile(p)));assert.ok(!('user_id' in editableProfile(p)));assert.ok(!('future_field' in editableProfile(p)));assert.deepEqual(preferencePatch({...p,display_name:'name'}),{interface_locale:'en-GB',native_language:'other',theme:'dark',sound_enabled:true});assert.deepEqual(preferencePatch({theme:'dark'}),{theme:'dark'});});

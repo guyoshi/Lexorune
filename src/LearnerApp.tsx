@@ -18,7 +18,7 @@ import {CommandPractice} from "./CommandPractice";
 import {projectInstructions} from "./lib/flp";
 import {useUi,normaliseUi} from "./lib/i18n";
 import type {UiLocale} from "./lib/i18n";
-import {languages,goals,levels,targets,defaultProfile,defaultAdventure,langLabel,chooseTarget,validAdventure,validProfile,readDraft,saveDraft,clearDraft,upgradeProfileDraft,suggestNativeLanguage} from "./lib/onboarding";
+import {languages,goals,levels,targets,defaultProfile,defaultAdventure,langLabel,chooseTarget,validAdventure,validProfile,readDraft,saveDraft,clearDraft,upgradeProfileDraft,suggestNativeLanguage,editableProfile,preferencePatch} from "./lib/onboarding";
 import type {Profile,Adventure,AdventureInput,ProfileDraft} from "./lib/onboarding";
 type Pair=readonly [string,string];
 function Choices({items,value,onChange}:{items:readonly Pair[];value:string;onChange:(value:string)=>void}){
@@ -94,7 +94,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  async function saveProfile(p:Profile){
   if(!supabase||p.user_id!==userId)throw Error();
   // INSERT or UPDATE explicitly: user_id is immutable on UPDATE.
-  const {user_id,...fields}=p;
+  const user_id=p.user_id,fields=editableProfile(p);
   const check=await supabase.from('profiles').select('user_id').eq('user_id',userId).maybeSingle();
   if(check.error)throw check.error;
   const result=check.data?await supabase.from('profiles').update(fields).eq('user_id',userId).select().single():await supabase.from('profiles').insert({user_id,...fields}).select().single();
@@ -111,8 +111,8 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  }
  function select(id:string){setSelected(id);saveDraft('lexorune:active:'+userId,{id});}
  async function leave(){clearDraft('lexorune:profile-draft:'+userId);clearDraft('lexorune:adventure-draft:'+userId+':new');clearDraft('lexorune:adventure-draft-v2:'+userId+':new');for(const a of adventures){clearDraft('lexorune:adventure-draft:'+userId+':'+a.id);clearDraft('lexorune:adventure-draft-v2:'+userId+':'+a.id);}clearDraft('lexorune:active:'+userId);await onLogout();}
- async function preference(change:Partial<Profile>){if(!profile||saving)return;setSaving(true);setNotice('');try{await saveProfile({...profile,...change});}catch{setNotice(t("Não conseguimos salvar a configuração."));}finally{setSaving(false);}}
- async function changeInterface(v:UiLocale){if(!profile||saving||v===profile.interface_locale)return;setSaving(true);setNotice('');try{await saveProfile({...profile,interface_locale:v});}catch{setNotice(t("Não conseguimos atualizar o idioma. Tente novamente."));}finally{setSaving(false);}}
+ async function preference(change:Partial<Profile>){if(!profile||!supabase||saving)return;const patch=preferencePatch(change);if(!Object.keys(patch).length)return;setSaving(true);setNotice('');try{const result=await supabase.from('profiles').update(patch).eq('user_id',userId).select().single();if(result.error||!result.data)throw result.error??Error();const saved={...profile,...result.data,interface_locale:normaliseUi(result.data.interface_locale)} as Profile;setProfile(saved);setLocale(saved.interface_locale);}catch{setNotice(t("Não conseguimos salvar a configuração."));}finally{setSaving(false);}}
+ async function changeInterface(v:UiLocale){if(!profile||saving||v===profile.interface_locale)return;await preference({interface_locale:v});}
  async function updatePassword(){if(!supabase||password.length<12||saving)return;setSaving(true);setNotice('');try{const {error}=await supabase.auth.updateUser({password});if(error)throw error;setPassword('');setNotice(t("Senha atualizada."));}catch{setNotice(t("Não foi possível alterar a senha. Pode ser necessário entrar novamente."));}finally{setSaving(false);}}
  if(loading)return <h2 id="heading" role="status">{t("Abrindo sua aventura…")}</h2>;
  if(error||!profile)return <><h2 id="heading">{t("Não foi possível abrir sua conta")}</h2><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Tentar novamente")}</button><button className="secondary" onClick={leave}>{t("Sair")}</button></>;
