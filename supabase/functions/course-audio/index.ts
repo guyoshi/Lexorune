@@ -1,0 +1,61 @@
+import {createClient} from "npm:@supabase/supabase-js@2.108.1";
+import {catalogue} from "./catalog.ts";
+import {audioLocales,courseAudioBucket,sha256} from "../../../src/lib/audio-key.ts";
+const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
+const cache=catalogue();
+function config(){
+ let voices:Record<string,string>={};try{const v=JSON.parse(Deno.env.get("FISH_AUDIO_VOICES_JSON")??"{}");if(v&&typeof v==="object"&&!Array.isArray(v))voices=Object.fromEntries(audioLocales.filter(l=>typeof v[l]==="string"&&/^[a-zA-Z0-9_-]{1,128}$/.test(v[l])).map(l=>[l,v[l]]));}catch{}
+ const model=Deno.env.get("FISH_AUDIO_MODEL")??"";
+ const modelValid=["s3-pro","s2.1-pro","s2-pro","drama-3"].includes(model);
+ const maxBytes=Number(Deno.env.get("FISH_AUDIO_MAX_TOTAL_BYTES")??"0");
+ return {voices,model,modelValid,maxBytes,budgetValid:Number.isSafeInteger(maxBytes)&&maxBytes>0&&maxBytes<=10000000,keyPresent:!!Deno.env.get("FISH_AUDIO_API_KEY"),enabled:Deno.env.get("FISH_AUDIO_GENERATION_ENABLED")==="true",approved:Deno.env.get("FISH_AUDIO_APPROVED_CATALOG")??""};
+}
+function adminClient(){
+ let secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??"";
+ const raw=Deno.env.get("SUPABASE_SECRET_KEYS");if(raw){const keys=JSON.parse(raw);if(typeof keys.default==="string")secret=keys.default;}
+ if(!secret)throw Error("server config");
+ return createClient(Deno.env.get("SUPABASE_URL")!,secret,{auth:{persistSession:false,autoRefreshToken:false}});
+}
+Deno.serve(async req=>{
+ const origin=req.headers.get("origin")??"";
+ const headers={"Content-Type":"application/json","Cache-Control":"no-store",...(origins.has(origin)?{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}:{})};
+ const reply=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers});
+ if(origin&&!origins.has(origin))return reply({error:"origin"},403);
+ if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
+ if(req.method!=="POST")return reply({error:"method"},405);
+ try{
+  const token=req.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];if(!token)return reply({error:"auth"},401);
+  const admin=adminClient();const user=await admin.auth.getUser(token);
+  if(user.error||!user.data.user)return reply({error:"auth"},401);
+  const uid=Deno.env.get("LEXORUNE_AUDIO_ADMIN_ID");
+  if(!uid||user.data.user.id!==uid)return reply({admin:false},403);
+  const raw=await req.text();if(raw.length>1024)return reply({error:"size"},400);
+  const body=JSON.parse(raw);const c=config(),cat=await cache;
+  // Approval includes catalogue, voice IDs and model. No paid call without explicit server-side activation.
+  const digest=await sha256(JSON.stringify([cat.digest,c.model,audioLocales.map(l=>c.voices[l]??"")]));
+  const enabled=c.enabled&&c.keyPresent&&c.modelValid&&c.budgetValid&&c.approved===digest&&audioLocales.every(l=>!!c.voices[l]);
+  if(body.action==="plan"){
+   const ledger=await admin.from("audio_generation_ledger").select("asset_key,state,bytes").limit(10000);if(ledger.error)return reply({error:"ledger"},503);
+   const map=new Map(ledger.data.map(row=>[row.asset_key,row.state]));
+   return reply({admin:true,enabled,keyConfigured:c.keyPresent,model:c.model,voices:audioLocales.map(l=>({locale:l,configured:!!c.voices[l]})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:cat.rows.map(r=>({...r,state:map.get(r.key)??"missing"}))});
+  }
+  if(body.action!=="generate"||typeof body.key!=="string"||body.confirm!==true)return reply({error:"action"},400);
+  if(!enabled)return reply({error:"generation_disabled"},409);
+  const asset=cat.rows.find(r=>r.key===body.key);if(!asset)return reply({error:"not_in_approved_catalogue"},400);
+  const voice=c.voices[asset.locale];
+  const reservation=await admin.rpc("reserve_course_audio",{p_key:asset.key,p_locale:asset.locale,p_bytes:asset.bytes,p_model:c.model,p_voice:voice,p_budget:c.maxBytes});
+  if(reservation.error)return reply({error:"reservation"},503);
+  if(reservation.data==="existing")return reply({status:"existing"});
+  if(reservation.data!=="reserved")return reply({error:"budget"},409);
+  // No automatic retries: a timeout can still have consumed credits.
+  try{
+   const fish=await fetch("https://api.fish.audio/v1/tts",{method:"POST",headers:{Authorization:"Bearer "+Deno.env.get("FISH_AUDIO_API_KEY"),"Content-Type":"application/json",model:c.model},body:JSON.stringify({text:asset.text,reference_id:voice,format:"mp3",mp3_bitrate:64}),signal:AbortSignal.timeout(45000)});
+   if(!fish.ok||!/^audio\/(mpeg|mp3|x-mpeg)/i.test(fish.headers.get("content-type")??""))throw Error("provider");
+   const bytes=await fish.arrayBuffer();if(bytes.byteLength<16||bytes.byteLength>5242880)throw Error("size");
+   const view=new Uint8Array(bytes);if(!(view[0]===73&&view[1]===68&&view[2]===51)&&!(view[0]===255&&(view[1]&224)===224))throw Error("format");
+   const upload=await admin.storage.from(courseAudioBucket).upload(asset.key,bytes,{contentType:"audio/mpeg",upsert:false,cacheControl:"31536000"});if(upload.error)throw Error("storage");
+   const mark=await admin.from("audio_generation_ledger").update({state:"ready"}).eq("asset_key",asset.key);if(mark.error)return reply({error:"review_reservation"},503);
+   return reply({status:"ready"});
+  }catch{await admin.from("audio_generation_ledger").update({state:"failed"}).eq("asset_key",asset.key);return reply({error:"generation_failed_review_required"},502);}
+ }catch{return reply({error:"request_failed"},400);}
+});

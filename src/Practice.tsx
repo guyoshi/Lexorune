@@ -5,7 +5,7 @@ import {supabase} from "./lib/supabase";
 import type {Adventure} from "./lib/onboarding";
 import {PHASE_ID,CONTENT_VERSION,emptySnapshot,validSnapshot,advance,phrase,meaning,supportLanguage,lessonText} from "./lib/practice";
 import type {Snapshot,Outcome} from "./lib/practice";
-import {createSpeechPlayer} from "./lib/speech";
+import {createCourseAudioPlayer} from "./lib/course-audio";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
 import {phaseContent} from "./lib/phase-content";
@@ -14,7 +14,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
  const content=phaseContent(PHASE_ID,CONTENT_VERSION)!;
  const [snapshot,setSnapshot]=useState<Snapshot>(emptySnapshot),[revision,setRevision]=useState(0),[loading,setLoading]=useState(true),[loadFailed,setLoadFailed]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(""),[retry,setRetry]=useState(0);
  const [answer,setAnswer]=useState(""),[feedback,setFeedback]=useState<Outcome|null>(null),[audioPlayed,setAudioPlayed]=useState(false),[fallback,setFallback]=useState(false),[voiceLabel,setVoiceLabel]=useState(""),[speaking,setSpeaking]=useState(false);
- const mounted=useRef(true),speech=useRef(createSpeechPlayer());
+ const mounted=useRef(true),speech=useRef(createCourseAudioPlayer());
  const receipt=useRef<{id:string;step:string;answer:string}|null>(null);
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;speech.current.stop();};},[]);
  useEffect(()=>{let active=true;setLoading(true);setLoadFailed(false);setError("");async function load(){try{

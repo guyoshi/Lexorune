@@ -7,7 +7,7 @@ import {SessionExchange} from "./SessionExchange";
 import {useCommandEvidence} from "./CommandPractice";
 import {knownCommands,canHideCommandHelp} from "./lib/study-session";
 import {RuneIcon} from "./RuneIcon";
-import {createSpeechPlayer} from "./lib/speech";
+import {createCourseAudioPlayer} from "./lib/course-audio";
 import {earlyPhases,studyActivities,studyPrompt,support,target,languageNote,contextualPracticePrompt,studyCommand,readingText,readingQuestion,skillLabel} from "./lib/early-island";
 import type {TargetLocale,StudyMode,EarlyActivity} from "./lib/early-island";
 import {contextLabel,parseRoute} from "./lib/locale-route";
@@ -25,7 +25,7 @@ export function IslandStudy({adventure,phaseId,preferredAi,onExit}:{adventure:Ad
  const [showSupport,setShowSupport]=useState(false);
  const [reviewSkills,setReviewSkills]=useState<string[]>([]);
  useEffect(()=>{let alive=true;setReviewSkills([]);if(!run?.completed_at||run.mode==="practice"||run.passed||!phase||!supabase)return;const client=supabase;void (async()=>{const r=await client.from("island_study_receipts").select("step_id,result").eq("run_id",run.id);if(!alive||r.error)return;const wrong=new Set((r.data??[]).filter(x=>x.result==="incorrect").map(x=>x.step_id));setReviewSkills([...new Set(studyActivities(phase,run.mode).filter(a=>wrong.has(a.id)).map(a=>a.skill??phase.id))]);})();return()=>{alive=false;};},[run?.id,run?.completed_at,run?.passed,phase]);
- const lock=useRef(false),speech=useRef(createSpeechPlayer()),receipt=useRef<{id:string;run:string;ordinal:number;answer:string}|null>(null);
+ const lock=useRef(false),speech=useRef(createCourseAudioPlayer()),receipt=useRef<{id:string;run:string;ordinal:number;answer:string}|null>(null);
  const err=l("Não conseguimos salvar ou carregar. Recarregue o progresso.","We could not save or load. Reload your progress.");
  useEffect(()=>{let alive=true;const client=supabase;setBusy(true);setRun(null);setFeedback(null);setAnswer("");setError("");void (async()=>{try{if(!client||!phase)throw Error();const a=await client.rpc("lexorune_locale_route",{p_adventure_id:adventure.id});if(a.error||!parseRoute(a.data).some(p=>p.id===phaseId&&["available","approved"].includes(p.state)))throw Error("locked");const p=await client.from("world_teaching_packs").select("slots").eq("adventure_id",adventure.id).eq("target_locale",variant).eq("world_id","island").eq("curriculum_version","0.1.0").single();if(p.error||!p.data?.slots?.[phaseId])throw Error();const rs=await client.from("island_study_runs").select(fields).eq("adventure_id",adventure.id).eq("target_locale",variant).eq("phase_id",phaseId).eq("route_version","0.1.0").order("created_at",{ascending:false});const ap=await client.from("locale_phase_approvals").select("transfer_at,retained_at").eq("adventure_id",adventure.id).eq("phase_id",phaseId).eq("target_locale",variant).eq("route_version","0.1.0").maybeSingle();if(rs.error||ap.error)throw Error();if(alive){setSlot(p.data.slots[phaseId]);setRuns(rs.data as Run[]);setApproval(ap.data as Approval|null);}}catch{if(alive){setSlot(null);setError(err);}}finally{if(alive)setBusy(false);}})();return()=>{alive=false;speech.current.stop();};},[adventure.id,variant,phaseId,retry]);
  const practiced=runs.some(r=>r.mode==="practice"&&r.completed_at);
