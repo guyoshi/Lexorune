@@ -11,6 +11,7 @@ export function App(){return <UiProvider><AppContent/></UiProvider>}
 function AppContent(){
  const {locale,setLocale,t}=useUi();
  const [session,setSession]=useState<Session|null>(null);
+ const [requestedLocale,setRequestedLocale]=useState<UiLocale|null>(null);
  const [loading,setLoading]=useState(Boolean(supabase));
  const [mode,setMode]=useState<"login"|"register">("login");
  const [email,setEmail]=useState("");
@@ -44,15 +45,15 @@ function AppContent(){
  async function logout(){
    if(!supabase||busy)return;
    setBusy(true);setNotice("");
-   try{const {error}=await supabase.auth.signOut(); if(error)setNotice(t("Não foi possível sair. Tente novamente."));else{setPassword("");setEmail("");}}
+   try{const {error}=await supabase.auth.signOut(); if(error)setNotice(t("Não foi possível sair. Tente novamente."));else{setPassword("");setEmail("");setRequestedLocale(null);}}
    catch{setNotice(t("Sem conexão. Tente novamente."));}
    finally{setBusy(false);}
  }
  return <main className="shell">
   <header className="brand"><img src="/icon.svg" alt="" width="58" height="58"/><h1>{brand.name}</h1><p>{t(brand.tagline)}</p></header>
-  {!session&&<label className="locale-select">{t("Interface")}<select value={locale} onChange={e=>setLocale(e.target.value as UiLocale)}><option value="pt-BR">Português</option><option value="en-GB">English</option></select></label>}
+  {!session&&<label className="locale-select">{t("Interface")}<select value={locale} onChange={e=>{const v=e.target.value as UiLocale;setRequestedLocale(v);setLocale(v);}}><option value="pt-BR">Português</option><option value="en-GB">English</option></select></label>}
   <section className="panel" aria-labelledby="heading">
-    {loading?<><h2 id="heading">{t("Abrindo sua aventura…")}</h2><p role="status">{t("Aguarde.")}</p></>:!supabase?<><h2 id="heading">{t("A aventura está sendo preparada")}</h2><p>{t("O acesso será disponibilizado quando a conexão estiver configurada.")}</p><small>{t("Versão de desenvolvimento 0.0.6")}</small></>:session?<LearnerApp key={session.user.id} userId={session.user.id} onLogout={logout}/>:<>
+    {loading?<><h2 id="heading">{t("Abrindo sua aventura…")}</h2><p role="status">{t("Aguarde.")}</p></>:!supabase?<><h2 id="heading">{t("A aventura está sendo preparada")}</h2><p>{t("O acesso será disponibilizado quando a conexão estiver configurada.")}</p><small>{t("Versão de desenvolvimento 0.0.6")}</small></>:session?<LearnerApp key={session.user.id} userId={session.user.id} onLogout={logout} requestedLocale={requestedLocale} onLocaleApplied={()=>setRequestedLocale(null)}/>:<>
     <h2 id="heading">{mode==="login"?t("Entrar"):t("Criar conta")}</h2>
     <form onSubmit={submit}>
       <label htmlFor="email">{t("E-mail")}</label><input id="email" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/>

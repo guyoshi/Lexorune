@@ -3,6 +3,7 @@ import type {ReactNode} from "react";
 import {supabase} from "./lib/supabase";
 import {Practice} from "./Practice";
 import {CountrySelect} from "./CountrySelect";
+import {resolveAccountLocale} from "./lib/locale";
 import {countryCode} from "./lib/countries";
 import {Review} from "./Review";
 import {Mission} from "./Mission";
@@ -61,12 +62,23 @@ function AdventureWizard({userId,profile,existing,initial,onSave,onCancel}:{user
  {step===4&&<dl className="summary"><dt>{t("Idioma que você vai aprender")}</dt><dd>{t(targetLabel(a.target_locale))}</dd><dt>{t("Interface e explicações")}</dt><dd>{t(langLabel(a.instruction_locale))}</dd><dt>{t("Objetivo")}</dt><dd>{t(goals.find(x=>x[0]===a.goal)?.[1]??'')}{a.goal_detail&&' · '+a.goal_detail}</dd><dt>{t("Estudo diário")}</dt><dd>{a.daily_minutes} min</dd></dl>}
  </Wizard>{onCancel&&<button className="secondary" disabled={busy} onClick={()=>{clearDraft(key);onCancel();}}>{t("Cancelar")}</button>}</>;
 }
-export function LearnerApp({userId,onLogout}:{userId:string;onLogout:()=>Promise<void>}){
+export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{userId:string;onLogout:()=>Promise<void>;requestedLocale:UiLocale|null;onLocaleApplied:()=>void}){
  const {locale,setLocale,t}=useUi();
  const [profile,setProfile]=useState<Profile|null>(null),[adventures,setAdventures]=useState<Adventure[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[view,setView]=useState<'home'|'profile'|'new'|'edit'|'settings'|'practice'|'conversation'|'personalise'|'review'>('home'),[retry,setRetry]=useState(0),[saving,setSaving]=useState(false),[password,setPassword]=useState(''),[notice,setNotice]=useState('');
  const [selected,setSelected]=useState(()=>readDraft('lexorune:active:'+userId,{id:''}).id);
  const active=adventures.find(a=>a.id===selected)??adventures[0];
- useEffect(()=>{let cancelled=false;async function load(){setLoading(true);setError('');try{if(!supabase)throw Error();const [p,a]=await Promise.all([supabase.from('profiles').select('*').eq('user_id',userId).maybeSingle(),supabase.from('adventures').select('*').eq('user_id',userId).order('created_at')]);if(p.error||a.error)throw Error();if(!cancelled){if(p.data)setLocale(normaliseUi(p.data.interface_locale));setProfile(p.data?{...defaultProfile(userId),...p.data,interface_locale:normaliseUi(p.data.interface_locale),origin_country:p.data.origin_country??'',residence_country:p.data.residence_country??'',display_name:p.data.display_name??'',native_language:p.data.native_language??'other'}:{...defaultProfile(userId),interface_locale:locale});setAdventures(a.data??[]);}}catch{if(!cancelled)setError(t("Não conseguimos abrir sua conta."));}finally{if(!cancelled)setLoading(false);}}void load();return()=>{cancelled=true;};},[userId,retry]);
+ useEffect(()=>{let cancelled=false;async function load(){setLoading(true);setError('');try{
+ if(!supabase)throw Error();
+ const [p,a]=await Promise.all([supabase.from('profiles').select('*').eq('user_id',userId).maybeSingle(),supabase.from('adventures').select('*').eq('user_id',userId).order('created_at')]);if(p.error||a.error)throw Error();
+ const chosen=resolveAccountLocale(p.data?.interface_locale,requestedLocale,locale);
+ let data=p.data;
+ if(cancelled)return;
+ if(data&&requestedLocale&&data.interface_locale!==chosen){const r=await supabase.from('profiles').update({interface_locale:chosen}).eq('user_id',userId).select().single();if(r.error||!r.data)throw Error();data=r.data;}
+ if(cancelled)return;
+ setLocale(chosen);
+ setProfile(data?{...defaultProfile(userId),...data,interface_locale:chosen,origin_country:data.origin_country??'',residence_country:data.residence_country??'',display_name:data.display_name??'',native_language:data.native_language??'other'}:{...defaultProfile(userId),interface_locale:chosen});
+ setAdventures(a.data??[]);onLocaleApplied();
+ }catch{if(!cancelled)setError(t("Não conseguimos abrir sua conta."));}finally{if(!cancelled)setLoading(false);}}void load();return()=>{cancelled=true;};},[userId,retry]);
  useEffect(()=>{if(profile){document.documentElement.dataset.theme=profile.theme;}return()=>{delete document.documentElement.dataset.theme;};},[profile?.theme]);
  async function saveProfile(p:Profile){
   if(!supabase||p.user_id!==userId)throw Error();
@@ -75,7 +87,7 @@ export function LearnerApp({userId,onLogout}:{userId:string;onLogout:()=>Promise
   const check=await supabase.from('profiles').select('user_id').eq('user_id',userId).maybeSingle();
   if(check.error)throw check.error;
   const result=check.data?await supabase.from('profiles').update(fields).eq('user_id',userId).select().single():await supabase.from('profiles').insert({user_id,...fields}).select().single();
-  if(result.error||!result.data)throw result.error??Error();setProfile(p);setLocale(p.interface_locale);setView('home');
+  if(result.error||!result.data)throw result.error??Error();const saved={...p,...result.data,interface_locale:normaliseUi(result.data.interface_locale)} as Profile;setProfile(saved);setLocale(saved.interface_locale);
  }
  async function saveAdventure(a:AdventureInput,edit?:Adventure){
   a={...a,instruction_locale:profile?.interface_locale??locale};
@@ -88,12 +100,13 @@ export function LearnerApp({userId,onLogout}:{userId:string;onLogout:()=>Promise
  }
  function select(id:string){setSelected(id);saveDraft('lexorune:active:'+userId,{id});}
  async function leave(){clearDraft('lexorune:profile-draft:'+userId);clearDraft('lexorune:adventure-draft:'+userId+':new');clearDraft('lexorune:adventure-draft-v2:'+userId+':new');for(const a of adventures){clearDraft('lexorune:adventure-draft:'+userId+':'+a.id);clearDraft('lexorune:adventure-draft-v2:'+userId+':'+a.id);}clearDraft('lexorune:active:'+userId);await onLogout();}
- async function preference(change:Partial<Profile>){if(!profile||saving)return;setSaving(true);setNotice('');try{await saveProfile({...profile,...change});setView('settings');}catch{setNotice(t("Não conseguimos salvar a configuração."));}finally{setSaving(false);}}
+ async function preference(change:Partial<Profile>){if(!profile||saving)return;setSaving(true);setNotice('');try{await saveProfile({...profile,...change});}catch{setNotice(t("Não conseguimos salvar a configuração."));}finally{setSaving(false);}}
+ async function changeInterface(v:UiLocale){if(!profile||saving||v===profile.interface_locale)return;setSaving(true);setNotice('');try{await saveProfile({...profile,interface_locale:v});}catch{setNotice(t("Não conseguimos atualizar o idioma. Tente novamente."));}finally{setSaving(false);}}
  async function updatePassword(){if(!supabase||password.length<12||saving)return;setSaving(true);setNotice('');try{const {error}=await supabase.auth.updateUser({password});if(error)throw error;setPassword('');setNotice(t("Senha atualizada."));}catch{setNotice(t("Não foi possível alterar a senha. Pode ser necessário entrar novamente."));}finally{setSaving(false);}}
  if(loading)return <h2 id="heading" role="status">{t("Abrindo sua aventura…")}</h2>;
  if(error||!profile)return <><h2 id="heading">{t("Não foi possível abrir sua conta")}</h2><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Tentar novamente")}</button><button className="secondary" onClick={leave}>{t("Sair")}</button></>;
- if(!profile.onboarding_complete||view==='profile')return <><ProfileWizard initial={profile} onSave={saveProfile} onCancel={profile.onboarding_complete?()=>setView('home'):undefined}/><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
- if(view==='new'||adventures.length===0)return <><AdventureWizard userId={userId} profile={profile} existing={adventures} onSave={saveAdventure} onCancel={adventures.length?()=>setView('home'):undefined}/><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
+ if(!profile.onboarding_complete||view==='profile')return <><ProfileWizard initial={profile} onSave={async p=>{await saveProfile(p);setView('home');}} onCancel={profile.onboarding_complete?()=>setView('home'):undefined}/><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
+ if(view==='new'||adventures.length===0)return <><div className="locale-control"><label htmlFor="adventure-ui-language">{t("Idioma da interface e das explicações")}</label><select id="adventure-ui-language" value={profile.interface_locale} disabled={saving} onChange={e=>changeInterface(e.target.value as UiLocale)}><option lang="pt-BR" value="pt-BR">Português</option><option lang="en-GB" value="en-GB">English</option></select><small>{t("Não é o idioma que você vai aprender.")}</small></div>{notice&&<p role="alert" className="notice">{notice}</p>}<AdventureWizard userId={userId} profile={profile} existing={adventures} onSave={saveAdventure} onCancel={adventures.length?()=>setView('home'):undefined}/><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
  if(view==='edit'&&active)return <AdventureWizard key={active.id} userId={userId} profile={profile} existing={adventures} initial={active} onSave={a=>saveAdventure(a,active)} onCancel={()=>setView('home')}/>;
  if(view==='review'&&active)return <Review key={active.id} adventure={active} onExit={()=>setView('home')}/>;
  if(view==='conversation'&&active)return <Mission key={active.id+":conversation"} adventure={active} kind="conversation_report" preferredAi={profile.preferred_ai} onExit={()=>setView('home')}/>;
