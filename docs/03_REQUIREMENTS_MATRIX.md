@@ -92,3 +92,8 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 
 | PED-026 | Fases 5–8 núcleo EN/ES e overlays regionais, avaliação e retenção | integração SQL/CI verificada, browser e revisão humana pendentes | 10.3 |
 | AI-012 | Transporte independente de fornecedor; MCP piloto sem custos novos, voz ida/volta e IA interna futura | decisão ADR-0014, especificação, implementação e teste reais pendentes | 10.5/15 |
+
+## Escolha de armazenamento pelo aluno — complemento aprovado à ADR-0014
+O aluno pode escolher onde manter os arquivos de intercâmbio IA: repositório GitHub privado dedicado de sua propriedade, pasta/arquivos Google Drive privados de sua propriedade, MCP direto sem intermediário ou modo manual. Não exigir conta externa nem tornar preferência imutável. Na 10.5 implementar primeiro contrato comum e provar leitura/escrita ida e volta no piloto interno com dados sintéticos; disponibilizar cada opção ao público somente se compatível com conta/plano, privacidade, simplicidade e nenhum custo obrigatório. A escolha de armazenamento é distinta da escolha de IA. Supabase segue autoridade para currículo, evidências, validação e progresso. Não usar repo do código nem repo compartilhado entre alunos.
+
+| AI-013 | Escolher armazenamento privado próprio (Drive/GitHub) ou MCP/manual; adaptadores com escopo mínimo, consentimento e teste ida/volta | especificado, não implementado; teste de elegibilidade Free/Pro pendente | 10.5 |
