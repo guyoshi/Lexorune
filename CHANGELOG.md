@@ -1,4 +1,7 @@
 # Changelog
+## Planejamento — ADR-0008
+- Auditoria curricular e dimensionamento flexível, nivelamento automático, pack obrigatório antes de cada mundo e perfil próprio sem importação de memória GPT.
+- Nova etapa 16: laboratório de aprendizagem, correção e regressão integral. Documentação apenas; runtime/DB inalterados.
 ## 0.0.7-dev — incremento 10.1
 - Mapa de fases interativo, ícones vetoriais e rótulos curtos; registro com IDs e pré-requisitos do blueprint.
 - Validador de checkpoints parametrizado e registro de conteúdo inicial; somente fase 1 jogável. CI: 34/34 testes e build aprovados; servidor multi-fase, deploy e E2E pendentes.

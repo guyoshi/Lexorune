@@ -15,10 +15,13 @@
 | 12 Consistência | ICS, prompt de lembrete, avaliar OAuth/push |
 | 13 Analytics | Eventos desde etapa 6, painel privado agregado, métricas e minimização |
 | 14 Lançamento 0.1 | Testar desktop/Android/iOS, isolamento, importações e áudio; piloto com dois alunos, release e limitações |
-| 15 Expansão | A1/A2 e níveis seguintes, japonês/outros idiomas, pesquisa de eficácia, IA integrada e comercialização |
+| 15 Expansão | A1/A2 e níveis seguintes, japonês/outros idiomas, pesquisa de eficácia, IA integrada e comercialização condicionada às evidências |
+| 16 Laboratório final de aprendizagem | Simular três perfis em todo o currículo/variantes, avaliar separadamente, corrigir, repetir; validar com humanos antes de alegar eficácia/nível |
 Marcos: 0.0.1 fundação (1–3); 0.0.2 protótipo (4–6); 0.0.3 estudo (7–8); 0.1.0 primeiro mundo (9–14). Não esperar todo C2 para testar verticalmente. Não implementar etapa seguinte sem critério de saída ou bloqueio documentado.
 
 
 Detalhamento executável das etapas restantes, gates e pontos de parada: [07_RESUME_PLAN.md](07_RESUME_PLAN.md). Referência atual: 9.1 fechamento visual/auth/flags antes de 10.1. Versão de código 0.0.7-dev; CI final aprovado, deploy/E2E não confirmados. Numeração original mantida.
 
 Retomada atual: 10.1 em desenvolvimento (fundação cliente); pendências de deploy e E2E da 9.1 permanecem abertas. Detalhes no handoff.
+
+ADR-0008: 10.1 deve prever fase > missões, diagnóstico adaptativo, gate de pack e preservação de legado; antecipar world pack para antes do primeiro mundo, implementar e testar antes de liberar novas aulas personalizadas (10.2–10.5). 16 final não substitui piloto 14 nem regressão contínua. Sem integração de memória GPT.

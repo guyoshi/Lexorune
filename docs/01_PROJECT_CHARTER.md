@@ -23,3 +23,6 @@ Objetivo: ser o sistema principal e completo de aprendizagem, do primeiro contat
 17. Pesquisa prévia em cada etapa, com fontes e limitações registradas. Escopo inicial: ensinar EN/ES, interface PT/EN; futuras interfaces FR/IT/DE, alvos FR/IT/DE/JA/ZH/AR. Instrução continua separada.
 
 18. Por decisão expressa do criador, idioma da interface é o idioma das explicações. Uma configuração global, língua materna e idiomas conhecidos separados do alvo; esta regra substitui a separação de instrução/interface dos itens 9/17.
+
+19. Antes de abrir cada mundo novo, inclusive o primeiro, exigir pack IA completo, validado e aprovado, restrito a slots curriculares; opção genérica sem dados pessoais opcionais. Não bloquear revisão, diagnóstico ou progresso legado. Personalização desde primeira fase; ampliação desde a terceira. Perfil próprio controlado pelo aluno; sem importação automática de memória externa. ADR-0008.
+20. Nível inferido por competência observada e avaliação adaptativa; contagem de fases flexível, missão dentro da fase, auditoria de cobertura CEFR. Etapa final 16 de simulação, avaliação, correção e repetição; eficácia real exige humanos. ADR-0008.

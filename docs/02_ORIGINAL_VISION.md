@@ -15,3 +15,6 @@ Aprovação visual: na etapa 9 apresentar três alternativas coerentes com a vis
 Escopo revisado pelo criador: interface PT/EN, alvos EN/ES; expansão de interface FR/IT/DE e aprendizagem FR/IT/DE/JA/ZH/AR. Outros idiomas anteriores não fazem parte da expansão prioritária. Pesquisa fundamentada antes de toda etapa.
 
 Atualização aprovada: interface e explicações são o mesmo idioma; escolha única no perfil. O alvo e as línguas conhecidas permanecem separados. Decisão anterior de idioma de instrução independente está superada.
+
+## Atualização do criador — ADR-0008 (prevalece sobre lotes iniciais e personalização só a partir da fase 3)
+Preparar todos os slots obrigatórios do primeiro mundo e dos seguintes via JSON IA antes da entrada; personalização desde início, ampliação fase 3. Perfil próprio editável, sem importar memória do GPT. Mundo > fase > missões; quantidade por competência e evidência. Nivelamento automático por habilidade; etapa final 16 com três perfis simulados, avaliação, correções e reexecução, complementada por testes humanos.

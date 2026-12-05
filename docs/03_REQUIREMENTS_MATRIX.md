@@ -63,3 +63,9 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 
 | UX-017 | Navegação icon-first e cartões de fase interativos acessíveis | CI aprovado; browser pendente | 10.1 |
 | PED-016 | Motor multi-fase e desbloqueio validado no servidor | parcial: registro e validador genérico testados; histórico/RPC/migração pendentes | 10.1 |
+
+| AI-007 | World pack completo pré-mundo, inclusive Ilha; slots versionados | aprovado, planejado; FLP v1 anterior ainda vigente no runtime | 10.1/10.5 |
+| DATA-004 | Perfil de aprendizagem próprio, minimização e prévia; sem memória GPT | planejado | 10.5/13 |
+| PED-017 | Diagnóstico adaptativo e nível automático por habilidade | planejado | 10.1/10.5 |
+| PED-018 | Auditoria CEFR, missões por fase e volume flexível | planejado | 10/15 |
+| QA-001 | Simulação integral, avaliação separada, ajuste e regressão | planejado | 16 |

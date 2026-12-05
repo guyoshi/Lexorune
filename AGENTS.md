@@ -10,3 +10,5 @@ Interface e explicações usam o mesmo locale global do perfil (PT/EN inicialmen
 Retomada: ler também docs/07_RESUME_PLAN.md integralmente. Um pedido 'siga' executa somente a próxima unidade detalhada; encerrar com testes, evidências, bloqueios, atualização do handoff e próxima unidade. Não confundir plano ou CI com deploy/validação de navegador. Aprovação visual híbrida já recebida; finalizar 9.1 antes de 10.1. Não repetir perguntas respondidas nem apagar progresso. Minigames ainda exigem aprovação individual.
 
 Direção visual do criador: interface icon-first, bandeiras e elementos interativos; textos curtos, rótulos acessíveis e instruções pedagógicas intactas. Consultar docs/game/DESIGN_SYSTEM.md em cada unidade.
+
+ADR-0008 obrigatório: leia docs/technical/WORLD_PACK_SPEC.md e docs/pedagogy/LEARNING_LAB.md antes de 10.1–10.5, expansão e etapa 16. Pack IA completo pré-mundo inclusive Ilha; não implementar acesso à memória GPT. Não fixar contagem de fases ou nível por clique; nível automático por evidência. Etapa 16 final de simulação e correção iterativa, não prova aprendizagem humana.
