@@ -12,3 +12,5 @@ Perguntas ocasionais de NPCs entre missões, alternativas + resposta livre, pula
 
 ## ADR-0010
 World pack completo pré-mundo + troca FLP ao terminar cada sessão/aula completa, junto à conversação quando prevista. Retorno observacional, reforço, perguntas filhas e patch futuro. Árvore de perguntas com IDs/pai/resposta aprovada, invalidar descendentes quando ancestral muda, consentimento e limites. Toda pergunta contextualizada deve ensinar vocabulário/estrutura/habilidade reutilizável; não trivia de nomes próprios. Revisão/retomada não bloqueadas por IA indisponível. Ver decisions/0010-session-exchange-and-follow-up-questions.md.
+
+ADR-0011: packs devem manter todos IDs essenciais de vocabulário, estruturas e competências (núcleo obrigatório), sem substituição por tema pessoal. Session_exchange recebe alvos de prática oral e registra observado/erro/evitação/sem oportunidade; evidência externa auxiliar, sem nota de domínio ou pronúncia por transcrição. Sugerir revisão por ID.

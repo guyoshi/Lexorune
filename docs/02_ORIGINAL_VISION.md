@@ -18,3 +18,5 @@ Atualização aprovada: interface e explicações são o mesmo idioma; escolha �
 
 ## Atualização do criador — ADR-0008 (prevalece sobre lotes iniciais e personalização só a partir da fase 3)
 Preparar todos os slots obrigatórios do primeiro mundo e dos seguintes via JSON IA antes da entrada; personalização desde início, ampliação fase 3. Perfil próprio editável, sem importar memória do GPT. Mundo > fase > missões; quantidade por competência e evidência. Nivelamento automático por habilidade; etapa final 16 com três perfis simulados, avaliação, correções e reexecução, complementada por testes humanos.
+
+ADR-0011: primeira jornada A0–B2 EN/ES; maestria C1/C2 posterior. 50 verbos/100 palavras iniciais como marcos, expansão lexical e gramática contextual obrigatórias. Conversação observa uso real e orienta revisão, sem promessas de prazo.

@@ -56,3 +56,7 @@
 - Cliente utiliza recibo de prática. CI/E2E pendentes. ADR-0010: sessão + subperguntas e caminhos alternativos.
 
 Verificação do commit cbf0e362df1a71d470e374d4b4f5b061940020f1: CI concluído com sucesso (run 47570870234), 34/34 testes, build aprovado, npm audit --omit=dev sem vulnerabilidades reportadas. Supabase: 21 mundos, 12 fases, uma missão habilitada, zero aprovações, zero respostas brutas retidas. Advisor mantém aviso de senha vazada desativada e INFO de tabela privada FLP sem política; nenhuma alteração nesses itens. Deploy/E2E, concorrência real, gate pack, evidência independente/retida, rotas OR e mapa progressivo pendentes.
+
+## 0.0.7-dev — mapa progressivo e fluência primeiro
+- Atlas A0–B2 e mapa local sem grade, consulta de acesso servidor, prévia de ramos imediatos; somente primeira fase roteável. CI/browser pendentes.
+- ADR-0011, núcleo comunicativo obrigatório e laboratório antes de maestria.

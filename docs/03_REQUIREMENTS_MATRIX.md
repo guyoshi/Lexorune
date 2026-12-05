@@ -74,3 +74,5 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | AI-008 | Memória conversacional opcional e compilação em conteúdo pedagógico por nível | planejado | 10.5 |
 
 | AI-009 | Árvores de subperguntas pedagógicas e intercâmbio FLP por sessão completa | planejado, ADR-0010 | 10.5 |
+
+| PED-019 | Fluência funcional A0–B2, núcleo lexical/gramatical obrigatório e observação em conversa | planejado, ADR-0011 | 10/15/16 |

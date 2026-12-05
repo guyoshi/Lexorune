@@ -29,3 +29,5 @@ ADR-0008: 10.1 deve prever fase > missões, diagnóstico adaptativo, gate de pac
 ADR-0009: 10.1: modelo world/phase/mission, revelação distinta de disponibilidade, progressão servidor; 9/10.1: substituir grade por dois mapas; 10.5: perguntas e compilação pedagógica em packs; 13: privacidade; 16: testar rotas, retomada, perguntas ignoradas, revogação, personalização e patches sem perda de progresso. Sem custos autorizados; documentação apenas.
 
 ADR-0010: intercâmbio por sessão completa (10.5), subperguntas ramificadas e conteúdo pedagógico; caminhos alternativos (10.1), regressão 16. Incremento servidor 10.1 aplicado; critérios de aprovação e gate pack pendentes.
+
+ADR-0011: 15.1 construir EN/ES até B2, etapa 16 testar primeira jornada completa antes de expansão avançada C1/C2 e novos idiomas (repetir laboratório por expansão). 15.2/15.3 não bloqueiam laboratório inicial; sem cobrança/alegações antes de validação. Núcleo lexical/gramatical obrigatório desde 10.2. B1 marco, B2 alvo funcional.

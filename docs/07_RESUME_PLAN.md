@@ -60,3 +60,6 @@ Ler decisions/0009-progressive-maps-and-learning-memory.md, DESIGN_SYSTEM.md e W
 
 ## Incremento 10.1 servidor / ADR-0010
 Migração 20261205212141 aplicada, testes SQL passaram (handoff). Cliente envia respostas objetivas ao servidor e recebe recibos, não promove domínio. Manter checkpoint legado. Terminar gate pack, evidências independentes/retidas e aprovação servidor; modelar alternativas AND/OR e mapas progressivos. Em 10.5 implementar árvore de subperguntas e session_exchange ao fim da sessão completa, sem trocar JSON por microatividade, em adição ao world_pack obrigatório. Validar pedagogia, privacidade e slots futuros; ADR-0010. 16 cobre regressão.
+
+## ADR-0011 — prioridade atual
+A0–B2 EN/ES é primeira entrega de currículo completo; B1 autonomia, B2 fluência funcional, C1/C2/novos idiomas depois de laboratório 16 para primeira jornada. Não avançar para maestria por rotina. CORE_FLUENCY.md orienta inventários obrigatórios, cobertura e conversa. 10.1 mapa progressivo e atlas de 15 mundos adicionados; continuar gate de pack e avaliação/retensão/aprovação, OR e E2E. Não declarar mundo completo.

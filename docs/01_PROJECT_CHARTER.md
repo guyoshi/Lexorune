@@ -26,3 +26,5 @@ Objetivo: ser o sistema principal e completo de aprendizagem, do primeiro contat
 
 19. Antes de abrir cada mundo novo, inclusive o primeiro, exigir pack IA completo, validado e aprovado, restrito a slots curriculares; opção genérica sem dados pessoais opcionais. Não bloquear revisão, diagnóstico ou progresso legado. Personalização desde primeira fase; ampliação desde a terceira. Perfil próprio controlado pelo aluno; sem importação automática de memória externa. ADR-0008.
 20. Nível inferido por competência observada e avaliação adaptativa; contagem de fases flexível, missão dentro da fase, auditoria de cobertura CEFR. Etapa final 16 de simulação, avaliação, correção e repetição; eficácia real exige humanos. ADR-0008.
+
+21. Fluência funcional primeiro (A0–B2, B1 marco de autonomia); C1/C2 e demais idiomas como expansão posterior. Núcleo de vocabulário frequente/útil e estruturas comunicativas obrigatório por idioma, personalização complementar, avaliação e revisão por evidência. ADR-0011.

@@ -13,3 +13,5 @@ Executar: inventário e baseline > simulação completa > avaliações por compe
 https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours
 https://www.coe.int/en/web/common-european-framework-reference-languages/key-concepts
 https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors
+
+ADR-0011: executar etapa 16 após primeira jornada A0–B2 EN/ES, antes de expandir C1/C2/outros idiomas. Medir tempo de estudo real até autonomia, cobertura núcleo lexical/gramatical, uso espontâneo em conversa, revisão de lacunas, retenção e transferência. Não usar ausência de oportunidade como erro nem afirmar aprendizagem humana por simulação. Repetir laboratório a cada expansão.

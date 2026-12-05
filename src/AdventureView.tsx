@@ -3,9 +3,12 @@ import {TargetDisplay} from "./TargetDisplay";
 import {langLabel} from "./lib/onboarding";
 import {useUi} from "./lib/i18n";
 import {IslandArt,GuidePortrait} from "./WorldArt";
-import {useState} from "react";
+import {useEffect,useState} from "react";
+import {supabase} from "./lib/supabase";
+import {firstJourney,localWindow,parsePhaseAccess,canOpenPractice} from "./lib/journey-map";
+import type {AccessMap} from "./lib/journey-map";
 import {RuneIcon} from "./RuneIcon";
-import {islandPhases as phaseRegistry,phaseState} from "./lib/island-phases";
+import {islandPhases as phaseRegistry} from "./lib/island-phases";
 export const islandPhases=phaseRegistry.map(p=>p.title);
 type NavProps={current:"home"|"map";onHome:()=>void;onMap:()=>void;onBag:()=>void;onSettings:()=>void};
 function Nav({current,onHome,onMap,onBag,onSettings}:NavProps){
@@ -28,19 +31,39 @@ export function AdventureHome({profile,adventure,adventures,progress,total,progr
 export function AdventureMap({adventure,progress,total,progressError,onContinue,onHome,onBag,onSettings}:Shared&{onHome:()=>void}){
  const {t}=useUi();
  const done=progress!==null&&progress>=total;
- const practised=new Set<string>(done?["island.greet"]:[]);
- // No server-approved unlocks exist yet. Client snapshots must never grant them.
- const approved=new Set<string>();
- const [selected,setSelected]=useState<string>("island.greet");
- const phase=phaseRegistry.find(p=>p.id===selected)??phaseRegistry[0];
- const state=phaseState(phase,practised,approved);
- const stateLabel={preparing:"Em preparação",locked:"Bloqueada",available:"Disponível",practised:"Praticada"} as const;
- const points=[[23,60],[29,57],[35,55],[41,56],[47,59],[53,57],[59,54],[65,51],[70,47],[73,41],[76,35],[78,29]];
+ const [scope,setScope]=useState<"local"|"world">("local");
+ const [selectedWorld,setSelectedWorld]=useState<string>("island");
+ const [focus,setFocus]=useState<string>("island.greet");
+ const [remote,setRemote]=useState<{adventureId:string;access:AccessMap|null;failed:boolean}|null>(null);
+ const [retry,setRetry]=useState(0);
+ useEffect(()=>{let active=true;setRemote(null);const client=supabase;if(!client){setRemote({adventureId:adventure.id,access:null,failed:true});return;}
+  void (async()=>{try{const r=await client.rpc("lexorune_phase_access",{p_adventure_id:adventure.id});const parsed=r.error?null:parsePhaseAccess(r.data,phaseRegistry.map(p=>p.id));if(active)setRemote({adventureId:adventure.id,access:parsed,failed:!parsed});}catch{if(active)setRemote({adventureId:adventure.id,access:null,failed:true});}})();return()=>{active=false;};
+ },[adventure.id,retry]);
+ const access=remote?.adventureId===adventure.id?remote.access:null;
+ const window=localWindow(phaseRegistry,access,focus);
+ const current=window.current??phaseRegistry[0];
+ const canStart=canOpenPractice(current.id,access);
+ const worlds=firstJourney.map((w,i)=>({ ...w,x:[48,25,72,48,20,73,48,23,75,48,23,75,48,24,72][i],y:5+i*6.4}));
+ const world=worlds.find(w=>w.id===selectedWorld)??worlds[0];
+ const phaseLabel=access?.[current.id]==="approved"?"Aprovada":current.id==="island.greet"&&done?"Praticada":access?.[current.id]==="available"?"Disponível":"Em preparação";
+ const shown=[...window.previous.map(p=>({p,x:19,y:70,role:"past"})),{p:current,x:49,y:58,role:"current"},...window.next.slice(0,3).map((p,i)=>({p,x:80,y:window.next.length===1?40:23+i*23,role:"next"}))];
  return <div className="map-screen"><Nav current="map" onHome={onHome} onMap={()=>{}} onBag={onBag} onSettings={onSettings}/><div className="dashboard-body">
- <div className="map-heading"><div><span className="eyebrow">{t("Prólogo")} · A0</span><h2 id="heading">{t("Mapa da aventura")}</h2></div><TargetDisplay code={adventure.target_locale}/></div>
- <div className="map-grid"><div><div className="world-visual map-visual"><IslandArt variant={adventure.target_locale}/><div className="map-trail" aria-hidden="true">{points.map(([x,y],i)=><span key={i} style={{left:x+"%",top:y+"%"}} className={i===0?"trail-active":"trail-future"}>{i+1}</span>)}</div><button className="map-start" onClick={()=>setSelected("island.greet")} aria-label={t("Fase 1 · Cumprimentos")}><RuneIcon name={done?"check":"play"}/></button></div><h3>{t("Ilha das Primeiras Palavras")}</h3><Progress progress={progress} total={total} progressError={progressError}/></div>
- <section className="phase-list" aria-label={t("Fases da ilha")}><h3>{t("Fases da ilha")}</h3><div className="phase-tiles" role="group" aria-label={t("Fases da ilha")}>{phaseRegistry.map(p=>{
- const s=phaseState(p,practised,approved);return <button key={p.id} type="button" className={"phase-tile "+s+(selected===p.id?" selected":"")} aria-pressed={selected===p.id} aria-label={p.order+". "+t(p.title)+" · "+t(stateLabel[s])} title={t(p.title)} onClick={()=>setSelected(p.id)}><span className="tile-order">{p.order}</span><RuneIcon name={p.icon}/><span className="tile-status"><RuneIcon name={s==="practised"?"check":s==="available"?"play":s==="locked"?"lock":"clock"}/></span></button>;})}</div>
- <div className="phase-detail" aria-live="polite"><span className="eyebrow">{phase.order}/12 · {t(stateLabel[state])}</span><h4>{t(phase.title)}</h4>{state==="available"||state==="practised"?<button className="icon-action" onClick={onContinue}><RuneIcon name="play"/>{t("Continuar aventura")}</button>:<><p className="hint"><RuneIcon name="clock"/> {t("Próximas fases ainda estão em desenvolvimento.")}</p>{phase.prerequisites.length>0&&<details><summary>{t("Pré-requisitos")}</summary><ul>{phase.prerequisites.map(id=><li key={id}>{t(phaseRegistry.find(x=>x.id===id)?.title??id)}</li>)}</ul></details>}</>}</div></section>
- </div></div></div>;
+ <div className="map-heading"><div><span className="eyebrow">{scope==="local"?t("Prólogo")+" · A0":t("Jornada da Independência")+" · A0–B2"}</span><h2 id="heading">{t(scope==="local"?"Ilha das Primeiras Palavras":"Mapa dos mundos")}</h2></div><TargetDisplay code={adventure.target_locale}/></div>
+ {scope==="world"?<>
+ <div className="world-atlas" aria-label={t("Mapa dos mundos")}>
+ <svg viewBox="0 0 400 900" preserveAspectRatio="none" aria-hidden="true" className="atlas-art"><rect width="400" height="900" fill="#86bac8"/><path d="M75 0Q20 78 52 153T46 300 88 448 41 610 75 755L42 900H355Q384 795 350 700T367 520 335 370 372 215 344 0Z" fill="#b3cc9d" stroke="#e9ddad" strokeWidth="9"/>{Array.from({length:12},(_,i)=><g key={i} transform={"translate("+((i%2?34:295)+(i%3)*8)+" "+(30+i*74)+")"}><path d="M0 29L15 0 31 29Z M19 29L35 6 50 29Z" fill={i%3===0?"#879aaa":"#729b77"}/><path d="M8 16L15 0 23 16Z" fill="#ecf1dc"/></g>)}<polyline points={worlds.map(w=>w.x*4+","+(w.y*9)).join(" ")} fill="none" stroke="#eee0b6" strokeWidth="19" strokeLinejoin="round" strokeLinecap="round"/><polyline points={worlds.map(w=>w.x*4+","+(w.y*9)).join(" ")} fill="none" stroke="#827861" strokeWidth="3" strokeDasharray="3 9" strokeLinejoin="round"/></svg>
+ {worlds.map((w,i)=><button type="button" className={"atlas-node "+(w.id==="island"?"open":"future")+(selectedWorld===w.id?" selected":"")} key={w.id} style={{left:w.x+"%",top:w.y+"%"}} aria-pressed={selectedWorld===w.id} aria-label={t(w.title)+" · "+w.chapter.toUpperCase()+" · "+t(w.id==="island"?"Mundo atual":"Em preparação")} onClick={()=>setSelectedWorld(w.id)}><span className="atlas-circle"><RuneIcon name={w.id==="island"?"map":"lock"}/></span><span className="atlas-label">{i+1} · {t(w.title)}</span></button>)}
+ </div>
+ <div className="phase-detail" aria-live="polite"><span className="eyebrow">{world.chapter.toUpperCase()} · {t(world.id==="island"?"Mundo atual":"Em preparação")}</span><h3>{t(world.title)}</h3>{world.id==="island"&&<button className="icon-action" onClick={()=>setScope("local")}><RuneIcon name="map"/>{t("Entrar no mapa")}</button>}</div>
+ <p className="hint">{t("A jornada avançada será disponibilizada futuramente.")}</p>
+ </>:<>
+ <button className="secondary icon-action atlas-back" onClick={()=>setScope("world")}><RuneIcon name="map"/>{t("Mapa dos mundos")}</button>
+ <div className="local-path-map"><IslandArt variant={adventure.target_locale}/><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="local-edges">{shown.filter(n=>n.role!=="current").map(n=><path key={n.p.id} d={"M49 58 Q"+((49+n.x)/2)+" "+n.y+" "+n.x+" "+n.y} stroke="#f4dfae" strokeWidth="4" fill="none" strokeLinecap="round" strokeDasharray={n.role==="next"?"2 2":undefined}/>)}</svg>
+ {shown.map(n=>{const state=access?.[n.p.id];const revealed=state==="available"||state==="approved"||n.role==="current";return <button key={n.p.id} type="button" className={"local-node "+n.role} style={{left:n.x+"%",top:n.y+"%"}} aria-label={revealed?n.p.order+". "+t(n.p.title):t("Próxima descoberta")} aria-pressed={n.role==="current"} disabled={n.role==="next"&&state!=="available"} onClick={()=>setFocus(n.p.id)}><RuneIcon name={n.role==="current"?(done&&current.id==="island.greet"?"check":"play"):revealed?"check":"lock"}/><small>{n.p.order}</small></button>})}</div>
+ <div className="phase-detail" aria-live="polite"><span className="eyebrow">{current.order}/{phaseRegistry.length} · {t(phaseLabel)}</span><h3>{t(current.title)}</h3><Progress progress={progress} total={total} progressError={progressError}/>
+ {canStart?<button className="icon-action" onClick={onContinue}><RuneIcon name="play"/>{t("Continuar aventura")}</button>:remote?.failed?<button className="secondary" onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button>:<p className="hint">{t("Aguarde…")}</p>}
+ {window.next.length>0&&<p className="hint"><RuneIcon name="lock"/> {t("Próxima descoberta")}</p>}
+ {phaseRegistry.some(p=>access?.[p.id]==="approved"&&p.id!==current.id)&&<details><summary>{t("Caminho descoberto")}</summary>{phaseRegistry.filter(p=>access?.[p.id]==="approved"&&p.id!==current.id).map(p=><button key={p.id} className="secondary" onClick={()=>setFocus(p.id)}>{p.order}. {t(p.title)}</button>)}</details>}
+ </div>
+ </>}</div></div>;
 }

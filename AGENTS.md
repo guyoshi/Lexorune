@@ -16,3 +16,5 @@ ADR-0008 obrigatório: leia docs/technical/WORLD_PACK_SPEC.md e docs/pedagogy/LE
 ADR-0009: seguir docs/decisions/0009-progressive-maps-and-learning-memory.md. Mapa local progressivo e mapa principal, sem grade; memória própria por perguntas opcionais, compilação pedagógica por nível. Sem acesso à memória GPT.
 
 ADR-0010: ler docs/decisions/0010-session-exchange-and-follow-up-questions.md. Pack pré-mundo e intercâmbio por sessão completa; memória em árvore, toda personalização pedagógica; rotas alternativas explicitamente validadas.
+
+ADR-0011: priorizar A0–B2 EN/ES, B1 autonomia/B2 fluência funcional, C1/C2 e expansão posteriores. Ler docs/pedagogy/CORE_FLUENCY.md; núcleo obrigatório de alta frequência, gramática e conversação não substituível por personalização. Etapa 16 valida primeira jornada antes de maestria.
