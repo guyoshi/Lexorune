@@ -42,3 +42,47 @@ export function gradeActivity(activity:EarlyActivity,locale:TargetLocale,answer:
  const aliases=locale.startsWith("es")?activity.chunk.aliasesEs:activity.chunk.aliasesEn;
  return aliases.some(x=>canonical(x)===canonical(answer))?"correct":"incorrect";
 }
+
+// Separate contextual assessment prompts (no translation or model on the assessment screen).
+const assessment:Record<string,readonly [string,string,string,string]>={
+ "hello":["Uma pessoa acabou de chegar à recepção. Cumprimente sem indicar horário.","Someone arrives at reception. Greet them without mentioning the time.","Você encontra uma nova vizinha. Cumprimente-a.","You meet a new neighbour. Greet her."],
+ "morning":["São 8h e você entra no trabalho. Cumprimente.","It is 8 am and you arrive at work. Greet someone.","Você chega à padaria às 9h. Cumprimente.","You arrive at the bakery at 9 am. Greet someone."],
+ "bye":["A conversa terminou e você vai embora.","The conversation is over and you are leaving.","Você deixa a recepção. Despeça-se.","You leave reception. Say goodbye."],
+ "thanks":["Uma pessoa encontra sua bolsa e devolve a você.","Someone finds and returns your bag.","O atendente entrega o que pediu. Agradeça.","The assistant gives you what you asked for. Thank them."],
+ "please":["Acrescente uma expressão curta de cortesia a um pedido.","Add a short polite word to a request.","Você pede um favor. Qual expressão deixa o pedido educado?","You ask a favour. Which phrase makes the request polite?"],
+ "excuse":["Chame educadamente alguém que está de costas.","Politely get the attention of someone facing away.","Você precisa passar por alguém no corredor. Peça licença.","You need to pass someone in the corridor. Excuse yourself."],
+ "sorry":["Você derrubou algo de outra pessoa por acidente. Peça desculpas.","You accidentally drop someone's belongings. Apologise.","Você chega atrasado e quer se desculpar.","You arrive late and want to apologise."],
+ "my-name":["Num encontro novo, represente Ana e apresente-se pelo nome.","At a new meeting, play Ana and introduce yourself by name.","No balcão, represente Ana e diga seu nome.","At the desk, play Ana and give your name."],
+ "your-name":["A pessoa se aproximou, mas não se apresentou. Pergunte o nome.","Someone approaches but has not introduced themselves. Ask their name.","Você conhece uma colega nova. Pergunte como ela se chama.","You meet a new colleague. Ask their name."],
+ "meet":["A colega se apresenta. Responda com uma expressão de prazer.","A colleague introduces herself. Respond politely.","Você acaba de conhecer alguém. Diga que é um prazer.","You have just met someone. Say that it is a pleasure."],
+ "and-you":["Você disse como se chama. Devolva a pergunta sem repeti-la toda.","You have said your name. Ask the same question back briefly.","Você respondeu a uma pergunta. Agora devolva a pergunta de forma curta.","You answered a question. Briefly ask the other person in return."],
+ "understand":["O atendente explicou algo, mas você não compreendeu. Diga isso.","The assistant explained something you did not understand. Say so.","Uma colega diz algo que você não compreende. Explique.","A colleague says something you do not understand. Explain."],
+ "repeat":["Você perdeu parte de uma instrução. Peça que diga novamente.","You missed part of an instruction. Ask them to say it again.","Você não ouviu direito uma frase. Peça repetição.","You did not catch a sentence. Ask for repetition."],
+ "slowly":["O anúncio foi rápido; peça que falem mais devagar.","The announcement was fast; ask for slower speech.","A pessoa fala depressa demais. Solicite uma velocidade menor.","Someone speaks too fast. Ask for slower speech."],
+ "meaning":["Você vê uma expressão desconhecida. Pergunte o significado.","You see an unfamiliar expression. Ask its meaning.","Uma palavra nova apareceu na conversa. Pergunte o que significa.","A new word came up in conversation. Ask what it means."]
+};
+export type StudyMode="practice"|"transfer"|"retention";
+export function studyActivities(phase:EarlyPhase,mode:StudyMode):EarlyActivity[]{
+ if(mode==="practice")return makeActivities(phase);
+ const list=mode==="transfer"?[...phase.chunks].reverse():[...phase.chunks.slice(1),phase.chunks[0]];
+ return list.map(chunk=>({id:phase.id+"."+mode+"."+chunk.id,kind:"recall",chunk,options:[]}));
+}
+export function studyPrompt(activity:EarlyActivity,mode:StudyMode,locale:SupportLocale){
+ if(mode==="practice")return support(activity.chunk.context,locale);
+ const p=assessment[activity.chunk.id];if(!p)throw Error("missing assessment prompt");
+ return p[(mode==="retention"?2:0)+(locale==="en-GB"?1:0)];
+}
+export function languageNote(phase:string,targetLocale:TargetLocale,ui:SupportLocale){
+ const es=targetLocale.startsWith("es"),notes:Record<string,[string,string]> = es?{
+ "island.greet":["Em hola, o h não tem som. Buenos días é um cumprimento da manhã.","The h in hola is silent. Buenos días is a morning greeting."],
+ "island.courtesy":["Perdón pode pedir licença ou desculpas; disculpe é útil em situações mais formais.","Perdón can attract attention or apologise; disculpe is useful in more formal situations."],
+ "island.name":["Me llamo usa um pronome reflexivo. ¿Cómo te llamas? é informal; ¿Cómo se llama usted? é formal.","Me llamo uses a reflexive pronoun. ¿Cómo te llamas? is informal; ¿Cómo se llama usted? is formal."],
+ "island.repair":["No vem antes do verbo: no entiendo. Puedes é informal; puede é mais formal.","No precedes the verb: no entiendo. Puedes is informal; puede is more formal."]
+ }:{
+ "island.greet":["Em hello, pronuncie o h. Good morning indica a manhã.","Pronounce the h in hello. Good morning is used in the morning."],
+ "island.courtesy":["Please deixa pedidos mais educados. Excuse me chama atenção; sorry pede desculpas.","Please softens requests. Excuse me attracts attention; sorry apologises."],
+ "island.name":["O sujeito I normalmente aparece. I'm é a contração de I am; what's = what is.","The subject I is normally present. I'm contracts I am; what's contracts what is."],
+ "island.repair":["Don't = do not. Use Can you…? para pedir algo; Could you…? é outra forma educada.","Don't contracts do not. Use Can you…? to make a request; Could you…? is another polite form."]
+ };
+ return notes[phase]?.[ui==="en-GB"?1:0]??"";
+}
