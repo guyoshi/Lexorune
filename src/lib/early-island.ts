@@ -86,3 +86,27 @@ export function languageNote(phase:string,targetLocale:TargetLocale,ui:SupportLo
  };
  return notes[phase]?.[ui==="en-GB"?1:0]??"";
 }
+
+// Approved context changes the real exercise prompt, not merely a decorative badge.
+export function contextualPracticePrompt(a:EarlyActivity,context:string,ui:SupportLocale){
+ const places:Record<string,[string,string]>={travel:["na recepção de um hotel","at hotel reception"],work:["no trabalho","at work"],study:["na escola","at school"],daily_life:["numa loja","in a shop"],culture:["num museu","in a museum"],community:["num centro comunitário","at a community centre"]};
+ const place=places[context]??places.community,loc=ui==="en-GB"?1:0;
+ const prompts:Record<string,[string,string]>={
+ "hello":[`Você chega ${place[0]}. Cumprimente sem indicar horário.`,`You arrive ${place[1]}. Greet someone without mentioning the time.`],
+ "morning":[`São 9h. Você chega ${place[0]}. Cumprimente.`,`It is 9 am. You arrive ${place[1]}. Greet someone.`],
+ "bye":[`Você terminou uma conversa ${place[0]} e vai embora. Despeça-se.`,`Your conversation ${place[1]} is over. Say goodbye.`],
+ "thanks":[`Alguém ${place[0]} ajuda você. Agradeça.`,`Someone ${place[1]} helps you. Thank them.`],
+ "please":[`Você quer fazer um pedido educado ${place[0]}. Qual expressão usa?`,`You want to make a polite request ${place[1]}. Which expression do you use?`],
+ "excuse":[`Você precisa chamar a atenção de alguém ${place[0]}. Peça licença.`,`You need to get someone's attention ${place[1]}. Excuse yourself.`],
+ "sorry":[`Você esbarra sem querer em alguém ${place[0]}. Peça desculpas.`,`You accidentally bump into someone ${place[1]}. Apologise.`],
+ "my-name":[`Você está ${place[0]}. Represente Ana e diga seu nome.`,`You are ${place[1]}. Play Ana and introduce yourself by name.`],
+ "your-name":[`Você conhece alguém ${place[0]}. Pergunte o nome.`,`You meet someone ${place[1]}. Ask their name.`],
+ "meet":[`Uma pessoa ${place[0]} acaba de se apresentar. Responda com prazer.`,`Someone ${place[1]} has just introduced themselves. Respond politely.`],
+ "and-you":[`Durante uma apresentação ${place[0]}, você já respondeu. Devolva a pergunta.`,`During an introduction ${place[1]}, you have answered. Ask the same question back.`],
+ "understand":[`Você não entendeu uma explicação ${place[0]}. Diga isso.`,`You did not understand an explanation ${place[1]}. Say so.`],
+ "repeat":[`Você perdeu parte de uma instrução ${place[0]}. Peça repetição.`,`You missed part of an instruction ${place[1]}. Ask for repetition.`],
+ "slowly":[`Uma pessoa fala rápido demais ${place[0]}. Peça que fale mais devagar.`,`Someone speaks too fast ${place[1]}. Ask them to speak more slowly.`],
+ "meaning":[`Você ouviu uma expressão nova ${place[0]}. Pergunte seu significado.`,`You heard a new expression ${place[1]}. Ask its meaning.`]
+ };
+ return prompts[a.chunk.id]?.[loc]??support(a.chunk.context,ui);
+}

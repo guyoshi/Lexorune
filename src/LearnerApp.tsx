@@ -10,7 +10,6 @@ import {resolveAccountLocale} from "./lib/locale";
 import {countryCode} from "./lib/countries";
 import {Review} from "./Review";
 import {Mission} from "./Mission";
-import {WorldPackDraft} from "./WorldPackDraft";
 import {TeachingPack} from "./TeachingPack";
 import {IslandStudy} from "./IslandStudy";
 import {projectInstructions} from "./lib/flp";
