@@ -1,5 +1,5 @@
 # Matriz de requisitos
-Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, implementado, testado, lançado, adiado, descartado. Toda alteração exige evidência/commit/teste. Todos abaixo ainda não implementados no NOVO produto; o arquivo antigo não conta como entrega.
+Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, implementado, testado, lançado, adiado, descartado. Toda alteração exige evidência/commit/teste. O arquivo antigo não conta como entrega. Estados refletem evidências registradas.
 | ID | Requisito | Estado | Etapa |
 |---|---|---|---|
 | PED-001 | Blocos reutilizáveis e gramática contextual | aprovado | 5 |
@@ -23,8 +23,8 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | GAME-006 | Moedas e colecionáveis sem bloquear ensino | aprovado | 11 |
 | GAME-007 | Música original/licenciada | proposto | 11 |
 | UX-001 | Continuar aventura/mapa/mochila | aprovado | 9 |
-| UX-002 | Onboarding por telas, opções e campo livre | aprovado | 4 |
-| UX-003 | Configurações gerais e por aventura | aprovado | 4 |
+| UX-002 | Onboarding por telas, opções e campo livre | implementado (CI/E2E pendentes) | 4 |
+| UX-003 | Configurações gerais e por aventura | parcial (tema/som/IA/perfil/aventura) | 4 |
 | UX-004 | Minhas habilidades com revisão | aprovado | 8 |
 | UX-005 | Feedback visual/sonoro conciso e acessível | aprovado | 6 |
 | AI-001 | FLP versionado, prompts autossuficientes | aprovado | 7 |
@@ -32,9 +32,9 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | AI-003 | Checkpoints e retomada | aprovado | 7 |
 | AI-004 | Personalização no onboarding e entre mundos | aprovado | 7 |
 | AI-005 | Conversação voz externa, dúvida e avaliação | aprovado | 7 |
-| DATA-001 | Aventuras independentes, auth/RLS | aprovado | 4 |
+| DATA-001 | Aventuras independentes, auth/RLS | implementado; RLS SQL testado, E2E pendente | 4 |
 | DATA-002 | Estatísticas internas e privacidade | aprovado | 13 |
-| TECH-001 | PWA + Cloudflare + Supabase isolado | aprovado | 3 |
+| TECH-001 | PWA + Cloudflare + Supabase isolado | deploy/auth básico confirmado; PWA pendente | 3 |
 | TECH-002 | TTS navegador com fallback e testes | aprovado | 6 |
 | TECH-003 | ICS e prompt de lembrete GPT | aprovado | 12 |
 | TECH-004 | Google OAuth e Web Push | proposto | 12 |
@@ -42,9 +42,10 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | BIZ-001 | Freemium + plano pago | aprovado | 15 |
 | BIZ-002 | Preço proposto e validação marca | proposto | 15 |
 | DOC-001 | Constituição, visão, matriz, handoff, registros | implementado (documentos, revisão pendente) | 2 |
-
 | UX-006 | Caminho principal único evidente e tarefas simples | aprovado | 9 |
 | PED-014 | Livros graduados com compreensão testada | aprovado | 10 |
 | AI-006 | JSON temporário, fluxo guiado sem jargão | aprovado | 7 |
-| TECH-006 | Scaffold, auth opcional, manifest, CI | implementado (build/runtime pendentes) | 3 |
+| TECH-006 | Scaffold, auth opcional, manifest, CI | build e testes iniciais aprovados; runtime parcial | 3 |
 
+
+| DATA-003 | Administração separada, autorização servidor e troca segura de senha | planejado | 13 |

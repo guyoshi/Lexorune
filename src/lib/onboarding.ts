@@ -1,0 +1,26 @@
+export const languages = [
+ ['pt-BR','Português (Brasil)'],['pt-PT','Português (Portugal)'],['en-GB','Inglês (Reino Unido)'],['en-US','Inglês (Estados Unidos)'],['es-ES','Espanhol (Espanha)'],['es-MX','Espanhol (México)'],['fr','Francês'],['it','Italiano'],['de','Alemão'],['ja','Japonês'],['zh','Mandarim'],['ko','Coreano'],['ar','Árabe'],['ru','Russo'],['other','Outro']
+] as const;
+export const supportedInstruction=languages.slice(0,6);
+export const goals=[['travel','Viajar'],['work','Trabalhar'],['everyday','Conversar no dia a dia'],['study','Estudar'],['culture','Conhecer outras culturas'],['other','Outro']] as const;
+export const levels=[['beginner','Estou começando do zero'],['some','Sei algumas palavras e frases'],['intermediate','Já consigo conversar um pouco'],['advanced','Já me comunico com facilidade'],['unsure','Não sei ainda']] as const;
+export const targets=[['en-GB','Inglês britânico'],['en-US','Inglês americano'],['es-ES','Espanhol da Espanha'],['es-MX','Espanhol do México']] as const;
+export type Profile={user_id:string;display_name:string;origin_country:string;residence_country:string;native_language:string;known_languages:string[];preferred_ai:'chatgpt'|'claude'|'other';theme:'auto'|'light'|'dark';sound_enabled:boolean;onboarding_complete:boolean};
+export type AdventureInput={target_language:string;target_locale:string;instruction_locale:string;goal:string;goal_detail:string;self_reported_level:string;daily_minutes:15|30};
+export type Adventure=AdventureInput&{id:string;user_id:string;created_at:string};
+export function defaultProfile(user_id:string):Profile{return {user_id,display_name:'',origin_country:'',residence_country:'',native_language:'pt-BR',known_languages:[],preferred_ai:'chatgpt',theme:'auto',sound_enabled:true,onboarding_complete:false};}
+export function defaultAdventure():AdventureInput{return {target_language:'',target_locale:'',instruction_locale:'',goal:'',goal_detail:'',self_reported_level:'',daily_minutes:15};}
+export function langLabel(code:string){return languages.find(x=>x[0]===code)?.[1]??code;}
+export function targetLabel(code:string){return targets.find(x=>x[0]===code)?.[1]??code;}
+export function chooseTarget(a:AdventureInput,locale:string):AdventureInput{
+ if(!targets.some(t=>t[0]===locale))return a;
+ const language=locale.split('-')[0];
+ return {...a,target_language:language,target_locale:locale,instruction_locale:a.instruction_locale.split('-')[0]===language?'':a.instruction_locale};
+}
+export function validAdventure(a:AdventureInput){
+ return targets.some(t=>t[0]===a.target_locale)&&a.target_language===a.target_locale.split('-')[0]&&supportedInstruction.some(t=>t[0]===a.instruction_locale)&&a.instruction_locale.split('-')[0]!==a.target_language&&goals.some(t=>t[0]===a.goal)&&levels.some(t=>t[0]===a.self_reported_level)&&[15,30].includes(a.daily_minutes)&&a.goal_detail.length<=240;
+}
+export function validProfile(p:Profile){return p.display_name.trim().length>0&&p.display_name.length<=80&&languages.some(t=>t[0]===p.native_language)&&p.known_languages.length<=12&&p.origin_country.length<=80&&p.residence_country.length<=80;}
+export function readDraft<T>(key:string,fallback:T):T{try{const raw=sessionStorage.getItem(key);if(!raw)return fallback;const parsed=JSON.parse(raw);return parsed&&typeof parsed==='object'?{...fallback,...parsed}:fallback;}catch{return fallback;}}
+export function saveDraft(key:string,value:unknown){try{sessionStorage.setItem(key,JSON.stringify(value));}catch{/* storage unavailable */}}
+export function clearDraft(key:string){try{sessionStorage.removeItem(key);}catch{/* storage unavailable */}}

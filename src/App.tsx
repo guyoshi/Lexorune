@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { brand } from "./brand";
+import { LearnerApp } from "./LearnerApp";
 import { supabase } from "./lib/supabase";
 
 export function App(){
@@ -46,7 +47,7 @@ export function App(){
  return <main className="shell">
   <header className="brand"><img src="/icon.svg" alt="" width="58" height="58"/><h1>{brand.name}</h1><p>{brand.tagline}</p></header>
   <section className="panel" aria-labelledby="heading">
-    {loading?<><h2 id="heading">Abrindo sua aventura…</h2><p role="status">Aguarde.</p></>:!supabase?<><h2 id="heading">A aventura está sendo preparada</h2><p>O acesso será disponibilizado quando a conexão estiver configurada.</p><small>Versão de desenvolvimento 0.0.1</small></>:session?<><h2 id="heading">Bem-vindo à aventura!</h2><p>O acesso está conectado. As primeiras aventuras serão adicionadas na próxima etapa.</p><button disabled={busy} onClick={logout}>Sair</button></>:<>
+    {loading?<><h2 id="heading">Abrindo sua aventura…</h2><p role="status">Aguarde.</p></>:!supabase?<><h2 id="heading">A aventura está sendo preparada</h2><p>O acesso será disponibilizado quando a conexão estiver configurada.</p><small>Versão de desenvolvimento 0.0.2</small></>:session?<LearnerApp key={session.user.id} userId={session.user.id} onLogout={logout}/>:<>
     <h2 id="heading">{mode==="login"?"Entrar":"Criar conta"}</h2>
     <form onSubmit={submit}>
       <label htmlFor="email">E-mail</label><input id="email" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/>
