@@ -72,6 +72,14 @@ begin
   foreach phaseid in array array['island.book','island.boss'] loop
    if (select state from public.lexorune_locale_route(ad) where phase_id=phaseid)<>'available' then raise exception 'special not unlocked';end if;
    foreach kind in array array['practice','transfer'] loop
+    if kind='transfer' and phaseid='island.boss' then
+     insert into public.island_study_runs(adventure_id,phase_id,mode) values(ad,phaseid,kind) returning id into run;
+     ord:=0;for chunk in select value from jsonb_array_elements(special->phaseid->kind) loop
+      insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,phaseid||'.'||kind||'.'||(chunk->>'id'),'wrong') returning result into v_result;
+      if v_result<>'incorrect' then raise exception 'incorrect Guardian answer passed';end if;ord:=ord+1;
+     end loop;
+     if exists(select 1 from public.locale_phase_approvals where adventure_id=ad and phase_id=phaseid) then raise exception 'failed Guardian approved';end if;
+    end if;
     insert into public.island_study_runs(adventure_id,phase_id,mode) values(ad,phaseid,kind) returning id into run;
     ord:=0;for chunk in select value from jsonb_array_elements(special->phaseid->kind) loop
      insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,phaseid||'.'||kind||'.'||(chunk->>'id'),chunk->>lang) returning result into v_result;
@@ -103,6 +111,26 @@ begin
  end loop;
 end $$;
 reset role;
+-- Simulate elapsed server time for the book and Guardian, never claim actual human retention.
+update public.locale_phase_approvals set transfer_at=now()-interval '25 hours' where adventure_id::text like 'b3000000-0000-4000-8000-00000000001%' and phase_id in ('island.book','island.boss');
+set local role authenticated;
+do $$
+declare run uuid;ad uuid;u uuid;loc text;lang text;phaseid text;chunk jsonb;ord integer;v_result text;fixtures jsonb:='{"island.book":[{"id":"name","en":"Eva","es":"Eva"},{"id":"item","en":"a ticket","es":"un billete"},{"id":"need","en":"water","es":"agua"}],"island.boss":[{"id":"greeting","en":"Hello!","es":"¡Hola!"},{"id":"introduce","en":"My name is Eva.","es":"Me llamo Eva."},{"id":"request","en":"I need water.","es":"Necesito agua."},{"id":"location","en":"Where is the station?","es":"¿Dónde está la estación?"},{"id":"repair","en":"I don''t understand.","es":"No entiendo."},{"id":"help","en":"Can you help me?","es":"¿Puedes ayudarme?"},{"id":"read","en":"a map","es":"un mapa"}]}'::jsonb;
+begin
+ for i in 1..4 loop
+ u:=('b3000000-0000-4000-8000-00000000000'||i)::uuid;ad:=('b3000000-0000-4000-8000-00000000001'||i)::uuid;
+ loc:=(array['en-GB','en-US','es-ES','es-MX'])[i];lang:=left(loc,2);perform set_config('request.jwt.claim.sub',u::text,true);
+ foreach phaseid in array array['island.book','island.boss'] loop
+  insert into public.island_study_runs(adventure_id,phase_id,mode) values(ad,phaseid,'retention') returning id into run;
+  ord:=0;for chunk in select value from jsonb_array_elements(fixtures->phaseid) loop
+   insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,phaseid||'.retention.'||(chunk->>'id'),chunk->>lang) returning result into v_result;
+   if v_result<>'correct' then raise exception 'special retention grading';end if;ord:=ord+1;
+  end loop;
+  if not exists(select 1 from public.locale_phase_approvals where adventure_id=ad and phase_id=phaseid and retained_at is not null) then raise exception 'special retention not recorded';end if;
+ end loop;
+ end loop;
+end $$;
+reset role;
 do $$ begin if exists(select 1 from public.island_study_receipts where answer is not null) then raise exception 'raw answers retained';end if;end $$;
-select '4 variants; 48 phase paths, packs, replay, failed transfer and delayed retention passed; rollback' verification;
+select '4 variants; 48 phase paths, packs, replay, failed transfer/Guardian and delayed book/Guardian retention passed; rollback' verification;
 rollback;
