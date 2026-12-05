@@ -1,5 +1,7 @@
 import type {UiLocale} from "./locale";
 export const english:Record<string,string>={
+  "Pré-requisitos": "Prerequisites",
+  "Bloqueada": "Locked",
   "Reino Unido": "United Kingdom",
   "Estados Unidos": "United States",
   "Espanha": "Spain",

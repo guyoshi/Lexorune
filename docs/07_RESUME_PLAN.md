@@ -45,3 +45,6 @@ Ao concluir 9.1, registrar evidências e status por requisito; não começar 10.
 
 ### Registro incremental 9.1
 Implementação de cartões de alvo e telas de confirmação/recuperação/redefinição adicionada após o ponto de referência acima. CI novo e testes reais ainda não confirmados; manter 9.1 como unidade atual. Ver handoff e pesquisa 9.1. Não refazer código já implementado.
+
+### Registro incremental 10.1
+Preferência icon-first aprovada; registro de 12 fases e dependências, validador de snapshot parametrizado, mapa interativo, registro de conteúdo inicial. Próximo trabalho: terminar 10.1 no servidor (migração versionada, tentativas, validação, desbloqueio, concorrência, RLS); somente fase 1 executável. Gates E2E/deploy 9.1 seguem abertos.

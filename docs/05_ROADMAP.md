@@ -20,3 +20,5 @@ Marcos: 0.0.1 fundação (1–3); 0.0.2 protótipo (4–6); 0.0.3 estudo (7–8)
 
 
 Detalhamento executável das etapas restantes, gates e pontos de parada: [07_RESUME_PLAN.md](07_RESUME_PLAN.md). Referência atual: 9.1 fechamento visual/auth/flags antes de 10.1. Versão de código 0.0.7-dev; CI final aprovado, deploy/E2E não confirmados. Numeração original mantida.
+
+Retomada atual: 10.1 em desenvolvimento (fundação cliente); pendências de deploy e E2E da 9.1 permanecem abertas. Detalhes no handoff.

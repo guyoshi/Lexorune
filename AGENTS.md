@@ -8,3 +8,5 @@ Antes de cada etapa, pesquise referências pedagógicas e técnicas relevantes e
 Interface e explicações usam o mesmo locale global do perfil (PT/EN inicialmente); não reintroduzir escolha separada. ADR-0006 supersede decisões anteriores.
 
 Retomada: ler também docs/07_RESUME_PLAN.md integralmente. Um pedido 'siga' executa somente a próxima unidade detalhada; encerrar com testes, evidências, bloqueios, atualização do handoff e próxima unidade. Não confundir plano ou CI com deploy/validação de navegador. Aprovação visual híbrida já recebida; finalizar 9.1 antes de 10.1. Não repetir perguntas respondidas nem apagar progresso. Minigames ainda exigem aprovação individual.
+
+Direção visual do criador: interface icon-first, bandeiras e elementos interativos; textos curtos, rótulos acessíveis e instruções pedagógicas intactas. Consultar docs/game/DESIGN_SYSTEM.md em cada unidade.

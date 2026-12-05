@@ -37,22 +37,22 @@ export function gradeRecall(index:number,locale:string,answer:string){
  if(variants.some(v=>normalise(v)===a))return "correct" as const;
  return "incorrect" as const;
 }
-export function validSnapshot(value:unknown):value is Snapshot{
+export function validSnapshot(value:unknown,phaseSteps:readonly Step[]=steps):value is Snapshot{
  if(!value||typeof value!=="object")return false;
  const s=value as Snapshot;
- if(!Number.isInteger(s.cursor)||s.cursor<0||s.cursor>steps.length||!Array.isArray(s.outcomes)||s.outcomes.length!==s.cursor)return false;
+ if(!Number.isInteger(s.cursor)||s.cursor<0||s.cursor>phaseSteps.length||!Array.isArray(s.outcomes)||s.outcomes.length!==s.cursor)return false;
  return s.outcomes.every((o,i)=>{
-  if(!o||o.id!==steps[i].id||typeof o.assisted!=="boolean")return false;
-  const k=steps[i].kind;
+  if(!o||o.id!==phaseSteps[i].id||typeof o.assisted!=="boolean")return false;
+  const k=phaseSteps[i].kind;
   if(k==="discover")return o.modality==="exposure"&&o.result==="observed";
   if(k==="repeat")return o.modality==="speaking-self-report"&&["self-reported","skipped"].includes(o.result);
   if(k==="listen")return ["listening","reading"].includes(o.modality)&&["correct","incorrect"].includes(o.result);
   return o.modality===(k==="recall"?"writing":"reading")&&["correct","incorrect"].includes(o.result);
  });
 }
-export function advance(snapshot:Snapshot,outcome:Outcome):Snapshot{
+export function advance(snapshot:Snapshot,outcome:Outcome,phaseSteps:readonly Step[]=steps):Snapshot{
  const next={cursor:snapshot.cursor+1,outcomes:[...snapshot.outcomes,outcome]};
- if(!validSnapshot(next))throw Error("Invalid practice outcome");
+ if(!validSnapshot(next,phaseSteps))throw Error("Invalid practice outcome");
  return next;
 }
 export const lessonText={
