@@ -29,3 +29,5 @@ ADR-0009: mapa de dois níveis, caminhos progressivos e memória conversacional 
 
 ## Incremento servidor 10.1
 Migração aplicada 20261205212141; 21 mundos, 12 fases e grafo AND, missão inicial; RLS e catálogos read-only, RPC de acesso, recibos de prática graduados no servidor. Testes SQL sintéticos com rollback passaram, nenhum dado antigo alterado. Cliente usa recibos, CI/browser pendentes. Nenhuma aprovação de domínio emitida; gate pack, transferência/retenção, OR e mapas ainda pendentes. ADR-0010 formaliza árvore e intercâmbio por sessão.
+
+Verificação do commit cbf0e362df1a71d470e374d4b4f5b061940020f1: CI concluído com sucesso (run 47570870234), 34/34 testes, build aprovado, npm audit --omit=dev sem vulnerabilidades reportadas. Supabase: 21 mundos, 12 fases, uma missão habilitada, zero aprovações, zero respostas brutas retidas. Advisor mantém aviso de senha vazada desativada e INFO de tabela privada FLP sem política; nenhuma alteração nesses itens. Deploy/E2E, concorrência real, gate pack, evidência independente/retida, rotas OR e mapa progressivo pendentes.
