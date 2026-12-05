@@ -8,3 +8,5 @@ Gate etapa 9: propor três direções visuais completas antes de implementar, co
 Etapa 6 apenas UI funcional provisória; interface PT/EN selecionável. Aprovação de três propostas na etapa 9 permanece obrigatória.
 
 Interface e explicações possuem uma configuração única; sem pergunta redundante por aventura. Missão externa em três ações, instruções técnicas opcionais.
+
+Aprovação explícita do criador: Terras de Rune como base visual, paisagens naturais e diversidade cultural da Odisseia Encantada, cartografia e diários de Crônicas de Lexorune. Isométrico acolhedor, magia em ambientes vivos e claros, interface limpa; esta direção está aprovada, implementação definitiva ainda pendente. Onboarding: origem e residência por lista selecionável de países/territórios, busca opcional, sem digitação livre como resposta.

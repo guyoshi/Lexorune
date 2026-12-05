@@ -205,7 +205,11 @@ const english:Record<string,string>={
   "Retenção observada": "Retention observed",
   "Praticada": "Practised",
   "Fala": "Speaking",
-  "Revisar habilidade": "Review skill"
+  "Revisar habilidade": "Review skill",
+  "Selecione um país": "Select a country",
+  "Buscar país na lista": "Search country list",
+  "Filtrar países": "Filter countries",
+  "Países na lista": "Countries in list"
 };
 export function translate(locale:UiLocale,key:string){return locale==="en-GB"?(english[key]??key):key;}
 export function normaliseUi(value:unknown):UiLocale{return value==="en-GB"?"en-GB":"pt-BR";}

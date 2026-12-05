@@ -47,8 +47,9 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | AI-006 | JSON temporário, fluxo guiado sem jargão | aprovado | 7 |
 | TECH-006 | Scaffold, auth opcional, manifest, CI | build e testes iniciais aprovados; runtime parcial | 3 |
 | DATA-003 | Administração separada, autorização servidor e troca segura de senha | planejado | 13 |
-| UX-007 | Três alternativas de UI e aprovação antes de design definitivo | aprovado | 9 |
+| UX-007 | Três alternativas de UI e aprovação antes de design definitivo | propostas apresentadas e direção híbrida aprovada pelo criador | 9 |
 | PED-015 | Motor de prática inicial com modalidades e checkpoint | implementado; RLS SQL testado, CI aprovado, browser pendente | 6 |
 | UX-008 | Interface PT/EN e expansão FR/IT/DE | inicial implementado; CI aprovado, browser pendente | 6 |
 | DOC-002 | Pesquisa e fontes antes de cada etapa | aprovado | contínuo |
 | UX-009 | Interface e explicações unificadas | implementado; CI aprovado; E2E pendente | 7 |
+| UX-010 | Origem e residência por seleção de países; busca opcional | implementado; CI/browser pendentes | 9 |

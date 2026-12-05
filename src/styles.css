@@ -9,3 +9,5 @@
 .mission details{margin:12px 0}.mission-link{display:block;text-align:center;padding:12px;border:1px solid #638879;border-radius:12px;color:inherit;margin-top:8px;min-height:44px}.mission input[type=file]{font-size:.85rem}.mission summary{cursor:pointer}.mission textarea{font-size:.85rem}
 
 .review-item{border-top:1px solid #638879;padding:12px 0}.review-item p{margin:5px 0}.review-item button{margin-top:5px}.review-item strong{font-size:1.1rem}
+
+.country-picker select{min-height:48px;margin:0}.country-picker details{margin:5px 0 10px}.country-picker summary{font-size:.85rem;cursor:pointer;min-height:28px}.country-picker input[type=search]{margin-top:5px}

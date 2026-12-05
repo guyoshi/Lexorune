@@ -1,4 +1,8 @@
 # Changelog
+## 0.0.6-dev — ajuste onboarding
+- Seletores de países/territórios com 249 códigos ISO, rótulos traduzidos, busca opcional, compatibilidade com valores antigos. CI/deploy pendentes.
+- Direção artística híbrida Terras de Rune aprovada; implementação definitiva pendente.
+
 ## 0.0.6-dev — 2026-12-05
 - FSRS-6 inicial, mochila, revisão por modalidade, fila limitada, retorno e emergência, RLS/CAS SQL testados.
 - CI anterior aprovado; novo CI/E2E pendentes; etapa 9 exige aprovação de 3 propostas.

@@ -2,6 +2,7 @@ import {useEffect,useState} from "react";
 import type {ReactNode} from "react";
 import {supabase} from "./lib/supabase";
 import {Practice} from "./Practice";
+import {CountrySelect} from "./CountrySelect";
 import {Review} from "./Review";
 import {Mission} from "./Mission";
 import {projectInstructions} from "./lib/flp";
@@ -31,7 +32,7 @@ function ProfileWizard({initial,onSave,onCancel}:{initial:Profile;onSave:(p:Prof
  async function next(){if(step<4){setDraft({profile:p,step:step+1});return;}if(!validProfile(p))return;setBusy(true);setNotice('');try{await onSave({...p,display_name:p.display_name.trim(),origin_country:p.origin_country.trim(),residence_country:p.residence_country.trim(),onboarding_complete:true});clearDraft(key);}catch{setNotice(t("Não conseguimos salvar. Tente novamente."));}finally{setBusy(false);}}
  return <><Wizard step={step} total={5} title={titles[step]} canNext={step===0?Boolean(p.display_name.trim()):step===2?Boolean(p.native_language):step===4?validProfile(p):true} busy={busy} lastLabel={t("Salvar perfil")} onNext={next} onBack={()=>setDraft({profile:p,step:step-1})} notice={notice}>
  {step===0&&<input aria-label={t("Seu nome")} maxLength={80} autoComplete="nickname" value={p.display_name} onChange={e=>set({display_name:e.target.value})} placeholder={t("Seu nome ou apelido")}/>}
- {step===1&&<div className="fields"><label htmlFor="origin">{t("País de origem (opcional)")}</label><input id="origin" maxLength={80} value={p.origin_country} onChange={e=>set({origin_country:e.target.value})} placeholder={t("Ex.: Brasil")}/><label htmlFor="residence">{t("Onde mora hoje? (opcional)")}</label><input id="residence" maxLength={80} value={p.residence_country} onChange={e=>set({residence_country:e.target.value})} placeholder={t("Ex.: Portugal")}/></div>}
+ {step===1&&<div className="fields"><label htmlFor="origin">{t("País de origem (opcional)")}</label><CountrySelect id="origin" value={p.origin_country} onChange={v=>set({origin_country:v})}/><label htmlFor="residence">{t("Onde mora hoje? (opcional)")}</label><CountrySelect id="residence" value={p.residence_country} onChange={v=>set({residence_country:v})}/></div>}
  {step===2&&<Choices items={languages} value={p.native_language} onChange={v=>set({native_language:v,known_languages:p.known_languages.filter(x=>x!==v)})}/>}
  {step===3&&<><p className="hint">{t("Selecione os idiomas que já consegue usar. Pode pular.")}</p><div className="choices">{languages.filter(x=>x[0]!==p.native_language).map(([v,label])=><button type="button" key={v} aria-pressed={p.known_languages.includes(v)} className={'choice '+(p.known_languages.includes(v)?'selected':'')} disabled={!p.known_languages.includes(v)&&p.known_languages.length>=12} onClick={()=>set({known_languages:p.known_languages.includes(v)?p.known_languages.filter(x=>x!==v):[...p.known_languages,v]})}>{t(label)}</button>)}</div></>}
  {step===4&&<><p className="hint">{t("Para missões de conversação futuras. Você pode mudar depois.")}</p><Choices items={[['chatgpt','ChatGPT'],['claude','Claude'],['other',t("Outra IA")]]} value={p.preferred_ai} onChange={v=>set({preferred_ai:v as Profile['preferred_ai']})}/><details><summary>{t("Configurar um projeto de IA (opcional)")}</summary><textarea readOnly rows={5} value={projectInstructions(p.interface_locale)} onFocus={e=>e.currentTarget.select()}/></details></>}
