@@ -1,0 +1,946 @@
+{
+  "version": "0.1.0",
+  "world_id": "island",
+  "routes": {
+    "en-GB": [
+      {
+        "phase_id": "island.greet",
+        "display_order": 1,
+        "requirement_groups": [],
+        "phrase_options": [
+          "Hello!",
+          "Good morning!",
+          "Goodbye!"
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.courtesy",
+        "display_order": 2,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ]
+        ],
+        "phrase_options": [
+          "Thank you.",
+          "Please.",
+          "Excuse me.",
+          "I'm sorry."
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.name",
+        "display_order": 3,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.courtesy"
+          ]
+        ],
+        "phrase_options": [
+          "My name is Ana.",
+          "What's your name?",
+          "Nice to meet you.",
+          "And you?"
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.repair",
+        "display_order": 4,
+        "requirement_groups": [
+          [
+            "island.name"
+          ]
+        ],
+        "phrase_options": [
+          "I don't understand.",
+          "Can you repeat that, please?",
+          "More slowly, please.",
+          "What does that mean?"
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.state",
+        "display_order": 5,
+        "requirement_groups": [
+          [
+            "island.name"
+          ],
+          [
+            "island.repair"
+          ]
+        ],
+        "phrase_options": [
+          "How are you?",
+          "I'm fine.",
+          "I'm tired."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.identify",
+        "display_order": 6,
+        "requirement_groups": [
+          [
+            "island.courtesy"
+          ]
+        ],
+        "phrase_options": [
+          "What's this?",
+          "It's water.",
+          "It's a map."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.have",
+        "display_order": 7,
+        "requirement_groups": [
+          [
+            "island.identify"
+          ]
+        ],
+        "phrase_options": [
+          "I have a map.",
+          "Do you have water?",
+          "Yes, I do."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.need",
+        "display_order": 8,
+        "requirement_groups": [
+          [
+            "island.have"
+          ],
+          [
+            "island.courtesy"
+          ]
+        ],
+        "phrase_options": [
+          "I need water.",
+          "I'd like water, please.",
+          "I want a map."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.location",
+        "display_order": 9,
+        "requirement_groups": [
+          [
+            "island.identify"
+          ],
+          [
+            "island.need"
+          ]
+        ],
+        "phrase_options": [
+          "Where is the station?",
+          "Here.",
+          "There."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.help",
+        "display_order": 10,
+        "requirement_groups": [
+          [
+            "island.repair"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ]
+        ],
+        "phrase_options": [
+          "Can you help me?",
+          "I need help.",
+          "Thank you."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.book",
+        "display_order": 11,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.name"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ]
+        ],
+        "phrase_options": [
+          "Hello. My name is Ana. I have a map. I need water. Where is the station?"
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.boss",
+        "display_order": 12,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.courtesy"
+          ],
+          [
+            "island.name"
+          ],
+          [
+            "island.repair"
+          ],
+          [
+            "island.state"
+          ],
+          [
+            "island.identify"
+          ],
+          [
+            "island.have"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ],
+          [
+            "island.help"
+          ],
+          [
+            "island.book"
+          ]
+        ],
+        "phrase_options": [
+          "Can you help me?",
+          "I need water."
+        ],
+        "released": false
+      }
+    ],
+    "en-US": [
+      {
+        "phase_id": "island.greet",
+        "display_order": 1,
+        "requirement_groups": [],
+        "phrase_options": [
+          "Hello!",
+          "Good morning!",
+          "Goodbye!"
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.courtesy",
+        "display_order": 2,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ]
+        ],
+        "phrase_options": [
+          "Thank you.",
+          "Please.",
+          "Excuse me.",
+          "I'm sorry."
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.name",
+        "display_order": 3,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.courtesy"
+          ]
+        ],
+        "phrase_options": [
+          "My name is Ana.",
+          "What's your name?",
+          "Nice to meet you.",
+          "And you?"
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.repair",
+        "display_order": 4,
+        "requirement_groups": [
+          [
+            "island.name"
+          ]
+        ],
+        "phrase_options": [
+          "I don't understand.",
+          "Can you repeat that, please?",
+          "More slowly, please.",
+          "What does that mean?"
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.state",
+        "display_order": 5,
+        "requirement_groups": [
+          [
+            "island.name"
+          ],
+          [
+            "island.repair"
+          ]
+        ],
+        "phrase_options": [
+          "How are you?",
+          "I'm fine.",
+          "I'm tired."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.identify",
+        "display_order": 6,
+        "requirement_groups": [
+          [
+            "island.courtesy"
+          ]
+        ],
+        "phrase_options": [
+          "What's this?",
+          "It's water.",
+          "It's a map."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.have",
+        "display_order": 7,
+        "requirement_groups": [
+          [
+            "island.identify"
+          ]
+        ],
+        "phrase_options": [
+          "I have a map.",
+          "Do you have water?",
+          "Yes, I do."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.need",
+        "display_order": 8,
+        "requirement_groups": [
+          [
+            "island.have"
+          ],
+          [
+            "island.courtesy"
+          ]
+        ],
+        "phrase_options": [
+          "I need water.",
+          "I'd like water, please.",
+          "I want a map."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.location",
+        "display_order": 9,
+        "requirement_groups": [
+          [
+            "island.identify"
+          ],
+          [
+            "island.need"
+          ]
+        ],
+        "phrase_options": [
+          "Where is the station?",
+          "Here.",
+          "There."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.help",
+        "display_order": 10,
+        "requirement_groups": [
+          [
+            "island.repair"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ]
+        ],
+        "phrase_options": [
+          "Can you help me?",
+          "I need help.",
+          "Thank you."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.book",
+        "display_order": 11,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.name"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ]
+        ],
+        "phrase_options": [
+          "Hello. My name is Ana. I have a map. I need water. Where is the station?"
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.boss",
+        "display_order": 12,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.courtesy"
+          ],
+          [
+            "island.name"
+          ],
+          [
+            "island.repair"
+          ],
+          [
+            "island.state"
+          ],
+          [
+            "island.identify"
+          ],
+          [
+            "island.have"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ],
+          [
+            "island.help"
+          ],
+          [
+            "island.book"
+          ]
+        ],
+        "phrase_options": [
+          "Can you help me?",
+          "I need water."
+        ],
+        "released": false
+      }
+    ],
+    "es-ES": [
+      {
+        "phase_id": "island.greet",
+        "display_order": 1,
+        "requirement_groups": [],
+        "phrase_options": [
+          "¡Hola!",
+          "¡Buenos días!",
+          "¡Adiós!"
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.courtesy",
+        "display_order": 2,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ]
+        ],
+        "phrase_options": [
+          "Gracias.",
+          "Por favor.",
+          "Perdón.",
+          "Lo siento."
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.name",
+        "display_order": 3,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.courtesy"
+          ]
+        ],
+        "phrase_options": [
+          "Me llamo Ana.",
+          "¿Cómo te llamas?",
+          "Mucho gusto.",
+          "¿Y tú?"
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.repair",
+        "display_order": 4,
+        "requirement_groups": [
+          [
+            "island.name"
+          ]
+        ],
+        "phrase_options": [
+          "No entiendo.",
+          "¿Puedes repetirlo, por favor?",
+          "Más despacio, por favor.",
+          "¿Qué significa eso?"
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.state",
+        "display_order": 5,
+        "requirement_groups": [
+          [
+            "island.name"
+          ],
+          [
+            "island.repair"
+          ]
+        ],
+        "phrase_options": [
+          "¿Cómo estás?",
+          "Estoy bien.",
+          "Estoy cansado/cansada."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.identify",
+        "display_order": 6,
+        "requirement_groups": [
+          [
+            "island.courtesy"
+          ]
+        ],
+        "phrase_options": [
+          "¿Qué es esto?",
+          "Es agua.",
+          "Es un mapa."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.have",
+        "display_order": 7,
+        "requirement_groups": [
+          [
+            "island.identify"
+          ]
+        ],
+        "phrase_options": [
+          "Tengo un mapa.",
+          "¿Tienes agua?",
+          "Sí."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.need",
+        "display_order": 8,
+        "requirement_groups": [
+          [
+            "island.have"
+          ],
+          [
+            "island.courtesy"
+          ]
+        ],
+        "phrase_options": [
+          "Necesito agua.",
+          "Quisiera agua, por favor.",
+          "Quiero un mapa."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.location",
+        "display_order": 9,
+        "requirement_groups": [
+          [
+            "island.identify"
+          ],
+          [
+            "island.need"
+          ]
+        ],
+        "phrase_options": [
+          "¿Dónde está la estación?",
+          "Aquí.",
+          "Allí."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.help",
+        "display_order": 10,
+        "requirement_groups": [
+          [
+            "island.repair"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ]
+        ],
+        "phrase_options": [
+          "¿Puedes ayudarme?",
+          "Necesito ayuda.",
+          "Gracias."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.book",
+        "display_order": 11,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.name"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ]
+        ],
+        "phrase_options": [
+          "Hola. Me llamo Ana. Tengo un mapa. Necesito agua. ¿Dónde está la estación?"
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.boss",
+        "display_order": 12,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.courtesy"
+          ],
+          [
+            "island.name"
+          ],
+          [
+            "island.repair"
+          ],
+          [
+            "island.state"
+          ],
+          [
+            "island.identify"
+          ],
+          [
+            "island.have"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ],
+          [
+            "island.help"
+          ],
+          [
+            "island.book"
+          ]
+        ],
+        "phrase_options": [
+          "¿Puedes ayudarme?",
+          "Necesito agua."
+        ],
+        "released": false
+      }
+    ],
+    "es-MX": [
+      {
+        "phase_id": "island.greet",
+        "display_order": 1,
+        "requirement_groups": [],
+        "phrase_options": [
+          "¡Hola!",
+          "¡Buenos días!",
+          "¡Adiós!"
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.courtesy",
+        "display_order": 2,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ]
+        ],
+        "phrase_options": [
+          "Gracias.",
+          "Por favor.",
+          "Perdón.",
+          "Lo siento."
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.name",
+        "display_order": 3,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.courtesy"
+          ]
+        ],
+        "phrase_options": [
+          "Me llamo Ana.",
+          "¿Cómo te llamas?",
+          "Mucho gusto.",
+          "¿Y tú?"
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.repair",
+        "display_order": 4,
+        "requirement_groups": [
+          [
+            "island.name"
+          ]
+        ],
+        "phrase_options": [
+          "No entiendo.",
+          "¿Puedes repetirlo, por favor?",
+          "Más despacio, por favor.",
+          "¿Qué significa eso?"
+        ],
+        "released": true
+      },
+      {
+        "phase_id": "island.state",
+        "display_order": 5,
+        "requirement_groups": [
+          [
+            "island.name"
+          ],
+          [
+            "island.repair"
+          ]
+        ],
+        "phrase_options": [
+          "¿Cómo estás?",
+          "Estoy bien.",
+          "Estoy cansado/cansada."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.identify",
+        "display_order": 6,
+        "requirement_groups": [
+          [
+            "island.courtesy"
+          ]
+        ],
+        "phrase_options": [
+          "¿Qué es esto?",
+          "Es agua.",
+          "Es un mapa."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.have",
+        "display_order": 7,
+        "requirement_groups": [
+          [
+            "island.identify"
+          ]
+        ],
+        "phrase_options": [
+          "Tengo un mapa.",
+          "¿Tienes agua?",
+          "Sí."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.need",
+        "display_order": 8,
+        "requirement_groups": [
+          [
+            "island.have"
+          ],
+          [
+            "island.courtesy"
+          ]
+        ],
+        "phrase_options": [
+          "Necesito agua.",
+          "Quisiera agua, por favor.",
+          "Quiero un mapa."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.location",
+        "display_order": 9,
+        "requirement_groups": [
+          [
+            "island.identify"
+          ],
+          [
+            "island.need"
+          ]
+        ],
+        "phrase_options": [
+          "¿Dónde está la estación?",
+          "Aquí.",
+          "Allí."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.help",
+        "display_order": 10,
+        "requirement_groups": [
+          [
+            "island.repair"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ]
+        ],
+        "phrase_options": [
+          "¿Puedes ayudarme?",
+          "Necesito ayuda.",
+          "Gracias."
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.book",
+        "display_order": 11,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.name"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ]
+        ],
+        "phrase_options": [
+          "Hola. Me llamo Ana. Tengo un mapa. Necesito agua. ¿Dónde está la estación?"
+        ],
+        "released": false
+      },
+      {
+        "phase_id": "island.boss",
+        "display_order": 12,
+        "requirement_groups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.courtesy"
+          ],
+          [
+            "island.name"
+          ],
+          [
+            "island.repair"
+          ],
+          [
+            "island.state"
+          ],
+          [
+            "island.identify"
+          ],
+          [
+            "island.have"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ],
+          [
+            "island.help"
+          ],
+          [
+            "island.book"
+          ]
+        ],
+        "phrase_options": [
+          "¿Puedes ayudarme?",
+          "Necesito agua."
+        ],
+        "released": false
+      }
+    ]
+  }
+}
