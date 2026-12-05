@@ -7,3 +7,5 @@
 .phrase{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:700;line-height:1.35;text-align:center;padding:18px 4px}.practice small{display:block;margin-top:8px}.locale-select{font-size:.9rem;max-width:180px;align-self:flex-end}.locale-select select{margin:4px 0}.practice progress{accent-color:#b9e8b3}
 
 .mission details{margin:12px 0}.mission-link{display:block;text-align:center;padding:12px;border:1px solid #638879;border-radius:12px;color:inherit;margin-top:8px;min-height:44px}.mission input[type=file]{font-size:.85rem}.mission summary{cursor:pointer}.mission textarea{font-size:.85rem}
+
+.review-item{border-top:1px solid #638879;padding:12px 0}.review-item p{margin:5px 0}.review-item button{margin-top:5px}.review-item strong{font-size:1.1rem}

@@ -1,4 +1,8 @@
 # Changelog
+## 0.0.6-dev — 2026-12-05
+- FSRS-6 inicial, mochila, revisão por modalidade, fila limitada, retorno e emergência, RLS/CAS SQL testados.
+- CI anterior aprovado; novo CI/E2E pendentes; etapa 9 exige aprovação de 3 propostas.
+
 ## 0.0.5-dev — 2026-12-05
 - Idioma da interface unificado às explicações, etapa extra removida.
 - FLP v1: conversa e pack restrito, RPCs privadas, schemas e importação; testes SQL aprovados. CI e navegador pendentes.

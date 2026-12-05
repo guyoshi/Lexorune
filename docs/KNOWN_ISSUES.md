@@ -7,3 +7,5 @@
 - Marca/domínio, licenças de legado, fontes/voz e IA externa ainda precisam validação.
 
 FLP: somente conversa de cumprimentos e pack contextual fase 3; sem aulas personalizadas executáveis, gate entre mundos, outros relatórios, nomes de arquivos, integração revisão, rate limits dedicados e E2E real. Locale global unificado; rascunhos antigos do wizard de aventura reiniciam em novo namespace.
+
+Etapa 8: revisão de três expressões apenas; FSRS cliente, sem histórico completo, fala/transferência não avaliadas, retorno só quando existe revisão anterior. Sinônimos apenas sugestões contextualizadas, não novos cartões. Emergência não equivale a sessão diária, indisponível sem itens descobertos/vencidos; revisão manual acessível. CI e browser pendentes. Lockfile ainda pendente.

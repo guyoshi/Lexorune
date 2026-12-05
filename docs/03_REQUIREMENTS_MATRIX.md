@@ -3,17 +3,17 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | ID | Requisito | Estado | Etapa |
 |---|---|---|---|
 | PED-001 | Blocos reutilizáveis e gramática contextual | aprovado | 5 |
-| PED-002 | FSRS + recuperação ativa multimodal | aprovado | 8 |
-| PED-003 | Sinônimos progressivos | aprovado | 8 |
+| PED-002 | FSRS + recuperação ativa multimodal | FSRS-6 inicial, escrita/leitura/escuta; CI/E2E pendentes | 8 |
+| PED-003 | Sinônimos progressivos | sugestões após retenção escrita; ensino próprio pendente | 8 |
 | PED-004 | Fonética, pares mínimos e variantes | aprovado | 10 |
 | PED-005 | Currículo universal A0–C2 com grafo | mapa e blueprint implementados; CI aprovado, revisão linguística pendente | 5 |
 | PED-006 | Quatro habilidades e quatro eixos de Nation | aprovado | 5 |
 | PED-007 | Histórias graduadas, diálogos, leitura/escuta extensiva, escrita aberta | aprovado | 10 |
 | PED-008 | Escritas próprias e romanização decrescente | aprovado | 15 |
 | PED-009 | Cultura, falsos cognatos e L3 | aprovado | 10 |
-| PED-010 | Avaliação can-do, retenção e transferência | aprovado | 8 |
-| PED-011 | Missão de retorno, reforço, teste de avanço | aprovado | 8 |
-| PED-012 | 15/30 min e emergência 5 min | aprovado | 8 |
+| PED-010 | Avaliação can-do, retenção e transferência | indicadores retenção inicial; transferência pendente | 8 |
+| PED-011 | Missão de retorno, reforço, teste de avanço | retorno/reforço inicial; teste de avanço pendente | 8 |
+| PED-012 | 15/30 min e emergência 5 min | revisão limitada + emergência; sessão completa pendente | 8 |
 | PED-013 | Conteúdo essencial completo dentro do app | aprovado | 10 |
 | GAME-001 | Capítulos/mundos/fases; caminhos paralelos | aprovado | 9 |
 | GAME-002 | Skins culturais, fases variáveis | aprovado | 9 |
@@ -25,9 +25,9 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | UX-001 | Continuar aventura/mapa/mochila | aprovado | 9 |
 | UX-002 | Onboarding por telas, opções e campo livre | implementado (CI aprovado, E2E pendente) | 4 |
 | UX-003 | Configurações gerais e por aventura | parcial (tema/som/IA/perfil/aventura) | 4 |
-| UX-004 | Minhas habilidades com revisão | aprovado | 8 |
+| UX-004 | Minhas habilidades com revisão | protótipo por modalidade; CI/E2E pendentes | 8 |
 | UX-005 | Feedback visual/sonoro conciso e acessível | aprovado | 6 |
-| AI-001 | FLP versionado, prompts autossuficientes | dois tipos implementados; CI/E2E pendentes | 7 |
+| AI-001 | FLP versionado, prompts autossuficientes | dois tipos implementados; CI aprovado; E2E pendente | 7 |
 | AI-002 | Importação segura, sem sobrescrita antiga | RPC SQL testada; E2E pendente | 7 |
 | AI-003 | Checkpoints e retomada | parcial conversa, SQL testado | 7 |
 | AI-004 | Personalização no onboarding e entre mundos | pack fase 3 restrito; integração/gate pendentes | 7 |
@@ -51,4 +51,4 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | PED-015 | Motor de prática inicial com modalidades e checkpoint | implementado; RLS SQL testado, CI aprovado, browser pendente | 6 |
 | UX-008 | Interface PT/EN e expansão FR/IT/DE | inicial implementado; CI aprovado, browser pendente | 6 |
 | DOC-002 | Pesquisa e fontes antes de cada etapa | aprovado | contínuo |
-| UX-009 | Interface e explicações unificadas | implementado; CI/E2E pendentes | 7 |
+| UX-009 | Interface e explicações unificadas | implementado; CI aprovado; E2E pendente | 7 |
