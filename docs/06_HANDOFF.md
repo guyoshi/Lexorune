@@ -6,3 +6,5 @@ O criador aprovou Terras de Rune com elementos Odisseia Encantada/Crônicas de L
 
 ## Incremento 9.1 (não encerrado)
 Código e testes de apresentação de alvos e recuperação de senha acrescentados; pesquisa em technical/RESEARCH_09_1.md. Próximo: validar CI do commit novo, Cloudflare Pages e redirects Auth; teste real de e-mail, conta, locale, refresh, onboarding e dispositivos. Não repetir implementação nem avançar para 10.1 sem validação ou bloqueio aceito.
+
+Evidência verificada: commit de código 14560aa4736b139d2e24aa5fb6991109ff832fb5 em main; três testes unitários novos passaram em Node 22.16.0, com os três blobs idênticos aos do GitHub. CI 47568083123: completed/success no momento da verificação. Build completo local bloqueado por DNS; deploy e E2E continuam pendentes. Não confundir testes isolados com validação completa.
