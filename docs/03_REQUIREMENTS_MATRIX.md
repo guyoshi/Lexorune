@@ -6,7 +6,7 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | PED-002 | FSRS + recuperação ativa multimodal | aprovado | 8 |
 | PED-003 | Sinônimos progressivos | aprovado | 8 |
 | PED-004 | Fonética, pares mínimos e variantes | aprovado | 10 |
-| PED-005 | Currículo universal A0–C2 com grafo | aprovado | 5 |
+| PED-005 | Currículo universal A0–C2 com grafo | mapa e blueprint implementados; revisão/CI pendentes | 5 |
 | PED-006 | Quatro habilidades e quatro eixos de Nation | aprovado | 5 |
 | PED-007 | Histórias graduadas, diálogos, leitura/escuta extensiva, escrita aberta | aprovado | 10 |
 | PED-008 | Escritas próprias e romanização decrescente | aprovado | 15 |
@@ -23,7 +23,7 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | GAME-006 | Moedas e colecionáveis sem bloquear ensino | aprovado | 11 |
 | GAME-007 | Música original/licenciada | proposto | 11 |
 | UX-001 | Continuar aventura/mapa/mochila | aprovado | 9 |
-| UX-002 | Onboarding por telas, opções e campo livre | implementado (CI/E2E pendentes) | 4 |
+| UX-002 | Onboarding por telas, opções e campo livre | implementado (CI aprovado, E2E pendente) | 4 |
 | UX-003 | Configurações gerais e por aventura | parcial (tema/som/IA/perfil/aventura) | 4 |
 | UX-004 | Minhas habilidades com revisão | aprovado | 8 |
 | UX-005 | Feedback visual/sonoro conciso e acessível | aprovado | 6 |
@@ -46,6 +46,5 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 | PED-014 | Livros graduados com compreensão testada | aprovado | 10 |
 | AI-006 | JSON temporário, fluxo guiado sem jargão | aprovado | 7 |
 | TECH-006 | Scaffold, auth opcional, manifest, CI | build e testes iniciais aprovados; runtime parcial | 3 |
-
-
 | DATA-003 | Administração separada, autorização servidor e troca segura de senha | planejado | 13 |
+| UX-007 | Três alternativas de UI e aprovação antes de design definitivo | aprovado | 9 |

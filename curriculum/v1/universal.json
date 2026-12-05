@@ -1,0 +1,1380 @@
+{
+  "version": "0.1.0",
+  "status": "planning-blueprint-not-a-course",
+  "chapters": [
+    {
+      "id": "pre-a1",
+      "name": "Prólogo",
+      "level": "Primeiro contato",
+      "objective": "Interagir com apoio, reconhecer sons, palavras e expressões imediatas."
+    },
+    {
+      "id": "a1",
+      "name": "Sobrevivente",
+      "level": "A1",
+      "objective": "Trocar informações básicas, compreender instruções simples e resolver necessidades previsíveis."
+    },
+    {
+      "id": "a2",
+      "name": "Explorador",
+      "level": "A2",
+      "objective": "Comunicar-se em rotinas e transações familiares, descrever experiências simples."
+    },
+    {
+      "id": "b1",
+      "name": "Viajante independente",
+      "level": "B1",
+      "objective": "Resolver imprevistos, narrar e justificar escolhas em situações familiares."
+    },
+    {
+      "id": "b2",
+      "name": "Comunicador",
+      "level": "B2",
+      "objective": "Sustentar argumentos, compreender materiais mais complexos e interagir com autonomia."
+    },
+    {
+      "id": "c1",
+      "name": "Mestre da comunicação",
+      "level": "C1",
+      "objective": "Comunicar com precisão, adaptar registro e sintetizar conteúdo exigente."
+    },
+    {
+      "id": "c2",
+      "name": "Domínio avançado",
+      "level": "C2",
+      "objective": "Interpretar e produzir linguagem complexa, nuances e implicações em contextos variados."
+    }
+  ],
+  "worlds": [
+    {
+      "id": "island",
+      "chapter": "pre-a1",
+      "name": "Ilha das Primeiras Palavras",
+      "guardian": "Guardião do Porto",
+      "goal": "Iniciar uma conversa simples e pedir ajuda imediata",
+      "prerequisites": [],
+      "status": "blueprint",
+      "skills": [
+        {
+          "id": "island.s1",
+          "canDo": "Saudar e despedir-se",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "island.s2",
+          "canDo": "Apresentar-se e perguntar o nome",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "island.s3",
+          "canDo": "Agradecer e pedir repetição",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "island.s4",
+          "canDo": "Identificar necessidades imediatas",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Iniciar uma conversa simples e pedir ajuda imediata",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "village",
+      "chapter": "a1",
+      "name": "Vila das Conexões",
+      "guardian": "Mestre dos Encontros",
+      "goal": "Conhecer pessoas e trocar dados básicos",
+      "prerequisites": [
+        "island"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "village.s1",
+          "canDo": "Descrever origem e profissão",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "village.s2",
+          "canDo": "Falar de família e relações",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "village.s3",
+          "canDo": "Identificar pessoas e objetos",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Conhecer pessoas e trocar dados básicos",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "forest",
+      "chapter": "a1",
+      "name": "Floresta da Rotina",
+      "guardian": "Guardião do Relógio",
+      "goal": "Descrever a rotina e combinar horários",
+      "prerequisites": [
+        "village"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "forest.s1",
+          "canDo": "Falar de hábitos",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "forest.s2",
+          "canDo": "Compreender números e horários",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "forest.s3",
+          "canDo": "Dizer frequência e preferências",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Descrever a rotina e combinar horários",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "city",
+      "chapter": "a1",
+      "name": "Cidade das Possibilidades",
+      "guardian": "Mercador dos Mil Pedidos",
+      "goal": "Resolver compras, alimentação e serviços básicos",
+      "prerequisites": [
+        "forest"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "city.s1",
+          "canDo": "Pedir comida e bebida",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "city.s2",
+          "canDo": "Perguntar preços e quantidades",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "city.s3",
+          "canDo": "Localizar serviços e compreender instruções",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Resolver compras, alimentação e serviços básicos",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "desert",
+      "chapter": "a1",
+      "name": "Deserto dos Exploradores",
+      "guardian": "Guardião da Travessia",
+      "goal": "Viajar com informações simples e apoio",
+      "prerequisites": [
+        "city"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "desert.s1",
+          "canDo": "Pedir e compreender direções",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "desert.s2",
+          "canDo": "Obter informações de transporte",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "desert.s3",
+          "canDo": "Fazer uma reserva simples",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Viajar com informações simples e apoio",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "mountains",
+      "chapter": "a2",
+      "name": "Montanhas do Tempo",
+      "guardian": "Cronista de Gelo",
+      "goal": "Relatar acontecimentos cotidianos no passado",
+      "prerequisites": [
+        "desert"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "mountains.s1",
+          "canDo": "Descrever uma experiência",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "mountains.s2",
+          "canDo": "Ordenar acontecimentos",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "mountains.s3",
+          "canDo": "Perguntar sobre o passado",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Relatar acontecimentos cotidianos no passado",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "future",
+      "chapter": "a2",
+      "name": "Portal do Amanhã",
+      "guardian": "Oráculo dos Caminhos",
+      "goal": "Fazer planos e combinar atividades",
+      "prerequisites": [
+        "mountains"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "future.s1",
+          "canDo": "Expressar intenção",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "future.s2",
+          "canDo": "Aceitar ou recusar convite",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "future.s3",
+          "canDo": "Negociar data e horário",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Fazer planos e combinar atividades",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "ocean",
+      "chapter": "a2",
+      "name": "Oceano das Conversas",
+      "guardian": "Senhor das Marés",
+      "goal": "Conversar sobre assuntos familiares",
+      "prerequisites": [
+        "future"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "ocean.s1",
+          "canDo": "Expressar gostos e comparações",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "ocean.s2",
+          "canDo": "Explicar razões simples",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "ocean.s3",
+          "canDo": "Pedir esclarecimentos e manter conversa",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Conversar sobre assuntos familiares",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "kingdom",
+      "chapter": "a2",
+      "name": "Reino da Independência",
+      "guardian": "Guardião da Independência",
+      "goal": "Resolver transações rotineiras com autonomia",
+      "prerequisites": [
+        "ocean"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "kingdom.s1",
+          "canDo": "Explicar um problema simples",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "kingdom.s2",
+          "canDo": "Solicitar alteração de reserva",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "kingdom.s3",
+          "canDo": "Escrever mensagem funcional",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Resolver transações rotineiras com autonomia",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "crossroads",
+      "chapter": "b1",
+      "name": "Vale dos Caminhos",
+      "guardian": "Cartógrafa",
+      "goal": "Lidar com imprevistos e negociar soluções",
+      "prerequisites": [
+        "kingdom"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "crossroads.s1",
+          "canDo": "Explicar problema e consequências",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "crossroads.s2",
+          "canDo": "Solicitar alternativas",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "crossroads.s3",
+          "canDo": "Relatar instruções a outra pessoa",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Lidar com imprevistos e negociar soluções",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "ruins",
+      "chapter": "b1",
+      "name": "Ruínas das Memórias",
+      "guardian": "Arquivista",
+      "goal": "Narrar experiências e compreender histórias",
+      "prerequisites": [
+        "crossroads"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "ruins.s1",
+          "canDo": "Relatar eventos e sentimentos",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "ruins.s2",
+          "canDo": "Distinguir sequência e contexto",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "ruins.s3",
+          "canDo": "Resumir uma história",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Narrar experiências e compreender histórias",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "harbour",
+      "chapter": "b1",
+      "name": "Porto dos Encontros",
+      "guardian": "Mediador",
+      "goal": "Participar de interações sociais e profissionais",
+      "prerequisites": [
+        "ruins"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "harbour.s1",
+          "canDo": "Expressar opiniões com razões",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "harbour.s2",
+          "canDo": "Concordar e discordar educadamente",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "harbour.s3",
+          "canDo": "Escrever e-mail de pedido",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Participar de interações sociais e profissionais",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "workshop",
+      "chapter": "b2",
+      "name": "Cidade das Invenções",
+      "guardian": "Inventora",
+      "goal": "Colaborar em tarefas e discutir decisões",
+      "prerequisites": [
+        "harbour"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "workshop.s1",
+          "canDo": "Justificar propostas",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "workshop.s2",
+          "canDo": "Negociar prioridades",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "workshop.s3",
+          "canDo": "Explicar processos e instruções",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Colaborar em tarefas e discutir decisões",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "debate",
+      "chapter": "b2",
+      "name": "Ilhas do Debate",
+      "guardian": "Conselheiro",
+      "goal": "Argumentar sobre temas conhecidos e abstratos",
+      "prerequisites": [
+        "workshop"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "debate.s1",
+          "canDo": "Comparar posições",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "debate.s2",
+          "canDo": "Sustentar argumentos e contra-argumentos",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "debate.s3",
+          "canDo": "Interpretar ponto de vista",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Argumentar sobre temas conhecidos e abstratos",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "observatory",
+      "chapter": "b2",
+      "name": "Observatório das Ideias",
+      "guardian": "Astrônoma",
+      "goal": "Compreender e apresentar informação complexa",
+      "prerequisites": [
+        "debate"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "observatory.s1",
+          "canDo": "Resumir artigo ou palestra",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "observatory.s2",
+          "canDo": "Apresentar dados com cautela",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "observatory.s3",
+          "canDo": "Produzir texto estruturado",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Compreender e apresentar informação complexa",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "library",
+      "chapter": "c1",
+      "name": "Biblioteca dos Ecos",
+      "guardian": "Curadora",
+      "goal": "Sintetizar materiais extensos e adaptar linguagem",
+      "prerequisites": [
+        "observatory"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "library.s1",
+          "canDo": "Combinar fontes e perspectivas",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "library.s2",
+          "canDo": "Identificar implícitos",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "library.s3",
+          "canDo": "Adequar registro ao público",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Sintetizar materiais extensos e adaptar linguagem",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "diplomacy",
+      "chapter": "c1",
+      "name": "Cidadela dos Acordos",
+      "guardian": "Emissária",
+      "goal": "Negociar situações delicadas com precisão",
+      "prerequisites": [
+        "library"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "diplomacy.s1",
+          "canDo": "Expressar ressalvas e condições",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "diplomacy.s2",
+          "canDo": "Mediar desacordo",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "diplomacy.s3",
+          "canDo": "Escrever proposta formal",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Negociar situações delicadas com precisão",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "atelier",
+      "chapter": "c1",
+      "name": "Ateliê das Vozes",
+      "guardian": "Maestro",
+      "goal": "Produzir textos e fala flexíveis e coesos",
+      "prerequisites": [
+        "diplomacy"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "atelier.s1",
+          "canDo": "Construir argumento desenvolvido",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "atelier.s2",
+          "canDo": "Usar recursos de coesão",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "atelier.s3",
+          "canDo": "Ajustar estilo e tom",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Produzir textos e fala flexíveis e coesos",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "labyrinth",
+      "chapter": "c2",
+      "name": "Labirinto dos Sentidos",
+      "guardian": "Guardião dos Espelhos",
+      "goal": "Interpretar ironia, ambiguidade e implicações",
+      "prerequisites": [
+        "atelier"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "labyrinth.s1",
+          "canDo": "Distinguir sentidos figurados",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "labyrinth.s2",
+          "canDo": "Interpretar intenção e subtexto",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "labyrinth.s3",
+          "canDo": "Reformular preservando nuance",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Interpretar ironia, ambiguidade e implicações",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "constellations",
+      "chapter": "c2",
+      "name": "Mar das Constelações",
+      "guardian": "Navegadora",
+      "goal": "Compreender e sintetizar fontes complexas",
+      "prerequisites": [
+        "labyrinth"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "constellations.s1",
+          "canDo": "Comparar fontes especializadas",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "constellations.s2",
+          "canDo": "Mediar conteúdo complexo",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "constellations.s3",
+          "canDo": "Expressar graus de certeza",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Compreender e sintetizar fontes complexas",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    },
+    {
+      "id": "horizon",
+      "chapter": "c2",
+      "name": "Horizonte Infinito",
+      "guardian": "Guardião do Horizonte",
+      "goal": "Comunicar com flexibilidade e precisão em cenários exigentes",
+      "prerequisites": [
+        "constellations"
+      ],
+      "status": "planned",
+      "skills": [
+        {
+          "id": "horizon.s1",
+          "canDo": "Adaptar discurso espontaneamente",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "horizon.s2",
+          "canDo": "Construir síntese argumentativa",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        },
+        {
+          "id": "horizon.s3",
+          "canDo": "Revisar texto para precisão e efeito",
+          "evidence": {
+            "modes": [
+              "listening",
+              "speaking",
+              "interaction",
+              "reading",
+              "writing"
+            ],
+            "transfer": "Realizar tarefa equivalente com informações novas, sem resposta modelo.",
+            "retention": "Reavaliar em sessão posterior."
+          }
+        }
+      ],
+      "assessment": {
+        "scenario": "Comunicar com flexibilidade e precisão em cenários exigentes",
+        "requiresIndependentProduction": true,
+        "requiresDelayedReview": true
+      },
+      "skin": "locale-specific-planned"
+    }
+  ],
+  "modalities": [
+    "listening",
+    "speaking",
+    "reading",
+    "writing",
+    "interaction",
+    "mediation"
+  ],
+  "policy": {
+    "linearRecommendedPath": true,
+    "optionalRoutes": "future; never bypass skill prerequisites",
+    "personalisation": "only authorised slots; phase 3 onward",
+    "certification": false,
+    "preA1": "A0 is product shorthand for Pre-A1",
+    "initialScope": "one world blueprint, English and Spanish; subsequent worlds planned"
+  }
+}

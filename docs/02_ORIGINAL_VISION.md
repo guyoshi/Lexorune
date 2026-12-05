@@ -9,3 +9,5 @@ Calendário ICS recorrente inicial, OAuth Google se viável, prompt opcional de 
 Negócio aprovado em conceito: gratuito + assinatura paga, futuro plano IA; valores hipotéticos €5,99/mês ou €49,99/ano; não implementar cobrança agora. Nome e domínio requerem verificação jurídica.
 
 Aprovação posterior: aproveitar concorrentes apenas se mantiver caminho principal único e claro. Histórias/livros graduados para testar leitura. UX compreensível por criança de 8–9 anos; piloto adulto e avaliação de privacidade antes de oferecer a menores. JSON temporário; interface Copiar missão / Conversar / Importar resultado. Reutilizar legado só quando mais eficaz que nova solução.
+
+Aprovação visual: na etapa 9 apresentar três alternativas coerentes com a visão, mobile/desktop, home, mapa, fase, NPCs, recompensas e mochila. Aguardar aprovação; UI anterior é provisória.

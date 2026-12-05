@@ -1,0 +1,729 @@
+{
+  "version": "0.1.0",
+  "worldId": "island",
+  "status": "blueprint-not-playable",
+  "phases": [
+    {
+      "id": "island.greet",
+      "order": 1,
+      "title": "Cumprimentar e despedir-se",
+      "prerequisites": [],
+      "modalities": [
+        "listening",
+        "speaking",
+        "reading"
+      ],
+      "examples": {
+        "en": [
+          "Hello.",
+          "Good morning.",
+          "Goodbye."
+        ],
+        "es": [
+          "Hola.",
+          "Buenos días.",
+          "Adiós."
+        ],
+        "pt": [
+          "Olá.",
+          "Bom dia.",
+          "Adeus."
+        ]
+      },
+      "scenario": "Saudar um NPC e encerrar o encontro.",
+      "independentCheck": "Escolher cumprimento conforme momento e despedir-se sem modelo.",
+      "personalisation": null,
+      "status": "blueprint"
+    },
+    {
+      "id": "island.courtesy",
+      "order": 2,
+      "title": "Agradecer e pedir licença",
+      "prerequisites": [
+        "island.greet"
+      ],
+      "modalities": [
+        "listening",
+        "speaking",
+        "reading"
+      ],
+      "examples": {
+        "en": [
+          "Thank you.",
+          "Please.",
+          "Excuse me."
+        ],
+        "es": [
+          "Gracias.",
+          "Por favor.",
+          "Perdón."
+        ],
+        "pt": [
+          "Obrigado/a.",
+          "Por favor.",
+          "Com licença."
+        ]
+      },
+      "scenario": "Solicitar passagem e agradecer.",
+      "independentCheck": "Responder adequadamente em encontro novo.",
+      "personalisation": null,
+      "status": "blueprint"
+    },
+    {
+      "id": "island.name",
+      "order": 3,
+      "title": "Dizer e perguntar o nome",
+      "prerequisites": [
+        "island.greet",
+        "island.courtesy"
+      ],
+      "modalities": [
+        "listening",
+        "speaking",
+        "writing",
+        "interaction"
+      ],
+      "examples": {
+        "en": [
+          "My name is Ana.",
+          "What's your name?",
+          "Nice to meet you."
+        ],
+        "es": [
+          "Me llamo Ana.",
+          "¿Cómo te llamas?",
+          "Mucho gusto."
+        ],
+        "pt": [
+          "Meu nome é Ana.",
+          "Como você se chama?",
+          "Prazer."
+        ]
+      },
+      "scenario": "Apresentar-se a personagem ligada ao objetivo escolhido.",
+      "independentCheck": "Dizer o próprio nome ou personagem fictício e perguntar o nome de outro.",
+      "personalisation": {
+        "allowed": [
+          "character",
+          "context",
+          "knownVocabularySubstitution"
+        ],
+        "required": true
+      },
+      "status": "blueprint"
+    },
+    {
+      "id": "island.repair",
+      "order": 4,
+      "title": "Pedir repetição e dizer que não entendeu",
+      "prerequisites": [
+        "island.name"
+      ],
+      "modalities": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "examples": {
+        "en": [
+          "I don't understand.",
+          "Can you repeat that, please?",
+          "Slowly, please."
+        ],
+        "es": [
+          "No entiendo.",
+          "¿Puedes repetirlo, por favor?",
+          "Más despacio, por favor."
+        ],
+        "pt": [
+          "Não entendo.",
+          "Pode repetir, por favor?",
+          "Mais devagar, por favor."
+        ]
+      },
+      "scenario": "Ouvir NPC e pedir repetição em vez de desistir.",
+      "independentCheck": "Selecionar e produzir reparo comunicativo sem tradução à vista.",
+      "personalisation": {
+        "allowed": [
+          "character",
+          "context",
+          "knownVocabularySubstitution"
+        ],
+        "required": false
+      },
+      "status": "blueprint"
+    },
+    {
+      "id": "island.state",
+      "order": 5,
+      "title": "Dizer como está",
+      "prerequisites": [
+        "island.name",
+        "island.repair"
+      ],
+      "modalities": [
+        "listening",
+        "speaking",
+        "writing"
+      ],
+      "examples": {
+        "en": [
+          "How are you?",
+          "I'm fine.",
+          "I'm tired."
+        ],
+        "es": [
+          "¿Cómo estás?",
+          "Estoy bien.",
+          "Estoy cansado/cansada."
+        ],
+        "pt": [
+          "Como você está?",
+          "Estou bem.",
+          "Estou cansado/a."
+        ]
+      },
+      "scenario": "Trocar duas perguntas e respostas.",
+      "independentCheck": "Responder com estado adequado em outro contexto.",
+      "personalisation": {
+        "allowed": [
+          "character",
+          "context",
+          "knownVocabularySubstitution"
+        ],
+        "required": false
+      },
+      "status": "blueprint"
+    },
+    {
+      "id": "island.identify",
+      "order": 6,
+      "title": "Identificar algo",
+      "prerequisites": [
+        "island.courtesy"
+      ],
+      "modalities": [
+        "listening",
+        "speaking",
+        "reading"
+      ],
+      "examples": {
+        "en": [
+          "What's this?",
+          "It's water.",
+          "It's a map."
+        ],
+        "es": [
+          "¿Qué es esto?",
+          "Es agua.",
+          "Es un mapa."
+        ],
+        "pt": [
+          "O que é isto?",
+          "É água.",
+          "É um mapa."
+        ]
+      },
+      "scenario": "Perguntar o que é um objeto desconhecido.",
+      "independentCheck": "Identificar objeto e formular pergunta sem lista.",
+      "personalisation": {
+        "allowed": [
+          "character",
+          "context",
+          "knownVocabularySubstitution"
+        ],
+        "required": false
+      },
+      "status": "blueprint"
+    },
+    {
+      "id": "island.have",
+      "order": 7,
+      "title": "Dizer o que tem e perguntar",
+      "prerequisites": [
+        "island.identify"
+      ],
+      "modalities": [
+        "listening",
+        "speaking",
+        "writing"
+      ],
+      "examples": {
+        "en": [
+          "I have a map.",
+          "Do you have water?",
+          "Yes, I do."
+        ],
+        "es": [
+          "Tengo un mapa.",
+          "¿Tienes agua?",
+          "Sí."
+        ],
+        "pt": [
+          "Tenho um mapa.",
+          "Você tem água?",
+          "Sim."
+        ]
+      },
+      "scenario": "Checar itens de viagem com NPC.",
+      "independentCheck": "Trocar substantivo conhecido e responder.",
+      "personalisation": {
+        "allowed": [
+          "character",
+          "context",
+          "knownVocabularySubstitution"
+        ],
+        "required": false
+      },
+      "status": "blueprint"
+    },
+    {
+      "id": "island.need",
+      "order": 8,
+      "title": "Expressar necessidade e vontade",
+      "prerequisites": [
+        "island.have",
+        "island.courtesy"
+      ],
+      "modalities": [
+        "listening",
+        "speaking",
+        "writing",
+        "interaction"
+      ],
+      "examples": {
+        "en": [
+          "I need water.",
+          "I'd like water, please.",
+          "I want a map."
+        ],
+        "es": [
+          "Necesito agua.",
+          "Quisiera agua, por favor.",
+          "Quiero un mapa."
+        ],
+        "pt": [
+          "Preciso de água.",
+          "Gostaria de água, por favor.",
+          "Quero um mapa."
+        ]
+      },
+      "scenario": "Pedir algo com cortesia.",
+      "independentCheck": "Fazer pedido novo usando item conhecido.",
+      "personalisation": {
+        "allowed": [
+          "character",
+          "context",
+          "knownVocabularySubstitution"
+        ],
+        "required": false
+      },
+      "status": "blueprint"
+    },
+    {
+      "id": "island.location",
+      "order": 9,
+      "title": "Perguntar onde fica algo",
+      "prerequisites": [
+        "island.identify",
+        "island.need"
+      ],
+      "modalities": [
+        "listening",
+        "speaking",
+        "reading"
+      ],
+      "examples": {
+        "en": [
+          "Where is the station?",
+          "Here.",
+          "There."
+        ],
+        "es": [
+          "¿Dónde está la estación?",
+          "Aquí.",
+          "Allí."
+        ],
+        "pt": [
+          "Onde fica a estação?",
+          "Aqui.",
+          "Ali."
+        ]
+      },
+      "scenario": "Localizar ponto em mapa simples.",
+      "independentCheck": "Compreender resposta breve e perguntar por lugar conhecido.",
+      "personalisation": {
+        "allowed": [
+          "character",
+          "context",
+          "knownVocabularySubstitution"
+        ],
+        "required": false
+      },
+      "status": "blueprint"
+    },
+    {
+      "id": "island.help",
+      "order": 10,
+      "title": "Pedir ajuda",
+      "prerequisites": [
+        "island.repair",
+        "island.need",
+        "island.location"
+      ],
+      "modalities": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "examples": {
+        "en": [
+          "Can you help me?",
+          "I need help.",
+          "Thank you."
+        ],
+        "es": [
+          "¿Puedes ayudarme?",
+          "Necesito ayuda.",
+          "Gracias."
+        ],
+        "pt": [
+          "Pode me ajudar?",
+          "Preciso de ajuda.",
+          "Obrigado/a."
+        ]
+      },
+      "scenario": "Pedir ajuda em situação nova.",
+      "independentCheck": "Solicitar assistência e reagir à resposta.",
+      "personalisation": {
+        "allowed": [
+          "character",
+          "context",
+          "knownVocabularySubstitution"
+        ],
+        "required": false
+      },
+      "status": "blueprint"
+    },
+    {
+      "id": "island.book",
+      "order": 11,
+      "title": "Ler uma história curta",
+      "prerequisites": [
+        "island.greet",
+        "island.name",
+        "island.need",
+        "island.location"
+      ],
+      "modalities": [
+        "reading",
+        "listening",
+        "writing"
+      ],
+      "examples": {
+        "en": [
+          "Hello. My name is Ana. I have a map. I need water. Where is the station?"
+        ],
+        "es": [
+          "Hola. Me llamo Ana. Tengo un mapa. Necesito agua. ¿Dónde está la estación?"
+        ],
+        "pt": [
+          "Olá. Meu nome é Ana. Tenho um mapa. Preciso de água. Onde fica a estação?"
+        ]
+      },
+      "scenario": "Ler o bilhete de uma viajante; identificar nome, item e necessidade.",
+      "independentCheck": "Responder a perguntas sobre bilhete novo sem consultar tradução.",
+      "personalisation": {
+        "allowed": [
+          "character",
+          "context",
+          "knownVocabularySubstitution"
+        ],
+        "required": false
+      },
+      "status": "blueprint"
+    },
+    {
+      "id": "island.boss",
+      "order": 12,
+      "title": "Encontro com o Guardião do Porto",
+      "prerequisites": [
+        "island.greet",
+        "island.courtesy",
+        "island.name",
+        "island.repair",
+        "island.state",
+        "island.identify",
+        "island.have",
+        "island.need",
+        "island.location",
+        "island.help",
+        "island.book"
+      ],
+      "modalities": [
+        "listening",
+        "speaking",
+        "reading",
+        "writing",
+        "interaction"
+      ],
+      "examples": {
+        "en": [],
+        "es": [],
+        "pt": []
+      },
+      "scenario": "Apresentar-se, solicitar item ou ajuda, compreender resposta e interpretar bilhete.",
+      "independentCheck": "Cenário novo, sem frases modelo; avaliar tarefas separadas e registrar necessidades de reforço.",
+      "personalisation": null,
+      "status": "blueprint"
+    }
+  ],
+  "locales": [
+    {
+      "target": "en",
+      "variant": "en-GB",
+      "priority": "initial",
+      "phonology": [
+        "/h/ em hello: não apagar",
+        "/θ/ e /ð/ em contextos apropriados; não exigir sotaque nativo",
+        "vogais /ɪ/ e /iː/",
+        "ritmo e contrações"
+      ],
+      "culture": [
+        "politeness in requests",
+        "British English examples; regional variation"
+      ],
+      "notes": "Preferir exemplos britânicos; variantes naturais inteligíveis podem ser aceitas.",
+      "script": "Latin",
+      "phaseIds": [
+        "island.greet",
+        "island.courtesy",
+        "island.name",
+        "island.repair",
+        "island.state",
+        "island.identify",
+        "island.have",
+        "island.need",
+        "island.location",
+        "island.help",
+        "island.book",
+        "island.boss"
+      ],
+      "status": "blueprint",
+      "instructionLocales": [
+        "pt-BR",
+        "pt-PT",
+        "es-ES",
+        "es-MX"
+      ],
+      "contrastRules": [
+        {
+          "known": "pt",
+          "example": "pretend",
+          "note": "Fingir, não pretender; introduzir quando relevante."
+        },
+        {
+          "known": "es",
+          "example": "actually",
+          "note": "En realidad, no actualmente; introduzir quando relevante."
+        }
+      ]
+    },
+    {
+      "target": "en",
+      "variant": "en-US",
+      "priority": "initial",
+      "phonology": [
+        "/h/",
+        "/θ/ e /ð/",
+        "/ɪ/ e /iː/",
+        "rhoticity and natural reductions"
+      ],
+      "culture": [
+        "polite requests",
+        "American English examples; regional variation"
+      ],
+      "notes": "Não tratar variante britânica como erro.",
+      "script": "Latin",
+      "phaseIds": [
+        "island.greet",
+        "island.courtesy",
+        "island.name",
+        "island.repair",
+        "island.state",
+        "island.identify",
+        "island.have",
+        "island.need",
+        "island.location",
+        "island.help",
+        "island.book",
+        "island.boss"
+      ],
+      "status": "blueprint",
+      "instructionLocales": [
+        "pt-BR",
+        "pt-PT",
+        "es-ES",
+        "es-MX"
+      ],
+      "contrastRules": [
+        {
+          "known": "pt",
+          "example": "pretend",
+          "note": "Fingir, não pretender; introduzir quando relevante."
+        },
+        {
+          "known": "es",
+          "example": "actually",
+          "note": "En realidad, no actualmente; introduzir quando relevante."
+        }
+      ]
+    },
+    {
+      "target": "es",
+      "variant": "es-ES",
+      "priority": "initial",
+      "phonology": [
+        "cinco vogais",
+        "r/rr",
+        "d aproximante em contextos apropriados",
+        "distinción/seseo como variedades, não erro"
+      ],
+      "culture": [
+        "tú/usted",
+        "uso regional de vosotros"
+      ],
+      "notes": "Frases de cortesia e flexão de gênero; evitar tradução literal de inglês/português.",
+      "script": "Latin",
+      "phaseIds": [
+        "island.greet",
+        "island.courtesy",
+        "island.name",
+        "island.repair",
+        "island.state",
+        "island.identify",
+        "island.have",
+        "island.need",
+        "island.location",
+        "island.help",
+        "island.book",
+        "island.boss"
+      ],
+      "status": "blueprint",
+      "instructionLocales": [
+        "pt-BR",
+        "pt-PT",
+        "en-GB",
+        "en-US"
+      ],
+      "contrastRules": [
+        {
+          "known": "pt",
+          "example": "embarazada",
+          "note": "Grávida, não embaraçada; só introduzir quando relevante."
+        },
+        {
+          "known": "en",
+          "example": "actualmente",
+          "note": "Currently, not actually; only when relevant."
+        }
+      ]
+    },
+    {
+      "target": "es",
+      "variant": "es-MX",
+      "priority": "initial",
+      "phonology": [
+        "cinco vogais",
+        "r/rr",
+        "d aproximante",
+        "seseo"
+      ],
+      "culture": [
+        "tú/usted",
+        "ustedes"
+      ],
+      "notes": "Aceitar variantes regionais; adaptar vocabulário de serviços quando relevante.",
+      "script": "Latin",
+      "phaseIds": [
+        "island.greet",
+        "island.courtesy",
+        "island.name",
+        "island.repair",
+        "island.state",
+        "island.identify",
+        "island.have",
+        "island.need",
+        "island.location",
+        "island.help",
+        "island.book",
+        "island.boss"
+      ],
+      "status": "blueprint",
+      "instructionLocales": [
+        "pt-BR",
+        "pt-PT",
+        "en-GB",
+        "en-US"
+      ],
+      "contrastRules": [
+        {
+          "known": "pt",
+          "example": "embarazada",
+          "note": "Grávida, não embaraçada; só introduzir quando relevante."
+        },
+        {
+          "known": "en",
+          "example": "actualmente",
+          "note": "Currently, not actually; only when relevant."
+        }
+      ]
+    }
+  ],
+  "books": [
+    {
+      "id": "island.book.note",
+      "phaseId": "island.book",
+      "title": "O bilhete da viajante",
+      "original": true,
+      "text": {
+        "en": "Hello. My name is Ana. I have a map. I need water. Where is the station?",
+        "es": "Hola. Me llamo Ana. Tengo un mapa. Necesito agua. ¿Dónde está la estación?",
+        "pt": "Olá. Meu nome é Ana. Tenho um mapa. Preciso de água. Onde fica a estação?"
+      },
+      "checks": [
+        {
+          "prompt": "Qual é o nome?",
+          "answer": {
+            "en": "Ana",
+            "es": "Ana"
+          }
+        },
+        {
+          "prompt": "O que ela tem?",
+          "answer": {
+            "en": "a map",
+            "es": "un mapa"
+          }
+        },
+        {
+          "prompt": "Do que precisa?",
+          "answer": {
+            "en": "water",
+            "es": "agua"
+          }
+        }
+      ],
+      "note": "Exemplo de leitura graduada; criar versão de avaliação inédita e tradução de instruções na etapa 6/10."
+    }
+  ],
+  "deferred": [
+    "price",
+    "likes",
+    "how-to",
+    "can-do actions",
+    "how-do-you-say",
+    "numbers and time"
+  ],
+  "deferredReason": "Evitar excesso no Pre-A1; incluir em mundos seguintes do A1."
+}

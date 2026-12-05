@@ -9,7 +9,7 @@
 | 6 Motor de fases | Fase completa por idioma, exercícios, áudio, feedback, autosave e evidência |
 | 7 FLP | Schemas e prompts, importação transacional/idempotente, proteção stale, checkpoints, missões voz e personalização testados |
 | 8 Revisão | FSRS, biblioteca, habilidades, emergência, retorno, reforço e sinônimos |
-| 9 Interface e mapa | Continuar/mapa/mochila, caminhos, skins, NPCs, tutorial orgânico, acessibilidade |
+| 9 Interface e mapa | Apresentar 3 alternativas e obter aprovação antes de implementar; continuar/mapa/mochila, caminhos, skins, NPCs, tutorial orgânico, acessibilidade |
 | 10 Primeiro mundo | Todas as fases necessárias EN/ES, personalização, cultura, fonética, boss e prova de transferência |
 | 11 Minigames/eventos | Aprovação individual, surpresas e economia sem bloquear ensino |
 | 12 Consistência | ICS, prompt de lembrete, avaliar OAuth/push |

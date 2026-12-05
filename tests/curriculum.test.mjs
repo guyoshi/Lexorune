@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validateGraph,nextRecommended} from '../src/lib/curriculum.ts';
+const read=p=>JSON.parse(readFileSync(new URL('../curriculum/v1/'+p,import.meta.url),'utf8'));
+const c=read('universal.json'),i=read('island.blueprint.json');
+test('universal graph spans Pre-A1 to C2, ordered and acyclic',()=>{assert.equal(c.chapters.length,7);assert.equal(c.worlds.length,21);assert.deepEqual(validateGraph(c.worlds),[]);const ids=new Set();for(const w of c.worlds){assert.ok(c.chapters.some(x=>x.id===w.chapter));assert.ok(w.prerequisites.every(p=>ids.has(p)));assert.ok(w.skills.length>=3);ids.add(w.id);}assert.equal(nextRecommended(c.worlds,new Set()).id,'island');});
+test('phase graph, examples and supported variants',()=>{assert.equal(i.worldId,'island');assert.equal(i.phases.length,12);assert.deepEqual(validateGraph(i.phases),[]);const seen=new Set();for(const p of i.phases){assert.ok(p.prerequisites.every(x=>seen.has(x)));seen.add(p.id);if(!p.id.endsWith('.boss')){assert.ok(p.examples.en.length);assert.equal(p.examples.en.length,p.examples.es.length);assert.equal(p.examples.en.length,p.examples.pt.length);}assert.ok(p.independentCheck);}assert.equal(i.phases[2].personalisation.required,true);assert.equal(i.phases.at(-1).prerequisites.length,11);assert.deepEqual(i.locales.map(l=>l.variant).sort(),['en-GB','en-US','es-ES','es-MX']);for(const l of i.locales)assert.ok(l.instructionLocales.every(x=>!x.startsWith(l.target+'-')));});
+test('graph rejects missing, duplicate and cyclic IDs',()=>{assert.ok(validateGraph([{id:'a',prerequisites:['b']}]).length);assert.ok(validateGraph([{id:'a',prerequisites:[]},{id:'a',prerequisites:[]}]).length);assert.ok(validateGraph([{id:'a',prerequisites:['b']},{id:'b',prerequisites:['a']}]).length);});
