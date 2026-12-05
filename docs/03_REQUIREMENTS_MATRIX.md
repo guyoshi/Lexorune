@@ -1,0 +1,45 @@
+# Matriz de requisitos
+Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, implementado, testado, lançado, adiado, descartado. Toda alteração exige evidência/commit/teste. Todos abaixo ainda não implementados no NOVO produto; o arquivo antigo não conta como entrega.
+| ID | Requisito | Estado | Etapa |
+|---|---|---|---|
+| PED-001 | Blocos reutilizáveis e gramática contextual | aprovado | 5 |
+| PED-002 | FSRS + recuperação ativa multimodal | aprovado | 8 |
+| PED-003 | Sinônimos progressivos | aprovado | 8 |
+| PED-004 | Fonética, pares mínimos e variantes | aprovado | 10 |
+| PED-005 | Currículo universal A0–C2 com grafo | aprovado | 5 |
+| PED-006 | Quatro habilidades e quatro eixos de Nation | aprovado | 5 |
+| PED-007 | Histórias graduadas, diálogos, leitura/escuta extensiva, escrita aberta | aprovado | 10 |
+| PED-008 | Escritas próprias e romanização decrescente | aprovado | 15 |
+| PED-009 | Cultura, falsos cognatos e L3 | aprovado | 10 |
+| PED-010 | Avaliação can-do, retenção e transferência | aprovado | 8 |
+| PED-011 | Missão de retorno, reforço, teste de avanço | aprovado | 8 |
+| PED-012 | 15/30 min e emergência 5 min | aprovado | 8 |
+| PED-013 | Conteúdo essencial completo dentro do app | aprovado | 10 |
+| GAME-001 | Capítulos/mundos/fases; caminhos paralelos | aprovado | 9 |
+| GAME-002 | Skins culturais, fases variáveis | aprovado | 9 |
+| GAME-003 | NPCs, tutorial orgânico, minichefe/boss | aprovado | 10 |
+| GAME-004 | Surpresas, segredos, mistérios | aprovado | 11 |
+| GAME-005 | Catálogo de minigames, aprovação individual | aprovado | 11 |
+| GAME-006 | Moedas e colecionáveis sem bloquear ensino | aprovado | 11 |
+| GAME-007 | Música original/licenciada | proposto | 11 |
+| UX-001 | Continuar aventura/mapa/mochila | aprovado | 9 |
+| UX-002 | Onboarding por telas, opções e campo livre | aprovado | 4 |
+| UX-003 | Configurações gerais e por aventura | aprovado | 4 |
+| UX-004 | Minhas habilidades com revisão | aprovado | 8 |
+| UX-005 | Feedback visual/sonoro conciso e acessível | aprovado | 6 |
+| AI-001 | FLP versionado, prompts autossuficientes | aprovado | 7 |
+| AI-002 | Importação segura, sem sobrescrita antiga | aprovado | 7 |
+| AI-003 | Checkpoints e retomada | aprovado | 7 |
+| AI-004 | Personalização no onboarding e entre mundos | aprovado | 7 |
+| AI-005 | Conversação voz externa, dúvida e avaliação | aprovado | 7 |
+| DATA-001 | Aventuras independentes, auth/RLS | aprovado | 4 |
+| DATA-002 | Estatísticas internas e privacidade | aprovado | 13 |
+| TECH-001 | PWA + Cloudflare + Supabase isolado | aprovado | 3 |
+| TECH-002 | TTS navegador com fallback e testes | aprovado | 6 |
+| TECH-003 | ICS e prompt de lembrete GPT | aprovado | 12 |
+| TECH-004 | Google OAuth e Web Push | proposto | 12 |
+| TECH-005 | IA/avaliação fonética integrada futura | planejado | 15 |
+| BIZ-001 | Freemium + plano pago | aprovado | 15 |
+| BIZ-002 | Preço proposto e validação marca | proposto | 15 |
+| DOC-001 | Constituição, visão, matriz, handoff, registros | implementado (documentos, revisão pendente) | 2 |
+

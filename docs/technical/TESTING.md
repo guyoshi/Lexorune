@@ -1,0 +1,3 @@
+# Testes
+Sem testes executados no novo produto ainda. Para cada entrega: testes unitários, integração e E2E quando aplicável; currículo sem ciclos, IDs válidos, pré-requisitos, resposta alternativa, retomada, FSRS, qualidade fonética e acessibilidade. Importação: inválido, errado idioma/conta, antigo, duplicado, parcial, concorrente, limites, atomicidade. RLS com duas contas e duas aventuras. Testar navegadores Windows/Android/iOS, voz/variantes, PWA, offline/retorno, latência e falhas. Validação real de conteúdo por idioma; piloto, pré/pós-teste e retenção tardia. Registrar comando, ambiente, commit e resultado; teste inexistente = não verificado.
+

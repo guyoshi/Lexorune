@@ -1,0 +1,4 @@
+# Adaptação linguística
+Separar interface, instrução, alvo/variante, língua materna, idiomas conhecidos, contexto cultural, residência e interesses. Não inferir língua materna pela nacionalidade. Comparações com qualquer idioma conhecido quando úteis (falsos cognatos, sons, interferência); explicações no idioma de instrução. Ex.: brasileiro aprende espanhol em inglês, referências portuguesas pontuais.
+Inglês: TH, bad/bed, beach/bitch, ritmo, auxiliares; espanhol: D aproximante, R, conjugação, tratamento; francês: nasalização e liaison; alemão: casos e ordem; português: nasalização e variantes; italiano: geminadas; sueco: ritmo e tons; russo: cirílico/aspecto; japonês: hiragana cedo, rōmaji temporário, katakana/kanji graduais, partículas e formalidade; mandarim: pinyin/tons, caracteres; coreano: Hangul cedo; árabe: escrita RTL, sons, padrão/dialeto. A fala não espera escrita. Variantes e contrastes precisam de revisão linguística, sem estereótipos. 
+

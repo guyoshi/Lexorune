@@ -1,0 +1,3 @@
+# Modelo conceitual (não é schema implementado)
+accounts/profiles; adventures (owner, alvo/variante, instrução, objetivo, versões); curriculum_versions, skills, prerequisites, worlds, lessons, activities, items; personalisation_packs; sessions e checkpoints; attempts/evidence (modalidade, assistência, resultado e origem); review_state por item/modalidade; skill_status; import_requests e import_receipts (idempotência, revision); rewards ledger; calendar_preferences; analytics_events agregáveis. Cada dado pessoal é escopado à conta e aventura com RLS. Não persistir transcrições/gravações por padrão. Corrigir perfil sem alterar evidências históricas. Progresso e moedas calculados pelo servidor. Migrações e exportação/exclusão previstas.
+

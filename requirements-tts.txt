@@ -1,3 +1,0 @@
-kokoro-onnx>=0.4.9
-soundfile>=0.13.1
-misaki-fork[ja]>=0.9.6

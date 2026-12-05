@@ -1,0 +1,20 @@
+# Roadmap oficial
+| Etapa | Entrega / critério de saída |
+|---|---|
+| 1 Auditoria e limpeza | Backup conferido, inventário, componentes candidatos e remoção do legado da árvore ativa; revisão privacidade pendente |
+| 2 Documentação | Constituição, visão, matriz, roadmap, handoff, catálogos e decisões; revisão com criador |
+| 3 Infraestrutura | React/TS/Vite (confirmar), Supabase separado, RLS, Cloudflare Pages, PWA e CI; build e auth testados |
+| 4 Contas e aventuras | Onboarding por telas, perfil e preferências, isolamento de dados, múltiplos idiomas |
+| 5 Currículo | Mapa A0–C2, pré-requisitos, adaptações linguísticas, primeiro mundo EN/ES validado |
+| 6 Motor de fases | Fase completa por idioma, exercícios, áudio, feedback, autosave e evidência |
+| 7 FLP | Schemas e prompts, importação transacional/idempotente, proteção stale, checkpoints, missões voz e personalização testados |
+| 8 Revisão | FSRS, biblioteca, habilidades, emergência, retorno, reforço e sinônimos |
+| 9 Interface e mapa | Continuar/mapa/mochila, caminhos, skins, NPCs, tutorial orgânico, acessibilidade |
+| 10 Primeiro mundo | Todas as fases necessárias EN/ES, personalização, cultura, fonética, boss e prova de transferência |
+| 11 Minigames/eventos | Aprovação individual, surpresas e economia sem bloquear ensino |
+| 12 Consistência | ICS, prompt de lembrete, avaliar OAuth/push |
+| 13 Analytics | Eventos desde etapa 6, painel privado agregado, métricas e minimização |
+| 14 Lançamento 0.1 | Testar desktop/Android/iOS, isolamento, importações e áudio; piloto com dois alunos, release e limitações |
+| 15 Expansão | A1/A2 e níveis seguintes, japonês/outros idiomas, pesquisa de eficácia, IA integrada e comercialização |
+Marcos: 0.0.1 fundação (1–3); 0.0.2 protótipo (4–6); 0.0.3 estudo (7–8); 0.1.0 primeiro mundo (9–14). Não esperar todo C2 para testar verticalmente. Não implementar etapa seguinte sem critério de saída ou bloqueio documentado.
+

@@ -1,27 +1,25 @@
+# Segredos e dados de usuário
 .env
+.env.*
+!.env.example
+private/
+data/
+media/
+recordings/
+models/
+sources/
+indexes/
+*.db
+*.sqlite*
+*.wav
+*.webm
+node_modules/
+dist/
+coverage/
 .venv/
 __pycache__/
 *.pyc
 .DS_Store
-Thumbs.db
-
-# Private local credentials/tokens
-private/
-
-# Local database/cache
-data/focuslyra.db
-indexes/
-
-# External source repositories are local read-only clones
-sources/
-
-# Learner/generated media stays local by default
-media/recordings/
-media/generated/
-
-# Downloaded local AI/audio models are machine-local assets
-models/
-
-# IDE
 .vscode/
 .idea/
+

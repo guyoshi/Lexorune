@@ -1,0 +1,3 @@
+# Revisão
+FSRS candidato para agendar itens; separar reconhecimento escrito/auditivo, recuperação ativa, produção escrita/oral, espontaneidade, fonética. Não inferir domínio de um acerto. Selecionar vencidos, erros frequentes, pré-requisitos e itens pouco usados com evidência suficiente. Limitar volume por sessão, nunca despejar todo backlog. Missão de retorno (ex.: um mês ausente), diagnóstico breve, reforço gradual; ajustar limiares com dados. Introduzir sinônimos depois de consolidar base, em contextos que ensinem diferença de uso. Revisar habilidade inteira pelo botão na Mochila. Emergência 5 min ilimitada não equivale a aula completa.
+

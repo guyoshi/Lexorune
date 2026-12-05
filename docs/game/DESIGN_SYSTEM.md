@@ -1,0 +1,3 @@
+# Design
+Mobile-first, leve e responsivo. Menu: Continuar aventura predominante, Explorar mapa, Minha mochila, seletor de idioma, configurações. Mochila reúne conhecimentos, habilidades, coleção e progresso. Uma pergunta por tela no cadastro, opções prontas e campo livre orientado. Uma tarefa por tela de exercício, texto mínimo, ajuda sob demanda. Feedback: nova palavra/forma, tradução, exemplo opcional, confirmação curta; sons de acerto/erro/recompensa e animação configuráveis. Acessibilidade: contraste, teclado, leitor de tela, redução de movimento, sem dependência exclusiva de cor/áudio. Tema claro/escuro/auto nas superfícies sem apagar skins culturais. SVG/WebP/CSS leves, áudio compacto, licenças registradas. Marca centralizada.
+

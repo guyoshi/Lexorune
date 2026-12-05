@@ -1,0 +1,18 @@
+# Constituição v1 — decisões fundadoras
+Lexorune: Aprenda de verdade. Explore sem limites.
+Objetivo: ser o sistema principal e completo de aprendizagem, do primeiro contato à proficiência avançada. Não exigir outros cursos, flashcards ou livros; na versão inicial, a IA externa é uma ferramenta integrada ao fluxo para conversação, dúvidas, personalização e avaliações abertas. Não prometer fluência garantida, prazo universal ou certificação oficial.
+1. Aprendizagem real antes da gamificação: toda mecânica deve ensinar, praticar ou sustentar o retorno; caso contrário reavaliar. Aventura simples, não RPG complexo com combate/equipamentos obrigatórios.
+2. Blocos reutilizáveis, recuperação ativa, espaçamento, aplicação contextual, fala e escuta desde o início; leitura, escrita, gramática funcional e cultura não são descartáveis.
+3. Progresso demonstrado, nunca mero clique, tempo, moeda ou exposição. Conhecimento adquirido exige evidências variadas e retenção.
+4. Currículo oficial governa objetivos e pré-requisitos; IA só adapta campos permitidos. Aulas no aplicativo, não dependentes de chat. A IA externa recebe contexto atual e retorna dados validados.
+5. Autonomia de exploração dentro de grafo seguro; aluno escolhe caminhos disponíveis, motor escolhe atividades.
+6. Retorno sem punição; emergência de 5 min sempre disponível, distinguir de sessão completa; 15 ou 30 min normais.
+7. Moedas e compras opcionais jamais bloqueiam conhecimento essencial; conquistas não coercivas; habilidades e descobertas culturais são recompensa principal.
+8. Interface mínima, uma ação/tarefa por tela; feedback claro visual e sonoro opcional; acessibilidade.
+9. Uma conta, aventuras independentes por idioma; cultura, idioma de instrução, interface, variante e idiomas conhecidos separados.
+10. Sem perda de progresso por JSON antigo, duplicado, inválido ou de outra conta. Servidor valida transações; dados privados, menor privilégio, minimização.
+11. Custo inicial alvo zero, sem serviços pagos obrigatórios, arquitetura portátil; explicitar limites.
+12. Continuidade por documentação versionada, testes, changelog, handoff. Alterações fundadoras requerem aprovação explícita e ADR.
+13. Catálogos de minigames/eventos; minigames sujeitos à aprovação individual do criador.
+14. Medir eficácia real, inclusive transferência e retenção; não confundir popularidade de concorrente com eficácia. Nenhuma alegação comercial sem evidência.
+

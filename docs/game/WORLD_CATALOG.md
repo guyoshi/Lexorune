@@ -1,0 +1,3 @@
+# Mundos (conceitos a mapear por nível)
+Ilha das Primeiras Palavras (sobrevivência); Vila das Conexões (pessoas); Floresta da Rotina (ações/horários); Cidade das Possibilidades (serviços); Deserto dos Exploradores (viagem); Montanhas do Tempo (passado); Portal do Amanhã (planos); Oceano das Conversas (opiniões); Reino da Independência (autonomia). Futuro: pré-história, vulcões, tundra, cidade futurista, estação espacial, etc. World Core universal; World Skin cultural por variante, sem clichês, com arte, narrativa, NPCs, áudio e quantidade de fases adaptada. Mapeamento preciso a capítulos a validar por currículo. 
+

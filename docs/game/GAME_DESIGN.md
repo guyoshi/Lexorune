@@ -1,0 +1,3 @@
+# Aventura leve
+Capítulo → mundo → fase → desafios. Fase: descoberta orgânica, experimentação, desafio 1, combinação desafio 2, teste final, recompensa. Grafo acíclico de pré-requisitos, rotas obrigatórias/paralelas/alternativas equivalentes/secretas. Aluno escolhe rota, motor escolhe aprendizado. NPCs, mistérios e surpresas não interrompem excessivamente. Não implementar combate complexo, inventário obrigatório, energia, ranking coercivo, grind ou sistemas que desviem do ensino. Boss e mini-boss são desafios comunicativos, identidade fixa e cenário personalizável. Novo mundo exige avaliação e JSON válido; revisão e opcionais acessíveis se importação falhar.
+
