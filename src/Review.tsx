@@ -53,7 +53,7 @@ export function Review({adventure,onExit}:{adventure:Adventure;onExit:()=>void})
  {!result&&<button className="text-button" disabled={busy} onClick={next}>{t("Pular sem avaliar")}</button>}<button className="text-button" disabled={busy} onClick={()=>{resetStep();setView("library");}}>{t("Encerrar revisão")}</button></>;
  }
  const learned=discovered(cursor),due=queue(cursor,rows,new Date(),"daily",adventure.daily_minutes);
- return <><h2 id="heading">{t("Minha mochila")}</h2><p className="hint">{t("Conhecimentos e habilidades desta aventura")}</p>
+ return <><div className="bag-banner"><span aria-hidden="true" className="bag-symbol">▣</span><div><span className="eyebrow">{t("Sua jornada")}</span><h2 id="heading">{t("Minha mochila")}</h2><p className="hint">{t("Conhecimentos e habilidades desta aventura")}</p></div></div>
  {!learned.length?<><p>{t("Descubra suas primeiras expressões na aventura.")}</p><button onClick={onExit}>{t("Voltar à aventura")}</button></>:<>
  {returning(rows,new Date())&&<><p>{t("Bem-vindo de volta! Sem pendências obrigatórias.")}</p><button onClick={()=>begin("return")}>{t("Missão de retorno")}</button></>}
  <button disabled={!due.length} onClick={()=>begin("daily")}>{t("Revisar agora")} · {due.length}</button>
