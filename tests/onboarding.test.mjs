@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {defaultAdventure,chooseTarget,validAdventure,defaultProfile,validProfile} from '../src/lib/onboarding.ts';
-test('target selection preserves separate instruction language',()=>{
+test('target selection preserves unified support locale',()=>{
  const a=chooseTarget({...defaultAdventure(),instruction_locale:'en-GB'},'es-ES');
  assert.equal(a.target_language,'es');assert.equal(a.instruction_locale,'en-GB');
- assert.equal(chooseTarget(a,'en-US').instruction_locale,'');
+ assert.equal(chooseTarget(a,'en-US').instruction_locale,'en-GB');
 });
 test('adventure validates objective, variant and duration',()=>{
  const a={...chooseTarget(defaultAdventure(),'es-ES'),instruction_locale:'en-GB',goal:'work',self_reported_level:'beginner',daily_minutes:15};

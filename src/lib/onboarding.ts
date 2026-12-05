@@ -1,7 +1,7 @@
 export const languages = [
  ['pt-BR','Português (Brasil)'],['pt-PT','Português (Portugal)'],['en-GB','Inglês (Reino Unido)'],['en-US','Inglês (Estados Unidos)'],['es-ES','Espanhol (Espanha)'],['es-MX','Espanhol (México)'],['fr','Francês'],['it','Italiano'],['de','Alemão'],['ja','Japonês'],['zh','Mandarim'],['ko','Coreano'],['ar','Árabe'],['ru','Russo'],['other','Outro']
 ] as const;
-export const supportedInstruction=languages.slice(0,6);
+export const supportedInstruction=languages.filter(x=>x[0]==='pt-BR'||x[0]==='en-GB');
 export const goals=[['travel','Viajar'],['work','Trabalhar'],['everyday','Conversar no dia a dia'],['study','Estudar'],['culture','Conhecer outras culturas'],['other','Outro']] as const;
 export const levels=[['beginner','Estou começando do zero'],['some','Sei algumas palavras e frases'],['intermediate','Já consigo conversar um pouco'],['advanced','Já me comunico com facilidade'],['unsure','Não sei ainda']] as const;
 export const targets=[['en-GB','Inglês britânico'],['en-US','Inglês americano'],['es-ES','Espanhol da Espanha'],['es-MX','Espanhol do México']] as const;
@@ -15,10 +15,10 @@ export function targetLabel(code:string){return targets.find(x=>x[0]===code)?.[1
 export function chooseTarget(a:AdventureInput,locale:string):AdventureInput{
  if(!targets.some(t=>t[0]===locale))return a;
  const language=locale.split('-')[0];
- return {...a,target_language:language,target_locale:locale,instruction_locale:a.instruction_locale.split('-')[0]===language?'':a.instruction_locale};
+ return {...a,target_language:language,target_locale:locale,instruction_locale:a.instruction_locale};
 }
 export function validAdventure(a:AdventureInput){
- return targets.some(t=>t[0]===a.target_locale)&&a.target_language===a.target_locale.split('-')[0]&&supportedInstruction.some(t=>t[0]===a.instruction_locale)&&a.instruction_locale.split('-')[0]!==a.target_language&&goals.some(t=>t[0]===a.goal)&&levels.some(t=>t[0]===a.self_reported_level)&&[15,30].includes(a.daily_minutes)&&a.goal_detail.length<=240;
+ return targets.some(t=>t[0]===a.target_locale)&&a.target_language===a.target_locale.split('-')[0]&&supportedInstruction.some(t=>t[0]===a.instruction_locale)&&goals.some(t=>t[0]===a.goal)&&levels.some(t=>t[0]===a.self_reported_level)&&[15,30].includes(a.daily_minutes)&&a.goal_detail.length<=240;
 }
 export function validProfile(p:Profile){return p.display_name.trim().length>0&&p.display_name.length<=80&&languages.some(t=>t[0]===p.native_language)&&p.known_languages.length<=12&&p.origin_country.length<=80&&p.residence_country.length<=80;}
 export function readDraft<T>(key:string,fallback:T):T{try{const raw=sessionStorage.getItem(key);if(!raw)return fallback;const parsed=JSON.parse(raw);return parsed&&typeof parsed==='object'?{...fallback,...parsed}:fallback;}catch{return fallback;}}

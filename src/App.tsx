@@ -52,7 +52,7 @@ function AppContent(){
   <header className="brand"><img src="/icon.svg" alt="" width="58" height="58"/><h1>{brand.name}</h1><p>{t(brand.tagline)}</p></header>
   {!session&&<label className="locale-select">{t("Interface")}<select value={locale} onChange={e=>setLocale(e.target.value as UiLocale)}><option value="pt-BR">Português</option><option value="en-GB">English</option></select></label>}
   <section className="panel" aria-labelledby="heading">
-    {loading?<><h2 id="heading">{t("Abrindo sua aventura…")}</h2><p role="status">{t("Aguarde.")}</p></>:!supabase?<><h2 id="heading">{t("A aventura está sendo preparada")}</h2><p>{t("O acesso será disponibilizado quando a conexão estiver configurada.")}</p><small>{t("Versão de desenvolvimento 0.0.4")}</small></>:session?<LearnerApp key={session.user.id} userId={session.user.id} onLogout={logout}/>:<>
+    {loading?<><h2 id="heading">{t("Abrindo sua aventura…")}</h2><p role="status">{t("Aguarde.")}</p></>:!supabase?<><h2 id="heading">{t("A aventura está sendo preparada")}</h2><p>{t("O acesso será disponibilizado quando a conexão estiver configurada.")}</p><small>{t("Versão de desenvolvimento 0.0.5")}</small></>:session?<LearnerApp key={session.user.id} userId={session.user.id} onLogout={logout}/>:<>
     <h2 id="heading">{mode==="login"?t("Entrar"):t("Criar conta")}</h2>
     <form onSubmit={submit}>
       <label htmlFor="email">{t("E-mail")}</label><input id="email" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/>

@@ -5,8 +5,8 @@ import {PHASE_ID,CONTENT_VERSION,steps,emptySnapshot,validSnapshot,advance,phras
 import type {Snapshot,Outcome} from "./lib/practice";
 import {findVoice,stopSpeech} from "./lib/speech";
 import {useUi} from "./lib/i18n";
-export function Practice({adventure,onExit}:{adventure:Adventure;onExit:()=>void}){
- const {t}=useUi(),text=lessonText[supportLanguage(adventure.instruction_locale)];
+export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:Adventure;onExit:()=>void;onMission:()=>void;onPersonalise:()=>void}){
+ const {t,locale}=useUi(),text=lessonText[supportLanguage(locale)];
  const [snapshot,setSnapshot]=useState<Snapshot>(emptySnapshot),[revision,setRevision]=useState(0),[loading,setLoading]=useState(true),[loadFailed,setLoadFailed]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(""),[retry,setRetry]=useState(0);
  const [answer,setAnswer]=useState(""),[feedback,setFeedback]=useState<Outcome|null>(null),[audioPlayed,setAudioPlayed]=useState(false),[fallback,setFallback]=useState(false),[voiceLabel,setVoiceLabel]=useState(""),[speaking,setSpeaking]=useState(false);
  const mounted=useRef(true);
@@ -53,8 +53,8 @@ export function Practice({adventure,onExit}:{adventure:Adventure;onExit:()=>void
  const leave=()=>{stopSpeech();onExit();};
  if(loading)return <h2 id="heading" role="status">{t("Carregando prática…")}</h2>;
  if(loadFailed)return <><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button><button className="secondary" onClick={leave}>{t("Voltar")}</button></>;
- if(!step)return <><h2 id="heading">{text.finished}</h2><p>{text.finishNote}</p><p>{text.reviewNote}</p><p>{t("Respostas corretas")}: {snapshot.outcomes.filter(o=>o.result==="correct").length}/{snapshot.outcomes.filter(o=>["correct","incorrect"].includes(o.result)).length}</p><button onClick={leave}>{t("Voltar à aventura")}</button></>;
- const target=phrase(step.chunk,adventure.target_locale),translation=meaning(step.chunk,adventure.instruction_locale);
+ if(!step)return <><h2 id="heading">{text.finished}</h2><p>{text.finishNote}</p><p>{text.reviewNote}</p><p>{t("Respostas corretas")}: {snapshot.outcomes.filter(o=>o.result==="correct").length}/{snapshot.outcomes.filter(o=>["correct","incorrect"].includes(o.result)).length}</p><button onClick={onMission}>{t("Conversar com IA")}</button><button className="secondary" onClick={onPersonalise}>{t("Preparar personalização")}</button><button className="text-button" onClick={leave}>{t("Voltar à aventura")}</button></>;
+ const target=phrase(step.chunk,adventure.target_locale),translation=meaning(step.chunk,locale,adventure.target_locale);
  return <div className="practice">
  <div className="progress-label"><span>{snapshot.cursor+1}/{steps.length}</span><progress max={steps.length} value={snapshot.cursor+1}/></div>
  <h2 id="heading">{step.kind==="listen"&&fallback?text.read:text[step.kind]}</h2>
@@ -62,7 +62,7 @@ export function Practice({adventure,onExit}:{adventure:Adventure;onExit:()=>void
  {(step.kind==="discover"||step.kind==="repeat"||step.kind==="listen")&&<><button className="secondary" disabled={speaking||busy} onClick={play}>{speaking?t("Reproduzindo…"):t("Ouvir")}</button>{voiceLabel&&<p className="hint">{t("Voz alternativa")}: {voiceLabel}</p>}{fallback&&<p role="status" className="hint">{text.listenUnavailable}</p>}</>}
  {step.kind==="listen"&&fallback&&<p className="phrase" lang={adventure.target_locale}>{target}</p>}
  {step.situation&&<p>{text[step.situation]}</p>}
- {step.options&&(step.kind!=="listen"||audioPlayed||fallback)&&<div className="choices">{step.options.map(n=><button key={n} className={"choice "+(answer===String(n)?"selected":"")} aria-pressed={answer===String(n)} disabled={!!feedback||busy} onClick={()=>setAnswer(String(n))}>{step.kind==="listen"?meaning(n,adventure.instruction_locale):phrase(n,adventure.target_locale)}</button>)}</div>}
+ {step.options&&(step.kind!=="listen"||audioPlayed||fallback)&&<div className="choices">{step.options.map(n=><button key={n} className={"choice "+(answer===String(n)?"selected":"")} aria-pressed={answer===String(n)} disabled={!!feedback||busy} onClick={()=>setAnswer(String(n))}>{step.kind==="listen"?meaning(n,locale,adventure.target_locale):phrase(n,adventure.target_locale)}</button>)}</div>}
  {step.kind==="listen"&&!audioPlayed&&!fallback&&<button className="text-button" onClick={()=>{stopSpeech();setFallback(true);setSpeaking(false);}}>{t("Usar alternativa em texto")}</button>}
  {step.kind==="recall"&&<input autoComplete="off" autoCapitalize="off" spellCheck={false} lang={adventure.target_locale} aria-label={text.recall} maxLength={100} disabled={!!feedback||busy} value={answer} onChange={e=>setAnswer(e.target.value)}/>}
  {feedback&&<div className="notice" role="status">{feedback.result==="correct"?text.correct:<>{text.incorrect} <strong lang={adventure.target_locale}>{target}</strong></>}</div>}

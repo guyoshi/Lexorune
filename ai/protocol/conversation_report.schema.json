@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "conversation_report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "curriculum_version",
+    "request_id",
+    "adventure_id",
+    "type",
+    "base_revision",
+    "status",
+    "results"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "curriculum_version": {
+      "const": "0.1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "adventure_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "type": {
+      "const": "conversation_report"
+    },
+    "base_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "partial",
+        "completed"
+      ]
+    },
+    "results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hello",
+        "morning",
+        "goodbye"
+      ],
+      "properties": {
+        "hello": {
+          "enum": [
+            "observed",
+            "needs_practice",
+            "not_observed"
+          ]
+        },
+        "morning": {
+          "enum": [
+            "observed",
+            "needs_practice",
+            "not_observed"
+          ]
+        },
+        "goodbye": {
+          "enum": [
+            "observed",
+            "needs_practice",
+            "not_observed"
+          ]
+        }
+      }
+    }
+  }
+}

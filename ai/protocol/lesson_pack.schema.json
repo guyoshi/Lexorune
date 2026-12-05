@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lesson_pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "curriculum_version",
+    "request_id",
+    "adventure_id",
+    "type",
+    "base_revision",
+    "status",
+    "results"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "curriculum_version": {
+      "const": "0.1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "adventure_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "type": {
+      "const": "lesson_pack"
+    },
+    "base_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "const": "completed"
+    },
+    "results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario",
+        "focus"
+      ],
+      "properties": {
+        "scenario": {
+          "enum": [
+            "hotel",
+            "airport",
+            "cafe",
+            "workplace",
+            "classroom",
+            "community"
+          ]
+        },
+        "focus": {
+          "enum": [
+            "hello",
+            "morning",
+            "goodbye",
+            "name"
+          ]
+        }
+      }
+    }
+  }
+}
