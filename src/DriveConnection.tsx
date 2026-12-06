@@ -2,13 +2,13 @@ import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {driveCall,safeGoogleUrl} from "./lib/drive-exchange";
 import type {DriveStatus} from "./lib/drive-exchange";
-export function DriveConnection(){
+export function DriveConnection({beforeConnect}:{beforeConnect:()=>Promise<void>}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [status,setStatus]=useState<DriveStatus|null>(null),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),lock=useRef(false);
  async function refresh(){try{setStatus(await driveCall<DriveStatus>({action:"status"}));}catch{setStatus(null);setNotice(l("Não foi possível verificar o Drive.","Could not check Drive."));}}
  useEffect(()=>{void refresh();},[]);
  async function act(action:"begin"|"test"|"disconnect"){if(lock.current)return;lock.current=true;setBusy(true);setNotice("");try{
- if(action==="begin"){const r=await driveCall<{url:string}>({action});if(!safeGoogleUrl(r.url,"auth"))throw Error();location.assign(r.url);return;}
+ if(action==="begin"){await beforeConnect();const r=await driveCall<{url:string}>({action});if(!safeGoogleUrl(r.url,"auth"))throw Error();location.assign(r.url);return;}
  if(action==="test"){const r=await driveCall<{verified:boolean}>({action});if(!r.verified)throw Error();setNotice(l("Leitura e escrita do arquivo de teste confirmadas.","Test document read and write confirmed."));}
  else{const r=await driveCall<{disconnected:boolean;revoked:boolean}>({action});if(!r.disconnected)throw Error();setNotice(r.revoked?l("Conexão removida. Os arquivos continuam no seu Drive.","Disconnected. Your files remain in Drive."):l("Conexão removida localmente. Revogue também o acesso na conta Google.","Disconnected locally. Also revoke access in your Google account."));}
  await refresh();

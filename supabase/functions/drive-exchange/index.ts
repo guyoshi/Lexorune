@@ -23,7 +23,7 @@ type Connection={user_id:string;generation:string;state_hash:string|null;verifie
 async function seal(token:string,uid:string,generation:string,key:string){const k=await crypto.subtle.importKey("raw",from64(key),"AES-GCM",false,["encrypt"]);const iv=crypto.getRandomValues(new Uint8Array(12));const data=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:enc.encode(uid+":"+generation)},k,enc.encode(token));return b64(iv)+"."+b64(new Uint8Array(data));}
 async function unseal(row:Connection,key:string){if(!row.refresh_cipher)fail("not_authorised",409);const [iv,data]=row.refresh_cipher!.split(".");const k=await crypto.subtle.importKey("raw",from64(key),"AES-GCM",false,["decrypt"]);return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:from64(iv),additionalData:enc.encode(row.user_id+":"+row.generation)},k,from64(data)));}
 async function tokenRequest(params:Record<string,string>){const r=await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(params),signal:AbortSignal.timeout(15000)});if(!r.ok)fail("google_authorisation",409);const t=await r.json();if(typeof t.access_token!=="string")fail("google_authorisation",409);return t;}
-async function access(row:Connection){const c=config();return (await tokenRequest({client_id:c.clientId,client_secret:c.secret,refresh_token:await unseal(row,c.key),grant_type:"refresh_token"})).access_token as string;}
+async function access(row:Connection,admin:Admin){const c=config();try{return (await tokenRequest({client_id:c.clientId,client_secret:c.secret,refresh_token:await unseal(row,c.key),grant_type:"refresh_token"})).access_token as string;}catch(e){if(e instanceof Failure&&e.code==="google_authorisation")await admin.from("drive_exchange_connections").update({verified_at:null}).eq("user_id",row.user_id).eq("generation",row.generation);throw e;}}
 async function google(url:string,token:string,body?:unknown){const r=await fetch(url,{method:body===undefined?"GET":"POST",headers:{Authorization:"Bearer "+token,...(body===undefined?{}:{"Content-Type":"application/json"})},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(15000)});if(!r.ok)fail(r.status===401?"google_authorisation":r.status===403?"google_permission":r.status===404?"document_missing":"google_api",409);return await r.json();}
 async function findDocument(token:string,key:string){const q="trashed = false and appProperties has { key='lexorune_key' and value='"+key+"' }";const url=new URL("https://www.googleapis.com/drive/v3/files");url.search=new URLSearchParams({q,fields:"nextPageToken,files("+fields+")",pageSize:"10",spaces:"drive"}).toString();const list=await google(url.href,token);if(list.nextPageToken||!Array.isArray(list.files)||list.files.length>1)fail("ambiguous_documents",409);if(!list.files.length)return null;const f=list.files[0];if(!privateDocument(f,key))fail("document_not_private",409);return f.id as string;}
 async function assertPrivate(token:string,id:string,key:string){if(!fileId(id))fail("file_id");const f=await google("https://www.googleapis.com/drive/v3/files/"+id+"?fields="+encodeURIComponent(fields),token);if(!privateDocument(f,key))fail("document_not_private",409);}
@@ -103,7 +103,7 @@ Deno.serve(async req=>{
   if(body.action!=="test"&&!conn.verified_at)fail("test_required",409);
   if(body.action==="test"||body.action==="publish"){
    const lock=await lease(admin,conn);try{
-    const token=await access(conn);
+    const token=await access(conn,admin);
     if(body.action==="test"){await ensureDocument(token,documentKey(conn.generation),"Lexorune • Private connection test",FIXTURE);const at=now();const r=await admin.from("drive_exchange_connections").update({verified_at:at}).eq("user_id",uid).eq("generation",conn.generation).eq("lease_id",lock).select("generation").maybeSingle();if(r.error||!r.data)fail("database",503);return reply({verified:true,verifiedAt:at});}
     await validateRequest(admin,uid,body.requestId,body.revision);
     const content=missionDocument(body.prompt),key=documentKey(conn.generation,body.requestId,body.revision);
@@ -111,7 +111,7 @@ Deno.serve(async req=>{
     return reply({url:"https://docs.google.com/document/d/"+id+"/edit"});
    }finally{await release(admin,conn,lock);}
   }
-  await validateRequest(admin,uid,body.requestId,body.revision);const token=await access(conn),key=documentKey(conn.generation,body.requestId,body.revision),id=await findDocument(token,key);
+  await validateRequest(admin,uid,body.requestId,body.revision);const token=await access(conn,admin),key=documentKey(conn.generation,body.requestId,body.revision),id=await findDocument(token,key);
   if(!id)return reply({url:null,result:null});
   await assertPrivate(token,id,key);const result=extractResult(readDocText(await document(token,id)));return reply({url:"https://docs.google.com/document/d/"+id+"/edit",result});
  }catch(e){return e instanceof Failure?reply({error:e.code},e.status):reply({error:"operation_failed"},500);}
