@@ -1,4 +1,9 @@
 # Changelog
+## Lexoland — atlas geral (06/12/2026, em verificação)
+- Arte WebP original em estilo adesivo pastel, continente e arquipélago inicial; 15 pontos semânticos, trilhas terrestres e rotas marítimas, medalhões com estado de seleção persistente.
+- Câmera no mundo atual, exploração por rolagem/toque, zoom, visão geral e retorno; estados futuros continuam em preparação. Nenhuma liberação ou mudança no banco.
+- Teste estrutural e de câmera adicionado. Build/CI, navegador autenticado e publicação ainda por confirmar.
+
 ## Identidade visual — ADR-0015
 - Direção Adesivo pastel aplicada: tokens claro/escuro, Fredoka/Nunito, botões e painéis com contorno e sombra dura, novo ícone e manifest. Arte das ilhas ainda no estilo anterior.
 ## Planejamento — ADR-0008

@@ -51,3 +51,33 @@ input,select,textarea{border:3px solid var(--line);border-radius:14px}
 .panel,.auth-art,.world-card,.side-card,.guide-card,.phase-list,.review-item,.locale-control,.bag-banner{border:3px solid var(--line)}
 .notice,.language-chip{border-width:2px}
 progress{height:14px;border:2px solid var(--line)}
+
+/* Lexoland: the artwork is scenery; controls and access state stay in the DOM. */
+.lexoland-atlas{position:relative;margin:12px auto;max-width:1100px}
+.lexoland-atlas .world-atlas{position:relative;max-width:none;margin:0;height:clamp(360px,62dvh,620px);border:3px solid var(--line);border-radius:var(--radius);overflow:auto;overscroll-behavior:contain;background:#91ddef;scroll-behavior:auto;touch-action:pan-x pan-y}
+.atlas-stage{position:relative;overflow:hidden;isolation:isolate}
+.atlas-image,.atlas-routes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.atlas-image{display:block;object-fit:fill;user-select:none}
+.atlas-route{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.atlas-route.land{stroke:#fff2c7;stroke-width:3;opacity:.5}
+.atlas-route.sea{stroke:#fff;stroke-width:5;stroke-dasharray:1 12;opacity:.7}
+.lexoland-atlas .atlas-node{position:absolute;z-index:2;display:block;width:52px;height:56px;min-height:56px;padding:0;border:0;background:transparent;box-shadow:none;color:var(--ink);transform:translate(-50%,-100%);overflow:visible}
+.lexoland-atlas .atlas-node:not(:disabled):hover,.lexoland-atlas .atlas-node:not(:disabled):active{background:transparent;box-shadow:none;transform:translate(-50%,-100%)}
+.atlas-medallion{position:absolute;top:0;left:2px;display:grid;place-items:center;width:48px;height:48px;border:3px solid #2b2d42;border-radius:50%;background:#ffe5a0;color:#2b2d42;box-shadow:4px 4px 0 #2b2d42;z-index:1}
+.atlas-node::after{content:"";position:absolute;left:20px;top:39px;width:13px;height:13px;background:#ffe5a0;border-right:3px solid #2b2d42;border-bottom:3px solid #2b2d42;transform:rotate(45deg);z-index:0}
+.atlas-node.preparing .atlas-medallion,.atlas-node.preparing::after{background:#e8e9ef}
+.atlas-node.preparing .atlas-medallion{color:#4a4e69}
+.atlas-node.current .atlas-medallion{background:#ffd166}
+.lexoland-atlas .atlas-node.selected .atlas-medallion{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px #f6a90a,4px 4px 0 8px #2b2d42}
+.lexoland-atlas .atlas-node:focus-visible .atlas-medallion{outline:4px solid var(--focus);outline-offset:5px}
+.atlas-medallion>.rune-icon{width:26px;height:26px}
+.atlas-lock{position:absolute;right:-8px;bottom:-6px;display:grid;place-items:center;width:20px;height:20px;border:2px solid #2b2d42;border-radius:50%;background:#fff;color:#2b2d42}
+.atlas-lock .rune-icon{width:13px;height:13px}
+.lexoland-atlas .atlas-node .atlas-label{position:absolute;top:60px;left:50%;width:max-content;max-width:180px;transform:translateX(-50%);padding:4px 8px;border:2px solid #2b2d42;border-radius:10px;background:#fff;color:#2b2d42;box-shadow:2px 2px 0 #2b2d42;font-family:var(--display);font-size:.78rem;line-height:1.15;white-space:normal;z-index:4}
+.atlas-controls{position:absolute;z-index:5;right:12px;top:12px;display:flex;gap:6px;padding:6px;border:2px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--pop)}
+.atlas-controls button{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:7px;box-shadow:none}
+.atlas-controls button .rune-icon{width:22px;height:22px}
+.atlas-controls button[aria-pressed=true]{background:var(--soft)}
+.atlas-help{font-size:.85rem;color:var(--muted);margin:7px 4px 0}
+@media(max-width:520px){.atlas-controls{top:8px;right:8px;gap:3px;padding:4px}.lexoland-atlas .world-atlas{height:clamp(350px,60dvh,560px)}}
+@media(prefers-reduced-motion:reduce){.lexoland-atlas *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
