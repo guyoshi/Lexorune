@@ -74,7 +74,8 @@ function AdventureWizard({userId,profile,existing,initial,onSave,onCancel}:{user
 }
 export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{userId:string;onLogout:()=>Promise<void>;requestedLocale:UiLocale|null;onLocaleApplied:()=>void}){
  const {locale,setLocale,t}=useUi();
- const [profile,setProfile]=useState<Profile|null>(null),[adventures,setAdventures]=useState<Adventure[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[view,setView]=useState<'home'|'profile'|'new'|'edit'|'settings'|'practice'|'conversation'|'personalise'|'worldpack'|'study'|'review'|'map'|'integration'|'memory'|'daily'|'commands'|'audioadmin'>('home'),[retry,setRetry]=useState(0),[saving,setSaving]=useState(false),[password,setPassword]=useState(''),[notice,setNotice]=useState('');
+ const [profile,setProfile]=useState<Profile|null>(null),[adventures,setAdventures]=useState<Adventure[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[view,setView]=useState<'home'|'profile'|'new'|'edit'|'settings'|'practice'|'conversation'|'personalise'|'worldpack'|'study'|'review'|'map'|'integration'|'memory'|'daily'|'commands'|'audioadmin'>(()=>new URLSearchParams(window.location.search).has('drive_return')?'integration':'home'),[retry,setRetry]=useState(0),[saving,setSaving]=useState(false),[password,setPassword]=useState(''),[notice,setNotice]=useState('');
+ useEffect(()=>{const u=new URL(window.location.href);if(u.searchParams.has("drive_return")){u.searchParams.delete("drive_return");window.history.replaceState(window.history.state,"",u.href);}},[]);
  const [studyPhase,setStudyPhase]=useState("island.greet"),[studyMinutes,setStudyMinutes]=useState<5|15|30|null>(null);
  const [selected,setSelected]=useState(()=>readDraft('lexorune:active:'+userId,{id:''}).id);
  const active=adventures.find(a=>a.id===selected)??adventures[0];
