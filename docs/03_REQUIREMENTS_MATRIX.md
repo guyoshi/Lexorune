@@ -118,3 +118,5 @@ CI final 47585012730: 73/73, build e npm audit --omit=dev zero vulnerabilidades 
 
 | PED-030 | Dificuldade por expressão/modalidade, aula adaptativa e feedback de acerto/nota/erro | plano LESSON_QUALITY; implementação e piloto pendentes | 10/15/16 |
 | PED-031 | Orçamento léxico e prontidão gramatical/funcional por nível | plano LEVEL_READINESS, 270 fases e 40 grupos EN/ES; inventário e evidência pendentes | 15/16 |
+
+| PED-030 (atualização) | Adaptação de prática e feedback três estados | piloto por diagnóstico implementado nas dez fases ordinárias, feedback em 12; SQL/CI verificados; browser, dificuldade granular, revisão específica e oralidade pendentes | 10/15/16 |
