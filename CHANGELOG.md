@@ -1,4 +1,6 @@
 # Changelog
+## Identidade visual — ADR-0015
+- Direção Adesivo pastel aplicada: tokens claro/escuro, Fredoka/Nunito, botões e painéis com contorno e sombra dura, novo ícone e manifest. Arte das ilhas ainda no estilo anterior.
 ## Planejamento — ADR-0008
 - Auditoria curricular e dimensionamento flexível, nivelamento automático, pack obrigatório antes de cada mundo e perfil próprio sem importação de memória GPT.
 - Nova etapa 16: laboratório de aprendizagem, correção e regressão integral. Documentação apenas; runtime/DB inalterados.
