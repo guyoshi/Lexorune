@@ -122,3 +122,6 @@ CI final 47585012730: 73/73, build e npm audit --omit=dev zero vulnerabilidades 
 | PED-030 (atualização) | Adaptação de prática e feedback três estados | piloto por diagnóstico implementado nas dez fases ordinárias, feedback em 12; SQL/CI verificados; browser, dificuldade granular, revisão específica e oralidade pendentes | 10/15/16 |
 
 | PED-REVIEW-SESSION | Revisão inicial adaptativa por expressão/modalidade, orçamento 5/15/30, fechamento com evidência | incremento em branch; CI e SQL sintético aprovados; deploy/E2E e integração Mochila pendentes | 10.5 |
+
+
+06/12/2026 — Correção solicitada pelo criador: separar Integração com IA de Memória de aprendizagem; perguntar opcionalmente ao fim de uma prática (transição antes de avançar), sem interromper exercício ou bloquear progresso. Primeira pergunta após 2 fases praticadas, subpergunta depois de 3 e em outro run, como hipótese inicial calibrável; não repetir pergunta pulada, consentimento explícito, editar/apagar/desativar em Configurações > Memória. GitHub: indicar/remover referência de repo dedicado, link para criar privado; endereço salvo não prova propriedade, privacidade ou autorização. GitHub App dedicado, autorização real e read/write continuam pendentes; não usar token do aluno nem repo do código. Sem custos. Branch em teste; não alegar publicação antes de verificar.
