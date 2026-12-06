@@ -112,3 +112,6 @@ progress{height:14px;border:2px solid var(--line)}
 .rune-name{color:var(--accent)}
 .rune-encourage .rune-bubble{border-color:var(--line);background:#E6F8EA}.rune-correct .rune-bubble{border-color:var(--line);background:var(--soft)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rune-encourage .rune-bubble,:root:not([data-theme=light]) .rune-correct .rune-bubble{background:var(--surface)}}
+
+/* Phase scenery: village square behind the lesson card, one image per theme. */
+.phase-scene{background-color:var(--scene-light-base);background-image:var(--scene-light);background-size:100% auto;background-position:top center;background-repeat:no-repeat;border-radius:18px;padding:clamp(130px,29vw,300px) clamp(8px,2vw,16px) clamp(8px,2vw,16px);overflow:hidden}.phase-scene-card{background:var(--surface);border:3px solid var(--line);border-radius:16px;padding:clamp(12px,3vw,20px);box-shadow:var(--pop)}[data-theme=dark] .phase-scene{background-color:var(--scene-dark-base);background-image:var(--scene-dark)}@media(prefers-color-scheme:dark){[data-theme=auto] .phase-scene{background-color:var(--scene-dark-base);background-image:var(--scene-dark)}}

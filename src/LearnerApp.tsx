@@ -1,5 +1,5 @@
 import {useEffect,useState} from "react";
-import type {ReactNode} from "react";
+import type {ReactNode,CSSProperties} from "react";
 import {supabase} from "./lib/supabase";
 import {Practice} from "./Practice";
 import {TargetDisplay} from "./TargetDisplay";
@@ -10,9 +10,9 @@ import {resolveAccountLocale} from "./lib/locale";
 import {countryCode} from "./lib/countries";
 import {Review} from "./Review";
 import {Mission} from "./Mission";
-import {setSfxEnabled} from "./lib/sfx";
 import {TeachingPack} from "./TeachingPack";
 import {IslandStudy} from "./IslandStudy";
+import {phaseScenes} from "./lib/phase-scenes";
 import {ExchangePreferences} from "./ExchangePreferences";
 import {LearningMemory} from "./LearningMemory";
 import {AudioAdmin,AudioAdminEntry} from "./AudioAdmin";
@@ -76,7 +76,6 @@ function AdventureWizard({userId,profile,existing,initial,onSave,onCancel}:{user
 export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{userId:string;onLogout:()=>Promise<void>;requestedLocale:UiLocale|null;onLocaleApplied:()=>void}){
  const {locale,setLocale,t}=useUi();
  const [profile,setProfile]=useState<Profile|null>(null),[adventures,setAdventures]=useState<Adventure[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[view,setView]=useState<'home'|'profile'|'new'|'edit'|'settings'|'practice'|'conversation'|'personalise'|'worldpack'|'study'|'review'|'map'|'integration'|'memory'|'daily'|'commands'|'audioadmin'>(()=>new URLSearchParams(window.location.search).has('drive_return')?'integration':'home'),[retry,setRetry]=useState(0),[saving,setSaving]=useState(false),[password,setPassword]=useState(''),[notice,setNotice]=useState('');
- useEffect(()=>{setSfxEnabled(profile?profile.sound_enabled:true);},[profile?.sound_enabled]);
  useEffect(()=>{const u=new URL(window.location.href);if(u.searchParams.has("drive_return")){u.searchParams.delete("drive_return");window.history.replaceState(window.history.state,"",u.href);}},[]);
  const [studyPhase,setStudyPhase]=useState("island.greet"),[studyMinutes,setStudyMinutes]=useState<5|15|30|null>(null);
  const [mapMemory,setMapMemory]=useState<{key:string;id:string;advance?:boolean}|null>(null);
@@ -129,7 +128,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  if(view==='review'&&active)return <div className="bag-screen"><Review key={active.id} adventure={active} onExit={()=>setView('home')}/></div>;
  if(view==='conversation'&&active)return <Mission key={active.id+":conversation"} adventure={active} kind="conversation_report" preferredAi={profile.preferred_ai} onExit={()=>setView('home')}/>;
  if(view==='worldpack'&&active)return <TeachingPack key={active.id+":"+active.target_locale} adventure={active} preferredAi={profile.preferred_ai} onExit={()=>setView('home')} onEnter={()=>setView('map')}/>;
- if(view==='study'&&active)return <IslandStudy key={active.id+":"+active.target_locale+":"+studyPhase} adventure={active} phaseId={studyPhase} minutes={studyMinutes??active.daily_minutes} preferredAi={profile.preferred_ai} onExit={()=>{setMapMemory({key:active.id+":"+active.target_locale,id:studyPhase});setView('map');}} onAdvance={()=>{setMapMemory({key:active.id+":"+active.target_locale,id:studyPhase,advance:true});setView('map');}}/>;
+ if(view==='study'&&active){const study=<IslandStudy key={active.id+":"+active.target_locale+":"+studyPhase} adventure={active} phaseId={studyPhase} minutes={studyMinutes??active.daily_minutes} preferredAi={profile.preferred_ai} onExit={()=>{setMapMemory({key:active.id+":"+active.target_locale,id:studyPhase});setView('map');}} onAdvance={()=>{setMapMemory({key:active.id+":"+active.target_locale,id:studyPhase,advance:true});setView('map');}}/>;const scene=phaseScenes[studyPhase];return scene?<div className="phase-scene" style={{"--scene-light":`url(${scene.light})`,"--scene-dark":`url(${scene.dark})`,"--scene-light-base":scene.lightBase,"--scene-dark-base":scene.darkBase} as CSSProperties}><div className="phase-scene-card">{study}</div></div>:study;}
  if(view==='personalise'&&active)return <Mission key={active.id+":plan"} adventure={active} kind="lesson_pack" preferredAi={profile.preferred_ai} onExit={()=>setView('home')}/>;
  if(view==='practice'&&active)return <Practice key={active.id} adventure={active} onMission={()=>setView('conversation')} onPersonalise={()=>setView('worldpack')} onExit={()=>setView('home')}/>;
  if(view==='daily'&&active)return <DailyStudy key={active.id} adventure={active} onStudy={(id,minutes)=>{setStudyMinutes(minutes);setStudyPhase(id);setView('study');}} onPack={()=>setView('worldpack')} onExit={()=>setView('home')}/>;
