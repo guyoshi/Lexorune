@@ -1,1 +1,10 @@
-.adaptive-feedback{border:2px solid currentColor;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.adaptive-feedback p{margin:6px 0}.adaptive-feedback.correct{color:#17643e;background:#e6f5eb}.adaptive-feedback.note{color:#754500;background:#fff2cf}.adaptive-feedback.incorrect{color:#9e2538;background:#ffedf0}.choice.feedback-correct{border:2px solid #287b4a!important}.choice.feedback-incorrect{border:2px solid #b63a4b!important}.adaptive-feedback span,.adaptive-feedback strong{color:inherit}@media(prefers-color-scheme:dark){.adaptive-feedback.correct{color:#17643e;background:#e6f5eb}.adaptive-feedback.note{color:#754500;background:#fff2cf}.adaptive-feedback.incorrect{color:#9e2538;background:#ffedf0}}
+/* Explicit theme overrides: descendants must not inherit the global muted page colour. */
+:root{--feedback-correct-fg:#155437;--feedback-correct-bg:#e4f4e9;--feedback-incorrect-fg:#852034;--feedback-incorrect-bg:#ffedf0;--feedback-note-fg:#704200;--feedback-note-bg:#fff2cf}
+:root[data-theme=dark]{--feedback-correct-fg:#c4f6d4;--feedback-correct-bg:#1d4435;--feedback-incorrect-fg:#ffd0d8;--feedback-incorrect-bg:#512635;--feedback-note-fg:#ffe3a3;--feedback-note-bg:#493920}
+@media(prefers-color-scheme:dark){:root[data-theme=auto]{--feedback-correct-fg:#c4f6d4;--feedback-correct-bg:#1d4435;--feedback-incorrect-fg:#ffd0d8;--feedback-incorrect-bg:#512635;--feedback-note-fg:#ffe3a3;--feedback-note-bg:#493920}}
+.adaptive-feedback{border:2px solid currentColor;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.adaptive-feedback.correct{color:var(--feedback-correct-fg);background:var(--feedback-correct-bg)}
+.adaptive-feedback.incorrect{color:var(--feedback-incorrect-fg);background:var(--feedback-incorrect-bg)}
+.adaptive-feedback.note{color:var(--feedback-note-fg);background:var(--feedback-note-bg)}
+.adaptive-feedback :is(p,small,span,strong,li,.hint){color:inherit;opacity:1}.adaptive-feedback p{margin:6px 0}
+.choice.feedback-correct{border:2px solid var(--feedback-correct-fg)!important}.choice.feedback-incorrect{border:2px solid var(--feedback-incorrect-fg)!important}
