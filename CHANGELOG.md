@@ -1,4 +1,6 @@
 # Changelog
+## Mascote oficial Lexo (06/12/2026)
+- Raposa de olhos azul e verde definida como mascote oficial (versão com menos traços, melhor em tamanho pequeno). Arte em public/mascot (corpo e cabeça WebP) e originais em docs/brand/mascot. A cabeça aparece ao lado de todas as falas (componente RuneCompanion), com nome Lexo, contorno de adesivo e balão no estilo ADR-0015. Falas não mudam conteúdo nem avaliação.
 ## Correções de arte — mapa-múndi e tela inicial (06/12/2026)
 - Atlas: Portal do Amanhã agora sobre o portal da imagem (nordeste) e Observatório das Ideias sobre o observatório (noroeste); rotas redesenhadas. Tela inicial e login usam a arte nova do Mundo 1 no lugar da ilha isométrica antiga. Mapa do Mundo 1 sem rolagem e sem botões +/−.
 ## Mundo 1 com mapa ilustrado — Arquipélago das Primeiras Palavras (06/12/2026, em verificação)

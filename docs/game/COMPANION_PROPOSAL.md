@@ -4,3 +4,6 @@ Padronizar UI didática: balão curto com retrato/expressão, áudio opcional, t
 
 ## Aprovação do criador
 Nome oficial Rune, aparência final ainda será produzida. Usar monograma R provisório, sem declarar arte final. Rune apresenta instruções/expressões/feedback em balão curto; não substituir guardiões na história. Camada implementada na prática inicial e home, laboratório de quatro fases usa o mesmo componente. Nada de cenas longas em idioma de apoio. Eventos narrativos não implementados.
+
+## Aprovação do mascote (2026-12-06)
+Nome oficial: **Lexo**, raposa laranja de olhos heterocrômicos (azul e verde) e lenço verde-água com joia violeta. Arte do criador, versão "menos traços" (`docs/brand/mascot/lexo-oficial-v2-menos-tracos.png`), escolhida por leitura mais limpa em tamanho pequeno e cores alinhadas à paleta; a versão com mais contornos fica como alternativa arquivada. Cabeça recortada em `public/mascot/lexo-head*.webp`, usada ao lado dos diálogos. Uma única expressão por enquanto; expressões extras dependem de nova arte. Não substituir guardiões.
