@@ -1,0 +1,1366 @@
+{
+  "language": "en",
+  "status": "original utility-based provisional anchors, not corpus frequency ranking; senses, licence/corpus and productive coverage remain to verify",
+  "counts": {
+    "verbs": 97,
+    "wordsOrChunks": 129
+  },
+  "items": [
+    {
+      "kind": "verb",
+      "item": "be",
+      "phase": "island.state",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "have",
+      "phase": "island.have",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "need",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "want",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "understand",
+      "phase": "island.repair",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "help",
+      "phase": "island.help",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "can",
+      "phase": "island.help",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "hello",
+      "phase": "island.greet",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "goodbye",
+      "phase": "island.greet",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "morning",
+      "phase": "island.greet",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "please",
+      "phase": "island.courtesy",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "thanks",
+      "phase": "island.courtesy",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "sorry",
+      "phase": "island.courtesy",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "name",
+      "phase": "island.name",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "my",
+      "phase": "island.name",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "your",
+      "phase": "island.name",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "fine",
+      "phase": "island.state",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "tired",
+      "phase": "island.state",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "water",
+      "phase": "island.identify",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "map",
+      "phase": "island.identify",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "this",
+      "phase": "island.identify",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "need",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "help",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "where",
+      "phase": "island.location",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "here",
+      "phase": "island.location",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "there",
+      "phase": "island.location",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "station",
+      "phase": "island.location",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "live",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "speak",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "come",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "love",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "read",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "write",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "cook",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "drive",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "work",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "know",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "see",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "find",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "stay",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "I",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "you",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "he",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "she",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "we",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "they",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "country",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "language",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "age",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "job",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "family",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "mother",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "father",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "friend",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "child",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "brother",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "sister",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "good",
+      "phase": "village.description",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "bad",
+      "phase": "village.description",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "big",
+      "phase": "village.description",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "small",
+      "phase": "village.description",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "old",
+      "phase": "village.description",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "young",
+      "phase": "village.description",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "book",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "phone",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "bag",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "red",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "blue",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "one",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "home",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "house",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "room",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "door",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "street",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "city",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "in",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "on",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "under",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "near",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "yes",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "no",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "can",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "do",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "go",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "eat",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "drink",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "sleep",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "get",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "wake",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "study",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "start",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "finish",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "make",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "take",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "give",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "bring",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "leave",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "use",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "keep",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "like",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "enjoy",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "prefer",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "play",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "listen",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "watch",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "wear",
+      "phase": "forest.now",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "look",
+      "phase": "forest.now",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "sit",
+      "phase": "forest.now",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "stand",
+      "phase": "forest.now",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "rain",
+      "phase": "forest.weather",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "day",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "night",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "work",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "school",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "time",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "today",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "Monday",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "week",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "month",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "year",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "hour",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "minute",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "now",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "tomorrow",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "always",
+      "phase": "forest.frequency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "never",
+      "phase": "forest.frequency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "often",
+      "phase": "forest.frequency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "sometimes",
+      "phase": "forest.frequency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "before",
+      "phase": "forest.frequency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "after",
+      "phase": "forest.frequency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "music",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "game",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "sport",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "film",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "food",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "hot",
+      "phase": "forest.weather",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "cold",
+      "phase": "forest.weather",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "rain",
+      "phase": "forest.weather",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "sun",
+      "phase": "forest.weather",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "order",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "buy",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "pay",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "cost",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "ask",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "try",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "spend",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "open",
+      "phase": "city.requests",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "close",
+      "phase": "city.requests",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "feel",
+      "phase": "city.health",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "hurt",
+      "phase": "city.health",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "bread",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "coffee",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "milk",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "tea",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "rice",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "meal",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "money",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "price",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "more",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "less",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "much",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "many",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "some",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "clothes",
+      "phase": "city.shopping",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "size",
+      "phase": "city.shopping",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "colour",
+      "phase": "city.shopping",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "card",
+      "phase": "city.shopping",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "shop",
+      "phase": "city.places",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "bank",
+      "phase": "city.places",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "toilet",
+      "phase": "city.places",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "left",
+      "phase": "city.places",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "right",
+      "phase": "city.places",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "body",
+      "phase": "city.health",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "pain",
+      "phase": "city.health",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "doctor",
+      "phase": "city.health",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "turn",
+      "phase": "desert.directions",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "follow",
+      "phase": "desert.directions",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "walk",
+      "phase": "desert.directions",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "travel",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "arrive",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "wait",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "book",
+      "phase": "desert.reservation",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "reserve",
+      "phase": "desert.reservation",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "call",
+      "phase": "desert.emergency",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "lose",
+      "phase": "desert.emergency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "way",
+      "phase": "desert.directions",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "straight",
+      "phase": "desert.directions",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "next",
+      "phase": "desert.directions",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "bus",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "train",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "ticket",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "airport",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "hotel",
+      "phase": "desert.reservation",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "date",
+      "phase": "desert.reservation",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "must",
+      "phase": "desert.rules",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "stop",
+      "phase": "desert.rules",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "lost",
+      "phase": "desert.emergency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "police",
+      "phase": "desert.emergency",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "think",
+      "phase": "mountains.pastirregular",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "meet",
+      "phase": "mountains.pastirregular",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "tell",
+      "phase": "mountains.pastirregular",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "say",
+      "phase": "mountains.pastirregular",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "become",
+      "phase": "mountains.pastirregular",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "happen",
+      "phase": "mountains.pastirregular",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "visit",
+      "phase": "mountains.experience",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "remember",
+      "phase": "mountains.experience",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "change",
+      "phase": "mountains.sequence",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "plan",
+      "phase": "future.intentions",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "decide",
+      "phase": "future.intentions",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "invite",
+      "phase": "future.invitations",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "join",
+      "phase": "future.invitations",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "mean",
+      "phase": "ocean.conversation",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "explain",
+      "phase": "ocean.conversation",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "choose",
+      "phase": "ocean.preferences",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "break",
+      "phase": "kingdom.problem",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "fix",
+      "phase": "kingdom.problem",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "return",
+      "phase": "kingdom.problem",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "should",
+      "phase": "kingdom.advice",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "solve",
+      "phase": "crossroads.solutions",
+      "level": "B1"
+    },
+    {
+      "kind": "verb",
+      "item": "suggest",
+      "phase": "crossroads.solutions",
+      "level": "B1"
+    },
+    {
+      "kind": "verb",
+      "item": "report",
+      "phase": "ruins.reported",
+      "level": "B1"
+    },
+    {
+      "kind": "verb",
+      "item": "believe",
+      "phase": "harbour.opinions",
+      "level": "B1"
+    },
+    {
+      "kind": "verb",
+      "item": "agree",
+      "phase": "harbour.opinions",
+      "level": "B1"
+    },
+    {
+      "kind": "verb",
+      "item": "produce",
+      "phase": "workshop.process",
+      "level": "B2"
+    },
+    {
+      "kind": "verb",
+      "item": "argue",
+      "phase": "debate.argument",
+      "level": "B2"
+    },
+    {
+      "kind": "verb",
+      "item": "summarise",
+      "phase": "observatory.summary",
+      "level": "B2"
+    }
+  ]
+}

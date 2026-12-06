@@ -1,0 +1,1294 @@
+{
+  "language": "es",
+  "status": "original utility-based provisional anchors, not corpus frequency ranking; senses, licence/corpus and productive coverage remain to verify",
+  "counts": {
+    "verbs": 91,
+    "wordsOrChunks": 123
+  },
+  "items": [
+    {
+      "kind": "verb",
+      "item": "llamarse",
+      "phase": "island.name",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "estar",
+      "phase": "island.state",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "ser",
+      "phase": "island.identify",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "tener",
+      "phase": "island.have",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "necesitar",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "querer",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "entender",
+      "phase": "island.repair",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "poder",
+      "phase": "island.help",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "ayudar",
+      "phase": "island.help",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "hola",
+      "phase": "island.greet",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "adiós",
+      "phase": "island.greet",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "día",
+      "phase": "island.greet",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "por favor",
+      "phase": "island.courtesy",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "gracias",
+      "phase": "island.courtesy",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "perdón",
+      "phase": "island.courtesy",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "nombre",
+      "phase": "island.name",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "mi",
+      "phase": "island.name",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "tu",
+      "phase": "island.name",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "bien",
+      "phase": "island.state",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "cansado",
+      "phase": "island.state",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "agua",
+      "phase": "island.identify",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "mapa",
+      "phase": "island.identify",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "esto",
+      "phase": "island.identify",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "necesidad",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "ayuda",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "dónde",
+      "phase": "island.location",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "aquí",
+      "phase": "island.location",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "allí",
+      "phase": "island.location",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "estación",
+      "phase": "island.location",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "vivir",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "hablar",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "venir",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "saber",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "leer",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "escribir",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "cocinar",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "conducir",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "trabajar",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "ver",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "encontrar",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "haber",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "yo",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "tú",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "él",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "ella",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "nosotros",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "país",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "idioma",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "edad",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "trabajo",
+      "phase": "village.identity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "familia",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "madre",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "padre",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "amigo",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "hijo",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "hermano",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "hermana",
+      "phase": "village.people",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "bueno",
+      "phase": "village.description",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "malo",
+      "phase": "village.description",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "grande",
+      "phase": "village.description",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "pequeño",
+      "phase": "village.description",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "viejo",
+      "phase": "village.description",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "joven",
+      "phase": "village.description",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "libro",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "teléfono",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "mochila",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "rojo",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "azul",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "uno",
+      "phase": "village.objects",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "casa",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "habitación",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "puerta",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "calle",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "ciudad",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "en",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "sobre",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "debajo",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "cerca",
+      "phase": "village.home",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "sí",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "no",
+      "phase": "village.ability",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "hacer",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "ir",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "comer",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "beber",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "dormir",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "levantarse",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "estudiar",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "empezar",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "terminar",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "dar",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "llevar",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "traer",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "salir",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "usar",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "seguir",
+      "phase": "forest.thirdperson",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "gustar",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "preferir",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "jugar",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "escuchar",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "mirar",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "sentarse",
+      "phase": "forest.now",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "ponerse",
+      "phase": "forest.now",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "llover",
+      "phase": "forest.weather",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "noche",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "escuela",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "tiempo",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "hoy",
+      "phase": "forest.routine",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "lunes",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "semana",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "mes",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "año",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "hora",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "minuto",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "ahora",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "mañana",
+      "phase": "forest.time",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "siempre",
+      "phase": "forest.frequency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "nunca",
+      "phase": "forest.frequency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "a menudo",
+      "phase": "forest.frequency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "a veces",
+      "phase": "forest.frequency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "antes",
+      "phase": "forest.frequency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "después",
+      "phase": "forest.frequency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "música",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "juego",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "deporte",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "película",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "comida",
+      "phase": "forest.likes",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "calor",
+      "phase": "forest.weather",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "frío",
+      "phase": "forest.weather",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "lluvia",
+      "phase": "forest.weather",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "sol",
+      "phase": "forest.weather",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "pedir",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "comprar",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "pagar",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "costar",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "preguntar",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "probar",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "gastar",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "abrir",
+      "phase": "city.requests",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "cerrar",
+      "phase": "city.requests",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "sentir",
+      "phase": "city.health",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "doler",
+      "phase": "city.health",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "pan",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "café",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "leche",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "té",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "arroz",
+      "phase": "city.menu",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "dinero",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "precio",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "más",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "menos",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "mucho",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "poco",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "algo",
+      "phase": "city.quantity",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "ropa",
+      "phase": "city.shopping",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "talla",
+      "phase": "city.shopping",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "color",
+      "phase": "city.shopping",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "tarjeta",
+      "phase": "city.shopping",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "tienda",
+      "phase": "city.places",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "banco",
+      "phase": "city.places",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "baño",
+      "phase": "city.places",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "izquierda",
+      "phase": "city.places",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "derecha",
+      "phase": "city.places",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "cuerpo",
+      "phase": "city.health",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "dolor",
+      "phase": "city.health",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "médico",
+      "phase": "city.health",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "girar",
+      "phase": "desert.directions",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "caminar",
+      "phase": "desert.directions",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "viajar",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "llegar",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "esperar",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "reservar",
+      "phase": "desert.reservation",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "llamar",
+      "phase": "desert.emergency",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "perder",
+      "phase": "desert.emergency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "camino",
+      "phase": "desert.directions",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "recto",
+      "phase": "desert.directions",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "siguiente",
+      "phase": "desert.directions",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "autobús",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "tren",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "billete",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "aeropuerto",
+      "phase": "desert.transport",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "hotel",
+      "phase": "desert.reservation",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "fecha",
+      "phase": "desert.reservation",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "prohibido",
+      "phase": "desert.rules",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "parada",
+      "phase": "desert.rules",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "perdido",
+      "phase": "desert.emergency",
+      "level": "A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "policía",
+      "phase": "desert.emergency",
+      "level": "A1"
+    },
+    {
+      "kind": "verb",
+      "item": "pensar",
+      "phase": "mountains.pastirregular",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "conocer",
+      "phase": "mountains.pastirregular",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "contar",
+      "phase": "mountains.pastirregular",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "decir",
+      "phase": "mountains.pastirregular",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "pasar",
+      "phase": "mountains.pastirregular",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "ocurrir",
+      "phase": "mountains.pastirregular",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "visitar",
+      "phase": "mountains.experience",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "recordar",
+      "phase": "mountains.experience",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "cambiar",
+      "phase": "mountains.sequence",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "planear",
+      "phase": "future.intentions",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "decidir",
+      "phase": "future.intentions",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "invitar",
+      "phase": "future.invitations",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "participar",
+      "phase": "future.invitations",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "significar",
+      "phase": "ocean.conversation",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "explicar",
+      "phase": "ocean.conversation",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "elegir",
+      "phase": "ocean.preferences",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "romper",
+      "phase": "kingdom.problem",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "arreglar",
+      "phase": "kingdom.problem",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "devolver",
+      "phase": "kingdom.problem",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "deber",
+      "phase": "kingdom.advice",
+      "level": "A2"
+    },
+    {
+      "kind": "verb",
+      "item": "resolver",
+      "phase": "crossroads.solutions",
+      "level": "B1"
+    },
+    {
+      "kind": "verb",
+      "item": "sugerir",
+      "phase": "crossroads.solutions",
+      "level": "B1"
+    },
+    {
+      "kind": "verb",
+      "item": "informar",
+      "phase": "ruins.reported",
+      "level": "B1"
+    },
+    {
+      "kind": "verb",
+      "item": "creer",
+      "phase": "harbour.opinions",
+      "level": "B1"
+    },
+    {
+      "kind": "verb",
+      "item": "opinar",
+      "phase": "harbour.opinions",
+      "level": "B1"
+    },
+    {
+      "kind": "verb",
+      "item": "producir",
+      "phase": "workshop.process",
+      "level": "B2"
+    },
+    {
+      "kind": "verb",
+      "item": "argumentar",
+      "phase": "debate.argument",
+      "level": "B2"
+    },
+    {
+      "kind": "verb",
+      "item": "resumir",
+      "phase": "observatory.summary",
+      "level": "B2"
+    }
+  ]
+}

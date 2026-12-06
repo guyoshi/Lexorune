@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "planVersion": "2026-12-06.1",
+  "planVersion": "2026-12-06.2",
   "language": "es",
   "locales": [
     "es-ES",
@@ -37,7 +37,16 @@
           "prerequisiteGroups": [],
           "transfer": "Escolher cumprimento conforme momento e despedir-se sem modelo.",
           "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
-          "status": "written-core-implemented-oral-and-coverage-pending"
+          "status": "written-core-implemented-oral-and-coverage-pending",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": [
+              "hola",
+              "adiós",
+              "día"
+            ]
+          },
+          "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes"
         },
         {
           "id": "island.courtesy",
@@ -61,7 +70,16 @@
           ],
           "transfer": "Responder adequadamente em encontro novo.",
           "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
-          "status": "written-core-implemented-oral-and-coverage-pending"
+          "status": "written-core-implemented-oral-and-coverage-pending",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": [
+              "por favor",
+              "gracias",
+              "perdón"
+            ]
+          },
+          "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes"
         },
         {
           "id": "island.name",
@@ -89,7 +107,18 @@
           ],
           "transfer": "Dizer o próprio nome ou personagem fictício e perguntar o nome de outro.",
           "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
-          "status": "written-core-implemented-oral-and-coverage-pending"
+          "status": "written-core-implemented-oral-and-coverage-pending",
+          "lexicalAnchors": {
+            "verbs": [
+              "llamarse"
+            ],
+            "words": [
+              "nombre",
+              "mi",
+              "tu"
+            ]
+          },
+          "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes"
         },
         {
           "id": "island.repair",
@@ -113,7 +142,14 @@
           ],
           "transfer": "Selecionar e produzir reparo comunicativo sem tradução à vista.",
           "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
-          "status": "written-core-implemented-oral-and-coverage-pending"
+          "status": "written-core-implemented-oral-and-coverage-pending",
+          "lexicalAnchors": {
+            "verbs": [
+              "entender"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes"
         },
         {
           "id": "island.state",
@@ -140,7 +176,17 @@
           ],
           "transfer": "Responder com estado adequado em outro contexto.",
           "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
-          "status": "written-core-implemented-oral-and-coverage-pending"
+          "status": "written-core-implemented-oral-and-coverage-pending",
+          "lexicalAnchors": {
+            "verbs": [
+              "estar"
+            ],
+            "words": [
+              "bien",
+              "cansado"
+            ]
+          },
+          "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes"
         },
         {
           "id": "island.identify",
@@ -164,7 +210,18 @@
           ],
           "transfer": "Identificar objeto e formular pergunta sem lista.",
           "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
-          "status": "written-core-implemented-oral-and-coverage-pending"
+          "status": "written-core-implemented-oral-and-coverage-pending",
+          "lexicalAnchors": {
+            "verbs": [
+              "ser"
+            ],
+            "words": [
+              "agua",
+              "mapa",
+              "esto"
+            ]
+          },
+          "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes"
         },
         {
           "id": "island.have",
@@ -188,7 +245,14 @@
           ],
           "transfer": "Trocar substantivo conhecido e responder.",
           "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
-          "status": "written-core-implemented-oral-and-coverage-pending"
+          "status": "written-core-implemented-oral-and-coverage-pending",
+          "lexicalAnchors": {
+            "verbs": [
+              "tener"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes"
         },
         {
           "id": "island.need",
@@ -216,7 +280,18 @@
           ],
           "transfer": "Fazer pedido novo usando item conhecido.",
           "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
-          "status": "written-core-implemented-oral-and-coverage-pending"
+          "status": "written-core-implemented-oral-and-coverage-pending",
+          "lexicalAnchors": {
+            "verbs": [
+              "necesitar",
+              "querer"
+            ],
+            "words": [
+              "necesidad",
+              "ayuda"
+            ]
+          },
+          "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes"
         },
         {
           "id": "island.location",
@@ -243,7 +318,17 @@
           ],
           "transfer": "Compreender resposta breve e perguntar por lugar conhecido.",
           "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
-          "status": "written-core-implemented-oral-and-coverage-pending"
+          "status": "written-core-implemented-oral-and-coverage-pending",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": [
+              "dónde",
+              "aquí",
+              "allí",
+              "estación"
+            ]
+          },
+          "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes"
         },
         {
           "id": "island.help",
@@ -274,7 +359,15 @@
           ],
           "transfer": "Solicitar assistência e reagir à resposta.",
           "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
-          "status": "written-core-implemented-oral-and-coverage-pending"
+          "status": "written-core-implemented-oral-and-coverage-pending",
+          "lexicalAnchors": {
+            "verbs": [
+              "poder",
+              "ayudar"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes"
         },
         {
           "id": "island.book",
@@ -308,7 +401,12 @@
           ],
           "transfer": "Responder a perguntas sobre bilhete novo sem consultar tradução.",
           "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
-          "status": "written-core-implemented-oral-and-coverage-pending"
+          "status": "written-core-implemented-oral-and-coverage-pending",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes"
         },
         {
           "id": "island.boss",
@@ -367,9 +465,15 @@
           ],
           "transfer": "Cenário novo, sem frases modelo; avaliar tarefas separadas e registrar necessidades de reforço.",
           "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
-          "status": "written-core-implemented-oral-and-coverage-pending"
+          "status": "written-core-implemented-oral-and-coverage-pending",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes"
         }
-      ]
+      ],
+      "spiralReviewWorlds": []
     },
     {
       "id": "village",
@@ -400,7 +504,26 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "vivir",
+              "hablar",
+              "venir"
+            ],
+            "words": [
+              "yo",
+              "tú",
+              "él",
+              "ella",
+              "nosotros",
+              "país",
+              "idioma",
+              "edad",
+              "trabajo"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento"
         },
         {
           "id": "village.alphabet",
@@ -425,7 +548,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento"
         },
         {
           "id": "village.people",
@@ -450,7 +578,20 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": [
+              "familia",
+              "madre",
+              "padre",
+              "amigo",
+              "hijo",
+              "hermano",
+              "hermana"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento"
         },
         {
           "id": "village.description",
@@ -476,7 +617,19 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": [
+              "bueno",
+              "malo",
+              "grande",
+              "pequeño",
+              "viejo",
+              "joven"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento"
         },
         {
           "id": "village.objects",
@@ -501,7 +654,22 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "ver",
+              "encontrar"
+            ],
+            "words": [
+              "libro",
+              "teléfono",
+              "mochila",
+              "rojo",
+              "azul",
+              "uno"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento"
         },
         {
           "id": "village.home",
@@ -526,7 +694,24 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "haber"
+            ],
+            "words": [
+              "casa",
+              "habitación",
+              "puerta",
+              "calle",
+              "ciudad",
+              "en",
+              "sobre",
+              "debajo",
+              "cerca"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento"
         },
         {
           "id": "village.ability",
@@ -551,7 +736,22 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "saber",
+              "leer",
+              "escribir",
+              "cocinar",
+              "conducir",
+              "trabajar"
+            ],
+            "words": [
+              "sí",
+              "no"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento"
         },
         {
           "id": "village.agreement",
@@ -578,11 +778,47 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento"
+        },
+        {
+          "id": "village.presentforms",
+          "title": "Conjugar e reconhecer pessoas do discurso",
+          "grammar": "presente regular e irregular frecuente por persona; tú/usted/ustedes; vosotros na ES-ES; omisión del sujeto",
+          "lexicalDomains": "ações comuns, profissões, relações",
+          "task": "Identificar agente pelo verbo e formular perguntas a duas pessoas",
+          "modalities": [
+            "listening",
+            "speaking",
+            "writing",
+            "interaction"
+          ],
+          "macroSkills": [
+            "village.s1",
+            "village.s2"
+          ],
+          "transfer": "Tarefa inédita sem modelo, variar contexto, dados e interlocutor.",
+          "retention": "Recuperação em 1/7/30 dias (hipótese), modalidades separadas.",
+          "status": "planned",
+          "order": 9,
+          "prerequisiteGroups": [
+            [
+              "village.agreement"
+            ]
+          ],
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento"
         },
         {
           "id": "village.profile",
-          "order": 9,
+          "order": 10,
           "title": "Perfil, formulário e mensagem breve",
           "grammar": "y/pero; mayúsculas, ¿? ¡!, acentos iniciais",
           "lexicalDomains": "dados de ficha, apresentação, boas-vindas",
@@ -602,13 +838,21 @@
           ],
           "prerequisiteGroups": [
             [
-              "village.agreement"
+              "village.presentforms"
             ]
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento"
         }
+      ],
+      "spiralReviewWorlds": [
+        "island"
       ]
     },
     {
@@ -639,7 +883,27 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "hacer",
+              "ir",
+              "comer",
+              "beber",
+              "dormir",
+              "levantarse",
+              "estudiar",
+              "empezar",
+              "terminar"
+            ],
+            "words": [
+              "noche",
+              "escuela",
+              "tiempo",
+              "hoy"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento prosódico, vogais sem redução forte, hiato/ditongo inicial, r/rr"
         },
         {
           "id": "forest.thirdperson",
@@ -664,7 +928,19 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "dar",
+              "llevar",
+              "traer",
+              "salir",
+              "usar",
+              "seguir"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento prosódico, vogais sem redução forte, hiato/ditongo inicial, r/rr"
         },
         {
           "id": "forest.time",
@@ -689,7 +965,21 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": [
+              "lunes",
+              "semana",
+              "mes",
+              "año",
+              "hora",
+              "minuto",
+              "ahora",
+              "mañana"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento prosódico, vogais sem redução forte, hiato/ditongo inicial, r/rr"
         },
         {
           "id": "forest.frequency",
@@ -715,7 +1005,19 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": [
+              "siempre",
+              "nunca",
+              "a menudo",
+              "a veces",
+              "antes",
+              "después"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento prosódico, vogais sem redução forte, hiato/ditongo inicial, r/rr"
         },
         {
           "id": "forest.likes",
@@ -740,7 +1042,24 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "gustar",
+              "preferir",
+              "jugar",
+              "escuchar",
+              "mirar"
+            ],
+            "words": [
+              "música",
+              "juego",
+              "deporte",
+              "película",
+              "comida"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento prosódico, vogais sem redução forte, hiato/ditongo inicial, r/rr"
         },
         {
           "id": "forest.now",
@@ -765,7 +1084,15 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "sentarse",
+              "ponerse"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento prosódico, vogais sem redução forte, hiato/ditongo inicial, r/rr"
         },
         {
           "id": "forest.weather",
@@ -791,7 +1118,19 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "llover"
+            ],
+            "words": [
+              "calor",
+              "frío",
+              "lluvia",
+              "sol"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento prosódico, vogais sem redução forte, hiato/ditongo inicial, r/rr"
         },
         {
           "id": "forest.reflexive",
@@ -815,7 +1154,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento prosódico, vogais sem redução forte, hiato/ditongo inicial, r/rr"
         },
         {
           "id": "forest.schedule",
@@ -844,8 +1188,17 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento prosódico, vogais sem redução forte, hiato/ditongo inicial, r/rr"
         }
+      ],
+      "spiralReviewWorlds": [
+        "village",
+        "island"
       ]
     },
     {
@@ -877,7 +1230,25 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "pedir",
+              "comprar",
+              "pagar",
+              "costar",
+              "preguntar",
+              "probar"
+            ],
+            "words": [
+              "pan",
+              "café",
+              "leche",
+              "té",
+              "arroz"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: distinción/seseo, g/j, ll/y, b/v, grupos consonantais e entoação de cortesia"
         },
         {
           "id": "city.quantity",
@@ -903,7 +1274,22 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "gastar"
+            ],
+            "words": [
+              "dinero",
+              "precio",
+              "más",
+              "menos",
+              "mucho",
+              "poco",
+              "algo"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: distinción/seseo, g/j, ll/y, b/v, grupos consonantais e entoação de cortesia"
         },
         {
           "id": "city.shopping",
@@ -928,7 +1314,17 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": [
+              "ropa",
+              "talla",
+              "color",
+              "tarjeta"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: distinción/seseo, g/j, ll/y, b/v, grupos consonantais e entoação de cortesia"
         },
         {
           "id": "city.requests",
@@ -952,7 +1348,15 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "abrir",
+              "cerrar"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: distinción/seseo, g/j, ll/y, b/v, grupos consonantais e entoação de cortesia"
         },
         {
           "id": "city.places",
@@ -978,7 +1382,18 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": [
+              "tienda",
+              "banco",
+              "baño",
+              "izquierda",
+              "derecha"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: distinción/seseo, g/j, ll/y, b/v, grupos consonantais e entoação de cortesia"
         },
         {
           "id": "city.health",
@@ -1003,7 +1418,19 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "sentir",
+              "doler"
+            ],
+            "words": [
+              "cuerpo",
+              "dolor",
+              "médico"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: distinción/seseo, g/j, ll/y, b/v, grupos consonantais e entoação de cortesia"
         },
         {
           "id": "city.clitics",
@@ -1029,11 +1456,47 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: distinción/seseo, g/j, ll/y, b/v, grupos consonantais e entoação de cortesia"
+        },
+        {
+          "id": "city.genderquantity",
+          "title": "Gênero, quantidade e concordância em serviços",
+          "grammar": "género de nombres frecuentes, plurales, determinantes, concordancia; apócope buen/mal/gran; cuantificadores",
+          "lexicalDomains": "produtos, comida, preços, descrições",
+          "task": "Comparar produtos, pedir quantidades e explicar escolha",
+          "modalities": [
+            "listening",
+            "reading",
+            "speaking",
+            "writing"
+          ],
+          "macroSkills": [
+            "city.s1",
+            "city.s2"
+          ],
+          "transfer": "Tarefa inédita sem modelo, variar contexto, dados e interlocutor.",
+          "retention": "Recuperação em 1/7/30 dias (hipótese), modalidades separadas.",
+          "status": "planned",
+          "order": 8,
+          "prerequisiteGroups": [
+            [
+              "city.clitics"
+            ]
+          ],
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: distinción/seseo, g/j, ll/y, b/v, grupos consonantais e entoação de cortesia"
         },
         {
           "id": "city.receipt",
-          "order": 8,
+          "order": 9,
           "title": "Recibos, anúncios e mensagens",
           "grammar": "números; instrucciones; abreviaturas; puntuación",
           "lexicalDomains": "recibos, cartazes, horário comercial, mensagens",
@@ -1053,13 +1516,22 @@
           ],
           "prerequisiteGroups": [
             [
-              "city.clitics"
+              "city.genderquantity"
             ]
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: distinción/seseo, g/j, ll/y, b/v, grupos consonantais e entoação de cortesia"
         }
+      ],
+      "spiralReviewWorlds": [
+        "forest",
+        "village"
       ]
     },
     {
@@ -1092,7 +1564,19 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "girar",
+              "caminar"
+            ],
+            "words": [
+              "camino",
+              "recto",
+              "siguiente"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
         },
         {
           "id": "desert.transport",
@@ -1117,7 +1601,21 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "viajar",
+              "llegar",
+              "esperar"
+            ],
+            "words": [
+              "autobús",
+              "tren",
+              "billete",
+              "aeropuerto"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
         },
         {
           "id": "desert.reservation",
@@ -1143,7 +1641,17 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "reservar"
+            ],
+            "words": [
+              "hotel",
+              "fecha"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
         },
         {
           "id": "desert.rules",
@@ -1169,7 +1677,15 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": [
+              "prohibido",
+              "parada"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
         },
         {
           "id": "desert.messages",
@@ -1194,7 +1710,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
         },
         {
           "id": "desert.emergency",
@@ -1220,7 +1741,18 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "llamar",
+              "perder"
+            ],
+            "words": [
+              "perdido",
+              "policía"
+            ]
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
         },
         {
           "id": "desert.spelling",
@@ -1246,7 +1778,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
         },
         {
           "id": "desert.a1check",
@@ -1275,8 +1812,18 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
         }
+      ],
+      "spiralReviewWorlds": [
+        "city",
+        "forest",
+        "island"
       ]
     },
     {
@@ -1309,7 +1856,12 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
         },
         {
           "id": "mountains.pastregular",
@@ -1334,7 +1886,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
         },
         {
           "id": "mountains.pastirregular",
@@ -1360,7 +1917,19 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "pensar",
+              "conocer",
+              "contar",
+              "decir",
+              "pasar",
+              "ocurrir"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
         },
         {
           "id": "mountains.pastquestions",
@@ -1385,7 +1954,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
         },
         {
           "id": "mountains.experience",
@@ -1411,7 +1985,15 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "visitar",
+              "recordar"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
         },
         {
           "id": "mountains.background",
@@ -1437,7 +2019,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
         },
         {
           "id": "mountains.sequence",
@@ -1464,7 +2051,14 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "cambiar"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
         },
         {
           "id": "mountains.preterites",
@@ -1490,7 +2084,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
         },
         {
           "id": "mountains.story",
@@ -1519,8 +2118,17 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
         }
+      ],
+      "spiralReviewWorlds": [
+        "desert",
+        "forest"
       ]
     },
     {
@@ -1552,7 +2160,15 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "planear",
+              "decidir"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
         },
         {
           "id": "future.arrangements",
@@ -1577,7 +2193,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
         },
         {
           "id": "future.predictions",
@@ -1602,7 +2223,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
         },
         {
           "id": "future.invitations",
@@ -1627,7 +2253,15 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "invitar",
+              "participar"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
         },
         {
           "id": "future.alternatives",
@@ -1654,7 +2288,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
         },
         {
           "id": "future.obligations",
@@ -1680,7 +2319,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
         },
         {
           "id": "future.conditions",
@@ -1706,7 +2350,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
         },
         {
           "id": "future.invitation",
@@ -1735,8 +2384,17 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
         }
+      ],
+      "spiralReviewWorlds": [
+        "mountains",
+        "forest"
       ]
     },
     {
@@ -1768,7 +2426,12 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
         },
         {
           "id": "ocean.superlative",
@@ -1794,7 +2457,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
         },
         {
           "id": "ocean.preferences",
@@ -1820,7 +2488,14 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "elegir"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
         },
         {
           "id": "ocean.conversation",
@@ -1844,7 +2519,15 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "significar",
+              "explicar"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
         },
         {
           "id": "ocean.opinions",
@@ -1871,7 +2554,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
         },
         {
           "id": "ocean.media",
@@ -1898,7 +2586,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
         },
         {
           "id": "ocean.gustar",
@@ -1923,7 +2616,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
         },
         {
           "id": "ocean.discussion",
@@ -1952,8 +2650,18 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
         }
+      ],
+      "spiralReviewWorlds": [
+        "future",
+        "city",
+        "village"
       ]
     },
     {
@@ -1985,7 +2693,16 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "romper",
+              "arreglar",
+              "devolver"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: clíticos e acento com enclíticos, grupo fônico, ritmo de instruções"
         },
         {
           "id": "kingdom.advice",
@@ -2011,7 +2728,14 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "deber"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: clíticos e acento com enclíticos, grupo fônico, ritmo de instruções"
         },
         {
           "id": "kingdom.change",
@@ -2037,7 +2761,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: clíticos e acento com enclíticos, grupo fônico, ritmo de instruções"
         },
         {
           "id": "kingdom.instructions",
@@ -2063,7 +2792,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: clíticos e acento com enclíticos, grupo fônico, ritmo de instruções"
         },
         {
           "id": "kingdom.messages",
@@ -2088,7 +2822,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
         },
         {
           "id": "kingdom.pronouns",
@@ -2114,7 +2853,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: clíticos e acento com enclíticos, grupo fônico, ritmo de instruções"
         },
         {
           "id": "kingdom.community",
@@ -2142,11 +2886,47 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: clíticos e acento com enclíticos, grupo fônico, ritmo de instruções"
+        },
+        {
+          "id": "kingdom.prepositions",
+          "title": "Preposições, finalidade e movimento",
+          "grammar": "a personal, por/para inicial, a/en/de/desde/hasta, para + infinitivo, régimen frecuente",
+          "lexicalDomains": "trajetos, destinatários, trabalho, serviços",
+          "task": "Explicar percurso, destinatário, finalidade e duração de uma tarefa",
+          "modalities": [
+            "listening",
+            "speaking",
+            "writing",
+            "mediation"
+          ],
+          "macroSkills": [
+            "kingdom.s1",
+            "kingdom.s3"
+          ],
+          "transfer": "Tarefa inédita sem modelo, variar contexto, dados e interlocutor.",
+          "retention": "Recuperação em 1/7/30 dias (hipótese), modalidades separadas.",
+          "status": "planned",
+          "order": 8,
+          "prerequisiteGroups": [
+            [
+              "kingdom.community"
+            ]
+          ],
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: clíticos e acento com enclíticos, grupo fônico, ritmo de instruções"
         },
         {
           "id": "kingdom.a2check",
-          "order": 8,
+          "order": 9,
           "title": "Travessia A2: vida cotidiana",
           "grammar": "pretéritos, futuro, comparaciones, clíticos, mensajes",
           "lexicalDomains": "todos os domínios A2",
@@ -2166,13 +2946,23 @@
           ],
           "prerequisiteGroups": [
             [
-              "kingdom.community"
+              "kingdom.prepositions"
             ]
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: clíticos e acento com enclíticos, grupo fônico, ritmo de instruções"
         }
+      ],
+      "spiralReviewWorlds": [
+        "ocean",
+        "desert",
+        "mountains"
       ]
     },
     {
@@ -2205,7 +2995,12 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
         },
         {
           "id": "crossroads.solutions",
@@ -2230,7 +3025,15 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "resolver",
+              "sugerir"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
         },
         {
           "id": "crossroads.hypothesis",
@@ -2256,7 +3059,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
         },
         {
           "id": "crossroads.requests",
@@ -2280,7 +3088,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
         },
         {
           "id": "crossroads.advice",
@@ -2306,7 +3119,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
         },
         {
           "id": "crossroads.instructions",
@@ -2331,7 +3149,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
         },
         {
           "id": "crossroads.process",
@@ -2356,7 +3179,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
         },
         {
           "id": "crossroads.subjunctive",
@@ -2382,11 +3210,48 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
+        },
+        {
+          "id": "crossroads.se",
+          "title": "Valores frequentes de se e agentes",
+          "grammar": "reflexivo/recíproco, impersonal, pasiva refleja, se lo; concordancia e posição",
+          "lexicalDomains": "avisos, processos, relações, serviços",
+          "task": "Distinguir quem atua em instruções e transmitir aviso com se",
+          "modalities": [
+            "listening",
+            "reading",
+            "speaking",
+            "writing",
+            "mediation"
+          ],
+          "macroSkills": [
+            "crossroads.s1",
+            "crossroads.s3"
+          ],
+          "transfer": "Tarefa inédita sem modelo, variar contexto, dados e interlocutor.",
+          "retention": "Recuperação em 1/7/30 dias (hipótese), modalidades separadas.",
+          "status": "planned",
+          "order": 9,
+          "prerequisiteGroups": [
+            [
+              "crossroads.subjunctive"
+            ]
+          ],
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
         },
         {
           "id": "crossroads.resolve",
-          "order": 9,
+          "order": 10,
           "title": "Missão de imprevisto e mediação",
           "grammar": "causas, condiciones, subjuntivo, se",
           "lexicalDomains": "deslocamentos, serviços, trabalho",
@@ -2406,13 +3271,22 @@
           ],
           "prerequisiteGroups": [
             [
-              "crossroads.subjunctive"
+              "crossroads.se"
             ]
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
         }
+      ],
+      "spiralReviewWorlds": [
+        "kingdom",
+        "future"
       ]
     },
     {
@@ -2445,7 +3319,12 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
         },
         {
           "id": "ruins.habits",
@@ -2471,7 +3350,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
         },
         {
           "id": "ruins.experience",
@@ -2498,7 +3382,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
         },
         {
           "id": "ruins.reported",
@@ -2525,7 +3414,14 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "informar"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
         },
         {
           "id": "ruins.relative",
@@ -2551,7 +3447,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
         },
         {
           "id": "ruins.emotions",
@@ -2576,7 +3477,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
         },
         {
           "id": "ruins.stories",
@@ -2603,7 +3509,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
         },
         {
           "id": "ruins.pastcontrast",
@@ -2628,7 +3539,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
         },
         {
           "id": "ruins.narration",
@@ -2657,8 +3573,17 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
         }
+      ],
+      "spiralReviewWorlds": [
+        "mountains",
+        "crossroads"
       ]
     },
     {
@@ -2691,7 +3616,15 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "creer",
+              "opinar"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: marcadores discursivos, pausas, entoação de cortesia e desacordo"
         },
         {
           "id": "harbour.agreement",
@@ -2715,7 +3648,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: marcadores discursivos, pausas, entoação de cortesia e desacordo"
         },
         {
           "id": "harbour.register",
@@ -2740,7 +3678,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
         },
         {
           "id": "harbour.workstudy",
@@ -2766,7 +3709,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: marcadores discursivos, pausas, entoação de cortesia e desacordo"
         },
         {
           "id": "harbour.media",
@@ -2792,7 +3740,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: marcadores discursivos, pausas, entoação de cortesia e desacordo"
         },
         {
           "id": "harbour.digital",
@@ -2818,7 +3771,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
         },
         {
           "id": "harbour.connectors",
@@ -2844,11 +3802,48 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: marcadores discursivos, pausas, entoação de cortesia e desacordo"
+        },
+        {
+          "id": "harbour.subordinate",
+          "title": "Subjuntivo em finalidade, tempo e incerteza",
+          "grammar": "para que, cuando + subjuntivo futuro, antes de que, quizá/tal vez; no creer que",
+          "lexicalDomains": "planos, negociação, opinião e eventos",
+          "task": "Combinar plano condicionado a evento futuro e expressar incerteza",
+          "modalities": [
+            "listening",
+            "speaking",
+            "writing",
+            "interaction"
+          ],
+          "macroSkills": [
+            "harbour.s1",
+            "harbour.s2",
+            "harbour.s3"
+          ],
+          "transfer": "Tarefa inédita sem modelo, variar contexto, dados e interlocutor.",
+          "retention": "Recuperação em 1/7/30 dias (hipótese), modalidades separadas.",
+          "status": "planned",
+          "order": 8,
+          "prerequisiteGroups": [
+            [
+              "harbour.connectors"
+            ]
+          ],
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: marcadores discursivos, pausas, entoação de cortesia e desacordo"
         },
         {
           "id": "harbour.b1check",
-          "order": 8,
+          "order": 9,
           "title": "Travessia B1: autonomia cotidiana",
           "grammar": "tempos, subjuntivo funcional, relato, opinião",
           "lexicalDomains": "todos os temas B1",
@@ -2868,13 +3863,23 @@
           ],
           "prerequisiteGroups": [
             [
-              "harbour.connectors"
+              "harbour.subordinate"
             ]
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: marcadores discursivos, pausas, entoação de cortesia e desacordo"
         }
+      ],
+      "spiralReviewWorlds": [
+        "ruins",
+        "ocean",
+        "kingdom"
       ]
     },
     {
@@ -2907,7 +3912,12 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
         },
         {
           "id": "workshop.priorities",
@@ -2933,7 +3943,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
         },
         {
           "id": "workshop.process",
@@ -2959,7 +3974,14 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "producir"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
         },
         {
           "id": "workshop.deduction",
@@ -2986,7 +4008,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
         },
         {
           "id": "workshop.planning",
@@ -3013,7 +4040,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
         },
         {
           "id": "workshop.hypothetical",
@@ -3039,7 +4071,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
         },
         {
           "id": "workshop.complexrules",
@@ -3064,7 +4101,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
         },
         {
           "id": "workshop.subjunctivepast",
@@ -3090,7 +4132,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
         },
         {
           "id": "workshop.team",
@@ -3119,8 +4166,17 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
         }
+      ],
+      "spiralReviewWorlds": [
+        "crossroads",
+        "harbour"
       ]
     },
     {
@@ -3153,7 +4209,12 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
         },
         {
           "id": "debate.argument",
@@ -3179,7 +4240,14 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "argumentar"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
         },
         {
           "id": "debate.viewpoint",
@@ -3205,7 +4273,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
         },
         {
           "id": "debate.register",
@@ -3233,7 +4306,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
         },
         {
           "id": "debate.conversation",
@@ -3259,7 +4337,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
         },
         {
           "id": "debate.language",
@@ -3284,7 +4367,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
         },
         {
           "id": "debate.mode",
@@ -3311,7 +4399,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
         },
         {
           "id": "debate.debatecheck",
@@ -3340,8 +4433,18 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
         }
+      ],
+      "spiralReviewWorlds": [
+        "harbour",
+        "workshop",
+        "ocean"
       ]
     },
     {
@@ -3373,7 +4476,12 @@
           "prerequisiteGroups": [],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal"
         },
         {
           "id": "observatory.summary",
@@ -3399,7 +4507,14 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [
+              "resumir"
+            ],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal"
         },
         {
           "id": "observatory.data",
@@ -3425,7 +4540,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal"
         },
         {
           "id": "observatory.essay",
@@ -3449,7 +4569,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
         },
         {
           "id": "observatory.presentation",
@@ -3475,7 +4600,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal"
         },
         {
           "id": "observatory.register",
@@ -3499,7 +4629,12 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
         },
         {
           "id": "observatory.complexity",
@@ -3525,11 +4660,46 @@
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal"
+        },
+        {
+          "id": "observatory.orthography",
+          "title": "Ortografia, coerência e revisão avançada",
+          "grammar": "tildes diacríticas, interrogativos/exclamativos indirectos, puntuación de incisos, concordancia, dequeísmo/queísmo",
+          "lexicalDomains": "relatórios, ensaios, sínteses",
+          "task": "Revisar texto próprio e explicar escolhas de pontuação e registro",
+          "modalities": [
+            "reading",
+            "writing",
+            "mediation"
+          ],
+          "macroSkills": [
+            "observatory.s1",
+            "observatory.s3"
+          ],
+          "transfer": "Tarefa inédita sem modelo, variar contexto, dados e interlocutor.",
+          "retention": "Recuperação em 1/7/30 dias (hipótese), modalidades separadas.",
+          "status": "planned",
+          "order": 8,
+          "prerequisiteGroups": [
+            [
+              "observatory.complexity"
+            ]
+          ],
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
         },
         {
           "id": "observatory.b2check",
-          "order": 8,
+          "order": 9,
           "title": "Travessia B2: comunicação independente",
           "grammar": "repertório A0–B2, precisão e fluidez funcional",
           "lexicalDomains": "temas cotidianos, profissionais, abstratos e novos",
@@ -3549,13 +4719,24 @@
           ],
           "prerequisiteGroups": [
             [
-              "observatory.complexity"
+              "observatory.orthography"
             ]
           ],
           "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
           "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
-          "status": "planned"
+          "status": "planned",
+          "lexicalAnchors": {
+            "verbs": [],
+            "words": []
+          },
+          "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal"
         }
+      ],
+      "spiralReviewWorlds": [
+        "debate",
+        "workshop",
+        "ruins",
+        "harbour"
       ]
     }
   ]
