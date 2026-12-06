@@ -4,31 +4,31 @@ export const lexolandSize={width:1672,height:941} as const;
 export type WorldPoint={x:number;y:number};
 // Anchors are measured against the authored background, never against the viewport.
 export const worldLandmarks:Readonly<Record<string,WorldPoint>>=Object.freeze({
- island:{x:268,y:680},village:{x:460,y:332},forest:{x:263,y:245},city:{x:715,y:210},
- desert:{x:920,y:139},mountains:{x:1110,y:104},future:{x:1520,y:128},
- ocean:{x:1508,y:340},kingdom:{x:1150,y:330},crossroads:{x:922,y:365},
- ruins:{x:694,y:472},harbour:{x:944,y:583},workshop:{x:1467,y:565},
- debate:{x:1456,y:760},observatory:{x:392,y:90}
+ island:{x:170,y:668},village:{x:215,y:398},forest:{x:175,y:235},city:{x:560,y:150},
+ desert:{x:905,y:150},mountains:{x:1235,y:105},future:{x:1515,y:130},
+ ocean:{x:1505,y:388},kingdom:{x:1128,y:385},crossroads:{x:795,y:385},
+ ruins:{x:500,y:375},harbour:{x:730,y:610},workshop:{x:1100,y:595},
+ debate:{x:1112,y:765},observatory:{x:1515,y:745}
 });
 
 export type WorldRoute={from:string;to:string;kind:"land"|"sea";d:string};
-// Curves trace the roads, bridges and ferry links in lexoland-map.webp.
+// Curves trace the roads and ferry links in lexoland-map.webp.
 // They are presentation only: a visible route never grants access to a world.
 export const worldRoutes:readonly WorldRoute[]=[
- {from:"island",to:"village",kind:"sea",d:"M211 828 C290 870 375 890 414 745 C430 660 330 570 239 548 C202 475 295 435 402 409"},
- {from:"village",to:"forest",kind:"land",d:"M459 333 C415 348 343 343 300 303 Q280 278 263 245"},
- {from:"forest",to:"city",kind:"land",d:"M263 245 C330 289 389 254 438 274 C507 298 535 276 603 269 Q666 273 715 210"},
- {from:"city",to:"desert",kind:"land",d:"M715 210 C791 267 818 264 875 180 Q895 146 920 139"},
- {from:"desert",to:"mountains",kind:"land",d:"M920 139 C974 163 1008 226 1090 228 Q1127 214 1110 104"},
- {from:"mountains",to:"future",kind:"land",d:"M1110 104 Q1160 173 1190 214 C1300 245 1420 225 1468 175 Q1500 150 1520 128"},
- {from:"future",to:"ocean",kind:"land",d:"M1520 128 C1470 190 1590 250 1560 300 Q1545 335 1508 340"},
- {from:"ocean",to:"kingdom",kind:"land",d:"M1508 340 C1540 425 1383 416 1294 433 Q1200 451 1150 330"},
- {from:"kingdom",to:"crossroads",kind:"land",d:"M1150 330 C1111 409 1015 443 951 414 Q928 391 922 365"},
- {from:"crossroads",to:"ruins",kind:"land",d:"M922 365 C860 428 799 449 760 428 Q722 397 694 472"},
- {from:"ruins",to:"harbour",kind:"land",d:"M694 472 C756 500 730 565 815 586 Q879 575 944 583"},
- {from:"harbour",to:"workshop",kind:"land",d:"M944 583 C1050 573 1133 542 1200 596 Q1327 638 1467 565"},
- {from:"workshop",to:"debate",kind:"sea",d:"M1467 565 Q1359 635 1220 729 Q1275 778 1379 763 Q1426 784 1456 760"},
- {from:"debate",to:"observatory",kind:"land",d:"M1456 760 C1622 740 1619 590 1590 496 Q1655 408 1614 293 C1650 200 1640 90 1570 48 C1250 14 700 30 460 58 Q405 72 392 90"}
+ {from:"island",to:"village",kind:"sea",d:"M170 668 C135 620 130 560 160 520 Q190 490 214 470 Q222 430 215 398"},
+ {from:"village",to:"forest",kind:"land",d:"M215 398 C228 345 232 310 262 275 Q215 262 175 235"},
+ {from:"forest",to:"city",kind:"land",d:"M175 235 C230 262 280 230 330 222 C390 212 430 235 500 222 Q545 205 560 150"},
+ {from:"city",to:"desert",kind:"land",d:"M560 150 C610 225 700 230 760 215 C830 200 870 190 905 150"},
+ {from:"desert",to:"mountains",kind:"land",d:"M905 150 C960 215 1060 230 1120 215 Q1210 200 1235 105"},
+ {from:"mountains",to:"future",kind:"land",d:"M1235 105 Q1260 190 1330 215 C1400 235 1460 215 1480 190 Q1500 160 1515 130"},
+ {from:"future",to:"ocean",kind:"land",d:"M1515 130 C1590 170 1620 230 1570 290 Q1530 340 1505 388"},
+ {from:"ocean",to:"kingdom",kind:"land",d:"M1505 388 C1450 415 1390 425 1330 435 C1250 450 1180 450 1128 385"},
+ {from:"kingdom",to:"crossroads",kind:"land",d:"M1128 385 C1090 435 940 445 880 420 Q830 400 795 385"},
+ {from:"crossroads",to:"ruins",kind:"land",d:"M795 385 C740 420 650 430 600 400 Q540 385 500 375"},
+ {from:"ruins",to:"harbour",kind:"land",d:"M500 375 C470 440 490 500 540 535 C600 570 680 600 730 610"},
+ {from:"harbour",to:"workshop",kind:"land",d:"M730 610 C820 650 900 640 960 625 C1020 615 1060 600 1100 595"},
+ {from:"workshop",to:"debate",kind:"sea",d:"M1100 595 Q1075 650 1065 690 C1015 720 1010 770 1060 785 Q1090 790 1112 765"},
+ {from:"debate",to:"observatory",kind:"sea",d:"M1112 765 Q1170 800 1232 778 Q1300 790 1400 797 Q1470 790 1515 745"}
 ];
 
 export const firstJourneyIds=firstJourney.map(w=>w.id);

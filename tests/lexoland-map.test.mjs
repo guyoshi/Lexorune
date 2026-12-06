@@ -12,7 +12,7 @@ test("every first-journey world has one in-bounds landmark and a continuous rout
   assert.equal(route.from,firstJourneyIds[i]);assert.equal(route.to,firstJourneyIds[i+1]);
   assert.match(route.d,/^M\d+ \d+ /);assert.ok(route.d.length>30);
  }
- assert.deepEqual(worldRoutes.filter(r=>r.kind==="sea").map(r=>r.from),["island","workshop"]);
+ assert.deepEqual(worldRoutes.filter(r=>r.kind==="sea").map(r=>r.from),["island","workshop","debate"]);
  for(const point of Object.values(worldLandmarks)){
   assert.ok(point.x>0&&point.x<lexolandSize.width&&point.y>0&&point.y<lexolandSize.height);
  }
