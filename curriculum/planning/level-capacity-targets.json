@@ -1,0 +1,2827 @@
+{
+  "schemaVersion": "1.0",
+  "status": "planning-only provisional capacity targets; no claimed learner acquisition or CEFR cutoffs",
+  "version": "2026-12-06.3",
+  "definitions": {
+    "receptive": "unique tracked unit whose assigned core sense is independently recognised in relevant oral or written modalities; report each separately; broad coverage estimate with uncertainty",
+    "productive": "subset of receptive inventory targeted for unaided meaningful production of a core sense; track writing/speech separately; no family-wide inference",
+    "newUnits": "first assigned base unit only; not repetitions, spelling variants, conjugations, multiple senses or chunks",
+    "grammar": "criterion groups linked to existing phases, not counts of grammatical rules"
+  },
+  "languages": {
+    "en": {
+      "unit": "word families (receptive); productive base-form+core sense within same family, not all derivatives",
+      "levelTargets": [
+        {
+          "level": "Pre-A1",
+          "receptiveTarget": 100,
+          "productiveTarget": 60,
+          "incrementR": 100,
+          "incrementP": 60
+        },
+        {
+          "level": "A1",
+          "receptiveTarget": 750,
+          "productiveTarget": 400,
+          "incrementR": 650,
+          "incrementP": 340
+        },
+        {
+          "level": "A2",
+          "receptiveTarget": 1500,
+          "productiveTarget": 850,
+          "incrementR": 750,
+          "incrementP": 450
+        },
+        {
+          "level": "B1",
+          "receptiveTarget": 2500,
+          "productiveTarget": 1500,
+          "incrementR": 1000,
+          "incrementP": 650
+        },
+        {
+          "level": "B2",
+          "receptiveTarget": 4000,
+          "productiveTarget": 2400,
+          "incrementR": 1500,
+          "incrementP": 900
+        }
+      ],
+      "worlds": [
+        {
+          "worldId": "island",
+          "level": "Pre-A1",
+          "newReceptiveCapacity": 100,
+          "newProductiveCapacity": 60,
+          "cumulativeReceptiveCapacity": 100,
+          "cumulativeProductiveCapacity": 60,
+          "phases": [
+            {
+              "phaseId": "island.greet",
+              "newReceptiveCapacity": 5,
+              "newProductiveCapacity": 3,
+              "designComplexity": "low",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.courtesy",
+              "newReceptiveCapacity": 7,
+              "newProductiveCapacity": 4,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.name",
+              "newReceptiveCapacity": 12,
+              "newProductiveCapacity": 7,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.repair",
+              "newReceptiveCapacity": 8,
+              "newProductiveCapacity": 5,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.state",
+              "newReceptiveCapacity": 12,
+              "newProductiveCapacity": 7,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.identify",
+              "newReceptiveCapacity": 15,
+              "newProductiveCapacity": 9,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.have",
+              "newReceptiveCapacity": 10,
+              "newProductiveCapacity": 6,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.need",
+              "newReceptiveCapacity": 11,
+              "newProductiveCapacity": 7,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.location",
+              "newReceptiveCapacity": 12,
+              "newProductiveCapacity": 7,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.help",
+              "newReceptiveCapacity": 8,
+              "newProductiveCapacity": 5,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.book",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.boss",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "village",
+          "level": "A1",
+          "newReceptiveCapacity": 160,
+          "newProductiveCapacity": 84,
+          "cumulativeReceptiveCapacity": 260,
+          "cumulativeProductiveCapacity": 144,
+          "phases": [
+            {
+              "phaseId": "village.identity",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.alphabet",
+              "newReceptiveCapacity": 7,
+              "newProductiveCapacity": 4,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.people",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.description",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.objects",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.home",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.ability",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.questions",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.profile",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "forest",
+          "level": "A1",
+          "newReceptiveCapacity": 170,
+          "newProductiveCapacity": 89,
+          "cumulativeReceptiveCapacity": 430,
+          "cumulativeProductiveCapacity": 233,
+          "phases": [
+            {
+              "phaseId": "forest.routine",
+              "newReceptiveCapacity": 24,
+              "newProductiveCapacity": 13,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.thirdperson",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.time",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.frequency",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.likes",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.now",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.weather",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.pronunciation",
+              "newReceptiveCapacity": 8,
+              "newProductiveCapacity": 4,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.schedule",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "city",
+          "level": "A1",
+          "newReceptiveCapacity": 170,
+          "newProductiveCapacity": 89,
+          "cumulativeReceptiveCapacity": 600,
+          "cumulativeProductiveCapacity": 322,
+          "phases": [
+            {
+              "phaseId": "city.menu",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.quantity",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.shopping",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.requests",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.places",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.health",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.articles",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.quantitycontrast",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.receipt",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "desert",
+          "level": "A1",
+          "newReceptiveCapacity": 150,
+          "newProductiveCapacity": 78,
+          "cumulativeReceptiveCapacity": 750,
+          "cumulativeProductiveCapacity": 400,
+          "phases": [
+            {
+              "phaseId": "desert.directions",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.transport",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.reservation",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.rules",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.messages",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.emergency",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.connected",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 11,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.a1check",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "mountains",
+          "level": "A2",
+          "newReceptiveCapacity": 190,
+          "newProductiveCapacity": 114,
+          "cumulativeReceptiveCapacity": 940,
+          "cumulativeProductiveCapacity": 514,
+          "phases": [
+            {
+              "phaseId": "mountains.pastbe",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.pastregular",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.pastirregular",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.pastquestions",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.experience",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.background",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.sequence",
+              "newReceptiveCapacity": 25,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.ed",
+              "newReceptiveCapacity": 9,
+              "newProductiveCapacity": 5,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.story",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "future",
+          "level": "A2",
+          "newReceptiveCapacity": 180,
+          "newProductiveCapacity": 108,
+          "cumulativeReceptiveCapacity": 1120,
+          "cumulativeProductiveCapacity": 622,
+          "phases": [
+            {
+              "phaseId": "future.intentions",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 14,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.arrangements",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 14,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.predictions",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 14,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.invitations",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 14,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.alternatives",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 13,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.obligations",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 13,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.conditions",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 13,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.purpose",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 13,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.invitation",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "ocean",
+          "level": "A2",
+          "newReceptiveCapacity": 200,
+          "newProductiveCapacity": 120,
+          "cumulativeReceptiveCapacity": 1320,
+          "cumulativeProductiveCapacity": 742,
+          "phases": [
+            {
+              "phaseId": "ocean.compare",
+              "newReceptiveCapacity": 29,
+              "newProductiveCapacity": 18,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.superlative",
+              "newReceptiveCapacity": 29,
+              "newProductiveCapacity": 17,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.preferences",
+              "newReceptiveCapacity": 29,
+              "newProductiveCapacity": 17,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.conversation",
+              "newReceptiveCapacity": 29,
+              "newProductiveCapacity": 17,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.opinions",
+              "newReceptiveCapacity": 28,
+              "newProductiveCapacity": 17,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.media",
+              "newReceptiveCapacity": 28,
+              "newProductiveCapacity": 17,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.verbpatterns",
+              "newReceptiveCapacity": 28,
+              "newProductiveCapacity": 17,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.discussion",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "kingdom",
+          "level": "A2",
+          "newReceptiveCapacity": 180,
+          "newProductiveCapacity": 108,
+          "cumulativeReceptiveCapacity": 1500,
+          "cumulativeProductiveCapacity": 850,
+          "phases": [
+            {
+              "phaseId": "kingdom.problem",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.advice",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.change",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.instructions",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.messages",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.presentperfect",
+              "newReceptiveCapacity": 25,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.community",
+              "newReceptiveCapacity": 25,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.a2check",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "crossroads",
+          "level": "B1",
+          "newReceptiveCapacity": 330,
+          "newProductiveCapacity": 215,
+          "cumulativeReceptiveCapacity": 1830,
+          "cumulativeProductiveCapacity": 1065,
+          "phases": [
+            {
+              "phaseId": "crossroads.consequences",
+              "newReceptiveCapacity": 42,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.solutions",
+              "newReceptiveCapacity": 42,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.hypothesis",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.requests",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.advice",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.instructions",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.process",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.phrasals",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 26,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.resolve",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "ruins",
+          "level": "B1",
+          "newReceptiveCapacity": 330,
+          "newProductiveCapacity": 214,
+          "cumulativeReceptiveCapacity": 2160,
+          "cumulativeProductiveCapacity": 1279,
+          "phases": [
+            {
+              "phaseId": "ruins.timeline",
+              "newReceptiveCapacity": 42,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.habits",
+              "newReceptiveCapacity": 42,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.experience",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.reported",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.relative",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.emotions",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.stories",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 26,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.timecontrast",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 26,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.narration",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "harbour",
+          "level": "B1",
+          "newReceptiveCapacity": 340,
+          "newProductiveCapacity": 221,
+          "cumulativeReceptiveCapacity": 2500,
+          "cumulativeProductiveCapacity": 1500,
+          "phases": [
+            {
+              "phaseId": "harbour.opinions",
+              "newReceptiveCapacity": 43,
+              "newProductiveCapacity": 28,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.agreement",
+              "newReceptiveCapacity": 43,
+              "newProductiveCapacity": 28,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.register",
+              "newReceptiveCapacity": 43,
+              "newProductiveCapacity": 28,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.workstudy",
+              "newReceptiveCapacity": 43,
+              "newProductiveCapacity": 28,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.media",
+              "newReceptiveCapacity": 42,
+              "newProductiveCapacity": 28,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.digital",
+              "newReceptiveCapacity": 42,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.collocations",
+              "newReceptiveCapacity": 42,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.questionsnatural",
+              "newReceptiveCapacity": 42,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.b1check",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "workshop",
+          "level": "B2",
+          "newReceptiveCapacity": 480,
+          "newProductiveCapacity": 288,
+          "cumulativeReceptiveCapacity": 2980,
+          "cumulativeProductiveCapacity": 1788,
+          "phases": [
+            {
+              "phaseId": "workshop.proposal",
+              "newReceptiveCapacity": 60,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.priorities",
+              "newReceptiveCapacity": 60,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.process",
+              "newReceptiveCapacity": 60,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.deduction",
+              "newReceptiveCapacity": 60,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.planning",
+              "newReceptiveCapacity": 60,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.hypothetical",
+              "newReceptiveCapacity": 60,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.complexrules",
+              "newReceptiveCapacity": 60,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.modals",
+              "newReceptiveCapacity": 60,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.team",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "debate",
+          "level": "B2",
+          "newReceptiveCapacity": 500,
+          "newProductiveCapacity": 300,
+          "cumulativeReceptiveCapacity": 3480,
+          "cumulativeProductiveCapacity": 2088,
+          "phases": [
+            {
+              "phaseId": "debate.positions",
+              "newReceptiveCapacity": 63,
+              "newProductiveCapacity": 38,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.argument",
+              "newReceptiveCapacity": 63,
+              "newProductiveCapacity": 38,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.viewpoint",
+              "newReceptiveCapacity": 63,
+              "newProductiveCapacity": 38,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.register",
+              "newReceptiveCapacity": 63,
+              "newProductiveCapacity": 38,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.conversation",
+              "newReceptiveCapacity": 62,
+              "newProductiveCapacity": 37,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.language",
+              "newReceptiveCapacity": 62,
+              "newProductiveCapacity": 37,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.emphasis",
+              "newReceptiveCapacity": 62,
+              "newProductiveCapacity": 37,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.lexicalprecision",
+              "newReceptiveCapacity": 62,
+              "newProductiveCapacity": 37,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.debatecheck",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "observatory",
+          "level": "B2",
+          "newReceptiveCapacity": 520,
+          "newProductiveCapacity": 312,
+          "cumulativeReceptiveCapacity": 4000,
+          "cumulativeProductiveCapacity": 2400,
+          "phases": [
+            {
+              "phaseId": "observatory.sources",
+              "newReceptiveCapacity": 75,
+              "newProductiveCapacity": 45,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.summary",
+              "newReceptiveCapacity": 75,
+              "newProductiveCapacity": 45,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.data",
+              "newReceptiveCapacity": 74,
+              "newProductiveCapacity": 45,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.essay",
+              "newReceptiveCapacity": 74,
+              "newProductiveCapacity": 45,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.presentation",
+              "newReceptiveCapacity": 74,
+              "newProductiveCapacity": 44,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.register",
+              "newReceptiveCapacity": 74,
+              "newProductiveCapacity": 44,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.complexity",
+              "newReceptiveCapacity": 74,
+              "newProductiveCapacity": 44,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.b2check",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        }
+      ]
+    },
+    "es": {
+      "unit": "lemma+part of speech; productive core sense within same lemma; inflections tracked separately",
+      "levelTargets": [
+        {
+          "level": "Pre-A1",
+          "receptiveTarget": 100,
+          "productiveTarget": 60,
+          "incrementR": 100,
+          "incrementP": 60
+        },
+        {
+          "level": "A1",
+          "receptiveTarget": 800,
+          "productiveTarget": 450,
+          "incrementR": 700,
+          "incrementP": 390
+        },
+        {
+          "level": "A2",
+          "receptiveTarget": 1600,
+          "productiveTarget": 900,
+          "incrementR": 800,
+          "incrementP": 450
+        },
+        {
+          "level": "B1",
+          "receptiveTarget": 2600,
+          "productiveTarget": 1600,
+          "incrementR": 1000,
+          "incrementP": 700
+        },
+        {
+          "level": "B2",
+          "receptiveTarget": 4000,
+          "productiveTarget": 2500,
+          "incrementR": 1400,
+          "incrementP": 900
+        }
+      ],
+      "worlds": [
+        {
+          "worldId": "island",
+          "level": "Pre-A1",
+          "newReceptiveCapacity": 100,
+          "newProductiveCapacity": 60,
+          "cumulativeReceptiveCapacity": 100,
+          "cumulativeProductiveCapacity": 60,
+          "phases": [
+            {
+              "phaseId": "island.greet",
+              "newReceptiveCapacity": 5,
+              "newProductiveCapacity": 3,
+              "designComplexity": "low",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.courtesy",
+              "newReceptiveCapacity": 7,
+              "newProductiveCapacity": 4,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.name",
+              "newReceptiveCapacity": 12,
+              "newProductiveCapacity": 7,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.repair",
+              "newReceptiveCapacity": 8,
+              "newProductiveCapacity": 5,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.state",
+              "newReceptiveCapacity": 12,
+              "newProductiveCapacity": 7,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.identify",
+              "newReceptiveCapacity": 15,
+              "newProductiveCapacity": 9,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.have",
+              "newReceptiveCapacity": 10,
+              "newProductiveCapacity": 6,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.need",
+              "newReceptiveCapacity": 11,
+              "newProductiveCapacity": 7,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.location",
+              "newReceptiveCapacity": 12,
+              "newProductiveCapacity": 7,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.help",
+              "newReceptiveCapacity": 8,
+              "newProductiveCapacity": 5,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.book",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "island.boss",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "village",
+          "level": "A1",
+          "newReceptiveCapacity": 180,
+          "newProductiveCapacity": 101,
+          "cumulativeReceptiveCapacity": 280,
+          "cumulativeProductiveCapacity": 161,
+          "phases": [
+            {
+              "phaseId": "village.identity",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 13,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.alphabet",
+              "newReceptiveCapacity": 7,
+              "newProductiveCapacity": 4,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.people",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.description",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.objects",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.home",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.ability",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.agreement",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.presentforms",
+              "newReceptiveCapacity": 21,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "village.profile",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "forest",
+          "level": "A1",
+          "newReceptiveCapacity": 180,
+          "newProductiveCapacity": 100,
+          "cumulativeReceptiveCapacity": 460,
+          "cumulativeProductiveCapacity": 261,
+          "phases": [
+            {
+              "phaseId": "forest.routine",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 13,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.thirdperson",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 13,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.time",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 13,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.frequency",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 13,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.likes",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.now",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.weather",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.reflexive",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "forest.schedule",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "city",
+          "level": "A1",
+          "newReceptiveCapacity": 180,
+          "newProductiveCapacity": 100,
+          "cumulativeReceptiveCapacity": 640,
+          "cumulativeProductiveCapacity": 361,
+          "phases": [
+            {
+              "phaseId": "city.menu",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 13,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.quantity",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 13,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.shopping",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 13,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.requests",
+              "newReceptiveCapacity": 23,
+              "newProductiveCapacity": 13,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.places",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.health",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.clitics",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.genderquantity",
+              "newReceptiveCapacity": 22,
+              "newProductiveCapacity": 12,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "city.receipt",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "desert",
+          "level": "A1",
+          "newReceptiveCapacity": 160,
+          "newProductiveCapacity": 89,
+          "cumulativeReceptiveCapacity": 800,
+          "cumulativeProductiveCapacity": 450,
+          "phases": [
+            {
+              "phaseId": "desert.directions",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 14,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.transport",
+              "newReceptiveCapacity": 25,
+              "newProductiveCapacity": 14,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.reservation",
+              "newReceptiveCapacity": 25,
+              "newProductiveCapacity": 14,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.rules",
+              "newReceptiveCapacity": 25,
+              "newProductiveCapacity": 14,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.messages",
+              "newReceptiveCapacity": 25,
+              "newProductiveCapacity": 14,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.emergency",
+              "newReceptiveCapacity": 25,
+              "newProductiveCapacity": 14,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.spelling",
+              "newReceptiveCapacity": 9,
+              "newProductiveCapacity": 5,
+              "designComplexity": "low-to-moderate",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "desert.a1check",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "mountains",
+          "level": "A2",
+          "newReceptiveCapacity": 210,
+          "newProductiveCapacity": 118,
+          "cumulativeReceptiveCapacity": 1010,
+          "cumulativeProductiveCapacity": 568,
+          "phases": [
+            {
+              "phaseId": "mountains.pastbe",
+              "newReceptiveCapacity": 27,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.pastregular",
+              "newReceptiveCapacity": 27,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.pastirregular",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.pastquestions",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.experience",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.background",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.sequence",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 14,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.preterites",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 14,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "mountains.story",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "future",
+          "level": "A2",
+          "newReceptiveCapacity": 180,
+          "newProductiveCapacity": 101,
+          "cumulativeReceptiveCapacity": 1190,
+          "cumulativeProductiveCapacity": 669,
+          "phases": [
+            {
+              "phaseId": "future.intentions",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.arrangements",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.predictions",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.invitations",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 14,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.alternatives",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 14,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.obligations",
+              "newReceptiveCapacity": 25,
+              "newProductiveCapacity": 14,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.conditions",
+              "newReceptiveCapacity": 25,
+              "newProductiveCapacity": 14,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "future.invitation",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "ocean",
+          "level": "A2",
+          "newReceptiveCapacity": 200,
+          "newProductiveCapacity": 113,
+          "cumulativeReceptiveCapacity": 1390,
+          "cumulativeProductiveCapacity": 782,
+          "phases": [
+            {
+              "phaseId": "ocean.compare",
+              "newReceptiveCapacity": 29,
+              "newProductiveCapacity": 17,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.superlative",
+              "newReceptiveCapacity": 29,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.preferences",
+              "newReceptiveCapacity": 29,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.conversation",
+              "newReceptiveCapacity": 29,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.opinions",
+              "newReceptiveCapacity": 28,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.media",
+              "newReceptiveCapacity": 28,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.gustar",
+              "newReceptiveCapacity": 28,
+              "newProductiveCapacity": 16,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ocean.discussion",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "kingdom",
+          "level": "A2",
+          "newReceptiveCapacity": 210,
+          "newProductiveCapacity": 118,
+          "cumulativeReceptiveCapacity": 1600,
+          "cumulativeProductiveCapacity": 900,
+          "phases": [
+            {
+              "phaseId": "kingdom.problem",
+              "newReceptiveCapacity": 27,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.advice",
+              "newReceptiveCapacity": 27,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.change",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.instructions",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.messages",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.pronouns",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 15,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.community",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 14,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.prepositions",
+              "newReceptiveCapacity": 26,
+              "newProductiveCapacity": 14,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "kingdom.a2check",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "crossroads",
+          "level": "B1",
+          "newReceptiveCapacity": 340,
+          "newProductiveCapacity": 238,
+          "cumulativeReceptiveCapacity": 1940,
+          "cumulativeProductiveCapacity": 1138,
+          "phases": [
+            {
+              "phaseId": "crossroads.consequences",
+              "newReceptiveCapacity": 38,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.solutions",
+              "newReceptiveCapacity": 38,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.hypothesis",
+              "newReceptiveCapacity": 38,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.requests",
+              "newReceptiveCapacity": 38,
+              "newProductiveCapacity": 27,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.advice",
+              "newReceptiveCapacity": 38,
+              "newProductiveCapacity": 26,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.instructions",
+              "newReceptiveCapacity": 38,
+              "newProductiveCapacity": 26,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.process",
+              "newReceptiveCapacity": 38,
+              "newProductiveCapacity": 26,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.subjunctive",
+              "newReceptiveCapacity": 37,
+              "newProductiveCapacity": 26,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.se",
+              "newReceptiveCapacity": 37,
+              "newProductiveCapacity": 26,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "crossroads.resolve",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "ruins",
+          "level": "B1",
+          "newReceptiveCapacity": 330,
+          "newProductiveCapacity": 231,
+          "cumulativeReceptiveCapacity": 2270,
+          "cumulativeProductiveCapacity": 1369,
+          "phases": [
+            {
+              "phaseId": "ruins.timeline",
+              "newReceptiveCapacity": 42,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.habits",
+              "newReceptiveCapacity": 42,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.experience",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.reported",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.relative",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.emotions",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.stories",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.pastcontrast",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 28,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "ruins.narration",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "harbour",
+          "level": "B1",
+          "newReceptiveCapacity": 330,
+          "newProductiveCapacity": 231,
+          "cumulativeReceptiveCapacity": 2600,
+          "cumulativeProductiveCapacity": 1600,
+          "phases": [
+            {
+              "phaseId": "harbour.opinions",
+              "newReceptiveCapacity": 42,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.agreement",
+              "newReceptiveCapacity": 42,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.register",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.workstudy",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.media",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.digital",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.connectors",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 29,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.subordinate",
+              "newReceptiveCapacity": 41,
+              "newProductiveCapacity": 28,
+              "designComplexity": "moderate-to-high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "harbour.b1check",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "workshop",
+          "level": "B2",
+          "newReceptiveCapacity": 450,
+          "newProductiveCapacity": 289,
+          "cumulativeReceptiveCapacity": 3050,
+          "cumulativeProductiveCapacity": 1889,
+          "phases": [
+            {
+              "phaseId": "workshop.proposal",
+              "newReceptiveCapacity": 57,
+              "newProductiveCapacity": 37,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.priorities",
+              "newReceptiveCapacity": 57,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.process",
+              "newReceptiveCapacity": 56,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.deduction",
+              "newReceptiveCapacity": 56,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.planning",
+              "newReceptiveCapacity": 56,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.hypothetical",
+              "newReceptiveCapacity": 56,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.complexrules",
+              "newReceptiveCapacity": 56,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.subjunctivepast",
+              "newReceptiveCapacity": 56,
+              "newProductiveCapacity": 36,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "workshop.team",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "debate",
+          "level": "B2",
+          "newReceptiveCapacity": 450,
+          "newProductiveCapacity": 289,
+          "cumulativeReceptiveCapacity": 3500,
+          "cumulativeProductiveCapacity": 2178,
+          "phases": [
+            {
+              "phaseId": "debate.positions",
+              "newReceptiveCapacity": 65,
+              "newProductiveCapacity": 42,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.argument",
+              "newReceptiveCapacity": 65,
+              "newProductiveCapacity": 42,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.viewpoint",
+              "newReceptiveCapacity": 64,
+              "newProductiveCapacity": 41,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.register",
+              "newReceptiveCapacity": 64,
+              "newProductiveCapacity": 41,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.conversation",
+              "newReceptiveCapacity": 64,
+              "newProductiveCapacity": 41,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.language",
+              "newReceptiveCapacity": 64,
+              "newProductiveCapacity": 41,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.mode",
+              "newReceptiveCapacity": 64,
+              "newProductiveCapacity": 41,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "debate.debatecheck",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        },
+        {
+          "worldId": "observatory",
+          "level": "B2",
+          "newReceptiveCapacity": 500,
+          "newProductiveCapacity": 322,
+          "cumulativeReceptiveCapacity": 4000,
+          "cumulativeProductiveCapacity": 2500,
+          "phases": [
+            {
+              "phaseId": "observatory.sources",
+              "newReceptiveCapacity": 68,
+              "newProductiveCapacity": 44,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.summary",
+              "newReceptiveCapacity": 68,
+              "newProductiveCapacity": 44,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.data",
+              "newReceptiveCapacity": 68,
+              "newProductiveCapacity": 44,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.essay",
+              "newReceptiveCapacity": 68,
+              "newProductiveCapacity": 44,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.presentation",
+              "newReceptiveCapacity": 68,
+              "newProductiveCapacity": 44,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.register",
+              "newReceptiveCapacity": 68,
+              "newProductiveCapacity": 44,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.complexity",
+              "newReceptiveCapacity": 68,
+              "newProductiveCapacity": 43,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.orthography",
+              "newReceptiveCapacity": 24,
+              "newProductiveCapacity": 15,
+              "designComplexity": "high",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "diagnose, meaningful input, retrieval, contextual production, delayed review"
+            },
+            {
+              "phaseId": "observatory.b2check",
+              "newReceptiveCapacity": 0,
+              "newProductiveCapacity": 0,
+              "designComplexity": "integrated",
+              "difficultyStatus": "provisional task demand; phrase/item difficulty not rated until authoring",
+              "sessionRule": "size by observed difficulty; split across missions, never require all new units at once",
+              "evidenceRule": "holdout transfer, no new mandatory vocabulary in evaluation"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

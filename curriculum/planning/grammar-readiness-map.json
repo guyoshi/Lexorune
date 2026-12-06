@@ -1,0 +1,842 @@
+{
+  "version": "2026-12-06.3",
+  "status": "criterion families; detailed rule/sense and modality inventory remains pending",
+  "languages": {
+    "en": [
+      {
+        "id": "en.g01",
+        "level": "Pre-A1",
+        "criterion": "formulaic be and greetings",
+        "phaseIds": [
+          "island.greet",
+          "island.state",
+          "island.name"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g02",
+        "level": "Pre-A1",
+        "criterion": "basic identification and articles",
+        "phaseIds": [
+          "island.identify"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g03",
+        "level": "Pre-A1",
+        "criterion": "have/need/want and simple requests",
+        "phaseIds": [
+          "island.have",
+          "island.need"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g04",
+        "level": "Pre-A1",
+        "criterion": "questions, negation, repair and location",
+        "phaseIds": [
+          "island.repair",
+          "island.location",
+          "island.help"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g05",
+        "level": "A1",
+        "criterion": "personal pronouns, be, possession and concord",
+        "phaseIds": [
+          "village.identity",
+          "village.people",
+          "village.objects"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g06",
+        "level": "A1",
+        "criterion": "plural, articles, demonstratives, adjective order",
+        "phaseIds": [
+          "village.description",
+          "village.objects",
+          "city.articles"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g07",
+        "level": "A1",
+        "criterion": "existence and prepositions",
+        "phaseIds": [
+          "village.home",
+          "city.places",
+          "desert.directions"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g08",
+        "level": "A1",
+        "criterion": "present simple, do/does, third person and question order",
+        "phaseIds": [
+          "village.questions",
+          "forest.routine",
+          "forest.thirdperson"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g09",
+        "level": "A1",
+        "criterion": "number, time and frequency",
+        "phaseIds": [
+          "forest.time",
+          "forest.frequency",
+          "city.quantity"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g10",
+        "level": "A1",
+        "criterion": "like + noun/ing, object pronouns",
+        "phaseIds": [
+          "forest.likes"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g11",
+        "level": "A1",
+        "criterion": "present continuous vs habitual",
+        "phaseIds": [
+          "forest.now",
+          "forest.weather"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g12",
+        "level": "A1",
+        "criterion": "can, commands, requests and basic obligation",
+        "phaseIds": [
+          "village.ability",
+          "city.requests",
+          "desert.rules"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g13",
+        "level": "A1",
+        "criterion": "count/noncount, some/any, quantifiers",
+        "phaseIds": [
+          "city.quantity",
+          "city.quantitycontrast",
+          "city.articles"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g14",
+        "level": "A2",
+        "criterion": "past simple be regular/irregular questions negation",
+        "phaseIds": [
+          "mountains.pastbe",
+          "mountains.pastregular",
+          "mountains.pastirregular",
+          "mountains.pastquestions"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g15",
+        "level": "A2",
+        "criterion": "past continuous and narrative sequence",
+        "phaseIds": [
+          "mountains.background",
+          "mountains.sequence"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g16",
+        "level": "A2",
+        "criterion": "present perfect experience/result/duration vs past",
+        "phaseIds": [
+          "mountains.experience",
+          "kingdom.presentperfect"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g17",
+        "level": "A2",
+        "criterion": "future intention, arrangement, prediction",
+        "phaseIds": [
+          "future.intentions",
+          "future.arrangements",
+          "future.predictions"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g18",
+        "level": "A2",
+        "criterion": "invitations, obligation, advice, permission",
+        "phaseIds": [
+          "future.invitations",
+          "future.obligations",
+          "kingdom.advice"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g19",
+        "level": "A2",
+        "criterion": "basic conditions",
+        "phaseIds": [
+          "future.conditions"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g20",
+        "level": "A2",
+        "criterion": "comparatives, superlatives, too/enough",
+        "phaseIds": [
+          "ocean.compare",
+          "ocean.superlative",
+          "ocean.preferences"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g21",
+        "level": "A2",
+        "criterion": "verb patterns, purpose and prepositions",
+        "phaseIds": [
+          "future.purpose",
+          "ocean.verbpatterns"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g22",
+        "level": "A2",
+        "criterion": "relative clauses introduction and functional text",
+        "phaseIds": [
+          "ocean.media",
+          "kingdom.messages"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g23",
+        "level": "A2",
+        "criterion": "indefinites and common phrasal verbs",
+        "phaseIds": [
+          "kingdom.problem",
+          "kingdom.instructions"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g24",
+        "level": "B1",
+        "criterion": "causes, consequences, first/second conditional and advice",
+        "phaseIds": [
+          "crossroads.consequences",
+          "crossroads.solutions",
+          "crossroads.hypothesis",
+          "crossroads.advice"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g25",
+        "level": "B1",
+        "criterion": "indirect questions and confirmation",
+        "phaseIds": [
+          "crossroads.requests",
+          "harbour.questionsnatural"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g26",
+        "level": "B1",
+        "criterion": "reported commands, statements and questions",
+        "phaseIds": [
+          "crossroads.instructions",
+          "ruins.reported"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g27",
+        "level": "B1",
+        "criterion": "passive present/past",
+        "phaseIds": [
+          "crossroads.process"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g28",
+        "level": "B1",
+        "criterion": "narrative tenses and past perfect",
+        "phaseIds": [
+          "ruins.timeline",
+          "ruins.timecontrast"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g29",
+        "level": "B1",
+        "criterion": "past habit and present perfect continuous",
+        "phaseIds": [
+          "ruins.habits",
+          "ruins.experience"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g30",
+        "level": "B1",
+        "criterion": "defining/non-defining relatives, reference",
+        "phaseIds": [
+          "ruins.relative",
+          "ruins.stories"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g31",
+        "level": "B1",
+        "criterion": "phrasal verbs, word formation, collocation",
+        "phaseIds": [
+          "crossroads.phrasals",
+          "harbour.collocations"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g32",
+        "level": "B1",
+        "criterion": "opinions, discourse markers, register and cohesion",
+        "phaseIds": [
+          "harbour.opinions",
+          "harbour.agreement",
+          "harbour.register"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g33",
+        "level": "B2",
+        "criterion": "modal deduction and obligation across time",
+        "phaseIds": [
+          "workshop.deduction",
+          "workshop.modals"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g34",
+        "level": "B2",
+        "criterion": "future continuous/perfect and planning",
+        "phaseIds": [
+          "workshop.planning"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g35",
+        "level": "B2",
+        "criterion": "third/mixed conditionals, wish, alternatives",
+        "phaseIds": [
+          "workshop.hypothetical"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g36",
+        "level": "B2",
+        "criterion": "passive across tenses, causatives, complex clauses",
+        "phaseIds": [
+          "workshop.process",
+          "workshop.complexrules"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g37",
+        "level": "B2",
+        "criterion": "concession, contrast and argument",
+        "phaseIds": [
+          "debate.positions",
+          "debate.argument"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g38",
+        "level": "B2",
+        "criterion": "reporting verbs, stance, emphasis and substitution",
+        "phaseIds": [
+          "debate.viewpoint",
+          "debate.emphasis",
+          "observatory.summary"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g39",
+        "level": "B2",
+        "criterion": "lexical precision, intensifiers, register",
+        "phaseIds": [
+          "debate.lexicalprecision",
+          "debate.register"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "en.g40",
+        "level": "B2",
+        "criterion": "quantification, synthesis, cohesion and editing",
+        "phaseIds": [
+          "observatory.data",
+          "observatory.essay",
+          "observatory.complexity",
+          "observatory.register"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      }
+    ],
+    "es": [
+      {
+        "id": "es.g01",
+        "level": "Pre-A1",
+        "criterion": "saludos y fórmulas de cortesía",
+        "phaseIds": [
+          "island.greet",
+          "island.courtesy"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g02",
+        "level": "Pre-A1",
+        "criterion": "llamarse, ser/estar como bloques",
+        "phaseIds": [
+          "island.name",
+          "island.state",
+          "island.identify"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g03",
+        "level": "Pre-A1",
+        "criterion": "tener, necesitar, querer",
+        "phaseIds": [
+          "island.have",
+          "island.need"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g04",
+        "level": "Pre-A1",
+        "criterion": "preguntas, negación, poder y lugar",
+        "phaseIds": [
+          "island.repair",
+          "island.location",
+          "island.help"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g05",
+        "level": "A1",
+        "criterion": "pronombres, presente, sujeto omitido, tratamiento",
+        "phaseIds": [
+          "village.identity",
+          "village.presentforms",
+          "village.agreement"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g06",
+        "level": "A1",
+        "criterion": "género, número, artículos, determinantes, posesivos",
+        "phaseIds": [
+          "village.people",
+          "village.description",
+          "village.objects",
+          "city.genderquantity"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g07",
+        "level": "A1",
+        "criterion": "ser/estar/hay y localización",
+        "phaseIds": [
+          "village.agreement",
+          "village.home",
+          "city.places"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g08",
+        "level": "A1",
+        "criterion": "presente regular e irregular, reflexivos",
+        "phaseIds": [
+          "forest.routine",
+          "forest.thirdperson",
+          "forest.reflexive"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g09",
+        "level": "A1",
+        "criterion": "numerales, fechas y frecuencia",
+        "phaseIds": [
+          "forest.time",
+          "forest.frequency",
+          "city.quantity"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g10",
+        "level": "A1",
+        "criterion": "gustar e indirectos iniciales",
+        "phaseIds": [
+          "forest.likes"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g11",
+        "level": "A1",
+        "criterion": "estar + gerundio y clima",
+        "phaseIds": [
+          "forest.now",
+          "forest.weather"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g12",
+        "level": "A1",
+        "criterion": "poder, saber, peticiones, imperativos y obligación",
+        "phaseIds": [
+          "village.ability",
+          "city.requests",
+          "desert.rules",
+          "desert.directions"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g13",
+        "level": "A1",
+        "criterion": "objetos directos y posición inicial",
+        "phaseIds": [
+          "city.clitics"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g14",
+        "level": "A2",
+        "criterion": "indefinido regular/irregular y preguntas",
+        "phaseIds": [
+          "mountains.pastregular",
+          "mountains.pastirregular",
+          "mountains.pastquestions"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g15",
+        "level": "A2",
+        "criterion": "imperfecto, perfecto compuesto y contraste regional",
+        "phaseIds": [
+          "mountains.pastbe",
+          "mountains.background",
+          "mountains.experience",
+          "mountains.preterites"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g16",
+        "level": "A2",
+        "criterion": "secuencia narrativa",
+        "phaseIds": [
+          "mountains.sequence"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g17",
+        "level": "A2",
+        "criterion": "ir a, presente futuro, futuro simple",
+        "phaseIds": [
+          "future.intentions",
+          "future.arrangements",
+          "future.predictions"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g18",
+        "level": "A2",
+        "criterion": "invitaciones, obligación, consejos y si + presente",
+        "phaseIds": [
+          "future.invitations",
+          "future.obligations",
+          "future.conditions",
+          "kingdom.advice"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g19",
+        "level": "A2",
+        "criterion": "comparación, superlativo, preferencias y cantidad",
+        "phaseIds": [
+          "ocean.compare",
+          "ocean.superlative",
+          "ocean.preferences"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g20",
+        "level": "A2",
+        "criterion": "gustar, pronombres OD/OI y se lo",
+        "phaseIds": [
+          "ocean.gustar",
+          "kingdom.pronouns"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g21",
+        "level": "A2",
+        "criterion": "imperativo afirmativo/negativo, indefinidos",
+        "phaseIds": [
+          "kingdom.instructions",
+          "kingdom.problem"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g22",
+        "level": "A2",
+        "criterion": "preposiciones, a personal, por/para inicial",
+        "phaseIds": [
+          "kingdom.prepositions"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g23",
+        "level": "A2",
+        "criterion": "relativas iniciales y escritura funcional",
+        "phaseIds": [
+          "ocean.media",
+          "kingdom.messages"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g24",
+        "level": "B1",
+        "criterion": "causas, consecuencias y condicional de cortesía",
+        "phaseIds": [
+          "crossroads.consequences",
+          "crossroads.solutions",
+          "crossroads.requests"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g25",
+        "level": "B1",
+        "criterion": "hipótesis con si + imperfecto de subjuntivo (introducción)",
+        "phaseIds": [
+          "crossroads.hypothesis"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g26",
+        "level": "B1",
+        "criterion": "presente de subjuntivo deseos, peticiones, necesidad",
+        "phaseIds": [
+          "crossroads.advice",
+          "crossroads.subjunctive"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g27",
+        "level": "B1",
+        "criterion": "estilo indirecto e instrucciones",
+        "phaseIds": [
+          "crossroads.instructions",
+          "ruins.reported"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g28",
+        "level": "B1",
+        "criterion": "valores de se, impersonal y pasiva refleja",
+        "phaseIds": [
+          "crossroads.process",
+          "crossroads.se"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g29",
+        "level": "B1",
+        "criterion": "pretéritos, pluscuamperfecto y hábitos",
+        "phaseIds": [
+          "ruins.timeline",
+          "ruins.habits",
+          "ruins.pastcontrast"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g30",
+        "level": "B1",
+        "criterion": "perífrasis, duración, relativas",
+        "phaseIds": [
+          "ruins.experience",
+          "ruins.relative"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g31",
+        "level": "B1",
+        "criterion": "subjuntivo emoción, duda, finalidad, futuro temporal",
+        "phaseIds": [
+          "ruins.emotions",
+          "harbour.opinions",
+          "harbour.connectors",
+          "harbour.subordinate"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g32",
+        "level": "B1",
+        "criterion": "registro, interacción, cohesión, por/para",
+        "phaseIds": [
+          "harbour.register",
+          "harbour.agreement",
+          "harbour.connectors"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g33",
+        "level": "B2",
+        "criterion": "futuro/condicional de probabilidad y futuro perfecto",
+        "phaseIds": [
+          "workshop.deduction",
+          "workshop.planning"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g34",
+        "level": "B2",
+        "criterion": "condiciones contrafactuales, ojalá",
+        "phaseIds": [
+          "workshop.hypothetical"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g35",
+        "level": "B2",
+        "criterion": "imperfecto, perfecto y pluscuamperfecto subjuntivo, concordancia temporal",
+        "phaseIds": [
+          "workshop.subjunctivepast"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g36",
+        "level": "B2",
+        "criterion": "pasivas, causativas, relativas y subordinadas",
+        "phaseIds": [
+          "workshop.process",
+          "workshop.complexrules"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g37",
+        "level": "B2",
+        "criterion": "indicativo/subjuntivo en concesivas, temporales, duda",
+        "phaseIds": [
+          "debate.positions",
+          "debate.mode"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g38",
+        "level": "B2",
+        "criterion": "modalización, atribución, cohesión y registro",
+        "phaseIds": [
+          "debate.viewpoint",
+          "debate.register",
+          "observatory.summary"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g39",
+        "level": "B2",
+        "criterion": "régimen, colocaciones, precisión léxica",
+        "phaseIds": [
+          "debate.language",
+          "observatory.complexity"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      },
+      {
+        "id": "es.g40",
+        "level": "B2",
+        "criterion": "ortografía, datos, texto estructurado y edición",
+        "phaseIds": [
+          "observatory.data",
+          "observatory.essay",
+          "observatory.orthography",
+          "observatory.register"
+        ],
+        "required": "independent functional use/recognition according to assigned modality; multiple unseen contexts; targeted delayed retrieval"
+      }
+    ]
+  }
+}
