@@ -115,3 +115,6 @@ CI final 47585012730: 73/73, build e npm audit --omit=dev zero vulnerabilidades 
 | UX-016 | Prática concluída leva ao desafio; fase aprovada retorna ao mapa | código e CI verificados; navegador pendente | piloto |
 
 | PED-029 | Distribuição de fases A0–B2 EN/ES e auditoria por famílias | 134/136 fases propostas; autoria, validação granular e humana pendentes | 15 |
+
+| PED-030 | Dificuldade por expressão/modalidade, aula adaptativa e feedback de acerto/nota/erro | plano LESSON_QUALITY; implementação e piloto pendentes | 10/15/16 |
+| PED-031 | Orçamento léxico e prontidão gramatical/funcional por nível | plano LEVEL_READINESS, 270 fases e 40 grupos EN/ES; inventário e evidência pendentes | 15/16 |
