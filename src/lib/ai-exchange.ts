@@ -10,8 +10,12 @@ export const transports=["manual","mcp","drive","github"] as const;
 export type Transport=typeof transports[number];
 export const interestTree={games:["fantasy","adventure","strategy"],films:["fantasy","adventure"],travel:["cities","parks","local_food"],nature:["parks"],food:["local_food"],sport:["team_sport"],reading:["fantasy","stories"]} as const;
 export type Interest=keyof typeof interestTree;
-export type Preferences={transport:Transport;interest:Interest|null;interest_detail:string|null;share_interest:boolean};
-export const defaultPreferences:Preferences={transport:"manual",interest:null,interest_detail:null,share_interest:false};
+export type MemoryQuestionState="unasked"|"answered"|"skipped"|"complete";
+export type Preferences={transport:Transport;interest:Interest|null;interest_detail:string|null;share_interest:boolean;github_repository:string|null;memory_questions_enabled:boolean;interest_question_state:MemoryQuestionState;interest_prompt_run_id:string|null};
+export const defaultPreferences:Preferences={transport:"manual",interest:null,interest_detail:null,share_interest:false,github_repository:null,memory_questions_enabled:true,interest_question_state:"unasked",interest_prompt_run_id:null};
+// A repository reference is not authentication or proof of privacy. Never accept credentials.
+export function normaliseGithubRepository(raw:string):string|null{const v=raw.trim();if(!v)return null;const m=v.match(/^(?:https:\/\/github\.com\/)?([a-z0-9](?:[a-z0-9-]{0,38}))\/([a-z0-9_.-]{1,100})\/?$/i);if(!m)throw Error("repository");const name=m[2].replace(/\.git$/i,"").toLowerCase();if(!name||name==="."||name===".."||(m[1].toLowerCase()==="guyoshi"&&name==="lexorune"))throw Error("repository");return m[1].toLowerCase()+"/"+name;}
+export function nextMemoryQuestion(p:Preferences,completedPhaseCount:number,runId:string):"interest"|"detail"|null{if(!p.memory_questions_enabled||p.interest_question_state==="skipped"||p.interest_question_state==="complete"||p.interest_prompt_run_id===runId)return null;if(!p.interest)return completedPhaseCount>=2?"interest":null;return !p.interest_detail&&completedPhaseCount>=3?"detail":null;}
 export function changeInterest(p:Preferences,interest:Interest|null):Preferences{return {...p,interest,interest_detail:null,share_interest:false};}
 export function changeDetail(p:Preferences,detail:string|null):Preferences{if(detail!==null&&(!p.interest||!(interestTree[p.interest] as readonly string[]).includes(detail)))throw Error("detail");return {...p,interest_detail:detail,share_interest:false};}
 export function sharedInterest(p:Preferences){return p.share_interest&&p.interest?{interest:p.interest,detail:p.interest_detail}:null;}
