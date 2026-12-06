@@ -1,4 +1,6 @@
 # Changelog
+## Mundo 1 com mapa ilustrado — Arquipélago das Primeiras Palavras (06/12/2026, em verificação)
+- Imagem WebP (177 KB) como cenário; fases, rótulos, caminhos, destaque de seleção, seta e névoa de progresso são camadas de interface (sem texto na arte, serve a EN/ES). Câmera com zoom na fase atual e vizinhas, botões +/−, Fase atual e Ver tudo; animações leves (nuvens, brilho do farol, ondas do barco) paradas com movimento reduzido. Teste em tests/world-map.test.mjs.
 ## Lexoland — atlas geral (06/12/2026, em verificação)
 - Arte WebP original em estilo adesivo pastel, continente e arquipélago inicial; 15 pontos semânticos, trilhas terrestres e rotas marítimas, medalhões com estado de seleção persistente.
 - Câmera no mundo atual, exploração por rolagem/toque, zoom, visão geral e retorno; estados futuros continuam em preparação. Nenhuma liberação ou mudança no banco.

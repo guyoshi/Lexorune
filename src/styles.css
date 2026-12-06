@@ -81,3 +81,27 @@ progress{height:14px;border:2px solid var(--line)}
 .atlas-help{font-size:.85rem;color:var(--muted);margin:7px 4px 0}
 @media(max-width:520px){.atlas-controls{top:8px;right:8px;gap:3px;padding:4px}.lexoland-atlas .world-atlas{height:clamp(350px,60dvh,560px)}}
 @media(prefers-reduced-motion:reduce){.lexoland-atlas *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Mundo 1 — mapa ilustrado (imagem + camadas de interface) */
+.world-map{position:relative;margin:12px 0}
+.world-zoom{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.world-zoom button{min-height:44px;min-width:44px;padding:4px 14px;font-size:1rem;box-shadow:2px 2px 0 var(--line)}
+.world-zoom button.on{background:var(--soft);border-color:var(--accent)}
+.world-viewport{display:flex;height:min(68vh,560px);min-height:300px;overflow:auto;border:3px solid var(--line);border-radius:18px;background:#27c3d6;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;box-shadow:var(--pop)}
+.world-stage{position:relative;flex:none;margin:auto;opacity:.01;transition:opacity .35s}
+.world-stage.loaded{opacity:1}
+.world-art,.world-layer{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;display:block;user-select:none}
+.world-art{object-fit:fill}
+.world-layer{pointer-events:none}
+.world-fog{fill:#E8F6FF;opacity:.82}
+.world-glow{fill:#fff6b0;opacity:.0;filter:blur(6px);animation:world-glow 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.world-ripples ellipse{fill:none;stroke:#fff;stroke-width:3;opacity:.0;transform-box:fill-box;transform-origin:center;animation:world-ripple 3.4s ease-out infinite}
+.world-ripples ellipse:nth-child(2){animation-delay:1.7s}
+.world-cloud ellipse{fill:#fff;opacity:.55}
+.world-cloud.c1{animation:world-drift 60s linear infinite alternate}.world-cloud.c2{animation:world-drift 80s linear infinite alternate-reverse}
+.world-node.opening{animation:chart-enter .36s ease both}
+.world-pointer{transform:translate(-50%,-100%)}
+@keyframes world-glow{0%,100%{opacity:.05;scale:.9}50%{opacity:.6;scale:1.25}}
+@keyframes world-ripple{0%{opacity:.7;scale:.7}100%{opacity:0;scale:1.15}}
+@keyframes world-drift{from{transform:translateX(-80px)}to{transform:translateX(260px)}}
+@media(prefers-reduced-motion:reduce){.world-glow,.world-ripples ellipse,.world-cloud,.world-stage,.world-node{animation:none!important;transition:none!important}.world-glow{opacity:.35}.world-ripples ellipse{opacity:.35}.world-stage{opacity:1}}

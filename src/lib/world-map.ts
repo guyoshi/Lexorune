@@ -1,0 +1,40 @@
+import type {RoutePhase} from "./locale-route.ts";
+import {chartEdges,isOpen} from "./archipelago.ts";
+export type WorldPoint={x:number;y:number};
+export type WorldBox={x0:number;y0:number;x1:number;y1:number};
+// Mundo 1 — Arquipélago das Primeiras Palavras. Coordenadas em pixels da imagem original.
+export const worldMap=Object.freeze({id:"island",width:1672,height:941,src:"/worlds/arquipelago-primeiras-palavras.webp",minZoom:.3,maxZoom:1.6,focusMin:.55,focusMax:1.25,reveal:175});
+export const worldLandmarks:Readonly<Record<string,WorldPoint>>=Object.freeze({
+ "island.greet":{x:135,y:680},"island.courtesy":{x:335,y:610},
+ "island.name":{x:210,y:490},"island.identify":{x:545,y:625},
+ "island.repair":{x:520,y:470},"island.have":{x:750,y:525},
+ "island.state":{x:655,y:335},"island.need":{x:905,y:630},
+ "island.location":{x:1120,y:195},"island.help":{x:1440,y:275},
+ "island.book":{x:1135,y:490},"island.boss":{x:1465,y:600}
+});
+export const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v));
+export function worldPoint(p:RoutePhase):WorldPoint{return worldLandmarks[p.id]??{x:worldMap.width/2,y:worldMap.height/2};}
+const dist=(a:WorldPoint,b:WorldPoint)=>Math.hypot(a.x-b.x,a.y-b.y);
+// Arestas do grafo sem ligações transversais longas: só desenho, nunca altera a liberação.
+export function visualEdges(route:readonly RoutePhase[],visible:readonly RoutePhase[]){
+ const all=chartEdges(route,visible);
+ return all.filter(e=>{const same=all.filter(o=>o.to.id===e.to.id);if(same.length<2)return true;const shortest=Math.min(...same.map(o=>dist(worldPoint(o.from),worldPoint(o.to))));return dist(worldPoint(e.from),worldPoint(e.to))<=shortest*1.8;});
+}
+// Caixa da fase atual + vizinhas ligadas (antes e depois) que já aparecem.
+export function focusBox(current:RoutePhase|undefined,visible:readonly RoutePhase[],edges:readonly {from:RoutePhase;to:RoutePhase}[],pad=150):WorldBox{
+ if(!current)return {x0:0,y0:0,x1:worldMap.width,y1:worldMap.height};
+ const ids=new Set([current.id]);for(const e of edges){if(e.from.id===current.id)ids.add(e.to.id);if(e.to.id===current.id)ids.add(e.from.id);}
+ const pts=visible.filter(p=>ids.has(p.id)).map(worldPoint);
+ return {x0:Math.min(...pts.map(p=>p.x))-pad,y0:Math.min(...pts.map(p=>p.y))-pad,x1:Math.max(...pts.map(p=>p.x))+pad,y1:Math.max(...pts.map(p=>p.y))+pad};
+}
+export const boxCenter=(b:WorldBox):WorldPoint=>({x:(b.x0+b.x1)/2,y:(b.y0+b.y1)/2});
+export const fitZoom=(vw:number,vh:number)=>Math.min(vw/worldMap.width,vh/worldMap.height);
+export function focusZoom(box:WorldBox,vw:number,vh:number){
+ const fit=Math.min(vw/Math.max(1,box.x1-box.x0),vh/Math.max(1,box.y1-box.y0));
+ return clamp(fit,Math.max(worldMap.focusMin,fitZoom(vw,vh)),worldMap.focusMax);
+}
+export function cameraScroll(c:WorldPoint,zoom:number,vw:number,vh:number){
+ return {left:clamp(c.x*zoom-vw/2,0,Math.max(0,worldMap.width*zoom-vw)),top:clamp(c.y*zoom-vh/2,0,Math.max(0,worldMap.height*zoom-vh))};
+}
+export function zoomStep(zoom:number,dir:1|-1,vw:number,vh:number){return clamp(zoom*(dir>0?1.3:1/1.3),Math.min(worldMap.minZoom,fitZoom(vw,vh)),worldMap.maxZoom);}
+export {isOpen};
