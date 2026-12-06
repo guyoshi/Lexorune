@@ -59,7 +59,7 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
   const move=setTimeout(()=>choose(next.id),reduced?0:520);
   return()=>{clearTimeout(reveal);clearTimeout(move);};
  },[remote,advanceFrom]);
- function enter(id:string){if(openTimer.current!==null||opening||travelling)return;setOpening(true);onFocus?.(id);
+ function enter(id:string){if(openTimer.current!==null||opening||travelling||!canStart||!remote?.pack||current?.id!==id)return;setOpening(true);onFocus?.(id);
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){onStudy(id);return;}
   openTimer.current=setTimeout(()=>{openTimer.current=null;onStudy(id);},360);
  }
