@@ -87,7 +87,7 @@ progress{height:14px;border:2px solid var(--line)}
 .world-zoom{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .world-zoom button{min-height:44px;min-width:44px;padding:4px 14px;font-size:1rem;box-shadow:2px 2px 0 var(--line)}
 .world-zoom button.on{background:var(--soft);border-color:var(--accent)}
-.world-viewport{display:flex;height:min(68vh,560px);min-height:300px;overflow:auto;border:3px solid var(--line);border-radius:18px;background:#27c3d6;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;box-shadow:var(--pop)}
+.world-viewport{display:flex;height:min(68vh,560px);min-height:300px;overflow:hidden;border:3px solid var(--line);border-radius:18px;background:#27c3d6;touch-action:pan-y;box-shadow:var(--pop)}
 .world-stage{position:relative;flex:none;margin:auto;opacity:.01;transition:opacity .35s}
 .world-stage.loaded{opacity:1}
 .world-art,.world-layer{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;display:block;user-select:none}

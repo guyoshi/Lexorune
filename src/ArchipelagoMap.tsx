@@ -1,15 +1,15 @@
 import {useEffect,useId,useLayoutEffect,useRef,useState} from "react";
 import type {RoutePhase} from "./lib/locale-route";
-import {worldMap,worldPoint,visualEdges,focusBox,boxCenter,focusZoom,fitZoom,cameraScroll,zoomStep,isOpen} from "./lib/world-map";
+import {worldMap,worldPoint,visualEdges,focusBox,boxCenter,focusZoom,fitZoom,cameraScroll,isOpen} from "./lib/world-map";
 import {RuneIcon} from "./RuneIcon";
 import {useUi} from "./lib/i18n";
-type Mode={kind:"focus"}|{kind:"all"}|{kind:"manual";zoom:number};
+type Mode={kind:"focus"}|{kind:"all"};
 const reducedMotion=()=>typeof window!=="undefined"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 export function ArchipelagoMap({route,visible,current,label,onSelect,opening}:{route:RoutePhase[];visible:RoutePhase[];current?:RoutePhase;variant?:string;label:(p:RoutePhase)=>string;onSelect:(id:string)=>void;opening:boolean}){
  const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null),fogId=useId().replace(/:/g,"");
  const [size,setSize]=useState({w:360,h:420}),[mode,setMode]=useState<Mode>({kind:"focus"}),[loaded,setLoaded]=useState(false);
  const edges=visualEdges(route,visible),box=focusBox(current,visible,edges),center=boxCenter(box);
- const zoom=mode.kind==="all"?fitZoom(size.w,size.h):mode.kind==="manual"?mode.zoom:focusZoom(box,size.w,size.h);
+ const zoom=mode.kind==="all"?fitZoom(size.w,size.h):focusZoom(box,size.w,size.h);
  const W=worldMap.width*zoom,H=worldMap.height*zoom;
  useLayoutEffect(()=>{const el=viewport.current;if(!el)return;const read=()=>setSize({w:el.clientWidth,h:el.clientHeight});read();if(typeof ResizeObserver==="undefined")return;const o=new ResizeObserver(read);o.observe(el);return()=>o.disconnect();},[]);
  useLayoutEffect(()=>{const el=viewport.current;if(!el)return;const c=mode.kind==="all"?{x:worldMap.width/2,y:worldMap.height/2}:center,s=cameraScroll(c,zoom,size.w,size.h);
@@ -18,16 +18,13 @@ export function ArchipelagoMap({route,visible,current,label,onSelect,opening}:{r
  useEffect(()=>()=>{last.current=null;},[]);
  useEffect(()=>{setMode({kind:"focus"});},[current?.id]);
  const L=(pt:string,en_:string)=>en?en_:pt,ids=new Set(visible.map(p=>p.id));
- const manual=(dir:1|-1)=>setMode({kind:"manual",zoom:zoomStep(zoom,dir,size.w,size.h)});
  const pt=current?worldPoint(current):null;
  return <div className="world-map">
  <div className="world-zoom" role="group" aria-label={L("Zoom do mapa","Map zoom")}>
-  <button type="button" onClick={()=>manual(1)} aria-label={L("Aproximar","Zoom in")}>+</button>
-  <button type="button" onClick={()=>manual(-1)} aria-label={L("Afastar","Zoom out")}>−</button>
   <button type="button" className={mode.kind==="focus"?"on":""} onClick={()=>setMode({kind:"focus"})}>{L("Fase atual","Current stage")}</button>
   <button type="button" className={mode.kind==="all"?"on":""} onClick={()=>setMode({kind:"all"})}>{L("Ver tudo","See all")}</button>
  </div>
- <div className="world-viewport" ref={viewport} tabIndex={0} role="region" aria-label={L("Mapa navegável do Arquipélago das Primeiras Palavras","Scrollable map of the Archipelago of First Words")}>
+ <div className="world-viewport" ref={viewport} role="region" aria-label={L("Mapa navegável do Arquipélago das Primeiras Palavras","Scrollable map of the Archipelago of First Words")}>
  <div className={"world-stage"+(loaded?" loaded":"")} style={{width:W,height:H}}>
   <img className="world-art" src={worldMap.src} width={worldMap.width} height={worldMap.height} alt="" decoding="async" onLoad={()=>setLoaded(true)} draggable={false}/>
   <svg className="world-layer" viewBox={`0 0 ${worldMap.width} ${worldMap.height}`} width={W} height={H} aria-hidden="true">

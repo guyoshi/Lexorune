@@ -1,4 +1,6 @@
 # Changelog
+## Correções de arte — mapa-múndi e tela inicial (06/12/2026)
+- Atlas: Portal do Amanhã agora sobre o portal da imagem (nordeste) e Observatório das Ideias sobre o observatório (noroeste); rotas redesenhadas. Tela inicial e login usam a arte nova do Mundo 1 no lugar da ilha isométrica antiga. Mapa do Mundo 1 sem rolagem e sem botões +/−.
 ## Mundo 1 com mapa ilustrado — Arquipélago das Primeiras Palavras (06/12/2026, em verificação)
 - Imagem WebP (177 KB) como cenário; fases, rótulos, caminhos, destaque de seleção, seta e névoa de progresso são camadas de interface (sem texto na arte, serve a EN/ES). Câmera com zoom na fase atual e vizinhas, botões +/−, Fase atual e Ver tudo; animações leves (nuvens, brilho do farol, ondas do barco) paradas com movimento reduzido. Teste em tests/world-map.test.mjs.
 ## Lexoland — atlas geral (06/12/2026, em verificação)
