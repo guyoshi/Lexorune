@@ -45,36 +45,42 @@ export function alternativesReady(rows:ReviewRow[],item:Item){return rows.some(r
 
 // Generalised lesson review: schedule is separate from authoritative phase approval.
 export type LessonMinutes=5|15|30;
-export type LessonModality="writing"|"recognition"|"listening";
+export type LessonModality="writing"|"recognition"|"listening"|"speaking";
 export type LessonReviewKey={item_id:string;modality:LessonModality};
-export type LessonEvent=LessonReviewKey&{id:string;result:"correct"|"incorrect";created_at:string};
+export type LessonEvent=LessonReviewKey&{id:string;result:"correct"|"incorrect";created_at:string;elapsed_ms?:number|null};
 export type LessonMemory=ReturnType<typeof schedule>&{errors:number};
 export const lessonKey=(x:LessonReviewKey)=>x.item_id+":"+x.modality;
 export const lessonBudget=(minutes:LessonMinutes)=>minutes===5?{seconds:60,cap:3}:minutes===15?{seconds:240,cap:8}:{seconds:480,cap:12};
-const cost:Record<LessonModality,number>={writing:30,recognition:15,listening:30};
-export function lessonMemory(events:readonly LessonEvent[],now:Date){
+export const baseReviewCost:Record<LessonModality,number>={writing:30,recognition:15,listening:30,speaking:40};
+export type LegacySeed=LessonReviewKey&LessonMemory;
+export function legacySeed(row:ReviewRow):LegacySeed|null{if(row.modality==="listening")return null;try{restoreCard(row.card);if(!Number.isFinite(Date.parse(row.reviewed_at))||!Number.isFinite(Date.parse(row.due_at)))return null;return {...row,item_id:row.item_id==="goodbye"?"bye":row.item_id,modality:row.modality==="reading"?"recognition":"writing",errors:restoreCard(row.card).lapses};}catch{return null;}}
+export function calibratedReviewCost(events:readonly LessonEvent[]):Record<LessonModality,number>{const costs={...baseReviewCost};for(const k of Object.keys(costs) as LessonModality[]){const times=events.filter(e=>e.modality===k&&typeof e.elapsed_ms==="number"&&e.elapsed_ms>=1000&&e.elapsed_ms<=120000).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)).slice(0,30).map(e=>e.elapsed_ms!/1000).sort((a,b)=>a-b);if(times.length>=5)costs[k]=Math.max(8,Math.min(90,Math.ceil(times[Math.ceil(times.length*.75)-1]+3)));}return costs;}
+export function lessonMemory(events:readonly LessonEvent[],now:Date,seeds:readonly LegacySeed[]=[]){
  const map=new Map<string,LessonMemory>(),seen=new Set<string>();
+ for(const seed of seeds){if(Date.parse(seed.reviewed_at)<=now.getTime())map.set(lessonKey(seed),seed);}
  for(const e of [...events].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)||a.id.localeCompare(b.id))){
   const time=Date.parse(e.created_at);
   if(seen.has(e.id)||!Number.isFinite(time)||time>now.getTime())continue;
-  seen.add(e.id);const k=lessonKey(e),old=map.get(k);
+  seen.add(e.id);const k=lessonKey(e),old=map.get(k);if(old&&time<Date.parse(old.reviewed_at))continue;
   map.set(k,{...schedule(old,e.result,new Date(time)),errors:(old?.errors??0)+(e.result==="incorrect"?1:0)});
  }
  return map;
 }
-export function planLessonReview(known:readonly string[],events:readonly LessonEvent[],now:Date,minutes:LessonMinutes):LessonReviewKey[]{
- const ids=[...new Set(known)],m=lessonMemory(events,now),budget=lessonBudget(minutes);
- const all:LessonReviewKey[]=ids.flatMap(item_id=>(ids.length>1?["writing","recognition","listening"] as const:["writing"] as const).map(modality=>({item_id,modality})));
- const due=all.filter(x=>!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
+export function planLessonReview(known:readonly string[],events:readonly LessonEvent[],now:Date,minutes:LessonMinutes,seeds:readonly LegacySeed[]=[],oral=false,only?:string):LessonReviewKey[]{
+ const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=lessonBudget(minutes),cost=calibratedReviewCost(events);
+ const modalities:LessonModality[]=ids.length>1?["writing","recognition","listening"]:["writing"];if(oral)modalities.push("speaking");
+ const all:LessonReviewKey[]=ids.filter(id=>!only||id===only).flatMap(item_id=>modalities.map(modality=>({item_id,modality})));
+ const due=all.filter(x=>!!only||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
  const priority=(x:LessonReviewKey)=>{const r=m.get(lessonKey(x));return !r?0:r.last_result==="incorrect"?3:1;};
- const ranked=(a:LessonReviewKey,b:LessonReviewKey)=>priority(b)-priority(a)||(m.get(lessonKey(b))?.errors??0)-(m.get(lessonKey(a))?.errors??0)||(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)||lessonKey(a).localeCompare(lessonKey(b));
+ const modalityOrder:LessonModality[]=["writing","speaking","listening","recognition"];
+ const ranked=(a:LessonReviewKey,b:LessonReviewKey)=>priority(b)-priority(a)||(m.get(lessonKey(b))?.errors??0)-(m.get(lessonKey(a))?.errors??0)||(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)||modalityOrder.indexOf(a.modality)-modalityOrder.indexOf(b.modality)||lessonKey(a).localeCompare(lessonKey(b));
  due.sort(ranked);
  // If no card is due, one early warm-up is enough. Never force clearing a backlog.
  if(!due.length)return all.sort((a,b)=>(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)).slice(0,1);
  const result:LessonReviewKey[]=[],used=new Set<string>();let seconds=0;
  for(const x of due){
   if(result.length>=budget.cap)break;
-  if(used.has(x.item_id)||seconds+cost[x.modality]>budget.seconds)continue;
+  if((!only&&used.has(x.item_id))||seconds+cost[x.modality]>budget.seconds)continue;
   result.push(x);used.add(x.item_id);seconds+=cost[x.modality];
  }
  return result;
