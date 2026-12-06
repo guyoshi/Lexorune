@@ -1,0 +1,517 @@
+{
+  "version": "2026-12-06.2",
+  "status": "planning-level family crosswalk; not exhaustive descriptor/linguistic inventory, not evidence of mastery",
+  "sources": [
+    {
+      "title": "CEFR Companion Volume (2020), Conselho da Europa",
+      "url": "https://www.coe.int/en/web/education/-/common-european-framework-of-reference-for-languages-learning-teaching-assessment-14"
+    },
+    {
+      "title": "CEFR: consulta de descritores",
+      "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search"
+    },
+    {
+      "title": "British Council/EAQUALS, Core Inventory for General English",
+      "url": "https://www.teachingenglish.org.uk/publications/case-studies-insights-and-research/british-council-eaquals-core-inventory-general"
+    },
+    {
+      "title": "British Council, gramática A1–A2",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2"
+    },
+    {
+      "title": "British Council, gramática B1–B2",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2"
+    },
+    {
+      "title": "Instituto Cervantes, PCIC: índice dos inventários",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/indice.htm"
+    },
+    {
+      "title": "Cambridge English, horas guiadas (referência inglesa já adotada ADR-0011)",
+      "url": "https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours"
+    }
+  ],
+  "families": [
+    {
+      "topic": "Comunicação Pre-A1: necessidades, cortesia, reparo",
+      "en": [
+        "island.greet",
+        "island.courtesy",
+        "island.name",
+        "island.repair",
+        "island.need",
+        "island.help"
+      ],
+      "es": [
+        "island.greet",
+        "island.courtesy",
+        "island.name",
+        "island.repair",
+        "island.need",
+        "island.help"
+      ],
+      "review": "village.profile, desert.emergency, crossroads.requests"
+    },
+    {
+      "topic": "Interação básica e identificação",
+      "en": [
+        "village.identity",
+        "village.people",
+        "village.description",
+        "village.objects"
+      ],
+      "es": [
+        "village.identity",
+        "village.people",
+        "village.description",
+        "village.agreement"
+      ],
+      "review": "forest.schedule, desert.a1check"
+    },
+    {
+      "topic": "Números, soletração, datas e instruções",
+      "en": [
+        "village.alphabet",
+        "forest.time",
+        "desert.directions"
+      ],
+      "es": [
+        "village.alphabet",
+        "forest.time",
+        "desert.spelling"
+      ],
+      "review": "city.receipt, future.arrangements, kingdom.instructions"
+    },
+    {
+      "topic": "Transações, necessidades, serviços e viagens",
+      "en": [
+        "city.menu",
+        "city.quantity",
+        "desert.reservation"
+      ],
+      "es": [
+        "city.menu",
+        "city.clitics",
+        "desert.reservation"
+      ],
+      "review": "kingdom.change, crossroads.resolve"
+    },
+    {
+      "topic": "Pronomes, perguntas, negação, determinantes",
+      "en": [
+        "village.identity",
+        "village.questions",
+        "village.objects",
+        "city.articles"
+      ],
+      "es": [
+        "village.identity",
+        "village.presentforms",
+        "village.agreement",
+        "city.genderquantity"
+      ],
+      "review": "kingdom.messages, observatory.register"
+    },
+    {
+      "topic": "Presente, rotina e frequência",
+      "en": [
+        "forest.routine",
+        "forest.thirdperson",
+        "forest.frequency"
+      ],
+      "es": [
+        "forest.routine",
+        "forest.thirdperson",
+        "forest.reflexive"
+      ],
+      "review": "mountains.background, ruins.habits"
+    },
+    {
+      "topic": "Localização e existência",
+      "en": [
+        "village.home",
+        "city.places",
+        "desert.directions"
+      ],
+      "es": [
+        "village.home",
+        "city.places",
+        "desert.directions"
+      ],
+      "review": "desert.a1check, kingdom.instructions"
+    },
+    {
+      "topic": "Aspecto em progresso",
+      "en": [
+        "forest.now",
+        "mountains.background"
+      ],
+      "es": [
+        "forest.now",
+        "mountains.background"
+      ],
+      "review": "ruins.timeline, workshop.planning"
+    },
+    {
+      "topic": "Passado e narrativas",
+      "en": [
+        "mountains.pastbe",
+        "mountains.pastregular",
+        "mountains.pastirregular",
+        "mountains.background"
+      ],
+      "es": [
+        "mountains.pastbe",
+        "mountains.pastregular",
+        "mountains.pastirregular",
+        "mountains.preterites"
+      ],
+      "review": "ruins.timeline, ruins.narration"
+    },
+    {
+      "topic": "Experiências, duração e anterioridade",
+      "en": [
+        "mountains.experience",
+        "kingdom.presentperfect",
+        "ruins.experience",
+        "ruins.timecontrast"
+      ],
+      "es": [
+        "mountains.experience",
+        "mountains.preterites",
+        "ruins.experience",
+        "ruins.pastcontrast"
+      ],
+      "review": "observatory.summary"
+    },
+    {
+      "topic": "Futuro, intenção, previsão e compromissos",
+      "en": [
+        "future.intentions",
+        "future.arrangements",
+        "future.predictions"
+      ],
+      "es": [
+        "future.intentions",
+        "future.arrangements",
+        "future.predictions"
+      ],
+      "review": "workshop.planning"
+    },
+    {
+      "topic": "Comparação, intensidade, preferência",
+      "en": [
+        "ocean.compare",
+        "ocean.superlative",
+        "ocean.preferences"
+      ],
+      "es": [
+        "ocean.compare",
+        "ocean.superlative",
+        "ocean.gustar"
+      ],
+      "review": "debate.positions, observatory.data"
+    },
+    {
+      "topic": "Quantificação e artigos",
+      "en": [
+        "city.quantity",
+        "city.articles",
+        "city.quantitycontrast"
+      ],
+      "es": [
+        "city.quantity",
+        "city.genderquantity"
+      ],
+      "review": "observatory.data, observatory.register"
+    },
+    {
+      "topic": "Padrões verbais, preposições, finalidade",
+      "en": [
+        "future.purpose",
+        "ocean.verbpatterns"
+      ],
+      "es": [
+        "kingdom.prepositions",
+        "harbour.connectors"
+      ],
+      "review": "workshop.complexrules"
+    },
+    {
+      "topic": "Modais, obrigação e conselho",
+      "en": [
+        "desert.rules",
+        "kingdom.advice",
+        "crossroads.advice"
+      ],
+      "es": [
+        "desert.rules",
+        "kingdom.advice",
+        "crossroads.advice"
+      ],
+      "review": "workshop.deduction, workshop.hypothetical"
+    },
+    {
+      "topic": "Condições, hipóteses e arrependimento",
+      "en": [
+        "future.conditions",
+        "crossroads.hypothesis",
+        "workshop.hypothetical"
+      ],
+      "es": [
+        "future.conditions",
+        "crossroads.hypothesis",
+        "workshop.hypothetical"
+      ],
+      "review": "debate.argument, observatory.presentation"
+    },
+    {
+      "topic": "Interrogativas indiretas, turnos e reparo",
+      "en": [
+        "crossroads.requests",
+        "harbour.questionsnatural"
+      ],
+      "es": [
+        "crossroads.requests",
+        "ocean.conversation"
+      ],
+      "review": "debate.conversation"
+    },
+    {
+      "topic": "Pronomes de objeto, clíticos, se",
+      "en": [
+        "forest.likes",
+        "village.objects",
+        "crossroads.instructions"
+      ],
+      "es": [
+        "city.clitics",
+        "kingdom.pronouns",
+        "crossroads.se"
+      ],
+      "review": "workshop.process, observatory.complexity"
+    },
+    {
+      "topic": "Passiva e impessoal",
+      "en": [
+        "crossroads.process",
+        "workshop.process"
+      ],
+      "es": [
+        "crossroads.process",
+        "workshop.process"
+      ],
+      "review": "harbour.media, observatory.sources"
+    },
+    {
+      "topic": "Relativas e subordinação",
+      "en": [
+        "ocean.media",
+        "ruins.relative",
+        "workshop.complexrules"
+      ],
+      "es": [
+        "ocean.media",
+        "ruins.relative",
+        "workshop.complexrules"
+      ],
+      "review": "observatory.complexity"
+    },
+    {
+      "topic": "Discurso indireto e atribuição",
+      "en": [
+        "crossroads.instructions",
+        "ruins.reported"
+      ],
+      "es": [
+        "crossroads.instructions",
+        "ruins.reported"
+      ],
+      "review": "observatory.summary"
+    },
+    {
+      "topic": "Subjuntivo e modo / recursos equivalentes em inglês",
+      "en": [
+        "crossroads.advice",
+        "workshop.hypothetical"
+      ],
+      "es": [
+        "crossroads.subjunctive",
+        "harbour.subordinate",
+        "workshop.subjunctivepast",
+        "debate.mode"
+      ],
+      "review": "observatory.complexity"
+    },
+    {
+      "topic": "Vocabulário amplo, colocação, formação e compensação",
+      "en": [
+        "crossroads.phrasals",
+        "harbour.collocations",
+        "debate.lexicalprecision"
+      ],
+      "es": [
+        "harbour.connectors",
+        "debate.language",
+        "observatory.complexity"
+      ],
+      "review": "observatory.register"
+    },
+    {
+      "topic": "Escrita funcional, formulários, correspondência e online",
+      "en": [
+        "village.profile",
+        "kingdom.messages",
+        "harbour.register",
+        "harbour.digital"
+      ],
+      "es": [
+        "village.profile",
+        "kingdom.messages",
+        "harbour.register",
+        "harbour.digital"
+      ],
+      "review": "debate.register, observatory.essay"
+    },
+    {
+      "topic": "Leitura de avisos, narrativas, notícias e textos complexos",
+      "en": [
+        "forest.schedule",
+        "mountains.story",
+        "harbour.media",
+        "observatory.sources"
+      ],
+      "es": [
+        "forest.schedule",
+        "mountains.story",
+        "harbour.media",
+        "observatory.sources"
+      ],
+      "review": "observatory.b2check"
+    },
+    {
+      "topic": "Escuta de anúncios, conversa, relato e exposição",
+      "en": [
+        "desert.transport",
+        "mountains.story",
+        "harbour.agreement",
+        "observatory.presentation"
+      ],
+      "es": [
+        "desert.transport",
+        "mountains.story",
+        "harbour.agreement",
+        "observatory.presentation"
+      ],
+      "review": "observatory.b2check"
+    },
+    {
+      "topic": "Fala sustentada, interação, entrevista e debate",
+      "en": [
+        "ocean.conversation",
+        "harbour.workstudy",
+        "debate.conversation"
+      ],
+      "es": [
+        "ocean.conversation",
+        "harbour.workstudy",
+        "debate.conversation"
+      ],
+      "review": "observatory.b2check"
+    },
+    {
+      "topic": "Mediação de informação e colaboração",
+      "en": [
+        "forest.schedule",
+        "crossroads.instructions",
+        "harbour.digital",
+        "observatory.summary"
+      ],
+      "es": [
+        "forest.schedule",
+        "crossroads.instructions",
+        "harbour.digital",
+        "observatory.summary"
+      ],
+      "review": "debate.debatecheck, observatory.b2check"
+    },
+    {
+      "topic": "Argumentação, coesão, registro e precisão",
+      "en": [
+        "harbour.opinions",
+        "debate.argument",
+        "debate.register",
+        "observatory.essay"
+      ],
+      "es": [
+        "harbour.opinions",
+        "debate.argument",
+        "debate.register",
+        "observatory.essay"
+      ],
+      "review": "observatory.b2check"
+    },
+    {
+      "topic": "Inferência, estratégias de leitura e compensação",
+      "en": [
+        "ruins.stories",
+        "debate.viewpoint",
+        "observatory.sources"
+      ],
+      "es": [
+        "ruins.stories",
+        "debate.viewpoint",
+        "observatory.sources"
+      ],
+      "review": "observatory.b2check"
+    },
+    {
+      "topic": "Fonologia, inteligibilidade e variedades",
+      "en": [
+        "village.alphabet",
+        "forest.pronunciation",
+        "desert.connected",
+        "mountains.ed",
+        "observatory.presentation"
+      ],
+      "es": [
+        "village.alphabet",
+        "desert.spelling",
+        "mountains.preterites",
+        "observatory.orthography",
+        "observatory.presentation"
+      ],
+      "review": "trilha fonológica em cada mundo; testar percepção e produção separadamente"
+    },
+    {
+      "topic": "Ortografia, revisão e comunicação formal",
+      "en": [
+        "village.profile",
+        "desert.connected",
+        "observatory.register"
+      ],
+      "es": [
+        "village.profile",
+        "desert.spelling",
+        "observatory.orthography"
+      ],
+      "review": "observatory.b2check"
+    },
+    {
+      "topic": "Cultura e competência pluricultural",
+      "en": [
+        "city.receipt",
+        "ocean.media",
+        "ruins.narration",
+        "debate.debatecheck"
+      ],
+      "es": [
+        "city.receipt",
+        "ocean.media",
+        "ruins.narration",
+        "debate.debatecheck"
+      ],
+      "review": "interações de registro e mediação em todos níveis"
+    }
+  ]
+}

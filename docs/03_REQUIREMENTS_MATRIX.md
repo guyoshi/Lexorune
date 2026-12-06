@@ -113,3 +113,5 @@ CI final 47585012730: 73/73, build e npm audit --omit=dev zero vulnerabilidades 
 
 | AUDIO-001 | Biblioteca fixa Fish Audio, catálogo por locale, orçamento, admin e reprodução cacheada | código/CI, SQL e Edge deploy verificados; chave/vozes/aprovação e teste real pendentes | piloto |
 | UX-016 | Prática concluída leva ao desafio; fase aprovada retorna ao mapa | código e CI verificados; navegador pendente | piloto |
+
+| PED-029 | Distribuição de fases A0–B2 EN/ES e auditoria por famílias | 134/136 fases propostas; autoria, validação granular e humana pendentes | 15 |

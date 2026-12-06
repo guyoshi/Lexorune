@@ -7,3 +7,5 @@ O novo produto não é uma extensão obrigatória do antigo servidor local. A br
 
 
 **Para continuar em nova conversa:** leia [Plano de retomada e critérios de parada](07_RESUME_PLAN.md) e o handoff atual. O plano detalha as próximas unidades sem reiniciar as anteriores.
+
+**Currículo A0–B2:** [Plano mestre e currículos completos de planejamento EN/ES](pedagogy/MASTER_CURRICULUM.md). Consultar antes de autorar novos mundos.
