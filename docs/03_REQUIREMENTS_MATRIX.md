@@ -121,4 +121,4 @@ CI final 47585012730: 73/73, build e npm audit --omit=dev zero vulnerabilidades 
 
 | PED-030 (atualização) | Adaptação de prática e feedback três estados | piloto por diagnóstico implementado nas dez fases ordinárias, feedback em 12; SQL/CI verificados; browser, dificuldade granular, revisão específica e oralidade pendentes | 10/15/16 |
 
-| PED-REVIEW-SESSION | Revisão inicial adaptativa por expressão/modalidade, orçamento 5/15/30, fechamento com evidência | incremento em branch; SQL/CI/deploy/E2E e integração Mochila pendentes | 10.5 |
+| PED-REVIEW-SESSION | Revisão inicial adaptativa por expressão/modalidade, orçamento 5/15/30, fechamento com evidência | incremento em branch; CI e SQL sintético aprovados; deploy/E2E e integração Mochila pendentes | 10.5 |
