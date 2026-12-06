@@ -1,4 +1,9 @@
 # Changelog
+## Lexoland — atlas geral (06/12/2026, em verificação)
+- Arte WebP original em estilo adesivo pastel, continente e arquipélago inicial; 15 pontos semânticos, trilhas terrestres e rotas marítimas, medalhões com estado de seleção persistente.
+- Câmera no mundo atual, exploração por rolagem/toque, zoom, visão geral e retorno; estados futuros continuam em preparação. Nenhuma liberação ou mudança no banco.
+- Teste estrutural e de câmera adicionado. Build/CI, navegador autenticado e publicação ainda por confirmar.
+
 ## Feedback sonoro — ADR-0015
 - Efeitos sonoros sintetizados (Web Audio, sem arquivos): toque, seleção, navegação, acerto, acerto com nota, erro suave e conclusão. Ligados à preferência Sons e efeitos já existente. Teste novo: tests/sfx.test.mjs.
 ## Identidade visual — ADR-0015

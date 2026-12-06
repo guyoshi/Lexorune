@@ -9,6 +9,7 @@ import {ArchipelagoMap} from "./ArchipelagoMap";
 import {chartFocus,nextChartFocus,revealedChart,isOpen,chartBeforeApproval} from "./lib/archipelago";
 import {supabase} from "./lib/supabase";
 import {firstJourney} from "./lib/journey-map";
+import {WorldAtlas} from "./WorldAtlas";
 import {parseRoute} from "./lib/locale-route";
 import type {RoutePhase} from "./lib/locale-route";
 import {earlyPhases} from "./lib/early-island";
@@ -64,21 +65,17 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
   openTimer.current=setTimeout(()=>{openTimer.current=null;onStudy(id);},360);
  }
  const canStart=!!current&&earlyPhases.some(p=>p.id===current.id)&&["available","approved"].includes(current.state);
- const worlds=firstJourney.map((w,i)=>({ ...w,x:[48,25,72,48,20,73,48,23,75,48,23,75,48,24,72][i],y:5+i*6.4}));
- const world=worlds.find(w=>w.id===selectedWorld)??worlds[0];
+ const world=firstJourney.find(w=>w.id===selectedWorld)??firstJourney[0];
  const phaseLabel=current?.state==="approved"?"Aplicação escrita aprovada":current?.state==="available"?"Disponível":current?.state==="locked"?"Bloqueada":"Em preparação";
 
  return <div className="map-screen"><Nav current="map" onHome={onHome} onMap={()=>{}} onBag={onBag} onSettings={onSettings}/><div className="dashboard-body">
- <div className="map-heading"><div><span className="eyebrow">{scope==="local"?t("Prólogo")+" · A0":t("Jornada da Independência")+" · A0–B2"}</span><h2 id="heading">{t(scope==="local"?"Arquipélago das Primeiras Palavras":"Mapa dos mundos")}</h2></div><TargetDisplay code={adventure.target_locale}/></div>
+ <div className="map-heading"><div><span className="eyebrow">{scope==="local"?t("Prólogo")+" · A0":t("Jornada da Independência")+" · A0–B2"}</span><h2 id="heading">{scope==="local"?t("Arquipélago das Primeiras Palavras"):"Lexoland"}</h2></div><TargetDisplay code={adventure.target_locale}/></div>
  {scope==="world"?<>
- <div className="world-atlas" aria-label={t("Mapa dos mundos")}>
- <svg viewBox="0 0 400 900" preserveAspectRatio="none" aria-hidden="true" className="atlas-art"><rect width="400" height="900" fill="#86bac8"/><path d="M75 0Q20 78 52 153T46 300 88 448 41 610 75 755L42 900H355Q384 795 350 700T367 520 335 370 372 215 344 0Z" fill="#b3cc9d" stroke="#e9ddad" strokeWidth="9"/>{Array.from({length:12},(_,i)=><g key={i} transform={"translate("+((i%2?34:295)+(i%3)*8)+" "+(30+i*74)+")"}><path d="M0 29L15 0 31 29Z M19 29L35 6 50 29Z" fill={i%3===0?"#879aaa":"#729b77"}/><path d="M8 16L15 0 23 16Z" fill="#ecf1dc"/></g>)}<polyline points={worlds.map(w=>w.x*4+","+(w.y*9)).join(" ")} fill="none" stroke="#eee0b6" strokeWidth="19" strokeLinejoin="round" strokeLinecap="round"/><polyline points={worlds.map(w=>w.x*4+","+(w.y*9)).join(" ")} fill="none" stroke="#827861" strokeWidth="3" strokeDasharray="3 9" strokeLinejoin="round"/></svg>
- {worlds.map((w,i)=><button type="button" className={"atlas-node "+(w.id==="island"?"open":"future")+(selectedWorld===w.id?" selected":"")} key={w.id} style={{left:w.x+"%",top:w.y+"%"}} aria-pressed={selectedWorld===w.id} aria-label={t(w.title)+" · "+w.chapter.toUpperCase()+" · "+t(w.id==="island"?"Mundo atual":"Em preparação")} onClick={()=>setSelectedWorld(w.id)}><span className="atlas-circle"><RuneIcon name={w.id==="island"?"map":"lock"}/></span><span className="atlas-label">{i+1} · {t(w.title)}</span></button>)}
- </div>
+ <WorldAtlas selected={selectedWorld} onSelect={setSelectedWorld}/>
  <div className="phase-detail" aria-live="polite"><span className="eyebrow">{world.chapter.toUpperCase()} · {t(world.id==="island"?"Mundo atual":"Em preparação")}</span><h3>{t(world.title)}</h3>{world.id==="island"&&<button className="icon-action" onClick={()=>setScope("local")}><RuneIcon name="map"/>{t("Entrar no mapa")}</button>}</div>
  <p className="hint">{t("A jornada avançada será disponibilizada futuramente.")}</p>
  </>:<>
- <button className="secondary icon-action atlas-back" onClick={()=>setScope("world")}><RuneIcon name="map"/>{t("Mapa dos mundos")}</button>
+ <button className="secondary icon-action atlas-back" onClick={()=>setScope("world")}><RuneIcon name="map"/>Lexoland</button>
  <ArchipelagoMap route={visualRoute} visible={visible} current={current} variant={adventure.target_locale} label={p=>t(label(p))} onSelect={choose} opening={opening}/>
  <div className="phase-detail" aria-live="polite">{route.length>0&&route.every(p=>p.state==="approved")&&<p className="notice">{t("Ilha: aplicação escrita inicial concluída. Continue revisando.")}</p>}{current&&<><span className="eyebrow">{current.order}/{route.length} · {t(phaseLabel)}</span><h3>{t(label(current))}</h3></>}
  {remote?.failed?<button className="secondary" onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button>:!remote?<p role="status">{t("Aguarde…")}</p>:!remote.pack?<button className="icon-action" onClick={onPrepare}><RuneIcon name="book"/>{t("Preparar personalização")}</button>:canStart&&current?<button className="icon-action" disabled={opening||travelling} onClick={()=>enter(current.id)}><RuneIcon name="play"/>{t("Continuar aventura")}</button>:<p className="hint">{t("Em preparação")}</p>}
