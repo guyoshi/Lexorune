@@ -20,7 +20,7 @@ Versão de planejamento 2026-12-06.2. Escopo: 15 mundos existentes, 46 macrocomp
 
 | Mundo | Capítulo | EN | ES |
 |---|---|---:|---:|
-| Ilha das Primeiras Palavras | Pre-A1 | 12 | 12 |
+| Arquipélago das Primeiras Palavras | Pre-A1 | 12 | 12 |
 | Vila das Conexões | A1 | 9 | 10 |
 | Floresta da Rotina | A1 | 9 | 9 |
 | Cidade das Possibilidades | A1 | 9 | 9 |

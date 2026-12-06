@@ -7,7 +7,7 @@ export const worldRegistry=[
   {
     "id": "island",
     "chapter": "pre-a1",
-    "title": "Ilha das Primeiras Palavras"
+    "title": "Arquipélago das Primeiras Palavras"
   },
   {
     "id": "village",

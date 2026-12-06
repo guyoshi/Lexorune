@@ -129,7 +129,7 @@ export const english:Record<string,string>={
   "O primeiro mundo está sendo preparado.": "The first world is being prepared.",
   "Continuar aventura": "Continue adventure",
   "Nova aventura": "New adventure",
-  "Ilha das Primeiras Palavras": "Island of First Words",
+  "Arquipélago das Primeiras Palavras": "Archipelago of First Words",
   "Fase 1 · Cumprimentos": "Stage 1 · Greetings",
   "Carregando prática…": "Loading practice…",
   "Não conseguimos carregar a prática.": "We couldn't load your practice.",
