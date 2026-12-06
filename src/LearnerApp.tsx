@@ -10,6 +10,7 @@ import {resolveAccountLocale} from "./lib/locale";
 import {countryCode} from "./lib/countries";
 import {Review} from "./Review";
 import {Mission} from "./Mission";
+import {setSfxEnabled} from "./lib/sfx";
 import {TeachingPack} from "./TeachingPack";
 import {IslandStudy} from "./IslandStudy";
 import {ExchangePreferences} from "./ExchangePreferences";
@@ -75,6 +76,7 @@ function AdventureWizard({userId,profile,existing,initial,onSave,onCancel}:{user
 export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{userId:string;onLogout:()=>Promise<void>;requestedLocale:UiLocale|null;onLocaleApplied:()=>void}){
  const {locale,setLocale,t}=useUi();
  const [profile,setProfile]=useState<Profile|null>(null),[adventures,setAdventures]=useState<Adventure[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[view,setView]=useState<'home'|'profile'|'new'|'edit'|'settings'|'practice'|'conversation'|'personalise'|'worldpack'|'study'|'review'|'map'|'integration'|'memory'|'daily'|'commands'|'audioadmin'>(()=>new URLSearchParams(window.location.search).has('drive_return')?'integration':'home'),[retry,setRetry]=useState(0),[saving,setSaving]=useState(false),[password,setPassword]=useState(''),[notice,setNotice]=useState('');
+ useEffect(()=>{setSfxEnabled(profile?profile.sound_enabled:true);},[profile?.sound_enabled]);
  useEffect(()=>{const u=new URL(window.location.href);if(u.searchParams.has("drive_return")){u.searchParams.delete("drive_return");window.history.replaceState(window.history.state,"",u.href);}},[]);
  const [studyPhase,setStudyPhase]=useState("island.greet"),[studyMinutes,setStudyMinutes]=useState<5|15|30|null>(null);
  const [mapMemory,setMapMemory]=useState<{key:string;id:string;advance?:boolean}|null>(null);

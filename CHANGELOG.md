@@ -1,4 +1,6 @@
 # Changelog
+## Feedback sonoro — ADR-0015
+- Efeitos sonoros sintetizados (Web Audio, sem arquivos): toque, seleção, navegação, acerto, acerto com nota, erro suave e conclusão. Ligados à preferência Sons e efeitos já existente. Teste novo: tests/sfx.test.mjs.
 ## Identidade visual — ADR-0015
 - Direção Adesivo pastel aplicada: tokens claro/escuro, Fredoka/Nunito, botões e painéis com contorno e sombra dura, novo ícone e manifest. Arte das ilhas ainda no estilo anterior.
 ## Planejamento — ADR-0008
