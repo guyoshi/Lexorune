@@ -20,10 +20,9 @@ export function ArchipelagoArt({visible,width,variant}:{visible:ReadonlySet<stri
  <defs><linearGradient id={water} x2=".2" y2="1"><stop stopColor="#b0e1df"/><stop offset="1" stopColor="#559fb9"/></linearGradient><linearGradient id={grass} x2=".2" y2="1"><stop stopColor="#c5df96"/><stop offset="1" stopColor="#73b58a"/></linearGradient><linearGradient id={sand} x2="0" y2="1"><stop stopColor="#fff0c1"/><stop offset="1" stopColor="#dfbd87"/></linearGradient></defs>
  <rect width={width} height="400" fill={`url(#${water})`}/>
  <g fill="none" stroke="#e5fbef" strokeWidth="2.5" strokeLinecap="round" opacity=".7">{Array.from({length:Math.ceil(width/125)*3},(_,i)=>{const x=(i*127+32)%width,y=35+(i*83)%344;return <path key={i} d={`M${x} ${y}q14-5 28 0m-21 7h12`}/>;})}</g>
- {terrains.filter(t=>t.ids.some(id=>visible.has(id))).map((t,i)=><g key={t.kind} className="archipelago-terrain" transform={`translate(${t.x} ${t.y})`}>
+ {terrains.filter(t=>t.ids.some(id=>visible.has(id))).map(t=><g key={t.kind} className="archipelago-terrain" transform={`translate(${t.x} ${t.y})`}>
   <ellipse cy={15} rx={t.rx+12} ry={t.ry+10} fill="#e0f6e1" opacity=".7"/>
-  <path d="M-1 -1" fill="none"/>
-  <path transform={`scale(${t.rx/100} ${t.ry/64})`} d="M-100 0Q-96-31-65-43Q-28-63 7-58Q44-64 71-38Q108-22 98 9Q90 42 52 57Q15 70-25 57Q-67 58-92 32Z" fill="#92775e" translate="0 8"/>
+  <path transform={`translate(0 8) scale(${t.rx/100} ${t.ry/64})`} d="M-100 0Q-96-31-65-43Q-28-63 7-58Q44-64 71-38Q108-22 98 9Q90 42 52 57Q15 70-25 57Q-67 58-92 32Z" fill="#92775e"/>
   <path transform={`scale(${t.rx/100} ${t.ry/64}) translate(0 -7)`} d="M-100 0Q-96-31-65-43Q-28-63 7-58Q44-64 71-38Q108-22 98 9Q90 42 52 57Q15 70-25 57Q-67 58-92 32Z" fill={`url(#${sand})`} stroke="#e5ca99" strokeWidth="2"/>
   <path transform={`scale(${t.rx/115} ${t.ry/78}) translate(0 -9)`} d="M-100 0Q-96-31-65-43Q-28-63 7-58Q44-64 71-38Q108-22 98 9Q90 42 52 57Q15 70-25 57Q-67 58-92 32Z" fill={`url(#${grass})`}/>
   {t.kind==="village"&&<><House x={-70} y={-51} roof={roof}/><House x={-10} y={-73} roof={roof}/><Tree x={120} y={-35}/><Tree x={-140} y={-15}/><path d="M-120 47Q-25 22 105-21" fill="none" stroke="#fae9bb" strokeWidth="15" strokeLinecap="round"/></>}

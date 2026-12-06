@@ -27,7 +27,7 @@ export function nextChartFocus(route:readonly RoutePhase[],from:string){
  return eligible.find(p=>p.groups.some(g=>g.includes(from)))??eligible[0]??source;
 }
 export function chartWidth(phases:readonly RoutePhase[]){return Math.max(520,...phases.map(p=>chartPoint(p).x+220));}
-export function cameraOffset(x:number,viewport:number,width:number){return Math.max(0,Math.min(Math.max(0,width-viewport),x-viewport*.34));}
+export function cameraOffset(x:number,viewport:number,width:number){return Math.max(0,Math.min(Math.max(0,width-viewport),x-viewport*(viewport<480?.12:.34)));}
 // Suppress only redundant mandatory ancestor links in the drawing; never change authorisation.
 export function chartEdges(route:readonly RoutePhase[],visible:readonly RoutePhase[]){
  const map=new Map(route.map(p=>[p.id,p])),ids=new Set(visible.map(p=>p.id));
@@ -41,4 +41,11 @@ export function chartEdges(route:readonly RoutePhase[],visible:readonly RoutePha
   }
  }
  return edges;
+}
+
+// Reconstruct only a visual snapshot before a newly approved stage. The server route remains authoritative.
+export function chartBeforeApproval(route:readonly RoutePhase[],id:string):RoutePhase[]{
+ if(!route.some(p=>p.id===id&&p.state==="approved"))return [...route];
+ const previous=new Set(route.filter(p=>p.state==="approved"&&p.id!==id).map(p=>p.id));
+ return route.map(p=>p.id===id?{...p,state:"available"}:p.state==="available"&&p.groups.some(g=>!g.some(pre=>previous.has(pre)))?{...p,state:"locked"}:p);
 }

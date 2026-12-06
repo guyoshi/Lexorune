@@ -6,7 +6,7 @@ import {IslandArt} from "./WorldArt";
 import {RuneCompanion} from "./RuneCompanion";
 import {useEffect,useRef,useState} from "react";
 import {ArchipelagoMap} from "./ArchipelagoMap";
-import {chartFocus,nextChartFocus,revealedChart,isOpen} from "./lib/archipelago";
+import {chartFocus,nextChartFocus,revealedChart,isOpen,chartBeforeApproval} from "./lib/archipelago";
 import {supabase} from "./lib/supabase";
 import {firstJourney} from "./lib/journey-map";
 import {parseRoute} from "./lib/locale-route";
@@ -37,9 +37,9 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  const {t}=useUi();
  const [scope,setScope]=useState<"local"|"world">("local");
  const [selectedWorld,setSelectedWorld]=useState<string>("island");
- const [focus,setFocus]=useState<string>(initialFocus??""),[opening,setOpening]=useState(false);
- const openTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
- useEffect(()=>()=>{if(openTimer.current!==null)clearTimeout(openTimer.current);},[]);
+ const [focus,setFocus]=useState<string>(initialFocus??""),[opening,setOpening]=useState(false),[travelling,setTravelling]=useState(false),[revealAfter,setRevealAfter]=useState(false);
+ const openTimer=useRef<ReturnType<typeof setTimeout>|null>(null),moveTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ useEffect(()=>()=>{if(openTimer.current!==null)clearTimeout(openTimer.current);if(moveTimer.current!==null)clearTimeout(moveTimer.current);},[]);
  const [remote,setRemote]=useState<{key:string;route:RoutePhase[];pack:boolean;failed:boolean}|null>(null);
  const [retry,setRetry]=useState(0);
  const key=adventure.id+":"+adventure.target_locale;
@@ -48,12 +48,18 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  },[key,retry]);
  const route=remote?.key===key?remote.route:[];
  const label=(p:RoutePhase)=>phaseRegistry.find(x=>x.id===p.id)?.title??p.id;
- const current=chartFocus(route,focus),visible=revealedChart(route);
- function choose(id:string){if(opening)return;setFocus(id);onFocus?.(id);}
+ const visualRoute=advanceFrom&&!revealAfter?chartBeforeApproval(route,advanceFrom):route;
+ const current=chartFocus(route,focus),visible=revealedChart(visualRoute);
+ function choose(id:string){if(opening)return;if(moveTimer.current!==null)clearTimeout(moveTimer.current);setFocus(id);onFocus?.(id);
+  if(id!==current?.id&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){setTravelling(true);moveTimer.current=setTimeout(()=>{moveTimer.current=null;setTravelling(false);},620);}else setTravelling(false);
+ }
  useEffect(()=>{if(!remote||remote.failed||!advanceFrom)return;const next=nextChartFocus(remote.route,advanceFrom);if(!next)return;
-  const timer=setTimeout(()=>{setFocus(next.id);onFocus?.(next.id);},window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:180);return()=>clearTimeout(timer);
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reveal=setTimeout(()=>setRevealAfter(true),reduced?0:220);
+  const move=setTimeout(()=>choose(next.id),reduced?0:520);
+  return()=>{clearTimeout(reveal);clearTimeout(move);};
  },[remote,advanceFrom]);
- function enter(id:string){if(openTimer.current!==null||opening)return;setOpening(true);onFocus?.(id);
+ function enter(id:string){if(openTimer.current!==null||opening||travelling)return;setOpening(true);onFocus?.(id);
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){onStudy(id);return;}
   openTimer.current=setTimeout(()=>{openTimer.current=null;onStudy(id);},360);
  }
@@ -73,9 +79,9 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  <p className="hint">{t("A jornada avançada será disponibilizada futuramente.")}</p>
  </>:<>
  <button className="secondary icon-action atlas-back" onClick={()=>setScope("world")}><RuneIcon name="map"/>{t("Mapa dos mundos")}</button>
- <ArchipelagoMap route={route} visible={visible} current={current} variant={adventure.target_locale} label={p=>t(label(p))} onSelect={choose} opening={opening}/>
+ <ArchipelagoMap route={visualRoute} visible={visible} current={current} variant={adventure.target_locale} label={p=>t(label(p))} onSelect={choose} opening={opening}/>
  <div className="phase-detail" aria-live="polite">{route.length>0&&route.every(p=>p.state==="approved")&&<p className="notice">{t("Ilha: aplicação escrita inicial concluída. Continue revisando.")}</p>}{current&&<><span className="eyebrow">{current.order}/{route.length} · {t(phaseLabel)}</span><h3>{t(label(current))}</h3></>}
- {remote?.failed?<button className="secondary" onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button>:!remote?<p role="status">{t("Aguarde…")}</p>:!remote.pack?<button className="icon-action" onClick={onPrepare}><RuneIcon name="book"/>{t("Preparar personalização")}</button>:canStart&&current?<button className="icon-action" disabled={opening} onClick={()=>enter(current.id)}><RuneIcon name="play"/>{t("Continuar aventura")}</button>:<p className="hint">{t("Em preparação")}</p>}
+ {remote?.failed?<button className="secondary" onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button>:!remote?<p role="status">{t("Aguarde…")}</p>:!remote.pack?<button className="icon-action" onClick={onPrepare}><RuneIcon name="book"/>{t("Preparar personalização")}</button>:canStart&&current?<button className="icon-action" disabled={opening||travelling} onClick={()=>enter(current.id)}><RuneIcon name="play"/>{t("Continuar aventura")}</button>:<p className="hint">{t("Em preparação")}</p>}
  {visible.some(p=>!isOpen(p)&&p.id!==current?.id)&&<p className="hint"><RuneIcon name="lock"/> {t("Próxima descoberta")}</p>}
  {visible.some(p=>p.id!==current?.id)&&<details><summary>{t("Caminho descoberto")}</summary>{visible.filter(p=>p.id!==current?.id).map(p=><button key={p.id} className="secondary" disabled={!isOpen(p)||opening} onClick={()=>choose(p.id)}>{p.order}. {isOpen(p)?t(label(p)):t("Próxima descoberta")} <RuneIcon name={p.state==="approved"?"check":p.state==="available"?"play":"lock"}/></button>)}</details>}
  {progress!==null&&progress>0&&<button className="text-button" onClick={onContinue}>{t("Retomar prática anterior")}</button>}

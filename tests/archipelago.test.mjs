@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";
-import {chartPoint,chartWidth,chartFocus,nextChartFocus,revealedChart,chartEdges,cameraOffset} from "../src/lib/archipelago.ts";
+import {chartPoint,chartWidth,chartFocus,nextChartFocus,revealedChart,chartEdges,cameraOffset,chartBeforeApproval} from "../src/lib/archipelago.ts";
 const data=JSON.parse(readFileSync(new URL("../curriculum/v1/island-locale-routes.json",import.meta.url),"utf8"));
 function route(locale,approved=[]){return data.routes[locale].map(p=>({id:p.phase_id,order:p.display_order,groups:p.requirement_groups,state:approved.includes(p.phase_id)?"approved":p.requirement_groups.every(g=>g.some(id=>approved.includes(id)))?"available":"locked"}));}
 for(const locale of Object.keys(data.routes))test(locale+" stable positions, frontier, forks and revisiting",()=>{
@@ -24,3 +24,5 @@ test("all six feedback pairs meet WCAG AA minimum; child text inherits card colo
  for(const k of ["correct","incorrect","note"]){const fg=[...css.matchAll(new RegExp("--feedback-"+k+"-fg:#([0-9a-f]{6})","g"))],bg=[...css.matchAll(new RegExp("--feedback-"+k+"-bg:#([0-9a-f]{6})","g"))];assert.equal(fg.length,3);for(let i=0;i<fg.length;i++){const a=luminance(fg[i][1]),b=luminance(bg[i][1]);assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,k+" "+i);}}
  assert.match(css,/\.adaptive-feedback :is\(p,small,span,strong,li,\.hint\)\{color:inherit;opacity:1\}/);
 });
+
+test("new approval reveals the two locked fork nodes before they open without changing real access",()=>{const r=route("en-GB",["island.greet","island.courtesy"]),before=chartBeforeApproval(r,"island.courtesy");assert.equal(before.find(p=>p.id==="island.name").state,"locked");assert.equal(before.find(p=>p.id==="island.identify").state,"locked");assert.equal(r.find(p=>p.id==="island.name").state,"available");assert.equal(r.find(p=>p.id==="island.identify").state,"available");assert.ok(!revealedChart(before).some(p=>p.id==="island.repair"));assert.ok(revealedChart(r).some(p=>p.id==="island.repair"));});
