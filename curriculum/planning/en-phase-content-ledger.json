@@ -732,7 +732,8 @@
             "village.s1"
           ],
           "worldCheckpoint": false,
-          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+          "authoringFocus": "Ensinar nomes de todas as letras e soletração, sem exigir todas numa sessão."
         },
         {
           "id": "village.people",
@@ -1383,7 +1384,8 @@
             "forest.s2"
           ],
           "worldCheckpoint": false,
-          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+          "authoringFocus": "Ensinar composição de cardinais (0–1000), horas e datas; não listar cada número como unidade lexical."
         },
         {
           "id": "forest.frequency",
@@ -1911,7 +1913,8 @@
             "city.s2"
           ],
           "worldCheckpoint": false,
-          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+          "authoringFocus": "Contato inicial com comparações úteis (cheaper, bigger, smaller) antes da sistematização A2."
         },
         {
           "id": "city.requests",
@@ -2593,7 +2596,8 @@
             "desert.s3"
           ],
           "worldCheckpoint": false,
-          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+          "authoringFocus": "Contato inicial com was/were e fórmulas muito frequentes de passado em mensagem de viagem; sistematização A2."
         },
         {
           "id": "desert.emergency",
@@ -6574,7 +6578,8 @@
             "workshop.s2"
           ],
           "worldCheckpoint": false,
-          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+          "authoringFocus": "Contrastar future continuous/perfect e, como extensão receptiva, future perfect continuous em contexto de projeto."
         },
         {
           "id": "workshop.hypothetical",
@@ -7725,7 +7730,8 @@
             "observatory.s3"
           ],
           "worldCheckpoint": false,
-          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+          "authoringFocus": "Contrastar past perfect simple/continuous em sequência de eventos; extensão receptiva e produção graduada."
         },
         {
           "id": "observatory.b2check",

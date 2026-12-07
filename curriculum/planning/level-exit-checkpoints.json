@@ -1,0 +1,221 @@
+{
+  "version": "2026-12-07.1",
+  "status": "planning-only; no proficiency certification",
+  "rubric": {
+    "dimensions": [
+      "task fulfilment",
+      "comprehension",
+      "range and accuracy",
+      "coherence",
+      "intelligibility",
+      "independence and repair",
+      "register and mediation"
+    ],
+    "evidence": [
+      "not_assessed",
+      "developing",
+      "initial_evidence",
+      "retained",
+      "needs_review"
+    ],
+    "rules": [
+      "Separate modalities; no compensation by game points.",
+      "Two parallel unseen tasks per modality at level exit; one delayed follow-up, suggested 7 and 30 days.",
+      "No mandatory new vocabulary in checkpoint; use previously taught or inferable incidental vocabulary only.",
+      "Real audio for listening; independent oral sample for speaking; transcription is not pronunciation evidence.",
+      "Human calibration required; no fixed CEFR pass threshold yet."
+    ]
+  },
+  "levels": [
+    {
+      "level": "Pre-A1",
+      "goal": "Identificar informações concretas, reagir a fórmulas e pedir ajuda com apoio.",
+      "tasks": {
+        "listening": "Reconhecer cumprimentos e instruções muito curtas de vozes diferentes.",
+        "reading": "Interpretar placa, mapa ou bilhete simples.",
+        "speaking": "Apresentar-se, agradecer e pedir ajuda com apoio.",
+        "writing": "Preencher nome fictício e escrever pedido simples.",
+        "interaction": "Trocar cumprimentos e responder a pergunta simples, com repetição quando necessária.",
+        "mediation": "Transmitir número, nome fictício ou indicação concreta."
+      },
+      "languages": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "worlds": [
+            "island"
+          ],
+          "checkpoint_phase": "island.boss"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "worlds": [
+            "island"
+          ],
+          "checkpoint_phase": "island.boss"
+        }
+      }
+    },
+    {
+      "level": "A1",
+      "goal": "Realizar interações simples e previsíveis.",
+      "tasks": {
+        "listening": "Extrair hora, preço e destino de fala clara.",
+        "reading": "Ler aviso, menu, horário e mensagem curta.",
+        "speaking": "Descrever pessoa, rotina e necessidade em frases simples.",
+        "writing": "Preencher ficha e escrever mensagem de encontro.",
+        "interaction": "Comprar algo, pedir direções e reparar mal-entendido.",
+        "mediation": "Transmitir instrução ou informação de um aviso."
+      },
+      "languages": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "worlds": [
+            "village",
+            "forest",
+            "city",
+            "desert"
+          ],
+          "checkpoint_phase": "desert.a1check"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "worlds": [
+            "village",
+            "forest",
+            "city",
+            "desert"
+          ],
+          "checkpoint_phase": "desert.a1check"
+        }
+      }
+    },
+    {
+      "level": "A2",
+      "goal": "Lidar com tarefas rotineiras e descrever experiências e planos.",
+      "tasks": {
+        "listening": "Extrair ideia e detalhes de diálogo cotidiano e anúncio.",
+        "reading": "Ler instruções, correspondência e relato curto.",
+        "speaking": "Descrever experiência passada e plano, conectando ideias.",
+        "writing": "Escrever relato e pedido de serviço simples.",
+        "interaction": "Negociar convite, devolução ou mudança de planos.",
+        "mediation": "Passar recado e explicar opções a outro personagem."
+      },
+      "languages": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "worlds": [
+            "mountains",
+            "future",
+            "ocean",
+            "kingdom"
+          ],
+          "checkpoint_phase": "kingdom.a2check"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "worlds": [
+            "mountains",
+            "future",
+            "ocean",
+            "kingdom"
+          ],
+          "checkpoint_phase": "kingdom.a2check"
+        }
+      }
+    },
+    {
+      "level": "B1",
+      "goal": "Agir com autonomia em situações familiares e imprevistos comuns.",
+      "tasks": {
+        "listening": "Compreender relato conectado, instruções e notícia acessível.",
+        "reading": "Ler texto factual, e-mail e relato de perspectiva.",
+        "speaking": "Narrar imprevisto, explicar causa e justificar solução.",
+        "writing": "Escrever relato conectado e e-mail funcional com razões.",
+        "interaction": "Resolver problema novo, negociar alternativa e pedir esclarecimento.",
+        "mediation": "Resumir instruções ou comparar pontos de vista para outra pessoa."
+      },
+      "languages": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "worlds": [
+            "crossroads",
+            "ruins",
+            "harbour"
+          ],
+          "checkpoint_phase": "harbour.b1check"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "worlds": [
+            "crossroads",
+            "ruins",
+            "harbour"
+          ],
+          "checkpoint_phase": "harbour.b1check"
+        }
+      }
+    },
+    {
+      "level": "B2",
+      "goal": "Interagir de forma sustentada, argumentar e mediar textos e perspectivas.",
+      "tasks": {
+        "listening": "Identificar tese, atitude e detalhes de áudio mais complexo, com diversas vozes.",
+        "reading": "Comparar fontes, argumentos e inferências em textos longos.",
+        "speaking": "Apresentar argumento, desenvolver razões, reformular e responder perguntas espontâneas.",
+        "writing": "Escrever texto estruturado com argumentos, evidências e registro apropriado.",
+        "interaction": "Debater, contra-argumentar, colaborar e negociar sem depender de roteiro.",
+        "mediation": "Sintetizar duas fontes, explicar dados e mediar desacordo."
+      },
+      "languages": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "worlds": [
+            "workshop",
+            "debate",
+            "observatory"
+          ],
+          "checkpoint_phase": "observatory.b2check"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "worlds": [
+            "workshop",
+            "debate",
+            "observatory"
+          ],
+          "checkpoint_phase": "observatory.b2check"
+        }
+      }
+    }
+  ]
+}

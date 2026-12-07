@@ -739,7 +739,8 @@
             "village.s1"
           ],
           "worldCheckpoint": false,
-          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+          "authoringFocus": "Ensinar alfabeto completo, ñ, soletração e correspondências iniciais, sem exigir todas numa sessão."
         },
         {
           "id": "village.people",
@@ -1448,7 +1449,8 @@
             "forest.s2"
           ],
           "worldCheckpoint": false,
-          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+          "authoringFocus": "Ensinar composição de cardinais (0–1000), horas e datas; não listar cada número como unidade lexical."
         },
         {
           "id": "forest.frequency",
@@ -1991,7 +1993,8 @@
             "city.s2"
           ],
           "worldCheckpoint": false,
-          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+          "authoringFocus": "Contato inicial com comparações úteis (más barato, más grande, más pequeño)."
         },
         {
           "id": "city.requests",
@@ -2692,7 +2695,8 @@
             "desert.s3"
           ],
           "worldCheckpoint": false,
-          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+          "authoringFocus": "Contato inicial com fórmulas muito frequentes de passado em mensagem de viagem; sistematização A2."
         },
         {
           "id": "desert.emergency",
@@ -4967,7 +4971,8 @@
             "crossroads.s2"
           ],
           "worldCheckpoint": false,
-          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+          "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+          "authoringFocus": "Ensinar localmente as formas necessárias do imperfeito do subjuntivo antes de exigir hipóteses; sistematizar no percurso posterior. Não exigir conteúdo ainda não visto."
         },
         {
           "id": "crossroads.requests",
