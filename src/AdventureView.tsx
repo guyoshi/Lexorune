@@ -1,6 +1,7 @@
 import type {Adventure,Profile} from "./lib/onboarding";
 import {TargetDisplay} from "./TargetDisplay";
 import {useUi} from "./lib/i18n";
+import {phasePlace} from "./lib/phase-scenes";
 import {IslandArt} from "./WorldArt";
 import {RuneCompanion} from "./RuneCompanion";
 import {useEffect,useRef,useState} from "react";
@@ -33,7 +34,7 @@ export function AdventureHome({profile,adventure,progress,total,progressError,on
  <div className="dashboard-aside"><section><RuneCompanion><p>{t("A primeira ilha espera por você.")}</p></RuneCompanion></section></div></div></div><Nav current="home" onHome={()=>{}} onMap={onMap} onBag={onBag} onSettings={onSettings}/></div>;
 }
 export function AdventureMap({adventure,progress,total,progressError,onContinue,onPrepare,onStudy,onHome,onBag,onSettings,initialFocus,advanceFrom,onFocus,startScope,onScopeStarted}:Shared&{onHome:()=>void;onPrepare:()=>void;onStudy:(id:string)=>void;initialFocus?:string;advanceFrom?:string;onFocus?:(id:string)=>void;startScope?:"local"|"world";onScopeStarted?:()=>void}){
- const {t}=useUi();
+ const {t,locale}=useUi();
  const [scope,setScope]=useState<"local"|"world">(startScope??"local");
  useEffect(()=>{onScopeStarted?.();},[]);
  const [selectedWorld,setSelectedWorld]=useState<string>("island");
@@ -48,6 +49,7 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  },[key,retry]);
  const route=remote?.key===key?remote.route:[];
  const label=(p:RoutePhase)=>phaseRegistry.find(x=>x.id===p.id)?.title??p.id;
+ const place=(p:RoutePhase)=>phasePlace(p.id,locale)??t(label(p));
  const visualRoute=advanceFrom&&!revealAfter?chartBeforeApproval(route,advanceFrom):route;
  const current=chartFocus(route,focus),visible=revealedChart(visualRoute);
  function choose(id:string){if(opening)return;if(moveTimer.current!==null)clearTimeout(moveTimer.current);setFocus(id);onFocus?.(id);
@@ -73,11 +75,11 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  <WorldAtlas selected={selectedWorld} onSelect={setSelectedWorld} info={<><span className="eyebrow">{world.chapter.toUpperCase()} · {t(world.id==="island"?"Mundo atual":"Em preparação")}</span><h3>{t(world.title)}</h3></>}/>
  {world.id==="island"&&<button className="icon-action enter-map" onClick={()=>setScope("local")}><RuneIcon name="map"/>{t("Entrar no mapa")}</button>}
  </>:<>
- <ArchipelagoMap route={visualRoute} visible={visible} current={current} variant={adventure.target_locale} label={p=>t(label(p))} onSelect={choose} opening={opening} onWorld={()=>setScope("world")}/>
- <div className="phase-detail" aria-live="polite">{route.length>0&&route.every(p=>p.state==="approved")&&<p className="notice">{t("Ilha: aplicação escrita inicial concluída. Continue revisando.")}</p>}{current&&<><span className="eyebrow">{current.order}/{route.length} · {t(phaseLabel)}</span><h3>{t(label(current))}{current.state==="approved"&&<span className="title-check" role="img" aria-label={t("Aprovada")}><RuneIcon name="check"/></span>}</h3></>}
+ <ArchipelagoMap route={visualRoute} visible={visible} current={current} variant={adventure.target_locale} label={p=>place(p)+" · "+t(label(p))} onSelect={choose} opening={opening} onWorld={()=>setScope("world")}/>
+ <div className="phase-detail" aria-live="polite">{route.length>0&&route.every(p=>p.state==="approved")&&<p className="notice">{t("Ilha: aplicação escrita inicial concluída. Continue revisando.")}</p>}{current&&<><span className="eyebrow">{current.order}/{route.length} · {t(phaseLabel)}</span><h3>{place(current)}{current.state==="approved"&&<span className="title-check" role="img" aria-label={t("Aprovada")}><RuneIcon name="check"/></span>}</h3>{phasePlace(current.id,locale)&&<p className="hint">{t(label(current))}</p>}</>}
  {remote?.failed?<button className="secondary" onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button>:!remote?<p role="status">{t("Aguarde…")}</p>:!remote.pack?<button className="icon-action" onClick={onPrepare}><RuneIcon name="book"/>{t("Preparar personalização")}</button>:canStart&&current?<button className="icon-action" disabled={opening||travelling} onClick={()=>enter(current.id)}><RuneIcon name={current.state==="approved"?"repeat":"play"}/>{t(current.state==="approved"?"Rever aventura":"Continuar aventura")}</button>:<p className="hint">{t("Em preparação")}</p>}
  {visible.some(p=>!isOpen(p)&&p.id!==current?.id)&&<p className="hint"><RuneIcon name="lock"/> {t("Próxima descoberta")}</p>}
- {visible.some(p=>p.id!==current?.id)&&<details><summary>{t("Caminho descoberto")}</summary>{visible.filter(p=>p.id!==current?.id).map(p=><button key={p.id} className="secondary" disabled={!isOpen(p)||opening} onClick={()=>choose(p.id)}>{p.order}. {isOpen(p)?t(label(p)):t("Próxima descoberta")} <RuneIcon name={p.state==="approved"?"check":p.state==="available"?"play":"lock"}/></button>)}</details>}
+ {visible.some(p=>p.id!==current?.id)&&<details><summary>{t("Caminho descoberto")}</summary>{visible.filter(p=>p.id!==current?.id).map(p=><button key={p.id} className="secondary" disabled={!isOpen(p)||opening} onClick={()=>choose(p.id)}>{p.order}. {isOpen(p)?place(p):t("Próxima descoberta")} <RuneIcon name={p.state==="approved"?"check":p.state==="available"?"play":"lock"}/></button>)}</details>}
  {progress!==null&&progress>0&&<button className="text-button" onClick={onContinue}>{t("Retomar prática anterior")}</button>}
  </div>
  </>}</div></div>;
