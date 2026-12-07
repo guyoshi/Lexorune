@@ -49,7 +49,7 @@ function Wizard({step,total,title,lexo,lexoKey,face,children,canNext,busy,lastLa
  return <div className="wizard"><div className="progress-label"><span>{t("Passo")} {step+1} {t("de")} {total}</span><progress max={total} value={step+1}/></div>{lexo&&<RuneCompanion key={lexoKey} face={face} say={lexo} type={{key:lexoKey,speed:30}}/>}<h2 id="heading">{title}</h2><div className="step-body">{children}</div>{notice&&<p role="alert" className="notice">{notice}</p>}<button className="wizard-next" disabled={!canNext||busy} onClick={onNext}>{busy?t("Salvando…"):step===total-1?lastLabel:t("Continuar")}</button>{step>0&&<button className="secondary" disabled={busy} onClick={onBack}>{t("Voltar")}</button>}</div>;
 }
 function ProfileWizard({initial,onSave,onCancel}:{initial:Profile;onSave:(p:Profile)=>Promise<void>;onCancel?:()=>void}){
- const {t,setLocale}=useUi();
+ const {t,setLocale,locale}=useUi();
  const key='lexorune:profile-draft:'+initial.user_id;
  const [draft,setDraft]=useState(()=>upgradeProfileDraft(readDraft<ProfileDraft>(key,{profile:initial,step:0}),initial));
  const p={...initial,...draft.profile,user_id:initial.user_id,interface_locale:normaliseUi(draft.profile.interface_locale??initial.interface_locale)};
@@ -71,7 +71,7 @@ function ProfileWizard({initial,onSave,onCancel}:{initial:Profile;onSave:(p:Prof
  </Wizard>{onCancel&&<button className="secondary" disabled={busy} onClick={()=>{clearDraft(key);setLocale(initial.interface_locale);onCancel();}}>{t("Cancelar")}</button>}</>;
 }
 function AdventureWizard({userId,profile,existing,initial,onSave,onCancel}:{userId:string;profile:Profile;existing:Adventure[];initial?:Adventure;onSave:(a:AdventureInput)=>Promise<void>;onCancel?:()=>void}){
- const {t}=useUi();
+ const {t,locale}=useUi();
  const key='lexorune:adventure-draft-v2:'+userId+':'+(initial?.id??'new');
  const [draft,setDraft]=useState(()=>readDraft(key,{input:initial??defaultAdventure(),step:0}));
  const order=initial?[0,1,3,4]:[0,1,2,3,4]; // ao editar, o nível informado não muda
