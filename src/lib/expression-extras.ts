@@ -29,3 +29,9 @@ export function eligibleExtras(route:readonly {id:string;state:string}[],pack:bo
 export function extraKey(a:{id:string;target_locale:string}){return "lexorune:extras:v1:"+a.id+":"+a.target_locale;}
 export function readExtraVisits(a:{id:string;target_locale:string}):string[]{try{const v:unknown=JSON.parse(localStorage.getItem(extraKey(a))??"[]");return Array.isArray(v)?extraStages.map(s=>s.id).filter(id=>v.includes(id)):[];}catch{return [];}}
 export function markExtraVisited(a:{id:string;target_locale:string},id:string){if(!extraStages.some(s=>s.id===id))return false;try{localStorage.setItem(extraKey(a),JSON.stringify([...new Set([...readExtraVisits(a),id])]));return true;}catch{return false;}}
+
+// Revelation is distinct from completion. Previously visited encounters remain discovered.
+export function extraRevealKey(a:{id:string;target_locale:string}){return extraKey(a)+":revealed";}
+export function revealedExtraIds(revealed:unknown,visited:readonly string[]=[]):string[]{const ids=new Set([...(Array.isArray(revealed)?revealed:[]),...visited]);return extraStages.map(s=>s.id).filter(id=>ids.has(id));}
+export function readExtraReveals(a:{id:string;target_locale:string}):string[]{let value:unknown=[];try{value=JSON.parse(localStorage.getItem(extraRevealKey(a))??"[]");}catch{}return revealedExtraIds(value,readExtraVisits(a));}
+export function markExtraRevealed(a:{id:string;target_locale:string},id:string){if(!extraStages.some(s=>s.id===id))return false;try{localStorage.setItem(extraRevealKey(a),JSON.stringify(revealedExtraIds([...readExtraReveals(a),id])));return true;}catch{return false;}}
