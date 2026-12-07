@@ -118,3 +118,6 @@ Verificação deste incremento: GitHub Actions 47641720533, npm test/build/audit
 ## Lexoland — atlas geral (06/12/2026)
 
 Arte WebP original de 368 KB no projeto; mapa geral continental com arquipélago inicial fora da costa, 15 âncoras de mundo A0–B2, rotas visuais por trilha/ponte e barco, medalhões de seleção persistente, navegação por rolagem, zoom, visão geral e câmera no mundo atual. Somente o arquipélago inicial continua jogável. Outros pontos são inspeção de conteúdo em preparação; sem alteração no Supabase, currículo ou progresso. Teste local do atlas 3/3 e teste de missão/rotas 11/11; build/CI/browser e deploy não confirmados nesta etapa. Ver `game/LEXOLAND_ATLAS.md`.
+
+
+07/12/2026 — Nomes narrativos das 12 fases do Arquipélago das Primeiras Palavras, PT-BR/EN-GB, registrados em `src/lib/phase-scenes.ts` e `docs/game/ISLAND_STAGE_NAMES.md`. Praça das Boas-vindas preservada. Mapa exibe lugar e objetivo; tela inicial da aula usa o mesmo catálogo. Cadeados continuam ocultando nomes futuros. Sem alteração de IDs, ordem, currículo, pré-requisitos, autorização, artes existentes ou dados. Testes de cobertura/uniqueness para quatro variantes e integração de rótulos; CI e publicação a conferir.

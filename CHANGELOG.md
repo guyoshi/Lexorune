@@ -248,3 +248,6 @@ Mapa da ilha: idioma à direita do título; botões "Fase atual"/"Ver tudo" subs
 - Depois da abertura o jogador cai direto no mapa, em Lexoland, com o Mundo 1 selecionado (onde a câmera parou). A tela inicial "Continuar" só aparece pelo botão Aventura da barra inferior.
 - Mapa (Lexoland e Arquipélago): ocupa quase toda a tela, sem borda lateral nem título; divisórias apenas em cima (barra superior) e embaixo (separando do painel "1/12 · …" e do nome da fase). "Ver tudo" e "Lexoland" ficam dentro do mapa; nome da fase e botão ficam fora, abaixo.
 - `WorldAtlas`: "Ver tudo" saiu da faixa inferior para um overlay no mapa; a visão geral agora se ajusta à altura real do mapa.
+
+
+07/12/2026 — Nomes narrativos das 12 fases do Arquipélago das Primeiras Palavras, PT-BR/EN-GB, registrados em `src/lib/phase-scenes.ts` e `docs/game/ISLAND_STAGE_NAMES.md`. Praça das Boas-vindas preservada. Mapa exibe lugar e objetivo; tela inicial da aula usa o mesmo catálogo. Cadeados continuam ocultando nomes futuros. Sem alteração de IDs, ordem, currículo, pré-requisitos, autorização, artes existentes ou dados. Testes de cobertura/uniqueness para quatro variantes e integração de rótulos; CI e publicação a conferir.
