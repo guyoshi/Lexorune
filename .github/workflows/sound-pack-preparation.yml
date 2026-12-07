@@ -13,7 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          ffmpeg -version | head -n 1
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | sed -n '1p'
           python3 tools/prepare-sound-packs.py /tmp/lexorune-clips
           python3 - <<'PY'
           import base64, pathlib

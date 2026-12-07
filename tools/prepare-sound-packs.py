@@ -31,3 +31,5 @@ for name,cuts in packs:
   subprocess.run(args,check=True)
   subprocess.run(["ffmpeg","-v","error","-i",str(target),"-f","null","-"],check=True)
   print("CUT "+stem+" "+str(start)+" "+str(end)+" bytes="+str(target.stat().st_size),flush=True)
+
+# Re-run with runner-provided FFmpeg installation if missing.
