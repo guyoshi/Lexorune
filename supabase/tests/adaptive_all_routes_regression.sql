@@ -179,7 +179,7 @@ reset role;
 select 'Session and command comprehension regression passed' verification;
 set local role authenticated;
 do $$
-declare u uuid;ad uuid;loc text;run uuid;phase jsonb;chunk jsonb;phaseid text;v_answer text;v_result text;v_note text;ord integer;n integer;
+declare u uuid;ad uuid;loc text;run uuid;phase jsonb;chunk jsonb;phaseid text;v_answer text;v_result text;v_note text;ord integer;n integer;kind text;
 fixtures jsonb:='[{"phase":"island.greet","chunks":[{"id":"hello","en":"Hello!","es":"¡Hola!"},{"id":"morning","en":"Good morning!","es":"¡Buenos días!"},{"id":"bye","en":"Goodbye!","es":"¡Adiós!"}]},{"phase":"island.courtesy","chunks":[{"id":"thanks","en":"Thank you.","es":"Gracias."},{"id":"please","en":"Please.","es":"Por favor."},{"id":"excuse","en":"Excuse me.","es":"Perdón."},{"id":"sorry","en":"I''m sorry.","es":"Lo siento."}]},{"phase":"island.name","chunks":[{"id":"my-name","en":"My name is Ana.","es":"Me llamo Ana."},{"id":"your-name","en":"What''s your name?","es":"¿Cómo te llamas?"},{"id":"meet","en":"Nice to meet you.","es":"Mucho gusto."},{"id":"and-you","en":"And you?","es":"¿Y tú?"}]},{"phase":"island.repair","chunks":[{"id":"understand","en":"I don''t understand.","es":"No entiendo."},{"id":"repeat","en":"Can you repeat that, please?","es":"¿Puedes repetirlo, por favor?"},{"id":"slowly","en":"More slowly, please.","es":"Más despacio, por favor."},{"id":"meaning","en":"What does that mean?","es":"¿Qué significa eso?"}]},{"phase":"island.state","chunks":[{"id":"how","en":"How are you?","es":"¿Cómo estás?"},{"id":"fine","en":"I''m fine.","es":"Estoy bien."},{"id":"tired","en":"I''m tired.","es":"Estoy cansado."},{"id":"not-well","en":"I''m not well.","es":"No estoy bien."}]},{"phase":"island.identify","chunks":[{"id":"what-this","en":"What''s this?","es":"¿Qué es esto?"},{"id":"water","en":"It''s water.","es":"Es agua."},{"id":"map","en":"It''s a map.","es":"Es un mapa."},{"id":"ticket","en":"It''s a ticket.","es":"Es un billete."}]},{"phase":"island.have","chunks":[{"id":"have-map","en":"I have a map.","es":"Tengo un mapa."},{"id":"have-water","en":"Do you have water?","es":"¿Tienes agua?"},{"id":"yes-have","en":"Yes, I do.","es":"Sí."},{"id":"no-have","en":"No, I don''t.","es":"No."}]},{"phase":"island.need","chunks":[{"id":"need-water","en":"I need water.","es":"Necesito agua."},{"id":"like-water","en":"I''d like water, please.","es":"Quisiera agua, por favor."},{"id":"want-map","en":"I want a map.","es":"Quiero un mapa."},{"id":"need-help-question","en":"Do you need help?","es":"¿Necesitas ayuda?"}]},{"phase":"island.location","chunks":[{"id":"where-station","en":"Where is the station?","es":"¿Dónde está la estación?"},{"id":"here","en":"Here.","es":"Aquí."},{"id":"there","en":"There.","es":"Allí."},{"id":"where-water","en":"Where is the water?","es":"¿Dónde está el agua?"}]},{"phase":"island.help","chunks":[{"id":"can-help","en":"Can you help me?","es":"¿Puedes ayudarme?"},{"id":"need-help","en":"I need help.","es":"Necesito ayuda."},{"id":"lost","en":"I''m lost.","es":"Estoy perdido."},{"id":"help-thanks","en":"Thank you very much.","es":"Muchas gracias."}]}]'::jsonb;
 begin
  for i in 1..4 loop
@@ -189,28 +189,45 @@ begin
  phaseid:=phase->>'phase';n:=jsonb_array_length(phase->'chunks');
  insert into public.island_study_runs(adventure_id,phase_id,mode,activity_policy) values(ad,phaseid,'practice','adaptive-v1') returning id into run;
  ord:=0;
+ if (select total from public.island_study_runs where id=run)<>5*n then raise exception 'missing teaching bank % %',loc,phaseid;end if;
+ begin
+  insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,0,phaseid||'.recall.'||(phase->'chunks'->0->>'id'),phase->'chunks'->0->>left(loc,2));
+  raise exception 'recall before teaching accepted';
+ exception when invalid_parameter_value then null;end;
  for chunk in select value from jsonb_array_elements(phase->'chunks') loop
- v_answer:=chunk->>left(loc,2);
- insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,phaseid||'.recall.'||(chunk->>'id'),v_answer) returning result into v_result;
- if v_result<>'correct' then raise exception 'diagnostic expected correct % % %',loc,phaseid,chunk->>'id';end if;
- ord:=ord+1;
+  insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,phaseid||'.discover.'||(chunk->>'id'),'continue') returning result into v_result;
+  if v_result<>'ungraded' then raise exception 'discovery graded';end if;ord:=ord+1;
+  insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,phaseid||'.repeat.'||(chunk->>'id'),'continue');ord:=ord+1;
  end loop;
- if (select total from public.island_study_runs where id=run)<>2*n then raise exception 'adaptive shortening % %',loc,phaseid;end if;
- for chunk in select value from jsonb_array_elements(phase->'chunks') loop
- insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,phaseid||'.listen.'||(chunk->>'id'),chunk->>'id');
- ord:=ord+1;
+ for kind in select unnest(array['listen','choose','recall']) loop
+  for chunk in select value from jsonb_array_elements(phase->'chunks') loop
+   v_answer:=case when kind='recall' then chunk->>left(loc,2) else chunk->>'id' end;
+   insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,phaseid||'.'||kind||'.'||(chunk->>'id'),v_answer) returning result into v_result;
+   if v_result<>'correct' then raise exception 'expected correct % % %',loc,phaseid,kind;end if;ord:=ord+1;
+  end loop;
  end loop;
- if not exists(select 1 from public.island_study_runs where id=run and cursor=2*n and completed_at is not null) then raise exception 'not completed % %',loc,phaseid;end if;
+ if not exists(select 1 from public.island_study_runs where id=run and cursor=5*n and completed_at is not null) then raise exception 'not completed % %',loc,phaseid;end if;
  end loop;
  -- Semantic and accent distinction checks: no generic edit-distance or accent stripping.
  insert into public.island_study_runs(adventure_id,phase_id,mode,activity_policy) values(ad,'island.have','practice','adaptive-v1') returning id into run;
- insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,0,'island.have.recall.have-map',case when i<=2 then 'I do not have a map' else 'No tengo un mapa' end) returning result,feedback_note into v_result,v_note;
+ ord:=0;
+ foreach phaseid in array array['have-map','have-water','yes-have','no-have'] loop
+  foreach kind in array array['discover','repeat'] loop
+   insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,'island.have.'||kind||'.'||phaseid,'continue');ord:=ord+1;
+  end loop;
+ end loop;
+ foreach kind in array array['listen','choose'] loop
+  foreach phaseid in array array['have-map','have-water','yes-have','no-have'] loop
+   insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,'island.have.'||kind||'.'||phaseid,phaseid);ord:=ord+1;
+  end loop;
+ end loop;
+ insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,16,'island.have.recall.have-map',case when i<=2 then 'I do not have a map' else 'No tengo un mapa' end) returning result,feedback_note into v_result,v_note;
  if v_result<>'incorrect' or v_note is not null then raise exception 'opposite meaning accepted';end if;
- insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,1,'island.have.recall.have-water',case when i<=2 then 'Do you have water?' else '¿Tienes agua?' end);
- insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,2,'island.have.recall.yes-have',case when i<=2 then 'No' else 'si' end) returning result,feedback_note into v_result,v_note;
+ insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,17,'island.have.recall.have-water',case when i<=2 then 'Do you have water?' else '¿Tienes agua?' end);
+ insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,18,'island.have.recall.yes-have',case when i<=2 then 'No' else 'si' end) returning result,feedback_note into v_result,v_note;
  if v_result<>'incorrect' or v_note is not null then raise exception 'meaning-bearing distinction accepted';end if;
  end loop;
 end $$;
 reset role;
-select 'All forty ordinary adaptive routes and meaning safeguards passed' verification;
+select 'All forty teaching-first adaptive routes and meaning safeguards passed' verification;
 rollback;
