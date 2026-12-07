@@ -135,3 +135,6 @@ CI final 47585012730: 73/73, build e npm audit --omit=dev zero vulnerabilidades 
 
 
 07/12/2026 — Nomes narrativos das 12 fases do Arquipélago das Primeiras Palavras, PT-BR/EN-GB, registrados em `src/lib/phase-scenes.ts` e `docs/game/ISLAND_STAGE_NAMES.md`. Praça das Boas-vindas preservada. Mapa exibe lugar e objetivo; tela inicial da aula usa o mesmo catálogo. Cadeados continuam ocultando nomes futuros. Sem alteração de IDs, ordem, currículo, pré-requisitos, autorização, artes existentes ou dados. Testes de cobertura/uniqueness para quatro variantes e integração de rótulos; CI e publicação a conferir.
+
+
+07/12/2026 — Nomes revisados a pedido do criador após inspeção visual da arte vigente do arquipélago e das âncoras em world-map.ts: fases 1–8 na ilha principal, 9–12 em quatro ilhas distintas; duas ilhotas setentrionais sem fase. Praça das Boas-vindas preservada; mapa e tela de aula usam os novos nomes (Torre dos Nomes, Mercado dos Ecos, Pomar dos Sentimentos, Poço dos Achados, Encruzilhada das Provisões, Cais dos Desejos, Ilha das Bússolas, Ilhota da Esperança, Ilha das Histórias, Portal do Guardião). Sem mudar coordenadas, grafo, arte ou progresso. PR #8 mantém quatro falhas de CI preexistentes na base; dois testes novos passaram na primeira revisão. Não declarar publicação.
