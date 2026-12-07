@@ -1,0 +1,32 @@
+import type {JourneyScope} from "./daily-journey";
+import {transactSyncDocument,writeSyncDocument} from "./journey-sync";
+import {readLineState,saveLineState,readImportedLines,saveImportedLines,parseLineState,validImportedLine,selectLine} from "./lexo-lines";
+import type {LexoContext,LexoLine} from "./lexo-lines";
+const scopeOf=(a:JourneyScope)=>a.id+":"+a.target_locale;
+const kindOf=(locale:string)=>"lexo:"+locale;
+function imported(raw:unknown){return Array.isArray(raw)?raw.filter(validImportedLine).slice(0,60):[];}
+export async function synchroniseGreeting(a:JourneyScope,ctx:LexoContext,now:Date,shareInterest:boolean){
+ const scope=scopeOf(a),kind=kindOf(ctx.locale);
+ for(let i=0;i<2;i++){
+  const result=await transactSyncDocument(a,kind,async doc=>{
+   const state=doc?parseLineState(doc.payload.state):readLineState(scope,ctx.locale);
+   const lines=doc?imported(doc.payload.lines):readImportedLines(scope,ctx.locale);
+   const picked=selectLine(ctx,now,scope,state,lines.filter(x=>x.category!=="interest"||shareInterest));
+   if(!doc||JSON.stringify(state)!==JSON.stringify(picked.state)){
+    const rev=await writeSyncDocument(a,kind,doc?.revision??0,{state:picked.state,lines});if(rev===null)return null;
+   }
+   saveLineState(scope,ctx.locale,picked.state);saveImportedLines(scope,ctx.locale,lines);return picked.line;
+  });if(result)return result;
+ }throw Error("conflict");
+}
+export async function pullLexoLines(a:JourneyScope,locale:string){return transactSyncDocument(a,kindOf(locale),async doc=>{const scope=scopeOf(a);if(!doc)return readImportedLines(scope,locale);const lines=imported(doc.payload.lines);saveImportedLines(scope,locale,lines);return lines;});}
+// Read current server version and merge only explicit additions, never replay a stale full list.
+// A deletion replaces the whole list atomically; CAS prevents silent conflicts.
+export async function updateLexoLines(a:JourneyScope,locale:string,add:readonly LexoLine[]|null){
+ return transactSyncDocument(a,kindOf(locale),async doc=>{
+  const scope=scopeOf(a),old=doc?imported(doc.payload.lines):readImportedLines(scope,locale),state=doc?parseLineState(doc.payload.state):readLineState(scope,locale);
+  const lines=add===null?[]:[...new Map([...old,...add].map(x=>[x.id,x])).values()].slice(-60);
+  const rev=await writeSyncDocument(a,kindOf(locale),doc?.revision??0,{state,lines});if(rev===null)throw Error("conflict");
+  saveImportedLines(scope,locale,lines);return lines;
+ });
+}
