@@ -1,3 +1,4 @@
+import {haptic} from "./haptics.ts";
 // Creator-selected game audio. Course pronunciation is independent.
 const file=(name:string)=>"/audio/sfx/"+name+".mp3";
 export const SFX={
@@ -66,9 +67,9 @@ async function perform(name:SfxName,token:number):Promise<boolean>{
 }
 export function playSfx(name:SfxName){if(!enabled||!unlocked||!visible()||ducks.size||!ctx)return false;const now=Date.now();if(now-(last[name]??0)<100)return false;last[name]=now;void perform(name,epoch);return true;}
 function remember(key:string){if(played.has(key))return false;played.add(key);if(played.size>800){const first=played.values().next().value;if(first)played.delete(first);}return true;}
-export function playSfxOnce(name:SfxName,key:string){if(!enabled||!unlocked||!visible()||ducks.size||!remember(name+":"+key))return false;return playSfx(name);}
-export function playSfxSequence(names:readonly SfxName[],key:string){if(!enabled||!unlocked||!visible()||ducks.size||!remember("sequence:"+key))return false;const token=epoch;void(async()=>{for(const n of names){if(token!==epoch||!await perform(n,token))break;}})();return true;}
-export function playFeedback(result:"correct"|"incorrect"|"note",key:string){if(!enabled||!unlocked||!visible()||ducks.size||!remember("feedback:"+key))return false;return playSfx(result==="correct"?(correctCount++%2===0?"correct":"correctAlt"):result);}
+export function playSfxOnce(name:SfxName,key:string){if(["complete","reviewComplete","victory","reward","unlock"].includes(name))haptic("complete",name+":"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember(name+":"+key))return false;return playSfx(name);}
+export function playSfxSequence(names:readonly SfxName[],key:string){if(names.some(n=>["victory","bossVictory","reward","reviewComplete","confetti"].includes(n)))haptic("complete","sequence:"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember("sequence:"+key))return false;const token=epoch;void(async()=>{for(const n of names){if(token!==epoch||!await perform(n,token))break;}})();return true;}
+export function playFeedback(result:"correct"|"incorrect"|"note",key:string){haptic(result,"feedback:"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember("feedback:"+key))return false;return playSfx(result==="correct"?(correctCount++%2===0?"correct":"correctAlt"):result);}
 export function buttonSound(label:string,kind:"normal"|"map"|"back"|"tip"|"nav"|"none"="normal"):SfxName|null{
  if(kind==="none")return null;if(kind==="map")return "select";if(kind==="back")return "back";if(kind==="tip")return "tip";if(kind==="nav")return "tap";
  return /^(voltar|retornar|sair|cancelar|back\b|go back\b|leave\b|cancel\b|sign out\b)/i.test(label.trim())?"back":"tap";

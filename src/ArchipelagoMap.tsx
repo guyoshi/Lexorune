@@ -1,3 +1,4 @@
+import {useMapPinch} from "./lib/use-map-pinch";
 import {useEffect,useId,useLayoutEffect,useRef,useState} from "react";
 import type {RoutePhase} from "./lib/locale-route";
 import {worldMap,worldPoint,visualEdges,focusBox,boxCenter,focusZoom,fitZoom,cameraScroll,isOpen} from "./lib/world-map";
@@ -8,10 +9,11 @@ type Mode={kind:"focus"}|{kind:"all"};
 const reducedMotion=()=>typeof window!=="undefined"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 export function ArchipelagoMap({route,visible,current,label,onSelect,opening,onWorld,due=new Set<string>(),justApproved}:{route:RoutePhase[];visible:RoutePhase[];current?:RoutePhase;variant?:string;label:(p:RoutePhase)=>string;onSelect:(id:string)=>void;opening:boolean;onWorld?:()=>void;due?:ReadonlySet<string>;justApproved?:string}){
  const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null),anim=useRef(0),fogId=useId().replace(/:/g,"");
- const [size,setSize]=useState({w:360,h:420}),[mode,setMode]=useState<Mode>({kind:"focus"}),[loaded,setLoaded]=useState(false);
+ const [size,setSize]=useState({w:360,h:420}),[mode,setMode]=useState<Mode>({kind:"focus"}),[loaded,setLoaded]=useState(false),[pinch,setPinch]=useState(1);
+ useMapPinch(viewport,pinch,setPinch);
  const edges=visualEdges(route,visible),box=focusBox(current,visible,edges),center=boxCenter(box);
  // Zoom de foco constante (não depende da fase): se mudasse junto com a fase, o mapa redimensionava de uma vez e a câmera parecia pular.
- const zoom=mode.kind==="all"?fitZoom(size.w,size.h):focusZoom({x0:0,y0:0,x1:700,y1:520},size.w,size.h);
+ const zoom=(mode.kind==="all"?fitZoom(size.w,size.h):focusZoom({x0:0,y0:0,x1:700,y1:520},size.w,size.h))*pinch;
  const W=worldMap.width*zoom,H=worldMap.height*zoom;
  useLayoutEffect(()=>{const el=viewport.current;if(!el)return;const read=()=>setSize({w:el.clientWidth,h:el.clientHeight});read();if(typeof ResizeObserver==="undefined")return;const o=new ResizeObserver(read);o.observe(el);return()=>o.disconnect();},[]);
  useLayoutEffect(()=>{const el=viewport.current;if(!el)return;const c=mode.kind==="all"?{x:worldMap.width/2,y:worldMap.height/2}:center,s=cameraScroll(c,zoom,size.w,size.h);
@@ -21,7 +23,7 @@ export function ArchipelagoMap({route,visible,current,label,onSelect,opening,onW
   last.current=current?.id??"";return()=>cancelAnimationFrame(anim.current);},
   [current?.id,visible.length,zoom,size.w,size.h,mode.kind]);
  useEffect(()=>()=>{last.current=null;},[]);
- useEffect(()=>{setMode({kind:"focus"});},[current?.id]);
+ useEffect(()=>{setMode({kind:"focus"});setPinch(1);},[current?.id]);
  const L=(pt:string,en_:string)=>en?en_:pt,ids=new Set(visible.map(p=>p.id));
  const pt=current?worldPoint(current):null;
  return <div className="world-map">
@@ -41,7 +43,7 @@ export function ArchipelagoMap({route,visible,current,label,onSelect,opening,onW
    <rect className="world-fog" width={worldMap.width} height={worldMap.height} mask={`url(#${fogId})`}/>
   </svg>
   {visible.map(p=>{const c=worldPoint(p),open=isOpen(p),selected=current?.id===p.id;return <button key={p.id} type="button" className={`archipelago-node world-node ${p.state} ${justApproved===p.id?"just-approved":""} ${selected?"selected":""} ${selected&&opening?"opening":""}`} style={{left:c.x*zoom,top:c.y*zoom}} disabled={!open||opening} aria-pressed={selected} aria-label={open?`${p.order}. ${label(p)} · ${t(p.state==="approved"?"Aplicação escrita aprovada":"Disponível")}${due.has(p.id)?" · "+L("Revisão de 24h","24-hour review"):""}`:`${p.order}. ${t("Próxima descoberta")}`} onClick={()=>onSelect(p.id)}><RuneIcon name={p.state==="approved"?"check":p.state==="available"?"play":"lock"}/><small>{p.order}</small>{due.has(p.id)&&<span className="map-review-mark" title={L("Revisão de 24h","24-hour review")}><RuneIcon name="reviewagain"/></span>}</button>;})}
-  {pt&&<div className={"archipelago-pointer world-pointer "+(opening?"opening":"")} style={{left:pt.x*zoom,top:pt.y*zoom-38}} aria-hidden="true"><svg viewBox="0 0 36 42" width="36" height="42"><path d="M10 2H26V24H34L18 41 2 24H10Z" fill="#FFD166" stroke="#2B2D42" strokeWidth="3" strokeLinejoin="round"/></svg></div>}
+  {pt&&<div className={"archipelago-pointer world-pointer "+(opening?"opening":"")} style={{left:pt.x*zoom,top:pt.y*zoom-38}} aria-hidden="true"><img className="mobile-only map-lexo-marker" src="/mascot/lexo-head-happy.webp" alt="" draggable={false}/><svg viewBox="0 0 36 42" width="36" height="42"><path d="M10 2H26V24H34L18 41 2 24H10Z" fill="#FFD166" stroke="#2B2D42" strokeWidth="3" strokeLinejoin="round"/></svg></div>}
  </div></div>
- <div className="map-actions"><RoundAction icon={mode.kind==="all"?"focus":"expand"} label={mode.kind==="all"?L("Fase atual","Current stage"):L("Ver tudo","See all")} onClick={()=>setMode(x=>x.kind==="all"?{kind:"focus"}:{kind:"all"})}/>{onWorld&&<RoundAction tone="secondary" icon="map" label="Lexoland" onClick={onWorld}/>}</div></div>;
+ <div className="map-actions"><div className="mobile-only map-zoom-controls"><button type="button" aria-label={L("Aproximar","Zoom in")} onClick={()=>setPinch(x=>Math.min(2.4,x*1.25))}><RuneIcon name="plus"/></button><button type="button" aria-label={L("Afastar","Zoom out")} onClick={()=>setPinch(x=>Math.max(.5,x/1.25))}><RuneIcon name="minus"/></button></div><RoundAction icon={mode.kind==="all"?"focus":"expand"} label={mode.kind==="all"?L("Fase atual","Current stage"):L("Ver tudo","See all")} onClick={()=>{setPinch(1);setMode(x=>x.kind==="all"?{kind:"focus"}:{kind:"all"});}}/>{onWorld&&<RoundAction tone="secondary" icon="map" label="Lexoland" onClick={onWorld}/>}</div></div>;
 }

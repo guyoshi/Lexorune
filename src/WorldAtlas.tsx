@@ -1,3 +1,4 @@
+import {useMapPinch} from "./lib/use-map-pinch";
 import {useLayoutEffect,useRef,useState} from "react";
 import type {CSSProperties,ReactNode} from "react";
 import {RoundAction} from "./RoundAction";
@@ -13,10 +14,11 @@ export const glyphs:Record<string,string>={
 };
 export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selected:string;onSelect:(id:string)=>void;currentWorld?:string;info?:ReactNode}){
  const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null);
- const [overview,setOverview]=useState(false),[size,setSize]=useState({width:0,height:0});
+ const [overview,setOverview]=useState(false),[size,setSize]=useState({width:0,height:0}),[pinch,setPinch]=useState(1);
+ useMapPinch(viewport,pinch,setPinch);
  const focusScale=typeof window!=="undefined"&&window.innerWidth<650?.68:1;
  const fit=size.width?Math.min(size.width/lexolandSize.width,(size.height||window.innerHeight*.55)/lexolandSize.height):focusScale;
- const scale=overview?fit:focusScale,nodeScale=overview?Math.min(1,Math.max(.55,fit*3.2)):1;
+ const scale=(overview?fit:focusScale)*pinch,nodeScale=overview?Math.min(1,Math.max(.55,fit*3.2)):1;
  const focused=worldLandmarks[selected]??worldLandmarks[currentWorld];
  useLayoutEffect(()=>{const el=viewport.current;if(!el)return;const update=()=>setSize({width:el.clientWidth,height:el.clientHeight});update();
   if(typeof ResizeObserver==="undefined")return;const observer=new ResizeObserver(update);observer.observe(el);return()=>observer.disconnect();},[]);
@@ -25,7 +27,7 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selec
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   el.scrollTo({left,top,behavior:reduced||last.current===null||overview?"auto":"smooth"});last.current=selected;
  },[selected,scale,size.width,size.height,overview]);
- const toggle=()=>{if(overview){onSelect(currentWorld);setOverview(false);}else setOverview(true);};
+ const toggle=()=>{setPinch(1);if(overview){onSelect(currentWorld);setOverview(false);}else setOverview(true);};
  return <section className="lexoland-atlas" aria-label="Lexoland">
   <div className="atlas-frame">
   <div className={"world-atlas"+(overview?" overview":"")} ref={viewport} tabIndex={0} role="region" aria-label={locale==="en-GB"?"Scrollable map of Lexoland":"Mapa navegável de Lexoland"}>
@@ -43,7 +45,7 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selec
     })}
    </div>
   </div>
-  <div className="map-overlay"><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/></div>
+  <div className="map-overlay"><div className="mobile-only map-zoom-controls"><button type="button" aria-label={en?"Zoom in":"Aproximar"} onClick={()=>setPinch(x=>Math.min(2.4,x*1.25))}><RuneIcon name="plus"/></button><button type="button" aria-label={en?"Zoom out":"Afastar"} onClick={()=>setPinch(x=>Math.max(.5,x/1.25))}><RuneIcon name="minus"/></button></div><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/></div>
   </div>
   {info&&<div className="map-info">{info}</div>}
  </section>;
