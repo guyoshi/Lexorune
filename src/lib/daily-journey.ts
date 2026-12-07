@@ -32,3 +32,6 @@ export function parseReviewDraft(value:unknown):DailyReviewDraft|null{if(!value|
 export function readReviewDraft(a:JourneyScope):DailyReviewDraft|null{const k=reviewKey(a);try{const raw=localStorage.getItem(k);return raw?parseReviewDraft(JSON.parse(raw)):reviewDrafts.get(k)??null;}catch{return reviewDrafts.get(k)??null;}}
 export function saveReviewDraft(a:JourneyScope,draft:DailyReviewDraft){const parsed=parseReviewDraft(draft);if(!parsed)return;const k=reviewKey(a);reviewDrafts.set(k,parsed);try{localStorage.setItem(k,JSON.stringify(parsed));}catch{}}
 export function clearReviewDraft(a:JourneyScope){const k=reviewKey(a);reviewDrafts.delete(k);try{localStorage.removeItem(k);}catch{}}
+
+// Keep completed daily review visible even when the due queue reaches zero. Skipping is not completion.
+export function dailyReviewDisplay(review:DailyState["review"],dueCount:number):"done"|"recommended"|"hidden"{return review==="done"?"done":review==="pending"&&dueCount>0?"recommended":"hidden";}
