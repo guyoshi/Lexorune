@@ -1,20 +1,8 @@
-import test from "node:test";import assert from "node:assert/strict";
-import {SFX,sfxDuration,playSfx,setSfxEnabled,sfxEnabled,installSfx} from "../src/lib/sfx.ts";
-test("todos os sons são curtos, audíveis e bem formados",()=>{
- for(const [name,tones] of Object.entries(SFX)){
-  assert.ok(tones.length>0,name);
-  assert.ok(sfxDuration(name)<=1.2,name+" duração");
-  for(const t of tones){assert.ok(t.f>=200&&t.f<=2000,name+" frequência");assert.ok(t.d>0&&t.t>=0,name+" tempo");}
- }
-});
-test("acerto sobe, erro desce (suave, sem punição)",()=>{
- const f=n=>SFX[n].map(x=>x.f);
- assert.ok(f("correct")[2]>f("correct")[0]);
- assert.ok(f("incorrect")[1]<f("incorrect")[0]);
- assert.ok(Math.max(...SFX.incorrect.map(x=>x.g??1))<=Math.max(...SFX.correct.map(x=>x.g??1)));
-});
-test("preferência desliga os sons e ambiente sem áudio não quebra",()=>{
- setSfxEnabled(false);assert.equal(sfxEnabled(),false);assert.equal(playSfx("correct"),false);
- setSfxEnabled(true);assert.equal(playSfx("correct"),false);
- assert.equal(typeof installSfx(),"function");
-});
+import test from "node:test";import assert from "node:assert/strict";import {existsSync,readFileSync} from "node:fs";
+import {SFX,sceneTracks,CROSSFADE_SECONDS,buttonSound,playSfx,playSfxOnce,playFeedback,setSfxEnabled,sfxEnabled,installSfx,beginSpeechDucking} from "../src/lib/sfx.ts";
+const root=new URL("../",import.meta.url);
+test("all selected audio paths exist, no synthetic sounds, explicit shared choices",()=>{for(const path of [...Object.values(SFX),sceneTracks.world.url,sceneTracks.archipelago.url])assert.ok(existsSync(new URL("public"+path,root)),path);assert.equal(SFX.bossVictory,SFX.welcome);assert.equal(SFX.note,SFX.correctAlt);assert.notEqual(SFX.select,SFX.back);assert.notEqual(SFX.correct,SFX.correctAlt);assert.ok(sceneTracks.archipelago.volume<sceneTracks.world.volume);assert.ok(CROSSFADE_SECONDS>0);});
+test("buttons use the specified sounds without playing the full packs",()=>{assert.equal(buttonSound("Voltar ao mapa"),"back");assert.equal(buttonSound("Back"),"back");assert.equal(buttonSound("Continue"),"tap");assert.equal(buttonSound("Anything","map"),"select");assert.equal(buttonSound("Note","tip"),"tip");assert.equal(buttonSound("Sound","none"),null);});
+test("mute, SSR and speech ducking do not break lessons",()=>{setSfxEnabled(false);assert.equal(sfxEnabled(),false);assert.equal(playSfx("correct"),false);assert.equal(playSfxOnce("victory","test"),false);setSfxEnabled(true);assert.equal(playFeedback("correct","test"),false);const end=beginSpeechDucking();end();assert.equal(typeof installSfx(),"function");});
+test("assets preserve selected source provenance and unused pack cuts",()=>{const m=JSON.parse(readFileSync(new URL("docs/game/SOUND_ASSETS.json",root),"utf8"));assert.equal(m.selected.length,21);for(const x of m.selected){assert.ok(existsSync(new URL(x.file,root)));assert.ok(!existsSync(new URL(x.source,root)));}assert.equal(m.packCuts.length,5);for(const x of m.packCuts)assert.ok(existsSync(new URL(x.file,root)));});
+test("new feedback and celebration use persisted results rather than historical DOM feedback",()=>{const c=readFileSync(new URL("src/IslandStudy.tsx",root),"utf8");assert.match(c,/firstApproval/);assert.match(c,/playSfxSequence\(\[phaseId==="island.boss"\?"bossVictory":"victory","confetti"\]/);assert.match(c,/playFeedback\(/);const engine=readFileSync(new URL("src/lib/sfx.ts",root),"utf8");assert.doesNotMatch(engine,/feedbackSound\(el/);assert.match(engine,/linearRampToValueAtTime/);});

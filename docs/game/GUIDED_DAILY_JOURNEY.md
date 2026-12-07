@@ -34,3 +34,6 @@ Primeiro incremento: `mistakeEpisodes` deriva episódios por item/modalidade, co
 6. Pop-up de meta e encerramento de fase baseado em evidência, próxima fase e parada discreta.
 7. Animação pós-aprovação de check/desbloqueio/foco; sons definitivos após ativos licenciados.
 8. Testes automatizados, isolamento, retomada, multi-dispositivo, acessibilidade, navegador/mobile e validação humana posterior; não declarar publicação sem verificação.
+
+
+07/12/2026 — Sons escolhidos pelo criador organizados diretamente em main (`public/audio/{sfx,music,ambience}`), não escolhidos em assets/sounds, packs recortados por FFmpeg com sobras preservadas; ver docs/game/SOUND_ASSETS.json e SOUND_SYSTEM.md. Reprodução por arquivos reais, alternância de acertos, sons de navegação/feedback/celebração/retorno, mapa e mar, crossfade 1,2s, mute do perfil e silêncio durante fala/escuta. Pop-up de meta e boas-vindas por ausência ainda dependem do controlador diário; efeitos correspondentes registrados, não inventar eventos. Vento/digitação sem áudio por decisão do criador. CI e navegador/publicação a confirmar; licenças de distribuição comercial ainda não verificadas. Sem custo novo contratado.

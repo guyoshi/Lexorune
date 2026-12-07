@@ -1,3 +1,4 @@
+import {beginSpeechDucking} from "./sfx.ts";
 export type VoiceChoice={voice:SpeechSynthesisVoice;exact:boolean};
 export function findVoice(voices:SpeechSynthesisVoice[],locale:string):VoiceChoice|undefined{
  const target=locale.toLowerCase(),base=target.split("-")[0];
@@ -11,10 +12,10 @@ export function stopSpeech(){if(typeof window!=="undefined"&&"speechSynthesis" i
 export type AudioState="idle"|"playing"|"played"|"fallback";
 // Keep the utterance alive and ignore late callbacks after cancel, timeout or navigation.
 export function createSpeechPlayer(timeoutMs=12000){
- let active:{utterance:SpeechSynthesisUtterance;engine:SpeechSynthesis;timer:ReturnType<typeof setTimeout>}|null=null;
+ let active:{utterance:SpeechSynthesisUtterance;engine:SpeechSynthesis;timer:ReturnType<typeof setTimeout>;release:()=>void}|null=null;
  function stop(){
   const previous=active;active=null;
-  if(previous){clearTimeout(previous.timer);previous.utterance.onend=null;previous.utterance.onerror=null;try{previous.engine.cancel();}catch{}}
+  if(previous){clearTimeout(previous.timer);previous.release();previous.utterance.onend=null;previous.utterance.onerror=null;try{previous.engine.cancel();}catch{}}
  }
  function play(text:string,locale:string,notify:(state:AudioState)=>void){
   stop();
@@ -28,11 +29,11 @@ export function createSpeechPlayer(timeoutMs=12000){
    utterance.voice=selected.voice;utterance.lang=selected.voice.lang;utterance.rate=.85;
    const finish=(state:"played"|"fallback")=>{
     if(active?.utterance!==utterance)return;
-    const previous=active;active=null;clearTimeout(previous.timer);utterance.onend=null;utterance.onerror=null;
+    const previous=active;active=null;clearTimeout(previous.timer);previous.release();utterance.onend=null;utterance.onerror=null;
     if(state==="fallback"){try{engine.cancel();}catch{}}
     notify(state);
    };
-   active={utterance,engine,timer:setTimeout(()=>finish("fallback"),timeoutMs)};
+   active={utterance,engine,release:beginSpeechDucking(),timer:setTimeout(()=>finish("fallback"),timeoutMs)};
    utterance.onend=()=>finish("played");utterance.onerror=()=>finish("fallback");
    notify("playing");engine.speak(utterance);
   }catch{stop();notify("fallback");}
