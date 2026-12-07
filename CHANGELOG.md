@@ -258,3 +258,7 @@ Mapa da ilha: idioma à direita do título; botões "Fase atual"/"Ver tudo" subs
 ## 2026-12-07 — Barra superior transparente
 
 - O retângulo azul atrás do logo e do nome saiu em todas as telas; fica só o degradê do fundo. A barra continua fixa no topo.
+
+## 2026-12-07 — Catálogo narrativo do arquipélago
+
+- Catálogo narrativo PT-BR/EN-GB das 12 fases do arquipélago integrado diretamente em main, conforme decisão explícita do criador (sem branches de trabalho/PRs novos; ver AGENTS.md). Nomes conferidos na arte vigente: fases 1–8 na ilha principal; 9–12 em quatro ilhas distintas. Preservados IDs, objetivos, acesso, coordenadas e todas as artes de fundo adicionadas posteriormente na main. Catálogo em docs/game/ISLAND_STAGE_NAMES.md. CI da base apresentava quatro falhas anteriores à alteração de nomes; não alterar testes pedagógicos fora do escopo. Conferir CI deste commit e publicação separadamente.

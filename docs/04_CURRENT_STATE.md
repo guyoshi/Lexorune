@@ -118,3 +118,6 @@ Verificação deste incremento: GitHub Actions 47641720533, npm test/build/audit
 ## Lexoland — atlas geral (06/12/2026)
 
 Arte WebP original de 368 KB no projeto; mapa geral continental com arquipélago inicial fora da costa, 15 âncoras de mundo A0–B2, rotas visuais por trilha/ponte e barco, medalhões de seleção persistente, navegação por rolagem, zoom, visão geral e câmera no mundo atual. Somente o arquipélago inicial continua jogável. Outros pontos são inspeção de conteúdo em preparação; sem alteração no Supabase, currículo ou progresso. Teste local do atlas 3/3 e teste de missão/rotas 11/11; build/CI/browser e deploy não confirmados nesta etapa. Ver `game/LEXOLAND_ATLAS.md`.
+
+
+07/12/2026 — Catálogo narrativo PT-BR/EN-GB das 12 fases do arquipélago integrado diretamente em main, conforme decisão explícita do criador (sem branches de trabalho/PRs novos; ver AGENTS.md). Nomes conferidos na arte vigente: fases 1–8 na ilha principal; 9–12 em quatro ilhas distintas. Preservados IDs, objetivos, acesso, coordenadas e todas as artes de fundo adicionadas posteriormente na main. Catálogo em docs/game/ISLAND_STAGE_NAMES.md. CI da base apresentava quatro falhas anteriores à alteração de nomes; não alterar testes pedagógicos fora do escopo. Conferir CI deste commit e publicação separadamente.
