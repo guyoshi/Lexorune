@@ -2,6 +2,8 @@ import {useEffect,useRef,useState} from "react";
 import {RuneCompanion} from "./RuneCompanion";
 import {RuneIcon} from "./RuneIcon";
 import {createSpeechPlayer} from "./lib/speech";
+import {useAutoPlayback} from "./lib/use-auto-playback";
+import {automaticAudioKind} from "./lib/auto-playback";
 import {earlyPhases,makeActivities,gradeActivity,support,target,readingText,readingQuestion} from "./lib/early-island";
 import type {TargetLocale,SupportLocale,EarlyPhase} from "./lib/early-island";
 export function EarlyIslandLab(){
@@ -18,15 +20,17 @@ function Lesson({phase,locale,explanation}:{phase:EarlyPhase;locale:TargetLocale
  const speech=useRef(createSpeechPlayer());
  useEffect(()=>()=>{speech.current.stop();},[]);
  const a=activities[cursor];
- const next=()=>{speech.current.stop();setAnswer("");setFeedback(null);setAudio("idle");setCursor(x=>x+1);};
+ const cancelAuto=useAutoPlayback(a&&automaticAudioKind(a.kind)?String(cursor):null,!feedback,()=>{if(a)speech.current.play(target(a.chunk,locale),locale,state=>setAudio(state==="fallback"?"idle":state));},()=>{speech.current.stop();setAudio(state=>state==="playing"?"idle":state);});
+ const next=()=>{cancelAuto();speech.current.stop();setAnswer("");setFeedback(null);setAudio("idle");setCursor(x=>x+1);};
  if(!a)return <><RuneCompanion mood="encourage"><p>{l("Prática concluída. Isso não comprova domínio.","Practice complete. This does not establish mastery.")}</p><p>{correct}/{count} {l("respostas corretas","correct answers")}</p><p>{listeningFallback} {l("alternativas em leitura (não escuta)","reading alternatives (not listening)")}</p></RuneCompanion><button onClick={()=>{setCursor(0);setAnswer("");setFeedback(null);setAudio("idle");setCount(0);setCorrect(0);setListeningFallback(0);}}>{l("Repetir","Practise again")}</button></>;
  const phrase=target(a.chunk,locale);
- const speak=()=>speech.current.play(phrase,locale,setAudio);
- const useText=()=>{speech.current.stop();setAudio("fallback");};
+ const speak=()=>{cancelAuto();speech.current.play(phrase,locale,setAudio);};
+ const pauseAudio=()=>{cancelAuto();speech.current.stop();setAudio("idle");};
+ const useText=()=>{cancelAuto();speech.current.stop();setAudio("fallback");};
  const check=()=>{if(!answer.trim()||feedback)return;const result=gradeActivity(a,locale,answer);if(result==="ungraded")return;setFeedback(result);setCount(x=>x+1);if(result==="correct")setCorrect(x=>x+1);if(a.kind==="listen"&&audio==="fallback")setListeningFallback(x=>x+1);};
  const instruction=a.kind==="discover"?l("Conheça a expressão.","Discover the phrase."):a.kind==="repeat"?l("Ouça e repita em voz alta.","Listen and say it aloud."):a.kind==="listen"?(audio==="fallback"?l("Leia e escolha o significado.","Read and choose the meaning."):l("Ouça e escolha o significado.","Listen and choose the meaning.")):a.kind==="choose"?l("Escolha o que diria.","Choose what you would say."):l("Escreva sem consultar o modelo.","Write without looking at the example.");
  return <section><h2>{support(phase.title,explanation)}</h2><p className="hint">{support(phase.objective,explanation)}</p><progress value={cursor} max={activities.length} aria-label={l("Progresso da prática","Practice progress")}/><RuneCompanion><p>{instruction}</p>{(a.kind==="choose"||a.kind==="recall")&&<><p>{support(a.chunk.context,explanation)}</p>{a.passage&&<><p lang={locale}>{readingText(a,locale)}</p><p lang={locale}>{readingQuestion(a,locale)}</p></>}</>}{(a.kind==="discover"||a.kind==="repeat"||a.kind==="listen"&&audio==="fallback")&&<p className="lab-phrase" lang={locale}>{phrase}</p>}{(a.kind==="discover"||a.kind==="repeat")&&<p>{support(a.chunk.meaning,explanation)}</p>}</RuneCompanion>
- {["discover","repeat","listen"].includes(a.kind)&&<><button className="secondary icon-action" disabled={audio==="playing"||!!feedback} onClick={speak}><RuneIcon name="sound"/>{l("Ouvir","Listen")}</button>{audio==="playing"&&<><p role="status">{l("Reproduzindo…","Playing…")}</p><button className="text-button" onClick={useText}>{l("Parar áudio","Stop audio")}</button></>}{audio==="fallback"&&<p className="hint">{l("Sem áudio disponível. Prática em texto.","Audio unavailable. Text practice.")}</p>}</>}
+ {["discover","repeat","listen"].includes(a.kind)&&<><button className="secondary icon-action" disabled={audio==="playing"||!!feedback} onClick={speak}><RuneIcon name="sound"/>{l("Ouvir","Listen")}</button>{audio==="playing"&&<><p role="status">{l("Reproduzindo…","Playing…")}</p><button className="text-button" onClick={pauseAudio}>{l("Parar áudio","Stop audio")}</button></>}{audio==="fallback"&&<p className="hint">{l("Sem áudio disponível. Prática em texto.","Audio unavailable. Text practice.")}</p>}</>}
  {a.kind==="listen"&&audio!=="played"&&audio!=="fallback"&&<button className="text-button" onClick={useText}>{l("Usar alternativa em texto","Use text alternative")}</button>}
  {a.kind==="discover"||a.kind==="repeat"?<><button onClick={next}>{a.kind==="repeat"?l("Já pratiquei","I've practised"):l("Continuar","Continue")}</button>{a.kind==="repeat"&&<p className="hint">{l("A fala não é avaliada automaticamente.","Speaking is not automatically assessed.")}</p>}</>:<>
  {(a.kind==="choose"||a.kind==="listen"&&(audio==="played"||audio==="fallback"))&&<div className="lab-choices">{a.options.map(o=><button key={o.id} lang={a.kind==="choose"?locale:explanation} className={"choice "+(answer===o.id?"selected":"")} disabled={!!feedback} aria-pressed={answer===o.id} onClick={()=>setAnswer(o.id)}>{a.kind==="choose"?target(o,locale):support(o.meaning,explanation)}</button>)}</div>}

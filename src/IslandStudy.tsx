@@ -23,6 +23,7 @@ import {chunkPattern,chunkExamples} from "./lib/chunk-patterns";
 import type {FeedbackReceipt} from "./lib/adaptive-study";
 import "./adaptive-feedback.css";
 import {createCourseAudioPlayer} from "./lib/course-audio";
+import {useAutoPlayback} from "./lib/use-auto-playback";
 import {Tip} from "./Tip";
 import {phasePlace,worldNumber} from "./lib/phase-scenes";
 import {activeSeconds} from "./lib/phase-time";
@@ -63,10 +64,12 @@ export function IslandStudy({adventure,phaseId,preferredAi,onExit,onAdvance,onFi
  const a=feedback?.activity??(run?activities[run.cursor]:undefined);
  const phrase=a?target(a.chunk,variant):"";
  const diagnostic=!!(run?.activity_order&&run.mode==="practice"&&phase&&a?.kind==="recall"&&activities[0]?.kind==="recall"&&run.cursor<phase.chunks.length&&!feedback);
- function speak(){if(!a||busy||feedback)return;speech.current.play(phrase,variant,setAudio);}
- function pauseAudio(){speech.current.stop();setAudio("idle");}
- function useText(){speech.current.stop();setAudio("fallback");}
- async function submit(value:string){if(!supabase||!run||!a||busy||feedback||lock.current)return;speech.current.stop();if(audio==="playing")setAudio("idle");lock.current=true;setBusy(true);setError("");const old=run;const key=receipt.current?.run===run.id&&receipt.current.ordinal===run.cursor&&receipt.current.answer===value?receipt.current:{id:crypto.randomUUID(),run:run.id,ordinal:run.cursor,answer:value};receipt.current=key;
+ const autoKey=run&&run.mode==="practice"&&!run.completed_at&&a&&["discover","listen"].includes(a.kind)?run.id+":"+run.cursor:null;
+ const cancelAuto=useAutoPlayback(autoKey,!busy&&!feedback&&!pendingReview&&!exchangeRun&&!blockOpen&&!exit.dialog,()=>speech.current.play(phrase,variant,state=>setAudio(state==="fallback"?"idle":state)),()=>{speech.current.stop();setAudio(state=>state==="playing"?"idle":state);});
+ function speak(){if(!a||busy||feedback)return;cancelAuto();speech.current.play(phrase,variant,setAudio);}
+ function pauseAudio(){cancelAuto();speech.current.stop();setAudio("idle");}
+ function useText(){cancelAuto();speech.current.stop();setAudio("fallback");}
+ async function submit(value:string){if(!supabase||!run||!a||busy||feedback||lock.current)return;cancelAuto();speech.current.stop();if(audio==="playing")setAudio("idle");lock.current=true;setBusy(true);setError("");const old=run;const key=receipt.current?.run===run.id&&receipt.current.ordinal===run.cursor&&receipt.current.answer===value?receipt.current:{id:crypto.randomUUID(),run:run.id,ordinal:run.cursor,answer:value};receipt.current=key;
  try{let r=await supabase.from("island_study_receipts").insert({id:key.id,run_id:run.id,ordinal:run.cursor,step_id:a.id,answer:value}).select("id,run_id,ordinal,step_id,result,feedback_note,corrected_form,grammar_error").single();if(r.error)r=await supabase.from("island_study_receipts").select("id,run_id,ordinal,step_id,result,feedback_note,corrected_form,grammar_error").eq("id",key.id).single();if(r.error||!r.data||r.data.run_id!==old.id||r.data.ordinal!==old.cursor||r.data.step_id!==a.id||!["correct","incorrect","ungraded"].includes(r.data.result))throw Error();const latest=await supabase.from("island_study_runs").select(fields).eq("id",old.id).single();if(latest.error||!latest.data||latest.data.cursor<=old.cursor)throw Error();const next=latest.data as Run;if(old.mode==="practice"&&r.data.result!=="ungraded")playFeedback(r.data.result==="correct"&&r.data.feedback_note==="spelling"?"note":r.data.result as "correct"|"incorrect",key.id);setRun(next);setRuns(list=>[next,...list.filter(x=>x.id!==next.id)]);if(old.mode==="practice"&&r.data.result!=="ungraded")setFeedback({activity:a,receipt:r.data as FeedbackReceipt,entered:value});else resetInput();}catch{setError(err);}finally{lock.current=false;setBusy(false);}}
  function menu(){resetInput();setRun(null);setRetry(x=>x+1);}
  if(pendingReview)return <LessonReview automatic adventure={adventure} minutes={minutes} onExit={()=>setPendingReview(null)} onDone={()=>{const mode=pendingReview;setPendingReview(null);setReviewDone(true);void start(mode,true);}}/>;

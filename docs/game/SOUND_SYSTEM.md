@@ -11,3 +11,6 @@ Unit tests for paths/provenance, selection, preference, server-backed feedback a
 
 
 07/12/2026 — Configuração ampliada: música/ambiente e efeitos independentes; sliders 0–100%, padrão música 16%/mar ~5,5%, efeitos 30% (eventos de UI mais suaves); novos volumes/música persistem no dispositivo e a preferência de efeitos existente permanece no perfil. Sons dailyGoal e welcome conectados ao pop-up e ao retorno guiado. Áudio pedagógico independente. Ainda requer teste auditivo humano e licença comercial.
+
+
+07/12/2026 — Reprodução automática aprovada pelo criador: preferência independente de música/efeitos, ativada por padrão e persistida no mix local do aparelho. Tentativa única após 400 ms em descoberta, repetição e compreensão auditiva no estudo da Ilha, prática legada e laboratório; não tocar em escolha/escrita, transferência ou retenção. Usar player existente, manter opção manual e alternativa em texto; bloqueio/falha da tentativa automática retorna a idle sem revelar texto. Cancelar tentativa em interação manual, gravação, avanço, ocultação e saída; ducking existente preservado. Sem geração de áudio novo, sem migração ou custo. Testes estruturais/unitários acrescentados; CI e comportamento real do navegador/mobile ainda a conferir.

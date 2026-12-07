@@ -4,6 +4,7 @@ import {RuneIcon} from "./RuneIcon";
 import {Tip} from "./Tip";
 import type {TargetLocale} from "./lib/early-island";
 import {createCourseAudioPlayer} from "./lib/course-audio";
+import {useAutoPlayback} from "./lib/use-auto-playback";
 import {beginSpeechDucking} from "./lib/sfx";
 import {recordingQuality,acousticFrame,pronunciationTip} from "./lib/pronunciation-practice";
 export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=false}:{phrase:string;variant:TargetLocale;itemId:string;onBefore?:()=>void;disabled?:boolean}){
@@ -16,7 +17,7 @@ export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=f
  function discard(){epoch.current++;const r=rec.current;rec.current=null;if(r&&r.state!=="inactive"){r.onstop=null;r.ondataavailable=null;r.onerror=null;try{r.stop();}catch{}}clearCapture();player.current.stop();stopPlayback();if(objectUrl.current)URL.revokeObjectURL(objectUrl.current);objectUrl.current="";}
  useEffect(()=>{const hidden=()=>{if(document.hidden){discard();setUrl("");setState("idle");setAudio("idle");}};document.addEventListener("visibilitychange",hidden);return()=>{document.removeEventListener("visibilitychange",hidden);discard();};},[phrase,variant]);
  function stop(){const r=rec.current;if(r&&r.state==="recording")try{r.stop();}catch{discard();setState("unavailable");}}
- async function record(){if(disabled||state==="permission"||state==="recording")return;onBefore?.();discard();setUrl("");setAudio("idle");setQuality("unknown");setPlayError(false);const token=epoch.current;setState("permission");
+ async function record(){if(disabled||state==="permission"||state==="recording")return;cancelAuto();onBefore?.();discard();setUrl("");setAudio("idle");setQuality("unknown");setPlayError(false);const token=epoch.current;setState("permission");
  try{if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined")throw Error("unsupported");const media=await navigator.mediaDevices.getUserMedia({audio:true});if(token!==epoch.current||document.hidden){media.getTracks().forEach(x=>x.stop());return;}stream.current=media;release.current=beginSpeechDucking();
  const r=new MediaRecorder(media),parts:Blob[]=[],frames:{rms:number;clipped:number}[]=[];rec.current=r;
  try{const c=new AudioContext(),source=c.createMediaStreamSource(media),analyser=c.createAnalyser();ctx.current=c;analyser.fftSize=1024;source.connect(analyser);const buffer=new Float32Array(analyser.fftSize);void c.resume().catch(()=>{});tick.current=setInterval(()=>{analyser.getFloatTimeDomainData(buffer);frames.push(acousticFrame(buffer));},120);}catch{/* Recording remains available without acoustic diagnostics. */}
@@ -25,10 +26,11 @@ export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=f
  r.onstop=()=>{if(token!==epoch.current)return;rec.current=null;clearCapture();const blob=new Blob(parts,{type:r.mimeType||parts[0]?.type});if(!blob.size){setState("unavailable");return;}objectUrl.current=URL.createObjectURL(blob);setUrl(objectUrl.current);setQuality(recordingQuality(frames));setState("ready");};
  r.start(250);limit.current=setTimeout(stop,12000);setState("recording");
  }catch{if(token===epoch.current){discard();setState("unavailable");}}}
- function listenModel(){if(audio==="playing"){player.current.stop();setAudio("idle");return;}onBefore?.();stopPlayback();setPlayError(false);player.current.play(phrase,variant,setAudio);}
- function listenOwn(){const el=element.current;if(!el)return;if(!el.paused){el.pause();return;}onBefore?.();player.current.stop();setAudio("idle");setPlayError(false);void el.play().catch(()=>{setOwnPlaying(false);setPlayError(true);});}
+ function listenModel(){cancelAuto();if(audio==="playing"){player.current.stop();setAudio("idle");return;}onBefore?.();stopPlayback();setPlayError(false);player.current.play(phrase,variant,setAudio);}
+ function listenOwn(){cancelAuto();const el=element.current;if(!el)return;if(!el.paused){el.pause();return;}onBefore?.();player.current.stop();setAudio("idle");setPlayError(false);void el.play().catch(()=>{setOwnPlaying(false);setPlayError(true);});}
  useEffect(()=>{if(disabled){discard();setUrl("");setState("idle");setAudio("idle");}},[disabled]);
  const locked=state==="permission"||state==="recording";
+ const cancelAuto=useAutoPlayback(variant+":"+itemId+":"+phrase,!disabled&&!locked,()=>{onBefore?.();stopPlayback();player.current.play(phrase,variant,state=>setAudio(state==="fallback"?"idle":state));},()=>{player.current.stop();setAudio(state=>state==="playing"?"idle":state);});
  const modelLabel=audio==="playing"?l("Pausar modelo","Pause model"):l("Ouvir modelo","Listen to model"),recordLabel=state==="recording"?l("Parar gravação","Stop recording"):state==="permission"?l("Cancelar pedido de microfone","Cancel microphone request"):url?l("Gravar novamente","Record again"):l("Gravar minha voz","Record my voice"),ownLabel=ownPlaying?l("Pausar gravação","Pause recording"):l("Ouvir minha gravação","Listen to my recording"),deleteLabel=l("Apagar gravação","Delete recording");
  return <section className="notice pronunciation-practice" aria-label={l("Praticar pronúncia","Practise pronunciation")}>
  <div className="pronunciation-heading"><strong>{l("Pronúncia","Pronunciation")}</strong><span className="tip-pair"><Tip kind="note" key={variant+":"+itemId}>{pronunciationTip(itemId,variant,locale)}</Tip><Tip>{l("Ouça o modelo, grave e compare. Gravação temporária neste aparelho, sem envio ou nota automática de fonemas.","Listen, record and compare. Temporary recording on this device, no upload or automatic phoneme score.")}</Tip></span></div>

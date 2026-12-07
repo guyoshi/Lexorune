@@ -8,6 +8,8 @@ import type {Adventure} from "./lib/onboarding";
 import {PHASE_ID,CONTENT_VERSION,emptySnapshot,validSnapshot,advance,phrase,meaning,supportLanguage,lessonText} from "./lib/practice";
 import type {Snapshot,Outcome} from "./lib/practice";
 import {createCourseAudioPlayer} from "./lib/course-audio";
+import {useAutoPlayback} from "./lib/use-auto-playback";
+import {automaticAudioKind} from "./lib/auto-playback";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
 import {phaseContent} from "./lib/phase-content";
@@ -31,18 +33,21 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
  void load();return()=>{active=false;};},[adventure.id,retry]);
  useEffect(()=>{receipt.current=null;setAnswer("");setFeedback(null);setAudioPlayed(false);setFallback(false);setVoiceLabel("");setSpeaking(false);speech.current.stop();},[snapshot.cursor]);
  const step=content.steps[snapshot.cursor];
- function play(){
-  if(!step||speaking)return;
+ function play(automatic=false){
+  if(!step||speaking||busy)return;
+  if(!automatic)cancelAuto();
   setAudioPlayed(false);setFallback(false);setVoiceLabel("");
   speech.current.play(phrase(step.chunk,adventure.target_locale),adventure.target_locale,state=>{
    if(!mounted.current)return;
-   setSpeaking(state==="playing");setAudioPlayed(state==="played");setFallback(state==="fallback");
+   setSpeaking(state==="playing");setAudioPlayed(state==="played");setFallback(!automatic&&state==="fallback");
   });
  }
- function useText(){speech.current.stop();setFallback(true);setSpeaking(false);}
+ function useText(){cancelAuto();speech.current.stop();setFallback(true);setSpeaking(false);}
+ function pauseAudio(){cancelAuto();speech.current.stop();setSpeaking(false);}
+ const cancelAuto=useAutoPlayback(step&&automaticAudioKind(step.kind)?adventure.id+":"+snapshot.cursor:null,!loading&&!loadFailed&&!busy&&!feedback,()=>play(true),()=>{speech.current.stop();setSpeaking(false);});
  async function persist(next:Snapshot){
   if(!supabase||busy)return;
-  speech.current.stop();setSpeaking(false);setBusy(true);setError("");
+  cancelAuto();speech.current.stop();setSpeaking(false);setBusy(true);setError("");
   try{
    const payload={snapshot:next,revision:revision+1};
    const r=revision===0?await supabase.from("practice_checkpoints").insert({adventure_id:adventure.id,phase_id:content.id,content_version:content.version,...payload}).select("revision").single():await supabase.from("practice_checkpoints").update(payload).eq("adventure_id",adventure.id).eq("phase_id",content.id).eq("revision",revision).select("revision").maybeSingle();
@@ -75,7 +80,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
  <RuneCompanion><h2 id="heading">{step.kind==="listen"&&fallback?text.read:text[step.kind]}</h2>{step.situation&&<p>{text[step.situation]}</p>}
  {(step.kind==="discover"||step.kind==="repeat")&&<><div className="phrase" lang={adventure.target_locale}>{target}</div><p>{translation}</p><p className="hint">{step.kind==="repeat"?text.repeatNote:[text.noteHello,text.noteMorning,text.noteBye][step.chunk]}</p></>}
  </RuneCompanion>
- {(step.kind==="discover"||step.kind==="repeat"||step.kind==="listen")&&<><button className="secondary icon-action" disabled={speaking||busy} onClick={play}><RuneIcon name="sound"/>{speaking?t("Reproduzindo…"):t("Ouvir")}</button>{speaking&&<button className="text-button" onClick={useText}>{locale==="en-GB"?"Stop audio":"Parar áudio"}</button>}{voiceLabel&&<p className="hint">{t("Voz alternativa")}: {voiceLabel}</p>}{fallback&&<p role="status" className="hint">{text.listenUnavailable}</p>}</>}
+ {(step.kind==="discover"||step.kind==="repeat"||step.kind==="listen")&&<><button className="secondary icon-action" disabled={speaking||busy} onClick={()=>play()}><RuneIcon name="sound"/>{speaking?t("Reproduzindo…"):t("Ouvir")}</button>{speaking&&<button className="text-button" onClick={pauseAudio}>{locale==="en-GB"?"Stop audio":"Parar áudio"}</button>}{voiceLabel&&<p className="hint">{t("Voz alternativa")}: {voiceLabel}</p>}{fallback&&<p role="status" className="hint">{text.listenUnavailable}</p>}</>}
  {step.kind==="listen"&&fallback&&<p className="phrase" lang={adventure.target_locale}>{target}</p>}
  {step.options&&(step.kind!=="listen"||audioPlayed||fallback)&&<div className="choices">{step.options.map(n=><button key={n} className={"choice "+(answer===String(n)?"selected":"")} aria-pressed={answer===String(n)} disabled={!!feedback||busy} onClick={()=>setAnswer(String(n))}>{step.kind==="listen"?meaning(n,locale,adventure.target_locale):phrase(n,adventure.target_locale)}</button>)}</div>}
  {step.kind==="listen"&&!audioPlayed&&!fallback&&<button className="text-button" onClick={useText}>{t("Usar alternativa em texto")}</button>}

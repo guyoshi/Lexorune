@@ -14,9 +14,9 @@ export const sceneTracks={silent:null,world:{url:"/audio/music/world-map.mp3",vo
 export const CROSSFADE_SECONDS=1.2;
 const preferenceKey="lexorune:sound-enabled";
 function savedPreference(){try{return typeof localStorage==="undefined"||localStorage.getItem(preferenceKey)!=="0";}catch{return true;}}
-export type GameMix={musicEnabled:boolean;musicVolume:number;effectsVolume:number};
-export const defaultGameMix:GameMix={musicEnabled:true,musicVolume:16,effectsVolume:30};
-export function normaliseGameMix(value:unknown):GameMix{const v=value&&typeof value==="object"?value as Partial<GameMix>:{};const level=(n:unknown,d:number)=>typeof n==="number"&&Number.isFinite(n)?Math.round(Math.max(0,Math.min(100,n))):d;return {musicEnabled:typeof v.musicEnabled==="boolean"?v.musicEnabled:defaultGameMix.musicEnabled,musicVolume:level(v.musicVolume,16),effectsVolume:level(v.effectsVolume,30)};}
+export type GameMix={musicEnabled:boolean;musicVolume:number;effectsVolume:number;autoplayEnabled:boolean};
+export const defaultGameMix:GameMix={musicEnabled:true,musicVolume:16,effectsVolume:30,autoplayEnabled:true};
+export function normaliseGameMix(value:unknown):GameMix{const v=value&&typeof value==="object"?value as Partial<GameMix>:{};const level=(n:unknown,d:number)=>typeof n==="number"&&Number.isFinite(n)?Math.round(Math.max(0,Math.min(100,n))):d;return {musicEnabled:typeof v.musicEnabled==="boolean"?v.musicEnabled:defaultGameMix.musicEnabled,musicVolume:level(v.musicVolume,16),effectsVolume:level(v.effectsVolume,30),autoplayEnabled:typeof v.autoplayEnabled==="boolean"?v.autoplayEnabled:defaultGameMix.autoplayEnabled};}
 const mixKey="lexorune:game-mix-v1";
 function readMix(){try{return normaliseGameMix(JSON.parse(localStorage.getItem(mixKey)??"null"));}catch{return {...defaultGameMix};}}
 let mix=readMix();
