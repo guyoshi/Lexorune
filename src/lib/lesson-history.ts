@@ -11,7 +11,7 @@ const activities=new Map(earlyPhases.flatMap(p=>(["practice","transfer","retenti
 type History={id:string;phase_id:string;mode:StudyMode;step_id:string;result:"correct"|"incorrect"|"ungraded";feedback_note:string|null;grammar_error:GrammarError|null;created_at:string};
 type Page<T>={data:T[]|null;error:unknown};
 async function pages<T>(get:(from:number,to:number)=>PromiseLike<Page<T>>):Promise<T[]>{const all:T[]=[];for(let from=0;;from+=500){const r=await get(from,from+499);if(r.error||!r.data)throw Error("review history");all.push(...r.data);if(r.data.length<500)return all;}}
-export type ReviewHistory={known:string[];events:LessonEvent[];seeds:LegacySeed[];lastActivity:number|null;reviewAttempts:LessonEvent[]};
+export type ReviewHistory={known:string[];blockKnown:string[];events:LessonEvent[];seeds:LegacySeed[];lastActivity:number|null;reviewAttempts:LessonEvent[]};
 export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHistory>{
  const client=supabase;if(!client)throw Error("offline");const variant=adventure.target_locale;
  const [history,attempts,legacy,checkpoint,blocks]=await Promise.all([
@@ -22,9 +22,11 @@ export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHisto
  pages<{id:string;exercise_id:string;mode:string;result:"correct"|"incorrect"|"ungraded";grammar_error:GrammarError|null;created_at:string}>((from,to)=>client.from("island_block_attempts").select("id,exercise_id,mode,result,grammar_error,created_at").eq("adventure_id",adventure.id).eq("target_locale",variant).eq("route_version",reviewVersion).order("created_at").order("id").range(from,to))
  ]);
  if(legacy.error||checkpoint.error)throw Error("legacy history");
- const known=new Set<string>(),events:LessonEvent[]=[],seeds:LegacySeed[]=[];
+ const known=new Set<string>(),blockKnown=new Set<string>(),events:LessonEvent[]=[],seeds:LegacySeed[]=[];
  for(const h of history){const a=activities.get(h.phase_id+":"+h.mode+":"+h.step_id);if(!a||!reviewCatalogue.has(a.chunk.id)||a.passage)continue;
  if(a.kind==="discover"||a.kind==="repeat"||h.result==="correct")known.add(a.chunk.id);
+ // Same scope as the authoritative block trigger: current-variant ordinary practice receipts only.
+ if(h.mode==="practice"&&h.phase_id!=="island.book"&&h.phase_id!=="island.boss"&&(a.kind==="discover"||h.result==="correct"))blockKnown.add(a.chunk.id);
  if(h.result!=="ungraded"&&(a.kind==="recall"||a.kind==="choose"))events.push({id:h.id,item_id:a.chunk.id,modality:a.kind==="recall"?"writing":"recognition",result:h.feedback_note==="spelling"?"incorrect":h.result,error_kind:h.feedback_note==="spelling"?"spelling":h.result==="incorrect"?"unclassified":undefined,grammar_error:h.grammar_error,created_at:h.created_at});
  }
  // Old greetings share written/recognition forms across variants of the same language.
@@ -33,5 +35,5 @@ export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHisto
  for(const row of (legacy.data??[]) as ReviewRow[]){const id=row.item_id==="goodbye"?"bye":row.item_id;if(reviewCatalogue.has(id))known.add(id);const seed=legacySeed(row);if(seed)seeds.push(seed);}
  const reviewAttempts=attempts.filter(x=>known.has(x.item_id));const dates=[...history,...reviewAttempts,...blocks].map(x=>Date.parse(x.created_at)).filter(Number.isFinite);
  const blockEvidence:LessonEvent[]=blocks.filter(x=>x.mode==="production"&&x.result!=="ungraded").map(x=>({id:x.id,item_id:"block:"+x.exercise_id,modality:"writing",result:x.result as "correct"|"incorrect",grammar_error:x.grammar_error,created_at:x.created_at}));
- return {known:[...known],events:[...events,...reviewAttempts,...blockEvidence],seeds,lastActivity:dates.length?Math.max(...dates):null,reviewAttempts};
+ return {known:[...known],blockKnown:[...blockKnown],events:[...events,...reviewAttempts,...blockEvidence],seeds,lastActivity:dates.length?Math.max(...dates):null,reviewAttempts};
 }

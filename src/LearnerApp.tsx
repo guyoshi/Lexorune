@@ -1,3 +1,4 @@
+import {clearResetStorage,RESET_CONFIRMATION} from "./lib/reset-data";
 import {DailyGoal} from "./DailyGoal";
 import {LessonReview} from "./LessonReview";
 import {useDailyState,useJourneySync} from "./lib/use-daily-journey";
@@ -145,6 +146,15 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  async function leave(){clearDraft('lexorune:profile-draft:'+userId);clearDraft('lexorune:adventure-draft:'+userId+':new');clearDraft('lexorune:adventure-draft-v2:'+userId+':new');for(const a of adventures){clearDraft('lexorune:adventure-draft:'+userId+':'+a.id);clearDraft('lexorune:adventure-draft-v2:'+userId+':'+a.id);}clearDraft('lexorune:active:'+userId);await onLogout();}
  async function preference(change:Partial<Profile>){if(!profile||!supabase||saving)return;const patch=preferencePatch(change);if(!Object.keys(patch).length)return;if(patch.sound_enabled!==undefined)setSfxEnabled(patch.sound_enabled);setSaving(true);setNotice('');try{const result=await supabase.from('profiles').update(patch).eq('user_id',userId).select().single();if(result.error||!result.data)throw result.error??Error();const saved={...profile,...result.data,interface_locale:normaliseUi(result.data.interface_locale)} as Profile;setProfile(saved);setLocale(saved.interface_locale);}catch{if(patch.sound_enabled!==undefined)setSfxEnabled(profile.sound_enabled);setNotice(t("Não conseguimos salvar a configuração."));}finally{setSaving(false);}}
  async function changeInterface(v:UiLocale){if(!profile||saving||v===profile.interface_locale)return;await preference({interface_locale:v});}
+ async function resetAllData():Promise<boolean>{
+  if(!supabase||saving)return false;setSaving(true);setNotice("");
+  try{const r=await supabase.rpc("lexorune_reset_my_data",{p_confirmation:RESET_CONFIRMATION});if(r.error||!Array.isArray(r.data))throw Error();
+   const ids=[...new Set([...adventures.map(a=>a.id),...r.data.filter((x:unknown):x is string=>typeof x==="string")])];
+   clearResetStorage(userId,ids);setAdventures([]);setProfile(defaultProfile(userId));setSelected("");setMapMemory(null);setGoalOpen(false);setView("home");
+   // Full reload discards all in-memory review state and stops old sync hooks.
+   window.location.replace(window.location.origin+window.location.pathname);return true;
+  }catch{setNotice(locale==="en-GB"?"Could not reset your data. Please check your connection and try again.":"Não foi possível zerar os dados. Confira sua conexão e tente novamente.");return false;}finally{setSaving(false);}
+ }
  async function updatePassword(password:string):Promise<boolean>{if(!supabase||password.length<12||saving)return false;setSaving(true);setNotice('');try{const {error}=await supabase.auth.updateUser({password});if(error)throw error;setNotice(t("Senha atualizada."));return true;}catch{setNotice(t("Não foi possível alterar a senha. Pode ser necessário entrar novamente."));return false;}finally{setSaving(false);}}
  const page=(()=>{
  if(loading)return <h2 id="heading" role="status">{t("Abrindo sua aventura…")}</h2>;
@@ -167,7 +177,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  if(view==='memory'&&active)return <LearningMemory key={active.id} adventure={active} onExit={()=>setView('settings')}/>;
  if(view==='integration'&&active)return <ExchangePreferences key={active.id} adventure={active} onExit={()=>setView('settings')}/>;
  if(view==='audioadmin')return <AudioAdmin onExit={()=>setView('settings')}/>;
- if(view==='settings')return <><SettingsView profile={profile} hasAdventure={!!active} saving={saving} notice={notice} go={v=>setView(v)} onPreference={c=>{void preference(c);}} onPassword={updatePassword}/><Nav current="settings" onHome={()=>setView('home')} onMap={()=>setView('map')} onBag={()=>setView('review')} onSettings={()=>{}}/></>;
+ if(view==='settings')return <><SettingsView profile={profile} hasAdventure={!!active} saving={saving} notice={notice} go={v=>setView(v)} onPreference={c=>{void preference(c);}} onPassword={updatePassword} onReset={resetAllData}/><Nav current="settings" onHome={()=>setView('home')} onMap={()=>setView('map')} onBag={()=>setView('review')} onSettings={()=>{}}/></>;
  return active?<AdventureHome key={active.id+":"+active.target_locale} profile={profile} adventure={active} progress={progress} total={steps.length} progressError={progressError} onContinue={()=>{if(!mapMemory?.advance)setMapMemory(null);setView('map');}} onQuick={()=>setView('quick')} onReview={()=>setView('daily-review')} onLegacy={()=>setView('practice')} onMap={()=>setView('map')} onBag={()=>setView('review')} onSettings={()=>setView('settings')}/>:null;
  })();
  return <>{profile?.onboarding_complete&&!loading&&!error&&<AccountMenu adventures={adventures} activeId={active?.id} onSelect={id=>{select(id);setView('home');}} onNew={()=>setView('new')} onLogout={()=>{void leave();}}/>}{page}{goalOpen&&active&&<DailyGoal adventure={active} state={daily} onContinue={()=>{setGoalOpen(false);setView("map");}} onStop={()=>{setGoalOpen(false);setView("home");}}/>}</>;

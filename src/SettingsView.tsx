@@ -1,5 +1,5 @@
 import {gameMix,updateGameMix} from "./lib/sfx";
-import {useState} from "react";
+import {useState,useRef} from "react";
 import type {ReactNode} from "react";
 import type {Profile} from "./lib/onboarding";
 import {uiFlag} from "./lib/onboarding";
@@ -10,9 +10,10 @@ import {AudioAdminEntry} from "./AudioAdmin";
 type Go="profile"|"edit"|"integration"|"memory"|"worldpack"|"audioadmin"|"intro";
 function Item({icon,label,onClick}:{icon:string;label:string;onClick:()=>void}){return <button type="button" className="secondary settings-item" onClick={onClick}><RuneIcon name={icon}/><span>{label}</span></button>;}
 function Row({icon,label,children}:{icon:string;label:string;children:ReactNode}){return <div className="settings-row"><span className="settings-label"><RuneIcon name={icon}/>{label}</span><div className="settings-controls">{children}</div></div>;}
-export function SettingsView({profile,hasAdventure,saving,notice,go,onPreference,onPassword}:{profile:Profile;hasAdventure:boolean;saving:boolean;notice:string;go:(v:Go)=>void;onPreference:(c:Partial<Profile>)=>void;onPassword:(pw:string)=>Promise<boolean>}){
+export function SettingsView({profile,hasAdventure,saving,notice,go,onPreference,onPassword,onReset}:{profile:Profile;hasAdventure:boolean;saving:boolean;notice:string;go:(v:Go)=>void;onPreference:(c:Partial<Profile>)=>void;onPassword:(pw:string)=>Promise<boolean>;onReset:()=>Promise<boolean>}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [pwOpen,setPwOpen]=useState(false),[pw,setPw]=useState(""),[mix,setMix]=useState(gameMix);
+ const [resetOpen,setResetOpen]=useState(false),[confirmation,setConfirmation]=useState(""),[resetBusy,setResetBusy]=useState(false),resetLock=useRef(false);const keyword=l("ZERAR","RESET");
  const themes=[["auto","auto",l("Automático","Automatic")],["light","sun",l("Claro","Light")],["dark","moon",l("Escuro","Dark")]] as const;
  return <section className="settings"><h2 id="heading">{l("Configurações","Settings")}</h2>
  <div className="settings-grid"><Item icon="user" label={l("Perfil","Profile")} onClick={()=>go("profile")}/>{hasAdventure&&<><Item icon="map" label={l("Aventura","Adventure")} onClick={()=>go("edit")}/><Item icon="plug" label={l("IA","AI")} onClick={()=>go("integration")}/><Item icon="brain" label={l("Memória","Memory")} onClick={()=>go("memory")}/></>}</div>
@@ -25,5 +26,5 @@ export function SettingsView({profile,hasAdventure,saving,notice,go,onPreference
  {pwOpen?<div className="settings-password"><input type="password" value={pw} autoComplete="new-password" minLength={12} aria-label={l("Nova senha","New password")} placeholder={l("Pelo menos 12 caracteres","At least 12 characters")} onChange={e=>setPw(e.target.value)}/><div className="optional-pair"><button type="button" className="secondary" onClick={()=>{setPw("");setPwOpen(false);}}>{l("Cancelar","Cancel")}</button><button type="button" disabled={saving||pw.length<12} onClick={async()=>{if(await onPassword(pw)){setPw("");setPwOpen(false);}}}>{l("Salvar","Save")}</button></div></div>:<Item icon="key" label={l("Alterar senha","Change password")} onClick={()=>setPwOpen(true)}/>}
  {notice&&<p role="status" className="hint">{notice}</p>}
  <Item icon="play" label={l("Rever abertura (teste)","Replay opening (test)")} onClick={()=>go("intro")}/>
- <AudioAdminEntry onOpen={()=>go("audioadmin")}/></section>;
+ <AudioAdminEntry onOpen={()=>go("audioadmin")}/><div className="notice"><h3>{l("Recomeçar do zero","Start from scratch")}</h3>{!resetOpen?<Item icon="trash" label={l("Zerar todos os dados","Reset all data")} onClick={()=>setResetOpen(true)}/>:<><p role="alert">{l("Esta ação é permanente. Apaga seu perfil, todas as aventuras, progresso, revisões, memória, falas importadas e conexões do Lexorune. Seu login permanece. Arquivos externos no Drive ou GitHub não serão apagados.","This action is permanent. It deletes your profile, all adventures, progress, reviews, memory, imported lines and Lexorune connections. Your login remains. External Drive or GitHub files will not be deleted.")}</p><label>{l("Digite ","Type ")}<strong>{keyword}</strong>{l(" para confirmar."," to confirm.")}<input value={confirmation} autoComplete="off" disabled={resetBusy} onChange={e=>setConfirmation(e.target.value)}/></label><div className="optional-pair"><button type="button" className="secondary" disabled={resetBusy} onClick={()=>{setResetOpen(false);setConfirmation("");}}>{l("Cancelar","Cancel")}</button><button type="button" disabled={saving||resetBusy||confirmation.trim()!==keyword} onClick={async()=>{if(resetLock.current||confirmation.trim()!==keyword)return;resetLock.current=true;setResetBusy(true);try{await onReset();}finally{resetLock.current=false;setResetBusy(false);}}}>{resetBusy?l("Zerando…","Resetting…"):l("Apagar e recomeçar","Delete and restart")}</button></div></>}</div></section>;
 }
