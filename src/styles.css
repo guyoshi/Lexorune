@@ -228,3 +228,23 @@ progress{height:14px;border:2px solid var(--line)}
 .tip-blink{animation:tip-blink 1s ease-in-out infinite;border-color:var(--gold);color:var(--gold)}
 @keyframes tip-blink{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 70%,transparent);transform:scale(1)}50%{box-shadow:0 0 0 7px transparent;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.tip-blink{animation:none;box-shadow:0 0 0 3px var(--gold)}}
+
+/* Texto escrito (Typed) e abertura */
+.tw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tw-rest{visibility:hidden}
+.intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:#fff}
+.intro-stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.intro-stage img{display:block;width:100%;height:100%;user-select:none}
+.intro-fade{position:absolute;inset:0;background:#fff;pointer-events:none;animation:intro-fade 1.4s ease-out forwards}
+@keyframes intro-fade{to{opacity:0}}
+.intro-node{position:absolute;z-index:2;transform:translate(-50%,-100%);opacity:0;animation:intro-pop .5s ease-out forwards}
+.intro-medal{display:grid;place-items:center;width:44px;height:44px;border:3px solid #2b2d42;border-radius:50%;background:#e8e9ef;color:#4a4e69;box-shadow:3px 3px 0 #2b2d42}
+.intro-medal .rune-icon{width:24px;height:24px}
+.intro-node.current .intro-medal{background:#ffd166;color:#2b2d42;animation:intro-pulse 1.6s ease-in-out .6s infinite}
+@keyframes intro-pop{from{opacity:0;transform:translate(-50%,-80%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
+@keyframes intro-pulse{50%{box-shadow:3px 3px 0 #2b2d42,0 0 0 8px rgba(246,169,10,.55)}}
+.intro-lexo{position:absolute;z-index:3;left:0;right:0;bottom:0;display:grid;gap:10px;max-width:560px;margin:0 auto;padding:12px 14px max(16px,env(safe-area-inset-bottom));animation:intro-rise .5s ease-out}
+@keyframes intro-rise{from{opacity:0;transform:translateY(16px)}}
+.intro-skip{position:absolute;z-index:4;top:max(10px,env(safe-area-inset-top));right:10px;display:grid;place-items:center;width:40px;min-height:40px;height:40px;padding:0;border:3px solid #2b2d42;border-radius:50%;background:rgba(255,255,255,.85);color:#2b2d42;box-shadow:2px 2px 0 #2b2d42}
+.intro-skip .rune-icon{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){.intro-fade{animation-duration:.6s}.intro-node,.intro-lexo{animation:none;opacity:1}.intro-node.current .intro-medal{animation:none}}

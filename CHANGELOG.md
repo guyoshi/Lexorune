@@ -198,3 +198,17 @@ Mapa da ilha: idioma à direita do título; botões "Fase atual"/"Ver tudo" subs
 - A descrição de uso passou para o campo opcional `note` (para o botão "?"/"!").
 - `practice.ts`: interface em inglês + alvo em inglês mostra "Hello / Good morning / Goodbye".
 - Convenção documentada no tipo `CoreChunk` para as próximas aulas.
+
+## 2026-12-07 — Expressões do Lexo otimizadas
+
+- Geradas `public/mascot/lexo-head-{happy,excited,thinking,surprised,scared,angry,sarcastic}.webp` (192 px, ~9 KB cada) a partir de `assets/mascot/lexo/portrait-*.png` (~860 KB cada, fora do build).
+- `RuneCompanion`: sem `face`, o humor escolhe a expressão (guide→happy, encourage→excited, correct→thinking). `face="surprised|scared|angry|sarcastic"` disponível para usos pontuais.
+
+## 2026-12-07 — Lexo guia a configuração, abertura em Lexoland e texto escrito
+
+- Novo `Typed` / `RuneCompanion say+type`: falas inéditas do Lexo surgem escritas (introdução ~35 ms/letra, aulas ~12 ms). Toque completa. Segunda vez (por fala, no aparelho, `lexorune:said:*`) aparece direto. Movimento reduzido e leitores de tela recebem o texto inteiro; o balão já nasce no tamanho final.
+- Perfil e aventura (Wizard): Lexo no topo com uma frase por passo (cabeça: excited/thinking/happy).
+- Início de fase: a fala do objetivo é escrita (rápido) só na primeira vez.
+- Nova `Intro`: após criar a primeira aventura, fade do branco para o mapa inteiro, câmera até o Mundo 1 (7 s, Web Animations), ícones surgem em fade escalonado, Lexo escreve duas falas e botão "Começar". Ícone discreto para pular. `prefers-reduced-motion`: só fade, sem câmera, falas completas. Marcada como vista em `lexorune:intro:<userId>`.
+- Configurações: botão temporário "Rever abertura (teste)" (remover depois).
+- Sem som.

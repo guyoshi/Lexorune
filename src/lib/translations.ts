@@ -1,5 +1,15 @@
 import type {UiLocale} from "./locale";
 export const english:Record<string,string>={
+  "Oi! Eu sou o Lexo. Vou te ajudar a montar sua aventura. Leva um minuto.": "Hi! I'm Lexo. I'll help you set up your adventure. It takes a minute.",
+  "Escolha o idioma dos menus e das explicações.": "Pick the language for menus and explanations.",
+  "Conta de onde você é. Assim ajusto sotaque e exemplos.": "Tell me where you're from, so I can tune accents and examples.",
+  "Marque o que você já sabe. Pode pular.": "Mark what you already know. You can skip this.",
+  "Escolha a IA que você usa. Dá para mudar depois.": "Pick the AI you use. You can change it later.",
+  "Qual idioma vamos explorar primeiro?": "Which language shall we explore first?",
+  "Me conta o seu motivo. Assim escolho situações úteis.": "Tell me why, so I can pick useful situations.",
+  "Seja sincero. As fases ajustam o seu nível.": "Be honest. The stages adjust your level.",
+  "Pouco por dia já funciona. Escolha o que cabe na sua rotina.": "A little each day works. Pick what fits your routine.",
+  "Tudo pronto. Vamos conhecer Lexoland?": "All set. Shall we meet Lexoland?",
   "Menu da conta": "Account menu",
   "Trocar de aventura": "Switch adventure",
   "Mapa dos mundos": "World map",

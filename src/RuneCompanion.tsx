@@ -1,14 +1,18 @@
 import type {ReactNode,SyntheticEvent} from "react";
+import {Typed} from "./Typed";
 // Lexo, mascote oficial (raposa de olhos azul e verde), é a voz de ensino estável. Arte: public/mascot.
-// A cabeça fica dentro do balão. `face` escolhe a expressão (public/mascot/lexo-head-<face>.webp); sem o arquivo, usa a padrão.
+// A cabeça fica dentro do balão. `face` escolhe a expressão (public/mascot/lexo-head-<face>.webp, 192 px, gerada de assets/mascot/lexo/portrait-<face>.png);
+// sem `face`, o humor define: guide→happy, encourage→excited, correct→thinking. Sem o arquivo, usa a cabeça padrão.
 const fallback="/mascot/lexo-head-128.webp";
 function onFace(e:SyntheticEvent<HTMLImageElement>){const img=e.currentTarget;if(img.dataset.fb)return;img.dataset.fb="1";img.removeAttribute("srcset");img.src=fallback;}
-export function RuneCompanion({children,mood="guide",face,side="left"}:{children:ReactNode;mood?:"guide"|"encourage"|"correct";face?:string;side?:"left"|"right"}){
- const src=face?`/mascot/lexo-head-${face}.webp`:fallback;
+// `say` é a fala principal; com `type` ela é escrita letra a letra ({key: só na primeira vez; speed: ms por letra; onDone}).
+export function RuneCompanion({children,say,type,mood="guide",face,side="left"}:{children?:ReactNode;say?:string;type?:{key?:string;speed?:number;onDone?:()=>void};mood?:"guide"|"encourage"|"correct";face?:string;side?:"left"|"right"}){
+ const shown=face??({guide:"happy",encourage:"excited",correct:"thinking"} as const)[mood];
+ const src=`/mascot/lexo-head-${shown}.webp`;
  return <div className={"rune-dialogue rune-"+mood} data-speaker="lexo">
  <div className={"rune-bubble rune-side-"+side}>
- <img className="lexo-head" src={src} {...(face?{}:{srcSet:"/mascot/lexo-head-128.webp 1x, /mascot/lexo-head.webp 2x"})} width="48" height="48" alt="" aria-hidden="true" decoding="async" draggable={false} onError={onFace}/>
- <div className="rune-text"><strong className="rune-name">Lexo</strong><div>{children}</div></div>
+ <img className="lexo-head" src={src} width="48" height="48" alt="" aria-hidden="true" decoding="async" draggable={false} onError={onFace}/>
+ <div className="rune-text"><strong className="rune-name">Lexo</strong><div>{say!==undefined&&<p>{type?<Typed text={say} speed={type.speed} seenKey={type.key} onDone={type.onDone}/>:say}</p>}{children}</div></div>
  </div>
  </div>;
 }

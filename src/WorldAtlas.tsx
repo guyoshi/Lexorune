@@ -6,7 +6,7 @@ import {cameraPosition,lexolandSize,worldLandmarks,worldRoutes} from "./lib/lexo
 import {RuneIcon} from "./RuneIcon";
 import {useUi} from "./lib/i18n";
 
-const glyphs:Record<string,string>={
+export const glyphs:Record<string,string>={
  island:"wave",village:"home",forest:"tree",city:"town",desert:"sun",mountains:"mountain",
  future:"portal",ocean:"boat",kingdom:"castle",crossroads:"crossroads",ruins:"ruins",
  harbour:"harbour",workshop:"gear",debate:"debate",observatory:"telescope"
