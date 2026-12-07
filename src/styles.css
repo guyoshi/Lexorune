@@ -315,3 +315,5 @@ progress{height:14px;border:2px solid var(--line)}
 .phase-scene-card.scene-wait{animation-name:scene-card-up}
 @keyframes scene-card-up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.scene-title.scene-wait-title{animation-duration:.01s!important;animation-delay:0s!important}}
+/* Barra superior sem retângulo azul: só o degradê da página aparece atrás do logo */
+.signed-in .brand{background:transparent}

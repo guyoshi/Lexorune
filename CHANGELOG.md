@@ -254,3 +254,7 @@ Mapa da ilha: idioma à direita do título; botões "Fase atual"/"Ver tudo" subs
 - Fundos WebP (~35–60 KB) para as 11 fases restantes do Mundo 1 em `public/worlds/` (pomar, cais, mercado, bifurcação, farol, livro, Guardião; claro/escuro). `island.courtesy` reutiliza o par da praça. PNGs de origem continuam só em `assets/backgrounds/world1`.
 - Nova abertura na primeira vez em cada fase: cenário + "Mundo 1 · nome" + tempo médio, ~1,5 s (toque pula; respeita redução de movimento); depois o cartão com Lexo e "Iniciar missão" aparece. Não repete nas visitas seguintes (`lexorune:scene:<fase>`).
 - Início da fase: a arte ocupa o topo, o nome da fase aparece no alto da imagem e o cartão (Lexo + "Iniciar missão") fica embaixo. Na primeira visita: nome grande no centro, some, o nome sobe para o topo e o cartão sobe de baixo. O nome vem de `phasePlaces` (preparado: quando você preencher os nomes em `src/lib/phase-scenes.ts` eles aparecem; sem nome usa o título da fase).
+
+## 2026-12-07 — Barra superior transparente
+
+- O retângulo azul atrás do logo e do nome saiu em todas as telas; fica só o degradê do fundo. A barra continua fixa no topo.
