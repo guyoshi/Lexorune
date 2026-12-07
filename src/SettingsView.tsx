@@ -7,12 +7,13 @@ import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
 import {Tip} from "./Tip";
 import {AudioAdminEntry} from "./AudioAdmin";
+export type SettingsSection="appearance"|"audio"|"account";
 type Go="profile"|"edit"|"integration"|"memory"|"worldpack"|"audioadmin"|"intro";
 function Item({icon,label,onClick}:{icon:string;label:string;onClick:()=>void}){return <button type="button" className="secondary settings-item" onClick={onClick}><RuneIcon name={icon}/><span>{label}</span></button>;}
 function Row({icon,label,children}:{icon:string;label:string;children:ReactNode}){return <div className="settings-row"><span className="settings-label"><RuneIcon name={icon}/>{label}</span><div className="settings-controls">{children}</div></div>;}
-export function SettingsView({profile,hasAdventure,saving,notice,go,onPreference,onPassword,onReset}:{profile:Profile;hasAdventure:boolean;saving:boolean;notice:string;go:(v:Go)=>void;onPreference:(c:Partial<Profile>)=>void;onPassword:(pw:string)=>Promise<boolean>;onReset:()=>Promise<boolean>}){
+export function SettingsView({profile,hasAdventure,saving,notice,go,onPreference,onPassword,onReset,initialSection="appearance"}:{profile:Profile;hasAdventure:boolean;saving:boolean;notice:string;go:(v:Go)=>void;onPreference:(c:Partial<Profile>)=>void;onPassword:(pw:string)=>Promise<boolean>;onReset:()=>Promise<boolean>;initialSection?:SettingsSection}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const [pwOpen,setPwOpen]=useState(false),[pw,setPw]=useState(""),[mix,setMix]=useState(gameMix),[section,setSection]=useState<"appearance"|"audio"|"account">("appearance");
+ const [pwOpen,setPwOpen]=useState(false),[pw,setPw]=useState(""),[mix,setMix]=useState(gameMix),[section,setSection]=useState<SettingsSection>(initialSection);
  const [resetOpen,setResetOpen]=useState(false),[confirmation,setConfirmation]=useState(""),[resetBusy,setResetBusy]=useState(false),resetLock=useRef(false);const keyword=l("ZERAR","RESET");
  const themes=[["auto","auto",l("Automático","Automatic")],["light","sun",l("Claro","Light")],["dark","moon",l("Escuro","Dark")]] as const;
  return <section className="settings"><h2 id="heading">{l("Configurações","Settings")}</h2>
@@ -30,4 +31,11 @@ export function SettingsView({profile,hasAdventure,saving,notice,go,onPreference
  {notice&&<p role="status" className="hint">{notice}</p>}
  <Item icon="play" label={l("Rever abertura (teste)","Replay opening (test)")} onClick={()=>go("intro")}/>
  <div className="notice"><h3>{l("Recomeçar do zero","Start from scratch")}</h3>{!resetOpen?<Item icon="trash" label={l("Zerar todos os dados","Reset all data")} onClick={()=>setResetOpen(true)}/>:<><p role="alert">{l("Esta ação é permanente. Apaga seu perfil, todas as aventuras, progresso, revisões, memória, falas importadas e conexões do Lexorune. Seu login permanece. Arquivos externos no Drive ou GitHub não serão apagados.","This action is permanent. It deletes your profile, all adventures, progress, reviews, memory, imported lines and Lexorune connections. Your login remains. External Drive or GitHub files will not be deleted.")}</p><label>{l("Digite ","Type ")}<strong>{keyword}</strong>{l(" para confirmar."," to confirm.")}<input value={confirmation} autoComplete="off" disabled={resetBusy} onChange={e=>setConfirmation(e.target.value)}/></label><div className="optional-pair"><button type="button" className="secondary" disabled={resetBusy} onClick={()=>{setResetOpen(false);setConfirmation("");}}>{l("Cancelar","Cancel")}</button><button type="button" disabled={saving||resetBusy||confirmation.trim()!==keyword} onClick={async()=>{if(resetLock.current||confirmation.trim()!==keyword)return;resetLock.current=true;setResetBusy(true);try{await onReset();}finally{resetLock.current=false;setResetBusy(false);}}}>{resetBusy?l("Zerando…","Resetting…"):l("Apagar e recomeçar","Delete and restart")}</button></div></>}</div></div></div></div></section>;
+}
+
+// Shared desktop categories remain available inside existing settings pages.
+export function SettingsSubpage({current,hasAdventure,go,onSection,children}:{current:Go;hasAdventure:boolean;go:(v:Go)=>void;onSection:(s:SettingsSection)=>void;children:ReactNode}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
+ const links:{id:Go;icon:string;label:string}[]=[{id:"profile",icon:"user",label:l("Perfil","Profile")},...(hasAdventure?[{id:"edit" as const,icon:"map",label:l("Aventura","Adventure")},{id:"integration" as const,icon:"plug",label:l("IA","AI")},{id:"memory" as const,icon:"brain",label:l("Memória","Memory")}]:[])];
+ return <div className="settings-layout settings-subpage"><aside className="desktop-only settings-grid">{links.map(x=><button type="button" className={"secondary settings-item"+(x.id===current?" selected":"")} key={x.id} aria-current={x.id===current?"page":undefined} onClick={()=>go(x.id)}><RuneIcon name={x.icon}/>{x.label}</button>)}{(["appearance","audio","account"] as const).map((id,i)=><button type="button" key={id} className={"secondary settings-item"+(id==="audio"&&current==="audioadmin"?" selected":"")} onClick={()=>onSection(id)}><RuneIcon name={["sun","music","key"][i]}/>{[l("Aparência","Appearance"),l("Áudio","Audio"),l("Conta","Account")][i]}</button>)}</aside><div className="settings-content">{children}</div></div>;
 }

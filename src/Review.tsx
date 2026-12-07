@@ -23,8 +23,8 @@ export function Review({adventure}:{adventure:Adventure}){
  useEffect(()=>{let alive=true;setHistory(null);setError(false);void loadLessonHistory(adventure).then(h=>{if(alive)setHistory(h);}).catch(()=>{if(alive)setError(true);});return()=>{alive=false;player.current.stop();};},[adventure.id,variant,retry]);
  function end(){setSession(null);setRetry(x=>x+1);}
  function begin(minutes:LessonMinutes,only?:string){player.current.stop();setSession({minutes,only});}
- if(blocks)return <BlockPractice adventure={adventure} onExit={()=>{setBlocks(false);setRetry(x=>x+1);}}/>;
- if(session)return <LessonReview adventure={adventure} minutes={session.minutes} only={session.only} quick={session.minutes===5&&!session.only} onDone={end} onExit={end}/>;
+ if(blocks)return <div className="bag-session"><BlockPractice adventure={adventure} onExit={()=>{setBlocks(false);setRetry(x=>x+1);}}/></div>;
+ if(session)return <div className="bag-session"><LessonReview adventure={adventure} minutes={session.minutes} only={session.only} quick={session.minutes===5&&!session.only} onDone={end} onExit={end}/></div>;
  if(!history)return <section><h2 id="heading">{l("Minha mochila","My bag")}</h2>{error?<><p role="alert">{l("Não foi possível carregar sua memória.","Could not load your memory.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Try again")}</button></>:<p role="status">{l("Carregando…","Loading…")}</p>}</section>;
  const now=new Date(),memory=lessonMemory(history.events,now,history.seeds),due=planLessonReview(history.known,history.events,now,adventure.daily_minutes,history.seeds,oralAvailable(),undefined,{dueOnly:true,exclude:new Set(history.reviewAttempts.filter(e=>sameLocalDay(e.created_at,now)).map(lessonKey))});
  const modalities:LessonModality[]=["writing","recognition","listening","speaking"];

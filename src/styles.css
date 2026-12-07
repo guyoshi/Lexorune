@@ -378,3 +378,10 @@ progress{height:14px;border:2px solid var(--line)}
 }
 @keyframes desktop-audio-pulse{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.pronunciation-activity.active i{animation:none;transform:none}}
+
+.settings-desktop-nav{display:none!important}.bag-session{display:contents}
+@media(min-width:1000px){
+ .settings-subpage .settings-grid{display:flex!important}.settings-subpage .settings-item.selected{background:var(--soft);border-color:var(--accent);color:var(--ink)}.settings-desktop-nav{display:contents!important}.settings-subpage{margin-top:0}.settings-subpage>.settings-content>section{min-width:0}.signed-in:has(.settings-subpage)>.panel{overflow:visible}
+ .signed-in:has(.bag-session) .rune-nav{display:none}.shell.signed-in:has(.bag-session){padding:20px;align-items:center}.shell.signed-in:has(.bag-session)>.panel{max-width:740px;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:24px}.shell.signed-in:has(.bag-session)>.brand{display:none}
+ .map-screen .lexoland-atlas:has(.map-info){display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,25%,310px);gap:12px;align-items:stretch}.map-screen .lexoland-atlas .map-info{padding:14px;background:var(--surface);border:2px solid var(--line);border-radius:16px;align-self:start}.map-screen .lexoland-atlas .atlas-frame{min-width:0}
+}
