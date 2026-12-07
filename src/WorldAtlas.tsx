@@ -1,4 +1,6 @@
 import {useLayoutEffect,useRef,useState} from "react";
+import type {CSSProperties,ReactNode} from "react";
+import {RoundAction} from "./RoundAction";
 import {firstJourney} from "./lib/journey-map";
 import {cameraPosition,lexolandSize,worldLandmarks,worldRoutes} from "./lib/lexoland-map";
 import {RuneIcon} from "./RuneIcon";
@@ -9,14 +11,12 @@ const glyphs:Record<string,string>={
  future:"portal",ocean:"boat",kingdom:"castle",crossroads:"crossroads",ruins:"ruins",
  harbour:"harbour",workshop:"gear",debate:"debate",observatory:"telescope"
 };
-const steps=[.68,.84,1,1.22];
-
-export function WorldAtlas({selected,onSelect,currentWorld="island"}:{selected:string;onSelect:(id:string)=>void;currentWorld?:string}){
- const {t,locale}=useUi(),viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null);
- const [level,setLevel]=useState(()=>window.innerWidth<650?0:2),[overview,setOverview]=useState(false);
- const [size,setSize]=useState({width:0,height:0});
- const fit=size.width&&size.height?Math.min(size.width/lexolandSize.width,size.height/lexolandSize.height):steps[level];
- const scale=overview?fit:steps[level];
+export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selected:string;onSelect:(id:string)=>void;currentWorld?:string;info?:ReactNode}){
+ const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null);
+ const [overview,setOverview]=useState(false),[size,setSize]=useState({width:0,height:0});
+ const focusScale=typeof window!=="undefined"&&window.innerWidth<650?.68:1;
+ const fit=size.width?Math.min(size.width/lexolandSize.width,(window.innerHeight*.55)/lexolandSize.height):focusScale;
+ const scale=overview?fit:focusScale,nodeScale=overview?Math.min(1,Math.max(.55,fit*3.2)):1;
  const focused=worldLandmarks[selected]??worldLandmarks[currentWorld];
  useLayoutEffect(()=>{const el=viewport.current;if(!el)return;const update=()=>setSize({width:el.clientWidth,height:el.clientHeight});update();
   if(typeof ResizeObserver==="undefined")return;const observer=new ResizeObserver(update);observer.observe(el);return()=>observer.disconnect();},[]);
@@ -25,17 +25,10 @@ export function WorldAtlas({selected,onSelect,currentWorld="island"}:{selected:s
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   el.scrollTo({left,top,behavior:reduced||last.current===null||overview?"auto":"smooth"});last.current=selected;
  },[selected,scale,size.width,size.height,overview]);
- const zoom=(direction:-1|1)=>{setOverview(false);setLevel(n=>Math.max(0,Math.min(steps.length-1,n+direction)));};
- const controls=<div className="atlas-controls" aria-label={locale==="en-GB"?"Map controls":"Controles do mapa"}>
-  <button type="button" className="secondary" aria-label={locale==="en-GB"?"Zoom out":"Afastar mapa"} onClick={()=>zoom(-1)} disabled={!overview&&level===0}><RuneIcon name="minus"/></button>
-  <button type="button" className="secondary" aria-label={locale==="en-GB"?"Zoom in":"Aproximar mapa"} onClick={()=>zoom(1)} disabled={!overview&&level===steps.length-1}><RuneIcon name="plus"/></button>
-  <button type="button" className="secondary" aria-label={locale==="en-GB"?"Show the whole map":"Ver mapa inteiro"} aria-pressed={overview} onClick={()=>setOverview(true)}><RuneIcon name="map"/></button>
-  <button type="button" className="secondary" aria-label={locale==="en-GB"?"Go to my world":"Voltar ao meu mundo"} onClick={()=>{onSelect(currentWorld);setOverview(false);}}><RuneIcon name="pin"/></button>
- </div>;
+ const toggle=()=>{if(overview){onSelect(currentWorld);setOverview(false);}else setOverview(true);};
  return <section className="lexoland-atlas" aria-label="Lexoland">
-  {controls}
-  <div className="world-atlas" ref={viewport} tabIndex={0} role="region" aria-label={locale==="en-GB"?"Scrollable map of Lexoland":"Mapa navegável de Lexoland"}>
-   <div className="atlas-stage" style={{width:lexolandSize.width*scale,height:lexolandSize.height*scale}}>
+  <div className={"world-atlas"+(overview?" overview":"")} ref={viewport} tabIndex={0} role="region" aria-label={locale==="en-GB"?"Scrollable map of Lexoland":"Mapa navegável de Lexoland"}>
+   <div className="atlas-stage" style={{width:lexolandSize.width*scale,height:lexolandSize.height*scale,"--ns":nodeScale} as CSSProperties}>
     <img className="atlas-image" src="/lexoland-map.webp" width={lexolandSize.width} height={lexolandSize.height} alt="" draggable={false}/>
     <svg className="atlas-routes" viewBox={`0 0 ${lexolandSize.width} ${lexolandSize.height}`} aria-hidden="true" focusable="false">
      {worldRoutes.map(r=><path key={`${r.from}-${r.to}`} d={r.d} className={`atlas-route ${r.kind}`}/>)}
@@ -49,6 +42,6 @@ export function WorldAtlas({selected,onSelect,currentWorld="island"}:{selected:s
     })}
    </div>
   </div>
-  <p className="atlas-help">{locale==="en-GB"?"Drag or scroll to explore. Select a world to see its details.":"Arraste ou deslize para explorar. Selecione um mundo para ver os detalhes."}</p>
+  <div className="map-actions"><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/>{info&&<div className="map-info">{info}</div>}</div>
  </section>;
 }

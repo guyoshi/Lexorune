@@ -2,10 +2,11 @@ import {useEffect,useId,useLayoutEffect,useRef,useState} from "react";
 import type {RoutePhase} from "./lib/locale-route";
 import {worldMap,worldPoint,visualEdges,focusBox,boxCenter,focusZoom,fitZoom,cameraScroll,isOpen} from "./lib/world-map";
 import {RuneIcon} from "./RuneIcon";
+import {RoundAction} from "./RoundAction";
 import {useUi} from "./lib/i18n";
 type Mode={kind:"focus"}|{kind:"all"};
 const reducedMotion=()=>typeof window!=="undefined"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-export function ArchipelagoMap({route,visible,current,label,onSelect,opening}:{route:RoutePhase[];visible:RoutePhase[];current?:RoutePhase;variant?:string;label:(p:RoutePhase)=>string;onSelect:(id:string)=>void;opening:boolean}){
+export function ArchipelagoMap({route,visible,current,label,onSelect,opening,onWorld}:{route:RoutePhase[];visible:RoutePhase[];current?:RoutePhase;variant?:string;label:(p:RoutePhase)=>string;onSelect:(id:string)=>void;opening:boolean;onWorld?:()=>void}){
  const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null),fogId=useId().replace(/:/g,"");
  const [size,setSize]=useState({w:360,h:420}),[mode,setMode]=useState<Mode>({kind:"focus"}),[loaded,setLoaded]=useState(false);
  const edges=visualEdges(route,visible),box=focusBox(current,visible,edges),center=boxCenter(box);
@@ -20,10 +21,6 @@ export function ArchipelagoMap({route,visible,current,label,onSelect,opening}:{r
  const L=(pt:string,en_:string)=>en?en_:pt,ids=new Set(visible.map(p=>p.id));
  const pt=current?worldPoint(current):null;
  return <div className="world-map">
- <div className="world-zoom" role="group" aria-label={L("Zoom do mapa","Map zoom")}>
-  <button type="button" className={mode.kind==="focus"?"on":""} onClick={()=>setMode({kind:"focus"})}>{L("Fase atual","Current stage")}</button>
-  <button type="button" className={mode.kind==="all"?"on":""} onClick={()=>setMode({kind:"all"})}>{L("Ver tudo","See all")}</button>
- </div>
  <div className="world-viewport" ref={viewport} role="region" aria-label={L("Mapa navegável do Arquipélago das Primeiras Palavras","Scrollable map of the Archipelago of First Words")}>
  <div className={"world-stage"+(loaded?" loaded":"")} style={{width:W,height:H}}>
   <img className="world-art" src={worldMap.src} width={worldMap.width} height={worldMap.height} alt="" decoding="async" onLoad={()=>setLoaded(true)} draggable={false}/>
@@ -41,5 +38,6 @@ export function ArchipelagoMap({route,visible,current,label,onSelect,opening}:{r
   </svg>
   {visible.map(p=>{const c=worldPoint(p),open=isOpen(p),selected=current?.id===p.id;return <button key={p.id} type="button" className={`archipelago-node world-node ${p.state} ${selected?"selected":""} ${selected&&opening?"opening":""}`} style={{left:c.x*zoom,top:c.y*zoom}} disabled={!open||opening} aria-pressed={selected} aria-label={open?`${p.order}. ${label(p)} · ${t(p.state==="approved"?"Aplicação escrita aprovada":"Disponível")}`:`${p.order}. ${t("Próxima descoberta")}`} onClick={()=>onSelect(p.id)}><RuneIcon name={p.state==="approved"?"check":p.state==="available"?"play":"lock"}/><small>{p.order}</small></button>;})}
   {pt&&<div className={"archipelago-pointer world-pointer "+(opening?"opening":"")} style={{left:pt.x*zoom,top:pt.y*zoom-38}} aria-hidden="true"><svg viewBox="0 0 36 42" width="36" height="42"><path d="M10 2H26V24H34L18 41 2 24H10Z" fill="#FFD166" stroke="#2B2D42" strokeWidth="3" strokeLinejoin="round"/></svg></div>}
- </div></div></div>;
+ </div></div>
+ <div className="map-actions"><RoundAction icon={mode.kind==="all"?"focus":"expand"} label={mode.kind==="all"?L("Fase atual","Current stage"):L("Ver tudo","See all")} onClick={()=>setMode(x=>x.kind==="all"?{kind:"focus"}:{kind:"all"})}/>{onWorld&&<RoundAction tone="secondary" icon="map" label="Lexoland" onClick={onWorld}/>}</div></div>;
 }

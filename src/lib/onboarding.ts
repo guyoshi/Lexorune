@@ -5,6 +5,21 @@ export const supportedInstruction=languages.filter(x=>x[0]==='pt-BR'||x[0]==='en
 export const goals=[['travel','Viajar'],['work','Trabalhar'],['everyday','Conversar no dia a dia'],['study','Estudar'],['culture','Conhecer outras culturas'],['other','Outro']] as const;
 export const levels=[['beginner','Estou começando do zero'],['some','Sei algumas palavras e frases'],['intermediate','Já consigo conversar um pouco'],['advanced','Já me comunico com facilidade'],['unsure','Não sei ainda']] as const;
 export const targets=[['en-GB','Inglês britânico'],['en-US','Inglês americano'],['es-ES','Espanhol da Espanha'],['es-MX','Espanhol do México']] as const;
+// Por ora só estes sotaques podem ser escolhidos; os demais continuam válidos para aventuras já criadas.
+export const selectableTargets=['en-GB','es-ES'];
+// Outros idiomas conhecidos: só o idioma (sem sotaque), com nível. Guardado como "codigo:nivel" em known_languages.
+export const knownLanguageOptions=[['pt','Português','🇧🇷','Portuguese'],['en','Inglês','🇬🇧','English'],['es','Espanhol','🇪🇸','Spanish'],['fr','Francês','🇫🇷','French'],['it','Italiano','🇮🇹','Italian'],['de','Alemão','🇩🇪','German'],['ja','Japonês','🇯🇵','Japanese'],['zh','Mandarim','🇨🇳','Mandarin'],['ko','Coreano','🇰🇷','Korean'],['ar','Árabe','🇸🇦','Arabic'],['ru','Russo','🇷🇺','Russian']] as const;
+export const knownLevels=[['basic','Básico','Basic'],['intermediate','Intermediário','Intermediate'],['advanced','Avançado','Advanced'],['native','Nativo','Native']] as const;
+export type KnownLanguage={code:string;level:string};
+export function parseKnown(list:readonly string[]):KnownLanguage[]{
+ const seen=new Set<string>(),out:KnownLanguage[]=[];
+ for(const raw of list){const [c,lv]=raw.split(':');const code=c.split('-')[0];if(!knownLanguageOptions.some(x=>x[0]===code)||seen.has(code))continue;seen.add(code);out.push({code,level:knownLevels.some(x=>x[0]===lv)?lv:'basic'});}
+ return out;
+}
+export function formatKnown(list:readonly KnownLanguage[]){return list.map(x=>x.code+':'+x.level);}
+export function languageFlag(code:string){return knownLanguageOptions.find(x=>x[0]===code.split('-')[0])?.[2]??'';}
+export function uiFlag(locale:string){return locale==='en-GB'?'🇬🇧':'🇧🇷';}
+
 export type Profile={user_id:string;interface_locale:'pt-BR'|'en-GB';display_name:string;origin_country:string;residence_country:string;native_language:string;known_languages:string[];preferred_ai:'chatgpt'|'claude'|'other';theme:'auto'|'light'|'dark';sound_enabled:boolean;onboarding_complete:boolean};
 export type AdventureInput={target_language:string;target_locale:string;instruction_locale:string;goal:string;goal_detail:string;self_reported_level:string;daily_minutes:15|30};
 export type Adventure=AdventureInput&{id:string;user_id:string;created_at:string};
@@ -20,7 +35,7 @@ export function chooseTarget(a:AdventureInput,locale:string):AdventureInput{
 export function validAdventure(a:AdventureInput){
  return targets.some(t=>t[0]===a.target_locale)&&a.target_language===a.target_locale.split('-')[0]&&supportedInstruction.some(t=>t[0]===a.instruction_locale)&&goals.some(t=>t[0]===a.goal)&&levels.some(t=>t[0]===a.self_reported_level)&&[15,30].includes(a.daily_minutes)&&a.goal_detail.length<=240;
 }
-export function validProfile(p:Profile){return p.display_name.trim().length>0&&p.display_name.length<=80&&languages.some(t=>t[0]===p.native_language)&&p.known_languages.length<=12&&p.origin_country.length<=80&&p.residence_country.length<=80;}
+export function validProfile(p:Profile){return p.display_name.trim().length>0&&p.display_name.length<=80&&languages.some(t=>t[0]===p.native_language)&&p.known_languages.length<=12&&(p.origin_country.trim().length>0||p.residence_country.trim().length>0)&&p.origin_country.length<=80&&p.residence_country.length<=80;}
 export function readDraft<T>(key:string,fallback:T):T{try{const raw=sessionStorage.getItem(key);if(!raw)return fallback;const parsed=JSON.parse(raw);return parsed&&typeof parsed==='object'?{...fallback,...parsed}:fallback;}catch{return fallback;}}
 export function saveDraft(key:string,value:unknown){try{sessionStorage.setItem(key,JSON.stringify(value));}catch{/* storage unavailable */}}
 export function clearDraft(key:string){try{sessionStorage.removeItem(key);}catch{/* storage unavailable */}}
@@ -29,6 +44,10 @@ export function clearDraft(key:string){try{sessionStorage.removeItem(key);}catch
 // Ambiguous or unsupported countries stay unknown; never infer from residence or UI.
 const countryLanguage:Record<string,string>={BR:"pt-BR",PT:"pt-PT",GB:"en-GB",US:"en-US",ES:"es-ES",MX:"es-MX",AR:"es",CL:"es",CO:"es",PE:"es",UY:"es",EC:"es",VE:"es",CR:"es",PA:"es",CU:"es",DO:"es",HN:"es",SV:"es",NI:"es",AU:"en",NZ:"en",FR:"fr",IT:"it",DE:"de",AT:"de",JP:"ja",KR:"ko",RU:"ru",CN:"zh",SA:"ar",EG:"ar",JO:"ar"};
 export function suggestNativeLanguage(originCode:string):string{return countryLanguage[originCode]??"other";}
+// Países com mais de uma língua comum: a língua nativa é perguntada no cadastro.
+const multiLanguage:Record<string,string[]>={CA:["en","fr"],CH:["de","fr","it"],BE:["fr","de"],LU:["fr","de"]};
+export function nativeChoices(originCode:string):string[]{return multiLanguage[originCode]??[];}
+export function nativeFromBase(base:string,originCode=""){return base==="pt"?(originCode==="PT"?"pt-PT":"pt-BR"):base;}
 export type ProfileDraft={profile:Profile;step:number;version?:number;localeChosen?:boolean};
 export function upgradeProfileDraft(draft:ProfileDraft,initial:Profile):ProfileDraft{
  const profile={...initial,...draft.profile,user_id:initial.user_id};

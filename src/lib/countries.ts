@@ -12,3 +12,5 @@ export function countryCode(value:string){
  for(const locale of ["pt-BR","en-GB","es-ES"]){const found=countryOptions(locale).find(x=>normaliseCountryQuery(x.label)===q);if(found)return found.code;}
  return value; // Preserve unrecognised legacy text until explicitly changed.
 }
+
+export function flag(code:string){return /^[A-Za-z]{2}$/.test(code)?String.fromCodePoint(...[...code.toUpperCase()].map(c=>127397+c.charCodeAt(0))):"";}

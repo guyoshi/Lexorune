@@ -157,3 +157,30 @@ Verificação deste incremento: GitHub Actions 47641720533, npm test/build/audit
 
 ## Cenário da fase 1 (06/12/2026)
 Fundo ilustrado "Praça das Boas-Vindas" atrás da tela de estudo de island.greet, uma imagem por tema: `public/worlds/fase-1-praca-das-boas-vindas-claro.webp` e `-escuro.webp` (1672×941). `src/lib/phase-scenes.ts` mapeia fase → imagens; `LearnerApp` envolve `IslandStudy` em `.phase-scene` + cartão `.phase-scene-card` (cor de superfície do tema). Seleção por `[data-theme=dark]` e `auto` com prefers-color-scheme. Apenas arte: textos e controles seguem no DOM. Fases sem cenário seguem como antes. Testes/build não executados nesta sessão.
+
+## Início mobile (07/12/2026)
+Tela inicial reorganizada para caber sem rolagem: navegação (Aventura, Mapa, Mochila, Configurações) fixa na base em todas as telas com barra (início, mapa, mochila, configurações); cabeçalho fixo com botão de conta à direita (`src/AccountMenu.tsx`, portal em `#header-actions`: trocar/nova aventura e Sair). Início: saudação + idioma, imagem do mundo, título, botões Continuar e Mapa lado a lado, fala do Lexo com setinha apontando para a cabeça. Removidos: rótulo "Caminho principal", card "Estudo diário + Mochila" e card "Sua aventura atual" (redundantes com a barra e o menu). "Preparar personalização" saiu do início: segue no mapa quando falta o pacote, no fluxo do Continuar e em Configurações. Teste e tsc rodados numa cópia (pendente: `npm test` e `npm run build` completos no projeto e verificação visual no celular).
+
+Início (07/12/2026): botão "Mapa" removido do cartão inicial (já existe na barra inferior); "Continuar" ocupa a largura toda.
+
+## Mapa e Mochila (07/12/2026)
+Mapa da ilha: idioma à direita do título; botões "Fase atual"/"Ver tudo" substituídos por um botão redondo que alterna zoom (abaixo do mapa), ao lado do botão redondo para Lexoland; altura do mapa calculada para caber na tela. Lexoland: removidos +/− e texto de ajuda; botão único "Ver tudo/Meu mundo" abaixo do mapa; visão geral centralizada (antes ficava no canto, sob os botões) com medalhões reduzidos; "Entrar no mapa" visível sem rolagem; removido o aviso da jornada avançada. Rodapé "Um novo idioma. Um novo mundo." só na tela de entrada. Mochila: Revisar agora (com contagem) e Missão de 5 min como botões redondos com ícone; biblioteca compacta (palavra + significado + alto-falante), busca, filtro por categoria (fase) e detalhes por modalidade dentro de cada item; removido "Voltar à aventura" (a barra inferior já leva à Aventura). tsc limpo; testes sem regressão numa cópia; falta verificação visual no celular.
+
+## 2026-12-07 · Tema escuro renovado
+- Paleta escura mais viva (índigo profundo, menta, dourado e rosa) com brilhos coloridos no fundo e contornos quentes; o cenário escuro da fase 1 deixa de usar a imagem escura e passa a usar o desenho claro com tom noturno (CSS), mantendo o estilo desenhado.
+- Falta verificação visual no celular; se ainda não agradar, o próximo passo é gerar uma arte noturna dedicada, desenhada como a clara.
+
+## 2026-12-07 · Tela de início de fase simplificada
+- Início de fase: título do aprendizado (ex.: Cortesia), "Fase N" pequeno abaixo, Rune com a frase do objetivo e botão "Iniciar missão"; "Voltar ao mapa" no fim. Removido o rótulo de contexto (ex.: "Community"), a dica, o aviso de diagnóstico e o texto do desafio quando a fase ainda não foi praticada (continuam aparecendo depois da prática/aprovação).
+
+## 2026-12-07 · Envio de dados à IA simplificado
+- Novo `AiHandoff`: Lexo explica em uma frase; botões Copiar missão (o texto não é mais exibido; só aparece como alternativa se a cópia automática falhar), Abrir IA, Colar e a ação (Importar/Ver prévia); arquivo .json fica recolhido. Aplicado em Missão de conversação, Preparar personalização e Preparar a Ilha; removidos textos explicativos, instruções do projeto e dicas.
+- Falta verificação no celular.
+
+## 2026-12-07 · Fase limpa e Configurações reorganizadas
+- Fase: fundo da própria fase em tela cheia (sem a borda/fundo do Lexorune) e cartão central quase transparente; Lexo com a cabeça dentro do balão (`RuneCompanion` aceita `face` e `side`; expressões em `public/mascot/lexo-head-<face>.webp`, com fallback); todas as dicas viram um botão "?" (`Tip`); "Repetir (opcional)" com Prática/Desafio lado a lado; "Revisão de 24h" no lugar de "Revisar retenção"; áudio com botão único Ouvir/Pausar; "Salvar e sair" virou ícone no canto; removido "Community" nas atividades; linha "● Mundo 1 · lugar" sob o título.
+- Configurações: ícone em cada botão; interface com bandeiras; tema em ícones; sons em ícone; "Alterar senha" abre o formulário ao clicar; removidos Comandos de estudo, Língua materna, Voltar e Sair (o Sair fica no menu do topo).
+- Perfil em uma única tela (`ProfileEditor`): bandeira nos países (busca removida), ao menos um país obrigatório, língua nativa assumida pelo país (perguntada só em CA, CH, BE, LU), outros idiomas só com a língua (sem sotaque) e nível (guardado como `codigo:nivel` em `known_languages`).
+- Aventura: removida a frase "Mais idiomas chegarão depois…"; ao editar, o passo de nível não aparece; es-MX e en-US desabilitados ("Em breve"), sotaque pode ser trocado; bandeira na interface do resumo.
+- Integração com IA: MCP e GitHub marcados "em breve". Memória: texto curto e "Apagar tudo" com ícone.
+- Falta: `npm test`, `npm run build` e verificação no celular; confirmar no Supabase que `known_languages` aceita o formato `codigo:nivel`.
