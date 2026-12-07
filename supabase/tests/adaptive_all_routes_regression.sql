@@ -230,4 +230,56 @@ begin
 end $$;
 reset role;
 select 'All forty teaching-first adaptive routes and meaning safeguards passed' verification;
+-- Additional synthetic grammar, remediation and block evidence, all four locales.
+set local role authenticated;
+do $$
+declare u uuid;ad uuid;loc text;run uuid;j integer;ord integer;kind text;v_result text;g text;v_total integer;before_count integer;
+ ids text[]:=array['need-water','like-water','want-map','need-help-question']; vals text[];
+begin
+ for i in 1..4 loop
+ u:=('b3000000-0000-4000-8000-00000000000'||i)::uuid;ad:=('b3000000-0000-4000-8000-00000000001'||i)::uuid;loc:=(array['en-GB','en-US','es-ES','es-MX'])[i];
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ vals:=case when i<=2 then array['I needs water','I would like water please','I want map','wrong'] else array['yo necesita agua','Quisiera agua por favor','Quiero una mapa','wrong'] end;
+ insert into public.island_study_runs(adventure_id,phase_id,mode,activity_policy) values(ad,'island.need','practice','adaptive-v1') returning id,total into run,v_total;
+ if v_total<>20 then raise exception 'teaching bank changed';end if;
+ ord:=0;
+ for j in 1..4 loop
+ foreach kind in array array['discover','repeat'] loop
+ insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,'island.need.'||kind||'.'||ids[j],'continue');ord:=ord+1;
+ end loop;end loop;
+ foreach kind in array array['listen','choose'] loop
+ for j in 1..4 loop
+ insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,'island.need.'||kind||'.'||ids[j],ids[j]);ord:=ord+1;
+ end loop;end loop;
+ for j in 1..4 loop
+ insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,'island.need.recall.'||ids[j],vals[j]) returning result,grammar_error into v_result,g;
+ if j=1 and (v_result<>'incorrect' or g is distinct from 'conjugation') then raise exception 'conjugation not recognised %',loc;end if;
+ if j=3 and (v_result<>'incorrect' or g is distinct from 'article') then raise exception 'article not recognised %',loc;end if;
+ if j=4 and g is not null then raise exception 'invented category';end if;
+ ord:=ord+1;
+ end loop;
+ if (select total from public.island_study_runs where id=run)<>26 then raise exception 'remediation cap';end if;
+ foreach j in array array[1,3] loop
+ foreach kind in array array['repeat','choose','recall'] loop
+ insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),run,ord,'island.need.'||kind||'.'||ids[j],case when kind='repeat' then 'continue' when kind='choose' then ids[j] when j=1 then case when i<=2 then 'I need water' else 'Necesito agua' end else case when i<=2 then 'I want a map' else 'Quiero un mapa' end end);ord:=ord+1;
+ end loop;end loop;
+ if not exists(select 1 from public.island_study_runs where id=run and completed_at is not null and cursor=26) then raise exception 'remediation incomplete';end if;
+ select count(*) into before_count from public.locale_phase_approvals where adventure_id=ad;
+ begin
+ insert into public.island_block_attempts(adventure_id,target_locale,exercise_id,mode,answer) values(ad,loc,'need-map','production','test');
+ raise exception 'block before model accepted';exception when insufficient_privilege then null;end;
+ insert into public.island_block_attempts(adventure_id,target_locale,exercise_id,mode,answer) values(ad,loc,'need-map','model','continue') returning result into v_result;
+ if v_result<>'ungraded' then raise exception 'model graded';end if;
+ insert into public.island_block_attempts(adventure_id,target_locale,exercise_id,mode,answer) values(ad,loc,'need-map','production',case when i<=2 then 'I need map' else 'Necesito una mapa' end) returning result,grammar_error into v_result,g;
+ if v_result<>'incorrect' or g is distinct from 'article' then raise exception 'block error grade %',loc;end if;
+ insert into public.island_block_attempts(adventure_id,target_locale,exercise_id,mode,answer) values(ad,loc,'need-map','production',case when i<=2 then 'I need a map' else 'Necesito un mapa' end) returning result into v_result;
+ if v_result<>'correct' then raise exception 'block correct grade %',loc;end if;
+ if before_count<>(select count(*) from public.locale_phase_approvals where adventure_id=ad) then raise exception 'block unlocked curriculum';end if;
+ perform set_config('request.jwt.claim.sub',case when i=1 then 'b3000000-0000-4000-8000-000000000002' else 'b3000000-0000-4000-8000-000000000001' end,true);
+ if exists(select 1 from public.island_block_attempts where adventure_id=ad) then raise exception 'foreign block evidence visible';end if;
+ end loop;
+end $$;
+reset role;
+do $$ begin if exists(select 1 from public.island_block_attempts where answer is not null) then raise exception 'raw block answers retained';end if;end $$;
+select 'Grammar categories, capped remediation, model-first block practice and isolation passed in four locales' verification;
 rollback;
