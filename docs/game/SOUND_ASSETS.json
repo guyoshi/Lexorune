@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-07",
+  "selected": [
+    {
+      "source": "assets/sounds/justsomesounds-click-sound-432501.mp3",
+      "file": "public/audio/sfx/ui-click.mp3",
+      "sha": "f35da77dbe684f9c228031379bb6a0ed188264cd"
+    },
+    {
+      "source": "assets/sounds/universfield-fast-swoosh-383967.mp3",
+      "file": "public/audio/sfx/ui-transition.mp3",
+      "sha": "98aeddd49508066b1e698fa269613228245fc61d"
+    },
+    {
+      "source": "assets/sounds/mattiamarcelli-keys-turning-535010.mp3",
+      "file": "public/audio/sfx/map-unlock.mp3",
+      "sha": "01a922fbc3d56ec7896abbf333dc6deb07bf1ac3"
+    },
+    {
+      "source": "assets/sounds/chisper-cartoon-wink-ting-645323.mp3",
+      "file": "public/audio/sfx/map-discovery.mp3",
+      "sha": "d73696aa8e97b85243f3098f73afa1fb350e7f12"
+    },
+    {
+      "source": "assets/sounds/chisper-cartoon-eye-blink-645311.mp3",
+      "file": "public/audio/sfx/answer-correct.mp3",
+      "sha": "fa661ef5e879fe05d6283bbdf641eb8e88998195"
+    },
+    {
+      "source": "assets/sounds/cartoon_music-marimba-cartoon-blinks-504527.mp3",
+      "file": "public/audio/sfx/answer-incorrect.mp3",
+      "sha": "d9c8a0a74caf83059cba2427f4280e4926e7a502"
+    },
+    {
+      "source": "assets/sounds/astralsynthesizer-11l-victory_beat-1749704511321-358765.mp3",
+      "file": "public/audio/sfx/activity-complete.mp3",
+      "sha": "ab72741d88579bc5c98764c560b2efcb861e4d38"
+    },
+    {
+      "source": "assets/sounds/mrstokes302-key-videogame-sfx-mrstokes302-423629.mp3",
+      "file": "public/audio/sfx/stage-victory.mp3",
+      "sha": "67dc977267d762f19ec7f4149d199f7e30ec7b81"
+    },
+    {
+      "source": "assets/sounds/u_jspnqv1glx-1gift-confetti-447240.mp3",
+      "file": "public/audio/sfx/celebration-confetti.mp3",
+      "sha": "3bdb4bb64a0dd89ab69614294de66cdd637f88ff"
+    },
+    {
+      "source": "assets/sounds/pwlpl-applause-sound-effect-521104.mp3",
+      "file": "public/audio/sfx/celebration-applause.mp3",
+      "sha": "1b69efb666abce1c17d615a3a216d9b85ec73795"
+    },
+    {
+      "source": "assets/sounds/u_y6jn4lst7i-benar-494211.mp3",
+      "file": "public/audio/sfx/review-complete.mp3",
+      "sha": "85d01944c7b323d0f962e3a907375ce6f14f7bb2"
+    },
+    {
+      "source": "assets/sounds/chisper-sparkle-burst-645301.mp3",
+      "file": "public/audio/sfx/daily-goal.mp3",
+      "sha": "d69cbb0350074dda17ffcec5a73bff5132dcd851"
+    },
+    {
+      "source": "assets/sounds/mori_sound-fx-positive-508396.mp3",
+      "file": "public/audio/sfx/major-victory-welcome.mp3",
+      "sha": "6880bd5f7c237e371d06e482e2748fd24d223467"
+    },
+    {
+      "source": "assets/sounds/cartoon_music-cartoon-game-upgrade-494470.mp3",
+      "file": "public/audio/sfx/world-portal.mp3",
+      "sha": "85852f0a07e9fb75949c9da7b5bef9b1b5482cd1"
+    },
+    {
+      "source": "assets/sounds/jonathanslattermusic-sea-gently-lapping-waves-far-away-seagulls-486892.mp3",
+      "file": "public/audio/ambience/archipelago-sea.mp3",
+      "sha": "0be49219230e4413af34134f36247599110b2aa7"
+    },
+    {
+      "source": "assets/sounds/dragon-studio-cartoon-blinking-372481.mp3",
+      "file": "public/audio/sfx/tip-important.mp3",
+      "sha": "35176803888fdcd86fab52988ee87e31ed6d01e7"
+    },
+    {
+      "source": "assets/sounds/freesound_community-081618_hahahaha-cartoon-monster-88012.mp3",
+      "file": "public/audio/sfx/boss-laugh.mp3",
+      "sha": "cb737aa2bf019950543c7980a12f73e12972ada8"
+    },
+    {
+      "source": "assets/sounds/maksymmalko-funny-cartoon-music-532611.mp3",
+      "file": "public/audio/music/world-map.mp3",
+      "sha": "3c380adead07dc06b06ff64c9ed32a3b9c517be3"
+    },
+    {
+      "source": "assets/sounds/miraclei-sample_confirm_success04_kofi_by_miraclei-360152.mp3",
+      "file": "public/audio/sfx/popup-notification.mp3",
+      "sha": "7492cbc4ca8e90ad95b5e8ab845a451aa4100b18"
+    },
+    {
+      "source": "assets/sounds/u_o8xh7gwsrj-correct_answer_toy_bi-bling-476370.mp3",
+      "file": "public/audio/sfx/answer-correct-alt.mp3",
+      "sha": "d8ddc4e8367b849497e820a5e6add494fd318547"
+    },
+    {
+      "source": "assets/sounds/u_o8xh7gwsrj-cute_happy_victory-476376.mp3",
+      "file": "public/audio/sfx/app-opening.mp3",
+      "sha": "5b076f4a2242b9b839f9eee3733fb531abd24702"
+    }
+  ],
+  "packCuts": "pending waveform verification",
+  "licence": "User-supplied assets; preserve original creator/source filenames. Licence verification pending; no new purchases.",
+  "unused": "Keep all unselected files in assets/sounds."
+}
