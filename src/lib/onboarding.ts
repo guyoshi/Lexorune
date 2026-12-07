@@ -20,10 +20,10 @@ export function formatKnown(list:readonly KnownLanguage[]){return list.map(x=>x.
 export function languageFlag(code:string){return knownLanguageOptions.find(x=>x[0]===code.split('-')[0])?.[2]??'';}
 export function uiFlag(locale:string){return locale==='en-GB'?'🇬🇧':'🇧🇷';}
 
-export type Profile={user_id:string;interface_locale:'pt-BR'|'en-GB';display_name:string;origin_country:string;residence_country:string;native_language:string;known_languages:string[];preferred_ai:'chatgpt'|'claude'|'other';theme:'auto'|'light'|'dark';sound_enabled:boolean;onboarding_complete:boolean};
+export type Profile={user_id:string;interface_locale:'pt-BR'|'en-GB';display_name:string;birth_date?:string|null;origin_country:string;residence_country:string;native_language:string;known_languages:string[];preferred_ai:'chatgpt'|'claude'|'other';theme:'auto'|'light'|'dark';sound_enabled:boolean;onboarding_complete:boolean};
 export type AdventureInput={target_language:string;target_locale:string;instruction_locale:string;goal:string;goal_detail:string;self_reported_level:string;daily_minutes:15|30};
 export type Adventure=AdventureInput&{id:string;user_id:string;created_at:string};
-export function defaultProfile(user_id:string):Profile{return {user_id,interface_locale:'pt-BR',display_name:'',origin_country:'',residence_country:'',native_language:'other',known_languages:[],preferred_ai:'chatgpt',theme:'auto',sound_enabled:true,onboarding_complete:false};}
+export function defaultProfile(user_id:string):Profile{return {user_id,interface_locale:'pt-BR',display_name:'',birth_date:null,origin_country:'',residence_country:'',native_language:'other',known_languages:[],preferred_ai:'chatgpt',theme:'auto',sound_enabled:true,onboarding_complete:false};}
 export function defaultAdventure():AdventureInput{return {target_language:'',target_locale:'',instruction_locale:'',goal:'',goal_detail:'',self_reported_level:'',daily_minutes:15};}
 export function langLabel(code:string){return languages.find(x=>x[0]===code)?.[1]??code;}
 export function targetLabel(code:string){return targets.find(x=>x[0]===code)?.[1]??code;}
@@ -35,7 +35,8 @@ export function chooseTarget(a:AdventureInput,locale:string):AdventureInput{
 export function validAdventure(a:AdventureInput){
  return targets.some(t=>t[0]===a.target_locale)&&a.target_language===a.target_locale.split('-')[0]&&supportedInstruction.some(t=>t[0]===a.instruction_locale)&&goals.some(t=>t[0]===a.goal)&&levels.some(t=>t[0]===a.self_reported_level)&&[15,30].includes(a.daily_minutes)&&a.goal_detail.length<=240;
 }
-export function validProfile(p:Profile){return p.display_name.trim().length>0&&p.display_name.length<=80&&languages.some(t=>t[0]===p.native_language)&&p.known_languages.length<=12&&(p.origin_country.trim().length>0||p.residence_country.trim().length>0)&&p.origin_country.length<=80&&p.residence_country.length<=80;}
+export function validBirthDate(value:string|null|undefined,now=new Date()){if(!value)return true;if(!/^\d{4}-\d{2}-\d{2}$/.test(value)||value<"1900-01-01")return false;const d=new Date(value+"T00:00:00Z"),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===value&&value<=today;}
+export function validProfile(p:Profile){return validBirthDate(p.birth_date)&&p.display_name.trim().length>0&&p.display_name.length<=80&&languages.some(t=>t[0]===p.native_language)&&p.known_languages.length<=12&&(p.origin_country.trim().length>0||p.residence_country.trim().length>0)&&p.origin_country.length<=80&&p.residence_country.length<=80;}
 export function readDraft<T>(key:string,fallback:T):T{try{const raw=sessionStorage.getItem(key);if(!raw)return fallback;const parsed=JSON.parse(raw);return parsed&&typeof parsed==='object'?{...fallback,...parsed}:fallback;}catch{return fallback;}}
 export function saveDraft(key:string,value:unknown){try{sessionStorage.setItem(key,JSON.stringify(value));}catch{/* storage unavailable */}}
 export function clearDraft(key:string){try{sessionStorage.removeItem(key);}catch{/* storage unavailable */}}
@@ -62,5 +63,5 @@ export function upgradeProfileDraft(draft:ProfileDraft,initial:Profile):ProfileD
 }
 
 // Never forward database metadata (created_at, user_id, or future read-only columns).
-export function editableProfile(p:Profile){return {display_name:p.display_name,interface_locale:p.interface_locale,origin_country:p.origin_country,residence_country:p.residence_country,native_language:p.native_language,known_languages:p.known_languages,preferred_ai:p.preferred_ai,theme:p.theme,sound_enabled:p.sound_enabled,onboarding_complete:p.onboarding_complete};}
+export function editableProfile(p:Profile){return {display_name:p.display_name,birth_date:p.birth_date??null,interface_locale:p.interface_locale,origin_country:p.origin_country,residence_country:p.residence_country,native_language:p.native_language,known_languages:p.known_languages,preferred_ai:p.preferred_ai,theme:p.theme,sound_enabled:p.sound_enabled,onboarding_complete:p.onboarding_complete};}
 export function preferencePatch(change:Partial<Profile>){const result:Partial<Pick<Profile,"interface_locale"|"native_language"|"theme"|"sound_enabled">>={};if(change.interface_locale!==undefined)result.interface_locale=change.interface_locale;if(change.native_language!==undefined)result.native_language=change.native_language;if(change.theme!==undefined)result.theme=change.theme;if(change.sound_enabled!==undefined)result.sound_enabled=change.sound_enabled;return result;}
