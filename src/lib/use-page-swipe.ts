@@ -10,10 +10,8 @@ export function usePageSwipe(view:string,enabled:boolean,navigate:(tab:SwipeTab)
  const up=(e:PointerEvent)=>{const s=start;start=null;if(!s||s.id!==e.pointerId||window.getSelection()?.toString())return;const next=swipeDestination(view,e.clientX-s.x,e.clientY-s.y,performance.now()-s.t,root.clientWidth);if(!next)return;ignoreClickUntil=performance.now()+400;if(e.cancelable)e.preventDefault();playSwipeSfx();navigate(next);};
  const cancel=()=>{start=null;};
  // The capture-phase click blocker lives across the tab change just long enough for a generated click.
- const suppress=(e:MouseEvent)=>{if(performance.now()<lastSwipeUntil&&e.detail>0){e.preventDefault();e.stopImmediatePropagation();lastSwipeUntil=0;}};
- function finish(e:PointerEvent){up(e);if(ignoreClickUntil){lastSwipeUntil=ignoreClickUntil;window.addEventListener("click",suppress,{capture:true,once:true});setTimeout(()=>window.removeEventListener("click",suppress,true),400);}}
+ function finish(e:PointerEvent){up(e);if(ignoreClickUntil){const limit=ignoreClickUntil;ignoreClickUntil=0;const clear=()=>{window.removeEventListener("click",suppress,true);window.removeEventListener("pointerdown",clear,true);};const suppress=(event:MouseEvent)=>{if(performance.now()<limit&&event.detail>0){event.preventDefault();event.stopImmediatePropagation();}clear();};window.addEventListener("click",suppress,true);window.addEventListener("pointerdown",clear,true);setTimeout(clear,400);}}
  root.addEventListener("pointerdown",down as EventListener);window.addEventListener("pointermove",move,{passive:false});window.addEventListener("pointerup",finish);window.addEventListener("pointercancel",cancel);window.addEventListener("blur",cancel);
  return()=>{root.removeEventListener("pointerdown",down as EventListener);window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",finish);window.removeEventListener("pointercancel",cancel);window.removeEventListener("blur",cancel);};
  },[view,enabled,navigate]);
 }
-let lastSwipeUntil=0;
