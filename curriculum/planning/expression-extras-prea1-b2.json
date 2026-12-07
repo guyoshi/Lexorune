@@ -1,0 +1,923 @@
+{
+  "version": "2026-12-07.1",
+  "status": "approved-editorial-plan-not-unlock-authority",
+  "levels": {
+    "island": "Pre-A1",
+    "village": "A1",
+    "forest": "A1",
+    "city": "A1",
+    "desert": "A1",
+    "mountains": "A2",
+    "future": "A2",
+    "ocean": "A2",
+    "kingdom": "A2",
+    "crossroads": "B1",
+    "ruins": "B1",
+    "harbour": "B1",
+    "workshop": "B2",
+    "debate": "B2",
+    "observatory": "B2"
+  },
+  "units": [
+    {
+      "id": "island.extra.01",
+      "title": "A saudação escondida",
+      "world": "island",
+      "level": "Pre-A1",
+      "optional": true,
+      "status": "pilot-implemented",
+      "anchor": "island.courtesy",
+      "common": {
+        "en": [
+          "See you!",
+          "Take care!"
+        ],
+        "es": [
+          "¡Hasta pronto!",
+          "¡Que estés bien!"
+        ]
+      },
+      "regional": {
+        "en-GB": "Cheers!",
+        "en-US": "Hey there!",
+        "es-ES": "¡Buenas!",
+        "es-MX": "¡Qué tal!"
+      }
+    },
+    {
+      "id": "island.extra.02",
+      "title": "A fonte da gentileza",
+      "world": "island",
+      "level": "Pre-A1",
+      "optional": true,
+      "status": "pilot-implemented",
+      "anchor": "island.repair",
+      "common": {
+        "en": [
+          "No worries!",
+          "My pleasure!"
+        ],
+        "es": [
+          "No pasa nada",
+          "Con gusto"
+        ]
+      },
+      "regional": {
+        "en-GB": "That's all right",
+        "en-US": "You bet!",
+        "es-ES": "¡Vale!",
+        "es-MX": "¿Mande?"
+      }
+    },
+    {
+      "id": "village.extra.01",
+      "title": "O encontro na praça",
+      "world": "village",
+      "level": "A1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "How's it going?",
+          "Long time no see!"
+        ],
+        "es": [
+          "¿Cómo te va?",
+          "¡Cuánto tiempo!"
+        ]
+      },
+      "regional": {
+        "en-GB": "You all right?",
+        "en-US": "What's up?",
+        "es-ES": "¿Qué tal todo?",
+        "es-MX": "¿Qué onda?"
+      }
+    },
+    {
+      "id": "village.extra.02",
+      "title": "O convite",
+      "world": "village",
+      "level": "A1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Make yourself at home",
+          "Come on in!"
+        ],
+        "es": [
+          "Estás en tu casa",
+          "¡Pasa!"
+        ]
+      },
+      "regional": {
+        "en-GB": "Fancy a cuppa?",
+        "en-US": "Want to hang out?",
+        "es-ES": "¿Te apetece tomar algo?",
+        "es-MX": "¿Vamos por un café?"
+      }
+    },
+    {
+      "id": "forest.extra.01",
+      "title": "O relógio atrasado",
+      "world": "forest",
+      "level": "A1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Hang on a sec",
+          "In a minute"
+        ],
+        "es": [
+          "Un momentito",
+          "Enseguida"
+        ]
+      },
+      "regional": {
+        "en-GB": "Give us a minute",
+        "en-US": "Hold on a sec",
+        "es-ES": "Ahora mismo",
+        "es-MX": "Ahorita"
+      }
+    },
+    {
+      "id": "forest.extra.02",
+      "title": "O dia corrido",
+      "world": "forest",
+      "level": "A1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "I'm in a hurry",
+          "I'm running late"
+        ],
+        "es": [
+          "Tengo prisa",
+          "Se me hace tarde"
+        ]
+      },
+      "regional": {
+        "en-GB": "I'm off!",
+        "en-US": "I've got to run",
+        "es-ES": "Voy con prisa",
+        "es-MX": "Ya me voy"
+      }
+    },
+    {
+      "id": "city.extra.01",
+      "title": "A banca do mercado",
+      "world": "city",
+      "level": "A1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Just looking, thanks",
+          "That's a good deal"
+        ],
+        "es": [
+          "Solo estoy mirando",
+          "Está a buen precio"
+        ]
+      },
+      "regional": {
+        "en-GB": "How much is that, then?",
+        "en-US": "That's a bargain",
+        "es-ES": "¿Me cobras?",
+        "es-MX": "¿Cuánto le debo?"
+      }
+    },
+    {
+      "id": "city.extra.02",
+      "title": "A taverna",
+      "world": "city",
+      "level": "A1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "For here or to go?",
+          "Help yourself"
+        ],
+        "es": [
+          "¿Para aquí o para llevar?",
+          "Sírvete"
+        ]
+      },
+      "regional": {
+        "en-GB": "Eat in or take away?",
+        "en-US": "Can I get this to go?",
+        "es-ES": "Ponme un café, por favor",
+        "es-MX": "¿Me da un café, por favor?"
+      }
+    },
+    {
+      "id": "desert.extra.01",
+      "title": "A placa misteriosa",
+      "world": "desert",
+      "level": "A1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Right around the corner",
+          "Just down the road"
+        ],
+        "es": [
+          "A la vuelta de la esquina",
+          "Más adelante"
+        ]
+      },
+      "regional": {
+        "en-GB": "Mind the gap",
+        "en-US": "Watch your step",
+        "es-ES": "Sigue todo recto",
+        "es-MX": "Dale derecho"
+      }
+    },
+    {
+      "id": "desert.extra.02",
+      "title": "A partida",
+      "world": "desert",
+      "level": "A1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Here we go!",
+          "Safe travels!"
+        ],
+        "es": [
+          "¡Allá vamos!",
+          "¡Buen viaje!"
+        ]
+      },
+      "regional": {
+        "en-GB": "Have a good trip",
+        "en-US": "Have a good one",
+        "es-ES": "¡Que vaya bien!",
+        "es-MX": "¡Que te vaya bien!"
+      }
+    },
+    {
+      "id": "mountains.extra.01",
+      "title": "As histórias da fogueira",
+      "world": "mountains",
+      "level": "A2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Back in the day",
+          "The other day"
+        ],
+        "es": [
+          "En aquellos tiempos",
+          "El otro día"
+        ]
+      },
+      "regional": {
+        "en-GB": "Years ago",
+        "en-US": "Way back when",
+        "es-ES": "Hace un montón de tiempo",
+        "es-MX": "Hace un buen"
+      }
+    },
+    {
+      "id": "mountains.extra.02",
+      "title": "O imprevisto",
+      "world": "mountains",
+      "level": "A2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "What a day!",
+          "What a relief!"
+        ],
+        "es": [
+          "¡Vaya día!",
+          "¡Qué alivio!"
+        ]
+      },
+      "regional": {
+        "en-GB": "I'm knackered",
+        "en-US": "I'm beat",
+        "es-ES": "Estoy hecho polvo",
+        "es-MX": "Estoy bien cansado"
+      }
+    },
+    {
+      "id": "future.extra.01",
+      "title": "Combinando uma aventura",
+      "world": "future",
+      "level": "A2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "I'm up for it",
+          "Count me in"
+        ],
+        "es": [
+          "Cuenta conmigo",
+          "Me apunto"
+        ]
+      },
+      "regional": {
+        "en-GB": "Sounds like a plan",
+        "en-US": "I'm in",
+        "es-ES": "¡Me apetece!",
+        "es-MX": "¡Va!"
+      }
+    },
+    {
+      "id": "future.extra.02",
+      "title": "Mudança de planos",
+      "world": "future",
+      "level": "A2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Maybe another time",
+          "Something came up"
+        ],
+        "es": [
+          "Será en otra ocasión",
+          "Me ha surgido algo"
+        ]
+      },
+      "regional": {
+        "en-GB": "Can we leave it till another day?",
+        "en-US": "Take a rain check",
+        "es-ES": "Lo dejamos para otro día",
+        "es-MX": "Se me atravesó algo"
+      }
+    },
+    {
+      "id": "ocean.extra.01",
+      "title": "A onda das reações",
+      "world": "ocean",
+      "level": "A2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "No way!",
+          "That's great news!"
+        ],
+        "es": [
+          "¡No me digas!",
+          "¡Qué buena noticia!"
+        ]
+      },
+      "regional": {
+        "en-GB": "I'm chuffed",
+        "en-US": "That's awesome!",
+        "es-ES": "¡Qué guay!",
+        "es-MX": "¡Qué padre!"
+      }
+    },
+    {
+      "id": "ocean.extra.02",
+      "title": "O gosto de cada um",
+      "world": "ocean",
+      "level": "A2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Not my cup of tea",
+          "It's not for me"
+        ],
+        "es": [
+          "No es lo mío",
+          "Para gustos, los colores"
+        ]
+      },
+      "regional": {
+        "en-GB": "I quite like it",
+        "en-US": "I'm not really into it",
+        "es-ES": "¡Mola!",
+        "es-MX": "Me late"
+      }
+    },
+    {
+      "id": "kingdom.extra.01",
+      "title": "A mão amiga",
+      "world": "kingdom",
+      "level": "A2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Give me a hand",
+          "I've got your back"
+        ],
+        "es": [
+          "Echar una mano",
+          "Aquí estoy para lo que necesites"
+        ]
+      },
+      "regional": {
+        "en-GB": "Could you do me a favour?",
+        "en-US": "Can you do me a favor?",
+        "es-ES": "¿Me echas un cable?",
+        "es-MX": "¿Me haces el paro?"
+      }
+    },
+    {
+      "id": "kingdom.extra.02",
+      "title": "A tarefa simples",
+      "world": "kingdom",
+      "level": "A2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "A piece of cake",
+          "So far, so good"
+        ],
+        "es": [
+          "Ser pan comido",
+          "Hasta ahora, todo bien"
+        ]
+      },
+      "regional": {
+        "en-GB": "Bob's your uncle!",
+        "en-US": "Easy as pie",
+        "es-ES": "Es coser y cantar",
+        "es-MX": "Está papita"
+      }
+    },
+    {
+      "id": "crossroads.extra.01",
+      "title": "A bússola quebrada",
+      "world": "crossroads",
+      "level": "B1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Figure it out",
+          "Get the hang of it"
+        ],
+        "es": [
+          "Dar con la solución",
+          "Cogerle/tomarle el truco"
+        ]
+      },
+      "regional": {
+        "en-GB": "Get to grips with it",
+        "en-US": "Get the ball rolling",
+        "es-ES": "Cogerle el tranquillo",
+        "es-MX": "Agarrarle la onda"
+      }
+    },
+    {
+      "id": "crossroads.extra.02",
+      "title": "Uma decisão difícil",
+      "world": "crossroads",
+      "level": "B1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Make up your mind",
+          "Think it over"
+        ],
+        "es": [
+          "Tomar una decisión",
+          "Darle una vuelta"
+        ]
+      },
+      "regional": {
+        "en-GB": "Give it some thought",
+        "en-US": "Sleep on it",
+        "es-ES": "Déjame pensarlo",
+        "es-MX": "Déjame darle una pensada"
+      }
+    },
+    {
+      "id": "crossroads.extra.03",
+      "title": "O caminho errado",
+      "world": "crossroads",
+      "level": "B1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Go off track",
+          "Get back on track"
+        ],
+        "es": [
+          "Perder el rumbo",
+          "Volver al buen camino"
+        ]
+      },
+      "regional": {
+        "en-GB": "Take a wrong turning",
+        "en-US": "Take a wrong turn",
+        "es-ES": "Meter la pata",
+        "es-MX": "Regarla"
+      }
+    },
+    {
+      "id": "ruins.extra.01",
+      "title": "O segredo revelado",
+      "world": "ruins",
+      "level": "B1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Spill the beans",
+          "Keep it to yourself"
+        ],
+        "es": [
+          "Irse de la lengua",
+          "Guardar un secreto"
+        ]
+      },
+      "regional": {
+        "en-GB": "Let the cat out of the bag",
+        "en-US": "Don't give it away",
+        "es-ES": "No digas ni mu",
+        "es-MX": "No sueltes la sopa"
+      }
+    },
+    {
+      "id": "ruins.extra.02",
+      "title": "A lembrança perdida",
+      "world": "ruins",
+      "level": "B1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Ring a bell",
+          "Slip my mind"
+        ],
+        "es": [
+          "Sonarme de algo",
+          "Pasárseme por alto"
+        ]
+      },
+      "regional": {
+        "en-GB": "It's on the tip of my tongue",
+        "en-US": "That takes me back",
+        "es-ES": "Lo tengo en la punta de la lengua",
+        "es-MX": "Se me fue el avión"
+      }
+    },
+    {
+      "id": "ruins.extra.03",
+      "title": "A surpresa da história",
+      "world": "ruins",
+      "level": "B1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Out of the blue",
+          "To cut a long story short"
+        ],
+        "es": [
+          "De la nada",
+          "En pocas palabras"
+        ]
+      },
+      "regional": {
+        "en-GB": "I was taken aback",
+        "en-US": "Long story short",
+        "es-ES": "Me quedé de piedra",
+        "es-MX": "Me quedé de a seis"
+      }
+    },
+    {
+      "id": "harbour.extra.01",
+      "title": "Quebrando o gelo",
+      "world": "harbour",
+      "level": "B1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Break the ice",
+          "Get along with someone"
+        ],
+        "es": [
+          "Romper el hielo",
+          "Llevarse bien"
+        ]
+      },
+      "regional": {
+        "en-GB": "Have a chat",
+        "en-US": "Shoot the breeze",
+        "es-ES": "Hacer buenas migas",
+        "es-MX": "Echar la plática"
+      }
+    },
+    {
+      "id": "harbour.extra.02",
+      "title": "A conversa honesta",
+      "world": "harbour",
+      "level": "B1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "To be honest",
+          "Fair enough"
+        ],
+        "es": [
+          "Para ser sincero",
+          "Tiene sentido"
+        ]
+      },
+      "regional": {
+        "en-GB": "I see your point",
+        "en-US": "I hear you",
+        "es-ES": "Ya te digo",
+        "es-MX": "La verdad es que…"
+      }
+    },
+    {
+      "id": "harbour.extra.03",
+      "title": "Uma palavra de incentivo",
+      "world": "harbour",
+      "level": "B1",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Hang in there",
+          "Fingers crossed"
+        ],
+        "es": [
+          "No te rindas",
+          "Cruzar los dedos"
+        ]
+      },
+      "regional": {
+        "en-GB": "Keep your chin up",
+        "en-US": "You've got this",
+        "es-ES": "¡Mucho ánimo!",
+        "es-MX": "¡Échale ganas!"
+      }
+    },
+    {
+      "id": "workshop.extra.01",
+      "title": "O projeto em equipe",
+      "world": "workshop",
+      "level": "B2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Be on the same page",
+          "Pull your weight"
+        ],
+        "es": [
+          "Estar en sintonía",
+          "Arrimar el hombro"
+        ]
+      },
+      "regional": {
+        "en-GB": "Get stuck in",
+        "en-US": "Step up to the plate",
+        "es-ES": "Ponerse las pilas",
+        "es-MX": "Poner manos a la obra"
+      }
+    },
+    {
+      "id": "workshop.extra.02",
+      "title": "Negociando recursos",
+      "world": "workshop",
+      "level": "B2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Cut corners",
+          "On a tight budget"
+        ],
+        "es": [
+          "Abaratar costes/costos",
+          "Costar un ojo de la cara"
+        ]
+      },
+      "regional": {
+        "en-GB": "At a push",
+        "en-US": "A ballpark figure",
+        "es-ES": "Ajustarse al presupuesto",
+        "es-MX": "Hacer rendir el dinero"
+      }
+    },
+    {
+      "id": "workshop.extra.03",
+      "title": "A solução criativa",
+      "world": "workshop",
+      "level": "B2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Think outside the box",
+          "Iron out the details"
+        ],
+        "es": [
+          "Buscarle la vuelta",
+          "Pulir los detalles"
+        ]
+      },
+      "regional": {
+        "en-GB": "Back to the drawing board",
+        "en-US": "A game changer",
+        "es-ES": "Dar en el clavo",
+        "es-MX": "Darle al clavo"
+      }
+    },
+    {
+      "id": "debate.extra.01",
+      "title": "Discordar sem brigar",
+      "world": "debate",
+      "level": "B2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "I beg to differ",
+          "Let's agree to disagree"
+        ],
+        "es": [
+          "Discrepo en ese punto",
+          "Estamos de acuerdo en discrepar"
+        ]
+      },
+      "regional": {
+        "en-GB": "I'm not entirely convinced",
+        "en-US": "I'm not buying that",
+        "es-ES": "No lo veo tan claro",
+        "es-MX": "No estoy tan seguro de eso"
+      }
+    },
+    {
+      "id": "debate.extra.02",
+      "title": "Olhando os dois lados",
+      "world": "debate",
+      "level": "B2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "On balance",
+          "To a certain extent"
+        ],
+        "es": [
+          "A fin de cuentas",
+          "Hasta cierto punto"
+        ]
+      },
+      "regional": {
+        "en-GB": "Having said that",
+        "en-US": "That being said",
+        "es-ES": "Dicho esto",
+        "es-MX": "Ahora bien"
+      }
+    },
+    {
+      "id": "debate.extra.03",
+      "title": "Argumento ou exagero?",
+      "world": "debate",
+      "level": "B2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Take it with a pinch/grain of salt",
+          "Miss the point"
+        ],
+        "es": [
+          "Tomarlo con cautela",
+          "Irse por las ramas"
+        ]
+      },
+      "regional": {
+        "en-GB": "Take it with a pinch of salt",
+        "en-US": "Take it with a grain of salt",
+        "es-ES": "No viene al caso",
+        "es-MX": "No tiene nada que ver"
+      }
+    },
+    {
+      "id": "observatory.extra.01",
+      "title": "A ideia nas entrelinhas",
+      "world": "observatory",
+      "level": "B2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Read between the lines",
+          "Get the gist"
+        ],
+        "es": [
+          "Leer entre líneas",
+          "Captar la idea general"
+        ]
+      },
+      "regional": {
+        "en-GB": "What they're getting at is…",
+        "en-US": "Here's the takeaway",
+        "es-ES": "En el fondo",
+        "es-MX": "En pocas palabras, lo importante es…"
+      }
+    },
+    {
+      "id": "observatory.extra.02",
+      "title": "Mudanças e consequências",
+      "world": "observatory",
+      "level": "B2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "A blessing in disguise",
+          "Every cloud has a silver lining"
+        ],
+        "es": [
+          "No hay mal que por bien no venga",
+          "Ver el lado bueno"
+        ]
+      },
+      "regional": {
+        "en-GB": "It's swings and roundabouts",
+        "en-US": "A silver lining",
+        "es-ES": "Una de cal y otra de arena",
+        "es-MX": "Al mal tiempo, buena cara"
+      }
+    },
+    {
+      "id": "observatory.extra.03",
+      "title": "O último conselho",
+      "world": "observatory",
+      "level": "B2",
+      "optional": true,
+      "status": "planned-review-required",
+      "anchor": null,
+      "common": {
+        "en": [
+          "Food for thought",
+          "Put things into perspective"
+        ],
+        "es": [
+          "Dar que pensar",
+          "Poner las cosas en perspectiva"
+        ]
+      },
+      "regional": {
+        "en-GB": "In the grand scheme of things",
+        "en-US": "See the big picture",
+        "es-ES": "Con perspectiva",
+        "es-MX": "Viéndolo en conjunto"
+      }
+    }
+  ]
+}

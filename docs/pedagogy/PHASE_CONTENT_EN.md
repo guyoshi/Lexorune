@@ -1274,3 +1274,46 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 - Tarefa: Ler e ouvir fontes inéditas, discutir espontaneamente, escrever argumento e síntese mediada
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
 
+
+
+## Descobertas opcionais aprovadas (separadas da contagem central)
+Ver [plano e critérios](EXPRESSION_EXTRAS.md). As duas primeiras são piloto implementado; outras 34 são planejamento, não desbloqueios. Cada fase: duas fórmulas comuns + uma por variante; revisar sentidos, sobreposição, registro e fontes antes de liberar.
+
+| Nível | ID · título | Comuns | en-GB | en-US |
+|---|---|---|---|---|
+| Pre-A1 | island.extra.01 · A saudação escondida | See you!; Take care! | Cheers! | Hey there! |
+| Pre-A1 | island.extra.02 · A fonte da gentileza | No worries!; My pleasure! | That's all right | You bet! |
+| A1 | village.extra.01 · O encontro na praça | How's it going?; Long time no see! | You all right? | What's up? |
+| A1 | village.extra.02 · O convite | Make yourself at home; Come on in! | Fancy a cuppa? | Want to hang out? |
+| A1 | forest.extra.01 · O relógio atrasado | Hang on a sec; In a minute | Give us a minute | Hold on a sec |
+| A1 | forest.extra.02 · O dia corrido | I'm in a hurry; I'm running late | I'm off! | I've got to run |
+| A1 | city.extra.01 · A banca do mercado | Just looking, thanks; That's a good deal | How much is that, then? | That's a bargain |
+| A1 | city.extra.02 · A taverna | For here or to go?; Help yourself | Eat in or take away? | Can I get this to go? |
+| A1 | desert.extra.01 · A placa misteriosa | Right around the corner; Just down the road | Mind the gap | Watch your step |
+| A1 | desert.extra.02 · A partida | Here we go!; Safe travels! | Have a good trip | Have a good one |
+| A2 | mountains.extra.01 · As histórias da fogueira | Back in the day; The other day | Years ago | Way back when |
+| A2 | mountains.extra.02 · O imprevisto | What a day!; What a relief! | I'm knackered | I'm beat |
+| A2 | future.extra.01 · Combinando uma aventura | I'm up for it; Count me in | Sounds like a plan | I'm in |
+| A2 | future.extra.02 · Mudança de planos | Maybe another time; Something came up | Can we leave it till another day? | Take a rain check |
+| A2 | ocean.extra.01 · A onda das reações | No way!; That's great news! | I'm chuffed | That's awesome! |
+| A2 | ocean.extra.02 · O gosto de cada um | Not my cup of tea; It's not for me | I quite like it | I'm not really into it |
+| A2 | kingdom.extra.01 · A mão amiga | Give me a hand; I've got your back | Could you do me a favour? | Can you do me a favor? |
+| A2 | kingdom.extra.02 · A tarefa simples | A piece of cake; So far, so good | Bob's your uncle! | Easy as pie |
+| B1 | crossroads.extra.01 · A bússola quebrada | Figure it out; Get the hang of it | Get to grips with it | Get the ball rolling |
+| B1 | crossroads.extra.02 · Uma decisão difícil | Make up your mind; Think it over | Give it some thought | Sleep on it |
+| B1 | crossroads.extra.03 · O caminho errado | Go off track; Get back on track | Take a wrong turning | Take a wrong turn |
+| B1 | ruins.extra.01 · O segredo revelado | Spill the beans; Keep it to yourself | Let the cat out of the bag | Don't give it away |
+| B1 | ruins.extra.02 · A lembrança perdida | Ring a bell; Slip my mind | It's on the tip of my tongue | That takes me back |
+| B1 | ruins.extra.03 · A surpresa da história | Out of the blue; To cut a long story short | I was taken aback | Long story short |
+| B1 | harbour.extra.01 · Quebrando o gelo | Break the ice; Get along with someone | Have a chat | Shoot the breeze |
+| B1 | harbour.extra.02 · A conversa honesta | To be honest; Fair enough | I see your point | I hear you |
+| B1 | harbour.extra.03 · Uma palavra de incentivo | Hang in there; Fingers crossed | Keep your chin up | You've got this |
+| B2 | workshop.extra.01 · O projeto em equipe | Be on the same page; Pull your weight | Get stuck in | Step up to the plate |
+| B2 | workshop.extra.02 · Negociando recursos | Cut corners; On a tight budget | At a push | A ballpark figure |
+| B2 | workshop.extra.03 · A solução criativa | Think outside the box; Iron out the details | Back to the drawing board | A game changer |
+| B2 | debate.extra.01 · Discordar sem brigar | I beg to differ; Let's agree to disagree | I'm not entirely convinced | I'm not buying that |
+| B2 | debate.extra.02 · Olhando os dois lados | On balance; To a certain extent | Having said that | That being said |
+| B2 | debate.extra.03 · Argumento ou exagero? | Take it with a pinch/grain of salt; Miss the point | Take it with a pinch of salt | Take it with a grain of salt |
+| B2 | observatory.extra.01 · A ideia nas entrelinhas | Read between the lines; Get the gist | What they're getting at is… | Here's the takeaway |
+| B2 | observatory.extra.02 · Mudanças e consequências | A blessing in disguise; Every cloud has a silver lining | It's swings and roundabouts | A silver lining |
+| B2 | observatory.extra.03 · O último conselho | Food for thought; Put things into perspective | In the grand scheme of things | See the big picture |

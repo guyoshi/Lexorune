@@ -226,3 +226,46 @@ Plano de construção, não conteúdo liberado. Fase = objetivo, não uma única
 | 7. Síntese de tempos, modos e estruturas | subordinadas sustantivas, relativas y adverbiales; concordancia temporal; se; pronombres; por/para | conceitos, estudos, sociedade | Explicar conceito complexo e revisar escolhas de modo e coesão | L R S W |
 | 8. Ortografia, coerência e revisão avançada | tildes diacríticas, interrogativos/exclamativos indirectos, puntuación de incisos, concordancia, dequeísmo/queísmo | relatórios, ensaios, sínteses | Revisar texto próprio e explicar escolhas de pontuação e registro | R W M |
 | 9. Travessia B2: comunicação independente | repertório A0–B2, precisão e fluidez funcional | temas cotidianos, profissionais, abstratos e novos | Ler e ouvir fontes inéditas, discutir espontaneamente, escrever argumento e síntese mediada | L R S W I M |
+
+
+## Descobertas opcionais aprovadas (separadas da contagem central)
+Ver [plano e critérios](EXPRESSION_EXTRAS.md). As duas primeiras são piloto implementado; outras 34 são planejamento, não desbloqueios. Cada fase: duas fórmulas comuns + uma por variante; revisar sentidos, sobreposição, registro e fontes antes de liberar.
+
+| Nível | ID · título | Comuns | es-ES | es-MX |
+|---|---|---|---|---|
+| Pre-A1 | island.extra.01 · A saudação escondida | ¡Hasta pronto!; ¡Que estés bien! | ¡Buenas! | ¡Qué tal! |
+| Pre-A1 | island.extra.02 · A fonte da gentileza | No pasa nada; Con gusto | ¡Vale! | ¿Mande? |
+| A1 | village.extra.01 · O encontro na praça | ¿Cómo te va?; ¡Cuánto tiempo! | ¿Qué tal todo? | ¿Qué onda? |
+| A1 | village.extra.02 · O convite | Estás en tu casa; ¡Pasa! | ¿Te apetece tomar algo? | ¿Vamos por un café? |
+| A1 | forest.extra.01 · O relógio atrasado | Un momentito; Enseguida | Ahora mismo | Ahorita |
+| A1 | forest.extra.02 · O dia corrido | Tengo prisa; Se me hace tarde | Voy con prisa | Ya me voy |
+| A1 | city.extra.01 · A banca do mercado | Solo estoy mirando; Está a buen precio | ¿Me cobras? | ¿Cuánto le debo? |
+| A1 | city.extra.02 · A taverna | ¿Para aquí o para llevar?; Sírvete | Ponme un café, por favor | ¿Me da un café, por favor? |
+| A1 | desert.extra.01 · A placa misteriosa | A la vuelta de la esquina; Más adelante | Sigue todo recto | Dale derecho |
+| A1 | desert.extra.02 · A partida | ¡Allá vamos!; ¡Buen viaje! | ¡Que vaya bien! | ¡Que te vaya bien! |
+| A2 | mountains.extra.01 · As histórias da fogueira | En aquellos tiempos; El otro día | Hace un montón de tiempo | Hace un buen |
+| A2 | mountains.extra.02 · O imprevisto | ¡Vaya día!; ¡Qué alivio! | Estoy hecho polvo | Estoy bien cansado |
+| A2 | future.extra.01 · Combinando uma aventura | Cuenta conmigo; Me apunto | ¡Me apetece! | ¡Va! |
+| A2 | future.extra.02 · Mudança de planos | Será en otra ocasión; Me ha surgido algo | Lo dejamos para otro día | Se me atravesó algo |
+| A2 | ocean.extra.01 · A onda das reações | ¡No me digas!; ¡Qué buena noticia! | ¡Qué guay! | ¡Qué padre! |
+| A2 | ocean.extra.02 · O gosto de cada um | No es lo mío; Para gustos, los colores | ¡Mola! | Me late |
+| A2 | kingdom.extra.01 · A mão amiga | Echar una mano; Aquí estoy para lo que necesites | ¿Me echas un cable? | ¿Me haces el paro? |
+| A2 | kingdom.extra.02 · A tarefa simples | Ser pan comido; Hasta ahora, todo bien | Es coser y cantar | Está papita |
+| B1 | crossroads.extra.01 · A bússola quebrada | Dar con la solución; Cogerle/tomarle el truco | Cogerle el tranquillo | Agarrarle la onda |
+| B1 | crossroads.extra.02 · Uma decisão difícil | Tomar una decisión; Darle una vuelta | Déjame pensarlo | Déjame darle una pensada |
+| B1 | crossroads.extra.03 · O caminho errado | Perder el rumbo; Volver al buen camino | Meter la pata | Regarla |
+| B1 | ruins.extra.01 · O segredo revelado | Irse de la lengua; Guardar un secreto | No digas ni mu | No sueltes la sopa |
+| B1 | ruins.extra.02 · A lembrança perdida | Sonarme de algo; Pasárseme por alto | Lo tengo en la punta de la lengua | Se me fue el avión |
+| B1 | ruins.extra.03 · A surpresa da história | De la nada; En pocas palabras | Me quedé de piedra | Me quedé de a seis |
+| B1 | harbour.extra.01 · Quebrando o gelo | Romper el hielo; Llevarse bien | Hacer buenas migas | Echar la plática |
+| B1 | harbour.extra.02 · A conversa honesta | Para ser sincero; Tiene sentido | Ya te digo | La verdad es que… |
+| B1 | harbour.extra.03 · Uma palavra de incentivo | No te rindas; Cruzar los dedos | ¡Mucho ánimo! | ¡Échale ganas! |
+| B2 | workshop.extra.01 · O projeto em equipe | Estar en sintonía; Arrimar el hombro | Ponerse las pilas | Poner manos a la obra |
+| B2 | workshop.extra.02 · Negociando recursos | Abaratar costes/costos; Costar un ojo de la cara | Ajustarse al presupuesto | Hacer rendir el dinero |
+| B2 | workshop.extra.03 · A solução criativa | Buscarle la vuelta; Pulir los detalles | Dar en el clavo | Darle al clavo |
+| B2 | debate.extra.01 · Discordar sem brigar | Discrepo en ese punto; Estamos de acuerdo en discrepar | No lo veo tan claro | No estoy tan seguro de eso |
+| B2 | debate.extra.02 · Olhando os dois lados | A fin de cuentas; Hasta cierto punto | Dicho esto | Ahora bien |
+| B2 | debate.extra.03 · Argumento ou exagero? | Tomarlo con cautela; Irse por las ramas | No viene al caso | No tiene nada que ver |
+| B2 | observatory.extra.01 · A ideia nas entrelinhas | Leer entre líneas; Captar la idea general | En el fondo | En pocas palabras, lo importante es… |
+| B2 | observatory.extra.02 · Mudanças e consequências | No hay mal que por bien no venga; Ver el lado bueno | Una de cal y otra de arena | Al mal tiempo, buena cara |
+| B2 | observatory.extra.03 · O último conselho | Dar que pensar; Poner las cosas en perspectiva | Con perspectiva | Viéndolo en conjunto |
