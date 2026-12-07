@@ -28,7 +28,7 @@ export const emptySnapshot=():Snapshot=>({cursor:0,outcomes:[]});
 export function supportLanguage(locale:string):Support {return locale.startsWith("en")?"en":locale.startsWith("es")?"es":"pt";}
 export function targetLanguage(locale:string):Target {return locale.startsWith("es")?"es":"en";}
 export function phrase(index:number,locale:string){return chunks[index][targetLanguage(locale)];}
-export function meaning(index:number,locale:string,targetLocale?:string){if(locale.startsWith("en")&&targetLocale?.startsWith("en"))return ["A general greeting","A morning greeting","A farewell"][index];return chunks[index][supportLanguage(locale)];}
+export function meaning(index:number,locale:string,targetLocale?:string){if(locale.startsWith("en")&&targetLocale?.startsWith("en"))return ["Hello","Good morning","Goodbye"][index];return chunks[index][supportLanguage(locale)];}
 export function normalise(text:string){return text.normalize("NFC").toLocaleLowerCase().trim().replace(/[.!?¡¿,;:]+/g,"").replace(/\s+/g," ").trim();}
 export function gradeRecall(index:number,locale:string,answer:string){
  const key=targetLanguage(locale),a=normalise(answer);

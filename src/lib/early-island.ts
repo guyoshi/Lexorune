@@ -2,10 +2,12 @@
 export type TargetLocale="en-GB"|"en-US"|"es-ES"|"es-MX";
 export type SupportLocale="pt-BR"|"en-GB";
 type Bilingual={pt:string;en:string};
-export type CoreChunk={id:string;en:string;es:string;meaning:Bilingual;context:Bilingual;aliasesEn:readonly string[];aliasesEs:readonly string[]};
+// Convenção: `meaning` é sempre a tradução direta na língua da interface (ex.: "Bom dia" / "Good morning"), nunca uma descrição;
+// a explicação de uso fica em `note` (aparece só no botão "?"/"!").
+export type CoreChunk={id:string;en:string;es:string;note?:string;meaning:Bilingual;context:Bilingual;aliasesEn:readonly string[];aliasesEs:readonly string[]};
 export type EarlyPhase={id:string;title:Bilingual;objective:Bilingual;chunks:readonly CoreChunk[]};
 const b=(pt:string,en:string):Bilingual=>({pt,en});
-const c=(id:string,en:string,es:string,pt:string,gloss:string,situationPt:string,situationEn:string,aliasesEn:string[]=[],aliasesEs:string[]=[]):CoreChunk=>({id,en,es,meaning:b(pt,gloss),context:b(situationPt,situationEn),aliasesEn:[en,...aliasesEn],aliasesEs:[es,...aliasesEs]});
+const c=(id:string,en:string,es:string,pt:string,gloss:string,situationPt:string,situationEn:string,aliasesEn:string[]=[],aliasesEs:string[]=[]):CoreChunk=>({id,en,es,note:gloss,meaning:b(pt,en.replace(/[.!?]+$/,"")),context:b(situationPt,situationEn),aliasesEn:[en,...aliasesEn],aliasesEs:[es,...aliasesEs]});
 export const earlyPhases:readonly EarlyPhase[]=[
  {id:"island.greet",title:b("Cumprimentos","Greetings"),objective:b("Cumprimentar e despedir-se.","Greet someone and say goodbye."),chunks:[
  c("hello","Hello!","¡Hola!","Olá","A general greeting","Você encontra alguém e diz olá.","You meet someone and say hello.",["Hi"],[]),
