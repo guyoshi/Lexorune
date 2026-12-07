@@ -30,4 +30,4 @@ export function planBlocks(bank:readonly BlockExercise[],known:readonly string[]
  return eligible.sort((a,b)=>profile(a).priority-profile(b).priority||(Date.parse(profile(a).last?.created_at??"")||0)-(Date.parse(profile(b).last?.created_at??"")||0)||a.id.localeCompare(b.id)).slice(0,Math.max(1,Math.min(5,cap))).map(exercise=>({exercise,scaffold:profile(exercise).weak}));
 }
 // Recognition uses exact lexical rearrangement, not another plausible equivalent sentence.
-export function blockOptions(model:string):string[]{const tokens=model.split(" ");if(tokens.length<3)return [model];const bad=[...tokens];[bad[0],bad[1]]=[bad[1],bad[0]];const second=[...tokens];[second[1],second[2]]=[second[2],second[1]];return [...new Set([model,bad.join(" "),second.join(" ")])];}
+export function blockOptions(model:string):string[]{if(/[.!?][\s]+\p{L}|[.!?][\s]+[¡¿]/u.test(model))return [model];const tokens=model.split(" ");if(tokens.length<3)return [model];const bad=[...tokens];[bad[0],bad[1]]=[bad[1],bad[0]];const second=[...tokens];[second[1],second[2]]=[second[2],second[1]];return [...new Set([model,bad.join(" "),second.join(" ")])];}

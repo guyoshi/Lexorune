@@ -1230,5 +1230,1977 @@
     "wrong_patterns": {
       "yo necesita ayuda por favor": "conjugation"
     }
+  },
+  {
+    "id": "greet-arrive-leave",
+    "phase_id": "island.greet",
+    "frame_id": "morning",
+    "required_chunks": [
+      "morning",
+      "bye"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Ao chegar pela manhã, cumprimente. Depois, ao sair, despeça-se.",
+    "prompt_en": "Greet someone on arrival in the morning. Later, say goodbye as you leave.",
+    "model": "Good morning! Goodbye!",
+    "answers": [
+      "good morning goodbye"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "greet-arrive-leave",
+    "phase_id": "island.greet",
+    "frame_id": "morning",
+    "required_chunks": [
+      "morning",
+      "bye"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Ao chegar pela manhã, cumprimente. Depois, ao sair, despeça-se.",
+    "prompt_en": "Greet someone on arrival in the morning. Later, say goodbye as you leave.",
+    "model": "Good morning! Goodbye!",
+    "answers": [
+      "good morning goodbye"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "greet-arrive-leave",
+    "phase_id": "island.greet",
+    "frame_id": "morning",
+    "required_chunks": [
+      "morning",
+      "bye"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Ao chegar pela manhã, cumprimente. Depois, ao sair, despeça-se.",
+    "prompt_en": "Greet someone on arrival in the morning. Later, say goodbye as you leave.",
+    "model": "¡Buenos días! ¡Adiós!",
+    "answers": [
+      "buenos días adiós"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "greet-arrive-leave",
+    "phase_id": "island.greet",
+    "frame_id": "morning",
+    "required_chunks": [
+      "morning",
+      "bye"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Ao chegar pela manhã, cumprimente. Depois, ao sair, despeça-se.",
+    "prompt_en": "Greet someone on arrival in the morning. Later, say goodbye as you leave.",
+    "model": "¡Buenos días! ¡Adiós!",
+    "answers": [
+      "buenos días adiós"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "greet-two-times",
+    "phase_id": "island.greet",
+    "frame_id": "hello",
+    "required_chunks": [
+      "hello",
+      "bye"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga olá ao chegar e adeus ao sair.",
+    "prompt_en": "Say hello on arrival and goodbye on leaving.",
+    "model": "Hello! Goodbye!",
+    "answers": [
+      "hello goodbye"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "greet-two-times",
+    "phase_id": "island.greet",
+    "frame_id": "hello",
+    "required_chunks": [
+      "hello",
+      "bye"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga olá ao chegar e adeus ao sair.",
+    "prompt_en": "Say hello on arrival and goodbye on leaving.",
+    "model": "Hello! Goodbye!",
+    "answers": [
+      "hello goodbye"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "greet-two-times",
+    "phase_id": "island.greet",
+    "frame_id": "hello",
+    "required_chunks": [
+      "hello",
+      "bye"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga olá ao chegar e adeus ao sair.",
+    "prompt_en": "Say hello on arrival and goodbye on leaving.",
+    "model": "¡Hola! ¡Adiós!",
+    "answers": [
+      "hola adiós"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "greet-two-times",
+    "phase_id": "island.greet",
+    "frame_id": "hello",
+    "required_chunks": [
+      "hello",
+      "bye"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga olá ao chegar e adeus ao sair.",
+    "prompt_en": "Say hello on arrival and goodbye on leaving.",
+    "model": "¡Hola! ¡Adiós!",
+    "answers": [
+      "hola adiós"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "courtesy-apology",
+    "phase_id": "island.courtesy",
+    "frame_id": "excuse",
+    "required_chunks": [
+      "excuse",
+      "sorry"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Chame a atenção com licença e peça desculpas por um engano.",
+    "prompt_en": "Get someone's attention politely and apologise for a mistake.",
+    "model": "Excuse me. I'm sorry.",
+    "answers": [
+      "excuse me i'm sorry",
+      "excuse me i am sorry"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "courtesy-apology",
+    "phase_id": "island.courtesy",
+    "frame_id": "excuse",
+    "required_chunks": [
+      "excuse",
+      "sorry"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Chame a atenção com licença e peça desculpas por um engano.",
+    "prompt_en": "Get someone's attention politely and apologise for a mistake.",
+    "model": "Excuse me. I'm sorry.",
+    "answers": [
+      "excuse me i'm sorry",
+      "excuse me i am sorry"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "courtesy-apology",
+    "phase_id": "island.courtesy",
+    "frame_id": "excuse",
+    "required_chunks": [
+      "excuse",
+      "sorry"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Chame a atenção com licença e peça desculpas por um engano.",
+    "prompt_en": "Get someone's attention politely and apologise for a mistake.",
+    "model": "Perdón. Lo siento.",
+    "answers": [
+      "perdón lo siento"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "courtesy-apology",
+    "phase_id": "island.courtesy",
+    "frame_id": "excuse",
+    "required_chunks": [
+      "excuse",
+      "sorry"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Chame a atenção com licença e peça desculpas por um engano.",
+    "prompt_en": "Get someone's attention politely and apologise for a mistake.",
+    "model": "Perdón. Lo siento.",
+    "answers": [
+      "perdón lo siento"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "courtesy-thank",
+    "phase_id": "island.courtesy",
+    "frame_id": "excuse",
+    "required_chunks": [
+      "excuse",
+      "thanks"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Imagine dois momentos: chame a atenção de alguém e, depois da ajuda, agradeça.",
+    "prompt_en": "Imagine two moments: get someone's attention and, after receiving help, thank them.",
+    "model": "Excuse me. Thank you.",
+    "answers": [
+      "excuse me thank you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "courtesy-thank",
+    "phase_id": "island.courtesy",
+    "frame_id": "excuse",
+    "required_chunks": [
+      "excuse",
+      "thanks"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Imagine dois momentos: chame a atenção de alguém e, depois da ajuda, agradeça.",
+    "prompt_en": "Imagine two moments: get someone's attention and, after receiving help, thank them.",
+    "model": "Excuse me. Thank you.",
+    "answers": [
+      "excuse me thank you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "courtesy-thank",
+    "phase_id": "island.courtesy",
+    "frame_id": "excuse",
+    "required_chunks": [
+      "excuse",
+      "thanks"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Imagine dois momentos: chame a atenção de alguém e, depois da ajuda, agradeça.",
+    "prompt_en": "Imagine two moments: get someone's attention and, after receiving help, thank them.",
+    "model": "Perdón. Gracias.",
+    "answers": [
+      "perdón gracias"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "courtesy-thank",
+    "phase_id": "island.courtesy",
+    "frame_id": "excuse",
+    "required_chunks": [
+      "excuse",
+      "thanks"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Imagine dois momentos: chame a atenção de alguém e, depois da ajuda, agradeça.",
+    "prompt_en": "Imagine two moments: get someone's attention and, after receiving help, thank them.",
+    "model": "Perdón. Gracias.",
+    "answers": [
+      "perdón gracias"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "name-return",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "and-you"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Apresente-se como Ana e devolva a pergunta.",
+    "prompt_en": "Introduce yourself as Ana and return the question.",
+    "model": "My name is Ana. And you?",
+    "answers": [
+      "my name is ana and you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "name-return",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "and-you"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Apresente-se como Ana e devolva a pergunta.",
+    "prompt_en": "Introduce yourself as Ana and return the question.",
+    "model": "My name is Ana. And you?",
+    "answers": [
+      "my name is ana and you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "name-return",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "and-you"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Apresente-se como Ana e devolva a pergunta.",
+    "prompt_en": "Introduce yourself as Ana and return the question.",
+    "model": "Me llamo Ana. ¿Y tú?",
+    "answers": [
+      "me llamo ana y tú"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "name-return",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "and-you"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Apresente-se como Ana e devolva a pergunta.",
+    "prompt_en": "Introduce yourself as Ana and return the question.",
+    "model": "Me llamo Ana. ¿Y tú?",
+    "answers": [
+      "me llamo ana y tú"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "name-meet",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "meet"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Apresente-se como Ana e diga que é um prazer conhecer a pessoa.",
+    "prompt_en": "Introduce yourself as Ana and say it is nice to meet them.",
+    "model": "My name is Ana. Nice to meet you.",
+    "answers": [
+      "my name is ana nice to meet you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "name-meet",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "meet"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Apresente-se como Ana e diga que é um prazer conhecer a pessoa.",
+    "prompt_en": "Introduce yourself as Ana and say it is nice to meet them.",
+    "model": "My name is Ana. Nice to meet you.",
+    "answers": [
+      "my name is ana nice to meet you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "name-meet",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "meet"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Apresente-se como Ana e diga que é um prazer conhecer a pessoa.",
+    "prompt_en": "Introduce yourself as Ana and say it is nice to meet them.",
+    "model": "Me llamo Ana. Mucho gusto.",
+    "answers": [
+      "me llamo ana mucho gusto"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "name-meet",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "meet"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Apresente-se como Ana e diga que é um prazer conhecer a pessoa.",
+    "prompt_en": "Introduce yourself as Ana and say it is nice to meet them.",
+    "model": "Me llamo Ana. Mucho gusto.",
+    "answers": [
+      "me llamo ana mucho gusto"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "repair-repeat",
+    "phase_id": "island.repair",
+    "frame_id": "understand",
+    "required_chunks": [
+      "understand",
+      "repeat"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que não entendeu e peça que repitam.",
+    "prompt_en": "Say you did not understand and ask for repetition.",
+    "model": "I don't understand. Can you repeat that, please?",
+    "answers": [
+      "i don't understand can you repeat that please",
+      "i do not understand can you repeat that please"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "repair-repeat",
+    "phase_id": "island.repair",
+    "frame_id": "understand",
+    "required_chunks": [
+      "understand",
+      "repeat"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que não entendeu e peça que repitam.",
+    "prompt_en": "Say you did not understand and ask for repetition.",
+    "model": "I don't understand. Can you repeat that, please?",
+    "answers": [
+      "i don't understand can you repeat that please",
+      "i do not understand can you repeat that please"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "repair-repeat",
+    "phase_id": "island.repair",
+    "frame_id": "understand",
+    "required_chunks": [
+      "understand",
+      "repeat"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que não entendeu e peça que repitam.",
+    "prompt_en": "Say you did not understand and ask for repetition.",
+    "model": "No entiendo. ¿Puedes repetirlo, por favor?",
+    "answers": [
+      "no entiendo puedes repetirlo por favor"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "repair-repeat",
+    "phase_id": "island.repair",
+    "frame_id": "understand",
+    "required_chunks": [
+      "understand",
+      "repeat"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que não entendeu e peça que repitam.",
+    "prompt_en": "Say you did not understand and ask for repetition.",
+    "model": "No entiendo. ¿Puedes repetirlo, por favor?",
+    "answers": [
+      "no entiendo puedes repetirlo por favor"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "repair-slow",
+    "phase_id": "island.repair",
+    "frame_id": "understand",
+    "required_chunks": [
+      "understand",
+      "slowly"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que não entendeu e peça que falem mais devagar.",
+    "prompt_en": "Say you did not understand and ask for slower speech.",
+    "model": "I don't understand. More slowly, please.",
+    "answers": [
+      "i don't understand more slowly please",
+      "i do not understand more slowly please"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "repair-slow",
+    "phase_id": "island.repair",
+    "frame_id": "understand",
+    "required_chunks": [
+      "understand",
+      "slowly"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que não entendeu e peça que falem mais devagar.",
+    "prompt_en": "Say you did not understand and ask for slower speech.",
+    "model": "I don't understand. More slowly, please.",
+    "answers": [
+      "i don't understand more slowly please",
+      "i do not understand more slowly please"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "repair-slow",
+    "phase_id": "island.repair",
+    "frame_id": "understand",
+    "required_chunks": [
+      "understand",
+      "slowly"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que não entendeu e peça que falem mais devagar.",
+    "prompt_en": "Say you did not understand and ask for slower speech.",
+    "model": "No entiendo. Más despacio, por favor.",
+    "answers": [
+      "no entiendo más despacio por favor"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "repair-slow",
+    "phase_id": "island.repair",
+    "frame_id": "understand",
+    "required_chunks": [
+      "understand",
+      "slowly"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que não entendeu e peça que falem mais devagar.",
+    "prompt_en": "Say you did not understand and ask for slower speech.",
+    "model": "No entiendo. Más despacio, por favor.",
+    "answers": [
+      "no entiendo más despacio por favor"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "repair-meaning",
+    "phase_id": "island.repair",
+    "frame_id": "meaning",
+    "required_chunks": [
+      "meaning",
+      "understand"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Pergunte o significado e diga que não entendeu.",
+    "prompt_en": "Ask what it means and say you did not understand.",
+    "model": "What does that mean? I don't understand.",
+    "answers": [
+      "what does that mean i don't understand",
+      "what does that mean i do not understand"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "repair-meaning",
+    "phase_id": "island.repair",
+    "frame_id": "meaning",
+    "required_chunks": [
+      "meaning",
+      "understand"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Pergunte o significado e diga que não entendeu.",
+    "prompt_en": "Ask what it means and say you did not understand.",
+    "model": "What does that mean? I don't understand.",
+    "answers": [
+      "what does that mean i don't understand",
+      "what does that mean i do not understand"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "repair-meaning",
+    "phase_id": "island.repair",
+    "frame_id": "meaning",
+    "required_chunks": [
+      "meaning",
+      "understand"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Pergunte o significado e diga que não entendeu.",
+    "prompt_en": "Ask what it means and say you did not understand.",
+    "model": "¿Qué significa eso? No entiendo.",
+    "answers": [
+      "qué significa eso no entiendo"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "repair-meaning",
+    "phase_id": "island.repair",
+    "frame_id": "meaning",
+    "required_chunks": [
+      "meaning",
+      "understand"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Pergunte o significado e diga que não entendeu.",
+    "prompt_en": "Ask what it means and say you did not understand.",
+    "model": "¿Qué significa eso? No entiendo.",
+    "answers": [
+      "qué significa eso no entiendo"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "state-fine-return",
+    "phase_id": "island.state",
+    "frame_id": "fine",
+    "required_chunks": [
+      "fine",
+      "and-you"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Responda que está bem e devolva a pergunta.",
+    "prompt_en": "Say you are fine and return the question.",
+    "model": "I'm fine. And you?",
+    "answers": [
+      "i'm fine and you",
+      "i am fine and you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "state-fine-return",
+    "phase_id": "island.state",
+    "frame_id": "fine",
+    "required_chunks": [
+      "fine",
+      "and-you"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Responda que está bem e devolva a pergunta.",
+    "prompt_en": "Say you are fine and return the question.",
+    "model": "I'm fine. And you?",
+    "answers": [
+      "i'm fine and you",
+      "i am fine and you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "state-fine-return",
+    "phase_id": "island.state",
+    "frame_id": "fine",
+    "required_chunks": [
+      "fine",
+      "and-you"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Responda que está bem e devolva a pergunta.",
+    "prompt_en": "Say you are fine and return the question.",
+    "model": "Estoy bien. ¿Y tú?",
+    "answers": [
+      "estoy bien y tú"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "state-fine-return",
+    "phase_id": "island.state",
+    "frame_id": "fine",
+    "required_chunks": [
+      "fine",
+      "and-you"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Responda que está bem e devolva a pergunta.",
+    "prompt_en": "Say you are fine and return the question.",
+    "model": "Estoy bien. ¿Y tú?",
+    "answers": [
+      "estoy bien y tú"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "state-tired-return",
+    "phase_id": "island.state",
+    "frame_id": "tired",
+    "required_chunks": [
+      "tired",
+      "and-you"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que está cansado/a e pergunte e você.",
+    "prompt_en": "Say you are tired and ask 'and you?'.",
+    "model": "I'm tired. And you?",
+    "answers": [
+      "i'm tired and you",
+      "i am tired and you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "state-tired-return",
+    "phase_id": "island.state",
+    "frame_id": "tired",
+    "required_chunks": [
+      "tired",
+      "and-you"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que está cansado/a e pergunte e você.",
+    "prompt_en": "Say you are tired and ask 'and you?'.",
+    "model": "I'm tired. And you?",
+    "answers": [
+      "i'm tired and you",
+      "i am tired and you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "state-tired-return",
+    "phase_id": "island.state",
+    "frame_id": "tired",
+    "required_chunks": [
+      "tired",
+      "and-you"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que está cansado/a e pergunte e você.",
+    "prompt_en": "Say you are tired and ask 'and you?'.",
+    "model": "Estoy cansado. ¿Y tú?",
+    "answers": [
+      "estoy cansado y tú",
+      "estoy cansada y tú"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "state-tired-return",
+    "phase_id": "island.state",
+    "frame_id": "tired",
+    "required_chunks": [
+      "tired",
+      "and-you"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que está cansado/a e pergunte e você.",
+    "prompt_en": "Say you are tired and ask 'and you?'.",
+    "model": "Estoy cansado. ¿Y tú?",
+    "answers": [
+      "estoy cansado y tú",
+      "estoy cansada y tú"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "identify-map-thanks",
+    "phase_id": "island.identify",
+    "frame_id": "map",
+    "required_chunks": [
+      "map",
+      "thanks"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Identifique o mapa entregue e agradeça.",
+    "prompt_en": "Identify the map you were given and thank the person.",
+    "model": "It's a map. Thank you.",
+    "answers": [
+      "it's a map thank you",
+      "it is a map thank you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "identify-map-thanks",
+    "phase_id": "island.identify",
+    "frame_id": "map",
+    "required_chunks": [
+      "map",
+      "thanks"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Identifique o mapa entregue e agradeça.",
+    "prompt_en": "Identify the map you were given and thank the person.",
+    "model": "It's a map. Thank you.",
+    "answers": [
+      "it's a map thank you",
+      "it is a map thank you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "identify-map-thanks",
+    "phase_id": "island.identify",
+    "frame_id": "map",
+    "required_chunks": [
+      "map",
+      "thanks"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Identifique o mapa entregue e agradeça.",
+    "prompt_en": "Identify the map you were given and thank the person.",
+    "model": "Es un mapa. Gracias.",
+    "answers": [
+      "es un mapa gracias"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "identify-map-thanks",
+    "phase_id": "island.identify",
+    "frame_id": "map",
+    "required_chunks": [
+      "map",
+      "thanks"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Identifique o mapa entregue e agradeça.",
+    "prompt_en": "Identify the map you were given and thank the person.",
+    "model": "Es un mapa. Gracias.",
+    "answers": [
+      "es un mapa gracias"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "identify-ticket-thanks",
+    "phase_id": "island.identify",
+    "frame_id": "ticket",
+    "required_chunks": [
+      "ticket",
+      "thanks"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Identifique a passagem entregue e agradeça.",
+    "prompt_en": "Identify the ticket you were given and thank the person.",
+    "model": "It's a ticket. Thank you.",
+    "answers": [
+      "it's a ticket thank you",
+      "it is a ticket thank you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "identify-ticket-thanks",
+    "phase_id": "island.identify",
+    "frame_id": "ticket",
+    "required_chunks": [
+      "ticket",
+      "thanks"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Identifique a passagem entregue e agradeça.",
+    "prompt_en": "Identify the ticket you were given and thank the person.",
+    "model": "It's a ticket. Thank you.",
+    "answers": [
+      "it's a ticket thank you",
+      "it is a ticket thank you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "identify-ticket-thanks",
+    "phase_id": "island.identify",
+    "frame_id": "ticket",
+    "required_chunks": [
+      "ticket",
+      "thanks"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Identifique a passagem entregue e agradeça.",
+    "prompt_en": "Identify the ticket you were given and thank the person.",
+    "model": "Es un billete. Gracias.",
+    "answers": [
+      "es un billete gracias"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "identify-ticket-thanks",
+    "phase_id": "island.identify",
+    "frame_id": "ticket",
+    "required_chunks": [
+      "ticket",
+      "thanks"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Identifique a passagem entregue e agradeça.",
+    "prompt_en": "Identify the ticket you were given and thank the person.",
+    "model": "Es un boleto. Gracias.",
+    "answers": [
+      "es un boleto gracias"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "identify-water-thanks",
+    "phase_id": "island.identify",
+    "frame_id": "water",
+    "required_chunks": [
+      "water",
+      "thanks"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Identifique a água e agradeça.",
+    "prompt_en": "Identify the water and say thank you.",
+    "model": "It's water. Thank you.",
+    "answers": [
+      "it's water thank you",
+      "it is water thank you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "identify-water-thanks",
+    "phase_id": "island.identify",
+    "frame_id": "water",
+    "required_chunks": [
+      "water",
+      "thanks"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Identifique a água e agradeça.",
+    "prompt_en": "Identify the water and say thank you.",
+    "model": "It's water. Thank you.",
+    "answers": [
+      "it's water thank you",
+      "it is water thank you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "identify-water-thanks",
+    "phase_id": "island.identify",
+    "frame_id": "water",
+    "required_chunks": [
+      "water",
+      "thanks"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Identifique a água e agradeça.",
+    "prompt_en": "Identify the water and say thank you.",
+    "model": "Es agua. Gracias.",
+    "answers": [
+      "es agua gracias"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "identify-water-thanks",
+    "phase_id": "island.identify",
+    "frame_id": "water",
+    "required_chunks": [
+      "water",
+      "thanks"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Identifique a água e agradeça.",
+    "prompt_en": "Identify the water and say thank you.",
+    "model": "Es agua. Gracias.",
+    "answers": [
+      "es agua gracias"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "have-ask-polite",
+    "phase_id": "island.have",
+    "frame_id": "have-water",
+    "required_chunks": [
+      "have-water",
+      "please"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Pergunte educadamente se a pessoa tem água, usando por favor.",
+    "prompt_en": "Politely ask whether someone has water, using please.",
+    "model": "Have you got water, please?",
+    "answers": [
+      "have you got water please"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "have-ask-polite",
+    "phase_id": "island.have",
+    "frame_id": "have-water",
+    "required_chunks": [
+      "have-water",
+      "please"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Pergunte educadamente se a pessoa tem água, usando por favor.",
+    "prompt_en": "Politely ask whether someone has water, using please.",
+    "model": "Do you have water, please?",
+    "answers": [
+      "do you have water please"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "have-ask-polite",
+    "phase_id": "island.have",
+    "frame_id": "have-water",
+    "required_chunks": [
+      "have-water",
+      "please"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Pergunte educadamente se a pessoa tem água, usando por favor.",
+    "prompt_en": "Politely ask whether someone has water, using please.",
+    "model": "¿Tienes agua, por favor?",
+    "answers": [
+      "tienes agua por favor"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "have-ask-polite",
+    "phase_id": "island.have",
+    "frame_id": "have-water",
+    "required_chunks": [
+      "have-water",
+      "please"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Pergunte educadamente se a pessoa tem água, usando por favor.",
+    "prompt_en": "Politely ask whether someone has water, using please.",
+    "model": "¿Tienes agua, por favor?",
+    "answers": [
+      "tienes agua por favor"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "need-want-ticket",
+    "phase_id": "island.need",
+    "frame_id": "want-map",
+    "required_chunks": [
+      "want-map",
+      "ticket"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que quer uma passagem.",
+    "prompt_en": "Say you want a ticket.",
+    "model": "I want a ticket.",
+    "answers": [
+      "i want a ticket"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "need-want-ticket",
+    "phase_id": "island.need",
+    "frame_id": "want-map",
+    "required_chunks": [
+      "want-map",
+      "ticket"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que quer uma passagem.",
+    "prompt_en": "Say you want a ticket.",
+    "model": "I want a ticket.",
+    "answers": [
+      "i want a ticket"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "need-want-ticket",
+    "phase_id": "island.need",
+    "frame_id": "want-map",
+    "required_chunks": [
+      "want-map",
+      "ticket"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que quer uma passagem.",
+    "prompt_en": "Say you want a ticket.",
+    "model": "Quiero un billete.",
+    "answers": [
+      "quiero un billete"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "need-want-ticket",
+    "phase_id": "island.need",
+    "frame_id": "want-map",
+    "required_chunks": [
+      "want-map",
+      "ticket"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que quer uma passagem.",
+    "prompt_en": "Say you want a ticket.",
+    "model": "Quiero un boleto.",
+    "answers": [
+      "quiero un boleto"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "need-like-ticket",
+    "phase_id": "island.need",
+    "frame_id": "like-water",
+    "required_chunks": [
+      "like-water",
+      "ticket"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Peça uma passagem usando gostaria e por favor.",
+    "prompt_en": "Politely request a ticket using I'd like and please.",
+    "model": "I'd like a ticket, please.",
+    "answers": [
+      "i'd like a ticket please",
+      "i would like a ticket please"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "need-like-ticket",
+    "phase_id": "island.need",
+    "frame_id": "like-water",
+    "required_chunks": [
+      "like-water",
+      "ticket"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Peça uma passagem usando gostaria e por favor.",
+    "prompt_en": "Politely request a ticket using I'd like and please.",
+    "model": "I'd like a ticket, please.",
+    "answers": [
+      "i'd like a ticket please",
+      "i would like a ticket please"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "need-like-ticket",
+    "phase_id": "island.need",
+    "frame_id": "like-water",
+    "required_chunks": [
+      "like-water",
+      "ticket"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Peça uma passagem usando gostaria e por favor.",
+    "prompt_en": "Politely request a ticket using I'd like and please.",
+    "model": "Quisiera un billete, por favor.",
+    "answers": [
+      "quisiera un billete por favor"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "need-like-ticket",
+    "phase_id": "island.need",
+    "frame_id": "like-water",
+    "required_chunks": [
+      "like-water",
+      "ticket"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Peça uma passagem usando gostaria e por favor.",
+    "prompt_en": "Politely request a ticket using I'd like and please.",
+    "model": "Quisiera un boleto, por favor.",
+    "answers": [
+      "quisiera un boleto por favor"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "need-like-water-thank",
+    "phase_id": "island.need",
+    "frame_id": "like-water",
+    "required_chunks": [
+      "like-water",
+      "thanks"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Peça água educadamente e agradeça.",
+    "prompt_en": "Politely request water and say thank you.",
+    "model": "I'd like water, please. Thank you.",
+    "answers": [
+      "i'd like water please thank you",
+      "i would like water please thank you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "need-like-water-thank",
+    "phase_id": "island.need",
+    "frame_id": "like-water",
+    "required_chunks": [
+      "like-water",
+      "thanks"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Peça água educadamente e agradeça.",
+    "prompt_en": "Politely request water and say thank you.",
+    "model": "I'd like water, please. Thank you.",
+    "answers": [
+      "i'd like water please thank you",
+      "i would like water please thank you"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "need-like-water-thank",
+    "phase_id": "island.need",
+    "frame_id": "like-water",
+    "required_chunks": [
+      "like-water",
+      "thanks"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Peça água educadamente e agradeça.",
+    "prompt_en": "Politely request water and say thank you.",
+    "model": "Quisiera agua, por favor. Gracias.",
+    "answers": [
+      "quisiera agua por favor gracias"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "need-like-water-thank",
+    "phase_id": "island.need",
+    "frame_id": "like-water",
+    "required_chunks": [
+      "like-water",
+      "thanks"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Peça água educadamente e agradeça.",
+    "prompt_en": "Politely request water and say thank you.",
+    "model": "Quisiera agua, por favor. Gracias.",
+    "answers": [
+      "quisiera agua por favor gracias"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "location-water-polite",
+    "phase_id": "island.location",
+    "frame_id": "where-water",
+    "required_chunks": [
+      "where-water",
+      "please"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Pergunte onde está a água, com por favor.",
+    "prompt_en": "Ask where the water is, using please.",
+    "model": "Where is the water, please?",
+    "answers": [
+      "where is the water please"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "location-water-polite",
+    "phase_id": "island.location",
+    "frame_id": "where-water",
+    "required_chunks": [
+      "where-water",
+      "please"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Pergunte onde está a água, com por favor.",
+    "prompt_en": "Ask where the water is, using please.",
+    "model": "Where is the water, please?",
+    "answers": [
+      "where is the water please"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "location-water-polite",
+    "phase_id": "island.location",
+    "frame_id": "where-water",
+    "required_chunks": [
+      "where-water",
+      "please"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Pergunte onde está a água, com por favor.",
+    "prompt_en": "Ask where the water is, using please.",
+    "model": "¿Dónde está el agua, por favor?",
+    "answers": [
+      "dónde está el agua por favor"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "location-water-polite",
+    "phase_id": "island.location",
+    "frame_id": "where-water",
+    "required_chunks": [
+      "where-water",
+      "please"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Pergunte onde está a água, com por favor.",
+    "prompt_en": "Ask where the water is, using please.",
+    "model": "¿Dónde está el agua, por favor?",
+    "answers": [
+      "dónde está el agua por favor"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "location-here-water",
+    "phase_id": "island.location",
+    "frame_id": "here",
+    "required_chunks": [
+      "here",
+      "water"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Identifique a água e indique que está aqui.",
+    "prompt_en": "Identify the water and indicate that it is here.",
+    "model": "It's water. Here.",
+    "answers": [
+      "it's water here",
+      "it is water here"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "location-here-water",
+    "phase_id": "island.location",
+    "frame_id": "here",
+    "required_chunks": [
+      "here",
+      "water"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Identifique a água e indique que está aqui.",
+    "prompt_en": "Identify the water and indicate that it is here.",
+    "model": "It's water. Here.",
+    "answers": [
+      "it's water here",
+      "it is water here"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "location-here-water",
+    "phase_id": "island.location",
+    "frame_id": "here",
+    "required_chunks": [
+      "here",
+      "water"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Identifique a água e indique que está aqui.",
+    "prompt_en": "Identify the water and indicate that it is here.",
+    "model": "Es agua. Aquí.",
+    "answers": [
+      "es agua aquí"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "location-here-water",
+    "phase_id": "island.location",
+    "frame_id": "here",
+    "required_chunks": [
+      "here",
+      "water"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Identifique a água e indique que está aqui.",
+    "prompt_en": "Identify the water and indicate that it is here.",
+    "model": "Es agua. Aquí.",
+    "answers": [
+      "es agua aquí"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "help-lost",
+    "phase_id": "island.help",
+    "frame_id": "lost",
+    "required_chunks": [
+      "lost",
+      "can-help"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que está perdido/a e peça ajuda.",
+    "prompt_en": "Say you are lost and ask for help.",
+    "model": "I'm lost. Can you help me?",
+    "answers": [
+      "i'm lost can you help me",
+      "i am lost can you help me"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "help-lost",
+    "phase_id": "island.help",
+    "frame_id": "lost",
+    "required_chunks": [
+      "lost",
+      "can-help"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que está perdido/a e peça ajuda.",
+    "prompt_en": "Say you are lost and ask for help.",
+    "model": "I'm lost. Can you help me?",
+    "answers": [
+      "i'm lost can you help me",
+      "i am lost can you help me"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "help-lost",
+    "phase_id": "island.help",
+    "frame_id": "lost",
+    "required_chunks": [
+      "lost",
+      "can-help"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que está perdido/a e peça ajuda.",
+    "prompt_en": "Say you are lost and ask for help.",
+    "model": "Estoy perdido. ¿Puedes ayudarme?",
+    "answers": [
+      "estoy perdido puedes ayudarme",
+      "estoy perdida puedes ayudarme"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "help-lost",
+    "phase_id": "island.help",
+    "frame_id": "lost",
+    "required_chunks": [
+      "lost",
+      "can-help"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que está perdido/a e peça ajuda.",
+    "prompt_en": "Say you are lost and ask for help.",
+    "model": "Estoy perdido. ¿Puedes ayudarme?",
+    "answers": [
+      "estoy perdido puedes ayudarme",
+      "estoy perdida puedes ayudarme"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "help-lost-need",
+    "phase_id": "island.help",
+    "frame_id": "lost",
+    "required_chunks": [
+      "lost",
+      "need-help"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que está perdido/a e que precisa de ajuda.",
+    "prompt_en": "Say you are lost and need help.",
+    "model": "I'm lost. I need help.",
+    "answers": [
+      "i'm lost i need help",
+      "i am lost i need help"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "help-lost-need",
+    "phase_id": "island.help",
+    "frame_id": "lost",
+    "required_chunks": [
+      "lost",
+      "need-help"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que está perdido/a e que precisa de ajuda.",
+    "prompt_en": "Say you are lost and need help.",
+    "model": "I'm lost. I need help.",
+    "answers": [
+      "i'm lost i need help",
+      "i am lost i need help"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "help-lost-need",
+    "phase_id": "island.help",
+    "frame_id": "lost",
+    "required_chunks": [
+      "lost",
+      "need-help"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que está perdido/a e que precisa de ajuda.",
+    "prompt_en": "Say you are lost and need help.",
+    "model": "Estoy perdido. Necesito ayuda.",
+    "answers": [
+      "estoy perdido necesito ayuda",
+      "estoy perdida necesito ayuda"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "help-lost-need",
+    "phase_id": "island.help",
+    "frame_id": "lost",
+    "required_chunks": [
+      "lost",
+      "need-help"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que está perdido/a e que precisa de ajuda.",
+    "prompt_en": "Say you are lost and need help.",
+    "model": "Estoy perdido. Necesito ayuda.",
+    "answers": [
+      "estoy perdido necesito ayuda",
+      "estoy perdida necesito ayuda"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "help-thank-farewell",
+    "phase_id": "island.help",
+    "frame_id": "help-thanks",
+    "required_chunks": [
+      "help-thanks",
+      "bye"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Agradeça muito e despeça-se.",
+    "prompt_en": "Thank someone warmly and say goodbye.",
+    "model": "Thank you very much. Goodbye!",
+    "answers": [
+      "thank you very much goodbye"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "help-thank-farewell",
+    "phase_id": "island.help",
+    "frame_id": "help-thanks",
+    "required_chunks": [
+      "help-thanks",
+      "bye"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Agradeça muito e despeça-se.",
+    "prompt_en": "Thank someone warmly and say goodbye.",
+    "model": "Thank you very much. Goodbye!",
+    "answers": [
+      "thank you very much goodbye"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "help-thank-farewell",
+    "phase_id": "island.help",
+    "frame_id": "help-thanks",
+    "required_chunks": [
+      "help-thanks",
+      "bye"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Agradeça muito e despeça-se.",
+    "prompt_en": "Thank someone warmly and say goodbye.",
+    "model": "Muchas gracias. ¡Adiós!",
+    "answers": [
+      "muchas gracias adiós"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "help-thank-farewell",
+    "phase_id": "island.help",
+    "frame_id": "help-thanks",
+    "required_chunks": [
+      "help-thanks",
+      "bye"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Agradeça muito e despeça-se.",
+    "prompt_en": "Thank someone warmly and say goodbye.",
+    "model": "Muchas gracias. ¡Adiós!",
+    "answers": [
+      "muchas gracias adiós"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "book-note-ticket",
+    "phase_id": "island.book",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "have-map",
+      "ticket",
+      "need-water"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Escreva um bilhete: apresente-se como Ana, diga que tem uma passagem e precisa de água.",
+    "prompt_en": "Write a note: introduce yourself as Ana, say you have a ticket and need water.",
+    "model": "My name is Ana. I have a ticket. I need water.",
+    "answers": [
+      "my name is ana i have a ticket i need water"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "book-note-ticket",
+    "phase_id": "island.book",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "have-map",
+      "ticket",
+      "need-water"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Escreva um bilhete: apresente-se como Ana, diga que tem uma passagem e precisa de água.",
+    "prompt_en": "Write a note: introduce yourself as Ana, say you have a ticket and need water.",
+    "model": "My name is Ana. I have a ticket. I need water.",
+    "answers": [
+      "my name is ana i have a ticket i need water"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "book-note-ticket",
+    "phase_id": "island.book",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "have-map",
+      "ticket",
+      "need-water"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Escreva um bilhete: apresente-se como Ana, diga que tem uma passagem e precisa de água.",
+    "prompt_en": "Write a note: introduce yourself as Ana, say you have a ticket and need water.",
+    "model": "Me llamo Ana. Tengo un billete. Necesito agua.",
+    "answers": [
+      "me llamo ana tengo un billete necesito agua"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "book-note-ticket",
+    "phase_id": "island.book",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "have-map",
+      "ticket",
+      "need-water"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Escreva um bilhete: apresente-se como Ana, diga que tem uma passagem e precisa de água.",
+    "prompt_en": "Write a note: introduce yourself as Ana, say you have a ticket and need water.",
+    "model": "Me llamo Ana. Tengo un boleto. Necesito agua.",
+    "answers": [
+      "me llamo ana tengo un boleto necesito agua"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "book-note-map",
+    "phase_id": "island.book",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "have-map",
+      "need-water"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Escreva um bilhete: sou Ana, tenho um mapa e preciso de água.",
+    "prompt_en": "Write a note: give Ana's name, say you have a map and need water.",
+    "model": "My name is Ana. I have a map. I need water.",
+    "answers": [
+      "my name is ana i have a map i need water"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "book-note-map",
+    "phase_id": "island.book",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "have-map",
+      "need-water"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Escreva um bilhete: sou Ana, tenho um mapa e preciso de água.",
+    "prompt_en": "Write a note: give Ana's name, say you have a map and need water.",
+    "model": "My name is Ana. I have a map. I need water.",
+    "answers": [
+      "my name is ana i have a map i need water"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "book-note-map",
+    "phase_id": "island.book",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "have-map",
+      "need-water"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Escreva um bilhete: sou Ana, tenho um mapa e preciso de água.",
+    "prompt_en": "Write a note: give Ana's name, say you have a map and need water.",
+    "model": "Me llamo Ana. Tengo un mapa. Necesito agua.",
+    "answers": [
+      "me llamo ana tengo un mapa necesito agua"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "book-note-map",
+    "phase_id": "island.book",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name",
+      "have-map",
+      "need-water"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Escreva um bilhete: sou Ana, tenho um mapa e preciso de água.",
+    "prompt_en": "Write a note: give Ana's name, say you have a map and need water.",
+    "model": "Me llamo Ana. Tengo un mapa. Necesito agua.",
+    "answers": [
+      "me llamo ana tengo un mapa necesito agua"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "boss-journey",
+    "phase_id": "island.boss",
+    "frame_id": "hello",
+    "required_chunks": [
+      "hello",
+      "my-name",
+      "need-water",
+      "where-station"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Cumprimente, apresente-se como Ana, diga que precisa de água e pergunte onde fica a estação.",
+    "prompt_en": "Greet someone, introduce yourself as Ana, say you need water and ask where the station is.",
+    "model": "Hello! My name is Ana. I need water. Where is the station?",
+    "answers": [
+      "hello my name is ana i need water where is the station"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "boss-journey",
+    "phase_id": "island.boss",
+    "frame_id": "hello",
+    "required_chunks": [
+      "hello",
+      "my-name",
+      "need-water",
+      "where-station"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Cumprimente, apresente-se como Ana, diga que precisa de água e pergunte onde fica a estação.",
+    "prompt_en": "Greet someone, introduce yourself as Ana, say you need water and ask where the station is.",
+    "model": "Hello! My name is Ana. I need water. Where is the station?",
+    "answers": [
+      "hello my name is ana i need water where is the station"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "boss-journey",
+    "phase_id": "island.boss",
+    "frame_id": "hello",
+    "required_chunks": [
+      "hello",
+      "my-name",
+      "need-water",
+      "where-station"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Cumprimente, apresente-se como Ana, diga que precisa de água e pergunte onde fica a estação.",
+    "prompt_en": "Greet someone, introduce yourself as Ana, say you need water and ask where the station is.",
+    "model": "¡Hola! Me llamo Ana. Necesito agua. ¿Dónde está la estación?",
+    "answers": [
+      "hola me llamo ana necesito agua dónde está la estación"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "boss-journey",
+    "phase_id": "island.boss",
+    "frame_id": "hello",
+    "required_chunks": [
+      "hello",
+      "my-name",
+      "need-water",
+      "where-station"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Cumprimente, apresente-se como Ana, diga que precisa de água e pergunte onde fica a estação.",
+    "prompt_en": "Greet someone, introduce yourself as Ana, say you need water and ask where the station is.",
+    "model": "¡Hola! Me llamo Ana. Necesito agua. ¿Dónde está la estación?",
+    "answers": [
+      "hola me llamo ana necesito agua dónde está la estación"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "boss-repair-help",
+    "phase_id": "island.boss",
+    "frame_id": "understand",
+    "required_chunks": [
+      "understand",
+      "repeat",
+      "can-help"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que não entendeu, peça repetição e depois ajuda.",
+    "prompt_en": "Say you did not understand, ask for repetition and then ask for help.",
+    "model": "I don't understand. Can you repeat that, please? Can you help me?",
+    "answers": [
+      "i don't understand can you repeat that please can you help me",
+      "i do not understand can you repeat that please can you help me"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "boss-repair-help",
+    "phase_id": "island.boss",
+    "frame_id": "understand",
+    "required_chunks": [
+      "understand",
+      "repeat",
+      "can-help"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que não entendeu, peça repetição e depois ajuda.",
+    "prompt_en": "Say you did not understand, ask for repetition and then ask for help.",
+    "model": "I don't understand. Can you repeat that, please? Can you help me?",
+    "answers": [
+      "i don't understand can you repeat that please can you help me",
+      "i do not understand can you repeat that please can you help me"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "boss-repair-help",
+    "phase_id": "island.boss",
+    "frame_id": "understand",
+    "required_chunks": [
+      "understand",
+      "repeat",
+      "can-help"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que não entendeu, peça repetição e depois ajuda.",
+    "prompt_en": "Say you did not understand, ask for repetition and then ask for help.",
+    "model": "No entiendo. ¿Puedes repetirlo, por favor? ¿Puedes ayudarme?",
+    "answers": [
+      "no entiendo puedes repetirlo por favor puedes ayudarme"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "boss-repair-help",
+    "phase_id": "island.boss",
+    "frame_id": "understand",
+    "required_chunks": [
+      "understand",
+      "repeat",
+      "can-help"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que não entendeu, peça repetição e depois ajuda.",
+    "prompt_en": "Say you did not understand, ask for repetition and then ask for help.",
+    "model": "No entiendo. ¿Puedes repetirlo, por favor? ¿Puedes ayudarme?",
+    "answers": [
+      "no entiendo puedes repetirlo por favor puedes ayudarme"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "boss-lost-station",
+    "phase_id": "island.boss",
+    "frame_id": "lost",
+    "required_chunks": [
+      "lost",
+      "where-station",
+      "please"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que está perdido/a e pergunte educadamente onde fica a estação.",
+    "prompt_en": "Say you are lost and politely ask where the station is.",
+    "model": "I'm lost. Where is the station, please?",
+    "answers": [
+      "i'm lost where is the station please",
+      "i am lost where is the station please"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "boss-lost-station",
+    "phase_id": "island.boss",
+    "frame_id": "lost",
+    "required_chunks": [
+      "lost",
+      "where-station",
+      "please"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que está perdido/a e pergunte educadamente onde fica a estação.",
+    "prompt_en": "Say you are lost and politely ask where the station is.",
+    "model": "I'm lost. Where is the station, please?",
+    "answers": [
+      "i'm lost where is the station please",
+      "i am lost where is the station please"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "boss-lost-station",
+    "phase_id": "island.boss",
+    "frame_id": "lost",
+    "required_chunks": [
+      "lost",
+      "where-station",
+      "please"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que está perdido/a e pergunte educadamente onde fica a estação.",
+    "prompt_en": "Say you are lost and politely ask where the station is.",
+    "model": "Estoy perdido. ¿Dónde está la estación, por favor?",
+    "answers": [
+      "estoy perdido dónde está la estación por favor",
+      "estoy perdida dónde está la estación por favor"
+    ],
+    "wrong_patterns": {}
+  },
+  {
+    "id": "boss-lost-station",
+    "phase_id": "island.boss",
+    "frame_id": "lost",
+    "required_chunks": [
+      "lost",
+      "where-station",
+      "please"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que está perdido/a e pergunte educadamente onde fica a estação.",
+    "prompt_en": "Say you are lost and politely ask where the station is.",
+    "model": "Estoy perdido. ¿Dónde está la estación, por favor?",
+    "answers": [
+      "estoy perdido dónde está la estación por favor",
+      "estoy perdida dónde está la estación por favor"
+    ],
+    "wrong_patterns": {}
   }
 ]

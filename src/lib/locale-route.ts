@@ -73,3 +73,9 @@ export function parseTeachingResponse(raw:string,req:TeachingRequest,options:Pac
  return parseTeachingSlots(v.slots,options);
 }
 export function contextLabel(context:string,ui:string){const labels:Record<string,[string,string]>={community:["Comunidade","Community"],travel:["Viagem","Travel"],work:["Trabalho","Work"],study:["Estudo","Study"],daily_life:["Dia a dia","Daily life"],culture:["Cultura","Culture"]};const pair=labels[context];return pair?pair[ui==="en-GB"?1:0]:context;}
+
+// Standard, complete, authored pack: no external AI or learner data required.
+export function standardTeachingSlots(options:PackOption[],goal:string):TeachingSlots{
+ const goals:Record<string,string>={travel:"travel",work:"work",study:"study",everyday:"daily_life",culture:"culture"};
+ return parseTeachingSlots(Object.fromEntries(options.map(o=>[o.id,{context:goals[goal]??"community",phrase:o.phrases[0]}])),options);
+}
