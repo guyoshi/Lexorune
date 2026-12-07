@@ -24,7 +24,7 @@ export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHisto
  const known=new Set<string>(),events:LessonEvent[]=[],seeds:LegacySeed[]=[];
  for(const h of history){const a=activities.get(h.phase_id+":"+h.mode+":"+h.step_id);if(!a||!reviewCatalogue.has(a.chunk.id)||a.passage)continue;
  if(a.kind==="discover"||a.kind==="repeat"||h.result==="correct")known.add(a.chunk.id);
- if(h.result!=="ungraded"&&(a.kind==="recall"||a.kind==="choose"))events.push({id:h.id,item_id:a.chunk.id,modality:a.kind==="recall"?"writing":"recognition",result:h.feedback_note==="spelling"?"incorrect":h.result,created_at:h.created_at});
+ if(h.result!=="ungraded"&&(a.kind==="recall"||a.kind==="choose"))events.push({id:h.id,item_id:a.chunk.id,modality:a.kind==="recall"?"writing":"recognition",result:h.feedback_note==="spelling"?"incorrect":h.result,error_kind:h.feedback_note==="spelling"?"spelling":h.result==="incorrect"?"unclassified":undefined,created_at:h.created_at});
  }
  // Old greetings share written/recognition forms across variants of the same language.
  // Legacy audio never proves the selected accent; keep original records intact.

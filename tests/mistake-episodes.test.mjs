@@ -17,3 +17,5 @@ test("recurring due difficulty is prioritised without introducing unknown items"
  const q=planLessonReview(["hello","bye"],[e("a","01","incorrect"),e("b","02","incorrect"),e("c","02","incorrect","writing","bye")],now,5);
  assert.equal(q[0].item_id,"hello");assert.equal(q[0].modality,"writing");assert.ok(q.every(x=>["hello","bye"].includes(x.item_id)));
 });
+
+test("orthographic evidence remains distinct from unclassified mistakes",()=>{const rows=[{id:"s",item_id:"hello",modality:"writing",result:"incorrect",created_at:"2026-12-01T10:00:00Z",error_kind:"spelling"},{id:"u",item_id:"hello",modality:"writing",result:"incorrect",created_at:"2026-12-02T10:00:00Z",error_kind:"unclassified"}];const episode=mistakeEpisodes(rows,new Date("2026-12-07")).get("hello:writing");assert.equal(episode.spellingOccurrences,1);assert.equal(episode.unclassifiedOccurrences,1);assert.equal(episode.occurrences,2);});

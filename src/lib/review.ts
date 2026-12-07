@@ -14,7 +14,7 @@ export function discovered(cursor:number):Item[]{return items.filter((_,i)=>curs
 export function queue(cursor:number,rows:ReviewRow[],now:Date,mode:ReviewMode,minutes=15,only?:Item):ReviewKey[]{
  const map=new Map(rows.map(r=>[key(r),r]));
  const all=discovered(cursor).filter(i=>!only||i===only).flatMap(item_id=>modalities.map(modality=>({item_id,modality})));
- let due=all.filter(x=>mode==="manual"||mode==="return"||!map.has(key(x))||Date.parse(map.get(key(x))!.due_at)<=now.getTime());
+ const due=all.filter(x=>mode==="manual"||mode==="return"||!map.has(key(x))||Date.parse(map.get(key(x))!.due_at)<=now.getTime());
  // Existing overdue and incorrect items first, then new items; no duplicate cards per short session.
  const priority=(x:ReviewKey)=>{const r=map.get(key(x));return !r?2:r.last_result==="incorrect"?0:1;};
  due.sort((a,b)=>priority(a)-priority(b)||(Date.parse(map.get(key(a))?.due_at??"")||0)-(Date.parse(map.get(key(b))?.due_at??"")||0));
@@ -47,7 +47,7 @@ export function alternativesReady(rows:ReviewRow[],item:Item){return rows.some(r
 export type LessonMinutes=5|15|30;
 export type LessonModality="writing"|"recognition"|"listening"|"speaking";
 export type LessonReviewKey={item_id:string;modality:LessonModality};
-export type LessonEvent=LessonReviewKey&{id:string;result:"correct"|"incorrect";created_at:string;elapsed_ms?:number|null};
+export type LessonEvent=LessonReviewKey&{id:string;result:"correct"|"incorrect";created_at:string;elapsed_ms?:number|null;error_kind?:"spelling"|"unclassified"};
 export type LessonMemory=ReturnType<typeof schedule>&{errors:number};
 export const lessonKey=(x:LessonReviewKey)=>x.item_id+":"+x.modality;
 export const lessonBudget=(minutes:LessonMinutes)=>minutes===5?{seconds:60,cap:3}:minutes===15?{seconds:240,cap:8}:{seconds:480,cap:12};
@@ -68,7 +68,7 @@ export function lessonMemory(events:readonly LessonEvent[],now:Date,seeds:readon
 }
 // Derived from graded, version-scoped history. FSRS alone determines due dates.
 // A resolved error episode is not permanent priority debt or proof of mastery.
-export type MistakeEpisode={active:boolean;occurrences:number;successfulRetests:number;lastErrorAt:number;lastRetestAt:number};
+export type MistakeEpisode={active:boolean;occurrences:number;spellingOccurrences:number;unclassifiedOccurrences:number;successfulRetests:number;lastErrorAt:number;lastRetestAt:number};
 export function mistakeEpisodes(events:readonly LessonEvent[],now:Date,seeds:readonly LegacySeed[]=[]){
  const map=new Map<string,MistakeEpisode>(),seen=new Set<string>(),cutoffs=new Map(seeds.map(s=>[lessonKey(s),Date.parse(s.reviewed_at)]));
  for(const e of [...events].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)||a.id.localeCompare(b.id))){
@@ -76,7 +76,7 @@ export function mistakeEpisodes(events:readonly LessonEvent[],now:Date,seeds:rea
   if(seen.has(e.id)||!Number.isFinite(t)||t>now.getTime()||t<(cutoffs.get(k)??-Infinity))continue;
   seen.add(e.id);const previous=map.get(k);
   if(e.result==="incorrect"){
-   map.set(k,{active:true,occurrences:previous?.active?previous.occurrences+1:1,successfulRetests:0,lastErrorAt:t,lastRetestAt:t});
+   map.set(k,{active:true,occurrences:previous?.active?previous.occurrences+1:1,spellingOccurrences:(previous?.active?previous.spellingOccurrences:0)+(e.error_kind==="spelling"?1:0),unclassifiedOccurrences:(previous?.active?previous.unclassifiedOccurrences:0)+(e.error_kind==="spelling"?0:1),successfulRetests:0,lastErrorAt:t,lastRetestAt:t});
   }else if(previous?.active&&t-previous.lastRetestAt>=day){
    const successfulRetests=previous.successfulRetests+1;
    map.set(k,{...previous,successfulRetests,lastRetestAt:t,active:successfulRetests<2});
@@ -88,7 +88,7 @@ export function planLessonReview(known:readonly string[],events:readonly LessonE
  const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=options?.quick?{seconds:300,cap:12}:lessonBudget(minutes),cost=calibratedReviewCost(events),episodes=mistakeEpisodes(events,now,seeds);
  const modalities:LessonModality[]=ids.length>1?["writing","recognition","listening"]:["writing"];if(oral)modalities.push("speaking");
  const all:LessonReviewKey[]=ids.filter(id=>!only||id===only).flatMap(item_id=>modalities.map(modality=>({item_id,modality}))).filter(x=>!options?.exclude?.has(lessonKey(x)));
- const due=all.filter(x=>!!only||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
+ let due=all.filter(x=>!!only||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
  const priority=(x:LessonReviewKey)=>{const r=m.get(lessonKey(x));return !r?0:r.last_result==="incorrect"?3:1;};
  const modalityOrder:LessonModality[]=["writing","speaking","listening","recognition"];
  const activeErrors=(x:LessonReviewKey)=>{const e=episodes.get(lessonKey(x));return e?.active?e.occurrences:0;};
@@ -106,3 +106,6 @@ export function planLessonReview(known:readonly string[],events:readonly LessonE
  }
  return result;
 }
+
+// Change only upcoming practice modality after repeated difficulty, never a graded receipt or challenge.
+export function easeReviewQueue(queue:readonly LessonReviewKey[],index:number,known:readonly string[],excluded:ReadonlySet<string>,errors:number):LessonReviewKey[]{if(errors<2||known.length<2)return [...queue];const next=queue[index+1];if(!next||next.modality==="recognition")return [...queue];const easier:LessonReviewKey={item_id:next.item_id,modality:"recognition"};const k=lessonKey(easier);if(excluded.has(k)||queue.some(q=>lessonKey(q)===k))return [...queue];return queue.map((q,i)=>i===index+1?easier:q);}
