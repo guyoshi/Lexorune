@@ -1,0 +1,18 @@
+# Web, PWA e Android — decisão de arquitetura 2026-12-07
+
+O React/TypeScript/Vite atual é base compartilhável. O Supabase, regras curriculares e dados continuam os mesmos. Já existe manifest PWA, ícones e service worker para fallback offline; não confundir tela offline com curso totalmente offline. Preservar web responsiva para desktop e celular. Futuramente usar Capacitor com uma camada de adaptação para serviços do dispositivo, sem reescrever o curso. Não instalar dependências nativas, emitir APK ou cobrar serviços nesta etapa.
+
+## Preparação agora
+
+- Separar a lógica do curso, sincronização, avaliações e integração de APIs de navegador. Definir fallback para capacidades indisponíveis. O estado do aluno continua no banco, com isolamento por usuário; cache local é auxiliar.
+- Manter PWA com origin HTTPS estável e não armazenar credenciais em cache público. Não ampliar CORS para origins arbitrárias. No APK, definir origin específica, persistência de autenticação segura, fluxo no navegador de sistema e retorno por app/universal link verificado. Device flow GitHub não depende de callback web, mas instalação/retorno e abertura externa precisam teste.
+- Microfone, gravação, reprodução, reconhecimento de fala e síntese são capacidades distintas. WebView pode não oferecer SpeechRecognition ou MediaRecorder igual ao navegador. Testar disponibilidade e permissões; usar adaptador nativo quando necessário. Não interpretar reconhecimento como qualidade fonética.
+- Ajustar safe areas, teclado virtual, orientação e botão voltar, navegação externa, foco/retorno e armazenamento; usar testes de largura e aparelhos reais.
+- Manter offline explícito, fila idempotente para sincronização e política de conflitos. Não prometer prática offline completa sem testar conteúdo, áudio, expiração de sessão e reenvio.
+- Notificações opcionais, no horário escolhido, supressão se atividade já concluída, sem culpa ou perda de acesso. Widgets e ícones alternativos podem ser extensão nativa posterior, não requisito para lançar a web.
+
+## Checklist de aceite futuro
+
+Desktop Chrome/Edge/Firefox; Android Chrome e PWA instalada; APK debug em aparelho Android real; teste de login, logout e isolamento de contas, rota de retorno, sessão expirada, microfone permitido/negado, áudio interrompido, rede offline/online, sincronização de dois dispositivos, revisão de fuso e virada de dia, abertura de GitHub/Drive, interface com teclado e acessibilidade, instalação/atualização. Criar APK para teste direto; preparar AAB assinado para Google Play quando aprovado. Não comprometer data/custo de publicação: verificar exigências atuais da loja antes de lançar.
+
+Referências: https://capacitorjs.com/docs/getting-started ; https://capacitorjs.com/docs/android ; https://capacitorjs.com/docs/guides/deep-links ; https://developer.android.com/guide/app-bundle .

@@ -50,3 +50,10 @@ Versão 2026-12-06.2. Referências por ID de fase para EN/ES; não representa to
 | Progressão e proficiência humana | Critérios e tarefas independentes, laboratório simulado + avaliação longitudinal humana | pendente |
 
 Nenhuma nova fase liberada, nenhum áudio gerado. A prova de cobertura real só é possível com inventário autorado, testes por modalidade, revisão linguística, piloto e evidências humanas.
+
+
+### 2026-12-07 — integração GitHub e cobertura curricular
+- GitHub: migração 20261207211140 aplicada, Edge Function github-exchange v2 ACTIVE; autorização de device flow, seleção privada de um único repositório, tokens criptografados e expiração curta, teste de leitura/escrita, publicação/revisão de missão e leitura/validação de resultado. **Bloqueado na configuração e autorização real do GitHub App**, teste externo de ida e volta pendente. [Ativação](https://github.com/guyoshi/Lexorune/blob/main/docs/technical/GITHUB_SETUP.md). Drive e MCP adiados. Sem API paga.
+- Exportação de contexto JSON com evidências por modalidade, sem informações identificáveis; editor manual de frases do Lexo e importação IA revisada/deduplicada, sincronização existente. Testes automatizados não substituem teste browser/dispositivos.
+- [Inventário curricular](https://github.com/guyoshi/Lexorune/blob/main/docs/pedagogy/PHASE_CONTENT_LEDGER.md): EN 134 fases/1.466 formas, ES 136/1.471; 15 mundos, 46 macrocompetências, checkpoints sem formas novas explícitas; tarefas de saída por 6 modalidades. Planejamento, não curso ativo nem prova B2; completar inventário de famílias/lemmas, conteúdo e avaliação humana. Não mudar gates da Ilha. C1/C2 preservados para depois.
+- [Preparação mobile](https://github.com/guyoshi/Lexorune/blob/main/docs/technical/MOBILE_READINESS.md) e [análise do teardown](https://github.com/guyoshi/Lexorune/blob/main/docs/pedagogy/DUOLINGO_TEARDOWN_REVIEW.md): sem dependências nativas novas ou APK; propostas não implementadas.

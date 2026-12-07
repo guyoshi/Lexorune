@@ -37,7 +37,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: do not understand; can + base
 - Novas formas: I don't understand; can you repeat that; more slowly; what does that mean; understand
-- Retomadas: {"text":"please","firstPhase":"island.courtesy"}
+- Retomadas: please (desde island.courtesy)
 - Sons: Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações
 - Tarefa: Ouvir NPC e pedir repetição em vez de desistir.
 - Transferência: Selecionar e produzir reparo comunicativo sem tradução à vista.
@@ -91,7 +91,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: can + base; object me
 - Novas formas: can you help me; I need help; I'm lost; thank you very much; lost; can
-- Retomadas: {"text":"help","firstPhase":"island.need"}
+- Retomadas: help (desde island.need)
 - Sons: Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações
 - Tarefa: Pedir ajuda em situação nova.
 - Transferência: Solicitar assistência e reagir à resposta.
@@ -100,7 +100,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: be/have/need; reading comprehension
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"hello","firstPhase":"island.greet"}; {"text":"my name is","firstPhase":"island.name"}; {"text":"map","firstPhase":"island.identify"}; {"text":"water","firstPhase":"island.identify"}; {"text":"station","firstPhase":"island.location"}; {"text":"I need water","firstPhase":"island.need"}
+- Retomadas: hello (desde island.greet); my name is (desde island.name); map (desde island.identify); water (desde island.identify); station (desde island.location); I need water (desde island.need)
 - Sons: Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações
 - Tarefa: Ler o bilhete de uma viajante; identificar nome, item e necessidade.
 - Transferência: Responder a perguntas sobre bilhete novo sem consultar tradução.
@@ -109,7 +109,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: revisão dos blocos anteriores
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"hello","firstPhase":"island.greet"}; {"text":"my name is","firstPhase":"island.name"}; {"text":"I need water","firstPhase":"island.need"}; {"text":"where is the station","firstPhase":"island.location"}; {"text":"can you repeat that","firstPhase":"island.repair"}; {"text":"can you help me","firstPhase":"island.help"}
+- Retomadas: hello (desde island.greet); my name is (desde island.name); I need water (desde island.need); where is the station (desde island.location); can you repeat that (desde island.repair); can you help me (desde island.help)
 - Sons: Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações
 - Tarefa: Apresentar-se, solicitar item ou ajuda, compreender resposta e interpretar bilhete.
 - Transferência: Cenário novo, sem frases modelo; avaliar tarefas separadas e registrar necessidades de reforço.
@@ -122,7 +122,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: subject pronouns; be afirmativa, negativa e interrogativa; from; age com be
 - Novas formas: first name; last name; country; nationality; language; Brazil; Portugal; English; Spanish; years old; student; teacher; engineer; worker; from; live; speak; I am from; where are you from; occupation; welcome; come; I; you; he; she; we; they; age; job
-- Retomadas: {"text":"be","firstPhase":"island.state"}
+- Retomadas: be (desde island.state)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade
 - Tarefa: Entrevistar um novo morador e preencher ficha fictícia
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -141,7 +141,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: have/have got; possessive 's; my/your/his/her/our/their
 - Novas formas: family; mother; father; parent; brother; sister; child; son; daughter; partner; wife; husband; grandmother; grandfather; friend; dog; cat; his; her; our; their; and; love
-- Retomadas: {"text":"my","firstPhase":"island.name"}; {"text":"your","firstPhase":"island.name"}
+- Retomadas: my (desde island.name); your (desde island.name)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade
 - Tarefa: Apresentar duas pessoas de uma árvore familiar fictícia
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -159,7 +159,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: a/an/the, zero article básico; this/that/these/those; mine/yours
 - Novas formas: that; these; those; book; pen; pencil; notebook; bag; phone; key; wallet; shirt; coat; shoes; glasses; mine; yours; whose; see; find
-- Retomadas: {"text":"this","firstPhase":"island.identify"}; {"text":"red","firstPhase":"village.description"}; {"text":"blue","firstPhase":"village.description"}; {"text":"one","firstPhase":"village.alphabet"}
+- Retomadas: this (desde island.identify); red (desde village.description); blue (desde village.description); one (desde village.alphabet)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade
 - Tarefa: Encontrar objeto em desenho e perguntar de quem é
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -177,7 +177,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: can/can't; verb base; short answers
 - Novas formas: read; write; cook; drive; swim; sing; dance; draw; work; know; use; ride a bike; can't; very well; yes; no
-- Retomadas: {"text":"well","firstPhase":"island.state"}; {"text":"can","firstPhase":"island.help"}
+- Retomadas: well (desde island.state); can (desde island.help)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade
 - Tarefa: Perguntar o que um colega consegue fazer e combinar ajuda
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -186,7 +186,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: be vs do/does; what/where/who/which/how; subject-verb order
 - Novas formas: who; what; when; which; how; how old; how many; do you; does she; are you; is he; answer; question
-- Retomadas: {"text":"where","firstPhase":"island.location"}
+- Retomadas: where (desde island.location)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade
 - Tarefa: Corrigir e formular perguntas numa entrevista inédita
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -195,7 +195,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: and/but; capitalization; punctuation; short sentences
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"first name","firstPhase":"village.identity"}; {"text":"last name","firstPhase":"village.identity"}; {"text":"address","firstPhase":"village.home"}; {"text":"occupation","firstPhase":"village.identity"}; {"text":"postcode","firstPhase":"village.alphabet"}; {"text":"form","firstPhase":"village.alphabet"}; {"text":"signature","firstPhase":"village.alphabet"}; {"text":"welcome","firstPhase":"village.identity"}; {"text":"contact","firstPhase":"village.alphabet"}; {"text":"and","firstPhase":"village.people"}; {"text":"but","firstPhase":"village.description"}
+- Retomadas: first name (desde village.identity); last name (desde village.identity); address (desde village.home); occupation (desde village.identity); postcode (desde village.alphabet); form (desde village.alphabet); signature (desde village.alphabet); welcome (desde village.identity); contact (desde village.alphabet); and (desde village.people); but (desde village.description)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade
 - Tarefa: Ler perfil novo, apresentar pessoa a outra e escrever mensagem
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -208,7 +208,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: present simple I/you/we/they; do/don't
 - Novas formas: wake up; get up; have breakfast; go to work; study; eat; drink; start; finish; go home; take a shower; go to bed; sleep; afternoon; evening; night; daily; break; lunch; then; after that; finally; do; go; get; wake; day; school; time; today
-- Retomadas: {"text":"morning","firstPhase":"island.greet"}; {"text":"work","firstPhase":"village.ability"}
+- Retomadas: morning (desde island.greet); work (desde village.ability)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty
 - Tarefa: Descrever dia próprio ou fictício em sequência
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -217,7 +217,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: third person -s; does/doesn't; verb base
 - Novas formas: make; take; give; bring; leave; keep; wash; brush; watch; catch; she works; he goes
-- Retomadas: {"text":"use","firstPhase":"village.ability"}; {"text":"do","firstPhase":"forest.routine"}; {"text":"go","firstPhase":"forest.routine"}; {"text":"get","firstPhase":"forest.routine"}
+- Retomadas: use (desde village.ability); do (desde forest.routine); go (desde forest.routine); get (desde forest.routine)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty
 - Tarefa: Comparar rotina de duas personagens e perguntar horários
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -245,7 +245,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: like/love/hate + noun/-ing; prefer; object pronouns
 - Novas formas: like; hate; enjoy; prefer; play; listen to; music; football; basketball; film; movie; game; reading; hiking; dancing; hobby; favourite; free time; listen; sport; food
-- Retomadas: {"text":"watch","firstPhase":"forest.thirdperson"}; {"text":"love","firstPhase":"village.people"}
+- Retomadas: watch (desde forest.thirdperson); love (desde village.people)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty
 - Tarefa: Encontrar interesse comum e sugerir atividade simples
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -281,7 +281,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: sequence first/then; questions; simple linkers
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"timetable","firstPhase":"forest.time"}; {"text":"schedule","firstPhase":"forest.time"}; {"text":"appointment","firstPhase":"forest.time"}; {"text":"break","firstPhase":"forest.routine"}; {"text":"lunch","firstPhase":"forest.routine"}; {"text":"meeting","firstPhase":"forest.time"}; {"text":"free time","firstPhase":"forest.likes"}; {"text":"first","firstPhase":"forest.time"}; {"text":"then","firstPhase":"forest.routine"}; {"text":"after that","firstPhase":"forest.routine"}; {"text":"finally","firstPhase":"forest.routine"}
+- Retomadas: timetable (desde forest.time); schedule (desde forest.time); appointment (desde forest.time); break (desde forest.routine); lunch (desde forest.routine); meeting (desde forest.time); free time (desde forest.likes); first (desde forest.time); then (desde forest.routine); after that (desde forest.routine); finally (desde forest.routine)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty
 - Tarefa: Ler agenda, ouvir mudança de horário e transmiti-la a colega
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -303,7 +303,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: some/any; much/many; how much/how many; a lot of
 - Novas formas: price; money; cash; change; euro; dollar; pound; cent; cheap; expensive; kilo; gram; litre; bottle; cup; packet; piece; how much; some; any; total; subtotal; tax; spend; more; less; much; many
-- Retomadas: {"text":"how many","firstPhase":"village.questions"}
+- Retomadas: how many (desde village.questions)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos
 - Tarefa: Comprar itens com orçamento em cardápio novo
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -312,7 +312,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: this/these; one/ones; adjectives; size
 - Novas formas: size; colour; color; clothes; trousers; pants; dress; jumper; sweater; skirt; jacket; try on; fit; too big; too small; card; receipt; discount; cash only; offer
-- Retomadas: {"text":"pay","firstPhase":"city.menu"}
+- Retomadas: pay (desde city.menu)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos
 - Tarefa: Pedir tamanho e cor; entender total e troco
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -322,7 +322,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: can/could (fórmula); imperatives; please
 - Novas formas: open; close; opening hours; ask for; post office; pharmacy; bank; shop; service; queue; line; could I have; closed
-- Retomadas: {"text":"excuse me","firstPhase":"island.courtesy"}; {"text":"buy","firstPhase":"city.menu"}; {"text":"cost","firstPhase":"city.menu"}; {"text":"try","firstPhase":"city.menu"}
+- Retomadas: excuse me (desde island.courtesy); buy (desde city.menu); cost (desde city.menu); try (desde city.menu)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos
 - Tarefa: Solicitar serviço e compreender instrução curta
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -331,7 +331,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: there is/are; prepositions; where/how far
 - Novas formas: square; market; toilet; restroom; supermarket; park; library; museum; hospital; corner; opposite; between; far; left; right; behind; in front of; entrance; exit
-- Retomadas: {"text":"near","firstPhase":"village.home"}; {"text":"school","firstPhase":"forest.routine"}; {"text":"shop","firstPhase":"city.requests"}; {"text":"bank","firstPhase":"city.requests"}
+- Retomadas: near (desde village.home); school (desde forest.routine); shop (desde city.requests); bank (desde city.requests)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos
 - Tarefa: Localizar serviço em mapa urbano e explicar a outra pessoa
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -340,7 +340,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: have a headache; feel; need; simple advice chunks
 - Novas formas: head; arm; leg; hand; foot; back; stomach; tooth; headache; fever; cough; hurt; feel; pain; medicine; doctor; nurse; allergy; body
-- Retomadas: {"text":"cold","firstPhase":"forest.weather"}
+- Retomadas: cold (desde forest.weather)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos
 - Tarefa: Descrever sintoma fictício e entender instrução básica
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -349,7 +349,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: a/an/the vs zero; some/any; singular/plural; uncountable
 - Novas formas: furniture; advice; information; luggage; homework; news; an apple; a chair; the bill; some rice
-- Retomadas: {"text":"water","firstPhase":"island.identify"}
+- Retomadas: water (desde island.identify)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos
 - Tarefa: Corrigir pedido em diálogo e produzir outro sem modelo
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -358,7 +358,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: few/a few, little/a little, a bit of; enough; articles/zero article with places and meals
 - Novas formas: a few; few; a little; little; a bit of; enough; too much; too many; at home; at school; have lunch
-- Retomadas: {"text":"go to bed","firstPhase":"forest.routine"}
+- Retomadas: go to bed (desde forest.routine)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos
 - Tarefa: Explicar se há quantidade suficiente e fazer pedido para grupo
 - Transferência: Tarefa inédita sem modelo, variar contexto, dados e interlocutor.
@@ -367,7 +367,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: numbers; short instructions; can/can't; spelling
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"receipt","firstPhase":"city.shopping"}; {"text":"total","firstPhase":"city.quantity"}; {"text":"subtotal","firstPhase":"city.quantity"}; {"text":"tax","firstPhase":"city.quantity"}; {"text":"discount","firstPhase":"city.shopping"}; {"text":"change","firstPhase":"city.quantity"}; {"text":"cash only","firstPhase":"city.shopping"}; {"text":"closed","firstPhase":"city.requests"}; {"text":"open","firstPhase":"city.requests"}; {"text":"entrance","firstPhase":"city.places"}; {"text":"exit","firstPhase":"city.places"}; {"text":"offer","firstPhase":"city.shopping"}; {"text":"per person","firstPhase":"city.menu"}
+- Retomadas: receipt (desde city.shopping); total (desde city.quantity); subtotal (desde city.quantity); tax (desde city.quantity); discount (desde city.shopping); change (desde city.quantity); cash only (desde city.shopping); closed (desde city.requests); open (desde city.requests); entrance (desde city.places); exit (desde city.places); offer (desde city.shopping); per person (desde city.menu)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos
 - Tarefa: Ler recibo, resolver divergência simples e comunicar total
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -380,7 +380,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: imperatives positive/negative; turn/go; across/past/along
 - Novas formas: go straight; turn left; turn right; cross; traffic lights; crossing; roundabout; bridge; along; past; across; at the end; on the corner; follow; directions; turn; way; straight; next
-- Retomadas: {"text":"walk","firstPhase":"forest.now"}
+- Retomadas: walk (desde forest.now)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo de instruções, connected speech, números, /r/ regional, soletração
 - Tarefa: Seguir instruções novas e orientar pessoa no mapa
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -389,7 +389,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: by/on foot; from/to; when/which; present simple schedule
 - Novas formas: bus; train; plane; underground; subway; tram; taxi; airport; platform; stop; departure; arrival; return ticket; single ticket; fare; delay; on foot; by bus; travel; arrive
-- Retomadas: {"text":"wait","firstPhase":"forest.now"}; {"text":"ticket","firstPhase":"island.identify"}
+- Retomadas: wait (desde forest.now); ticket (desde island.identify)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo de instruções, connected speech, números, /r/ regional, soletração
 - Tarefa: Ouvir anúncio e selecionar itinerário adequado
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -398,7 +398,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: would like; have you got/do you have; for/from/until
 - Novas formas: hotel; hostel; reservation; single; check in; check out; available; included; until; passport; per night; reserve; date
-- Retomadas: {"text":"book","firstPhase":"village.objects"}; {"text":"room","firstPhase":"village.home"}; {"text":"double","firstPhase":"village.alphabet"}; {"text":"night","firstPhase":"forest.routine"}; {"text":"from","firstPhase":"village.identity"}
+- Retomadas: book (desde village.objects); room (desde village.home); double (desde village.alphabet); night (desde forest.routine); from (desde village.identity)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo de instruções, connected speech, números, /r/ regional, soletração
 - Tarefa: Reservar quarto com restrições de horário e preço
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -407,7 +407,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: must/mustn't; can/can't; don't; signs
 - Novas formas: must; mustn't; allowed; forbidden; keep left; no smoking; ticket required; seat belt; ID; document; sign; security
-- Retomadas: {"text":"bag","firstPhase":"village.objects"}; {"text":"stop","firstPhase":"desert.transport"}
+- Retomadas: bag (desde village.objects); stop (desde desert.transport)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo de instruções, connected speech, números, /r/ regional, soletração
 - Tarefa: Explicar regra de transporte e o que fazer
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -416,7 +416,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: present simple; time phrases; going to formulaic
 - Novas formas: late; early; meet; see you; at the station; outside; inside; message; call; wait for
-- Retomadas: {"text":"leave","firstPhase":"forest.thirdperson"}; {"text":"address","firstPhase":"village.home"}; {"text":"arrive","firstPhase":"desert.transport"}
+- Retomadas: leave (desde forest.thirdperson); address (desde village.home); arrive (desde desert.transport)
 - Sons: Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão.
 - Tarefa: Enviar mensagem curta informando chegada e ponto de encontro
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -426,7 +426,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: need, can't, lost; question/repair
 - Novas formas: missing; police; ambulance; emergency; danger; safe; can't find; lost property; nearest; lose
-- Retomadas: {"text":"lost","firstPhase":"island.help"}; {"text":"help","firstPhase":"island.need"}; {"text":"call","firstPhase":"desert.messages"}; {"text":"wallet","firstPhase":"village.objects"}
+- Retomadas: lost (desde island.help); help (desde island.need); call (desde desert.messages); wallet (desde village.objects)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo de instruções, connected speech, números, /r/ regional, soletração
 - Tarefa: Simular objeto perdido e entender encaminhamento
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -435,7 +435,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: weak forms; contractions; number stress; question intonation
 - Novas formas: where's; what's; I'd like; could you; thirty; forty; fifty
-- Retomadas: {"text":"can't","firstPhase":"village.ability"}; {"text":"thirteen","firstPhase":"village.alphabet"}; {"text":"fourteen","firstPhase":"village.alphabet"}; {"text":"fifteen","firstPhase":"village.alphabet"}
+- Retomadas: can't (desde village.ability); thirteen (desde village.alphabet); fourteen (desde village.alphabet); fifteen (desde village.alphabet)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo de instruções, connected speech, números, /r/ regional, soletração
 - Tarefa: Distinguir horários próximos, compreender instrução realista lenta
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -444,7 +444,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: síntese presente, perguntas, quantidade, modais básicos
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"reservation","firstPhase":"desert.reservation"}; {"text":"receipt","firstPhase":"city.shopping"}; {"text":"platform","firstPhase":"desert.transport"}; {"text":"directions","firstPhase":"desert.directions"}; {"text":"family","firstPhase":"village.people"}; {"text":"appointment","firstPhase":"forest.time"}; {"text":"price","firstPhase":"city.quantity"}; {"text":"help","firstPhase":"island.need"}
+- Retomadas: reservation (desde desert.reservation); receipt (desde city.shopping); platform (desde desert.transport); directions (desde desert.directions); family (desde village.people); appointment (desde forest.time); price (desde city.quantity); help (desde island.need)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo de instruções, connected speech, números, /r/ regional, soletração
 - Tarefa: Resolver roteiro com bilhete, reserva, orientação, apresentação e recado novos
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -457,7 +457,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: was/were; there was/were; time markers
 - Novas formas: yesterday; last week; last year; ago; was; were; there was; there were; born; childhood; village; in those days; memory
-- Retomadas: {"text":"before","firstPhase":"forest.frequency"}
+- Retomadas: before (desde forest.frequency)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: -ed /t d ɪd/, grupos finais, formas fracas de was/were, irregularidades
 - Tarefa: Descrever como era um lugar e o que aconteceu
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -466,7 +466,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: past simple regular; -ed; affirmative
 - Novas formas: visited; travelled; traveled; worked; studied; played; stayed; walked; watched; called; arrived; finished; started; opened; journey; diary; trip
-- Retomadas: {"text":"closed","firstPhase":"city.requests"}
+- Retomadas: closed (desde city.requests)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: -ed /t d ɪd/, grupos finais, formas fracas de was/were, irregularidades
 - Tarefa: Contar três ações de um passeio
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -475,7 +475,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: went, had, got, made, took, saw, came; did/didn't
 - Novas formas: went; had; got; made; took; saw; came; did; ate; drank; bought; found; met; told; said; thought; became; happened; event; think; tell; say; become; happen
-- Retomadas: {"text":"meet","firstPhase":"desert.messages"}
+- Retomadas: meet (desde desert.messages)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: -ed /t d ɪd/, grupos finais, formas fracas de was/were, irregularidades
 - Tarefa: Entrevistar sobre fim de semana e relatar respostas
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -493,7 +493,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: present perfect ever/never/just/already/yet introdutório; past simple contrast
 - Novas formas: ever; just; already; yet; been; gone; seen; done; have you ever; not yet; so far; experience; past experience; visit; remember
-- Retomadas: {"text":"never","firstPhase":"forest.frequency"}; {"text":"visited","firstPhase":"mountains.pastregular"}
+- Retomadas: never (desde forest.frequency); visited (desde mountains.pastregular)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: -ed /t d ɪd/, grupos finais, formas fracas de was/were, irregularidades
 - Tarefa: Perguntar experiências e distinguir quando aconteceram
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -502,7 +502,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: past continuous; when/while; simple contrast
 - Novas formas: while; as; was walking; were waiting; was raining; suddenly; accident; notice; at that moment; during; surprise
-- Retomadas: {"text":"when","firstPhase":"village.questions"}
+- Retomadas: when (desde village.questions)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: -ed /t d ɪd/, grupos finais, formas fracas de was/were, irregularidades
 - Tarefa: Recontar evento com pano de fundo
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -511,7 +511,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: first/then/after that/finally; because/so
 - Novas formas: afterwards; eventually; because; so; luckily; unfortunately; at first; in the end; story; beginning; ending
-- Retomadas: {"text":"first","firstPhase":"forest.time"}; {"text":"then","firstPhase":"forest.routine"}; {"text":"finally","firstPhase":"forest.routine"}; {"text":"next","firstPhase":"desert.directions"}; {"text":"change","firstPhase":"city.quantity"}
+- Retomadas: first (desde forest.time); then (desde forest.routine); finally (desde forest.routine); next (desde desert.directions); change (desde city.quantity)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: -ed /t d ɪd/, grupos finais, formas fracas de was/were, irregularidades
 - Tarefa: Ordenar relato ouvido e escrever relato próprio
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -520,7 +520,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: -ed /t d ɪd/; consonant clusters; past forms
 - Novas formas: wanted; needed; stopped; washed; lived
-- Retomadas: {"text":"worked","firstPhase":"mountains.pastregular"}; {"text":"played","firstPhase":"mountains.pastregular"}; {"text":"visited","firstPhase":"mountains.pastregular"}; {"text":"called","firstPhase":"mountains.pastregular"}; {"text":"finished","firstPhase":"mountains.pastregular"}; {"text":"started","firstPhase":"mountains.pastregular"}
+- Retomadas: worked (desde mountains.pastregular); played (desde mountains.pastregular); visited (desde mountains.pastregular); called (desde mountains.pastregular); finished (desde mountains.pastregular); started (desde mountains.pastregular)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: -ed /t d ɪd/, grupos finais, formas fracas de was/were, irregularidades
 - Tarefa: Distinguir passado e presente em áudio e produzir relato inteligível
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -529,7 +529,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: past forms + connectors
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"journey","firstPhase":"mountains.pastregular"}; {"text":"memory","firstPhase":"mountains.pastbe"}; {"text":"diary","firstPhase":"mountains.pastregular"}; {"text":"event","firstPhase":"mountains.pastirregular"}; {"text":"surprise","firstPhase":"mountains.background"}; {"text":"experience","firstPhase":"mountains.experience"}; {"text":"trip","firstPhase":"mountains.pastregular"}; {"text":"story","firstPhase":"mountains.sequence"}; {"text":"beginning","firstPhase":"mountains.sequence"}; {"text":"ending","firstPhase":"mountains.sequence"}
+- Retomadas: journey (desde mountains.pastregular); memory (desde mountains.pastbe); diary (desde mountains.pastregular); event (desde mountains.pastirregular); surprise (desde mountains.background); experience (desde mountains.experience); trip (desde mountains.pastregular); story (desde mountains.sequence); beginning (desde mountains.sequence); ending (desde mountains.sequence)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: -ed /t d ɪd/, grupos finais, formas fracas de was/were, irregularidades
 - Tarefa: Ouvir narrativa, ler outra, escrever e contar episódio novo
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -551,7 +551,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: present continuous future; at/on/in; future schedules
 - Novas formas: calendar; arrangement; dentist; flight; booking; busy; free; this evening; next Friday; confirm; reschedule; place
-- Retomadas: {"text":"available","firstPhase":"desert.reservation"}; {"text":"appointment","firstPhase":"forest.time"}; {"text":"time","firstPhase":"forest.routine"}; {"text":"date","firstPhase":"desert.reservation"}
+- Retomadas: available (desde desert.reservation); appointment (desde forest.time); time (desde forest.routine); date (desde desert.reservation)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: going to em fala conectada, contrações will, entoação de convites, ritmo
 - Tarefa: Combinar compromisso por troca de mensagens
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -560,7 +560,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: will/won't; going to evidence; probably
 - Novas formas: will; won't; probably; perhaps; maybe; expect; forecast; prediction; likely; soon; in a few days
-- Retomadas: {"text":"tomorrow","firstPhase":"forest.time"}
+- Retomadas: tomorrow (desde forest.time)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: going to em fala conectada, contrações will, entoação de convites, ritmo
 - Tarefa: Explicar previsão e decidir uma alternativa
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -578,7 +578,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: could; can; time expressions; or/either
 - Novas formas: instead; alternative; option; either; or; another day; change plans; could we; what if; earlier; later
-- Retomadas: {"text":"available","firstPhase":"desert.reservation"}
+- Retomadas: available (desde desert.reservation)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: going to em fala conectada, contrações will, entoação de convites, ritmo
 - Tarefa: Negociar encontro com duas agendas diferentes
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -587,7 +587,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: have to/don't have to; must; need to
 - Novas formas: have to; don't have to; need to; requirement; deadline; pack; forget
-- Retomadas: {"text":"must","firstPhase":"desert.rules"}; {"text":"document","firstPhase":"desert.rules"}; {"text":"bring","firstPhase":"forest.thirdperson"}; {"text":"prepare","firstPhase":"future.intentions"}; {"text":"remember","firstPhase":"mountains.experience"}
+- Retomadas: must (desde desert.rules); document (desde desert.rules); bring (desde forest.thirdperson); prepare (desde future.intentions); remember (desde mountains.experience)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: going to em fala conectada, contrações will, entoação de convites, ritmo
 - Tarefa: Montar lista de preparação e distinguir obrigatório de opcional
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -596,7 +596,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: zero/first conditional introductory; if + present
 - Novas formas: if; unless; otherwise; cancel; miss; depend on; possible; as long as; in case
-- Retomadas: {"text":"when","firstPhase":"village.questions"}; {"text":"rain","firstPhase":"forest.weather"}
+- Retomadas: when (desde village.questions); rain (desde forest.weather)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: going to em fala conectada, contrações will, entoação de convites, ritmo
 - Tarefa: Planejar evento com alternativa caso chova
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -605,7 +605,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: infinitive of purpose; adjective + preposition (interested in, good at); verb + preposition
 - Novas formas: in order to; to learn; interested in; good at; afraid of; look forward to; apply for; purpose; reason
-- Retomadas: {"text":"depend on","firstPhase":"future.conditions"}
+- Retomadas: depend on (desde future.conditions)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: going to em fala conectada, contrações will, entoação de convites, ritmo
 - Tarefa: Explicar por que viaja e quais atividades pretende realizar
 - Transferência: Tarefa inédita sem modelo, variar contexto, dados e interlocutor.
@@ -614,7 +614,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: future forms, functional messages
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"invitation","firstPhase":"future.invitations"}; {"text":"time","firstPhase":"forest.routine"}; {"text":"place","firstPhase":"future.arrangements"}; {"text":"date","firstPhase":"desert.reservation"}; {"text":"confirm","firstPhase":"future.arrangements"}; {"text":"accept","firstPhase":"future.invitations"}; {"text":"decline","firstPhase":"future.invitations"}; {"text":"alternative","firstPhase":"future.alternatives"}; {"text":"RSVP","firstPhase":"future.invitations"}
+- Retomadas: invitation (desde future.invitations); time (desde forest.routine); place (desde future.arrangements); date (desde desert.reservation); confirm (desde future.arrangements); accept (desde future.invitations); decline (desde future.invitations); alternative (desde future.alternatives); RSVP (desde future.invitations)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: going to em fala conectada, contrações will, entoação de convites, ritmo
 - Tarefa: Organizar encontro a partir de mensagens e comunicar plano final
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -645,7 +645,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: prefer/would rather fórmula; because/so; too/enough
 - Novas formas: would rather; choose; choice; too; comfortable; convenient; relaxing; exciting; crowded; peaceful; preference
-- Retomadas: {"text":"prefer","firstPhase":"forest.likes"}; {"text":"enough","firstPhase":"city.quantitycontrast"}
+- Retomadas: prefer (desde forest.likes); enough (desde city.quantitycontrast)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas
 - Tarefa: Negociar programa que satisfaça dois interesses
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -654,7 +654,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: follow-up questions; really?; short responses; discourse markers
 - Novas formas: really; actually; oh I see; what about you; how come; tell me more; that's interesting; mean; explain; by the way
-- Retomadas: {"text":"right","firstPhase":"city.places"}
+- Retomadas: right (desde city.places)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas
 - Tarefa: Conversa de vários turnos com perguntas espontâneas
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -663,7 +663,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: I think; feel; agree; adjectives -ed/-ing
 - Novas formas: I think; I feel; agree; disagree; boring; bored; interesting; interested; excited; surprised; surprising; disappointed; opinion
-- Retomadas: {"text":"exciting","firstPhase":"ocean.preferences"}
+- Retomadas: exciting (desde ocean.preferences)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas
 - Tarefa: Explicar preferência cultural e reagir à opinião diferente
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -672,7 +672,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: relative clauses who/which/that introdutórias; linkers
 - Novas formas: review; article; headline; author; character; festival; recommend; plot; recommendation
-- Retomadas: {"text":"news","firstPhase":"city.articles"}; {"text":"who","firstPhase":"village.questions"}; {"text":"which","firstPhase":"village.questions"}; {"text":"that","firstPhase":"village.objects"}; {"text":"event","firstPhase":"mountains.pastirregular"}; {"text":"story","firstPhase":"mountains.sequence"}
+- Retomadas: news (desde city.articles); who (desde village.questions); which (desde village.questions); that (desde village.objects); event (desde mountains.pastirregular); story (desde mountains.sequence)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas
 - Tarefa: Ler duas resenhas, recomendar uma e transmitir informação relevante
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -681,7 +681,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: want/need/decide to; enjoy/finish -ing; like both
 - Novas formas: decide to; hope to; enjoy doing; finish doing; avoid doing; like doing; learn to; remember to
-- Retomadas: {"text":"want to","firstPhase":"future.intentions"}; {"text":"need to","firstPhase":"future.obligations"}
+- Retomadas: want to (desde future.intentions); need to (desde future.obligations)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas
 - Tarefa: Explicar escolhas e planos com verbos diferentes
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -690,7 +690,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: comparisons, preferences, follow-up, connectors
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"opinion","firstPhase":"ocean.opinions"}; {"text":"preference","firstPhase":"ocean.preferences"}; {"text":"recommendation","firstPhase":"ocean.media"}; {"text":"reason","firstPhase":"future.purpose"}; {"text":"comparison","firstPhase":"ocean.compare"}; {"text":"agree","firstPhase":"ocean.opinions"}; {"text":"disagree","firstPhase":"ocean.opinions"}; {"text":"review","firstPhase":"ocean.media"}
+- Retomadas: opinion (desde ocean.opinions); preference (desde ocean.preferences); recommendation (desde ocean.media); reason (desde future.purpose); comparison (desde ocean.compare); agree (desde ocean.opinions); disagree (desde ocean.opinions); review (desde ocean.media)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas
 - Tarefa: Conversa nova seguida de recomendação escrita para terceiro
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -703,7 +703,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: past/present; something/anything/nothing; too/enough
 - Novas formas: broken; damaged; wrong; refund; exchange; repair; fix; return; complaint; problem; something; anything; nothing
-- Retomadas: {"text":"missing","firstPhase":"desert.emergency"}; {"text":"late","firstPhase":"desert.messages"}; {"text":"break","firstPhase":"forest.routine"}
+- Retomadas: missing (desde desert.emergency); late (desde desert.messages); break (desde forest.routine)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números
 - Tarefa: Descrever problema e resultado desejado ao atendente
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -712,7 +712,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: should/shouldn't; must/have to; because
 - Novas formas: should; shouldn't; rest; exercise; drink water; avoid; take medicine; safety; healthy; habit
-- Retomadas: {"text":"appointment","firstPhase":"forest.time"}; {"text":"advice","firstPhase":"city.articles"}
+- Retomadas: appointment (desde forest.time); advice (desde city.articles)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números
 - Tarefa: Compreender conselhos simples e explicar próximos passos fictícios
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -721,7 +721,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: could/would; polite indirect request formulas; time
 - Novas formas: replace; policy; fee; charged; mistake; would it be possible
-- Retomadas: {"text":"cancel","firstPhase":"future.conditions"}; {"text":"exchange","firstPhase":"kingdom.problem"}; {"text":"refund","firstPhase":"kingdom.problem"}; {"text":"receipt","firstPhase":"city.shopping"}; {"text":"reservation","firstPhase":"desert.reservation"}; {"text":"available","firstPhase":"desert.reservation"}
+- Retomadas: cancel (desde future.conditions); exchange (desde kingdom.problem); refund (desde kingdom.problem); receipt (desde city.shopping); reservation (desde desert.reservation); available (desde desert.reservation)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números
 - Tarefa: Solicitar alteração de reserva e confirmar condições
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -739,7 +739,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: opening/closing; past and future; because/so
 - Novas formas: dear; best regards; kind regards; regarding; request; attachment; reply; subject; thank you for
-- Retomadas: {"text":"hello","firstPhase":"island.greet"}; {"text":"confirm","firstPhase":"future.arrangements"}; {"text":"message","firstPhase":"desert.messages"}
+- Retomadas: hello (desde island.greet); confirm (desde future.arrangements); message (desde desert.messages)
 - Sons: Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão.
 - Tarefa: Escrever reclamação curta clara e responder à solicitação
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -748,7 +748,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: present perfect with for/since; just/yet; contrast past
 - Novas formas: since; for; still; recently; for two days; since Monday; have been waiting; hasn't arrived
-- Retomadas: {"text":"just","firstPhase":"mountains.experience"}; {"text":"yet","firstPhase":"mountains.experience"}; {"text":"already","firstPhase":"mountains.experience"}
+- Retomadas: just (desde mountains.experience); yet (desde mountains.experience); already (desde mountains.experience)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números
 - Tarefa: Explicar quando problema começou e se foi resolvido
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -757,7 +757,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: indefinite pronouns; instructions; polite questions
 - Novas formas: community; neighbour; internet; password; account; application; job centre; public service; someone; anyone; everyone; no one
-- Retomadas: {"text":"neighbourhood","firstPhase":"village.home"}; {"text":"library","firstPhase":"city.places"}
+- Retomadas: neighbourhood (desde village.home); library (desde city.places)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números
 - Tarefa: Interpretar aviso online e ajudar alguém a responder
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -766,7 +766,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: past, future, comparisons, obligation, messages
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"complaint","firstPhase":"kingdom.problem"}; {"text":"refund","firstPhase":"kingdom.problem"}; {"text":"instructions","firstPhase":"kingdom.instructions"}; {"text":"appointment","firstPhase":"forest.time"}; {"text":"past experience","firstPhase":"mountains.experience"}; {"text":"plan","firstPhase":"future.intentions"}; {"text":"recommendation","firstPhase":"ocean.media"}; {"text":"message","firstPhase":"desert.messages"}
+- Retomadas: complaint (desde kingdom.problem); refund (desde kingdom.problem); instructions (desde kingdom.instructions); appointment (desde forest.time); past experience (desde mountains.experience); plan (desde future.intentions); recommendation (desde ocean.media); message (desde desert.messages)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números
 - Tarefa: Resolver mudança de plano, problema de serviço, relato e mensagem para terceiro
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -779,7 +779,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: because/since/as, so/therefore; clauses of reason/result
 - Novas formas: cause; consequence; result; therefore; as a result; due to; because of; unexpected; issue; impact; lead to
-- Retomadas: {"text":"reason","firstPhase":"future.purpose"}; {"text":"since","firstPhase":"kingdom.presentperfect"}; {"text":"delay","firstPhase":"desert.transport"}
+- Retomadas: reason (desde future.purpose); since (desde kingdom.presentperfect); delay (desde desert.transport)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas
 - Tarefa: Explicar causa e impacto de imprevisto não ensaiado
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -788,7 +788,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: first conditional; unless; modals could/might/should
 - Novas formas: solve; solution; suggest; priority; budget; risk; benefit; prevent; deal with; work out; negotiate
-- Retomadas: {"text":"alternative","firstPhase":"future.alternatives"}; {"text":"option","firstPhase":"future.alternatives"}; {"text":"unless","firstPhase":"future.conditions"}; {"text":"otherwise","firstPhase":"future.conditions"}
+- Retomadas: alternative (desde future.alternatives); option (desde future.alternatives); unless (desde future.conditions); otherwise (desde future.conditions)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas
 - Tarefa: Negociar duas soluções com restrições
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -797,7 +797,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: second conditional; would/could; wish intro
 - Novas formas: imagine; suppose; hypothetical; opportunity; chance; would; could; if I were; in your place; wish; possibility
-- Retomadas: {"text":"choice","firstPhase":"ocean.preferences"}
+- Retomadas: choice (desde ocean.preferences)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas
 - Tarefa: Explicar o que faria diante de problema novo
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -806,7 +806,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: indirect questions; could you tell me; question tags básicos
 - Novas formas: could you tell me; do you know whether; I was wondering; would you mind; enquiry; information desk; clarify; detail; permission; follow up
-- Retomadas: {"text":"complaint","firstPhase":"kingdom.problem"}
+- Retomadas: complaint (desde kingdom.problem)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas
 - Tarefa: Conseguir informação faltante com perguntas de esclarecimento
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -815,7 +815,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: should/ought to; had better; have to vs must
 - Novas formas: ought to; had better; consider; encourage; warn; responsibility; optional; necessary
-- Retomadas: {"text":"recommend","firstPhase":"ocean.media"}; {"text":"suggest","firstPhase":"crossroads.solutions"}; {"text":"avoid","firstPhase":"kingdom.advice"}; {"text":"requirement","firstPhase":"future.obligations"}
+- Retomadas: recommend (desde ocean.media); suggest (desde crossroads.solutions); avoid (desde kingdom.advice); requirement (desde future.obligations)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas
 - Tarefa: Dar recomendação adequada a duas pessoas fictícias
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -824,7 +824,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: reported commands/requests; tell/ask + object + to
 - Novas formas: tell someone to; ask someone to; remind; instruct; procedure; manual; step by step; make sure; check; report
-- Retomadas: {"text":"warn","firstPhase":"crossroads.advice"}; {"text":"follow","firstPhase":"desert.directions"}
+- Retomadas: warn (desde crossroads.advice); follow (desde desert.directions)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas
 - Tarefa: Ouvir instrução e transmiti-la fielmente a outra pessoa
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -833,7 +833,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: passive present/past introductory; sequencing
 - Novas formas: process; stage; manufacture; deliver; collect; sort; assemble; label; ship; receive; inspect; be made of
-- Retomadas: {"text":"pack","firstPhase":"future.obligations"}
+- Retomadas: pack (desde future.obligations)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas
 - Tarefa: Ler instruções e reexplicar procedimento
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -842,7 +842,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: separable/inseparable; object pronoun position; get/take/put/look
 - Novas formas: look for; look after; find out; pick up; put off; run out of; get along with; take off; set up; carry on; give up
-- Retomadas: {"text":"turn down","firstPhase":"kingdom.instructions"}
+- Retomadas: turn down (desde kingdom.instructions)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas
 - Tarefa: Resolver situação usando chunks e explicar sinônimo
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -851,7 +851,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: condition, reasons, modals, reported requests
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"negotiate","firstPhase":"crossroads.solutions"}; {"text":"solution","firstPhase":"crossroads.solutions"}; {"text":"consequence","firstPhase":"crossroads.consequences"}; {"text":"alternative","firstPhase":"future.alternatives"}; {"text":"complaint","firstPhase":"kingdom.problem"}; {"text":"instruction","firstPhase":"kingdom.instructions"}; {"text":"confirm","firstPhase":"future.arrangements"}; {"text":"follow up","firstPhase":"crossroads.requests"}
+- Retomadas: negotiate (desde crossroads.solutions); solution (desde crossroads.solutions); consequence (desde crossroads.consequences); alternative (desde future.alternatives); complaint (desde kingdom.problem); instruction (desde kingdom.instructions); confirm (desde future.arrangements); follow up (desde crossroads.requests)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas
 - Tarefa: Resolver imprevisto em conversa e escrever síntese para outra pessoa
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -864,7 +864,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: past simple/continuous/perfect; by the time
 - Novas formas: by the time; previously; beforehand; had left; had finished; sequence; timeline; incident; witness; biography
-- Retomadas: {"text":"earlier","firstPhase":"future.alternatives"}; {"text":"afterwards","firstPhase":"mountains.sequence"}; {"text":"eventually","firstPhase":"mountains.sequence"}
+- Retomadas: earlier (desde future.alternatives); afterwards (desde mountains.sequence); eventually (desde mountains.sequence)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo
 - Tarefa: Reconstruir cronologia a partir de relato e datas
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -873,7 +873,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: used to; would habitual; be/get used to intro
 - Novas formas: used to; would often; be used to; get used to; custom; tradition; generation; no longer; nowadays
-- Retomadas: {"text":"habit","firstPhase":"kingdom.advice"}; {"text":"childhood","firstPhase":"mountains.pastbe"}; {"text":"change","firstPhase":"city.quantity"}
+- Retomadas: habit (desde kingdom.advice); childhood (desde mountains.pastbe); change (desde city.quantity)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo
 - Tarefa: Comparar hábitos antes e agora e explicar mudança
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -882,7 +882,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: present perfect simple/continuous; for/since; past simple
 - Novas formas: career; achievement; training; skill; progress; for years; since then; lately; have been working
-- Retomadas: {"text":"recently","firstPhase":"kingdom.presentperfect"}; {"text":"so far","firstPhase":"mountains.experience"}; {"text":"experience","firstPhase":"mountains.experience"}
+- Retomadas: recently (desde kingdom.presentperfect); so far (desde mountains.experience); experience (desde mountains.experience)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo
 - Tarefa: Entrevista sobre trajetória e resumo em terceira pessoa
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -891,7 +891,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: reported statements/questions; backshift and exceptions
 - Novas formas: claim; mention; promise; admit; deny; according to; the following day; the previous week; source
-- Retomadas: {"text":"report","firstPhase":"crossroads.instructions"}; {"text":"explain","firstPhase":"ocean.conversation"}; {"text":"ask","firstPhase":"city.menu"}; {"text":"tell","firstPhase":"mountains.pastirregular"}; {"text":"say","firstPhase":"mountains.pastirregular"}
+- Retomadas: report (desde crossroads.instructions); explain (desde ocean.conversation); ask (desde city.menu); tell (desde mountains.pastirregular); say (desde mountains.pastirregular)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo
 - Tarefa: Transmitir declarações sem alterar sentido
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -900,7 +900,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: defining/non-defining relatives intro; who/which/that/where
 - Novas formas: whom; relative; description; person; landmark
-- Retomadas: {"text":"who","firstPhase":"village.questions"}; {"text":"whose","firstPhase":"village.objects"}; {"text":"which","firstPhase":"village.questions"}; {"text":"that","firstPhase":"village.objects"}; {"text":"where","firstPhase":"island.location"}; {"text":"event","firstPhase":"mountains.pastirregular"}; {"text":"place","firstPhase":"future.arrangements"}
+- Retomadas: who (desde village.questions); whose (desde village.objects); which (desde village.questions); that (desde village.objects); where (desde island.location); event (desde mountains.pastirregular); place (desde future.arrangements)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo
 - Tarefa: Descrever personagem e localizar evento em fonte
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -909,7 +909,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: adjectives -ed/-ing; verb patterns; intensifiers
 - Novas formas: relieved; embarrassed; worried; proud; grateful; frustrated; jealous; anxious; delighted; regret; fear
-- Retomadas: {"text":"disappointed","firstPhase":"ocean.opinions"}
+- Retomadas: disappointed (desde ocean.opinions)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo
 - Tarefa: Explicar reação e responder com empatia
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -918,7 +918,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: narrative linkers; pronoun reference; infer from context
 - Novas formas: legend; myth; folktale; setting; narrator; conflict; climax; resolution; turning point; infer; heritage
-- Retomadas: {"text":"character","firstPhase":"ocean.media"}; {"text":"plot","firstPhase":"ocean.media"}
+- Retomadas: character (desde ocean.media); plot (desde ocean.media)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo
 - Tarefa: Resumir história inédita, inferir motivação e justificar por texto
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -927,7 +927,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: past perfect vs past simple; present perfect vs past; time clauses
 - Novas formas: by then; until then; once; ever since; had already; have just; was about to
-- Retomadas: {"text":"used to","firstPhase":"ruins.habits"}; {"text":"before","firstPhase":"forest.frequency"}; {"text":"after","firstPhase":"forest.frequency"}
+- Retomadas: used to (desde ruins.habits); before (desde forest.frequency); after (desde forest.frequency)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo
 - Tarefa: Recontar episódio usando relações temporais corretas
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -936,7 +936,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: narrative tenses, speech, connectors
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"biography","firstPhase":"ruins.timeline"}; {"text":"memory","firstPhase":"mountains.pastbe"}; {"text":"source","firstPhase":"ruins.reported"}; {"text":"timeline","firstPhase":"ruins.timeline"}; {"text":"report","firstPhase":"crossroads.instructions"}; {"text":"turning point","firstPhase":"ruins.stories"}; {"text":"consequence","firstPhase":"crossroads.consequences"}; {"text":"ending","firstPhase":"mountains.sequence"}
+- Retomadas: biography (desde ruins.timeline); memory (desde mountains.pastbe); source (desde ruins.reported); timeline (desde ruins.timeline); report (desde crossroads.instructions); turning point (desde ruins.stories); consequence (desde crossroads.consequences); ending (desde mountains.sequence)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo
 - Tarefa: Entrevistar, resumir e escrever narrativa conectada inédita
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -949,7 +949,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: I believe/in my view; because, although, however
 - Novas formas: in my view; as far as I know; I believe; I would say; point of view; perspective; however; although; on the whole; example; support; believe
-- Retomadas: {"text":"reason","firstPhase":"future.purpose"}; {"text":"agree","firstPhase":"ocean.opinions"}
+- Retomadas: reason (desde future.purpose); agree (desde ocean.opinions)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: entoação de acordo/desacordo, contraste, turn-taking, sotaques variados
 - Tarefa: Sustentar opinião com duas razões e exemplo
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -967,7 +967,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: formal/informal register; indirect questions; would/could
 - Novas formas: formal; informal; colleague; manager; customer; applicant; recipient; salutation; I would appreciate; looking forward to; formal request
-- Retomadas: {"text":"enquiry","firstPhase":"crossroads.requests"}; {"text":"request","firstPhase":"kingdom.messages"}
+- Retomadas: enquiry (desde crossroads.requests); request (desde kingdom.messages)
 - Sons: Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão.
 - Tarefa: Reescrever mensagem informal como pedido profissional
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -976,7 +976,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: present perfect experience; relative clauses; verb patterns
 - Novas formas: CV; résumé; qualification; degree; course; internship; strength; weakness; interview; vacancy; salary; teamwork
-- Retomadas: {"text":"experience","firstPhase":"mountains.experience"}; {"text":"responsibility","firstPhase":"crossroads.advice"}; {"text":"achievement","firstPhase":"ruins.experience"}
+- Retomadas: experience (desde mountains.experience); responsibility (desde crossroads.advice); achievement (desde ruins.experience)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: entoação de acordo/desacordo, contraste, turn-taking, sotaques variados
 - Tarefa: Entrevista simulada, perfil profissional e perguntas espontâneas
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -985,7 +985,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: passive; reported speech; main idea/detail
 - Novas formas: survey; research; fact; evidence; reporter; main idea; reliable; summary
-- Retomadas: {"text":"headline","firstPhase":"ocean.media"}; {"text":"report","firstPhase":"crossroads.instructions"}; {"text":"claim","firstPhase":"ruins.reported"}; {"text":"detail","firstPhase":"crossroads.requests"}; {"text":"opinion","firstPhase":"ocean.opinions"}; {"text":"source","firstPhase":"ruins.reported"}
+- Retomadas: headline (desde ocean.media); report (desde crossroads.instructions); claim (desde ruins.reported); detail (desde crossroads.requests); opinion (desde ocean.opinions); source (desde ruins.reported)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: entoação de acordo/desacordo, contraste, turn-taking, sotaques variados
 - Tarefa: Comparar dois relatos simples e transmitir fatos sem distorcer
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -994,7 +994,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: suggestions; first conditional; discourse repair
 - Novas formas: thread; forum; post; comment; update; meeting link; assign; share; collaborate; agree on; proposal
-- Retomadas: {"text":"reply","firstPhase":"kingdom.messages"}; {"text":"deadline","firstPhase":"future.obligations"}; {"text":"clarify","firstPhase":"crossroads.requests"}
+- Retomadas: reply (desde kingdom.messages); deadline (desde future.obligations); clarify (desde crossroads.requests)
 - Sons: Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão.
 - Tarefa: Negociar plano em chat de grupo e resumir decisões
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1012,7 +1012,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: subject/object questions, question tags, echo questions, so/neither; discourse stress
 - Novas formas: who called; who did you call; isn't it; don't you; so have I; neither can I; you did what; could you clarify; what do you mean
-- Retomadas: {"text":"really","firstPhase":"ocean.conversation"}
+- Retomadas: really (desde ocean.conversation)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: entoação de acordo/desacordo, contraste, turn-taking, sotaques variados
 - Tarefa: Confirmar informações, esclarecer dúvida e sustentar conversa sem roteiro
 - Transferência: Tarefa inédita sem modelo, variar contexto, dados e interlocutor.
@@ -1021,7 +1021,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: past/present/future, conditions, reports, opinions
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"interview","firstPhase":"harbour.workstudy"}; {"text":"problem","firstPhase":"kingdom.problem"}; {"text":"opinion","firstPhase":"ocean.opinions"}; {"text":"source","firstPhase":"ruins.reported"}; {"text":"proposal","firstPhase":"harbour.digital"}; {"text":"formal request","firstPhase":"harbour.register"}; {"text":"follow up","firstPhase":"crossroads.requests"}; {"text":"summary","firstPhase":"harbour.media"}
+- Retomadas: interview (desde harbour.workstudy); problem (desde kingdom.problem); opinion (desde ocean.opinions); source (desde ruins.reported); proposal (desde harbour.digital); formal request (desde harbour.register); follow up (desde crossroads.requests); summary (desde harbour.media)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: entoação de acordo/desacordo, contraste, turn-taking, sotaques variados
 - Tarefa: Resolver imprevisto, interpretar notícia, participar de conversa sustentada e enviar e-mail e resumo
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1034,7 +1034,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: modals of possibility; conditionals; purpose clauses
 - Novas formas: objective; resource; estimate; feasibility; constraint; scope; outcome; trade-off; implement; allocate
-- Retomadas: {"text":"budget","firstPhase":"crossroads.solutions"}; {"text":"cost","firstPhase":"city.menu"}; {"text":"deadline","firstPhase":"future.obligations"}; {"text":"benefit","firstPhase":"crossroads.solutions"}; {"text":"proposal","firstPhase":"harbour.digital"}
+- Retomadas: budget (desde crossroads.solutions); cost (desde city.menu); deadline (desde future.obligations); benefit (desde crossroads.solutions); proposal (desde harbour.digital)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress focal, redução em modais perfeitos, fala encadeada, intelligibility
 - Tarefa: Propor solução com benefícios, riscos e alternativas
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1043,7 +1043,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: comparative structures; not only...but also; concession
 - Novas formas: criteria; urgent; essential; stakeholder; efficient; effective; cost-effective; justify; decision; agreement; negotiation
-- Retomadas: {"text":"priority","firstPhase":"crossroads.solutions"}; {"text":"optional","firstPhase":"crossroads.advice"}; {"text":"constraint","firstPhase":"workshop.proposal"}; {"text":"trade-off","firstPhase":"workshop.proposal"}; {"text":"compromise","firstPhase":"harbour.agreement"}
+- Retomadas: priority (desde crossroads.solutions); optional (desde crossroads.advice); constraint (desde workshop.proposal); trade-off (desde workshop.proposal); compromise (desde harbour.agreement)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress focal, redução em modais perfeitos, fala encadeada, intelligibility
 - Tarefa: Chegar a acordo a partir de restrições conflitantes
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1052,7 +1052,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: passive across tenses; have/get something done; agent omission
 - Novas formas: input; output; component; assembly; quality control; maintenance; produce; automate; monitor; fault; standard; be processed
-- Retomadas: {"text":"manufacture","firstPhase":"crossroads.process"}; {"text":"inspect","firstPhase":"crossroads.process"}
+- Retomadas: manufacture (desde crossroads.process); inspect (desde crossroads.process)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress focal, redução em modais perfeitos, fala encadeada, intelligibility
 - Tarefa: Explicar e documentar processo técnico acessível
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1061,7 +1061,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: must/might/can't have; modals present/past deduction
 - Novas formas: clue; assumption; deduction; probability; certainty; uncertain; must have; might have; can't have; apparently; seem
-- Retomadas: {"text":"evidence","firstPhase":"harbour.media"}; {"text":"infer","firstPhase":"ruins.stories"}
+- Retomadas: evidence (desde harbour.media); infer (desde ruins.stories)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress focal, redução em modais perfeitos, fala encadeada, intelligibility
 - Tarefa: Comparar explicações plausíveis para falha e indicar certeza
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1070,7 +1070,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: future continuous/perfect; by/until; deadlines
 - Novas formas: milestone; deliverable; contingency; capacity; on track; behind schedule; by the end; completion; agenda; minutes; action item
-- Retomadas: {"text":"timeline","firstPhase":"ruins.timeline"}; {"text":"deadline","firstPhase":"future.obligations"}; {"text":"progress","firstPhase":"ruins.experience"}; {"text":"forecast","firstPhase":"future.predictions"}; {"text":"resource","firstPhase":"workshop.proposal"}
+- Retomadas: timeline (desde ruins.timeline); deadline (desde future.obligations); progress (desde ruins.experience); forecast (desde future.predictions); resource (desde workshop.proposal)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress focal, redução em modais perfeitos, fala encadeada, intelligibility
 - Tarefa: Apresentar previsão de progresso e negociar prazo
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1080,7 +1080,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: third/mixed conditionals; wish/if only; unless/provided
 - Novas formas: if only; counterfactual; provided that; would have; could have; preventable
-- Retomadas: {"text":"wish","firstPhase":"crossroads.hypothesis"}; {"text":"regret","firstPhase":"ruins.emotions"}; {"text":"otherwise","firstPhase":"future.conditions"}; {"text":"unless","firstPhase":"future.conditions"}; {"text":"consequence","firstPhase":"crossroads.consequences"}; {"text":"alternative","firstPhase":"future.alternatives"}
+- Retomadas: wish (desde crossroads.hypothesis); regret (desde ruins.emotions); otherwise (desde future.conditions); unless (desde future.conditions); consequence (desde crossroads.consequences); alternative (desde future.alternatives)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress focal, redução em modais perfeitos, fala encadeada, intelligibility
 - Tarefa: Analisar decisão passada e alternativa hipotética
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1089,7 +1089,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: complex noun phrases; participle clauses introductory; relative clauses
 - Novas formas: regulation; compliance; exception; condition; specification; prohibited; mandatory; eligible; exemption; clause
-- Retomadas: {"text":"procedure","firstPhase":"crossroads.instructions"}; {"text":"policy","firstPhase":"kingdom.change"}; {"text":"requirement","firstPhase":"future.obligations"}
+- Retomadas: procedure (desde crossroads.instructions); policy (desde kingdom.change); requirement (desde future.obligations)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress focal, redução em modais perfeitos, fala encadeada, intelligibility
 - Tarefa: Explicar instrução complexa em linguagem clara
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1098,7 +1098,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: needn't have vs didn't need to; should have; had to; be supposed to
 - Novas formas: needn't have; didn't need to; should have; ought to have; be supposed to; be required to; obligation; accountability; oversight
-- Retomadas: {"text":"mistake","firstPhase":"kingdom.change"}
+- Retomadas: mistake (desde kingdom.change)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress focal, redução em modais perfeitos, fala encadeada, intelligibility
 - Tarefa: Reavaliar decisão e distinguir obrigação de hipótese
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1107,7 +1107,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: conditions, passives, modality, cohesion
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"agenda","firstPhase":"workshop.planning"}; {"text":"proposal","firstPhase":"harbour.digital"}; {"text":"decision","firstPhase":"workshop.priorities"}; {"text":"minutes","firstPhase":"workshop.planning"}; {"text":"responsibility","firstPhase":"crossroads.advice"}; {"text":"milestone","firstPhase":"workshop.planning"}; {"text":"trade-off","firstPhase":"workshop.proposal"}; {"text":"agreement","firstPhase":"workshop.priorities"}; {"text":"action item","firstPhase":"workshop.planning"}; {"text":"review","firstPhase":"ocean.media"}
+- Retomadas: agenda (desde workshop.planning); proposal (desde harbour.digital); decision (desde workshop.priorities); minutes (desde workshop.planning); responsibility (desde crossroads.advice); milestone (desde workshop.planning); trade-off (desde workshop.proposal); agreement (desde workshop.priorities); action item (desde workshop.planning); review (desde ocean.media)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress focal, redução em modais perfeitos, fala encadeada, intelligibility
 - Tarefa: Negociar projeto, explicar processo e entregar síntese e plano
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1120,7 +1120,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: whereas/while; although/even though; despite/in spite of
 - Novas formas: whereas; even though; despite; in spite of; nevertheless; conversely; on the other hand; position; contrast; concession
-- Retomadas: {"text":"while","firstPhase":"mountains.background"}; {"text":"although","firstPhase":"harbour.opinions"}; {"text":"perspective","firstPhase":"harbour.opinions"}
+- Retomadas: while (desde mountains.background); although (desde harbour.opinions); perspective (desde harbour.opinions)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress contrastivo, pausas retóricas, reconhecimento de variedades, reparo
 - Tarefa: Comparar duas posições e explicitar pontos de acordo
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1129,7 +1129,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: claim/reason/evidence; contrast, result, concession
 - Novas formas: argument; counterargument; premise; conclusion; reasoning; objection; rebuttal; challenge; implication; argue
-- Retomadas: {"text":"claim","firstPhase":"ruins.reported"}; {"text":"evidence","firstPhase":"harbour.media"}; {"text":"example","firstPhase":"harbour.opinions"}; {"text":"support","firstPhase":"harbour.opinions"}; {"text":"justify","firstPhase":"workshop.priorities"}
+- Retomadas: claim (desde ruins.reported); evidence (desde harbour.media); example (desde harbour.opinions); support (desde harbour.opinions); justify (desde workshop.priorities)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress contrastivo, pausas retóricas, reconhecimento de variedades, reparo
 - Tarefa: Sustentar argumento e responder a objeções novas
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1138,7 +1138,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: reporting verbs; stance adverbs; hedging; modal inference
 - Novas formas: bias; framing; credibility; misleading; allege; acknowledge; arguably; seemingly
-- Retomadas: {"text":"perspective","firstPhase":"harbour.opinions"}; {"text":"source","firstPhase":"ruins.reported"}; {"text":"reliable","firstPhase":"harbour.media"}; {"text":"claim","firstPhase":"ruins.reported"}; {"text":"suggest","firstPhase":"crossroads.solutions"}; {"text":"apparently","firstPhase":"workshop.deduction"}
+- Retomadas: perspective (desde harbour.opinions); source (desde ruins.reported); reliable (desde harbour.media); claim (desde ruins.reported); suggest (desde crossroads.solutions); apparently (desde workshop.deduction)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress contrastivo, pausas retóricas, reconhecimento de variedades, reparo
 - Tarefa: Identificar ponto de vista e distinguir fato de opinião
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1147,7 +1147,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: formal vs informal, euphemism, politeness, indirectness
 - Novas formas: tone; register; politeness; direct; indirect; diplomatic; assertive; tentative; offensive; respectful; rephrase
-- Retomadas: {"text":"formal","firstPhase":"harbour.register"}; {"text":"informal","firstPhase":"harbour.register"}
+- Retomadas: formal (desde harbour.register); informal (desde harbour.register)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress contrastivo, pausas retóricas, reconhecimento de variedades, reparo
 - Tarefa: Reformular afirmação para públicos diferentes
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1156,7 +1156,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: turn-taking, repair, clarification, paraphrase
 - Novas formas: may I add; let me clarify; what I mean is; to put it another way; as you mentioned; could you elaborate; I take your point; interrupt; clarification; reformulate
-- Retomadas: {"text":"turn","firstPhase":"desert.directions"}
+- Retomadas: turn (desde desert.directions)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress contrastivo, pausas retóricas, reconhecimento de variedades, reparo
 - Tarefa: Participar de debate sem roteiro, convidar outro e resumir consenso
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1174,7 +1174,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: emphatic do; clefts introductory; inversion receptively; ellipsis/substitution
 - Novas formas: I do agree; what matters is; it was X that; not only; only then; neither; do so; the former; the latter
-- Retomadas: {"text":"so","firstPhase":"mountains.sequence"}; {"text":"one","firstPhase":"village.alphabet"}
+- Retomadas: so (desde mountains.sequence); one (desde village.alphabet)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress contrastivo, pausas retóricas, reconhecimento de variedades, reparo
 - Tarefa: Identificar ênfase em áudio e reformular argumento
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1192,7 +1192,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: cohesion, hedging, argument, register
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"position","firstPhase":"debate.positions"}; {"text":"counterargument","firstPhase":"debate.argument"}; {"text":"evidence","firstPhase":"harbour.media"}; {"text":"concession","firstPhase":"debate.positions"}; {"text":"objection","firstPhase":"debate.argument"}; {"text":"reformulate","firstPhase":"debate.conversation"}; {"text":"compromise","firstPhase":"harbour.agreement"}; {"text":"summary","firstPhase":"harbour.media"}
+- Retomadas: position (desde debate.positions); counterargument (desde debate.argument); evidence (desde harbour.media); concession (desde debate.positions); objection (desde debate.argument); reformulate (desde debate.conversation); compromise (desde harbour.agreement); summary (desde harbour.media)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: stress contrastivo, pausas retóricas, reconhecimento de variedades, reparo
 - Tarefa: Analisar fontes, debater posição contrária e mediar acordo por escrito
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1205,7 +1205,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: complex sentences; reference; nominalisation introductory; reading strategies
 - Novas formas: lecture; abstract; method; findings; limitation; reference; context; inference; primary source; secondary source
-- Retomadas: {"text":"article","firstPhase":"ocean.media"}; {"text":"report","firstPhase":"crossroads.instructions"}; {"text":"assumption","firstPhase":"workshop.deduction"}; {"text":"implication","firstPhase":"debate.argument"}
+- Retomadas: article (desde ocean.media); report (desde crossroads.instructions); assumption (desde workshop.deduction); implication (desde debate.argument)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de apresentação, segmentação, ênfase, inteligibilidade de variedades
 - Tarefa: Identificar tese, estrutura e detalhes em artigo e palestra novos
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1214,7 +1214,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: reported speech; reporting verbs; paraphrase; attribution
 - Novas formas: summarise; paraphrase; attribute; cite; main finding; key point; distinguish; omit; synthesis; interpretation; quotation
-- Retomadas: {"text":"according to","firstPhase":"ruins.reported"}
+- Retomadas: according to (desde ruins.reported)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de apresentação, segmentação, ênfase, inteligibilidade de variedades
 - Tarefa: Combinar duas fontes sem inventar informação e resumir para terceiro
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1232,7 +1232,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: paragraphing; topic sentences; complex clauses; linking devices
 - Novas formas: thesis; introduction; paragraph; topic sentence; cohesion; transition; draft; revise
-- Retomadas: {"text":"argument","firstPhase":"debate.argument"}; {"text":"counterargument","firstPhase":"debate.argument"}; {"text":"conclusion","firstPhase":"debate.argument"}; {"text":"recommendation","firstPhase":"ocean.media"}
+- Retomadas: argument (desde debate.argument); counterargument (desde debate.argument); conclusion (desde debate.argument); recommendation (desde ocean.media)
 - Sons: Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão.
 - Tarefa: Escrever texto estruturado com argumentos, exemplos e conclusão
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1241,7 +1241,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: signposting; emphasis; indirect questions; reformulation
 - Novas formas: outline; overview; signpost; illustrate; highlight; demonstrate; expand on; turn to; in summary; audience; slide; visual; presentation
-- Retomadas: {"text":"question","firstPhase":"village.questions"}; {"text":"agenda","firstPhase":"workshop.planning"}
+- Retomadas: question (desde village.questions); agenda (desde workshop.planning)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de apresentação, segmentação, ênfase, inteligibilidade de variedades
 - Tarefa: Apresentar tema e responder perguntas espontâneas
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1250,7 +1250,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: formal/informal; lexical precision; hedging; editing
 - Novas formas: precision; clarity; concise; ambiguous; jargon; plain language; proofread; adapt; accessible
-- Retomadas: {"text":"audience","firstPhase":"observatory.presentation"}; {"text":"purpose","firstPhase":"future.purpose"}; {"text":"tone","firstPhase":"debate.register"}; {"text":"revise","firstPhase":"observatory.essay"}
+- Retomadas: audience (desde observatory.presentation); purpose (desde future.purpose); tone (desde debate.register); revise (desde observatory.essay)
 - Sons: Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão.
 - Tarefa: Editar texto para público distinto sem perder sentido
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1259,7 +1259,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: relative/participle clauses; advanced tense/aspect review; articles/quantifiers; pragmatic use
 - Novas formas: the extent to which; having considered; given that; with regard to; in light of; notwithstanding; as opposed to; consequently
-- Retomadas: {"text":"despite","firstPhase":"debate.positions"}; {"text":"nevertheless","firstPhase":"debate.positions"}
+- Retomadas: despite (desde debate.positions); nevertheless (desde debate.positions)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de apresentação, segmentação, ênfase, inteligibilidade de variedades
 - Tarefa: Explicar conceito e reformular texto usando estruturas variadas
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
@@ -1269,7 +1269,7 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 
 - Gramática: repertório A0–B2, precisão e fluidez funcional
 - Novas formas: Nenhuma; integrar e avaliar.
-- Retomadas: {"text":"evidence","firstPhase":"harbour.media"}; {"text":"proposal","firstPhase":"harbour.digital"}; {"text":"argument","firstPhase":"debate.argument"}; {"text":"data","firstPhase":"observatory.data"}; {"text":"summary","firstPhase":"harbour.media"}; {"text":"register","firstPhase":"debate.register"}; {"text":"presentation","firstPhase":"observatory.presentation"}; {"text":"clarification","firstPhase":"debate.conversation"}; {"text":"source","firstPhase":"ruins.reported"}; {"text":"negotiation","firstPhase":"workshop.priorities"}
+- Retomadas: evidence (desde harbour.media); proposal (desde harbour.digital); argument (desde debate.argument); data (desde observatory.data); summary (desde harbour.media); register (desde debate.register); presentation (desde observatory.presentation); clarification (desde debate.conversation); source (desde ruins.reported); negotiation (desde workshop.priorities)
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de apresentação, segmentação, ênfase, inteligibilidade de variedades
 - Tarefa: Ler e ouvir fontes inéditas, discutir espontaneamente, escrever argumento e síntese mediada
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
