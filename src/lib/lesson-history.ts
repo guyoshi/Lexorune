@@ -16,7 +16,7 @@ export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHisto
  const client=supabase;if(!client)throw Error("offline");const variant=adventure.target_locale;
  const [history,attempts,legacy,checkpoint,blocks]=await Promise.all([
  pages<History>((from,to)=>client.rpc("lexorune_lesson_review_history_v2",{p_adventure_id:adventure.id,p_target_locale:variant,p_route_version:reviewVersion}).order("created_at").order("id").range(from,to)),
- pages<LessonEvent>((from,to)=>client.from("lesson_review_attempts").select("id,item_id,modality,result,created_at,elapsed_ms").eq("adventure_id",adventure.id).eq("target_locale",variant).eq("route_version",reviewVersion).order("created_at").order("id").range(from,to)),
+ pages<LessonEvent>((from,to)=>client.from("lesson_review_attempts").select("id,item_id,modality,result,created_at,elapsed_ms,timing_policy").eq("adventure_id",adventure.id).eq("target_locale",variant).eq("route_version",reviewVersion).order("created_at").order("id").range(from,to)),
  client.from("review_cards").select("item_id,modality,revision,card,last_result,consecutive_delayed,due_at,reviewed_at").eq("adventure_id",adventure.id),
  client.from("practice_checkpoints").select("snapshot").eq("adventure_id",adventure.id).eq("phase_id","island.greet").maybeSingle(),
  pages<{id:string;exercise_id:string;mode:string;result:"correct"|"incorrect"|"ungraded";grammar_error:GrammarError|null;created_at:string}>((from,to)=>client.from("island_block_attempts").select("id,exercise_id,mode,result,grammar_error,created_at").eq("adventure_id",adventure.id).eq("target_locale",variant).eq("route_version",reviewVersion).order("created_at").order("id").range(from,to))
@@ -31,7 +31,7 @@ export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHisto
  // Legacy audio never proves the selected accent; keep original records intact.
  if(validSnapshot(checkpoint.data?.snapshot))for(const id of discovered(checkpoint.data.snapshot.cursor))known.add(id==="goodbye"?"bye":id);
  for(const row of (legacy.data??[]) as ReviewRow[]){const id=row.item_id==="goodbye"?"bye":row.item_id;if(reviewCatalogue.has(id))known.add(id);const seed=legacySeed(row);if(seed)seeds.push(seed);}
- const reviewAttempts=attempts.filter(x=>known.has(x.item_id));const dates=[...history,...reviewAttempts].map(x=>Date.parse(x.created_at)).filter(Number.isFinite);
+ const reviewAttempts=attempts.filter(x=>known.has(x.item_id));const dates=[...history,...reviewAttempts,...blocks].map(x=>Date.parse(x.created_at)).filter(Number.isFinite);
  const blockEvidence:LessonEvent[]=blocks.filter(x=>x.mode==="production"&&x.result!=="ungraded").map(x=>({id:x.id,item_id:"block:"+x.exercise_id,modality:"writing",result:x.result as "correct"|"incorrect",grammar_error:x.grammar_error,created_at:x.created_at}));
  return {known:[...known],events:[...events,...reviewAttempts,...blockEvidence],seeds,lastActivity:dates.length?Math.max(...dates):null,reviewAttempts};
 }

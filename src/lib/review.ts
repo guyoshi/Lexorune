@@ -49,14 +49,24 @@ export type LessonMinutes=5|15|30;
 export type LessonModality="writing"|"recognition"|"listening"|"speaking";
 export type LessonReviewKey={item_id:string;modality:LessonModality};
 export type GrammarError="conjugation"|"article"|"pronoun"|"word_order";
-export type LessonEvent=LessonReviewKey&{id:string;result:"correct"|"incorrect";created_at:string;elapsed_ms?:number|null;error_kind?:"spelling"|"unclassified";grammar_error?:GrammarError|null};
+export type LessonEvent=LessonReviewKey&{id:string;result:"correct"|"incorrect";created_at:string;elapsed_ms?:number|null;error_kind?:"spelling"|"unclassified";grammar_error?:GrammarError|null;timing_policy?:"active-v2"|null};
 export type LessonMemory=ReturnType<typeof schedule>&{errors:number};
 export const lessonKey=(x:LessonReviewKey)=>x.item_id+":"+x.modality;
 export const lessonBudget=(minutes:LessonMinutes)=>minutes===5?{seconds:60,cap:3}:minutes===15?{seconds:240,cap:8}:{seconds:480,cap:12};
 export const baseReviewCost:Record<LessonModality,number>={writing:30,recognition:15,listening:30,speaking:40};
 export type LegacySeed=LessonReviewKey&LessonMemory;
 export function legacySeed(row:ReviewRow):LegacySeed|null{if(row.modality==="listening")return null;try{restoreCard(row.card);if(!Number.isFinite(Date.parse(row.reviewed_at))||!Number.isFinite(Date.parse(row.due_at)))return null;return {...row,item_id:row.item_id==="goodbye"?"bye":row.item_id,modality:row.modality==="reading"?"recognition":"writing",errors:restoreCard(row.card).lapses};}catch{return null;}}
-export function calibratedReviewCost(events:readonly LessonEvent[]):Record<LessonModality,number>{const costs={...baseReviewCost};for(const k of Object.keys(costs) as LessonModality[]){const times=events.filter(e=>e.modality===k&&typeof e.elapsed_ms==="number"&&e.elapsed_ms>=1000&&e.elapsed_ms<=120000).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)).slice(0,30).map(e=>e.elapsed_ms!/1000).sort((a,b)=>a-b);if(times.length>=5)costs[k]=Math.max(8,Math.min(90,Math.ceil(times[Math.ceil(times.length*.75)-1]+3)));}return costs;}
+export function reviewTimingStats(events:readonly LessonEvent[],now=new Date()){
+ const result={} as Record<LessonModality,{samples:number;activeSamples:number;seconds:number;source:"default"|"legacy"|"active"}>;
+ for(const k of Object.keys(baseReviewCost) as LessonModality[]){
+  const seen=new Set<string>(),valid=[...events].filter(e=>e.modality===k&&typeof e.elapsed_ms==="number"&&e.elapsed_ms>=1000&&e.elapsed_ms<=120000&&Number.isFinite(Date.parse(e.created_at))&&Date.parse(e.created_at)<=now.getTime()).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)).filter(e=>{if(seen.has(e.id))return false;seen.add(e.id);return true;});
+  const active=valid.filter(e=>e.timing_policy==="active-v2").slice(0,30),legacy=valid.filter(e=>e.timing_policy!=="active-v2").slice(0,30);
+  const preferred=active.length>=5?active:legacy.length>=5?legacy:[],times=preferred.map(e=>e.elapsed_ms!/1000).sort((a,b)=>a-b);
+  result[k]={samples:preferred.length,activeSamples:active.length,seconds:times.length?Math.max(8,Math.min(90,Math.ceil(times[Math.ceil(times.length*.75)-1]+3))):baseReviewCost[k],source:active.length>=5?"active":legacy.length>=5?"legacy":"default"};
+ }
+ return result;
+}
+export function calibratedReviewCost(events:readonly LessonEvent[],now=new Date()):Record<LessonModality,number>{const stats=reviewTimingStats(events,now);return Object.fromEntries(Object.entries(stats).map(([k,v])=>[k,v.seconds])) as Record<LessonModality,number>;}
 export function lessonMemory(events:readonly LessonEvent[],now:Date,seeds:readonly LegacySeed[]=[]){
  const map=new Map<string,LessonMemory>(),seen=new Set<string>();
  for(const seed of seeds){if(Date.parse(seed.reviewed_at)<=now.getTime())map.set(lessonKey(seed),seed);}
@@ -87,7 +97,7 @@ export function mistakeEpisodes(events:readonly LessonEvent[],now:Date,seeds:rea
  return map;
 }
 export function planLessonReview(known:readonly string[],events:readonly LessonEvent[],now:Date,minutes:LessonMinutes,seeds:readonly LegacySeed[]=[],oral=false,only?:string,options?:{quick?:boolean;dueOnly?:boolean;exclude?:ReadonlySet<string>}):LessonReviewKey[]{
- const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=options?.quick?{seconds:300,cap:12}:lessonBudget(minutes),cost=calibratedReviewCost(events),episodes=mistakeEpisodes(events,now,seeds),grammar=grammarMemory(events,now);
+ const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=options?.quick?{seconds:300,cap:12}:lessonBudget(minutes),cost=calibratedReviewCost(events,now),episodes=mistakeEpisodes(events,now,seeds),grammar=grammarMemory(events,now);
  const modalities:LessonModality[]=ids.length>1?["writing","recognition","listening"]:["writing"];if(oral)modalities.push("speaking");
  const all:LessonReviewKey[]=ids.filter(id=>!only||id===only).flatMap(item_id=>modalities.map(modality=>({item_id,modality}))).filter(x=>!options?.exclude?.has(lessonKey(x)));
  let due=all.filter(x=>!!only||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());

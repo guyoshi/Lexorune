@@ -7,7 +7,7 @@ import {useUi} from "./lib/i18n";
 import {LessonReview} from "./LessonReview";
 import {loadLessonHistory,reviewCatalogue} from "./lib/lesson-history";
 import type {ReviewHistory} from "./lib/lesson-history";
-import {lessonMemory,lessonKey,planLessonReview} from "./lib/review";
+import {lessonMemory,lessonKey,planLessonReview,reviewTimingStats} from "./lib/review";
 import type {LessonMinutes,LessonModality} from "./lib/review";
 import {target,support,earlyPhases} from "./lib/early-island";
 import {RoundAction} from "./RoundAction";
@@ -37,7 +37,7 @@ export function Review({adventure}:{adventure:Adventure}){
  {!known.length?<p>{l("Aprenda suas primeiras expressões para começar.","Learn your first phrases to begin.")}</p>:<>
  <div className="map-actions bag-actions"><RoundAction icon="reviewagain" label={l("Revisar agora","Review now")} badge={due.length} onClick={()=>begin(adventure.daily_minutes)}/><RoundAction tone="secondary" icon="bolt" label={l("Missão de 5 min","5-minute mission")} onClick={()=>begin(5)}/></div>
  {grammarMemory(history.events).length>0&&<details className="notice"><summary><RuneIcon name="brain"/> {l("Padrões a reforçar","Patterns to practise")}</summary>{grammarMemory(history.events).map(g=><p key={g.kind}>{grammarLabel(g.kind,locale)} · {g.items.length} {l("expressão(ões)","phrase(s)")}{g.recurring?" · "+l("recorrente","recurring"):""}</p>)}</details>}
- <button className="secondary" onClick={()=>{player.current.stop();setBlocks(true);}}><RuneIcon name="brain"/> {l("Combinar blocos","Combine chunks")}</button>
+ <small className="hint">{Object.values(reviewTimingStats(history.events)).some(x=>x.source!=="default")?l("Revisão ajustada ao seu ritmo.","Review adjusted to your pace."):l("Ajustando a revisão conforme você pratica.","Adapting review as you practise.")}</small><button className="secondary" onClick={()=>{player.current.stop();setBlocks(true);}}><RuneIcon name="brain"/> {l("Combinar blocos","Combine chunks")}</button>
  <h3>{l("Biblioteca","Library")} · {known.length}</h3>
  <input type="search" aria-label={l("Buscar expressão","Find a phrase")} placeholder={l("Buscar…","Search…")} value={query} onChange={e=>setQuery(e.target.value)}/>
  {categories.length>1&&<div className="chip-row" role="group" aria-label={l("Categorias","Categories")}><button type="button" className={"chip "+(category==="all"?"on":"")} aria-pressed={category==="all"} onClick={()=>setCategory("all")}>{l("Todas","All")} · {known.length}</button>{categories.map(x=><button type="button" key={x.id} className={"chip "+(category===x.id?"on":"")} aria-pressed={category===x.id} onClick={()=>setCategory(x.id)}>{x.title} · {x.count}</button>)}</div>}
