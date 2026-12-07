@@ -2,7 +2,8 @@ import {DailyGoal} from "./DailyGoal";
 import {LessonReview} from "./LessonReview";
 import {useDailyState} from "./lib/use-daily-journey";
 import {dailyGoalReached,changeDaily} from "./lib/daily-journey";
-import {setSfxEnabled,setAudioScene,playSfx} from "./lib/sfx";
+import {setSfxEnabled,setAudioScene} from "./lib/sfx";
+import {usePageSwipe} from "./lib/use-page-swipe";
 import {useEffect,useRef,useState} from "react";
 import type {ReactNode,CSSProperties} from "react";
 import {supabase} from "./lib/supabase";
@@ -119,7 +120,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  useEffect(()=>{if(profile)setSfxEnabled(profile.sound_enabled);},[profile?.sound_enabled]);
  useEffect(()=>{if(view!=="map")setAudioScene(view==="intro"?"world":view==="study"||view==="practice"||view==="quick"||view==="daily-review"?"archipelago":"silent");},[view]);
  useEffect(()=>()=>setAudioScene("silent"),[]);
- const previousView=useRef(view);useEffect(()=>{if(previousView.current!==view){previousView.current=view;playSfx("nav");}},[view]);
+ usePageSwipe(view,!!active&&!!profile?.onboarding_complete&&!loading&&!error&&!goalOpen,setView);
  async function saveProfile(p:Profile){
   if(!supabase||p.user_id!==userId)throw Error();
   // INSERT or UPDATE explicitly: user_id is immutable on UPDATE.

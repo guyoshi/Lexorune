@@ -70,14 +70,16 @@ export function playSfxOnce(name:SfxName,key:string){if(!enabled||!unlocked||!vi
 export function playSfxSequence(names:readonly SfxName[],key:string){if(!enabled||!unlocked||!visible()||ducks.size||!remember("sequence:"+key))return false;const token=epoch;void(async()=>{for(const n of names){if(token!==epoch||!await perform(n,token))break;}})();return true;}
 export function playFeedback(result:"correct"|"incorrect"|"note",key:string){if(!enabled||!unlocked||!visible()||ducks.size||!remember("feedback:"+key))return false;return playSfx(result==="correct"?(correctCount++%2===0?"correct":"correctAlt"):result);}
 export function buttonSound(label:string,kind:"normal"|"map"|"back"|"tip"|"nav"|"none"="normal"):SfxName|null{
- if(kind==="none")return null;if(kind==="map")return "select";if(kind==="back")return "back";if(kind==="tip")return "tip";if(kind==="nav")return "nav";
+ if(kind==="none")return null;if(kind==="map")return "select";if(kind==="back")return "back";if(kind==="tip")return "tip";if(kind==="nav")return "tap";
  return /^(voltar|retornar|sair|cancelar|back\b|go back\b|leave\b|cancel\b|sign out\b)/i.test(label.trim())?"back":"tap";
 }
+// Only a deliberate accepted horizontal gesture may play the swoosh.
+export function playSwipeSfx(){const c=audioContext();if(!c)return false;unlocked=true;launchAttempted=true;void c.resume().then(reconcile).catch(()=>{});return playSfx("nav");}
 export function installSfx(){
  if(typeof document==="undefined")return()=>{};
  function unlock(){const c=audioContext();if(!c)return false;unlocked=true;void c.resume().then(reconcile).catch(()=>{});if(enabled){if(!launchAttempted){launchAttempted=true;playSfx("launch");return true;}}return false;}
  const onClick=(e:Event)=>{if(!e.isTrusted)return;const opening=unlock();const target=e.target instanceof Element?e.target.closest("button"):null;if(!target||target.disabled||opening||!enabled)return;
-  const kind=target.dataset.sfx==="none"?"none":target.dataset.sfx==="tip"?"tip":target.matches(".archipelago-node,.atlas-node")?"map":target.matches(".corner-exit,.intro-skip")||target.dataset.sfx==="back"?"back":target.closest(".rune-nav")?"none":"normal";
+  const kind=target.dataset.sfx==="none"?"none":target.dataset.sfx==="tip"?"tip":target.matches(".archipelago-node,.atlas-node")?"map":target.matches(".corner-exit,.intro-skip")||target.dataset.sfx==="back"?"back":target.closest(".rune-nav")?"nav":"normal";
   const name=buttonSound(target.getAttribute("aria-label")??target.textContent??"",kind);if(name)playSfx(name);
  };
  const onKey=(e:KeyboardEvent)=>{if(e.isTrusted&&!e.repeat&&(e.key==="Enter"||e.key===" "))unlock();};

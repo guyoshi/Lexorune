@@ -1,7 +1,7 @@
 import {activeDailySeconds,communicationMilestones,changeDaily,returningAfterAbsence,dailyKey} from "./lib/daily-journey";
 import {useDailyState} from "./lib/use-daily-journey";
 import {useJourneyOverview,dueRetention} from "./lib/journey-overview";
-import {setAudioScene,playSfx,playSfxOnce} from "./lib/sfx";
+import {setAudioScene,playSfxOnce} from "./lib/sfx";
 import type {Adventure,Profile} from "./lib/onboarding";
 import {TargetDisplay} from "./TargetDisplay";
 import {useUi} from "./lib/i18n";
@@ -54,7 +54,7 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  const {t,locale}=useUi();
  const daily=useDailyState(adventure),overview=useJourneyOverview(adventure).data,due=overview?dueRetention(overview.approvals):new Set<string>();
  const [scope,setScope]=useState<"local"|"world">(startScope??"local");
- const priorScope=useRef(scope);useEffect(()=>{setAudioScene(scope==="world"?"world":"archipelago");if(priorScope.current!==scope){priorScope.current=scope;playSfx("nav");}},[scope]);
+ useEffect(()=>{setAudioScene(scope==="world"?"world":"archipelago");},[scope]);
  useEffect(()=>{onScopeStarted?.();},[]);
  const [selectedWorld,setSelectedWorld]=useState<string>("island");
  const [focus,setFocus]=useState<string>(initialFocus??""),[opening,setOpening]=useState(false),[travelling,setTravelling]=useState(false),[revealAfter,setRevealAfter]=useState(false);
