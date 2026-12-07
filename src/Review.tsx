@@ -1,3 +1,4 @@
+import {BlockPractice} from "./BlockPractice";
 import {grammarMemory,grammarLabel} from "./lib/grammar-memory";
 import {sameLocalDay} from "./lib/daily-journey";
 import {useEffect,useRef,useState} from "react";
@@ -18,10 +19,11 @@ const phaseOf=new Map(earlyPhases.flatMap(p=>p.chunks.map(c=>[c.id,p.id] as cons
 export function Review({adventure}:{adventure:Adventure}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
  const [history,setHistory]=useState<ReviewHistory|null>(null),[error,setError]=useState(false),[retry,setRetry]=useState(0),[query,setQuery]=useState(""),[category,setCategory]=useState("all"),[session,setSession]=useState<{minutes:LessonMinutes;only?:string}|null>(null),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
- const player=useRef(createCourseAudioPlayer());
+ const player=useRef(createCourseAudioPlayer()),[blocks,setBlocks]=useState(false);
  useEffect(()=>{let alive=true;setHistory(null);setError(false);void loadLessonHistory(adventure).then(h=>{if(alive)setHistory(h);}).catch(()=>{if(alive)setError(true);});return()=>{alive=false;player.current.stop();};},[adventure.id,variant,retry]);
  function end(){setSession(null);setRetry(x=>x+1);}
  function begin(minutes:LessonMinutes,only?:string){player.current.stop();setSession({minutes,only});}
+ if(blocks)return <BlockPractice adventure={adventure} onExit={()=>{setBlocks(false);setRetry(x=>x+1);}}/>;
  if(session)return <LessonReview adventure={adventure} minutes={session.minutes} only={session.only} quick={session.minutes===5&&!session.only} onDone={end} onExit={end}/>;
  if(!history)return <section><h2 id="heading">{l("Minha mochila","My bag")}</h2>{error?<><p role="alert">{l("Não foi possível carregar sua memória.","Could not load your memory.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Try again")}</button></>:<p role="status">{l("Carregando…","Loading…")}</p>}</section>;
  const now=new Date(),memory=lessonMemory(history.events,now,history.seeds),due=planLessonReview(history.known,history.events,now,adventure.daily_minutes,history.seeds,oralAvailable(),undefined,{dueOnly:true,exclude:new Set(history.reviewAttempts.filter(e=>sameLocalDay(e.created_at,now)).map(lessonKey))});
@@ -35,6 +37,7 @@ export function Review({adventure}:{adventure:Adventure}){
  {!known.length?<p>{l("Aprenda suas primeiras expressões para começar.","Learn your first phrases to begin.")}</p>:<>
  <div className="map-actions bag-actions"><RoundAction icon="reviewagain" label={l("Revisar agora","Review now")} badge={due.length} onClick={()=>begin(adventure.daily_minutes)}/><RoundAction tone="secondary" icon="bolt" label={l("Missão de 5 min","5-minute mission")} onClick={()=>begin(5)}/></div>
  {grammarMemory(history.events).length>0&&<details className="notice"><summary><RuneIcon name="brain"/> {l("Padrões a reforçar","Patterns to practise")}</summary>{grammarMemory(history.events).map(g=><p key={g.kind}>{grammarLabel(g.kind,locale)} · {g.items.length} {l("expressão(ões)","phrase(s)")}{g.recurring?" · "+l("recorrente","recurring"):""}</p>)}</details>}
+ <button className="secondary" onClick={()=>{player.current.stop();setBlocks(true);}}><RuneIcon name="brain"/> {l("Combinar blocos","Combine chunks")}</button>
  <h3>{l("Biblioteca","Library")} · {known.length}</h3>
  <input type="search" aria-label={l("Buscar expressão","Find a phrase")} placeholder={l("Buscar…","Search…")} value={query} onChange={e=>setQuery(e.target.value)}/>
  {categories.length>1&&<div className="chip-row" role="group" aria-label={l("Categorias","Categories")}><button type="button" className={"chip "+(category==="all"?"on":"")} aria-pressed={category==="all"} onClick={()=>setCategory("all")}>{l("Todas","All")} · {known.length}</button>{categories.map(x=><button type="button" key={x.id} className={"chip "+(category===x.id?"on":"")} aria-pressed={category===x.id} onClick={()=>setCategory(x.id)}>{x.title} · {x.count}</button>)}</div>}
