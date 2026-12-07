@@ -1,0 +1,1234 @@
+[
+  {
+    "id": "introduce-leo",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Apresente-se como Leo.",
+    "prompt_en": "Introduce yourself as Leo.",
+    "model": "My name is Leo.",
+    "answers": [
+      "my name is leo",
+      "i'm leo",
+      "i am leo"
+    ],
+    "wrong_patterns": {
+      "me name is leo": "pronoun",
+      "my name are leo": "conjugation"
+    }
+  },
+  {
+    "id": "introduce-leo",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Apresente-se como Leo.",
+    "prompt_en": "Introduce yourself as Leo.",
+    "model": "My name is Leo.",
+    "answers": [
+      "my name is leo",
+      "i'm leo",
+      "i am leo"
+    ],
+    "wrong_patterns": {
+      "me name is leo": "pronoun",
+      "my name are leo": "conjugation"
+    }
+  },
+  {
+    "id": "introduce-leo",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Apresente-se como Leo.",
+    "prompt_en": "Introduce yourself as Leo.",
+    "model": "Me llamo Leo.",
+    "answers": [
+      "me llamo leo",
+      "soy leo"
+    ],
+    "wrong_patterns": {
+      "mi llamo leo": "pronoun",
+      "me llama leo": "conjugation"
+    }
+  },
+  {
+    "id": "introduce-leo",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "my-name"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Apresente-se como Leo.",
+    "prompt_en": "Introduce yourself as Leo.",
+    "model": "Me llamo Leo.",
+    "answers": [
+      "me llamo leo",
+      "soy leo"
+    ],
+    "wrong_patterns": {
+      "mi llamo leo": "pronoun",
+      "me llama leo": "conjugation"
+    }
+  },
+  {
+    "id": "greet-introduce",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "hello",
+      "my-name"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Cumprimente e apresente-se como Eva.",
+    "prompt_en": "Greet someone and introduce yourself as Eva.",
+    "model": "Hello, my name is Eva.",
+    "answers": [
+      "hello my name is eva",
+      "hi my name is eva",
+      "hello i'm eva"
+    ],
+    "wrong_patterns": {
+      "hello my name are eva": "conjugation"
+    }
+  },
+  {
+    "id": "greet-introduce",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "hello",
+      "my-name"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Cumprimente e apresente-se como Eva.",
+    "prompt_en": "Greet someone and introduce yourself as Eva.",
+    "model": "Hello, my name is Eva.",
+    "answers": [
+      "hello my name is eva",
+      "hi my name is eva",
+      "hello i'm eva"
+    ],
+    "wrong_patterns": {
+      "hello my name are eva": "conjugation"
+    }
+  },
+  {
+    "id": "greet-introduce",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "hello",
+      "my-name"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Cumprimente e apresente-se como Eva.",
+    "prompt_en": "Greet someone and introduce yourself as Eva.",
+    "model": "Hola, me llamo Eva.",
+    "answers": [
+      "hola me llamo eva",
+      "hola soy eva"
+    ],
+    "wrong_patterns": {
+      "hola mi llamo eva": "pronoun"
+    }
+  },
+  {
+    "id": "greet-introduce",
+    "phase_id": "island.name",
+    "frame_id": "my-name",
+    "required_chunks": [
+      "hello",
+      "my-name"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Cumprimente e apresente-se como Eva.",
+    "prompt_en": "Greet someone and introduce yourself as Eva.",
+    "model": "Hola, me llamo Eva.",
+    "answers": [
+      "hola me llamo eva",
+      "hola soy eva"
+    ],
+    "wrong_patterns": {
+      "hola mi llamo eva": "pronoun"
+    }
+  },
+  {
+    "id": "state-not-tired",
+    "phase_id": "island.state",
+    "frame_id": "not-well",
+    "required_chunks": [
+      "tired",
+      "not-well"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que você não está cansado.",
+    "prompt_en": "Say that you are not tired.",
+    "model": "I'm not tired.",
+    "answers": [
+      "i'm not tired",
+      "i am not tired"
+    ],
+    "wrong_patterns": {
+      "i not am tired": "word_order",
+      "i is not tired": "conjugation"
+    }
+  },
+  {
+    "id": "state-not-tired",
+    "phase_id": "island.state",
+    "frame_id": "not-well",
+    "required_chunks": [
+      "tired",
+      "not-well"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que você não está cansado.",
+    "prompt_en": "Say that you are not tired.",
+    "model": "I'm not tired.",
+    "answers": [
+      "i'm not tired",
+      "i am not tired"
+    ],
+    "wrong_patterns": {
+      "i not am tired": "word_order",
+      "i is not tired": "conjugation"
+    }
+  },
+  {
+    "id": "state-not-tired",
+    "phase_id": "island.state",
+    "frame_id": "not-well",
+    "required_chunks": [
+      "tired",
+      "not-well"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que você não está cansado.",
+    "prompt_en": "Say that you are not tired.",
+    "model": "No estoy cansado.",
+    "answers": [
+      "no estoy cansado",
+      "no estoy cansada"
+    ],
+    "wrong_patterns": {
+      "yo no está cansado": "conjugation"
+    }
+  },
+  {
+    "id": "state-not-tired",
+    "phase_id": "island.state",
+    "frame_id": "not-well",
+    "required_chunks": [
+      "tired",
+      "not-well"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que você não está cansado.",
+    "prompt_en": "Say that you are not tired.",
+    "model": "No estoy cansado.",
+    "answers": [
+      "no estoy cansado",
+      "no estoy cansada"
+    ],
+    "wrong_patterns": {
+      "yo no está cansado": "conjugation"
+    }
+  },
+  {
+    "id": "have-ticket",
+    "phase_id": "island.have",
+    "frame_id": "have-map",
+    "required_chunks": [
+      "have-map",
+      "ticket"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que você tem uma passagem.",
+    "prompt_en": "Say that you have a ticket.",
+    "model": "I have a ticket.",
+    "answers": [
+      "i have a ticket",
+      "i've got a ticket",
+      "i have got a ticket"
+    ],
+    "wrong_patterns": {
+      "i have ticket": "article",
+      "i has a ticket": "conjugation",
+      "me have a ticket": "pronoun"
+    }
+  },
+  {
+    "id": "have-ticket",
+    "phase_id": "island.have",
+    "frame_id": "have-map",
+    "required_chunks": [
+      "have-map",
+      "ticket"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que você tem uma passagem.",
+    "prompt_en": "Say that you have a ticket.",
+    "model": "I have a ticket.",
+    "answers": [
+      "i have a ticket",
+      "i've got a ticket",
+      "i have got a ticket"
+    ],
+    "wrong_patterns": {
+      "i have ticket": "article",
+      "i has a ticket": "conjugation",
+      "me have a ticket": "pronoun"
+    }
+  },
+  {
+    "id": "have-ticket",
+    "phase_id": "island.have",
+    "frame_id": "have-map",
+    "required_chunks": [
+      "have-map",
+      "ticket"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que você tem uma passagem.",
+    "prompt_en": "Say that you have a ticket.",
+    "model": "Tengo un billete.",
+    "answers": [
+      "tengo un billete"
+    ],
+    "wrong_patterns": {
+      "tengo una billete": "article",
+      "yo tiene un billete": "conjugation"
+    }
+  },
+  {
+    "id": "have-ticket",
+    "phase_id": "island.have",
+    "frame_id": "have-map",
+    "required_chunks": [
+      "have-map",
+      "ticket"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que você tem uma passagem.",
+    "prompt_en": "Say that you have a ticket.",
+    "model": "Tengo un boleto.",
+    "answers": [
+      "tengo un boleto"
+    ],
+    "wrong_patterns": {
+      "tengo una boleto": "article",
+      "yo tiene un boleto": "conjugation"
+    }
+  },
+  {
+    "id": "have-water-statement",
+    "phase_id": "island.have",
+    "frame_id": "have-map",
+    "required_chunks": [
+      "have-map",
+      "water"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que você tem água.",
+    "prompt_en": "Say that you have water.",
+    "model": "I have water.",
+    "answers": [
+      "i have water",
+      "i have some water",
+      "i've got water",
+      "i've got some water"
+    ],
+    "wrong_patterns": {
+      "i has water": "conjugation"
+    }
+  },
+  {
+    "id": "have-water-statement",
+    "phase_id": "island.have",
+    "frame_id": "have-map",
+    "required_chunks": [
+      "have-map",
+      "water"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que você tem água.",
+    "prompt_en": "Say that you have water.",
+    "model": "I have water.",
+    "answers": [
+      "i have water",
+      "i have some water",
+      "i've got water",
+      "i've got some water"
+    ],
+    "wrong_patterns": {
+      "i has water": "conjugation"
+    }
+  },
+  {
+    "id": "have-water-statement",
+    "phase_id": "island.have",
+    "frame_id": "have-map",
+    "required_chunks": [
+      "have-map",
+      "water"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que você tem água.",
+    "prompt_en": "Say that you have water.",
+    "model": "Tengo agua.",
+    "answers": [
+      "tengo agua",
+      "tengo un poco de agua"
+    ],
+    "wrong_patterns": {
+      "yo tiene agua": "conjugation"
+    }
+  },
+  {
+    "id": "have-water-statement",
+    "phase_id": "island.have",
+    "frame_id": "have-map",
+    "required_chunks": [
+      "have-map",
+      "water"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que você tem água.",
+    "prompt_en": "Say that you have water.",
+    "model": "Tengo agua.",
+    "answers": [
+      "tengo agua",
+      "tengo un poco de agua"
+    ],
+    "wrong_patterns": {
+      "yo tiene agua": "conjugation"
+    }
+  },
+  {
+    "id": "have-map-question",
+    "phase_id": "island.have",
+    "frame_id": "have-water",
+    "required_chunks": [
+      "have-water",
+      "map"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Pergunte se a pessoa tem um mapa.",
+    "prompt_en": "Ask whether someone has a map.",
+    "model": "Have you got a map?",
+    "answers": [
+      "have you got a map",
+      "do you have a map"
+    ],
+    "wrong_patterns": {
+      "do you has a map": "conjugation",
+      "do you have map": "article"
+    }
+  },
+  {
+    "id": "have-map-question",
+    "phase_id": "island.have",
+    "frame_id": "have-water",
+    "required_chunks": [
+      "have-water",
+      "map"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Pergunte se a pessoa tem um mapa.",
+    "prompt_en": "Ask whether someone has a map.",
+    "model": "Do you have a map?",
+    "answers": [
+      "do you have a map",
+      "have you got a map"
+    ],
+    "wrong_patterns": {
+      "do you has a map": "conjugation",
+      "do you have map": "article"
+    }
+  },
+  {
+    "id": "have-map-question",
+    "phase_id": "island.have",
+    "frame_id": "have-water",
+    "required_chunks": [
+      "have-water",
+      "map"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Pergunte se a pessoa tem um mapa.",
+    "prompt_en": "Ask whether someone has a map.",
+    "model": "¿Tienes un mapa?",
+    "answers": [
+      "tienes un mapa",
+      "tienes un mapa tú"
+    ],
+    "wrong_patterns": {
+      "tienes una mapa": "article"
+    }
+  },
+  {
+    "id": "have-map-question",
+    "phase_id": "island.have",
+    "frame_id": "have-water",
+    "required_chunks": [
+      "have-water",
+      "map"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Pergunte se a pessoa tem um mapa.",
+    "prompt_en": "Ask whether someone has a map.",
+    "model": "¿Tienes un mapa?",
+    "answers": [
+      "tienes un mapa",
+      "tienes un mapa tú"
+    ],
+    "wrong_patterns": {
+      "tienes una mapa": "article"
+    }
+  },
+  {
+    "id": "need-map",
+    "phase_id": "island.need",
+    "frame_id": "need-water",
+    "required_chunks": [
+      "need-water",
+      "map"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que você precisa de um mapa.",
+    "prompt_en": "Say that you need a map.",
+    "model": "I need a map.",
+    "answers": [
+      "i need a map"
+    ],
+    "wrong_patterns": {
+      "i needs a map": "conjugation",
+      "i need map": "article",
+      "me need a map": "pronoun"
+    }
+  },
+  {
+    "id": "need-map",
+    "phase_id": "island.need",
+    "frame_id": "need-water",
+    "required_chunks": [
+      "need-water",
+      "map"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que você precisa de um mapa.",
+    "prompt_en": "Say that you need a map.",
+    "model": "I need a map.",
+    "answers": [
+      "i need a map"
+    ],
+    "wrong_patterns": {
+      "i needs a map": "conjugation",
+      "i need map": "article",
+      "me need a map": "pronoun"
+    }
+  },
+  {
+    "id": "need-map",
+    "phase_id": "island.need",
+    "frame_id": "need-water",
+    "required_chunks": [
+      "need-water",
+      "map"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que você precisa de um mapa.",
+    "prompt_en": "Say that you need a map.",
+    "model": "Necesito un mapa.",
+    "answers": [
+      "necesito un mapa"
+    ],
+    "wrong_patterns": {
+      "necesito una mapa": "article",
+      "yo necesita un mapa": "conjugation"
+    }
+  },
+  {
+    "id": "need-map",
+    "phase_id": "island.need",
+    "frame_id": "need-water",
+    "required_chunks": [
+      "need-water",
+      "map"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que você precisa de um mapa.",
+    "prompt_en": "Say that you need a map.",
+    "model": "Necesito un mapa.",
+    "answers": [
+      "necesito un mapa"
+    ],
+    "wrong_patterns": {
+      "necesito una mapa": "article",
+      "yo necesita un mapa": "conjugation"
+    }
+  },
+  {
+    "id": "need-ticket",
+    "phase_id": "island.need",
+    "frame_id": "need-water",
+    "required_chunks": [
+      "need-water",
+      "ticket"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que você precisa de uma passagem.",
+    "prompt_en": "Say that you need a ticket.",
+    "model": "I need a ticket.",
+    "answers": [
+      "i need a ticket"
+    ],
+    "wrong_patterns": {
+      "i need ticket": "article",
+      "i needs a ticket": "conjugation"
+    }
+  },
+  {
+    "id": "need-ticket",
+    "phase_id": "island.need",
+    "frame_id": "need-water",
+    "required_chunks": [
+      "need-water",
+      "ticket"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que você precisa de uma passagem.",
+    "prompt_en": "Say that you need a ticket.",
+    "model": "I need a ticket.",
+    "answers": [
+      "i need a ticket"
+    ],
+    "wrong_patterns": {
+      "i need ticket": "article",
+      "i needs a ticket": "conjugation"
+    }
+  },
+  {
+    "id": "need-ticket",
+    "phase_id": "island.need",
+    "frame_id": "need-water",
+    "required_chunks": [
+      "need-water",
+      "ticket"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que você precisa de uma passagem.",
+    "prompt_en": "Say that you need a ticket.",
+    "model": "Necesito un billete.",
+    "answers": [
+      "necesito un billete"
+    ],
+    "wrong_patterns": {
+      "necesito una billete": "article"
+    }
+  },
+  {
+    "id": "need-ticket",
+    "phase_id": "island.need",
+    "frame_id": "need-water",
+    "required_chunks": [
+      "need-water",
+      "ticket"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que você precisa de uma passagem.",
+    "prompt_en": "Say that you need a ticket.",
+    "model": "Necesito un boleto.",
+    "answers": [
+      "necesito un boleto"
+    ],
+    "wrong_patterns": {
+      "necesito una boleto": "article"
+    }
+  },
+  {
+    "id": "like-map",
+    "phase_id": "island.need",
+    "frame_id": "like-water",
+    "required_chunks": [
+      "like-water",
+      "map"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Peça um mapa com gentileza usando o bloco de desejo.",
+    "prompt_en": "Politely request a map using the wish frame.",
+    "model": "I'd like a map, please.",
+    "answers": [
+      "i'd like a map please",
+      "i would like a map please"
+    ],
+    "wrong_patterns": {
+      "i would likes a map please": "conjugation",
+      "i would like map please": "article"
+    }
+  },
+  {
+    "id": "like-map",
+    "phase_id": "island.need",
+    "frame_id": "like-water",
+    "required_chunks": [
+      "like-water",
+      "map"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Peça um mapa com gentileza usando o bloco de desejo.",
+    "prompt_en": "Politely request a map using the wish frame.",
+    "model": "I'd like a map, please.",
+    "answers": [
+      "i'd like a map please",
+      "i would like a map please"
+    ],
+    "wrong_patterns": {
+      "i would likes a map please": "conjugation",
+      "i would like map please": "article"
+    }
+  },
+  {
+    "id": "like-map",
+    "phase_id": "island.need",
+    "frame_id": "like-water",
+    "required_chunks": [
+      "like-water",
+      "map"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Peça um mapa com gentileza usando o bloco de desejo.",
+    "prompt_en": "Politely request a map using the wish frame.",
+    "model": "Quisiera un mapa, por favor.",
+    "answers": [
+      "quisiera un mapa por favor",
+      "me gustaría un mapa por favor"
+    ],
+    "wrong_patterns": {
+      "quisiera una mapa por favor": "article"
+    }
+  },
+  {
+    "id": "like-map",
+    "phase_id": "island.need",
+    "frame_id": "like-water",
+    "required_chunks": [
+      "like-water",
+      "map"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Peça um mapa com gentileza usando o bloco de desejo.",
+    "prompt_en": "Politely request a map using the wish frame.",
+    "model": "Quisiera un mapa, por favor.",
+    "answers": [
+      "quisiera un mapa por favor",
+      "me gustaría un mapa por favor"
+    ],
+    "wrong_patterns": {
+      "quisiera una mapa por favor": "article"
+    }
+  },
+  {
+    "id": "want-water",
+    "phase_id": "island.need",
+    "frame_id": "want-map",
+    "required_chunks": [
+      "want-map",
+      "water"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que você quer água.",
+    "prompt_en": "Say that you want water.",
+    "model": "I want water.",
+    "answers": [
+      "i want water",
+      "i want some water"
+    ],
+    "wrong_patterns": {
+      "i wants water": "conjugation"
+    }
+  },
+  {
+    "id": "want-water",
+    "phase_id": "island.need",
+    "frame_id": "want-map",
+    "required_chunks": [
+      "want-map",
+      "water"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que você quer água.",
+    "prompt_en": "Say that you want water.",
+    "model": "I want water.",
+    "answers": [
+      "i want water",
+      "i want some water"
+    ],
+    "wrong_patterns": {
+      "i wants water": "conjugation"
+    }
+  },
+  {
+    "id": "want-water",
+    "phase_id": "island.need",
+    "frame_id": "want-map",
+    "required_chunks": [
+      "want-map",
+      "water"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que você quer água.",
+    "prompt_en": "Say that you want water.",
+    "model": "Quiero agua.",
+    "answers": [
+      "quiero agua"
+    ],
+    "wrong_patterns": {
+      "yo quiere agua": "conjugation"
+    }
+  },
+  {
+    "id": "want-water",
+    "phase_id": "island.need",
+    "frame_id": "want-map",
+    "required_chunks": [
+      "want-map",
+      "water"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que você quer água.",
+    "prompt_en": "Say that you want water.",
+    "model": "Quiero agua.",
+    "answers": [
+      "quiero agua"
+    ],
+    "wrong_patterns": {
+      "yo quiere agua": "conjugation"
+    }
+  },
+  {
+    "id": "need-polite",
+    "phase_id": "island.need",
+    "frame_id": "need-water",
+    "required_chunks": [
+      "need-water",
+      "please"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que precisa de água e acrescente por favor.",
+    "prompt_en": "Say that you need water and add please.",
+    "model": "I need water, please.",
+    "answers": [
+      "i need water please",
+      "please i need water",
+      "i need some water please"
+    ],
+    "wrong_patterns": {
+      "i needs water please": "conjugation"
+    }
+  },
+  {
+    "id": "need-polite",
+    "phase_id": "island.need",
+    "frame_id": "need-water",
+    "required_chunks": [
+      "need-water",
+      "please"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que precisa de água e acrescente por favor.",
+    "prompt_en": "Say that you need water and add please.",
+    "model": "I need water, please.",
+    "answers": [
+      "i need water please",
+      "please i need water",
+      "i need some water please"
+    ],
+    "wrong_patterns": {
+      "i needs water please": "conjugation"
+    }
+  },
+  {
+    "id": "need-polite",
+    "phase_id": "island.need",
+    "frame_id": "need-water",
+    "required_chunks": [
+      "need-water",
+      "please"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que precisa de água e acrescente por favor.",
+    "prompt_en": "Say that you need water and add please.",
+    "model": "Necesito agua, por favor.",
+    "answers": [
+      "necesito agua por favor",
+      "por favor necesito agua"
+    ],
+    "wrong_patterns": {
+      "yo necesita agua por favor": "conjugation"
+    }
+  },
+  {
+    "id": "need-polite",
+    "phase_id": "island.need",
+    "frame_id": "need-water",
+    "required_chunks": [
+      "need-water",
+      "please"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que precisa de água e acrescente por favor.",
+    "prompt_en": "Say that you need water and add please.",
+    "model": "Necesito agua, por favor.",
+    "answers": [
+      "necesito agua por favor",
+      "por favor necesito agua"
+    ],
+    "wrong_patterns": {
+      "yo necesita agua por favor": "conjugation"
+    }
+  },
+  {
+    "id": "where-map",
+    "phase_id": "island.location",
+    "frame_id": "where-station",
+    "required_chunks": [
+      "where-station",
+      "map"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Pergunte onde está o mapa.",
+    "prompt_en": "Ask where the map is.",
+    "model": "Where is the map?",
+    "answers": [
+      "where is the map",
+      "where's the map"
+    ],
+    "wrong_patterns": {
+      "where the map is": "word_order",
+      "where is map": "article"
+    }
+  },
+  {
+    "id": "where-map",
+    "phase_id": "island.location",
+    "frame_id": "where-station",
+    "required_chunks": [
+      "where-station",
+      "map"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Pergunte onde está o mapa.",
+    "prompt_en": "Ask where the map is.",
+    "model": "Where is the map?",
+    "answers": [
+      "where is the map",
+      "where's the map"
+    ],
+    "wrong_patterns": {
+      "where the map is": "word_order",
+      "where is map": "article"
+    }
+  },
+  {
+    "id": "where-map",
+    "phase_id": "island.location",
+    "frame_id": "where-station",
+    "required_chunks": [
+      "where-station",
+      "map"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Pergunte onde está o mapa.",
+    "prompt_en": "Ask where the map is.",
+    "model": "¿Dónde está el mapa?",
+    "answers": [
+      "dónde está el mapa"
+    ],
+    "wrong_patterns": {
+      "dónde está la mapa": "article"
+    }
+  },
+  {
+    "id": "where-map",
+    "phase_id": "island.location",
+    "frame_id": "where-station",
+    "required_chunks": [
+      "where-station",
+      "map"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Pergunte onde está o mapa.",
+    "prompt_en": "Ask where the map is.",
+    "model": "¿Dónde está el mapa?",
+    "answers": [
+      "dónde está el mapa"
+    ],
+    "wrong_patterns": {
+      "dónde está la mapa": "article"
+    }
+  },
+  {
+    "id": "excuse-station",
+    "phase_id": "island.location",
+    "frame_id": "where-station",
+    "required_chunks": [
+      "excuse",
+      "where-station"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Chame a atenção com licença e pergunte onde fica a estação.",
+    "prompt_en": "Get someone's attention politely and ask where the station is.",
+    "model": "Excuse me, where is the station?",
+    "answers": [
+      "excuse me where is the station",
+      "excuse me where's the station",
+      "excuse me where is the train station"
+    ],
+    "wrong_patterns": {
+      "excuse me where the station is": "word_order",
+      "excuse me where is station": "article"
+    }
+  },
+  {
+    "id": "excuse-station",
+    "phase_id": "island.location",
+    "frame_id": "where-station",
+    "required_chunks": [
+      "excuse",
+      "where-station"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Chame a atenção com licença e pergunte onde fica a estação.",
+    "prompt_en": "Get someone's attention politely and ask where the station is.",
+    "model": "Excuse me, where is the station?",
+    "answers": [
+      "excuse me where is the station",
+      "excuse me where's the station",
+      "excuse me where is the train station"
+    ],
+    "wrong_patterns": {
+      "excuse me where the station is": "word_order",
+      "excuse me where is station": "article"
+    }
+  },
+  {
+    "id": "excuse-station",
+    "phase_id": "island.location",
+    "frame_id": "where-station",
+    "required_chunks": [
+      "excuse",
+      "where-station"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Chame a atenção com licença e pergunte onde fica a estação.",
+    "prompt_en": "Get someone's attention politely and ask where the station is.",
+    "model": "Perdón, ¿dónde está la estación?",
+    "answers": [
+      "perdón dónde está la estación",
+      "disculpe dónde está la estación",
+      "disculpa dónde está la estación"
+    ],
+    "wrong_patterns": {
+      "perdón dónde está el estación": "article"
+    }
+  },
+  {
+    "id": "excuse-station",
+    "phase_id": "island.location",
+    "frame_id": "where-station",
+    "required_chunks": [
+      "excuse",
+      "where-station"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Chame a atenção com licença e pergunte onde fica a estação.",
+    "prompt_en": "Get someone's attention politely and ask where the station is.",
+    "model": "Perdón, ¿dónde está la estación?",
+    "answers": [
+      "perdón dónde está la estación",
+      "disculpe dónde está la estación",
+      "disculpa dónde está la estación"
+    ],
+    "wrong_patterns": {
+      "perdón dónde está el estación": "article"
+    }
+  },
+  {
+    "id": "help-polite",
+    "phase_id": "island.help",
+    "frame_id": "can-help",
+    "required_chunks": [
+      "can-help",
+      "please"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Peça ajuda educadamente, acrescentando por favor.",
+    "prompt_en": "Politely ask for help, adding please.",
+    "model": "Can you help me, please?",
+    "answers": [
+      "can you help me please",
+      "could you help me please",
+      "please can you help me"
+    ],
+    "wrong_patterns": {
+      "can you help i please": "pronoun"
+    }
+  },
+  {
+    "id": "help-polite",
+    "phase_id": "island.help",
+    "frame_id": "can-help",
+    "required_chunks": [
+      "can-help",
+      "please"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Peça ajuda educadamente, acrescentando por favor.",
+    "prompt_en": "Politely ask for help, adding please.",
+    "model": "Can you help me, please?",
+    "answers": [
+      "can you help me please",
+      "could you help me please",
+      "please can you help me"
+    ],
+    "wrong_patterns": {
+      "can you help i please": "pronoun"
+    }
+  },
+  {
+    "id": "help-polite",
+    "phase_id": "island.help",
+    "frame_id": "can-help",
+    "required_chunks": [
+      "can-help",
+      "please"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Peça ajuda educadamente, acrescentando por favor.",
+    "prompt_en": "Politely ask for help, adding please.",
+    "model": "¿Puedes ayudarme, por favor?",
+    "answers": [
+      "puedes ayudarme por favor",
+      "puede ayudarme por favor",
+      "me puedes ayudar por favor"
+    ],
+    "wrong_patterns": {
+      "puedes ayudar yo por favor": "pronoun"
+    }
+  },
+  {
+    "id": "help-polite",
+    "phase_id": "island.help",
+    "frame_id": "can-help",
+    "required_chunks": [
+      "can-help",
+      "please"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Peça ajuda educadamente, acrescentando por favor.",
+    "prompt_en": "Politely ask for help, adding please.",
+    "model": "¿Puedes ayudarme, por favor?",
+    "answers": [
+      "puedes ayudarme por favor",
+      "puede ayudarme por favor",
+      "me puedes ayudar por favor"
+    ],
+    "wrong_patterns": {
+      "puedes ayudar yo por favor": "pronoun"
+    }
+  },
+  {
+    "id": "need-help-polite",
+    "phase_id": "island.help",
+    "frame_id": "need-help",
+    "required_chunks": [
+      "need-help",
+      "please"
+    ],
+    "target_locale": "en-GB",
+    "prompt_pt": "Diga que precisa de ajuda, por favor.",
+    "prompt_en": "Say that you need help, please.",
+    "model": "I need help, please.",
+    "answers": [
+      "i need help please",
+      "i need some help please",
+      "please i need help"
+    ],
+    "wrong_patterns": {
+      "i needs help please": "conjugation"
+    }
+  },
+  {
+    "id": "need-help-polite",
+    "phase_id": "island.help",
+    "frame_id": "need-help",
+    "required_chunks": [
+      "need-help",
+      "please"
+    ],
+    "target_locale": "en-US",
+    "prompt_pt": "Diga que precisa de ajuda, por favor.",
+    "prompt_en": "Say that you need help, please.",
+    "model": "I need help, please.",
+    "answers": [
+      "i need help please",
+      "i need some help please",
+      "please i need help"
+    ],
+    "wrong_patterns": {
+      "i needs help please": "conjugation"
+    }
+  },
+  {
+    "id": "need-help-polite",
+    "phase_id": "island.help",
+    "frame_id": "need-help",
+    "required_chunks": [
+      "need-help",
+      "please"
+    ],
+    "target_locale": "es-ES",
+    "prompt_pt": "Diga que precisa de ajuda, por favor.",
+    "prompt_en": "Say that you need help, please.",
+    "model": "Necesito ayuda, por favor.",
+    "answers": [
+      "necesito ayuda por favor",
+      "por favor necesito ayuda"
+    ],
+    "wrong_patterns": {
+      "yo necesita ayuda por favor": "conjugation"
+    }
+  },
+  {
+    "id": "need-help-polite",
+    "phase_id": "island.help",
+    "frame_id": "need-help",
+    "required_chunks": [
+      "need-help",
+      "please"
+    ],
+    "target_locale": "es-MX",
+    "prompt_pt": "Diga que precisa de ajuda, por favor.",
+    "prompt_en": "Say that you need help, please.",
+    "model": "Necesito ayuda, por favor.",
+    "answers": [
+      "necesito ayuda por favor",
+      "por favor necesito ayuda"
+    ],
+    "wrong_patterns": {
+      "yo necesita ayuda por favor": "conjugation"
+    }
+  }
+]
