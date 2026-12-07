@@ -1,0 +1,6 @@
+import {supabase} from "./supabase";
+export type GithubStatus={configured:boolean;repository:string;authorised:boolean;verified:boolean;verifiedAt:string|null;expiresAt:string|null;otherRepository:boolean;installUrl:string|null};
+export type GithubDevice={userCode:string;url:string;expiresAt:string;interval:number};
+export type GithubMission={url:string|null;result?:string|null;resultPath?:string;repository?:string;branch?:string};
+export async function githubCall<T>(adventureId:string,body:Record<string,unknown>):Promise<T>{if(!supabase)throw Error("offline");const r=await supabase.functions.invoke("github-exchange",{body:{...body,adventureId}});if(r.error||!r.data||typeof r.data!=="object"||r.data.error)throw Error("github");return r.data as T;}
+export function safeGithubUrl(s:string,kind:"device"|"install"|"mission"){try{const u=new URL(s);return u.protocol==="https:"&&u.hostname==="github.com"&&!u.port&&!u.username&&!u.password&&!u.search&&!u.hash&&(kind==="device"?/^\/login\/device\/?$/.test(u.pathname):kind==="install"?/^\/apps\/[a-z0-9-]+\/installations\/new$/.test(u.pathname):/^\/[a-z0-9-]+\/[a-z0-9_.-]+\/blob\/[A-Za-z0-9._-]+\/lexorune\/missions\/[0-9a-f-]{36}\/r(?:[1-9]|1\d|20)\/mission\.md$/i.test(u.pathname));}catch{return false;}}
