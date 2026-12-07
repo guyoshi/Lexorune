@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from "react";
+import {useConfirmExit} from "./ConfirmExit";
 import {RuneMedal} from "./WorldArt";
 import {RuneCompanion} from "./RuneCompanion";
 import {supabase} from "./lib/supabase";
@@ -62,7 +63,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
    if(mounted.current)setFeedback({id:step.id,modality:step.kind==="recall"?"writing":step.kind==="listen"&&!fallback?"listening":"reading",result:r.data.result as Outcome["result"],assisted:fallback});
   }catch{if(mounted.current)setError(t("Não conseguimos salvar. Tente novamente ou recarregue o progresso."));}finally{if(mounted.current)setBusy(false);}
  }
- const leave=()=>{speech.current.stop();onExit();};
+ const leave=()=>{speech.current.stop();onExit();},exit=useConfirmExit(leave);
  if(loading)return <h2 id="heading" role="status">{t("Carregando prática…")}</h2>;
  if(loadFailed)return <><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button><button className="secondary" onClick={leave}>{t("Voltar")}</button></>;
  if(!step)return <><div className="completion-art"><RuneMedal/><span className="eyebrow">{t("Primeira descoberta")}</span></div><h2 id="heading">{text.finished}</h2><RuneCompanion mood="encourage"><p>{text.finishNote}</p><p>{text.reviewNote}</p></RuneCompanion><p>{t("Respostas corretas")}: {snapshot.outcomes.filter(o=>o.result==="correct").length}/{snapshot.outcomes.filter(o=>["correct","incorrect"].includes(o.result)).length}</p><button onClick={onMission}>{t("Conversar com IA")}</button><button className="secondary" onClick={onPersonalise}>{t("Preparar personalização")}</button><button className="text-button" onClick={leave}>{t("Voltar à aventura")}</button></>;
@@ -80,6 +81,6 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
  {feedback&&<div role="status"><RuneCompanion mood={feedback.result==="correct"?"encourage":"correct"}>{feedback.result==="correct"?text.correct:<>{text.incorrect} <strong lang={adventure.target_locale}>{target}</strong></>}</RuneCompanion></div>}
  {step.kind==="discover"?<button disabled={busy} onClick={()=>record({id:step.id,modality:"exposure",result:"observed",assisted:true})}>{t("Continuar")}</button>:step.kind==="repeat"?<><button disabled={busy} onClick={()=>record({id:step.id,modality:"speaking-self-report",result:"self-reported",assisted:true})}>{t("Já pratiquei")}</button><button className="text-button" disabled={busy} onClick={()=>record({id:step.id,modality:"speaking-self-report",result:"skipped",assisted:true})}>{t("Pular fala por agora")}</button></>:feedback?<button disabled={busy} onClick={()=>record(feedback)}>{busy?t("Salvando…"):t("Continuar")}</button>:<button disabled={busy||!answer.trim()||(step.kind==="listen"&&!audioPlayed&&!fallback)} onClick={check}>{t("Verificar")}</button>}
  {error&&<><p role="alert" className="notice">{error}</p><button className="secondary" disabled={busy} onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button></>}
- <button className="text-button icon-action" disabled={busy} onClick={leave}><RuneIcon name="exit"/>{t("Salvar e sair")}</button><small>{t("Prática inicial, não avaliação de domínio.")}</small>
+ <button className="text-button icon-action" disabled={busy} onClick={exit.ask}><RuneIcon name="exit"/>{t("Salvar e sair")}</button><small>{t("Prática inicial, não avaliação de domínio.")}</small>{exit.dialog}
  </div>;
 }

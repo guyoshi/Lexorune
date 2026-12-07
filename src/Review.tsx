@@ -42,5 +42,5 @@ export function Review({adventure}:{adventure:Adventure}){
  {!shown.length&&<p className="hint">{l("Nada encontrado.","Nothing found.")}</p>}
  </>}
  {audio==="fallback"&&<p role="status">{l("Áudio indisponível.","Audio unavailable.")}</p>}
- <p className="hint bag-note">{l("Indicadores de prática, não certificação.","Practice indicators, not certification.")}</p></section>;
+</section>;
 }

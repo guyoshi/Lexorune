@@ -1,5 +1,6 @@
 import type {UiLocale} from "./locale";
 export const english:Record<string,string>={
+  "Rever aventura": "Review adventure",
   "Oi! Eu sou o Lexo. Vou te ajudar a montar sua aventura. Leva um minuto.": "Hi! I'm Lexo. I'll help you set up your adventure. It takes a minute.",
   "Escolha o idioma dos menus e das explicações.": "Pick the language for menus and explanations.",
   "Conta de onde você é. Assim ajusto sotaque e exemplos.": "Tell me where you're from, so I can tune accents and examples.",

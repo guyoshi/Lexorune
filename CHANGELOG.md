@@ -212,3 +212,33 @@ Mapa da ilha: idioma à direita do título; botões "Fase atual"/"Ver tudo" subs
 - Nova `Intro`: após criar a primeira aventura, fade do branco para o mapa inteiro, câmera até o Mundo 1 (7 s, Web Animations), ícones surgem em fade escalonado, Lexo escreve duas falas e botão "Começar". Ícone discreto para pular. `prefers-reduced-motion`: só fade, sem câmera, falas completas. Marcada como vista em `lexorune:intro:<userId>`.
 - Configurações: botão temporário "Rever abertura (teste)" (remover depois).
 - Sem som.
+
+## 2026-12-07 — Logo e favicon provisórios
+
+- Aprovado por Gui como solução provisória: "L" verde suave sobre fundo azul, mesma forma e borda do tema (quadrado arredondado com contorno escuro e sombra rígida).
+- `public/icon.svg` (favicon e cabeçalho do app) substituído; sem metadados antigos.
+- PWA: `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` e `apple-touch-icon.png`; manifesto atualizado (`theme_color` azul).
+- A identidade visual definitiva continua em aberto.
+
+## 2026-12-07 — Cabeçalho fino
+
+- Corrigido o cabeçalho logado no celular: o nome ficava espremido na coluna do ícone. Agora é uma barra fina de uma linha (ícone 30 px, nome, menu 36 px), sem a frase de apoio.
+
+## 2026-12-07 — Confirmação ao sair da aula e tela de fase sem área vazia
+
+- Novo `ConfirmExit` (`useConfirmExit`): sair no meio de uma aula (`IslandStudy`, `LessonReview`, `Practice`) pergunta "Sair da aula?" com "Continuar aula" (foco inicial) e "Sair". Esc ou toque fora continua na aula. O "Voltar ao mapa" da tela inicial da fase continua direto, pois ainda não há aula em andamento.
+- Tela de fase: a moldura branca do app (`.panel`) cobria o fundo da fase e deixava um bloco vazio no topo (margem do cartão). Agora a moldura e o cabeçalho ficam transparentes nessa tela e a margem superior do cartão caiu de até 220 px para até 18 px.
+
+## 2026-12-07 — Fase já feita e movimento do mapa
+
+- Fase aprovada na tela da fase: removido o botão principal "Continuar no mapa"; "Voltar ao mapa" (`Back to the map`) agora é o último botão. Check verde ao lado do nome da fase.
+- Mapa: com uma fase já aprovada selecionada, o botão passa de "Continuar aventura" para "Rever aventura" (ícone de repetir) e o nome da fase ganha o check.
+- Mapa da ilha: o zoom de foco dependia da fase atual, então o mapa redimensionava de uma vez enquanto a câmera rolava (parecia pular). Zoom de foco agora é constante, e a câmera anima com easing próprio (750 ms; sem animação com movimento reduzido).
+
+## 2026-12-07 — Texto removido da Mochila
+
+- Removida a frase "Indicadores de prática, não certificação." (Practice indicators, not certification.) do fim da Mochila.
+
+## 2026-12-07 — Voltar no Perfil
+
+- Perfil (Configurações): botão "Voltar" no fim. Se houver alterações não salvas, pergunta "Gravar as alterações?" com Salvar e voltar, Descartar e Continuar editando.
