@@ -11,7 +11,7 @@ const activities=new Map(earlyPhases.flatMap(p=>(["practice","transfer","retenti
 type History={id:string;phase_id:string;mode:StudyMode;step_id:string;result:"correct"|"incorrect"|"ungraded";feedback_note:string|null;created_at:string};
 type Page<T>={data:T[]|null;error:unknown};
 async function pages<T>(get:(from:number,to:number)=>PromiseLike<Page<T>>):Promise<T[]>{const all:T[]=[];for(let from=0;;from+=500){const r=await get(from,from+499);if(r.error||!r.data)throw Error("review history");all.push(...r.data);if(r.data.length<500)return all;}}
-export type ReviewHistory={known:string[];events:LessonEvent[];seeds:LegacySeed[]};
+export type ReviewHistory={known:string[];events:LessonEvent[];seeds:LegacySeed[];lastActivity:number|null;reviewAttempts:LessonEvent[]};
 export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHistory>{
  const client=supabase;if(!client)throw Error("offline");const variant=adventure.target_locale;
  const [history,attempts,legacy,checkpoint]=await Promise.all([
@@ -30,5 +30,6 @@ export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHisto
  // Legacy audio never proves the selected accent; keep original records intact.
  if(validSnapshot(checkpoint.data?.snapshot))for(const id of discovered(checkpoint.data.snapshot.cursor))known.add(id==="goodbye"?"bye":id);
  for(const row of (legacy.data??[]) as ReviewRow[]){const id=row.item_id==="goodbye"?"bye":row.item_id;if(reviewCatalogue.has(id))known.add(id);const seed=legacySeed(row);if(seed)seeds.push(seed);}
- return {known:[...known],events:[...events,...attempts.filter(x=>known.has(x.item_id))],seeds};
+ const reviewAttempts=attempts.filter(x=>known.has(x.item_id));const dates=[...history,...reviewAttempts].map(x=>Date.parse(x.created_at)).filter(Number.isFinite);
+ return {known:[...known],events:[...events,...reviewAttempts],seeds,lastActivity:dates.length?Math.max(...dates):null,reviewAttempts};
 }

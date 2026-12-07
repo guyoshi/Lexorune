@@ -84,10 +84,10 @@ export function mistakeEpisodes(events:readonly LessonEvent[],now:Date,seeds:rea
  }
  return map;
 }
-export function planLessonReview(known:readonly string[],events:readonly LessonEvent[],now:Date,minutes:LessonMinutes,seeds:readonly LegacySeed[]=[],oral=false,only?:string):LessonReviewKey[]{
- const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=lessonBudget(minutes),cost=calibratedReviewCost(events),episodes=mistakeEpisodes(events,now,seeds);
+export function planLessonReview(known:readonly string[],events:readonly LessonEvent[],now:Date,minutes:LessonMinutes,seeds:readonly LegacySeed[]=[],oral=false,only?:string,options?:{quick?:boolean;dueOnly?:boolean;exclude?:ReadonlySet<string>}):LessonReviewKey[]{
+ const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=options?.quick?{seconds:300,cap:12}:lessonBudget(minutes),cost=calibratedReviewCost(events),episodes=mistakeEpisodes(events,now,seeds);
  const modalities:LessonModality[]=ids.length>1?["writing","recognition","listening"]:["writing"];if(oral)modalities.push("speaking");
- const all:LessonReviewKey[]=ids.filter(id=>!only||id===only).flatMap(item_id=>modalities.map(modality=>({item_id,modality})));
+ const all:LessonReviewKey[]=ids.filter(id=>!only||id===only).flatMap(item_id=>modalities.map(modality=>({item_id,modality}))).filter(x=>!options?.exclude?.has(lessonKey(x)));
  const due=all.filter(x=>!!only||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
  const priority=(x:LessonReviewKey)=>{const r=m.get(lessonKey(x));return !r?0:r.last_result==="incorrect"?3:1;};
  const modalityOrder:LessonModality[]=["writing","speaking","listening","recognition"];
@@ -95,6 +95,7 @@ export function planLessonReview(known:readonly string[],events:readonly LessonE
  const ranked=(a:LessonReviewKey,b:LessonReviewKey)=>priority(b)-priority(a)||activeErrors(b)-activeErrors(a)||(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)||modalityOrder.indexOf(a.modality)-modalityOrder.indexOf(b.modality)||lessonKey(a).localeCompare(lessonKey(b));
  due.sort(ranked);
  // If no card is due, one early warm-up is enough. Never force clearing a backlog.
+ if(!due.length&&options?.dueOnly&&!options.quick)return [];
  if(!due.length)return all.sort((a,b)=>(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)).slice(0,1);
  const result:LessonReviewKey[]=[],used=new Set<string>();let seconds=0;
  for(const x of due){
