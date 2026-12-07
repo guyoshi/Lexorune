@@ -1,5 +1,6 @@
 // Small original line icons, no font or external dependency.
 const paths:Record<string,string>={
+ alert:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 7v6 M12 16.5h.01",
  pause:"M8 5v14 M16 5v14",moon:"M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z",auto:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 2v20 M12 6a6 6 0 0 1 0 12",
  plug:"M9 2v5 M15 2v5 M6 7h12v4a6 6 0 0 1-12 0z M12 17v5",brain:"M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0z M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1",
  key:"M7 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M10 11h11 M18 11v4 M14 11v3",edit:"M4 20h4L19 9l-4-4L4 16z M13 7l4 4",trash:"M4 7h16 M9 7V4h6v3 M6 7l1 14h10l1-14 M10 11v6 M14 11v6",

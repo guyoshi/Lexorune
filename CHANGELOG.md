@@ -184,3 +184,17 @@ Mapa da ilha: idioma à direita do título; botões "Fase atual"/"Ver tudo" subs
 - Aventura: removida a frase "Mais idiomas chegarão depois…"; ao editar, o passo de nível não aparece; es-MX e en-US desabilitados ("Em breve"), sotaque pode ser trocado; bandeira na interface do resumo.
 - Integração com IA: MCP e GitHub marcados "em breve". Memória: texto curto e "Apagar tudo" com ícone.
 - Falta: `npm test`, `npm run build` e verificação no celular; confirmar no Supabase que `known_languages` aceita o formato `codigo:nivel`.
+
+## 2026-12-07 · Dicas "!" e "?"
+- `Tip` agora tem dois tipos: "?" (ajuda e orientação) e "!" (`kind="note"`: pronúncia, escrita ou algo importante). Com `important` + `seenKey`, o "!" pisca até o primeiro toque (guardado em localStorage; sem animação com "reduzir movimento"). Na tela de início da fase, a nota da língua é "!" piscante na primeira visita de cada fase; as explicações do desafio e da revisão de 24h ficam no "?".
+
+## 2026-12-07 · Conferência do banco e guia do Drive
+- Confirmado nas migrations: `profiles.known_languages` é `text[]` com limite só de 12 itens (sem restrição por elemento), então `en:advanced` é aceito; `native_language` aceita até 35 caracteres.
+- Novo `docs/conectar-drive.md` com os passos para ativar o Google Drive (Google Cloud, segredos, deploy). O modo GitHub ainda não existe no código.
+
+## 2026-12-07 — Significado = tradução direta nas aulas
+
+- `meaning` agora é sempre a tradução direta na língua da interface ("Good morning", "Bom dia"), não uma descrição ("A morning greeting").
+- A descrição de uso passou para o campo opcional `note` (para o botão "?"/"!").
+- `practice.ts`: interface em inglês + alvo em inglês mostra "Hello / Good morning / Goodbye".
+- Convenção documentada no tipo `CoreChunk` para as próximas aulas.
