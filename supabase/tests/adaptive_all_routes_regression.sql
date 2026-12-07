@@ -282,4 +282,28 @@ end $$;
 reset role;
 do $$ begin if exists(select 1 from public.island_block_attempts where answer is not null) then raise exception 'raw block answers retained';end if;end $$;
 select 'Grammar categories, capped remediation, model-first block practice and isolation passed in four locales' verification;
+-- Every authored cumulative block is exercised after full route completion.
+set local role authenticated;
+do $$
+declare u uuid;ad uuid;loc text;e record;v_result text;n integer;before_count integer;
+begin
+ for i in 1..4 loop
+ u:=('b3000000-0000-4000-8000-00000000000'||i)::uuid;ad:=('b3000000-0000-4000-8000-00000000001'||i)::uuid;loc:=(array['en-GB','en-US','es-ES','es-MX'])[i];
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ select count(*) into before_count from public.locale_phase_approvals where adventure_id=ad;
+ if before_count<>12 then raise exception 'not all stages approved % %',loc,before_count;end if;
+ n:=0;
+ for e in select id,model from public.island_block_exercises where target_locale=loc and route_version='0.1.0' order by id loop
+ insert into public.island_block_attempts(adventure_id,target_locale,exercise_id,mode,answer) values(ad,loc,e.id,'model','continue') returning result into v_result;
+ if v_result<>'ungraded' then raise exception 'model grading % %',loc,e.id;end if;
+ insert into public.island_block_attempts(adventure_id,target_locale,exercise_id,mode,answer) values(ad,loc,e.id,'production',e.model) returning result into v_result;
+ if v_result<>'correct' then raise exception 'invalid canonical answer % %',loc,e.id;end if;
+ n:=n+1;
+ end loop;
+ if n<>43 then raise exception 'missing block bank % %',loc,n;end if;
+ if before_count<>(select count(*) from public.locale_phase_approvals where adventure_id=ad) then raise exception 'supplementary exercise approved route';end if;
+ end loop;
+end $$;
+reset role;
+select 'All 172 authored combinations graded across four fully completed routes' verification;
 rollback;
