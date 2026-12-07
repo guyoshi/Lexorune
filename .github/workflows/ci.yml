@@ -16,7 +16,9 @@ jobs:
           if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
       - run: npm test
       - run: npm run build
+        if: ${{ success() || failure() }}
       - run: npm audit --omit=dev
+        if: ${{ success() || failure() }}
       - uses: actions/upload-artifact@v4
         with:
           name: dependency-lock

@@ -16,5 +16,5 @@ test("speech timeout, successful completion, error, synchronous throw and stale 
  }finally{p.stop();if(originalWindow===undefined)delete globalThis.window;else globalThis.window=originalWindow;if(originalUtterance===undefined)delete globalThis.SpeechSynthesisUtterance;else globalThis.SpeechSynthesisUtterance=originalUtterance;}
 });
 test("discover/repeat can advance independently of audio and stop is available",()=>{
- const s=readFileSync(new URL("../src/IslandStudy.tsx",import.meta.url),"utf8");assert.match(s,/disabled=\{busy\} onClick=\{\(\)=>submit\("continue"\)\}/);assert.match(s,/Parar áudio/);assert.match(s,/speech\.current\.stop\(\)/);
+ const s=readFileSync(new URL("../src/IslandStudy.tsx",import.meta.url),"utf8");assert.match(s,/disabled=\{busy\} onClick=\{\(\)=>submit\("continue"\)\}/);assert.match(s,/audio==="playing"\?pauseAudio:speak/);assert.match(s,/audio==="playing"\?t\("Pausar"\):t\("Ouvir"\)/);assert.match(s,/function pauseAudio\(\)\{speech\.current\.stop\(\);setAudio\("idle"\);\}/);
 });

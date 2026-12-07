@@ -15,7 +15,7 @@ test('adventure validates objective, variant and duration',()=>{
 });
 test('profile requires a name and a native language',()=>{
  const p=defaultProfile('test');
- assert.equal(validProfile(p),false);assert.equal(validProfile({...p,display_name:'Aluno'}),true);
+ assert.equal(validProfile(p),false);assert.equal(validProfile({...p,display_name:'Aluno'}),false);assert.equal(validProfile({...p,display_name:'Aluno',origin_country:'BR',native_language:'pt-BR'}),true);assert.equal(validProfile({...p,display_name:'Aluno',residence_country:'PT',native_language:'pt-PT'}),true);assert.equal(validProfile({...p,display_name:'Aluno',origin_country:'BR',native_language:'invalid'}),false);
 });
 
 test("profile settings never resend read-only database metadata",()=>{const p={...defaultProfile('test'),created_at:'2026-12-05',future_field:123,theme:'dark',interface_locale:'en-GB'};assert.equal(editableProfile(p).theme,'dark');assert.equal(editableProfile(p).interface_locale,'en-GB');assert.ok(!('created_at' in editableProfile(p)));assert.ok(!('user_id' in editableProfile(p)));assert.ok(!('future_field' in editableProfile(p)));assert.deepEqual(preferencePatch({...p,display_name:'name'}),{interface_locale:'en-GB',native_language:'other',theme:'dark',sound_enabled:true});assert.deepEqual(preferencePatch({theme:'dark'}),{theme:'dark'});});

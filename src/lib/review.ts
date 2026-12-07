@@ -14,7 +14,7 @@ export function discovered(cursor:number):Item[]{return items.filter((_,i)=>curs
 export function queue(cursor:number,rows:ReviewRow[],now:Date,mode:ReviewMode,minutes=15,only?:Item):ReviewKey[]{
  const map=new Map(rows.map(r=>[key(r),r]));
  const all=discovered(cursor).filter(i=>!only||i===only).flatMap(item_id=>modalities.map(modality=>({item_id,modality})));
- const due=all.filter(x=>mode==="manual"||mode==="return"||!map.has(key(x))||Date.parse(map.get(key(x))!.due_at)<=now.getTime());
+ let due=all.filter(x=>mode==="manual"||mode==="return"||!map.has(key(x))||Date.parse(map.get(key(x))!.due_at)<=now.getTime());
  // Existing overdue and incorrect items first, then new items; no duplicate cards per short session.
  const priority=(x:ReviewKey)=>{const r=map.get(key(x));return !r?2:r.last_result==="incorrect"?0:1;};
  due.sort((a,b)=>priority(a)-priority(b)||(Date.parse(map.get(key(a))?.due_at??"")||0)-(Date.parse(map.get(key(b))?.due_at??"")||0));
@@ -95,6 +95,7 @@ export function planLessonReview(known:readonly string[],events:readonly LessonE
  const ranked=(a:LessonReviewKey,b:LessonReviewKey)=>priority(b)-priority(a)||activeErrors(b)-activeErrors(a)||(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)||modalityOrder.indexOf(a.modality)-modalityOrder.indexOf(b.modality)||lessonKey(a).localeCompare(lessonKey(b));
  due.sort(ranked);
  // If no card is due, one early warm-up is enough. Never force clearing a backlog.
+ if(!due.length&&options?.quick){due=all;due.sort(ranked);}
  if(!due.length&&options?.dueOnly&&!options.quick)return [];
  if(!due.length)return all.sort((a,b)=>(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)).slice(0,1);
  const result:LessonReviewKey[]=[],used=new Set<string>();let seconds=0;

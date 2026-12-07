@@ -22,3 +22,12 @@ export const communicationMilestones=[
  {level:"B1",pt:"Independência no idioma",en:"Language independence",goalPt:"Resolver situações de viagem e conversar sobre assuntos familiares.",goalEn:"Handle travel situations and discuss familiar subjects."},
  {level:"B2",pt:"Conversas com naturalidade",en:"More natural conversations",goalPt:"Conversar com maior espontaneidade, argumentar e compreender ideias complexas.",goalEn:"Interact more spontaneously, argue a point and understand complex ideas."}
 ] as const;
+
+export type ReviewQueueKey={item_id:string;modality:"writing"|"recognition"|"listening"|"speaking"};
+export type DailyReviewDraft={queue:ReviewQueueKey[];remainingMs:number;graded:number;quick:boolean};
+const reviewDrafts=new Map<string,DailyReviewDraft>();
+function reviewKey(a:JourneyScope){return dailyKey(a)+":review";}
+export function parseReviewDraft(value:unknown):DailyReviewDraft|null{if(!value||typeof value!=="object")return null;const v=value as Partial<DailyReviewDraft>;if(!Array.isArray(v.queue)||!Number.isFinite(v.remainingMs)||!Number.isFinite(v.graded)||v.queue.length>12)return null;const queue=v.queue.filter(q=>q&&typeof q.item_id==="string"&&["writing","recognition","listening","speaking"].includes(q.modality));if(queue.length!==v.queue.length)return null;const keys=new Set<string>();return {queue:queue.filter(q=>{const k=q.item_id+":"+q.modality;if(keys.has(k))return false;keys.add(k);return true;}),remainingMs:Math.round(Math.max(0,Math.min(480000,v.remainingMs!))),graded:Math.max(0,Math.min(12,Math.floor(v.graded!))),quick:v.quick===true};}
+export function readReviewDraft(a:JourneyScope):DailyReviewDraft|null{const k=reviewKey(a);try{const raw=localStorage.getItem(k);return raw?parseReviewDraft(JSON.parse(raw)):reviewDrafts.get(k)??null;}catch{return reviewDrafts.get(k)??null;}}
+export function saveReviewDraft(a:JourneyScope,draft:DailyReviewDraft){const parsed=parseReviewDraft(draft);if(!parsed)return;const k=reviewKey(a);reviewDrafts.set(k,parsed);try{localStorage.setItem(k,JSON.stringify(parsed));}catch{}}
+export function clearReviewDraft(a:JourneyScope){const k=reviewKey(a);reviewDrafts.delete(k);try{localStorage.removeItem(k);}catch{}}
