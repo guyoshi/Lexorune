@@ -8,7 +8,7 @@ import {useUi} from "./lib/i18n";
 type Mode={kind:"focus"}|{kind:"all"};
 const reducedMotion=()=>typeof window!=="undefined"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 export function ArchipelagoMap({route,visible,current,label,onSelect,opening,onWorld,due=new Set<string>(),justApproved}:{route:RoutePhase[];visible:RoutePhase[];current?:RoutePhase;variant?:string;label:(p:RoutePhase)=>string;onSelect:(id:string)=>void;opening:boolean;onWorld?:()=>void;due?:ReadonlySet<string>;justApproved?:string}){
- const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null),anim=useRef(0),fogId=useId().replace(/:/g,"");
+ const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null),lastZoom=useRef<number|null>(null),anim=useRef(0),fogId=useId().replace(/:/g,"");
  const [size,setSize]=useState({w:360,h:420}),[mode,setMode]=useState<Mode>({kind:"focus"}),[loaded,setLoaded]=useState(false),[pinch,setPinch]=useState(1);
  useMapPinch(viewport,pinch,setPinch);
  const edges=visualEdges(route,visible),box=focusBox(current,visible,edges),center=boxCenter(box);
@@ -18,9 +18,9 @@ export function ArchipelagoMap({route,visible,current,label,onSelect,opening,onW
  useLayoutEffect(()=>{const el=viewport.current;if(!el)return;const read=()=>setSize({w:el.clientWidth,h:el.clientHeight});read();if(typeof ResizeObserver==="undefined")return;const o=new ResizeObserver(read);o.observe(el);return()=>o.disconnect();},[]);
  useLayoutEffect(()=>{const el=viewport.current;if(!el)return;const c=mode.kind==="all"?{x:worldMap.width/2,y:worldMap.height/2}:center,s=cameraScroll(c,zoom,size.w,size.h);
   cancelAnimationFrame(anim.current);
-  if(reducedMotion()||last.current===null)el.scrollTo({left:s.left,top:s.top,behavior:"auto"});
+  if(reducedMotion()||last.current===null||lastZoom.current!==zoom)el.scrollTo({left:s.left,top:s.top,behavior:"auto"});
   else{const x0=el.scrollLeft,y0=el.scrollTop,t0=performance.now(),D=750,step=(now:number)=>{const k=Math.min(1,(now-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;el.scrollLeft=x0+(s.left-x0)*e;el.scrollTop=y0+(s.top-y0)*e;if(k<1)anim.current=requestAnimationFrame(step);};anim.current=requestAnimationFrame(step);}
-  last.current=current?.id??"";return()=>cancelAnimationFrame(anim.current);},
+  last.current=current?.id??"";lastZoom.current=zoom;return()=>cancelAnimationFrame(anim.current);},
   [current?.id,visible.length,zoom,size.w,size.h,mode.kind]);
  useEffect(()=>()=>{last.current=null;},[]);
  useEffect(()=>{setMode({kind:"focus"});setPinch(1);},[current?.id]);

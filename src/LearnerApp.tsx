@@ -161,7 +161,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  const settingsNav=<Nav target={active?.target_locale} current="settings" onHome={()=>setView("home")} onMap={()=>setView("map")} onBag={()=>setView("review")} onSettings={()=>setView("settings")}/>;
  const settingsPage=(current:"profile"|"edit"|"integration"|"memory"|"audioadmin",content:ReactNode,mobileNav=false)=><><SettingsSubpage current={current} hasAdventure={!!active} go={v=>setView(v)} onSection={section=>{setSettingsSection(section);setView("settings");}}>{content}</SettingsSubpage>{mobileNav?settingsNav:<div className="desktop-only settings-desktop-nav">{settingsNav}</div>}</>;
  const page=(()=>{
- if(loading)return <h2 id="heading" role="status">{t("Abrindo sua aventura…")}</h2>;
+ if(loading)return <div className="app-splash"><img className="splash-logo" src="/icon.svg" alt=""/><img className="splash-lexo" src="/mascot/lexo-head-happy.webp" alt=""/><h2 id="heading" role="status">{t("Abrindo sua aventura…")}</h2></div>;
  if(error||!profile)return <><h2 id="heading">{t("Não foi possível abrir sua conta")}</h2><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Tentar novamente")}</button><button className="secondary" onClick={leave}>{t("Sair")}</button></>;
  if(!profile.onboarding_complete)return <><ProfileWizard initial={profile} onSave={async p=>{await saveProfile(p);setView('home');}}/><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
  if(view==='intro')return <Intro onDone={()=>{markIntroSeen(userId);introMap.current=true;setView('map');}}/>;

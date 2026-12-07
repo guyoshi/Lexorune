@@ -13,7 +13,7 @@ export const glyphs:Record<string,string>={
  harbour:"harbour",workshop:"gear",debate:"debate",observatory:"telescope"
 };
 export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selected:string;onSelect:(id:string)=>void;currentWorld?:string;info?:ReactNode}){
- const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null);
+ const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null),lastScale=useRef<number|null>(null);
  const [overview,setOverview]=useState(false),[size,setSize]=useState({width:0,height:0}),[pinch,setPinch]=useState(1);
  useMapPinch(viewport,pinch,setPinch);
  const focusScale=typeof window!=="undefined"&&window.innerWidth<650?.68:1;
@@ -25,7 +25,7 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selec
  useLayoutEffect(()=>{const el=viewport.current;if(!el||!size.width||!size.height)return;
   const {left,top}=cameraPosition(focused,scale,size.width,size.height);
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  el.scrollTo({left,top,behavior:reduced||last.current===null||overview?"auto":"smooth"});last.current=selected;
+  el.scrollTo({left,top,behavior:reduced||last.current===null||overview||lastScale.current!==scale?"auto":"smooth"});last.current=selected;lastScale.current=scale;
  },[selected,scale,size.width,size.height,overview]);
  const toggle=()=>{setPinch(1);if(overview){onSelect(currentWorld);setOverview(false);}else setOverview(true);};
  return <section className="lexoland-atlas" aria-label="Lexoland">

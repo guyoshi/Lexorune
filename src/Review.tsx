@@ -21,6 +21,7 @@ export function Review({adventure}:{adventure:Adventure}){
  const [history,setHistory]=useState<ReviewHistory|null>(null),[error,setError]=useState(false),[retry,setRetry]=useState(0),[query,setQuery]=useState(""),[selected,setSelected]=useState<string|null>(null),[needsOnly,setNeedsOnly]=useState(false),[mobileList,setMobileList]=useState(false),[detailOpen,setDetailOpen]=useState(false),[category,setCategory]=useState("all"),[session,setSession]=useState<{minutes:LessonMinutes;only?:string}|null>(null),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
  const detailDialog=useRef<HTMLDialogElement>(null);
  useEffect(()=>{const d=detailDialog.current;if(detailOpen&&d&&!d.open)d.showModal();else if(!detailOpen&&d?.open)d.close();},[detailOpen]);
+ useEffect(()=>{const mq=window.matchMedia("(min-width:1000px)");const changed=()=>{if(mq.matches)setDetailOpen(false);};mq.addEventListener("change",changed);return()=>mq.removeEventListener("change",changed);},[]);
  const player=useRef(createCourseAudioPlayer()),[blocks,setBlocks]=useState(false);
  useEffect(()=>{let alive=true;setHistory(null);setError(false);void loadLessonHistory(adventure).then(h=>{if(alive)setHistory(h);}).catch(()=>{if(alive)setError(true);});return()=>{alive=false;player.current.stop();};},[adventure.id,variant,retry]);
  function end(){setSession(null);setRetry(x=>x+1);}
