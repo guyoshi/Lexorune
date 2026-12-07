@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-07.1",
+  "version": "2026-12-07.2",
   "language": "es",
   "locales": [
     "es-ES",
@@ -10,7 +10,7 @@
     "Alocação por forma, não frequência de corpus, nem inventário de sentidos completo.",
     "Formas já ensinadas podem reaparecer em funções novas; primeiros registros são editoriais, não alteram grafo.",
     "Ilha preservada: exemplos/aliases são auditoria, não novo conteúdo jogável.",
-    "Itens com firstPhase=null em checkpoint são lacunas a resolver antes de lançar."
+    "Todos os itens explícitos de checkpoint foram realocados para ensino anterior ou verificados como retomadas; testes de ordem não comprovam que conteúdo foi autorado."
   ],
   "worlds": [
     {
@@ -34,7 +34,8 @@
             "buenos días",
             "adiós",
             "hasta luego",
-            "chao"
+            "chao",
+            "día"
           ],
           "reviewForms": [],
           "grammarPolicy": "existing-core",
@@ -104,7 +105,11 @@
             "cómo te llamas",
             "mucho gusto",
             "y tú",
-            "soy Ana"
+            "soy Ana",
+            "llamarse",
+            "nombre",
+            "mi",
+            "tu"
           ],
           "reviewForms": [],
           "grammarPolicy": "existing-core",
@@ -144,7 +149,8 @@
             "no entiendo",
             "puedes repetirlo",
             "más despacio",
-            "qué significa eso"
+            "qué significa eso",
+            "entender"
           ],
           "reviewForms": [
             {
@@ -187,7 +193,9 @@
             "estoy cansado",
             "no estoy bien",
             "bien",
-            "cansada"
+            "cansada",
+            "estar",
+            "cansado"
           ],
           "reviewForms": [],
           "grammarPolicy": "existing-core",
@@ -230,7 +238,9 @@
             "agua",
             "mapa",
             "billete",
-            "boleto"
+            "boleto",
+            "ser",
+            "esto"
           ],
           "reviewForms": [],
           "grammarPolicy": "existing-core",
@@ -268,7 +278,8 @@
             "sí",
             "no",
             "tengo",
-            "no tengo"
+            "no tengo",
+            "tener"
           ],
           "reviewForms": [],
           "grammarPolicy": "existing-core",
@@ -306,7 +317,9 @@
             "quiero un mapa",
             "necesitas ayuda",
             "necesitar",
-            "querer"
+            "querer",
+            "necesidad",
+            "ayuda"
           ],
           "reviewForms": [],
           "grammarPolicy": "existing-core",
@@ -347,7 +360,8 @@
             "aquí",
             "allí",
             "dónde está el agua",
-            "estación"
+            "estación",
+            "dónde"
           ],
           "reviewForms": [],
           "grammarPolicy": "existing-core",
@@ -387,10 +401,16 @@
             "necesito ayuda",
             "estoy perdido",
             "muchas gracias",
-            "ayuda",
-            "perdida"
+            "perdida",
+            "poder",
+            "ayudar"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "ayuda",
+              "firstPhase": "island.need"
+            }
+          ],
           "grammarPolicy": "existing-core",
           "status": "active-core-preserved; ledger is audit only",
           "phonologyFocus": "Plano da Ilha: cinco vogais, acento, r/rr, h muda, ¿? ¡!; distinção/seseo como variantes",
@@ -596,7 +616,6 @@
           "grammar": "ser e llamarse no presente; sujeito omitido; tener anos; de",
           "lexicalDomains": "países, nacionalidades, línguas, idade, profissões",
           "newForms": [
-            "nombre",
             "apellido",
             "país",
             "nacionalidad",
@@ -613,11 +632,29 @@
             "de",
             "vivir",
             "hablar",
-            "ser",
             "soy de",
-            "de dónde eres"
+            "de dónde eres",
+            "ocupación",
+            "bienvenido",
+            "venir",
+            "yo",
+            "tú",
+            "él",
+            "ella",
+            "nosotros",
+            "edad",
+            "trabajo"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "nombre",
+              "firstPhase": "island.name"
+            },
+            {
+              "text": "ser",
+              "firstPhase": "island.identify"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento",
@@ -674,7 +711,11 @@
             "correo electrónico",
             "teléfono",
             "arroba",
-            "eñe"
+            "eñe",
+            "código postal",
+            "formulario",
+            "firma",
+            "contacto"
           ],
           "reviewForms": [],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -724,13 +765,21 @@
             "amigo",
             "perro",
             "gato",
-            "mi",
-            "tu",
             "su",
             "nuestro",
-            "vuestra"
+            "vuestra",
+            "y"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "mi",
+              "firstPhase": "island.name"
+            },
+            {
+              "text": "tu",
+              "firstPhase": "island.name"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento",
@@ -781,7 +830,9 @@
             "largo",
             "marrón",
             "bueno",
-            "malo"
+            "malo",
+            "pero",
+            "viejo"
           ],
           "reviewForms": [],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -837,9 +888,28 @@
             "lentes",
             "mío",
             "tuyo",
-            "de quién"
+            "de quién",
+            "ver",
+            "encontrar"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "teléfono",
+              "firstPhase": "village.alphabet"
+            },
+            {
+              "text": "rojo",
+              "firstPhase": "village.description"
+            },
+            {
+              "text": "azul",
+              "firstPhase": "village.description"
+            },
+            {
+              "text": "uno",
+              "firstPhase": "village.alphabet"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento",
@@ -893,7 +963,12 @@
             "debajo de",
             "al lado de",
             "hay",
-            "está"
+            "está",
+            "dirección",
+            "haber",
+            "ciudad",
+            "debajo",
+            "cerca"
           ],
           "reviewForms": [],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -940,11 +1015,23 @@
             "saber",
             "usar",
             "montar en bicicleta",
-            "poder",
             "no puedo",
             "muy bien"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "poder",
+              "firstPhase": "island.help"
+            },
+            {
+              "text": "sí",
+              "firstPhase": "island.have"
+            },
+            {
+              "text": "no",
+              "firstPhase": "island.have"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento",
@@ -980,7 +1067,6 @@
             "estar en",
             "ser alto",
             "estar cansada",
-            "tú",
             "usted",
             "ustedes",
             "vosotros",
@@ -990,7 +1076,12 @@
             "los",
             "las"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "tú",
+              "firstPhase": "village.identity"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, ñ, cinco vogais, b/v, r/rr, h muda, concordância e acento",
@@ -1078,7 +1169,7 @@
           "reviewForms": [
             {
               "text": "nombre",
-              "firstPhase": "village.identity"
+              "firstPhase": "island.name"
             },
             {
               "text": "apellido",
@@ -1086,48 +1177,39 @@
             },
             {
               "text": "dirección",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "village.home"
             },
             {
               "text": "ocupación",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "village.identity"
             },
             {
               "text": "código postal",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "village.alphabet"
             },
             {
               "text": "formulario",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "village.alphabet"
             },
             {
               "text": "firma",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "village.alphabet"
             },
             {
               "text": "bienvenido",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "village.identity"
             },
             {
               "text": "contacto",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "village.alphabet"
             },
             {
               "text": "y",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "village.people"
             },
             {
               "text": "pero",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "village.description"
             }
           ],
           "grammarPolicy": "integration-only",
@@ -1192,7 +1274,18 @@
             "mañana",
             "tarde",
             "noche",
-            "diario"
+            "diario",
+            "descanso",
+            "almuerzo",
+            "comida",
+            "luego",
+            "después",
+            "al final",
+            "hacer",
+            "ir",
+            "escuela",
+            "tiempo",
+            "hoy"
           ],
           "reviewForms": [],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -1221,10 +1314,6 @@
           "grammar": "presente irregular e alternância vocálica frequente; tercera persona",
           "lexicalDomains": "go, do, make, take, get / ir, hacer, tener, venir, salir",
           "newForms": [
-            "ir",
-            "hacer",
-            "tener",
-            "venir",
             "dar",
             "llevar",
             "traer",
@@ -1232,7 +1321,6 @@
             "seguir",
             "lavar",
             "cepillar",
-            "ver",
             "coger",
             "tomar",
             "ella trabaja",
@@ -1242,6 +1330,26 @@
             {
               "text": "usar",
               "firstPhase": "village.ability"
+            },
+            {
+              "text": "tener",
+              "firstPhase": "island.have"
+            },
+            {
+              "text": "venir",
+              "firstPhase": "village.identity"
+            },
+            {
+              "text": "ver",
+              "firstPhase": "village.objects"
+            },
+            {
+              "text": "hacer",
+              "firstPhase": "forest.routine"
+            },
+            {
+              "text": "ir",
+              "firstPhase": "forest.routine"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -1306,9 +1414,19 @@
             "primero",
             "segundo",
             "tercero",
-            "cuarto"
+            "cuarto",
+            "horario",
+            "agenda",
+            "cita",
+            "reunión",
+            "ahora"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "mañana",
+              "firstPhase": "forest.routine"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento prosódico, vogais sem redução forte, hiato/ditongo inicial, r/rr",
@@ -1352,9 +1470,15 @@
             "con qué frecuencia",
             "antes de",
             "después de",
-            "fin de semana"
+            "fin de semana",
+            "antes"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "después",
+              "firstPhase": "forest.routine"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento prosódico, vogais sem redução forte, hiato/ditongo inicial, r/rr",
@@ -1404,12 +1528,19 @@
             "senderismo",
             "baile",
             "afición",
-            "favorito"
+            "favorito",
+            "tiempo libre",
+            "mirar",
+            "deporte"
           ],
           "reviewForms": [
             {
               "text": "ver",
-              "firstPhase": "forest.thirdperson"
+              "firstPhase": "village.objects"
+            },
+            {
+              "text": "comida",
+              "firstPhase": "forest.routine"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -1445,7 +1576,6 @@
           "newForms": [
             "ahora mismo",
             "en este momento",
-            "mirar",
             "sentarse",
             "estar de pie",
             "correr",
@@ -1453,7 +1583,8 @@
             "esperar",
             "transportar",
             "sonreír",
-            "qué estás haciendo"
+            "qué estás haciendo",
+            "ponerse"
           ],
           "reviewForms": [
             {
@@ -1463,6 +1594,10 @@
             {
               "text": "hablar",
               "firstPhase": "village.identity"
+            },
+            {
+              "text": "mirar",
+              "firstPhase": "forest.likes"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -1505,15 +1640,22 @@
             "frío",
             "templado",
             "fresco",
-            "tiempo",
             "primavera",
             "verano",
             "otoño",
             "invierno",
             "paraguas",
-            "impermeable"
+            "impermeable",
+            "llover",
+            "lluvia",
+            "sol"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "tiempo",
+              "firstPhase": "forest.routine"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento prosódico, vogais sem redução forte, hiato/ditongo inicial, r/rr",
@@ -1590,43 +1732,35 @@
           "reviewForms": [
             {
               "text": "horario",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "forest.time"
             },
             {
               "text": "agenda",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "forest.time"
             },
             {
               "text": "cita",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "forest.time"
             },
             {
               "text": "descanso",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "forest.routine"
             },
             {
               "text": "almuerzo",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "forest.routine"
             },
             {
               "text": "comida",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "forest.routine"
             },
             {
               "text": "reunión",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "forest.time"
             },
             {
               "text": "tiempo libre",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "forest.likes"
             },
             {
               "text": "primero",
@@ -1634,18 +1768,15 @@
             },
             {
               "text": "luego",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "forest.routine"
             },
             {
               "text": "después",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "forest.routine"
             },
             {
               "text": "al final",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "forest.routine"
             }
           ],
           "grammarPolicy": "integration-only",
@@ -1715,7 +1846,13 @@
             "cena",
             "pedir",
             "para llevar",
-            "cuenta"
+            "cuenta",
+            "por persona",
+            "comprar",
+            "pagar",
+            "costar",
+            "preguntar",
+            "probar"
           ],
           "reviewForms": [],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -1765,7 +1902,15 @@
             "cuánto",
             "cuántos",
             "algo",
-            "alguno"
+            "alguno",
+            "total",
+            "subtotal",
+            "impuesto",
+            "gastar",
+            "más",
+            "menos",
+            "mucho",
+            "poco"
           ],
           "reviewForms": [],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -1814,10 +1959,17 @@
             "demasiado grande",
             "demasiado pequeño",
             "tarjeta",
-            "pagar",
-            "recibo"
+            "recibo",
+            "descuento",
+            "solo efectivo",
+            "oferta"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "pagar",
+              "firstPhase": "city.menu"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: distinción/seseo, g/j, ll/y, b/v, grupos consonantais e entoação de cortesia",
@@ -1851,10 +2003,6 @@
           "newForms": [
             "abrir",
             "cerrar",
-            "horario",
-            "comprar",
-            "costar",
-            "probar",
             "correos",
             "farmacia",
             "banco",
@@ -1862,7 +2010,9 @@
             "servicio",
             "cola",
             "fila",
-            "podría darme"
+            "podría darme",
+            "cerrado",
+            "abierto"
           ],
           "reviewForms": [
             {
@@ -1872,6 +2022,22 @@
             {
               "text": "disculpe",
               "firstPhase": "island.courtesy"
+            },
+            {
+              "text": "horario",
+              "firstPhase": "forest.time"
+            },
+            {
+              "text": "comprar",
+              "firstPhase": "city.menu"
+            },
+            {
+              "text": "costar",
+              "firstPhase": "city.menu"
+            },
+            {
+              "text": "probar",
+              "firstPhase": "city.menu"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -1911,22 +2077,38 @@
             "parque",
             "biblioteca",
             "museo",
-            "escuela",
             "hospital",
             "esquina",
             "enfrente de",
             "entre",
-            "cerca",
             "lejos",
             "izquierda",
             "derecha",
             "detrás de",
-            "delante de"
+            "delante de",
+            "entrada",
+            "salida"
           ],
           "reviewForms": [
             {
               "text": "baño",
               "firstPhase": "village.home"
+            },
+            {
+              "text": "cerca",
+              "firstPhase": "village.home"
+            },
+            {
+              "text": "escuela",
+              "firstPhase": "forest.routine"
+            },
+            {
+              "text": "tienda",
+              "firstPhase": "city.requests"
+            },
+            {
+              "text": "banco",
+              "firstPhase": "city.requests"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -1979,7 +2161,8 @@
             "medicina",
             "médico",
             "enfermera",
-            "alergia"
+            "alergia",
+            "cuerpo"
           ],
           "reviewForms": [],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -2020,12 +2203,15 @@
             "me da",
             "te doy",
             "puedo comprarlo",
-            "lo puedo comprar",
-            "preguntar"
+            "lo puedo comprar"
           ],
           "reviewForms": [
             {
               "text": "pedir",
+              "firstPhase": "city.menu"
+            },
+            {
+              "text": "preguntar",
               "firstPhase": "city.menu"
             }
           ],
@@ -2114,23 +2300,19 @@
             },
             {
               "text": "total",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "city.quantity"
             },
             {
               "text": "subtotal",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "city.quantity"
             },
             {
               "text": "impuesto",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "city.quantity"
             },
             {
               "text": "descuento",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "city.shopping"
             },
             {
               "text": "cambio",
@@ -2138,38 +2320,31 @@
             },
             {
               "text": "solo efectivo",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "city.shopping"
             },
             {
               "text": "cerrado",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "city.requests"
             },
             {
               "text": "abierto",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "city.requests"
             },
             {
               "text": "entrada",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "city.places"
             },
             {
               "text": "salida",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "city.places"
             },
             {
               "text": "oferta",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "city.shopping"
             },
             {
               "text": "por persona",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "city.menu"
             }
           ],
           "grammarPolicy": "integration-only",
@@ -2229,13 +2404,25 @@
             "por",
             "pasar",
             "al otro lado",
-            "al final",
-            "en la esquina"
+            "en la esquina",
+            "direcciones",
+            "girar",
+            "camino",
+            "recto",
+            "siguiente"
           ],
           "reviewForms": [
             {
               "text": "seguir",
               "firstPhase": "forest.thirdperson"
+            },
+            {
+              "text": "al final",
+              "firstPhase": "forest.routine"
+            },
+            {
+              "text": "caminar",
+              "firstPhase": "forest.now"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -2276,16 +2463,30 @@
             "aeropuerto",
             "andén",
             "parada",
-            "salida",
             "llegada",
             "billete de ida y vuelta",
             "boleto de ida",
             "tarifa",
             "retraso",
             "a pie",
-            "en autobús"
+            "en autobús",
+            "viajar",
+            "llegar"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "salida",
+              "firstPhase": "city.places"
+            },
+            {
+              "text": "esperar",
+              "firstPhase": "forest.now"
+            },
+            {
+              "text": "billete",
+              "firstPhase": "island.identify"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete",
@@ -2323,13 +2524,13 @@
             "reservar",
             "individual",
             "doble",
-            "entrada",
             "disponible",
             "incluido",
             "desde",
             "hasta",
             "pasaporte",
-            "por noche"
+            "por noche",
+            "fecha"
           ],
           "reviewForms": [
             {
@@ -2342,7 +2543,11 @@
             },
             {
               "text": "salida",
-              "firstPhase": "desert.transport"
+              "firstPhase": "city.places"
+            },
+            {
+              "text": "entrada",
+              "firstPhase": "city.places"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -2391,7 +2596,12 @@
             "señal",
             "seguridad"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "parada",
+              "firstPhase": "desert.transport"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete",
@@ -2425,11 +2635,9 @@
           "lexicalDomains": "check-in, encontro, endereço, atrasos",
           "newForms": [
             "temprano",
-            "llegar",
             "en la estación",
             "fuera",
             "dentro",
-            "dirección",
             "mensaje",
             "llamar"
           ],
@@ -2453,6 +2661,14 @@
             {
               "text": "esperar",
               "firstPhase": "forest.now"
+            },
+            {
+              "text": "dirección",
+              "firstPhase": "village.home"
+            },
+            {
+              "text": "llegar",
+              "firstPhase": "desert.transport"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -2495,12 +2711,13 @@
             "seguro",
             "no encuentro",
             "objetos perdidos",
-            "más cercano"
+            "más cercano",
+            "perder"
           ],
           "reviewForms": [
             {
               "text": "ayuda",
-              "firstPhase": "island.help"
+              "firstPhase": "island.need"
             },
             {
               "text": "llamar",
@@ -2632,8 +2849,7 @@
             },
             {
               "text": "direcciones",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "desert.directions"
             },
             {
               "text": "familia",
@@ -2641,8 +2857,7 @@
             },
             {
               "text": "cita",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "forest.time"
             },
             {
               "text": "precio",
@@ -2650,7 +2865,7 @@
             },
             {
               "text": "ayuda",
-              "firstPhase": "island.help"
+              "firstPhase": "island.need"
             }
           ],
           "grammarPolicy": "integration-only",
@@ -2709,10 +2924,15 @@
             "nacer",
             "infancia",
             "pueblo",
-            "antes",
-            "en aquella época"
+            "en aquella época",
+            "recuerdo"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "antes",
+              "firstPhase": "forest.frequency"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação",
@@ -2805,9 +3025,20 @@
             "ocurrió",
             "estuve",
             "puse",
-            "supe"
+            "supe",
+            "acontecimiento",
+            "pensar",
+            "conocer",
+            "contar",
+            "decir",
+            "ocurrir"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "pasar",
+              "firstPhase": "desert.directions"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação",
@@ -2890,7 +3121,10 @@
             "he hecho",
             "he visitado",
             "hasta ahora",
-            "acabo de"
+            "acabo de",
+            "experiencia",
+            "visitar",
+            "recordar"
           ],
           "reviewForms": [
             {
@@ -2940,7 +3174,8 @@
             "notar",
             "en aquel momento",
             "durante",
-            "solía"
+            "solía",
+            "sorpresa"
           ],
           "reviewForms": [],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -2975,15 +3210,17 @@
           "grammar": "primero/luego/al final; porque/por eso",
           "lexicalDomains": "marcadores, tempo, sentimentos básicos",
           "newForms": [
-            "luego",
-            "después",
             "más tarde",
             "finalmente",
             "porque",
             "así que",
             "por suerte",
             "por desgracia",
-            "al principio"
+            "al principio",
+            "historia",
+            "principio",
+            "final",
+            "cambiar"
           ],
           "reviewForms": [
             {
@@ -2992,7 +3229,15 @@
             },
             {
               "text": "al final",
-              "firstPhase": "desert.directions"
+              "firstPhase": "forest.routine"
+            },
+            {
+              "text": "luego",
+              "firstPhase": "forest.routine"
+            },
+            {
+              "text": "después",
+              "firstPhase": "forest.routine"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -3035,7 +3280,6 @@
             "he dicho",
             "hecho",
             "visto",
-            "hoy",
             "esta semana",
             "cuando era"
           ],
@@ -3047,6 +3291,10 @@
             {
               "text": "solía",
               "firstPhase": "mountains.background"
+            },
+            {
+              "text": "hoy",
+              "firstPhase": "forest.routine"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -3088,8 +3336,7 @@
             },
             {
               "text": "recuerdo",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "mountains.pastbe"
             },
             {
               "text": "diario",
@@ -3097,33 +3344,27 @@
             },
             {
               "text": "acontecimiento",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "mountains.pastirregular"
             },
             {
               "text": "sorpresa",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "mountains.background"
             },
             {
               "text": "experiencia",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "mountains.experience"
             },
             {
               "text": "historia",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "mountains.sequence"
             },
             {
               "text": "principio",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "mountains.sequence"
             },
             {
               "text": "final",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "mountains.sequence"
             }
           ],
           "grammarPolicy": "integration-only",
@@ -3182,7 +3423,8 @@
             "mudarse",
             "ahorrar",
             "solicitar",
-            "preparar"
+            "preparar",
+            "plan"
           ],
           "reviewForms": [
             {
@@ -3217,7 +3459,6 @@
           "grammar": "presente con valor futuro; quedar; fechas y horas",
           "lexicalDomains": "agenda, eventos, consulta, encontro",
           "newForms": [
-            "cita",
             "calendario",
             "compromiso",
             "dentista",
@@ -3227,7 +3468,8 @@
             "esta tarde",
             "el próximo viernes",
             "confirmar",
-            "reprogramar"
+            "reprogramar",
+            "lugar"
           ],
           "reviewForms": [
             {
@@ -3236,6 +3478,14 @@
             },
             {
               "text": "disponible",
+              "firstPhase": "desert.reservation"
+            },
+            {
+              "text": "cita",
+              "firstPhase": "forest.time"
+            },
+            {
+              "text": "fecha",
               "firstPhase": "desert.reservation"
             }
           ],
@@ -3333,7 +3583,9 @@
             "aceptar",
             "rechazar",
             "me encantaría",
-            "lo siento no puedo"
+            "lo siento no puedo",
+            "invitación",
+            "confirmar asistencia"
           ],
           "reviewForms": [],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -3425,7 +3677,6 @@
             "requisito",
             "plazo",
             "hacer la maleta",
-            "recordar",
             "olvidar"
           ],
           "reviewForms": [
@@ -3448,6 +3699,10 @@
             {
               "text": "preparar",
               "firstPhase": "future.intentions"
+            },
+            {
+              "text": "recordar",
+              "firstPhase": "mountains.experience"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -3485,9 +3740,7 @@
             "si",
             "si no",
             "de lo contrario",
-            "llover",
             "cancelar",
-            "perder",
             "depender de",
             "posible",
             "en caso de"
@@ -3496,6 +3749,14 @@
             {
               "text": "cuando",
               "firstPhase": "mountains.background"
+            },
+            {
+              "text": "llover",
+              "firstPhase": "forest.weather"
+            },
+            {
+              "text": "perder",
+              "firstPhase": "desert.emergency"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -3533,8 +3794,7 @@
           "reviewForms": [
             {
               "text": "invitación",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "future.invitations"
             },
             {
               "text": "hora",
@@ -3542,13 +3802,11 @@
             },
             {
               "text": "lugar",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "future.arrangements"
             },
             {
               "text": "fecha",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "desert.reservation"
             },
             {
               "text": "confirmar",
@@ -3568,8 +3826,7 @@
             },
             {
               "text": "confirmar asistencia",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "future.invitations"
             }
           ],
           "grammarPolicy": "integration-only",
@@ -3630,7 +3887,8 @@
             "que",
             "distancia",
             "calidad",
-            "similar"
+            "similar",
+            "comparación"
           ],
           "reviewForms": [],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -3713,7 +3971,8 @@
             "práctico",
             "relajante",
             "emocionante",
-            "lleno"
+            "lleno",
+            "preferencia"
           ],
           "reviewForms": [
             {
@@ -3814,7 +4073,9 @@
             "emocionado",
             "sorprendido",
             "sorprendente",
-            "decepcionado"
+            "decepcionado",
+            "opinión",
+            "razón"
           ],
           "reviewForms": [
             {
@@ -3861,16 +4122,20 @@
             "noticia",
             "autor",
             "personaje",
-            "historia",
             "evento",
             "festival",
             "recomendar",
-            "trama"
+            "trama",
+            "recomendación"
           ],
           "reviewForms": [
             {
               "text": "que",
               "firstPhase": "ocean.compare"
+            },
+            {
+              "text": "historia",
+              "firstPhase": "mountains.sequence"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -3952,28 +4217,23 @@
           "reviewForms": [
             {
               "text": "opinión",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "ocean.opinions"
             },
             {
               "text": "preferencia",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "ocean.preferences"
             },
             {
               "text": "recomendación",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "ocean.media"
             },
             {
               "text": "razón",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "ocean.opinions"
             },
             {
               "text": "comparación",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "ocean.compare"
             },
             {
               "text": "estar de acuerdo",
@@ -4047,7 +4307,8 @@
             "problema",
             "nada",
             "alguien",
-            "nadie"
+            "nadie",
+            "romper"
           ],
           "reviewForms": [
             {
@@ -4102,7 +4363,7 @@
             },
             {
               "text": "cita",
-              "firstPhase": "future.arrangements"
+              "firstPhase": "forest.time"
             },
             {
               "text": "seguridad",
@@ -4142,7 +4403,6 @@
           "lexicalDomains": "reserva, recibo, troca, reembolso, atraso",
           "newForms": [
             "reemplazar",
-            "cambiar",
             "política",
             "cobrar",
             "error",
@@ -4172,6 +4432,10 @@
             {
               "text": "tarifa",
               "firstPhase": "desert.transport"
+            },
+            {
+              "text": "cambiar",
+              "firstPhase": "mountains.sequence"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -4220,7 +4484,8 @@
             "paso",
             "botón",
             "instrucción",
-            "advertencia"
+            "advertencia",
+            "instrucciones"
           ],
           "reviewForms": [],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -4482,27 +4747,23 @@
             },
             {
               "text": "instrucciones",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "kingdom.instructions"
             },
             {
               "text": "cita",
-              "firstPhase": "future.arrangements"
+              "firstPhase": "forest.time"
             },
             {
               "text": "experiencia",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "mountains.experience"
             },
             {
               "text": "plan",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "future.intentions"
             },
             {
               "text": "recomendación",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "ocean.media"
             },
             {
               "text": "mensaje",
@@ -4558,7 +4819,6 @@
             "causa",
             "consecuencia",
             "resultado",
-            "razón",
             "por lo tanto",
             "como resultado",
             "debido a",
@@ -4576,6 +4836,10 @@
             {
               "text": "problema",
               "firstPhase": "kingdom.problem"
+            },
+            {
+              "text": "razón",
+              "firstPhase": "ocean.opinions"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -4616,7 +4880,8 @@
             "a menos que",
             "prevenir",
             "hacer frente a",
-            "funcionar"
+            "funcionar",
+            "negociar"
           ],
           "reviewForms": [
             {
@@ -4721,7 +4986,9 @@
             "reclamación",
             "aclarar",
             "detalle",
-            "permiso"
+            "permiso",
+            "dar seguimiento",
+            "seguimiento"
           ],
           "reviewForms": [],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -4826,7 +5093,7 @@
           "reviewForms": [
             {
               "text": "recordar",
-              "firstPhase": "future.obligations"
+              "firstPhase": "mountains.experience"
             },
             {
               "text": "advertir",
@@ -5007,8 +5274,7 @@
           "reviewForms": [
             {
               "text": "negociar",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "crossroads.solutions"
             },
             {
               "text": "solución",
@@ -5036,8 +5302,7 @@
             },
             {
               "text": "dar seguimiento",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "crossroads.requests"
             }
           ],
           "grammarPolicy": "integration-only",
@@ -5094,16 +5359,18 @@
             "secuencia",
             "cronología",
             "incidente",
-            "testigo"
+            "testigo",
+            "biografía",
+            "memoria"
           ],
           "reviewForms": [
             {
               "text": "antes",
-              "firstPhase": "mountains.pastbe"
+              "firstPhase": "forest.frequency"
             },
             {
               "text": "después",
-              "firstPhase": "mountains.sequence"
+              "firstPhase": "forest.routine"
             },
             {
               "text": "finalmente",
@@ -5198,7 +5465,6 @@
             "logro",
             "formación",
             "habilidad",
-            "experiencia",
             "progreso",
             "durante años",
             "desde entonces",
@@ -5209,6 +5475,10 @@
           "reviewForms": [
             {
               "text": "hasta ahora",
+              "firstPhase": "mountains.experience"
+            },
+            {
+              "text": "experiencia",
               "firstPhase": "mountains.experience"
             }
           ],
@@ -5245,8 +5515,6 @@
           "grammar": "estilo indirecto; cambios de persona, tiempo y deixis; concordância temporal introdutória",
           "lexicalDomains": "relatos, entrevistas, citações, notícias",
           "newForms": [
-            "decir",
-            "contar",
             "afirmar",
             "mencionar",
             "prometer",
@@ -5254,7 +5522,8 @@
             "negar",
             "según",
             "al día siguiente",
-            "la semana anterior"
+            "la semana anterior",
+            "fuente"
           ],
           "reviewForms": [
             {
@@ -5263,11 +5532,19 @@
             },
             {
               "text": "preguntar",
-              "firstPhase": "city.clitics"
+              "firstPhase": "city.menu"
             },
             {
               "text": "explicar",
               "firstPhase": "ocean.conversation"
+            },
+            {
+              "text": "contar",
+              "firstPhase": "mountains.pastirregular"
+            },
+            {
+              "text": "decir",
+              "firstPhase": "mountains.pastirregular"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -5311,14 +5588,20 @@
             "relativo",
             "descripción",
             "persona",
-            "lugar",
-            "acontecimiento",
             "monumento"
           ],
           "reviewForms": [
             {
               "text": "que",
               "firstPhase": "ocean.compare"
+            },
+            {
+              "text": "acontecimiento",
+              "firstPhase": "mountains.pastirregular"
+            },
+            {
+              "text": "lugar",
+              "firstPhase": "future.arrangements"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -5412,7 +5695,8 @@
             "desenlace",
             "punto de inflexión",
             "inferir",
-            "patrimonio"
+            "patrimonio",
+            "relato"
           ],
           "reviewForms": [
             {
@@ -5512,18 +5796,15 @@
           "reviewForms": [
             {
               "text": "biografía",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "ruins.timeline"
             },
             {
               "text": "memoria",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "ruins.timeline"
             },
             {
               "text": "fuente",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "ruins.reported"
             },
             {
               "text": "cronología",
@@ -5531,8 +5812,7 @@
             },
             {
               "text": "relato",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "ruins.stories"
             },
             {
               "text": "punto de inflexión",
@@ -5602,7 +5882,9 @@
             "aunque",
             "en general",
             "ejemplo",
-            "apoyo"
+            "apoyo",
+            "creer",
+            "opinar"
           ],
           "reviewForms": [
             {
@@ -5611,7 +5893,7 @@
             },
             {
               "text": "razón",
-              "firstPhase": "crossroads.consequences"
+              "firstPhase": "ocean.opinions"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -5694,7 +5976,8 @@
             "destinatario",
             "saludo",
             "agradecería",
-            "quedo a la espera"
+            "quedo a la espera",
+            "solicitud formal"
           ],
           "reviewForms": [
             {
@@ -5752,7 +6035,7 @@
           "reviewForms": [
             {
               "text": "experiencia",
-              "firstPhase": "ruins.experience"
+              "firstPhase": "mountains.experience"
             },
             {
               "text": "responsabilidad",
@@ -5795,16 +6078,16 @@
           "grammar": "pasiva refleja/impersonal; estilo indirecto; conectores",
           "lexicalDomains": "notícias, ambiente, sociedade, tecnologia",
           "newForms": [
-            "fuente",
             "informe",
             "encuesta",
             "investigación",
-            "opinión",
             "prueba",
             "afirmación",
             "periodista",
             "idea principal",
-            "fiable"
+            "fiable",
+            "resumen",
+            "síntesis"
           ],
           "reviewForms": [
             {
@@ -5818,6 +6101,14 @@
             {
               "text": "detalle",
               "firstPhase": "crossroads.requests"
+            },
+            {
+              "text": "opinión",
+              "firstPhase": "ocean.opinions"
+            },
+            {
+              "text": "fuente",
+              "firstPhase": "ruins.reported"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -5862,7 +6153,8 @@
             "asignar",
             "compartir",
             "colaborar",
-            "acordar"
+            "acordar",
+            "propuesta"
           ],
           "reviewForms": [
             {
@@ -6016,31 +6308,27 @@
             },
             {
               "text": "opinión",
-              "firstPhase": "harbour.media"
+              "firstPhase": "ocean.opinions"
             },
             {
               "text": "fuente",
-              "firstPhase": "harbour.media"
+              "firstPhase": "ruins.reported"
             },
             {
               "text": "propuesta",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "harbour.digital"
             },
             {
               "text": "solicitud formal",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "harbour.register"
             },
             {
               "text": "seguimiento",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "crossroads.requests"
             },
             {
               "text": "resumen",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "harbour.media"
             }
           ],
           "grammarPolicy": "integration-only",
@@ -6089,7 +6377,6 @@
           "grammar": "condicional; para que + subjuntivo; finalidad; perífrasis",
           "lexicalDomains": "projetos, recursos, custos, prazos, riscos",
           "newForms": [
-            "propuesta",
             "objetivo",
             "recurso",
             "coste",
@@ -6120,6 +6407,10 @@
             },
             {
               "text": "asignar",
+              "firstPhase": "harbour.digital"
+            },
+            {
+              "text": "propuesta",
               "firstPhase": "harbour.digital"
             }
           ],
@@ -6159,7 +6450,9 @@
             "eficaz",
             "rentable",
             "justificar",
-            "ceder"
+            "ceder",
+            "decisión",
+            "negociación"
           ],
           "reviewForms": [
             {
@@ -6225,11 +6518,11 @@
           "reviewForms": [
             {
               "text": "entrada",
-              "firstPhase": "desert.reservation"
+              "firstPhase": "city.places"
             },
             {
               "text": "salida",
-              "firstPhase": "desert.transport"
+              "firstPhase": "city.places"
             },
             {
               "text": "fabricar",
@@ -6336,7 +6629,11 @@
             "según lo previsto",
             "con retraso",
             "para finales de",
-            "finalización"
+            "finalización",
+            "orden del día",
+            "acta",
+            "tarea",
+            "revisión"
           ],
           "reviewForms": [
             {
@@ -6555,22 +6852,19 @@
           "reviewForms": [
             {
               "text": "orden del día",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "workshop.planning"
             },
             {
               "text": "propuesta",
-              "firstPhase": "workshop.proposal"
+              "firstPhase": "harbour.digital"
             },
             {
               "text": "decisión",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "workshop.priorities"
             },
             {
               "text": "acta",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "workshop.planning"
             },
             {
               "text": "responsabilidad",
@@ -6590,13 +6884,11 @@
             },
             {
               "text": "tarea",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "workshop.planning"
             },
             {
               "text": "revisión",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "workshop.planning"
             }
           ],
           "grammarPolicy": "integration-only",
@@ -6650,7 +6942,8 @@
             "no obstante",
             "por el contrario",
             "postura",
-            "contraste"
+            "contraste",
+            "concesión"
           ],
           "reviewForms": [
             {
@@ -6707,7 +7000,8 @@
             "refutación",
             "respaldar",
             "cuestionar",
-            "implicación"
+            "implicación",
+            "argumentar"
           ],
           "reviewForms": [
             {
@@ -6775,7 +7069,7 @@
             },
             {
               "text": "fuente",
-              "firstPhase": "harbour.media"
+              "firstPhase": "ruins.reported"
             },
             {
               "text": "fiable",
@@ -6980,10 +7274,14 @@
             "cuando llegues",
             "cuando llegas",
             "sino",
-            "pero",
             "por mucho que"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "pero",
+              "firstPhase": "village.description"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões",
@@ -7032,8 +7330,7 @@
             },
             {
               "text": "concesión",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "debate.positions"
             },
             {
               "text": "objeción",
@@ -7049,8 +7346,7 @@
             },
             {
               "text": "síntesis",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "harbour.media"
             }
           ],
           "grammarPolicy": "integration-only",
@@ -7100,7 +7396,6 @@
           "lexicalDomains": "artigos, palestras, relatórios, ciência, cultura",
           "newForms": [
             "conferencia",
-            "resumen",
             "método",
             "hallazgos",
             "limitación",
@@ -7126,6 +7421,10 @@
             {
               "text": "implicación",
               "firstPhase": "debate.argument"
+            },
+            {
+              "text": "resumen",
+              "firstPhase": "harbour.media"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -7163,7 +7462,6 @@
             "idea clave",
             "distinguir",
             "omitir",
-            "síntesis",
             "interpretación"
           ],
           "reviewForms": [
@@ -7173,7 +7471,11 @@
             },
             {
               "text": "cita",
-              "firstPhase": "future.arrangements"
+              "firstPhase": "forest.time"
+            },
+            {
+              "text": "síntesis",
+              "firstPhase": "harbour.media"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -7264,7 +7566,6 @@
             "oración temática",
             "cohesión",
             "transición",
-            "recomendación",
             "borrador",
             "revisar"
           ],
@@ -7280,6 +7581,10 @@
             {
               "text": "conclusión",
               "firstPhase": "debate.argument"
+            },
+            {
+              "text": "recomendación",
+              "firstPhase": "ocean.media"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -7314,7 +7619,6 @@
           "newForms": [
             "esquema",
             "panorama",
-            "orden del día",
             "orientar",
             "ilustrar",
             "destacar",
@@ -7325,9 +7629,15 @@
             "pregunta",
             "público",
             "diapositiva",
-            "visual"
+            "visual",
+            "presentación"
           ],
-          "reviewForms": [],
+          "reviewForms": [
+            {
+              "text": "orden del día",
+              "firstPhase": "workshop.planning"
+            }
+          ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
           "status": "planned-not-playable",
           "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal",
@@ -7469,7 +7779,6 @@
           "grammar": "tildes diacríticas, interrogativos/exclamativos indirectos, puntuación de incisos, concordancia, dequeísmo/queísmo",
           "lexicalDomains": "relatórios, ensaios, sínteses",
           "newForms": [
-            "él",
             "mí",
             "dé",
             "sé",
@@ -7488,15 +7797,15 @@
             },
             {
               "text": "tú",
-              "firstPhase": "village.agreement"
+              "firstPhase": "village.identity"
             },
             {
               "text": "tu",
-              "firstPhase": "village.people"
+              "firstPhase": "island.name"
             },
             {
               "text": "mi",
-              "firstPhase": "village.people"
+              "firstPhase": "island.name"
             },
             {
               "text": "sí",
@@ -7525,6 +7834,10 @@
             {
               "text": "porque",
               "firstPhase": "mountains.sequence"
+            },
+            {
+              "text": "él",
+              "firstPhase": "village.identity"
             }
           ],
           "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -7565,7 +7878,7 @@
             },
             {
               "text": "propuesta",
-              "firstPhase": "workshop.proposal"
+              "firstPhase": "harbour.digital"
             },
             {
               "text": "argumento",
@@ -7577,7 +7890,7 @@
             },
             {
               "text": "resumen",
-              "firstPhase": "observatory.sources"
+              "firstPhase": "harbour.media"
             },
             {
               "text": "registro",
@@ -7585,8 +7898,7 @@
             },
             {
               "text": "presentación",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "observatory.presentation"
             },
             {
               "text": "aclaración",
@@ -7594,12 +7906,11 @@
             },
             {
               "text": "fuente",
-              "firstPhase": "harbour.media"
+              "firstPhase": "ruins.reported"
             },
             {
               "text": "negociación",
-              "firstPhase": null,
-              "authoringNote": "Pré-ensinar numa fase anterior ou substituir por alvo já ensinado; não usar como novidade obrigatória no checkpoint."
+              "firstPhase": "workshop.priorities"
             }
           ],
           "grammarPolicy": "integration-only",
@@ -7631,5 +7942,11 @@
         }
       ]
     }
-  ]
+  ],
+  "counts": {
+    "phases": 136,
+    "distinctForms": 1471,
+    "reviewOccurrences": 399,
+    "checkpointNewForms": 0
+  }
 }
