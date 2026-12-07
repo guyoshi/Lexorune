@@ -262,3 +262,9 @@ Mapa da ilha: idioma à direita do título; botões "Fase atual"/"Ver tudo" subs
 ## 2026-12-07 — Catálogo narrativo do arquipélago
 
 - Catálogo narrativo PT-BR/EN-GB das 12 fases do arquipélago integrado diretamente em main, conforme decisão explícita do criador (sem branches de trabalho/PRs novos; ver AGENTS.md). Nomes conferidos na arte vigente: fases 1–8 na ilha principal; 9–12 em quatro ilhas distintas. Preservados IDs, objetivos, acesso, coordenadas e todas as artes de fundo adicionadas posteriormente na main. Catálogo em docs/game/ISLAND_STAGE_NAMES.md. CI da base apresentava quatro falhas anteriores à alteração de nomes; não alterar testes pedagógicos fora do escopo. Conferir CI deste commit e publicação separadamente.
+
+## 2026-12-07 — Tempo estimado da fase, resumo de tempo e Settings
+
+- Abertura da fase: "cerca de N min" agora vem do conteúdo da fase (prática + desafio, segundos típicos por tipo de atividade em `src/lib/phase-time.ts`), não mais da meta diária. É estimativa inicial para ajustar com dados reais.
+- Fim da sessão: linha "Você estudou ~N min · meta M min", calculada pelos horários das respostas gravadas (pausas longas contam no máximo 90 s). Sem cronômetro na tela e sem bloquear nada; se o horário não estiver disponível, a linha não aparece.
+- Settings: item "Personalização" removido (dado interno, nada editável). "Rever abertura (teste)" continua.
