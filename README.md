@@ -1,8 +1,25 @@
 # Lexorune
 **Aprenda de verdade. Explore sem limites.**
 
-Sistema de ensino em forma de aventura leve. Repositório renomeado para guyoshi/Lexorune. Marca/domínio pendentes de validação jurídica.
+**Versão oficial: 0.1.1 — desenvolvimento / piloto interno, não lançamento comercial.**
 
-Estado: 0.0.1-dev, fundação em desenvolvimento, não lançamento. Node 22.12+, `npm install`, `npm test`, `npm run build`, `npm run dev`. Copiar .env.example para .env.local e preencher URL e chave publicável somente do projeto Lexorune. Sem configuração, o app mostra estado de preparação. Nunca utilizar chaves administrativas.
+Aprendizagem de idiomas em forma de aventura: explore Lexoland, pratique com Lexo e revise por evidência. Descoberta orgânica, ajuda contextual e caminhos opcionais.
 
-Comece por [AGENTS.md](AGENTS.md) e [docs/00_START_HERE.md](docs/00_START_HERE.md). Backup histórico preservado; dados pessoais antigos ainda exigem tratamento. Veja docs/technical/HISTORY_CLEANUP.md.
+[Abrir aplicação web / PWA](https://lexorune.pages.dev)
+
+## Estado atual
+- Interface PT-BR/EN-GB; alvos EN-GB, EN-US, ES-ES, ES-MX.
+- Primeiro mundo Pre-A1: 12 fases centrais e duas descobertas opcionais implementadas para piloto. Planejamento até B2: 15 mundos, 134 fases EN/136 ES, 36 extras. Demais mundos ainda não jogáveis.
+- Preparação padrão sem IA; personalização JSON opcional; GitHub requer ativação e teste, Drive/MCP pendentes.
+- Layouts desktop/mobile, PWA, revisão espaçada, falas culturais, áudio com fallback do dispositivo, feedback tátil quando suportado. Sem APK/AAB/IPA publicado comprovadamente.
+- Testes automatizados não comprovam proficiência, publicação ou experiência real em dispositivos.
+
+## Desenvolvimento
+Node 22.12+. `npm install`, `npm test`, `npm run build`, `npm run dev`. Copiar .env.example para .env.local e preencher somente URL e chave publicável do projeto Lexorune. Nunca usar chaves administrativas. Trabalhar diretamente em main.
+
+## Documentação
+- [Regras](AGENTS.md), [comece aqui](docs/00_START_HERE.md), [estado real](docs/04_CURRENT_STATE.md), [roadmap](docs/05_ROADMAP.md)
+- [Currículo](docs/pedagogy/MASTER_CURRICULUM.md), [descobertas](docs/pedagogy/EXPRESSION_EXTRAS.md)
+- [Política de versões](docs/releases/VERSION_POLICY.md), [0.1.1](docs/releases/0.1.1.md), [changelog](CHANGELOG.md), [prontidão comercial](docs/releases/COMMERCIAL_READINESS.md)
+
+Marca/domínio pendentes de validação jurídica. Backup histórico preservado; dados pessoais antigos ainda exigem tratamento. Veja docs/technical/HISTORY_CLEANUP.md.

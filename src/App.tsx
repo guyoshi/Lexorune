@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { brand } from "./brand";
+import { brand, appVersion } from "./brand";
 import {UiProvider,useUi} from "./lib/i18n";
 import type {UiLocale} from "./lib/i18n";
 import { LearnerApp } from "./LearnerApp";
@@ -81,7 +81,7 @@ function AppContent(){
  const inAdventure=Boolean(session&&!recovering);
  const heading=mode==="register"?"Criar conta":mode==="forgot"?"Recuperar senha":mode==="recovery"?"Definir nova senha":mode==="confirm"?"Confirme sua conta":mode==="sent"?"Confira seu e-mail":"Entrar";
  return <main className={"shell "+(inAdventure?"signed-in":"auth-shell")}>
-  <header className="brand"><img src="/icon.svg" alt="" width="58" height="58"/><h1>{brand.name}</h1><p>{t(brand.tagline)}</p>{inAdventure&&<div id="header-actions" className="header-actions"/>}</header>
+  <header className="brand"><img src="/icon.svg" alt="" width="58" height="58"/><h1>{brand.name}<small className="app-version" aria-label={"Lexorune "+appVersion}>v{appVersion}</small></h1><p>{t(brand.tagline)}</p>{inAdventure&&<div id="header-actions" className="header-actions"/>}</header>
   {!inAdventure&&<label className="locale-select">{t("Interface")}<select value={locale} onChange={e=>{const v=e.target.value as UiLocale;setRequestedLocale(v);setLocale(v);}}><option lang="pt-BR" value="pt-BR">Português</option><option lang="en-GB" value="en-GB">English</option></select></label>}
   {!inAdventure&&!loading&&<aside className="auth-art"><div className="auth-map"><IslandArt variant="en-GB"/><img className="auth-map-lexo" src="/mascot/lexo.webp" alt="Lexo" decoding="async" draggable={false}/></div><div className="auth-art-copy"><span className="eyebrow">{t("Sua jornada")}</span><h2>{t("Uma jornada começa com uma palavra.")}</h2><p>{t("Aprenda no seu ritmo.")}</p></div></aside>}
   <section className="panel" aria-labelledby="heading">
