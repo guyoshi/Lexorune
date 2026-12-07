@@ -1,3 +1,4 @@
+import {calendarOccasion,calendarLines} from "./lexo-calendar.ts";
 // Original bilingual lines, no external service required.
 export type LineCategory="general"|"interest"|"practice"|"birthday"|"holiday";
 export type LexoLine={id:string;category:LineCategory;binding:string;text:string};
@@ -380,10 +381,10 @@ export type PractisedPhrase={id:string;phrase:string};
 export type LexoContext={locale:string;country:string;birthDate?:string|null;interest?:string|null;practised:readonly PractisedPhrase[];completed:number};
 const lang=(locale:string)=>locale==="en-GB"?1:0;
 const day=(now:Date)=>[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
-export function occasion(ctx:LexoContext,now:Date){const md=day(now).slice(5);const birthday=ctx.birthDate?.slice(5);if(birthday===md||birthday==="02-29"&&md==="02-28"&&new Date(now.getFullYear(),1,29).getMonth()!==1)return "birthday";return holidays[ctx.country+":"+md]?ctx.country+":"+md:holidays[md]?md:null;}
+export function occasion(ctx:LexoContext,now:Date){const md=day(now).slice(5);const birthday=ctx.birthDate?.slice(5);if(birthday===md||birthday==="02-29"&&md==="02-28"&&new Date(now.getFullYear(),1,29).getMonth()!==1)return "birthday";return holidays[ctx.country+":"+md]?ctx.country+":"+md:calendarOccasion(ctx.country,now)??(holidays[md]?md:null);}
 function lines(category:LineCategory,binding:string,values:readonly Pair[],locale:string):LexoLine[]{return values.map((p,i)=>({id:category+":"+binding+":"+i,category,binding,text:p[lang(locale)]}));}
 export function linePool(ctx:LexoContext,now:Date,imported:readonly LexoLine[]=[]):LexoLine[]{
- const special=occasion(ctx,now);if(special==="birthday")return lines("birthday","birthday",birthdays,ctx.locale);if(special)return lines("holiday",special,holidays[special],ctx.locale);
+ const special=occasion(ctx,now);if(special==="birthday")return lines("birthday","birthday",birthdays,ctx.locale);if(special)return lines("holiday",special,holidays[special]??calendarLines(special)??[],ctx.locale);
  const pool=lines("general","",general,ctx.locale);
  if(ctx.interest&&Object.hasOwn(interests,ctx.interest))pool.push(...lines("interest",ctx.interest,interests[ctx.interest],ctx.locale));
  for(const item of ctx.practised.slice(0,6))pool.push(...lines("practice",item.id,practice,ctx.locale).map(x=>({...x,text:x.text.replace("{phrase}",item.phrase)})));
