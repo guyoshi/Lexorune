@@ -107,7 +107,53 @@
       "sha": "5b076f4a2242b9b839f9eee3733fb531abd24702"
     }
   ],
-  "packCuts": "pending waveform verification",
+  "packCuts": [
+    {
+      "source": "assets/sounds/liecio-menu-button-pack-190040.mp3",
+      "file": "public/audio/sfx/ui-map-select.mp3",
+      "startSeconds": 0,
+      "endSeconds": 0.3,
+      "sha": "f698125591da9e7199642f2d6b95952434e982a0",
+      "bytes": 3484
+    },
+    {
+      "source": "assets/sounds/liecio-menu-button-pack-190040.mp3",
+      "file": "public/audio/sfx/ui-back.mp3",
+      "startSeconds": 0.3,
+      "endSeconds": 0.75,
+      "sha": "eed6c2838bed2102e8af5630995e622eace43e46",
+      "bytes": 3585
+    },
+    {
+      "source": "assets/sounds/liecio-menu-button-pack-190040.mp3",
+      "file": "assets/sounds/liecio-menu-button-pack-190040-unused-03-05.mp3",
+      "startSeconds": 0.75,
+      "endSeconds": null,
+      "sha": "c752b012a971145065dc0ad26427841122703894",
+      "bytes": 11943
+    },
+    {
+      "source": "assets/sounds/liecio-message-alert-190042.mp3",
+      "file": "assets/sounds/liecio-message-alert-190042-unused-01.mp3",
+      "startSeconds": 0,
+      "endSeconds": 2.25,
+      "sha": "e4dc5423eb32c0240182f6016f4e0236b767dc84",
+      "bytes": 18954
+    },
+    {
+      "source": "assets/sounds/liecio-message-alert-190042.mp3",
+      "file": "public/audio/sfx/skill-reward.mp3",
+      "startSeconds": 2.25,
+      "endSeconds": null,
+      "sha": "576d0617702a14c5459bd38a932c72935aaa5597",
+      "bytes": 31178
+    }
+  ],
   "licence": "User-supplied assets; preserve original creator/source filenames. Licence verification pending; no new purchases.",
-  "unused": "Keep all unselected files in assets/sounds."
+  "unused": "Keep all unselected files in assets/sounds.",
+  "originalPackCommit": "005e89220efc53a96fb1fe6ba7cdad5bd4d0688a",
+  "verification": {
+    "workflow": 47843757577,
+    "method": "FFmpeg decoded PCM RMS 50 ms; selected windows separated at low-energy points; FFmpeg decoded every output without error; subjective listening not verified."
+  }
 }
