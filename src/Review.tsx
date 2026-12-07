@@ -1,3 +1,4 @@
+import {RuneCompanion} from "./RuneCompanion";
 import {BlockPractice} from "./BlockPractice";
 import {grammarMemory,grammarLabel} from "./lib/grammar-memory";
 import {sameLocalDay} from "./lib/daily-journey";
@@ -39,7 +40,7 @@ export function Review({adventure}:{adventure:Adventure}){
  const desktopShown=shown.filter(c=>!needsOnly||state(c.id)!=="ok"),chosen=desktopShown.find(c=>c.id===selected)??desktopShown[0],practised=known.filter(c=>modalities.some(modality=>memory.has(lessonKey({item_id:c.id,modality})))).length;
  function detailStatus(id:string,modality:LessonModality){const r=memory.get(lessonKey({item_id:id,modality}));return !r?l("Não avaliada","Not assessed"):r.last_result==="incorrect"?l("Reforçar","Needs practice"):Date.parse(r.due_at)<=now.getTime()?l("Revisão devida","Review due"):r.consecutive_delayed>=2?l("Retenção observada","Retention observed"):l("Praticada","Practised");}
  return <section className="bag"><h2 id="heading">{l("Minha mochila","My bag")}</h2>
- {!known.length?<p>{l("Aprenda suas primeiras expressões para começar.","Learn your first phrases to begin.")}</p>:<>
+ {!known.length?<RuneCompanion face="excited" say={l("Esta mochila está vazia… por enquanto! As expressões que você descobrir na aventura vão aparecer aqui. Volte depois da primeira fase para explorar.","This bag is empty… for now! Phrases you discover in the adventure will appear here. Come back after your first stage to explore.")}/>:<>
  <div className="bag-metrics">{[[known.length,l("Expressões","Expressions")],[due.length,l("Revisões sugeridas","Suggested reviews")],[practised,l("Com prática registrada","With recorded practice")]].map(([n,label])=><div key={label}><strong>{n}</strong><small>{label}</small></div>)}</div>
  <div className="map-actions bag-actions"><RoundAction icon="reviewagain" label={l("Revisar agora","Review now")} badge={due.length} onClick={()=>begin(adventure.daily_minutes)}/><RoundAction tone="secondary" icon="bolt" label={l("Missão de 5 min","5-minute mission")} onClick={()=>begin(5)}/></div>
  {grammarMemory(history.events).length>0&&<details className="notice"><summary><RuneIcon name="brain"/> {l("Padrões a reforçar","Patterns to practise")}</summary>{grammarMemory(history.events).map(g=><p key={g.kind}>{grammarLabel(g.kind,locale)} · {g.items.length} {l("expressão(ões)","phrase(s)")}{g.recurring?" · "+l("recorrente","recurring"):""}</p>)}</details>}

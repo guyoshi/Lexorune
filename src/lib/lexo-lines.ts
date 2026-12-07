@@ -1,7 +1,8 @@
+import {discoveriesFor,discoveryText} from "./lexo-discoveries.ts";
 import {calendarOccasion,calendarLines} from "./lexo-calendar.ts";
 // Original bilingual lines, no external service required.
-export type LineCategory="general"|"interest"|"practice"|"birthday"|"holiday";
-export type LexoLine={id:string;category:LineCategory;binding:string;text:string};
+export type LineCategory="general"|"interest"|"practice"|"birthday"|"holiday"|"discovery";
+export type LexoLine={id:string;category:LineCategory;binding:string;text:string;phrase?:string;region?:string};
 type Pair=readonly [string,string];
 const general:readonly Pair[]=[
  [
@@ -378,7 +379,7 @@ const holidays:Record<string,readonly Pair[]>={
  ]
 };
 export type PractisedPhrase={id:string;phrase:string};
-export type LexoContext={locale:string;country:string;birthDate?:string|null;interest?:string|null;practised:readonly PractisedPhrase[];completed:number};
+export type LexoContext={locale:string;country:string;birthDate?:string|null;interest?:string|null;practised:readonly PractisedPhrase[];completed:number;target?:string};
 const lang=(locale:string)=>locale==="en-GB"?1:0;
 const day=(now:Date)=>[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
 export function occasion(ctx:LexoContext,now:Date){const md=day(now).slice(5);const birthday=ctx.birthDate?.slice(5);if(birthday===md||birthday==="02-29"&&md==="02-28"&&new Date(now.getFullYear(),1,29).getMonth()!==1)return "birthday";return holidays[ctx.country+":"+md]?ctx.country+":"+md:calendarOccasion(ctx.country,now)??(holidays[md]?md:null);}
@@ -386,6 +387,7 @@ function lines(category:LineCategory,binding:string,values:readonly Pair[],local
 export function linePool(ctx:LexoContext,now:Date,imported:readonly LexoLine[]=[]):LexoLine[]{
  const special=occasion(ctx,now);if(special==="birthday")return lines("birthday","birthday",birthdays,ctx.locale);if(special)return lines("holiday",special,holidays[special]??calendarLines(special)??[],ctx.locale);
  const pool=lines("general","",general,ctx.locale);
+ for(const entry of discoveriesFor(ctx.target??"",ctx.completed))pool.push({id:"discovery:"+entry.id,category:"discovery",binding:entry.id,text:discoveryText(entry,ctx.locale),phrase:entry.phrase,region:entry.region});
  if(ctx.interest&&Object.hasOwn(interests,ctx.interest))pool.push(...lines("interest",ctx.interest,interests[ctx.interest],ctx.locale));
  for(const item of ctx.practised.slice(0,6))pool.push(...lines("practice",item.id,practice,ctx.locale).map(x=>({...x,text:x.text.replace("{phrase}",item.phrase)})));
  const ids=new Set(ctx.practised.map(x=>x.id));return [...pool,...imported.filter(x=>x.category==="general"||x.category==="interest"&&x.binding===ctx.interest||x.category==="practice"&&ids.has(x.binding))];
@@ -395,7 +397,7 @@ function hash(s:string){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCo
 export function selectLine(ctx:LexoContext,now:Date,scope:string,state:LineState|null,imported:readonly LexoLine[]=[]){const special=occasion(ctx,now),slot=day(now)+":"+(special??ctx.completed),pool=linePool(ctx,now,imported);
  const existing=state?.slot===slot?pool.find(x=>x.id===state.id):undefined;if(existing)return {line:existing,state:state!};
  const history=state?.recent??[],fresh=pool.filter(x=>!history.includes(x.id)),candidates=fresh.length?fresh:pool.filter(x=>x.id!==state?.id),available=candidates.length?candidates:pool;
- const categories=[...new Set(available.map(x=>x.category))];const category=categories[hash(scope+slot)%categories.length],group=available.filter(x=>x.category===category);const line=group[hash(slot+scope+category)%group.length];return {line,state:{slot,id:line.id,recent:[...history.filter(x=>x!==line.id),line.id].slice(-24)}};
+ const categories=[...new Set(available.map(x=>x.category))];const progressChanged=!!state&&state.slot.split(":").at(-1)!==String(ctx.completed);const category=categories.includes("discovery")&&(progressChanged||hash(scope+slot)%3===0)?"discovery":categories[hash(scope+slot)%categories.length],group=available.filter(x=>x.category===category);const line=group[hash(slot+scope+category)%group.length];return {line,state:{slot,id:line.id,recent:[...history.filter(x=>x!==line.id),line.id].slice(-24)}};
 }
 const storeKey=(scope:string,locale:string)=>"lexorune:lexo-lines:v1:"+scope+":"+locale;
 export function parseLineState(v:unknown):LineState|null{if(!v||typeof v!=="object")return null;const x=v as Partial<LineState>;if(typeof x.slot!=="string"||x.slot.length>80||typeof x.id!=="string"||x.id.length>120||!Array.isArray(x.recent))return null;return {slot:x.slot,id:x.id,recent:x.recent.filter((s:unknown)=>typeof s==="string"&&s.length<=120).slice(-24)};}

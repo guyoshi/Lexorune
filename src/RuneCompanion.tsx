@@ -9,10 +9,10 @@ function onFace(e:SyntheticEvent<HTMLImageElement>){const img=e.currentTarget;if
 export function RuneCompanion({children,say,type,mood="guide",face,side="left"}:{children?:ReactNode;say?:string;type?:{key?:string;speed?:number;onDone?:()=>void};mood?:"guide"|"encourage"|"correct";face?:string;side?:"left"|"right"}){
  const shown=face??({guide:"happy",encourage:"excited",correct:"thinking"} as const)[mood];
  const src=`/mascot/lexo-head-${shown}.webp`;
- return <div className={"rune-dialogue rune-"+mood} data-speaker="lexo">
- <div className={"rune-bubble rune-side-"+side}>
- <img className="lexo-head" src={src} width="48" height="48" alt="" aria-hidden="true" decoding="async" draggable={false} onError={onFace}/>
- <div className="rune-text"><strong className="rune-name">Lexo</strong><div>{say!==undefined&&<p>{type?<Typed text={say} speed={type.speed} seenKey={type.key} onDone={type.onDone}/>:say}</p>}{children}</div></div>
+ return <div className={"rune-dialogue rune-"+mood} data-speaker="lexo" data-side={side}>
+ <div className={"rune-portrait rune-portrait-"+side}>
+ <img className="lexo-head" src={src} width="48" height="48" alt="" aria-hidden="true" decoding="async" draggable={false} onError={onFace}/></div>
+ <div className={"rune-bubble rune-side-"+side}><div className="rune-text"><strong className="rune-name">Lexo</strong><div>{say!==undefined&&<p>{type?<Typed text={say} speed={type.speed} seenKey={type.key} onDone={type.onDone}/>:say}</p>}{children}</div></div>
  </div>
  </div>;
 }
