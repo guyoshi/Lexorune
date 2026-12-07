@@ -1,6 +1,7 @@
 import {DailyGoal} from "./DailyGoal";
 import {LessonReview} from "./LessonReview";
-import {useDailyState} from "./lib/use-daily-journey";
+import {useDailyState,useJourneySync} from "./lib/use-daily-journey";
+import {claimDailyCelebration} from "./lib/journey-sync";
 import {dailyGoalReached,changeDaily} from "./lib/daily-journey";
 import {setSfxEnabled,setAudioScene} from "./lib/sfx";
 import {usePageSwipe} from "./lib/use-page-swipe";
@@ -98,10 +99,11 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  const [mapMemory,setMapMemory]=useState<{key:string;id:string;advance?:boolean}|null>(null),introMap=useRef(false); // depois da abertura, o mapa começa em Lexoland, onde a câmera parou
  const [selected,setSelected]=useState(()=>readDraft('lexorune:active:'+userId,{id:''}).id);
  const active=adventures.find(a=>a.id===selected)??adventures[0];
- const daily=useDailyState(active),[goalOpen,setGoalOpen]=useState(false),goalScope=useRef("");
+ const daily=useDailyState(active),[goalOpen,setGoalOpen]=useState(false),goalScope=useRef(""),claiming=useRef(false);
+ useJourneySync(active,view);
  const activeKey=active?active.id+":"+active.target_locale:"";
  useEffect(()=>{if(goalScope.current!==activeKey){goalScope.current=activeKey;setGoalOpen(false);}},[activeKey]);
- useEffect(()=>{if(!active||!profile?.onboarding_complete||loading||error||!["home","map"].includes(view)||daily.celebrated||!dailyGoalReached(daily,active.daily_minutes))return;changeDaily(active,s=>({...s,celebrated:true}));setGoalOpen(true);},[activeKey,active?.daily_minutes,daily,view,loading,error,profile?.onboarding_complete]);
+ useEffect(()=>{if(!active||!profile?.onboarding_complete||loading||error||!["home","map"].includes(view)||daily.celebrated||!dailyGoalReached(daily,active.daily_minutes))return;if(claiming.current)return;claiming.current=true;const scope=activeKey;void claimDailyCelebration(active,active.daily_minutes).then(ok=>{if(ok&&goalScope.current===scope)setGoalOpen(true);}).catch(()=>{}).finally(()=>{claiming.current=false;});},[activeKey,active?.daily_minutes,daily,view,loading,error,profile?.onboarding_complete]);
  const [progress,setProgress]=useState<number|null>(null),[progressError,setProgressError]=useState(false);
  useEffect(()=>{let cancelled=false;setProgress(null);setProgressError(false);if(!active||!supabase||!(view==="home"||view==="map"))return;const client=supabase;void (async()=>{try{const r=await client.from("practice_checkpoints").select("snapshot").eq("adventure_id",active.id).eq("phase_id","island.greet").maybeSingle();if(r.error||r.data&&!validSnapshot(r.data.snapshot))throw Error();if(!cancelled)setProgress(r.data?.snapshot?.cursor??0);}catch{if(!cancelled)setProgressError(true);}})();return()=>{cancelled=true;};},[active?.id,view]);
  useEffect(()=>{let cancelled=false;async function load(){setLoading(true);setError('');try{
