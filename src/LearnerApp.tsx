@@ -16,6 +16,7 @@ import {Mission} from "./Mission";
 import {TeachingPack} from "./TeachingPack";
 import {IslandStudy} from "./IslandStudy";
 import {phaseScenes} from "./lib/phase-scenes";
+import {SceneStage} from "./SceneIntro";
 import {ExchangePreferences} from "./ExchangePreferences";
 import {LearningMemory} from "./LearningMemory";
 import {AudioAdmin} from "./AudioAdmin";
@@ -141,7 +142,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  if(view==='review'&&active)return <><div className="bag-screen"><Review key={active.id} adventure={active}/></div><Nav current="bag" onHome={()=>setView('home')} onMap={()=>setView('map')} onBag={()=>{}} onSettings={()=>setView('settings')}/></>;
  if(view==='conversation'&&active)return <Mission key={active.id+":conversation"} adventure={active} kind="conversation_report" preferredAi={profile.preferred_ai} onExit={()=>setView('home')}/>;
  if(view==='worldpack'&&active)return <TeachingPack key={active.id+":"+active.target_locale} adventure={active} preferredAi={profile.preferred_ai} onExit={()=>setView('home')} onEnter={()=>setView('map')}/>;
- if(view==='study'&&active){const study=<IslandStudy key={active.id+":"+active.target_locale+":"+studyPhase} adventure={active} phaseId={studyPhase} minutes={studyMinutes??active.daily_minutes} preferredAi={profile.preferred_ai} onExit={()=>{setMapMemory({key:active.id+":"+active.target_locale,id:studyPhase});setView('map');}} onAdvance={()=>{setMapMemory({key:active.id+":"+active.target_locale,id:studyPhase,advance:true});setView('map');}}/>;const scene=phaseScenes[studyPhase];return scene?<div className="phase-scene" style={{"--scene-light":`url(${scene.light})`,"--scene-dark":`url(${scene.dark})`,"--scene-light-base":scene.lightBase,"--scene-dark-base":scene.darkBase} as CSSProperties}><div className="phase-scene-card">{study}</div></div>:study;}
+ if(view==='study'&&active){const study=<IslandStudy key={active.id+":"+active.target_locale+":"+studyPhase} adventure={active} phaseId={studyPhase} minutes={studyMinutes??active.daily_minutes} preferredAi={profile.preferred_ai} onExit={()=>{setMapMemory({key:active.id+":"+active.target_locale,id:studyPhase});setView('map');}} onAdvance={()=>{setMapMemory({key:active.id+":"+active.target_locale,id:studyPhase,advance:true});setView('map');}}/>;const scene=phaseScenes[studyPhase];return scene?<div className="phase-scene" style={{"--scene-light":`url(${scene.light})`,"--scene-dark":`url(${scene.dark})`,"--scene-light-base":scene.lightBase,"--scene-dark-base":scene.darkBase} as CSSProperties}><SceneStage key={studyPhase} phaseId={studyPhase} minutes={studyMinutes??active.daily_minutes}>{study}</SceneStage></div>:study;}
  if(view==='personalise'&&active)return <Mission key={active.id+":plan"} adventure={active} kind="lesson_pack" preferredAi={profile.preferred_ai} onExit={()=>setView('home')}/>;
  if(view==='practice'&&active)return <Practice key={active.id} adventure={active} onMission={()=>setView('conversation')} onPersonalise={()=>setView('worldpack')} onExit={()=>setView('home')}/>;
  if(view==='daily'&&active)return <DailyStudy key={active.id} adventure={active} onStudy={(id,minutes)=>{setStudyMinutes(minutes);setStudyPhase(id);setView('study');}} onPack={()=>setView('worldpack')} onExit={()=>setView('home')}/>;

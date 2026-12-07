@@ -248,3 +248,9 @@ Mapa da ilha: idioma à direita do título; botões "Fase atual"/"Ver tudo" subs
 - Depois da abertura o jogador cai direto no mapa, em Lexoland, com o Mundo 1 selecionado (onde a câmera parou). A tela inicial "Continuar" só aparece pelo botão Aventura da barra inferior.
 - Mapa (Lexoland e Arquipélago): ocupa quase toda a tela, sem borda lateral nem título; divisórias apenas em cima (barra superior) e embaixo (separando do painel "1/12 · …" e do nome da fase). "Ver tudo" e "Lexoland" ficam dentro do mapa; nome da fase e botão ficam fora, abaixo.
 - `WorldAtlas`: "Ver tudo" saiu da faixa inferior para um overlay no mapa; a visão geral agora se ajusta à altura real do mapa.
+
+## 2026-12-07 — Fundos das demais fases e abertura rápida de fase
+
+- Fundos WebP (~35–60 KB) para as 11 fases restantes do Mundo 1 em `public/worlds/` (pomar, cais, mercado, bifurcação, farol, livro, Guardião; claro/escuro). `island.courtesy` reutiliza o par da praça. PNGs de origem continuam só em `assets/backgrounds/world1`.
+- Nova abertura na primeira vez em cada fase: cenário + "Mundo 1 · nome" + tempo médio, ~1,5 s (toque pula; respeita redução de movimento); depois o cartão com Lexo e "Iniciar missão" aparece. Não repete nas visitas seguintes (`lexorune:scene:<fase>`).
+- Início da fase: a arte ocupa o topo, o nome da fase aparece no alto da imagem e o cartão (Lexo + "Iniciar missão") fica embaixo. Na primeira visita: nome grande no centro, some, o nome sobe para o topo e o cartão sobe de baixo. O nome vem de `phasePlaces` (preparado: quando você preencher os nomes em `src/lib/phase-scenes.ts` eles aparecem; sem nome usa o título da fase).

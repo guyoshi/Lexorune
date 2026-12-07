@@ -289,3 +289,29 @@ progress{height:14px;border:2px solid var(--line)}
 .map-screen .lexoland-atlas .world-atlas{flex:1;height:auto;min-height:0;border:0;border-top:3px solid var(--line);border-bottom:3px solid var(--line);border-radius:0}
 .map-screen .map-info{flex:none;padding:10px 14px 0}
 .map-screen .enter-map{width:auto;margin:8px 14px 10px}
+
+/* Abertura rápida da fase (primeira vez): cenário, nome e tempo, depois o cartão */
+.scene-intro{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#fff;text-shadow:0 2px 12px rgba(20,20,60,.65);background:linear-gradient(180deg,rgba(20,20,60,.05),rgba(20,20,60,.35));animation:scene-in .35s ease-out both;cursor:pointer}
+.scene-intro h2{margin:0;font-size:clamp(28px,8vw,44px);animation:scene-rise .6s .15s ease-out both}
+.scene-intro small{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.9;animation:scene-rise .5s ease-out both}
+.scene-intro span{font-size:14px;opacity:.9;animation:scene-rise .6s .3s ease-out both}
+.scene-intro.leaving{animation:scene-out .3s ease-in forwards}
+.phase-scene-card.scene-wait{opacity:0;animation:scene-card .35s 1.25s ease-out forwards}
+@keyframes scene-in{from{opacity:0}to{opacity:1}}
+@keyframes scene-out{to{opacity:0}}
+@keyframes scene-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes scene-card{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.scene-intro,.scene-intro *,.phase-scene-card.scene-wait{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* Início da fase: arte em cima, nome no topo, cartão embaixo */
+.phase-scene{position:relative}
+.phase-scene:has(.stage-name){min-height:calc(100dvh - 150px)}
+.phase-scene:has(.stage-name) .phase-scene-card{margin-top:auto}
+.scene-title{position:absolute;top:6px;left:0;right:0;display:none;flex-direction:column;align-items:center;gap:2px;color:#fff;text-shadow:0 2px 10px rgba(20,20,60,.7);pointer-events:none}
+.phase-scene:has(.stage-name) .scene-title{display:flex}
+.scene-title small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.scene-title strong{font-size:clamp(22px,6.5vw,32px);line-height:1.1;text-align:center}
+.scene-title.scene-wait-title{opacity:0;animation:scene-in .45s 1.15s ease-out forwards}
+.phase-scene-card.scene-wait{animation-name:scene-card-up}
+@keyframes scene-card-up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.scene-title.scene-wait-title{animation-duration:.01s!important;animation-delay:0s!important}}
