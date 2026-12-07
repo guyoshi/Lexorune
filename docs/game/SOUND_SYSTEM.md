@@ -8,3 +8,6 @@ Creator-selected files, organised in public/audio/sfx, music and ambience. Origi
 - playSfxOnce / playSfxSequence use event IDs; never block learning if audio fails. No application of old synthetic tones. UI celebration animation reduced-motion compatible. Actual journey completion redesign and map check animation improvements remain separate tasks.
 ## Verification
 Unit tests for paths/provenance, selection, preference, server-backed feedback and crossfade code. Browser/device listening, actual volume balance, autoplay, loops, accessibility and final commercial licence check still required. No claim of live deployment without verification.
+
+
+07/12/2026 — Configuração ampliada: música/ambiente e efeitos independentes; sliders 0–100%, padrão música 16%/mar ~5,5%, efeitos 30% (eventos de UI mais suaves); novos volumes/música persistem no dispositivo e a preferência de efeitos existente permanece no perfil. Sons dailyGoal e welcome conectados ao pop-up e ao retorno guiado. Áudio pedagógico independente. Ainda requer teste auditivo humano e licença comercial.

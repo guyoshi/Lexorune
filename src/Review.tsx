@@ -1,3 +1,4 @@
+import {sameLocalDay} from "./lib/daily-journey";
 import {useEffect,useRef,useState} from "react";
 import type {Adventure} from "./lib/onboarding";
 import {useUi} from "./lib/i18n";
@@ -22,7 +23,7 @@ export function Review({adventure}:{adventure:Adventure}){
  function begin(minutes:LessonMinutes,only?:string){player.current.stop();setSession({minutes,only});}
  if(session)return <LessonReview adventure={adventure} minutes={session.minutes} only={session.only} quick={session.minutes===5&&!session.only} onDone={end} onExit={end}/>;
  if(!history)return <section><h2 id="heading">{l("Minha mochila","My bag")}</h2>{error?<><p role="alert">{l("Não foi possível carregar sua memória.","Could not load your memory.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Try again")}</button></>:<p role="status">{l("Carregando…","Loading…")}</p>}</section>;
- const now=new Date(),memory=lessonMemory(history.events,now,history.seeds),due=planLessonReview(history.known,history.events,now,adventure.daily_minutes,history.seeds,oralAvailable());
+ const now=new Date(),memory=lessonMemory(history.events,now,history.seeds),due=planLessonReview(history.known,history.events,now,adventure.daily_minutes,history.seeds,oralAvailable(),undefined,{dueOnly:true,exclude:new Set(history.reviewAttempts.filter(e=>sameLocalDay(e.created_at,now)).map(lessonKey))});
  const modalities:LessonModality[]=["writing","recognition","listening","speaking"];
  const labels={writing:l("Escrita","Writing"),recognition:l("Reconhecimento","Recognition"),listening:l("Escuta","Listening"),speaking:l("Recuperação oral (não pronúncia)","Spoken recall (not pronunciation)")};
  const known=history.known.map(id=>reviewCatalogue.get(id)).filter((c):c is NonNullable<typeof c>=>!!c);
