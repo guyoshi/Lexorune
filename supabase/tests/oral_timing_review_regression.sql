@@ -11,10 +11,19 @@ begin
  begin
  insert into public.lesson_review_attempts(id,adventure_id,target_locale,route_version,item_id,modality,result,elapsed_ms) values(gen_random_uuid(),ad,'en-GB','0.1.0','hello','speaking','correct',999999);
  raise exception 'invalid elapsed time accepted';exception when check_violation then null;end;
+ insert into public.lesson_review_attempts(id,adventure_id,target_locale,route_version,item_id,modality,result,elapsed_ms,daily_review_day,timing_policy) values(gen_random_uuid(),ad,'en-GB','0.1.0','hello','writing','correct',12000,current_date,'active-v2');
+ begin
+ insert into public.lesson_review_attempts(id,adventure_id,target_locale,route_version,item_id,modality,result,elapsed_ms,daily_review_day,timing_policy) values(gen_random_uuid(),ad,'en-GB','0.1.0','hello','writing','incorrect',12000,current_date,'active-v2');
+ raise exception 'duplicate daily review accepted';exception when unique_violation then null;end;
+ insert into public.lesson_review_attempts(id,adventure_id,target_locale,route_version,item_id,modality,result,elapsed_ms,timing_policy) values(gen_random_uuid(),ad,'en-GB','0.1.0','hello','writing','correct',12000,'active-v2');
+ if (select count(*) from public.lesson_review_attempts where adventure_id=ad and timing_policy='active-v2')<>2 then raise exception 'timing or manual repeat failed';end if;
+ begin
+ insert into public.lesson_review_attempts(id,adventure_id,target_locale,route_version,item_id,modality,result,daily_review_day) values(gen_random_uuid(),ad,'en-GB','0.1.0','hello','recognition','correct',current_date+10);
+ raise exception 'invalid daily scope accepted';exception when check_violation then null;end;
  if exists(select 1 from public.locale_phase_approvals where adventure_id=ad) then raise exception 'oral review unlocked phase';end if;
  perform set_config('request.jwt.claim.sub','b6000000-0000-4000-8000-000000000002',true);
  if exists(select 1 from public.lesson_review_attempts where id=rid) then raise exception 'foreign evidence exposed';end if;
 end $$;
 reset role;
-select 'Oral recall, elapsed time bounds, no unlock and owner isolation passed' as verification;
+select 'Oral recall, active timing, daily deduplication, manual repeat, no unlock and owner isolation passed' as verification;
 rollback;
