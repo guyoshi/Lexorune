@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import {grammarMemory} from "../src/lib/grammar-memory.ts";
+const now=new Date("2026-12-07T12:00:00Z");
+const e=(id,item,day,result,grammar_error)=>({id,item_id:item,modality:"writing",created_at:"2026-12-"+day+"T08:00:00Z",result,grammar_error});
+test("only explicit grammatical observations form cross-item recurrence",()=>{const a=e("1","need-water","01","incorrect","conjugation"),b=e("2","have-map","02","incorrect","conjugation"),c=e("3","map","03","incorrect",null);const g=grammarMemory([a,a,b,c],now);assert.equal(g.length,1);assert.equal(g[0].occurrences,2);assert.equal(g[0].recurring,true);assert.deepEqual(g[0].items,["need-water","have-map"]);});
+test("spaced clean recalls resolve only that item",()=>{const a=e("1","need-water","01","incorrect","conjugation"),b=e("2","have-map","01","incorrect","conjugation"),c=e("3","need-water","02","correct",null),d=e("4","need-water","03","correct",null);const g=grammarMemory([a,b,c,d],now);assert.deepEqual(g[0].items,["have-map"]);});

@@ -1,4 +1,5 @@
 import {createEmptyCard,fsrs,Rating} from "ts-fsrs";
+import {grammarMemory} from "./grammar-memory.ts";
 import type {Card} from "ts-fsrs";
 export const items=["hello","morning","goodbye"] as const;
 export type Item=typeof items[number];
@@ -47,7 +48,8 @@ export function alternativesReady(rows:ReviewRow[],item:Item){return rows.some(r
 export type LessonMinutes=5|15|30;
 export type LessonModality="writing"|"recognition"|"listening"|"speaking";
 export type LessonReviewKey={item_id:string;modality:LessonModality};
-export type LessonEvent=LessonReviewKey&{id:string;result:"correct"|"incorrect";created_at:string;elapsed_ms?:number|null;error_kind?:"spelling"|"unclassified"};
+export type GrammarError="conjugation"|"article"|"pronoun"|"word_order";
+export type LessonEvent=LessonReviewKey&{id:string;result:"correct"|"incorrect";created_at:string;elapsed_ms?:number|null;error_kind?:"spelling"|"unclassified";grammar_error?:GrammarError|null};
 export type LessonMemory=ReturnType<typeof schedule>&{errors:number};
 export const lessonKey=(x:LessonReviewKey)=>x.item_id+":"+x.modality;
 export const lessonBudget=(minutes:LessonMinutes)=>minutes===5?{seconds:60,cap:3}:minutes===15?{seconds:240,cap:8}:{seconds:480,cap:12};
@@ -85,14 +87,15 @@ export function mistakeEpisodes(events:readonly LessonEvent[],now:Date,seeds:rea
  return map;
 }
 export function planLessonReview(known:readonly string[],events:readonly LessonEvent[],now:Date,minutes:LessonMinutes,seeds:readonly LegacySeed[]=[],oral=false,only?:string,options?:{quick?:boolean;dueOnly?:boolean;exclude?:ReadonlySet<string>}):LessonReviewKey[]{
- const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=options?.quick?{seconds:300,cap:12}:lessonBudget(minutes),cost=calibratedReviewCost(events),episodes=mistakeEpisodes(events,now,seeds);
+ const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=options?.quick?{seconds:300,cap:12}:lessonBudget(minutes),cost=calibratedReviewCost(events),episodes=mistakeEpisodes(events,now,seeds),grammar=grammarMemory(events,now);
  const modalities:LessonModality[]=ids.length>1?["writing","recognition","listening"]:["writing"];if(oral)modalities.push("speaking");
  const all:LessonReviewKey[]=ids.filter(id=>!only||id===only).flatMap(item_id=>modalities.map(modality=>({item_id,modality}))).filter(x=>!options?.exclude?.has(lessonKey(x)));
  let due=all.filter(x=>!!only||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
  const priority=(x:LessonReviewKey)=>{const r=m.get(lessonKey(x));return !r?0:r.last_result==="incorrect"?3:1;};
  const modalityOrder:LessonModality[]=["writing","speaking","listening","recognition"];
  const activeErrors=(x:LessonReviewKey)=>{const e=episodes.get(lessonKey(x));return e?.active?e.occurrences:0;};
- const ranked=(a:LessonReviewKey,b:LessonReviewKey)=>priority(b)-priority(a)||activeErrors(b)-activeErrors(a)||(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)||modalityOrder.indexOf(a.modality)-modalityOrder.indexOf(b.modality)||lessonKey(a).localeCompare(lessonKey(b));
+ const grammarPriority=(x:LessonReviewKey)=>x.modality==="writing"?grammar.filter(g=>g.recurring&&g.items.includes(x.item_id)).length:0;
+ const ranked=(a:LessonReviewKey,b:LessonReviewKey)=>priority(b)-priority(a)||grammarPriority(b)-grammarPriority(a)||activeErrors(b)-activeErrors(a)||(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)||modalityOrder.indexOf(a.modality)-modalityOrder.indexOf(b.modality)||lessonKey(a).localeCompare(lessonKey(b));
  due.sort(ranked);
  // If no card is due, one early warm-up is enough. Never force clearing a backlog.
  if(!due.length&&options?.quick){due=all;due.sort(ranked);}
