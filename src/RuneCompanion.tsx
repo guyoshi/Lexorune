@@ -1,7 +1,7 @@
 import type {ReactNode,SyntheticEvent} from "react";
 import {Typed} from "./Typed";
 // Lexo, mascote oficial (raposa de olhos azul e verde), é a voz de ensino estável. Arte: public/mascot.
-// A cabeça fica dentro do balão. `face` escolhe a expressão (public/mascot/lexo-head-<face>.webp, 192 px, gerada de assets/mascot/lexo/portrait-<face>.png);
+// A cabeça fica ao lado do balão, com a ponta orientada para ela. `face` escolhe a expressão (public/mascot/lexo-head-<face>.webp, 192 px, gerada de assets/mascot/lexo/portrait-<face>.png);
 // sem `face`, o humor define: guide→happy, encourage→excited, correct→thinking. Sem o arquivo, usa a cabeça padrão.
 const fallback="/mascot/lexo-head-128.webp";
 function onFace(e:SyntheticEvent<HTMLImageElement>){const img=e.currentTarget;if(img.dataset.fb)return;img.dataset.fb="1";img.removeAttribute("srcset");img.src=fallback;}

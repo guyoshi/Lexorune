@@ -1,3 +1,4 @@
+import {readExtraVisits,extraStages,extraItems} from "./lib/expression-extras";
 import {RuneCompanion} from "./RuneCompanion";
 import {BlockPractice} from "./BlockPractice";
 import {grammarMemory,grammarLabel} from "./lib/grammar-memory";
@@ -29,7 +30,7 @@ export function Review({adventure}:{adventure:Adventure}){
  function begin(minutes:LessonMinutes,only?:string){setDetailOpen(false);player.current.stop();setSession({minutes,only});}
  if(blocks)return <div className="bag-session"><BlockPractice adventure={adventure} onExit={()=>{setBlocks(false);setRetry(x=>x+1);}}/></div>;
  if(session)return <div className="bag-session"><LessonReview adventure={adventure} minutes={session.minutes} only={session.only} quick={session.minutes===5&&!session.only} onDone={end} onExit={end}/></div>;
- if(!history)return <section><h2 id="heading">{l("Minha mochila","My bag")}</h2>{error?<><p role="alert">{l("Não foi possível carregar sua memória.","Could not load your memory.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Try again")}</button></>:<p role="status">{l("Carregando…","Loading…")}</p>}</section>;
+ if(!history)return <section><h2 id="heading">{l("Minha mochila","My bag")}</h2>{readExtraVisits(adventure).length>0&&<details className="extra-library"><summary><RuneIcon name="sparkles"/> {l("Descobertas visitadas","Visited discoveries")} · {readExtraVisits(adventure).length}</summary><p className="hint">{l("Visitas neste aparelho, não avaliação de domínio.","Visits on this device, not mastery assessment.")}</p>{extraStages.filter(s=>readExtraVisits(adventure).includes(s.id)).map(s=><div key={s.id}><strong>{s.title[locale==="en-GB"?1:0]}</strong>{extraItems(s,adventure.target_locale).map(e=><p key={e.phrase}><strong lang={adventure.target_locale}>{e.phrase}</strong> · {e.meaning[locale==="en-GB"?1:0]}</p>)}</div>)}</details>}{error?<><p role="alert">{l("Não foi possível carregar sua memória.","Could not load your memory.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Try again")}</button></>:<p role="status">{l("Carregando…","Loading…")}</p>}</section>;
  const now=new Date(),memory=lessonMemory(history.events,now,history.seeds),due=planLessonReview(history.known,history.events,now,adventure.daily_minutes,history.seeds,oralAvailable(),undefined,{dueOnly:true,exclude:new Set(history.reviewAttempts.filter(e=>sameLocalDay(e.created_at,now)).map(lessonKey))});
  const modalities:LessonModality[]=["writing","recognition","listening","speaking"];
  const labels={writing:l("Escrita","Writing"),recognition:l("Reconhecimento","Recognition"),listening:l("Escuta","Listening"),speaking:l("Recuperação oral (não pronúncia)","Spoken recall (not pronunciation)")};
