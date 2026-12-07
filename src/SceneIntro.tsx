@@ -24,5 +24,5 @@ export function SceneIntro({phaseId,onDone}:{phaseId:string;onDone:()=>void}){
 export function SceneStage({phaseId,children}:{phaseId:string;children:ReactNode}){
  const {locale}=useUi();const en=locale==="en-GB";
  const [intro,setIntro]=useState(()=>!sceneSeen(phaseId));
- return <>{intro&&<SceneIntro key={phaseId} phaseId={phaseId} onDone={()=>setIntro(false)}/>}<div className={"scene-title"+(intro?" scene-wait-title":"")} aria-hidden="true"><small>{en?"World":"Mundo"} {worldNumber(phaseId)}</small><strong>{sceneName(phaseId,en)}</strong></div><div className={"phase-scene-card"+(intro?" scene-wait":"")}>{children}</div></>;
+ return <>{intro&&<SceneIntro key={phaseId} phaseId={phaseId} onDone={()=>setIntro(false)}/>}<div className={"scene-title"+(intro?" scene-wait-title":"")} aria-hidden="true"><small>{en?"World":"Mundo"} {worldNumber(phaseId)}</small><strong>{sceneName(phaseId,en)}</strong></div><div className="desktop-only scene-lexo" aria-hidden="true"><img src="/mascot/lexo.webp" alt="" draggable={false} decoding="async"/></div><div className={"phase-scene-card"+(intro?" scene-wait":"")}>{children}</div></>;
 }

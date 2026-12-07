@@ -21,10 +21,10 @@ import {earlyPhases} from "./lib/early-island";
 import {RuneIcon} from "./RuneIcon";
 import {islandPhases as phaseRegistry} from "./lib/island-phases";
 export const islandPhases=phaseRegistry.map(p=>p.title);
-type NavProps={current:"home"|"map"|"bag"|"settings";onHome:()=>void;onMap:()=>void;onBag:()=>void;onSettings:()=>void};
-export function Nav({current,onHome,onMap,onBag,onSettings}:NavProps){
+type NavProps={target?:Adventure["target_locale"];current:"home"|"map"|"bag"|"settings";onHome:()=>void;onMap:()=>void;onBag:()=>void;onSettings:()=>void};
+export function Nav({target,current,onHome,onMap,onBag,onSettings}:NavProps){
  const {t}=useUi();
- return <nav className="rune-nav" aria-label={t("Navegação da aventura")}>{([{id:"home",label:"Aventura",glyph:"home",fn:onHome},{id:"map",label:"Mapa",glyph:"map",fn:onMap},{id:"bag",label:"Mochila",glyph:"bag",fn:onBag},{id:"settings",label:"Configurações",glyph:"settings",fn:onSettings}]).map(n=><button key={n.id} className="nav-item" aria-label={t(n.label)} title={t(n.label)} aria-current={current===n.id?"page":undefined} disabled={current===n.id} onClick={n.fn}><RuneIcon name={n.glyph}/><span className="nav-caption">{t(n.label)}</span></button>)}</nav>;
+ return <nav className="rune-nav" aria-label={t("Navegação da aventura")}>{([{id:"home",label:"Aventura",glyph:"home",fn:onHome},{id:"map",label:"Mapa",glyph:"map",fn:onMap},{id:"bag",label:"Mochila",glyph:"bag",fn:onBag},{id:"settings",label:"Configurações",glyph:"settings",fn:onSettings}]).map(n=><button key={n.id} className="nav-item" aria-label={t(n.label)} title={t(n.label)} aria-current={current===n.id?"page":undefined} disabled={current===n.id} onClick={n.fn}><RuneIcon name={n.glyph}/><span className="nav-caption">{t(n.label)}</span></button>)}{target&&<div className="desktop-only desktop-nav-language"><TargetDisplay code={target}/></div>}</nav>;
 }
 type Shared={adventure:Adventure;progress:number|null;total:number;progressError:boolean;onContinue:()=>void;onBag:()=>void;onSettings:()=>void};
 function Progress({progress,total,progressError}:{progress:number|null;total:number;progressError:boolean}){
@@ -43,7 +43,7 @@ export function AdventureHome({profile,adventure,progress,total,progressError,on
  const welcome=!!data&&returningAfterAbsence(data.lastActivity)&&!daily.welcomeSeen;
  useEffect(()=>{if(welcome)playSfxOnce("welcome",dailyKey(adventure));},[welcome,adventure.id,adventure.target_locale]);
  function acknowledge(){changeDaily(adventure,s=>({...s,welcomeSeen:true}));}
- const seconds=activeDailySeconds(daily);
+ const seconds=activeDailySeconds(daily),next=data?.route.find(p=>p.state==="available");
  return <div className="adventure-dashboard"><div className="dashboard-body">
  <div className="welcome-line"><div><h2 id="heading">{l("Minha aventura","My adventure")}</h2></div><div className="language-chip"><TargetDisplay code={adventure.target_locale}/></div></div>
  <div className="home-grid"><section className="world-card"><div className="world-visual"><IslandArt variant={adventure.target_locale}/><span className="world-tag">Pre-A1</span></div><div className="world-info"><h3>{t("Arquipélago das Primeiras Palavras")}</h3>
@@ -55,7 +55,7 @@ export function AdventureHome({profile,adventure,progress,total,progressError,on
  {data&&<button className="text-button" onClick={onQuick}><RuneIcon name="bolt"/> 5 min</button>}
  {due.size>0&&<small className="hint"><RuneIcon name="reviewagain"/> {l("Revisão de 24h disponível no mapa","24-hour review available on the map")}</small>}
  {progress!==null&&progress>0&&<details><summary>{l("Mais opções","More options")}</summary><Progress progress={progress} total={total} progressError={progressError}/><button className="text-button" onClick={onLegacy}>{t("Retomar prática anterior")}</button></details>}
- </div></section><div className="dashboard-aside"><section><LexoGreeting profile={profile} adventure={adventure} data={data}/></section></div></div></div><Nav current="home" onHome={()=>{}} onMap={onMap} onBag={onBag} onSettings={onSettings}/></div>;
+ </div></section><div className="dashboard-aside"><section className="home-lexo"><img className="desktop-only home-lexo-body" src="/mascot/lexo.webp" alt="" aria-hidden="true" decoding="async" draggable={false}/><LexoGreeting profile={profile} adventure={adventure} data={data}/></section><section className="desktop-only desktop-daily-card"><h3><RuneIcon name="clock"/> {l("Meta de hoje","Today's goal")}</h3><strong className="desktop-goal-number">{Math.floor(seconds/60)} / {adventure.daily_minutes} min</strong><progress value={Math.min(seconds,adventure.daily_minutes*60)} max={adventure.daily_minutes*60} aria-label={l("Tempo ativo de estudo hoje","Active study time today")}/><small>{daily.quickDone?l("Missão rápida concluída","Quick mission completed"):l("Estude no seu ritmo.","Study at your own pace.")}</small></section>{next&&<section className="desktop-only desktop-destination"><small>{l("Próximo destino","Next destination")}</small><h3><RuneIcon name="pin"/> {phasePlace(next.id,locale)??next.id}</h3><button className="secondary icon-action" onClick={onContinue}><RuneIcon name="map"/> {l("Explorar mapa","Explore map")}</button></section>}</div></div></div><Nav target={adventure.target_locale} current="home" onHome={()=>{}} onMap={onMap} onBag={onBag} onSettings={onSettings}/></div>;
 }
 export function AdventureMap({adventure,progress,total,progressError,onContinue,onPrepare,onStudy,onHome,onBag,onSettings,initialFocus,advanceFrom,onFocus,startScope,onScopeStarted,onReview,onQuick}:Shared&{onHome:()=>void;onPrepare:()=>void;onStudy:(id:string)=>void;initialFocus?:string;advanceFrom?:string;onFocus?:(id:string)=>void;startScope?:"local"|"world";onScopeStarted?:()=>void;onReview:(extra?:boolean)=>void;onQuick:()=>void}){
  const {t,locale}=useUi();
@@ -98,7 +98,7 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  const world=firstJourney.find(w=>w.id===selectedWorld)??firstJourney[0];
  const phaseLabel=current?.state==="approved"?"Aplicação escrita aprovada":current?.state==="available"?"Disponível":current?.state==="locked"?"Bloqueada":"Em preparação";
 
- return <div className="map-screen"><Nav current="map" onHome={onHome} onMap={()=>{}} onBag={onBag} onSettings={onSettings}/><div className="dashboard-body">
+ return <div className="map-screen"><Nav target={adventure.target_locale} current="map" onHome={onHome} onMap={()=>{}} onBag={onBag} onSettings={onSettings}/><div className="dashboard-body">
  <div className="map-heading"><div><span className="eyebrow">{scope==="local"?t("Prólogo")+" · A0":t("Jornada da Independência")+" · A0–B2"}</span><h2 id="heading">{scope==="local"?t("Arquipélago das Primeiras Palavras"):"Lexoland"}</h2></div><TargetDisplay code={adventure.target_locale}/></div>
  {scope==="world"?<>
  <WorldAtlas selected={selectedWorld} onSelect={setSelectedWorld} info={<><span className="eyebrow">{world.chapter.toUpperCase()} · {t(world.id==="island"?"Mundo atual":"Em preparação")}</span><h3>{t(world.title)}</h3></>}/>
