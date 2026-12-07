@@ -1,3 +1,4 @@
+import {playFeedback,playSfxOnce} from "./lib/sfx";
 import {useEffect,useRef,useState} from "react";
 import {useConfirmExit} from "./ConfirmExit";
 import type {Adventure} from "./lib/onboarding";
@@ -14,6 +15,7 @@ import {loadLessonHistory,reviewCatalogue as catalogue,reviewVersion as version}
 import {createOralCapture,oralAvailable,spokenMatch} from "./lib/oral-review";
 export function LessonReview({adventure,minutes,onDone,onExit,only}:{adventure:Adventure;minutes:LessonMinutes;onDone:()=>void;onExit:()=>void;only?:string}){
  const exit=useConfirmExit(onExit);
+ const reviewSoundKey=useRef(crypto.randomUUID()),gradedCount=useRef(0);
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
  const [known,setKnown]=useState<string[]>([]),[queue,setQueue]=useState<LessonReviewKey[]|null>(null),[index,setIndex]=useState(0),[answer,setAnswer]=useState(""),[result,setResult]=useState<"correct"|"incorrect"|null>(null),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle"),[error,setError]=useState(false),[retry,setRetry]=useState(0),[busy,setBusy]=useState(false);
  const player=useRef(createCourseAudioPlayer()),deadline=useRef(0),lock=useRef(false),attempt=useRef<{id:string;result:"correct"|"incorrect";elapsed_ms:number|null}|null>(null);
@@ -26,7 +28,7 @@ export function LessonReview({adventure,minutes,onDone,onExit,only}:{adventure:A
  }catch{if(alive)setError(true);}})();return()=>{alive=false;player.current.stop();};},[adventure.id,variant,minutes,retry,only]);
  const current=queue?.[index],chunk=current?catalogue.get(current.item_id):undefined;
  const options=current&&chunk?stableChoices([chunk,...stableChoices(known.filter(id=>id!==chunk.id).map(id=>catalogue.get(id)).filter((c):c is CoreChunk=>!!c),chunk.id+":"+index).slice(0,3)],chunk.id+":"+current.modality+":"+index):[];
- function advance(){player.current.stop();oral.current.stop();setMic("idle");started.current=Date.now();interrupted.current=false;setAudio("idle");setAnswer("");setResult(null);setError(false);attempt.current=null;if(!queue||index+1>=queue.length||Date.now()>=deadline.current)onDone();else setIndex(i=>i+1);}
+ function advance(){player.current.stop();oral.current.stop();setMic("idle");started.current=Date.now();interrupted.current=false;setAudio("idle");setAnswer("");setResult(null);setError(false);attempt.current=null;if(!queue||index+1>=queue.length||Date.now()>=deadline.current){if(gradedCount.current>0)playSfxOnce("reviewComplete",reviewSoundKey.current);onDone();}else setIndex(i=>i+1);}
  async function verify(unknown=false,spoken=false){if(!supabase||!current||!chunk||lock.current||result)return;lock.current=true;setBusy(true);setError(false);player.current.stop();
  const adjusted={...chunk,aliasesEn:[...chunk.aliasesEn,target(chunk,variant)],aliasesEs:[...chunk.aliasesEs,target(chunk,variant)]};
  const graded=unknown?"incorrect":spoken?"correct":current.modality==="writing"?gradeActivity({id:chunk.id,kind:"recall",chunk:adjusted,options:[]},variant,answer)==="correct"?"correct":"incorrect":answer===chunk.id?"correct":"incorrect";
@@ -34,7 +36,7 @@ export function LessonReview({adventure,minutes,onDone,onExit,only}:{adventure:A
  try{const payload={id:record.id,adventure_id:adventure.id,target_locale:variant,route_version:version,item_id:chunk.id,modality:current.modality,result:record.result,elapsed_ms:record.elapsed_ms};
  let r=await supabase.from("lesson_review_attempts").insert(payload).select("id,result").single();
  if(r.error)r=await supabase.from("lesson_review_attempts").select("id,result").eq("id",record.id).single();
- if(r.error||!r.data||r.data.id!==record.id||r.data.result!==record.result)throw Error();setResult(record.result);
+ if(r.error||!r.data||r.data.id!==record.id||r.data.result!==record.result)throw Error();gradedCount.current++;playFeedback(record.result,record.id);setResult(record.result);
  }catch{setError(true);}finally{lock.current=false;setBusy(false);}}
  if(!queue)return <div className="practice"><h2 id="heading">{l("Relembrar","Remember")}</h2>{error?<><p role="alert">{l("Não conseguimos carregar a revisão.","Could not load your review.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Try again")}</button></>:<p role="status">{l("Preparando sua revisão…","Preparing your review…")}</p>}<button className="secondary" onClick={onExit}>{l("Voltar","Back")}</button></div>;
  if(!current||!chunk)return <div className="practice"><h2 id="heading">{l("Relembrar","Remember")}</h2><RuneCompanion><p>{l("Ainda não há expressões para revisar. Vamos aprender!","No expressions to review yet. Let’s learn!")}</p></RuneCompanion><button onClick={onDone}>{l("Continuar","Continue")}</button></div>;

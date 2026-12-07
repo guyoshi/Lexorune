@@ -317,3 +317,6 @@ progress{height:14px;border:2px solid var(--line)}
 @media(prefers-reduced-motion:reduce){.scene-title.scene-wait-title{animation-duration:.01s!important;animation-delay:0s!important}}
 /* Barra superior sem retângulo azul: só o degradê da página aparece atrás do logo */
 .signed-in .brand{background:transparent}
+
+/* Short non-blocking celebration, only on the first server-confirmed stage approval. */
+.stage-sound-celebration{position:relative;isolation:isolate}.stage-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}.stage-confetti i{position:absolute;top:-12px;width:7px;height:12px;border-radius:2px;animation:stage-confetti-fall 1.65s ease-in both;opacity:0}@keyframes stage-confetti-fall{0%{opacity:0;transform:translateY(-12px) rotate(0)}12%{opacity:1}90%{opacity:.9}100%{opacity:0;transform:translateY(min(65vh,480px)) rotate(330deg)}}@media(prefers-reduced-motion:reduce){.stage-confetti{display:none}}

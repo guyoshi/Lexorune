@@ -1,3 +1,4 @@
+import {playSfxOnce} from "./lib/sfx";
 import {useEffect,useRef,useState} from "react";
 import type {Adventure,Profile} from "./lib/onboarding";
 import {useUi} from "./lib/i18n";
@@ -21,6 +22,6 @@ export function TeachingPack({adventure,preferredAi,onExit,onEnter}:{adventure:A
  {!saved&&!req&&<button disabled={busy||!options.length} onClick={start}>{l("Preparar missão","Prepare mission")}</button>}
  {req&&!saved&&<><AiHandoff lexo={l("Copie a missão, cole na sua IA e traga o resultado de volta. Ela escolhe as situações da sua Ilha.","Copy the mission, paste it into your AI and bring the result back. It picks the situations for your Island.")} prompt={packPrompt(req,options,adventure.goal,locale,adventure.self_reported_level)} preferredAi={preferredAi} raw={raw} onRaw={v=>{setRaw(v);setPreview(null);}} maxBytes={20000} busy={busy} actionLabel={l("Ver prévia","Preview")} onAction={inspect} onError={setError}/><button className="text-button" disabled={busy} onClick={start}>{t("Preparar nova missão")}</button></>}
  {preview&&<><details open={!saved}><summary>{l("Conteúdo selecionado","Selected content")} ({options.length})</summary>{options.map(o=><div key={o.id} className="notice"><strong>{t(islandPhases.find(p=>p.id===o.id)?.title??o.id)}</strong><p>{contextLabel(preview[o.id].context,locale)} · <span lang={adventure.target_locale}>{preview[o.id].phrase}</span></p></div>)}</details>{!saved&&<button disabled={busy} onClick={save}>{l("Confirmar pack e abrir Ilha","Confirm pack and open Island")}</button>}</>}
- {saved&&<button onClick={onEnter}>{l("Entrar na Ilha","Enter the Island")}</button>}
+ {saved&&<button onClick={()=>{playSfxOnce("portal","world:"+adventure.id+":"+adventure.target_locale);onEnter();}}>{l("Entrar na Ilha","Enter the Island")}</button>}
  {error&&<><p role="alert" className="notice">{error}</p><button className="secondary" disabled={busy} onClick={()=>setRetry(x=>x+1)}>{t("Tentar novamente")}</button></>}{notice&&<p role="status">{notice}</p>}<button className="text-button" disabled={busy} onClick={onExit}>{t("Voltar à aventura")}</button></div>;
 }
