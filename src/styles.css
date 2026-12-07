@@ -335,3 +335,12 @@ progress{height:14px;border:2px solid var(--line)}
 .chunk-example{display:grid;gap:2px}.chunk-example mark{color:inherit;background:transparent;text-decoration:underline;text-decoration-color:#8e74c9;text-decoration-thickness:3px;text-underline-offset:3px;font-weight:750}.chunk-example small{opacity:.9}
 
 .pronunciation-practice audio{width:100%;max-width:100%;margin:8px 0}.pronunciation-practice button{margin-top:5px}
+
+/* Welcome Lexo: the official mascot, never a new or substitute character. */
+.auth-art>.auth-map{position:relative;isolation:isolate;padding:0;overflow:hidden;background:#a5dce2}
+.auth-map-lexo{display:none;position:absolute;right:4%;bottom:3%;width:clamp(96px,16vw,178px);height:78%;object-fit:contain;object-position:bottom right;filter:drop-shadow(0 5px 5px #253b3440);pointer-events:none;user-select:none}
+.auth-heading{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.auth-heading h2{margin:0;min-width:0;overflow-wrap:anywhere}
+.auth-heading-lexo{width:56px;height:56px;flex:0 0 56px;object-fit:contain}
+@media(min-width:850px){.auth-map-lexo{display:block}.auth-heading-lexo{display:none}}
+@media(max-width:350px){.auth-heading-lexo{width:44px;height:44px;flex-basis:44px}.auth-heading{gap:8px;margin-bottom:12px}}

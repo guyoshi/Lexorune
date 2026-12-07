@@ -48,3 +48,6 @@ Manter versões compatíveis com os temas claro e escuro, preservando o mesmo am
 
 
 07/12/2026 — Catálogo narrativo PT-BR/EN-GB das 12 fases do arquipélago integrado diretamente em main, conforme decisão explícita do criador (sem branches de trabalho/PRs novos; ver AGENTS.md). Nomes conferidos na arte vigente: fases 1–8 na ilha principal; 9–12 em quatro ilhas distintas. Preservados IDs, objetivos, acesso, coordenadas e todas as artes de fundo adicionadas posteriormente na main. Catálogo em docs/game/ISLAND_STAGE_NAMES.md. CI da base apresentava quatro falhas anteriores à alteração de nomes; não alterar testes pedagógicos fora do escopo. Conferir CI deste commit e publicação separadamente.
+
+
+07/12/2026 — Lexo no acesso inicial: reutilizar a arte oficial de corpo inteiro (`public/mascot/lexo.webp`) no canto inferior direito do mapa de boas-vindas em desktop; em telas menores que 850px, retrato feliz (`lexo-head-happy.webp`) junto ao título do formulário, sem duplicação visual, sem cobrir campos, sem animação ou nova fala. Preservar login, registro, recuperação, temas, mapa e fluxos existentes. Escolha de posicionamento responsivo delegada pelo criador; teste estrutural adicionado, revisão visual em navegador ainda necessária.
