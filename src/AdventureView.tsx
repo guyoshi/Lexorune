@@ -1,3 +1,4 @@
+import {setAudioScene,playSfx,playSfxOnce} from "./lib/sfx";
 import type {Adventure,Profile} from "./lib/onboarding";
 import {TargetDisplay} from "./TargetDisplay";
 import {useUi} from "./lib/i18n";
@@ -36,6 +37,7 @@ export function AdventureHome({profile,adventure,progress,total,progressError,on
 export function AdventureMap({adventure,progress,total,progressError,onContinue,onPrepare,onStudy,onHome,onBag,onSettings,initialFocus,advanceFrom,onFocus,startScope,onScopeStarted}:Shared&{onHome:()=>void;onPrepare:()=>void;onStudy:(id:string)=>void;initialFocus?:string;advanceFrom?:string;onFocus?:(id:string)=>void;startScope?:"local"|"world";onScopeStarted?:()=>void}){
  const {t,locale}=useUi();
  const [scope,setScope]=useState<"local"|"world">(startScope??"local");
+ const priorScope=useRef(scope);useEffect(()=>{setAudioScene(scope==="world"?"world":"archipelago");if(priorScope.current!==scope){priorScope.current=scope;playSfx("nav");}},[scope]);
  useEffect(()=>{onScopeStarted?.();},[]);
  const [selectedWorld,setSelectedWorld]=useState<string>("island");
  const [focus,setFocus]=useState<string>(initialFocus??""),[opening,setOpening]=useState(false),[travelling,setTravelling]=useState(false),[revealAfter,setRevealAfter]=useState(false);
@@ -57,9 +59,12 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  }
  useEffect(()=>{if(!remote||remote.failed||!advanceFrom)return;const next=nextChartFocus(remote.route,advanceFrom);if(!next)return;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const reveal=setTimeout(()=>setRevealAfter(true),reduced?0:220);
+  const before=chartBeforeApproval(remote.route,advanceFrom),previousVisible=new Set(revealedChart(before).map(p=>p.id));
+  const newlyOpen=remote.route.some(p=>isOpen(p)&&!before.some(b=>b.id===p.id&&isOpen(b))),newRegion=revealedChart(remote.route).some(p=>!previousVisible.has(p.id));
+  const reveal=setTimeout(()=>{setRevealAfter(true);if(newlyOpen)playSfxOnce("unlock",key+":"+advanceFrom);},reduced?0:220);
+  const discovery=setTimeout(()=>{if(newRegion)playSfxOnce("discovery",key+":"+advanceFrom);},reduced?120:480);
   const move=setTimeout(()=>choose(next.id),reduced?0:520);
-  return()=>{clearTimeout(reveal);clearTimeout(move);};
+  return()=>{clearTimeout(reveal);clearTimeout(discovery);clearTimeout(move);};
  },[remote,advanceFrom]);
  function enter(id:string){if(openTimer.current!==null||opening||travelling||!canStart||!remote?.pack||current?.id!==id)return;setOpening(true);onFocus?.(id);
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){onStudy(id);return;}

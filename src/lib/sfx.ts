@@ -1,70 +1,82 @@
-// Efeitos sonoros sintetizados com Web Audio: sem arquivos, sem custo, sem dependências.
-// Ligados à preferência "Sons e efeitos" (profile.sound_enabled). Sons curtos, suaves e sem punição.
-export type SfxName="tap"|"select"|"nav"|"correct"|"note"|"incorrect"|"complete";
-export type Tone={f:number;t:number;d:number;g?:number;type?:"sine"|"triangle"};
-export const SFX:Record<SfxName,readonly Tone[]>={
- tap:[{f:520,t:0,d:.05,g:.45}],
- nav:[{f:440,t:0,d:.04,g:.35}],
- select:[{f:660,t:0,d:.06,g:.6},{f:880,t:.05,d:.09,g:.6}],
- correct:[{f:523.25,t:0,d:.11},{f:659.25,t:.09,d:.11},{f:783.99,t:.18,d:.24}],
- note:[{f:587.33,t:0,d:.12,g:.8},{f:698.46,t:.1,d:.22,g:.8}],
- incorrect:[{f:330,t:0,d:.14,g:.7,type:"sine"},{f:261.63,t:.12,d:.28,g:.7,type:"sine"}],
- complete:[{f:523.25,t:0,d:.14},{f:659.25,t:.12,d:.14},{f:783.99,t:.24,d:.14},{f:1046.5,t:.36,d:.2},{f:783.99,t:.56,d:.5,g:.5},{f:1046.5,t:.56,d:.5,g:.5},{f:1318.5,t:.56,d:.5,g:.4}]
-};
-export function sfxDuration(name:SfxName){return Math.max(...SFX[name].map(x=>x.t+x.d));}
-const LEVEL=.16,MIN_GAP_MS=120;
-let enabled=true,ctx:AudioContext|null=null;
-const last:Partial<Record<SfxName,number>>={};
-export function setSfxEnabled(value:boolean){enabled=value;}
+// Creator-selected game audio. Course pronunciation is independent.
+const file=(name:string)=>"/audio/sfx/"+name+".mp3";
+export const SFX={
+ tap:file("ui-click"),nav:file("ui-transition"),select:file("ui-map-select"),back:file("ui-back"),
+ unlock:file("map-unlock"),discovery:file("map-discovery"),correct:file("answer-correct"),correctAlt:file("answer-correct-alt"),
+ note:file("answer-correct-alt"),incorrect:file("answer-incorrect"),complete:file("activity-complete"),
+ victory:file("stage-victory"),confetti:file("celebration-confetti"),applause:file("celebration-applause"),reward:file("skill-reward"),
+ reviewComplete:file("review-complete"),dailyGoal:file("daily-goal"),bossVictory:file("major-victory-welcome"),portal:file("world-portal"),
+ welcome:file("major-victory-welcome"),tip:file("tip-important"),bossLaugh:file("boss-laugh"),popup:file("popup-notification"),launch:file("app-opening")
+} as const;
+export type SfxName=keyof typeof SFX;
+export type AudioScene="silent"|"world"|"archipelago";
+export const sceneTracks={silent:null,world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055}} as const;
+export const CROSSFADE_SECONDS=1.2;
+const preferenceKey="lexorune:sound-enabled";
+function savedPreference(){try{return typeof localStorage==="undefined"||localStorage.getItem(preferenceKey)!=="0";}catch{return true;}}
+let enabled=savedPreference(),ctx:AudioContext|null=null,unlocked=false,launchAttempted=false,desired:AudioScene="silent",epoch=0,correctCount=0,scheduled=false;
+const cache=new Map<string,Promise<AudioBuffer>>(),played=new Set<string>(),last:Partial<Record<SfxName,number>>={};
+const shots=new Set<{source:AudioBufferSourceNode;gain:GainNode}>();
+const ducks=new Set<symbol>();
+type Track={scene:Exclude<AudioScene,"silent">;audio:HTMLAudioElement;source:MediaElementAudioSourceNode;gain:GainNode;timer:ReturnType<typeof setTimeout>|null};
+let current:Track|null=null,pending:Track|null=null;
+const retiring=new Set<Track>();
+const visible=()=>typeof document!=="undefined"&&!document.hidden;
+function audioContext(){if(typeof window==="undefined")return null;if(!ctx){const AC=window.AudioContext||(window as unknown as {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;if(!AC)return null;try{ctx=new AC();}catch{return null;}}return ctx;}
+function stopShots(){epoch++;for(const x of shots){try{x.source.stop();x.source.disconnect();x.gain.disconnect();}catch{}}shots.clear();}
+function dispose(t:Track){if(t.timer!==null)clearTimeout(t.timer);t.timer=null;t.audio.pause();t.audio.removeAttribute("src");t.audio.load();try{t.source.disconnect();t.gain.disconnect();}catch{}retiring.delete(t);}
+function stopTracks(){if(pending){const p=pending;pending=null;dispose(p);}if(current){dispose(current);current=null;}for(const t of [...retiring])dispose(t);}
+function target(t:Track){return ducks.size?0:sceneTracks[t.scene].volume;}
+function fade(t:Track,to:number,seconds=CROSSFADE_SECONDS){if(!ctx)return;const now=ctx.currentTime,p=t.gain.gain;p.cancelScheduledValues(now);p.setValueAtTime(p.value,now);p.linearRampToValueAtTime(to,now+seconds);}
+function retire(t:Track){retiring.add(t);fade(t,0);t.timer=setTimeout(()=>dispose(t),CROSSFADE_SECONDS*1000+80);}
+function reconcile(){
+ if(!enabled||!visible()){stopTracks();return;}
+ if(!unlocked||!ctx||ctx.state!=="running")return;
+ if(pending&&pending.scene!==desired){const p=pending;pending=null;dispose(p);}
+ if(desired==="silent"){if(current){const old=current;current=null;retire(old);}return;}
+ if(current?.scene===desired){return;}
+ if(pending?.scene===desired)return;
+ const c=ctx,scene=desired,spec=sceneTracks[scene];
+ try{const audio=new Audio(spec.url);audio.preload="none";audio.loop=true;const source=c.createMediaElementSource(audio),gain=c.createGain();gain.gain.value=0;source.connect(gain).connect(c.destination);const t:Track={scene,audio,source,gain,timer:null};pending=t;
+  void audio.play().then(()=>{if(pending!==t||!enabled||!visible()||desired!==scene){dispose(t);return;}pending=null;const previous=current;current=t;if(previous)retire(previous);fade(t,target(t));}).catch(()=>{if(pending===t)pending=null;dispose(t);});
+ }catch{/* Audio must never prevent study. */}
+}
+function reconcileSoon(){if(scheduled)return;scheduled=true;queueMicrotask(()=>{scheduled=false;reconcile();});}
+export function setAudioScene(scene:AudioScene){if(desired===scene)return;desired=scene;reconcileSoon();}
+export function setSfxEnabled(value:boolean){enabled=value;try{localStorage.setItem(preferenceKey,value?"1":"0");}catch{}if(!value){stopShots();stopTracks();}else reconcileSoon();}
 export function sfxEnabled(){return enabled;}
-function context(){
- if(typeof window==="undefined")return null;
- if(!ctx){const AC=window.AudioContext||(window as unknown as {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;if(!AC)return null;try{ctx=new AC();}catch{return null;}}
- if(ctx.state==="suspended")void ctx.resume().catch(()=>{});
- return ctx;
+export function beginSpeechDucking(){const key=Symbol();ducks.add(key);stopShots();if(current)fade(current,0,.08);if(pending)fade(pending,0,.08);for(const t of retiring)fade(t,0,.08);return()=>{ducks.delete(key);if(!ducks.size&&current&&enabled&&visible())fade(current,target(current),.25);};}
+function buffer(c:AudioContext,url:string){let p=cache.get(url);if(!p){p=fetch(url,{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("audio");return r.arrayBuffer();}).then(data=>c.decodeAudioData(data));cache.set(url,p);void p.catch(()=>{if(cache.get(url)===p)cache.delete(url);});}return p;}
+function volume(name:SfxName){return ["tap","nav","select","back"].includes(name) ? .22 : name==="bossLaugh" ? .28 : name==="launch" ? .25 : .35;}
+async function perform(name:SfxName,token:number):Promise<boolean>{
+ const c=ctx;if(!enabled||!unlocked||!visible()||!c||ducks.size||token!==epoch)return false;
+ try{if(c.state!=="running")await c.resume();const clip=await buffer(c,SFX[name]);if(!enabled||!visible()||ducks.size||token!==epoch||c.state!=="running")return false;
+  if(shots.size>=3){const old=shots.values().next().value;if(old){try{old.source.stop();}catch{}shots.delete(old);}}
+  const source=c.createBufferSource(),gain=c.createGain();source.buffer=clip;gain.gain.value=volume(name);source.connect(gain).connect(c.destination);const shot={source,gain};shots.add(shot);
+  return await new Promise<boolean>(resolve=>{source.onended=()=>{shots.delete(shot);try{source.disconnect();gain.disconnect();}catch{}resolve(token===epoch);};source.start();});
+ }catch{return false;}
 }
-export function playSfx(name:SfxName){
- if(!enabled)return false;
- const now=Date.now();if(now-(last[name]??0)<MIN_GAP_MS)return false;
- const c=context();if(!c)return false;
- last[name]=now;
- const start=c.currentTime+.01;
- for(const tone of SFX[name]){
-  const osc=c.createOscillator(),gain=c.createGain(),t0=start+tone.t,peak=LEVEL*(tone.g??1);
-  osc.type=tone.type??"triangle";osc.frequency.setValueAtTime(tone.f,t0);
-  gain.gain.setValueAtTime(.0001,t0);gain.gain.linearRampToValueAtTime(peak,t0+.008);gain.gain.exponentialRampToValueAtTime(.0001,t0+tone.d);
-  osc.connect(gain).connect(c.destination);osc.start(t0);osc.stop(t0+tone.d+.02);
- }
- return true;
+export function playSfx(name:SfxName){if(!enabled||!unlocked||!visible()||ducks.size||!ctx)return false;const now=Date.now();if(now-(last[name]??0)<100)return false;last[name]=now;void perform(name,epoch);return true;}
+function remember(key:string){if(played.has(key))return false;played.add(key);if(played.size>800){const first=played.values().next().value;if(first)played.delete(first);}return true;}
+export function playSfxOnce(name:SfxName,key:string){if(!enabled||!unlocked||!visible()||ducks.size||!remember(name+":"+key))return false;return playSfx(name);}
+export function playSfxSequence(names:readonly SfxName[],key:string){if(!enabled||!unlocked||!visible()||ducks.size||!remember("sequence:"+key))return false;const token=epoch;void(async()=>{for(const n of names){if(token!==epoch||!await perform(n,token))break;}})();return true;}
+export function playFeedback(result:"correct"|"incorrect"|"note",key:string){if(!enabled||!unlocked||!visible()||ducks.size||!remember("feedback:"+key))return false;return playSfx(result==="correct"?(correctCount++%2===0?"correct":"correctAlt"):result);}
+export function buttonSound(label:string,kind:"normal"|"map"|"back"|"tip"|"nav"|"none"="normal"):SfxName|null{
+ if(kind==="none")return null;if(kind==="map")return "select";if(kind==="back")return "back";if(kind==="tip")return "tip";if(kind==="nav")return "nav";
+ return /^(voltar|retornar|sair|cancelar|back\b|go back\b|leave\b|cancel\b|sign out\b)/i.test(label.trim())?"back":"tap";
 }
-function feedbackSound(el:Element):SfxName|null{
- if(el.matches(".adaptive-feedback.correct"))return "correct";
- if(el.matches(".adaptive-feedback.note"))return "note";
- if(el.matches(".adaptive-feedback.incorrect"))return "incorrect";
- if(el.matches(".rune-dialogue.rune-encourage")&&el.closest("[role=status]"))return "correct";
- if(el.matches(".rune-dialogue.rune-correct")&&el.closest("[role=status]"))return "incorrect";
- if(el.matches(".completion-art"))return "complete";
- return null;
-}
-const SELECTORS=".adaptive-feedback,.rune-dialogue,.completion-art";
 export function installSfx(){
  if(typeof document==="undefined")return()=>{};
- const onClick=(event:Event)=>{
-  const target=event.target instanceof Element?event.target.closest("button"):null;
-  if(!target||target.disabled){return;}
-  context();
-  if(target.closest(".rune-nav"))playSfx("nav");
-  else if(target.classList.contains("choice"))playSfx("select");
-  else playSfx("tap");
+ function unlock(){const c=audioContext();if(!c)return false;unlocked=true;if(enabled){void c.resume().then(reconcile).catch(()=>{});if(!launchAttempted){launchAttempted=true;playSfx("launch");return true;}}return false;}
+ const onClick=(e:Event)=>{if(!e.isTrusted)return;const opening=unlock();const target=e.target instanceof Element?e.target.closest("button"):null;if(!target||target.disabled||opening||!enabled)return;
+  const kind=target.dataset.sfx==="none"?"none":target.dataset.sfx==="tip"?"tip":target.matches(".archipelago-node,.atlas-node")?"map":target.matches(".corner-exit,.intro-skip")||target.dataset.sfx==="back"?"back":target.closest(".rune-nav")?"nav":"normal";
+  const name=buttonSound(target.getAttribute("aria-label")??target.textContent??"",kind);if(name)playSfx(name);
  };
- const observer=new MutationObserver(records=>{
-  for(const record of records)for(const node of Array.from(record.addedNodes)){
-   if(!(node instanceof Element))continue;
-   const found=[node,...Array.from(node.querySelectorAll(SELECTORS))];
-   for(const el of found){const name=feedbackSound(el);if(name){playSfx(name);return;}}
-  }
- });
- document.addEventListener("click",onClick,true);
+ const onKey=(e:KeyboardEvent)=>{if(e.isTrusted&&!e.repeat&&(e.key==="Enter"||e.key===" "))unlock();};
+ const onVisibility=()=>{if(document.hidden){stopShots();stopTracks();}else reconcileSoon();};
+ const selector='[role="alertdialog"],[data-sfx-popup="true"]',seen=new WeakSet<Element>();
+ const observer=new MutationObserver(records=>{for(const record of records)for(const node of Array.from(record.addedNodes)){if(!(node instanceof Element))continue;for(const el of [node,...Array.from(node.querySelectorAll(selector))])if(el.matches(selector)&&!seen.has(el)){seen.add(el);playSfx("popup");}}});
+ document.addEventListener("click",onClick,true);document.addEventListener("keydown",onKey,true);document.addEventListener("visibilitychange",onVisibility);
  observer.observe(document.body,{childList:true,subtree:true});
- return()=>{document.removeEventListener("click",onClick,true);observer.disconnect();};
+ return()=>{document.removeEventListener("click",onClick,true);document.removeEventListener("keydown",onKey,true);document.removeEventListener("visibilitychange",onVisibility);observer.disconnect();stopShots();stopTracks();};
 }

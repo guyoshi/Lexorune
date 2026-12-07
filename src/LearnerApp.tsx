@@ -1,3 +1,4 @@
+import {setSfxEnabled,setAudioScene,playSfx} from "./lib/sfx";
 import {useEffect,useRef,useState} from "react";
 import type {ReactNode,CSSProperties} from "react";
 import {supabase} from "./lib/supabase";
@@ -107,6 +108,10 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  setAdventures(a.data??[]);onLocaleApplied();
  }catch{if(!cancelled)setError(t("Não conseguimos abrir sua conta."));}finally{if(!cancelled)setLoading(false);}}void load();return()=>{cancelled=true;};},[userId,retry]);
  useEffect(()=>{if(profile){document.documentElement.dataset.theme=profile.theme;}return()=>{delete document.documentElement.dataset.theme;};},[profile?.theme]);
+ useEffect(()=>{if(profile)setSfxEnabled(profile.sound_enabled);},[profile?.sound_enabled]);
+ useEffect(()=>{if(view!=="map")setAudioScene(view==="intro"?"world":view==="study"||view==="practice"?"archipelago":"silent");},[view]);
+ useEffect(()=>()=>setAudioScene("silent"),[]);
+ const previousView=useRef(view);useEffect(()=>{if(previousView.current!==view){previousView.current=view;playSfx("nav");}},[view]);
  async function saveProfile(p:Profile){
   if(!supabase||p.user_id!==userId)throw Error();
   // INSERT or UPDATE explicitly: user_id is immutable on UPDATE.
@@ -127,7 +132,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  }
  function select(id:string){setSelected(id);saveDraft('lexorune:active:'+userId,{id});}
  async function leave(){clearDraft('lexorune:profile-draft:'+userId);clearDraft('lexorune:adventure-draft:'+userId+':new');clearDraft('lexorune:adventure-draft-v2:'+userId+':new');for(const a of adventures){clearDraft('lexorune:adventure-draft:'+userId+':'+a.id);clearDraft('lexorune:adventure-draft-v2:'+userId+':'+a.id);}clearDraft('lexorune:active:'+userId);await onLogout();}
- async function preference(change:Partial<Profile>){if(!profile||!supabase||saving)return;const patch=preferencePatch(change);if(!Object.keys(patch).length)return;setSaving(true);setNotice('');try{const result=await supabase.from('profiles').update(patch).eq('user_id',userId).select().single();if(result.error||!result.data)throw result.error??Error();const saved={...profile,...result.data,interface_locale:normaliseUi(result.data.interface_locale)} as Profile;setProfile(saved);setLocale(saved.interface_locale);}catch{setNotice(t("Não conseguimos salvar a configuração."));}finally{setSaving(false);}}
+ async function preference(change:Partial<Profile>){if(!profile||!supabase||saving)return;const patch=preferencePatch(change);if(!Object.keys(patch).length)return;if(patch.sound_enabled!==undefined)setSfxEnabled(patch.sound_enabled);setSaving(true);setNotice('');try{const result=await supabase.from('profiles').update(patch).eq('user_id',userId).select().single();if(result.error||!result.data)throw result.error??Error();const saved={...profile,...result.data,interface_locale:normaliseUi(result.data.interface_locale)} as Profile;setProfile(saved);setLocale(saved.interface_locale);}catch{if(patch.sound_enabled!==undefined)setSfxEnabled(profile.sound_enabled);setNotice(t("Não conseguimos salvar a configuração."));}finally{setSaving(false);}}
  async function changeInterface(v:UiLocale){if(!profile||saving||v===profile.interface_locale)return;await preference({interface_locale:v});}
  async function updatePassword(password:string):Promise<boolean>{if(!supabase||password.length<12||saving)return false;setSaving(true);setNotice('');try{const {error}=await supabase.auth.updateUser({password});if(error)throw error;setNotice(t("Senha atualizada."));return true;}catch{setNotice(t("Não foi possível alterar a senha. Pode ser necessário entrar novamente."));return false;}finally{setSaving(false);}}
  const page=(()=>{
