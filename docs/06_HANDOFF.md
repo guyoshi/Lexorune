@@ -158,3 +158,6 @@ Criador aprovou continente com mundo inicial em arquipélago externo (primeira i
 
 
 07/12/2026 — Interface GitHub compacta: guia iniciante recolhível Como conectar?, avisos de segurança em !, ajuda de conexão em ?, status real curto, passos de instalar/autorizar/testar conforme estado, ícones acessíveis de atualizar/desconectar/gerenciar, PT/EN. Preservado protocolo privado, sem migração ou custo. App de piloto e segredos ainda não configurados: conectores não oferecem essas ações administrativas; atalho de registro pré-preenchido e procedimento em docs/technical/GITHUB_SETUP.md. CI, teste autenticado e deploy pendentes.
+
+
+07/12/2026 — Corrigida provável causa do fundo invisível relatado na Vila da Gentileza: pseudo-elemento fixed com z-index negativo sem contexto isolado, atrás do fundo do body. Shell de aula isolado, backdrop sem interceptar toque, cover responsivo (pode recortar bordas), assets escuros próprios em dark/auto escuro, título com contraste por sombra. Os 12 IDs e os pares WebP existentes são preservados; courtesy reutiliza praça como aprovado. Teste estrutural e existência de assets adicionados; CI e confirmação visual em produção pendentes. Não alterar progressão.

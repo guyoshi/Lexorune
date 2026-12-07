@@ -194,9 +194,11 @@ progress{height:14px;border:2px solid var(--line)}
 
 /* Fase: fundo da própria fase em tela cheia, cartão central quase transparente (07-12-2026). */
 .phase-scene{position:relative;width:100%;display:flex;flex-direction:column;align-items:center}
-.phase-scene::before{content:"";position:fixed;inset:0;z-index:-1;background-color:var(--scene-light-base);background-image:var(--scene-light);background-size:100% auto;background-position:top center;background-repeat:no-repeat}
-:root[data-theme=dark] .phase-scene::before{background-image:linear-gradient(180deg,rgba(52,40,140,.55),rgba(24,22,90,.35) 60%,rgba(24,22,90,.15)),var(--scene-light);background-color:#2A2470}
-@media(prefers-color-scheme:dark){:root[data-theme=auto] .phase-scene::before{background-image:linear-gradient(180deg,rgba(52,40,140,.55),rgba(24,22,90,.35) 60%,rgba(24,22,90,.15)),var(--scene-light);background-color:#2A2470}}
+/* Keep the viewport backdrop above the body background and below all lesson content. */
+.signed-in:has(.phase-scene){isolation:isolate}
+.phase-scene::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--scene-light-base);background-image:var(--scene-light);background-size:cover;background-position:center top;background-repeat:no-repeat}
+:root[data-theme=dark] .phase-scene::before{background-image:var(--scene-dark);background-color:var(--scene-dark-base)}
+@media(prefers-color-scheme:dark){:root[data-theme=auto] .phase-scene::before{background-image:var(--scene-dark);background-color:var(--scene-dark-base)}}
 .phase-scene-card{width:100%;max-width:560px;margin-top:clamp(70px,22vw,220px);background:color-mix(in srgb,var(--surface) 90%,transparent);border:1px solid color-mix(in srgb,var(--border) 55%,transparent);border-radius:18px;padding:14px;box-shadow:none}
 .practice{position:relative}
 .corner-exit{position:absolute;top:-6px;right:-6px;width:36px;min-height:36px;height:36px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;background:transparent;color:var(--muted);border:1px solid transparent}
@@ -350,3 +352,7 @@ progress{height:14px;border:2px solid var(--line)}
 
 /* Compact integration setup with progressive help. */
 .integration-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.integration-heading h2,.integration-heading h3,.integration-heading p{margin:0}.integration-heading .tip-button{width:44px;height:44px;min-height:44px;margin:0}.integration-heading .tip-box{top:48px}.github-setup{display:grid;gap:8px;overflow:visible}.github-setup h3 .rune-icon{width:18px;height:18px}.integration-guide{font-size:.88rem}.integration-guide summary{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;color:var(--accent);font-weight:700}.integration-guide summary .rune-icon{width:20px;height:20px}.integration-guide ol{margin:4px 0 8px;padding:8px 8px 8px 26px;background:var(--surface);border-radius:10px}.integration-guide li+li{margin-top:8px}.integration-create{margin:0}.integration-input{display:flex;align-items:center;gap:8px;min-width:0}.integration-input input{min-width:0;flex:1;margin:0}.integration-icon{display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;margin:0;border:2px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink)}.integration-icon .rune-icon{width:21px;height:21px}.github-connection{border-top:1px solid var(--border);padding-top:8px;min-width:0}.integration-status{font-weight:700;display:flex;align-items:center;gap:5px}.integration-status.verified{color:var(--good)}.integration-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.integration-steps{display:grid;gap:6px}.integration-steps>*{margin:0}.integration-code{display:block;text-align:center;letter-spacing:.1em;font-size:1.35rem;overflow-wrap:anywhere}.integration-device{text-align:center}.github-connection small{display:block}.github-setup .hint{font-size:.82rem}
+
+/* Keep the world label readable over bright or dark scenery. */
+.scene-title small,.scene-intro small,.scene-intro span{color:inherit}
+.scene-title strong,.scene-title small{text-shadow:0 1px 3px #241b35,0 2px 8px #241b35}
