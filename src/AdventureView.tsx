@@ -8,6 +8,7 @@ import {useUi} from "./lib/i18n";
 import {phasePlace} from "./lib/phase-scenes";
 import {IslandArt} from "./WorldArt";
 import {RuneCompanion} from "./RuneCompanion";
+import {LexoGreeting} from "./LexoGreeting";
 import {useEffect,useRef,useState} from "react";
 import {ArchipelagoMap} from "./ArchipelagoMap";
 import {chartFocus,nextChartFocus,revealedChart,isOpen,chartBeforeApproval} from "./lib/archipelago";
@@ -48,7 +49,7 @@ export function AdventureHome({profile,adventure,progress,total,progressError,on
  {data&&<button className="text-button" onClick={onQuick}><RuneIcon name="bolt"/> 5 min</button>}
  {due.size>0&&<small className="hint"><RuneIcon name="reviewagain"/> {l("Revisão de 24h disponível no mapa","24-hour review available on the map")}</small>}
  {progress!==null&&progress>0&&<details><summary>{l("Mais opções","More options")}</summary><Progress progress={progress} total={total} progressError={progressError}/><button className="text-button" onClick={onLegacy}>{t("Retomar prática anterior")}</button></details>}
- </div></section><div className="dashboard-aside"><section><RuneCompanion><p>{l("Vamos explorar,","Let's explore,")} {profile.display_name}!</p></RuneCompanion></section></div></div></div><Nav current="home" onHome={()=>{}} onMap={onMap} onBag={onBag} onSettings={onSettings}/></div>;
+ </div></section><div className="dashboard-aside"><section><LexoGreeting profile={profile} adventure={adventure} data={data}/></section></div></div></div><Nav current="home" onHome={()=>{}} onMap={onMap} onBag={onBag} onSettings={onSettings}/></div>;
 }
 export function AdventureMap({adventure,progress,total,progressError,onContinue,onPrepare,onStudy,onHome,onBag,onSettings,initialFocus,advanceFrom,onFocus,startScope,onScopeStarted,onReview,onQuick}:Shared&{onHome:()=>void;onPrepare:()=>void;onStudy:(id:string)=>void;initialFocus?:string;advanceFrom?:string;onFocus?:(id:string)=>void;startScope?:"local"|"world";onScopeStarted?:()=>void;onReview:()=>void;onQuick:()=>void}){
  const {t,locale}=useUi();
