@@ -78,9 +78,9 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const before=chartBeforeApproval(remote.route,advanceFrom),previousVisible=new Set(revealedChart(before).map(p=>p.id));
   const newlyOpen=remote.route.some(p=>isOpen(p)&&!before.some(b=>b.id===p.id&&isOpen(b))),newRegion=revealedChart(remote.route).some(p=>!previousVisible.has(p.id));
-  const reveal=setTimeout(()=>{setRevealAfter(true);if(newlyOpen)playSfxOnce("unlock",key+":"+advanceFrom);},reduced?0:220);
-  const discovery=setTimeout(()=>{if(newRegion)playSfxOnce("discovery",key+":"+advanceFrom);},reduced?120:480);
-  const move=setTimeout(()=>choose(next.id),reduced?0:520);
+  const reveal=setTimeout(()=>{setRevealAfter(true);if(newlyOpen)playSfxOnce("unlock",key+":"+advanceFrom);},reduced?0:350);
+  const discovery=setTimeout(()=>{if(newRegion)playSfxOnce("discovery",key+":"+advanceFrom);},reduced?120:850);
+  const move=setTimeout(()=>choose(next.id),reduced?0:1150);
   return()=>{clearTimeout(reveal);clearTimeout(discovery);clearTimeout(move);};
  },[remote,advanceFrom]);
  function enter(id:string){if(openTimer.current!==null||opening||travelling||!canStart||!remote?.pack||current?.id!==id)return;setOpening(true);onFocus?.(id);
@@ -97,7 +97,7 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  <WorldAtlas selected={selectedWorld} onSelect={setSelectedWorld} info={<><span className="eyebrow">{world.chapter.toUpperCase()} · {t(world.id==="island"?"Mundo atual":"Em preparação")}</span><h3>{t(world.title)}</h3></>}/>
  {world.id==="island"&&<button className="icon-action enter-map" onClick={()=>setScope("local")}><RuneIcon name="map"/>{t("Entrar no mapa")}</button>}
  </>:<>
- <ArchipelagoMap route={visualRoute} visible={visible} current={current} variant={adventure.target_locale} label={p=>place(p)+" · "+t(label(p))} onSelect={choose} due={due} opening={opening} onWorld={()=>setScope("world")}/>
+ <ArchipelagoMap route={visualRoute} visible={visible} current={current} variant={adventure.target_locale} label={p=>place(p)+" · "+t(label(p))} onSelect={choose} due={due} justApproved={revealAfter?advanceFrom:undefined} opening={opening} onWorld={()=>setScope("world")}/>
  <div className="phase-detail" aria-live="polite">{overview&&daily.review==="pending"&&overview.dueCount>0&&<button className="secondary icon-action" onClick={onReview}><RuneIcon name="reviewagain"/>{locale==="en-GB"?"Review recommended":"Revisão recomendada"}</button>}{overview&&overview.knownCount>0&&<button className="text-button" onClick={onQuick}><RuneIcon name="bolt"/> 5 min</button>}{route.length>0&&route.every(p=>p.state==="approved")&&<p className="notice">{t("Ilha: aplicação escrita inicial concluída. Continue revisando.")}</p>}{current&&<><span className="eyebrow">{current.order}/{route.length} · {t(phaseLabel)}</span><h3>{place(current)}{current.state==="approved"&&<span className="title-check" role="img" aria-label={t("Aprovada")}><RuneIcon name="check"/></span>}</h3>{phasePlace(current.id,locale)&&<p className="hint">{t(label(current))}</p>}</>}
  {remote?.failed?<button className="secondary" onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button>:!remote?<p role="status">{t("Aguarde…")}</p>:!remote.pack?<button className="icon-action" onClick={onPrepare}><RuneIcon name="book"/>{t("Preparar personalização")}</button>:canStart&&current?<button className="icon-action" disabled={opening||travelling} onClick={()=>enter(current.id)}><RuneIcon name={current.state==="approved"?"repeat":"play"}/>{due.has(current.id)?locale==="en-GB"?"24-hour review":"Revisão de 24h":t(current.state==="approved"?"Rever aventura":"Continuar aventura")}</button>:<p className="hint">{t("Em preparação")}</p>}
  {visible.some(p=>!isOpen(p)&&p.id!==current?.id)&&<p className="hint"><RuneIcon name="lock"/> {t("Próxima descoberta")}</p>}

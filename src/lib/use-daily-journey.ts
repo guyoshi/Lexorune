@@ -1,7 +1,7 @@
 import {useEffect,useState} from "react";
 import {addActiveSlot,changeDaily,dailyKey,emptyDaily,readDaily} from "./daily-journey";
 import type {JourneyScope,DailyState} from "./daily-journey";
-export function useDailyState(a:JourneyScope|undefined):DailyState{const [state,setState]=useState(()=>a?readDaily(a):emptyDaily());useEffect(()=>{const refresh=()=>setState(a?readDaily(a):emptyDaily());refresh();window.addEventListener("lexorune:daily",refresh);window.addEventListener("storage",refresh);const timer=setInterval(refresh,15000);return()=>{clearInterval(timer);window.removeEventListener("lexorune:daily",refresh);window.removeEventListener("storage",refresh);};},[a?.id,a?.target_locale]);return a?state:emptyDaily();}
+export function useDailyState(a:JourneyScope|undefined):DailyState{const key=a?dailyKey(a):"";const [snapshot,setState]=useState(()=>({key,state:a?readDaily(a):emptyDaily()}));useEffect(()=>{const refresh=()=>setState({key:a?dailyKey(a):"",state:a?readDaily(a):emptyDaily()});refresh();window.addEventListener("lexorune:daily",refresh);window.addEventListener("storage",refresh);const timer=setInterval(refresh,15000);return()=>{clearInterval(timer);window.removeEventListener("lexorune:daily",refresh);window.removeEventListener("storage",refresh);};},[a?.id,a?.target_locale]);return a?(snapshot.key===key?snapshot.state:readDaily(a)):emptyDaily();}
 // Only count visible, focused activity screens. No idle, background, or navigation time.
 // Local bucket union avoids double-counting simultaneous tabs; no cross-device timing claim.
 export function useActiveStudy(a:JourneyScope,active:boolean){
