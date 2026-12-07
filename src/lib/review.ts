@@ -66,14 +66,33 @@ export function lessonMemory(events:readonly LessonEvent[],now:Date,seeds:readon
  }
  return map;
 }
+// Derived from graded, version-scoped history. FSRS alone determines due dates.
+// A resolved error episode is not permanent priority debt or proof of mastery.
+export type MistakeEpisode={active:boolean;occurrences:number;successfulRetests:number;lastErrorAt:number;lastRetestAt:number};
+export function mistakeEpisodes(events:readonly LessonEvent[],now:Date,seeds:readonly LegacySeed[]=[]){
+ const map=new Map<string,MistakeEpisode>(),seen=new Set<string>(),cutoffs=new Map(seeds.map(s=>[lessonKey(s),Date.parse(s.reviewed_at)]));
+ for(const e of [...events].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)||a.id.localeCompare(b.id))){
+  const t=Date.parse(e.created_at),k=lessonKey(e);
+  if(seen.has(e.id)||!Number.isFinite(t)||t>now.getTime()||t<(cutoffs.get(k)??-Infinity))continue;
+  seen.add(e.id);const previous=map.get(k);
+  if(e.result==="incorrect"){
+   map.set(k,{active:true,occurrences:previous?.active?previous.occurrences+1:1,successfulRetests:0,lastErrorAt:t,lastRetestAt:t});
+  }else if(previous?.active&&t-previous.lastRetestAt>=day){
+   const successfulRetests=previous.successfulRetests+1;
+   map.set(k,{...previous,successfulRetests,lastRetestAt:t,active:successfulRetests<2});
+  }
+ }
+ return map;
+}
 export function planLessonReview(known:readonly string[],events:readonly LessonEvent[],now:Date,minutes:LessonMinutes,seeds:readonly LegacySeed[]=[],oral=false,only?:string):LessonReviewKey[]{
- const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=lessonBudget(minutes),cost=calibratedReviewCost(events);
+ const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=lessonBudget(minutes),cost=calibratedReviewCost(events),episodes=mistakeEpisodes(events,now,seeds);
  const modalities:LessonModality[]=ids.length>1?["writing","recognition","listening"]:["writing"];if(oral)modalities.push("speaking");
  const all:LessonReviewKey[]=ids.filter(id=>!only||id===only).flatMap(item_id=>modalities.map(modality=>({item_id,modality})));
  const due=all.filter(x=>!!only||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
  const priority=(x:LessonReviewKey)=>{const r=m.get(lessonKey(x));return !r?0:r.last_result==="incorrect"?3:1;};
  const modalityOrder:LessonModality[]=["writing","speaking","listening","recognition"];
- const ranked=(a:LessonReviewKey,b:LessonReviewKey)=>priority(b)-priority(a)||(m.get(lessonKey(b))?.errors??0)-(m.get(lessonKey(a))?.errors??0)||(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)||modalityOrder.indexOf(a.modality)-modalityOrder.indexOf(b.modality)||lessonKey(a).localeCompare(lessonKey(b));
+ const activeErrors=(x:LessonReviewKey)=>{const e=episodes.get(lessonKey(x));return e?.active?e.occurrences:0;};
+ const ranked=(a:LessonReviewKey,b:LessonReviewKey)=>priority(b)-priority(a)||activeErrors(b)-activeErrors(a)||(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)||modalityOrder.indexOf(a.modality)-modalityOrder.indexOf(b.modality)||lessonKey(a).localeCompare(lessonKey(b));
  due.sort(ranked);
  // If no card is due, one early warm-up is enough. Never force clearing a backlog.
  if(!due.length)return all.sort((a,b)=>(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)).slice(0,1);
