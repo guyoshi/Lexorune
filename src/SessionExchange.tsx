@@ -1,3 +1,4 @@
+import {useJourneyOverview} from "./lib/journey-overview";
 import {GithubSession} from "./GithubSession";
 import {useEffect,useRef,useState} from "react";
 import type {Adventure,Profile} from "./lib/onboarding";
@@ -14,14 +15,14 @@ const fields="id,phase_id,target_locale,route_version,objectives";
 type Saved={revision:number;payload:SessionReport};
 export function SessionExchange({adventure,phaseId,runId,preferredAi,onExit}:{adventure:Adventure;phaseId:string;runId:string;preferredAi:Profile["preferred_ai"];onExit:()=>void}){
  const {locale}=useUi(),en=locale==="en-GB",l=(pt:string,enText:string)=>en?enText:pt;
- const {prefs,ready}=useExchangePreferences(adventure);
+ const {prefs,ready}=useExchangePreferences(adventure);const {data:journey}=useJourneyOverview(adventure);
  const [req,setReq]=useState<SessionRequest|null>(null),[last,setLast]=useState<Saved|null>(null),[raw,setRaw]=useState(""),[preview,setPreview]=useState<SessionReport|null>(null),[busy,setBusy]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState(""),[retry,setRetry]=useState(0);const lock=useRef(false);
  const err=l("Não foi possível sincronizar. Confira a missão e tente novamente.","Could not synchronise. Check the mission and try again.");
  useEffect(()=>{let alive=true;setBusy(true);setError("");const client=supabase;void(async()=>{try{if(!client)throw Error();let r=await client.from("ai_session_requests").select(fields).eq("run_id",runId).maybeSingle();if(r.error)throw r.error;if(!r.data){r=await client.from("ai_session_requests").insert({run_id:runId,adventure_id:adventure.id}).select(fields).single();if(r.error)r=await client.from("ai_session_requests").select(fields).eq("run_id",runId).single();}if(r.error||!r.data||r.data.phase_id!==phaseId||r.data.target_locale!==adventure.target_locale||!Array.isArray(r.data.objectives))throw Error();const reports=await client.from("ai_session_reports").select("revision,payload").eq("request_id",r.data.id).order("revision",{ascending:false}).limit(1).maybeSingle();if(reports.error)throw reports.error;if(alive){setReq(r.data as SessionRequest);setLast(reports.data as Saved|null);}}catch{if(alive)setError(err);}finally{if(alive)setBusy(false);}})();return()=>{alive=false;};},[adventure.id,adventure.target_locale,phaseId,runId,retry]);
  const phase=earlyPhases.find(x=>x.id===phaseId),revision=(last?.revision??0)+1,done=last?.payload.status==="completed";
  const targets=phase?Object.fromEntries(studyActivities(phase,"practice").filter(a=>a.kind==="recall").map(a=>[a.id,target(a.chunk,adventure.target_locale as TargetLocale)])):{};
- const prompt=req&&ready?sessionPrompt(req,revision,targets,prefs,locale,last?.payload):"";
- const githubPrompt=req&&ready?sessionPrompt(req,revision,targets,{...prefs,share_interest:false},locale,last?.payload):"";
+ const prompt=req&&ready?sessionPrompt(req,revision,targets,prefs,locale,last?.payload,journey?.context):"";
+ const githubPrompt=req&&ready?sessionPrompt(req,revision,targets,{...prefs,share_interest:false},locale,last?.payload,journey?.context):"";
  async function save(){if(!preview||!req||!supabase||busy||lock.current||done)return;lock.current=true;setBusy(true);setError("");try{let r=await supabase.from("ai_session_reports").insert({request_id:req.id,revision:preview.revision,payload:preview}).select("revision,payload").single();if(r.error)r=await supabase.from("ai_session_reports").select("revision,payload").eq("request_id",req.id).eq("revision",preview.revision).single();if(r.error||!r.data||!sameReport(r.data.payload as SessionReport,preview))throw Error();setLast(r.data as Saved);setRaw("");setPreview(null);setNotice(l("Resultado validado e salvo.","Result validated and saved."));}catch{setError(err);}finally{lock.current=false;setBusy(false);}}
  return <section className="mission"><h2 id="heading">{l("Missão de conversação","Conversation mission")}</h2>{busy&&!req&&<p role="status">{l("Preparando…","Preparing…")}</p>}
  {last&&<div className="notice"><strong>{done?l("Sincronizado","Synchronised"):l("Checkpoint parcial salvo","Partial checkpoint saved")}</strong><p>{Object.values(last.payload.observations).filter(x=>x==="needs_practice"||x==="avoided").length} {l("objetivos para reforçar","objectives to reinforce")}</p>{Object.entries(last.payload.observations).filter(([,v])=>v==="needs_practice"||v==="avoided").map(([k])=><p key={k} lang={adventure.target_locale}>{targets[k]??k}</p>)}</div>}

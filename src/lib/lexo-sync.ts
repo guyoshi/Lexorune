@@ -1,6 +1,6 @@
 import type {JourneyScope} from "./daily-journey";
 import {transactSyncDocument,writeSyncDocument} from "./journey-sync";
-import {readLineState,saveLineState,readImportedLines,saveImportedLines,parseLineState,validImportedLine,selectLine} from "./lexo-lines";
+import {readLineState,saveLineState,readImportedLines,saveImportedLines,parseLineState,validImportedLine,selectLine,mergeImportedLines} from "./lexo-lines";
 import type {LexoContext,LexoLine} from "./lexo-lines";
 const scopeOf=(a:JourneyScope)=>a.id+":"+a.target_locale;
 const kindOf=(locale:string)=>"lexo:"+locale;
@@ -25,7 +25,7 @@ export async function pullLexoLines(a:JourneyScope,locale:string){return transac
 export async function updateLexoLines(a:JourneyScope,locale:string,add:readonly LexoLine[]|null){
  return transactSyncDocument(a,kindOf(locale),async doc=>{
   const scope=scopeOf(a),old=doc?imported(doc.payload.lines):readImportedLines(scope,locale),state=doc?parseLineState(doc.payload.state):readLineState(scope,locale);
-  const lines=add===null?[]:[...new Map([...old,...add].map(x=>[x.id,x])).values()].slice(-60);
+  const lines=add===null?[]:mergeImportedLines(old,add);
   const rev=await writeSyncDocument(a,kindOf(locale),doc?.revision??0,{state,lines});if(rev===null)throw Error("conflict");
   saveImportedLines(scope,locale,lines);return lines;
  });
