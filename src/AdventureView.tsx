@@ -32,9 +32,10 @@ export function AdventureHome({profile,adventure,progress,total,progressError,on
  <div className="home-grid"><section className="world-card"><div className="world-visual"><IslandArt variant={adventure.target_locale}/><span className="world-tag">{t("Prólogo")} · A0</span></div><div className="world-info"><h3>{t("Arquipélago das Primeiras Palavras")}</h3>{progress!==null&&progress>0&&<><p className="hint">{t("Prática anterior")}</p><Progress progress={progress} total={total} progressError={progressError}/><button className="text-button" onClick={onLegacy}>{t("Retomar prática anterior")}</button></>}<div className="action-row"><button onClick={onContinue}>{t("Continuar")} <RuneIcon name="play"/></button></div></div></section>
  <div className="dashboard-aside"><section><RuneCompanion><p>{t("A primeira ilha espera por você.")}</p></RuneCompanion></section></div></div></div><Nav current="home" onHome={()=>{}} onMap={onMap} onBag={onBag} onSettings={onSettings}/></div>;
 }
-export function AdventureMap({adventure,progress,total,progressError,onContinue,onPrepare,onStudy,onHome,onBag,onSettings,initialFocus,advanceFrom,onFocus}:Shared&{onHome:()=>void;onPrepare:()=>void;onStudy:(id:string)=>void;initialFocus?:string;advanceFrom?:string;onFocus?:(id:string)=>void}){
+export function AdventureMap({adventure,progress,total,progressError,onContinue,onPrepare,onStudy,onHome,onBag,onSettings,initialFocus,advanceFrom,onFocus,startScope,onScopeStarted}:Shared&{onHome:()=>void;onPrepare:()=>void;onStudy:(id:string)=>void;initialFocus?:string;advanceFrom?:string;onFocus?:(id:string)=>void;startScope?:"local"|"world";onScopeStarted?:()=>void}){
  const {t}=useUi();
- const [scope,setScope]=useState<"local"|"world">("local");
+ const [scope,setScope]=useState<"local"|"world">(startScope??"local");
+ useEffect(()=>{onScopeStarted?.();},[]);
  const [selectedWorld,setSelectedWorld]=useState<string>("island");
  const [focus,setFocus]=useState<string>(initialFocus??""),[opening,setOpening]=useState(false),[travelling,setTravelling]=useState(false),[revealAfter,setRevealAfter]=useState(false);
  const openTimer=useRef<ReturnType<typeof setTimeout>|null>(null),moveTimer=useRef<ReturnType<typeof setTimeout>|null>(null);

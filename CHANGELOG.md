@@ -242,3 +242,9 @@ Mapa da ilha: idioma à direita do título; botões "Fase atual"/"Ver tudo" subs
 ## 2026-12-07 — Voltar no Perfil
 
 - Perfil (Configurações): botão "Voltar" no fim. Se houver alterações não salvas, pergunta "Gravar as alterações?" com Salvar e voltar, Descartar e Continuar editando.
+
+## 2026-12-07 — Mapa em tela cheia e entrada pós-abertura
+
+- Depois da abertura o jogador cai direto no mapa, em Lexoland, com o Mundo 1 selecionado (onde a câmera parou). A tela inicial "Continuar" só aparece pelo botão Aventura da barra inferior.
+- Mapa (Lexoland e Arquipélago): ocupa quase toda a tela, sem borda lateral nem título; divisórias apenas em cima (barra superior) e embaixo (separando do painel "1/12 · …" e do nome da fase). "Ver tudo" e "Lexoland" ficam dentro do mapa; nome da fase e botão ficam fora, abaixo.
+- `WorldAtlas`: "Ver tudo" saiu da faixa inferior para um overlay no mapa; a visão geral agora se ajusta à altura real do mapa.

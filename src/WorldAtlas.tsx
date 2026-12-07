@@ -15,7 +15,7 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selec
  const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null);
  const [overview,setOverview]=useState(false),[size,setSize]=useState({width:0,height:0});
  const focusScale=typeof window!=="undefined"&&window.innerWidth<650?.68:1;
- const fit=size.width?Math.min(size.width/lexolandSize.width,(window.innerHeight*.55)/lexolandSize.height):focusScale;
+ const fit=size.width?Math.min(size.width/lexolandSize.width,(size.height||window.innerHeight*.55)/lexolandSize.height):focusScale;
  const scale=overview?fit:focusScale,nodeScale=overview?Math.min(1,Math.max(.55,fit*3.2)):1;
  const focused=worldLandmarks[selected]??worldLandmarks[currentWorld];
  useLayoutEffect(()=>{const el=viewport.current;if(!el)return;const update=()=>setSize({width:el.clientWidth,height:el.clientHeight});update();
@@ -27,6 +27,7 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selec
  },[selected,scale,size.width,size.height,overview]);
  const toggle=()=>{if(overview){onSelect(currentWorld);setOverview(false);}else setOverview(true);};
  return <section className="lexoland-atlas" aria-label="Lexoland">
+  <div className="atlas-frame">
   <div className={"world-atlas"+(overview?" overview":"")} ref={viewport} tabIndex={0} role="region" aria-label={locale==="en-GB"?"Scrollable map of Lexoland":"Mapa navegável de Lexoland"}>
    <div className="atlas-stage" style={{width:lexolandSize.width*scale,height:lexolandSize.height*scale,"--ns":nodeScale} as CSSProperties}>
     <img className="atlas-image" src="/lexoland-map.webp" width={lexolandSize.width} height={lexolandSize.height} alt="" draggable={false}/>
@@ -42,6 +43,8 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selec
     })}
    </div>
   </div>
-  <div className="map-actions"><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/>{info&&<div className="map-info">{info}</div>}</div>
+  <div className="map-overlay"><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/></div>
+  </div>
+  {info&&<div className="map-info">{info}</div>}
  </section>;
 }
