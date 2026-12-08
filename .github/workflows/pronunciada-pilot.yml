@@ -1,0 +1,68 @@
+name: Pronunciada local pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pronunciada-pilot.yml'
+      - 'scripts/prepare-pronunciada.*'
+      - 'scripts/pronunciation-references.mjs'
+      - 'public/pronunciada-worker.js'
+      - 'src/lib/local-pronunciation.ts'
+      - 'src/PronunciationPractice.tsx'
+      - 'tests/pronunciada-pilot.test.mjs'
+permissions:
+  contents: read
+jobs:
+  real-wasm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/prepare-pronunciada.mjs --required --smoke
+      - run: npm install --no-save --package-lock=false playwright@1.55.0
+      - name: Run real English and Spanish WASM scoring on packaged sample audio
+        run: |
+          python3 -m http.server 8765 -d dist > /tmp/lexorune-pronunciation-http.log 2>&1 &
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium,devices} from 'playwright';
+          const browser=await chromium.launch({channel:'chrome',headless:true});
+          try{
+            for(const [lang,options] of [['en',{viewport:{width:1366,height:768}}],['es',{...devices['Pixel 7']}]]){
+              const context=await browser.newContext(options),page=await context.newPage(),outbound=[];
+              await context.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin!=='http://127.0.0.1:8765'){outbound.push(url.origin);return route.abort();}assert.equal(route.request().method(),'GET');return route.continue();});
+              await page.goto('http://127.0.0.1:8765/offline.html');
+              const result=await page.evaluate(async lang=>{
+                const response=await fetch('/pronunciada/v1/samples/'+lang+'.wav');
+                if(!response.ok)throw Error('sample unavailable');
+                const ctx=new AudioContext(),audio=await ctx.decodeAudioData(await response.arrayBuffer());await ctx.close();
+                const off=new OfflineAudioContext(1,Math.ceil(audio.duration*16000),16000),source=off.createBufferSource();source.buffer=audio;source.connect(off.destination);source.start();const pcm=(await off.startRendering()).getChannelData(0).slice();
+                function score(samples,phrase,smokeTarget){return new Promise((resolve,reject)=>{const worker=new Worker('/pronunciada-worker.js'),timer=setTimeout(()=>{worker.terminate();reject(Error('worker timeout'));},150000);worker.onerror=e=>{clearTimeout(timer);worker.terminate();reject(Error(e.message));};worker.onmessage=e=>{if(e.data.type==='result'||e.data.type==='error'){clearTimeout(timer);worker.terminate();resolve(e.data);}};worker.postMessage({lang,phrase,samples,smokeTarget},[samples.buffer]);});}
+                const valid=await score(pcm.slice(),'Reference sample',true);
+                const reference=lang==='en'?'Good morning!':'¡Buenos días!';
+                const authored=await score(pcm.slice(),reference,false);
+                const quiet=await score(new Float32Array(16000),reference,false);
+                return {valid,authored,quiet};
+              },lang);
+              assert.equal(result.valid.type,'result',JSON.stringify(result.valid));
+              assert.equal(result.authored.type,'result',JSON.stringify(result.authored));
+              for(const x of [result.valid.result,result.authored.result]){
+                assert.ok(Number.isFinite(x.prob)&&x.prob>=0&&x.prob<=1);
+                assert.ok(x.words.length&&x.words.every(w=>typeof w.text==='string'&&Number.isFinite(w.prob)));
+                console.log(lang,'real score',x.prob,'words',x.words.length,'warnings',JSON.stringify(x.warnings));
+              }
+              assert.equal(result.quiet.code,'quiet');
+              assert.deepEqual(outbound,[]);
+              await context.close();
+            }
+          }finally{await browser.close();}
+          JS
