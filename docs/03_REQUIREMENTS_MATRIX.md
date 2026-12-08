@@ -230,3 +230,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Restaurar padrão de áudio implementado; pontes opcionais por nível declarado, sem pré-requisito, e compartilhamento explícito nos prompts manuais. 100/100 formas prioritárias por EN/ES autoradas e praticáveis em quatro variantes. Fallback padrão preservado; validação semântica de geração arbitrária de exercícios é requisito futuro, não implementada. [Contrato e evidências](technical/PERSONALISATION_WITHOUT_AI.md).
+
+
+08/12/2026 — Criador aprovou personalização independente da IA. Pack padrão e IA usam o mesmo validador e templates de cenário revisados, com variedade estável e ação Continuar sem IA; gabaritos/gates preservados. Novas falas IA são seleções por template_id, resolvidas localmente com contexto autorizado, fallback autoral e histórico preservado; não geração arbitrária. Pronunciada investigado, apenas proposta de piloto local, sem integração ou custo. Versão 0.1.1 mantida. [Contrato](technical/PERSONALISATION_WITHOUT_AI.md).
