@@ -1,7 +1,9 @@
+import {priorityRows,priorityAnchors,priorityRanks,priorityCloze} from "./priority-frequency.ts";
+import type {PriorityRow} from "./priority-frequency.ts";
 // Supplemental lexical bank, taught explicitly inside existing Island phases.
 // No change to core route, phase approvals, existing receipts or curricular version.
 export type LexicalRow=readonly [string,string,string,string,string,string];
-export type LexicalSet={phase:string;id:string;title:readonly [string,string];rows:readonly LexicalRow[]};
+export type LexicalSet={phase:string;id:string;title:readonly [string,string];rows:readonly LexicalRow[];priority?:readonly PriorityRow[];language?:"en"|"es"};
 // id, English, Spanish, English semantic cue, English example, Spanish example.
 export const lexicalSets:readonly LexicalSet[]=[
 {phase:"island.greet",id:"greet",title:["Tempo e encontros","Time and meetings"],rows:[
@@ -92,9 +94,26 @@ export const lexicalSets:readonly LexicalSet[]=[
 ]}
 ];
 const pt:Record<string,string>={afternoon:"tarde",night:"noite",day:"dia",friend:"amigo",today:"hoje",tomorrow:"amanhã",favour:"favor",moment:"momento",wait:"esperar",enter:"entrar",pass:"passar",permission:"permissão",country:"país",city:"cidade",language:"idioma",person:"pessoa",age:"idade",surname:"sobrenome",word:"palavra",sentence:"frase",question:"pergunta",answer:"resposta",speak:"falar",listen:"escutar",happy:"feliz",sad:"triste",hungry:"com fome",thirsty:"com sede",cold:"frio",hot:"calor",phone:"telefone",bag:"bolsa",book:"livro",pen:"caneta",key:"chave",money:"dinheiro",one:"um",two:"dois",three:"três",four:"quatro",five:"cinco",six:"seis",seven:"sete",eight:"oito",nine:"nove",ten:"dez",bread:"pão",milk:"leite",coffee:"café",fruit:"fruta",food:"comida",juice:"suco / sumo",left:"esquerda",right:"direita",near:"perto",far:"longe",street:"rua",hotel:"hotel",doctor:"médico",police:"polícia",hospital:"hospital",pharmacy:"farmácia",emergency:"emergência",call:"chamar / telefonar"};
-export function lexicalEntries(set:LexicalSet,locale:string){
+export function prioritySetsForLocale(locale:string):LexicalSet[]{
+ if(!["en-GB","en-US","es-ES","es-MX"].includes(locale))return [];
+ const lang=locale.startsWith("es")?"es":"en",byPhase=new Map<string,PriorityRow[]>();
+ for(const row of priorityRows(locale)){const phase=priorityAnchors[lang][row[0]],group=byPhase.get(phase)??[];group.push(row);byPhase.set(phase,group);}
+ return [...byPhase].flatMap(([phase,rows])=>{
+  const ordered=[...rows].sort((a,b)=>priorityRanks[lang][a[0]]-priorityRanks[lang][b[0]]),count=Math.ceil(ordered.length/5),size=Math.ceil(ordered.length/count);
+  return Array.from({length:count},(_,i)=>({phase,id:"frequency-"+lang+"-"+phase.split(".")[1]+"-"+(i+1),title:["Palavras frequentes "+(i+1),"Frequent words "+(i+1)] as const,rows:[],priority:ordered.slice(i*size,(i+1)*size),language:lang}));
+ });
+}
+export function lexicalSetsForLocale(locale:string){return [...lexicalSets,...prioritySetsForLocale(locale)];}
+export type LexicalEntry={id:string;phase:string;setId:string;phrase:string;meaning:readonly [string,string];example:string;note:readonly [string,string];aliases:readonly string[];cloze?:string;translationPt?:string};
+export function lexicalEntries(set:LexicalSet,locale:string):LexicalEntry[]{
  if(!["en-GB","en-US","es-ES","es-MX"].includes(locale))return [];
  const es=locale.startsWith("es");
+ if(set.priority){const lang=es?"es":"en";if(set.language!==lang)return [];return set.priority.map(([form,pt,cue,model,translationPt])=>{
+  const example=locale==="es-MX"?model.replace(/\bbilletes\b/g,"boletos").replace(/\bbillete\b/g,"boleto"):model;
+  const aliases=form==="sólo"||form==="solo"?["solo","sólo"]:form==="gonna"?["gonna","going to"]:[form];
+  const note:readonly [string,string]=form==="sólo"?["A grafia usual é solo, sem acento. Você pode encontrar sólo em textos mais antigos ou em casos de ambiguidade; ambas serão aceitas aqui.","The usual spelling is solo. Sólo occurs in older texts or permitted ambiguous contexts; both are accepted here."]:form==="gonna"?["Forma informal da fala. Em escrita neutra, use going to.","Informal spoken form. In neutral writing, use going to."]:["Neste exercício, pratique apenas a palavra destacada no modelo.","Practise only the highlighted word in this model."];
+  return {id:"lex-"+locale.toLowerCase()+"-freq-"+String(priorityRanks[lang][form]).padStart(3,"0"),phase:set.phase,setId:set.id,phrase:form,meaning:[pt,cue],example,note,aliases,cloze:priorityCloze(form,example),translationPt};
+ });}
  return set.rows.map(row=>{
   // rows are compact: id, EN, ES, EN cue, EN example, ES example.
   const [key,en,spanish,cue,enExample,esExample]=row;
@@ -106,5 +125,5 @@ export function lexicalEntries(set:LexicalSet,locale:string){
   return {id:"lex-"+locale.toLowerCase()+"-"+key,phase:set.phase,setId:set.id,phrase,meaning:[meaning,cue] as const,example,note,aliases};
  });
 }
-export function lexicalCatalogue(locale:string){return lexicalSets.flatMap(s=>lexicalEntries(s,locale));}
-export function isLexicalItemId(id:string){return /^lex-(en-gb|en-us|es-es|es-mx)-[a-z-]+$/.test(id);}
+export function lexicalCatalogue(locale:string){return lexicalSetsForLocale(locale).flatMap(s=>lexicalEntries(s,locale));}
+export function isLexicalItemId(id:string){return /^lex-(en-gb|en-us|es-es|es-mx)-[a-z0-9-]+$/.test(id);}
