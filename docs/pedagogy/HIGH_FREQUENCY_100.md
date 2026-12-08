@@ -19,3 +19,6 @@ Cada forma tem ID lógico de planejamento, ranking, chunks existentes ou alvo ed
 
 
 08/12/2026 — Novo inventário `curriculum/planning/island-lexical-audit.json`: 64 unidades suplementares por variante, 11 conjuntos; 126 EN/120 ES formas canônicas distintas (não lemas/famílias), 32/100 EN e 29/100 ES prioritárias presentes. As demais ficam explicitamente listadas. Não certificar domínio nem modificar gates de fase. [Relatório de validação](ISLAND_VALIDATION_2026-12-08.md).
+
+
+08/12/2026 — 100/100 formas EN e ES com modelos próprios, 400 IDs nas quatro variantes, prática de reconhecimento e recuperação contextual, revisão após 24h. Ensino complementar em grupos de 2–5, sem tornar passado/futuro obrigatórios nem mudar a fase de aprofundamento planejada. A contagem 32/100 e 29/100 referia-se ao núcleo e banco suplementar anterior, não a este banco. Não confundir forma com lema ou domínio. [Contrato e evidências](../technical/PERSONALISATION_WITHOUT_AI.md).
