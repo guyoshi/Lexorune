@@ -19,10 +19,10 @@ export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHisto
  const client=supabase;if(!client)throw Error("offline");const variant=adventure.target_locale;
  const [history,attempts,legacy,checkpoint,blocks]=await Promise.all([
  pages<History>((from,to)=>client.rpc("lexorune_lesson_review_history_v2",{p_adventure_id:adventure.id,p_target_locale:variant,p_route_version:reviewVersion}).order("created_at").order("id").range(from,to)),
- pages<LessonEvent>((from,to)=>client.from("lesson_review_attempts").select("id,item_id,modality,result,created_at,elapsed_ms,timing_policy").eq("adventure_id",adventure.id).eq("target_locale",variant).eq("route_version",reviewVersion).order("created_at").order("id").range(from,to)),
+ pages<LessonEvent>((from,to)=>client.from("lesson_review_attempts").select("id,item_id,modality,result,created_at,elapsed_ms,timing_policy,error_kind").eq("adventure_id",adventure.id).eq("target_locale",variant).eq("route_version",reviewVersion).order("created_at").order("id").range(from,to)),
  client.from("review_cards").select("item_id,modality,revision,card,last_result,consecutive_delayed,due_at,reviewed_at").eq("adventure_id",adventure.id),
  client.from("practice_checkpoints").select("snapshot").eq("adventure_id",adventure.id).eq("phase_id","island.greet").maybeSingle(),
- pages<{id:string;exercise_id:string;mode:string;result:"correct"|"incorrect"|"ungraded";grammar_error:GrammarError|null;created_at:string}>((from,to)=>client.from("island_block_attempts").select("id,exercise_id,mode,result,grammar_error,created_at").eq("adventure_id",adventure.id).eq("target_locale",variant).eq("route_version",reviewVersion).order("created_at").order("id").range(from,to))
+ pages<{id:string;exercise_id:string;mode:string;result:"correct"|"incorrect"|"ungraded";grammar_error:GrammarError|null;feedback_note:"spelling"|null;created_at:string}>((from,to)=>client.from("island_block_attempts").select("id,exercise_id,mode,result,grammar_error,feedback_note,created_at").eq("adventure_id",adventure.id).eq("target_locale",variant).eq("route_version",reviewVersion).order("created_at").order("id").range(from,to))
  ]);
  if(legacy.error||checkpoint.error)throw Error("legacy history");
  const known=new Set<string>(),blockKnown=new Set<string>(),events:LessonEvent[]=[],seeds:LegacySeed[]=[];
@@ -39,6 +39,6 @@ export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHisto
  // A saved, correct recognition receipt is the first actual observation of an optional expression.
  const extras=new Set(extraCatalogue(variant).map(x=>x.id));for(const row of attempts)if(extras.has(row.item_id)&&row.modality==="recognition"&&row.result==="correct")known.add(row.item_id);
  const reviewAttempts=attempts.filter(x=>known.has(x.item_id));const dates=[...history,...reviewAttempts,...blocks].map(x=>Date.parse(x.created_at)).filter(Number.isFinite);
- const blockEvidence:LessonEvent[]=blocks.filter(x=>x.mode==="production"&&x.result!=="ungraded").map(x=>({id:x.id,item_id:"block:"+x.exercise_id,modality:"writing",result:x.result as "correct"|"incorrect",grammar_error:x.grammar_error,created_at:x.created_at}));
+ const blockEvidence:LessonEvent[]=blocks.filter(x=>x.mode==="production"&&x.result!=="ungraded").map(x=>({id:x.id,item_id:"block:"+x.exercise_id,modality:"writing",result:x.result as "correct"|"incorrect",grammar_error:x.grammar_error,error_kind:x.feedback_note==="spelling"?"spelling":x.result==="incorrect"?"unclassified":undefined,created_at:x.created_at}));
  return {known:[...known],blockKnown:[...blockKnown],events:[...events,...reviewAttempts,...blockEvidence],seeds,lastActivity:dates.length?Math.max(...dates):null,reviewAttempts,extraCompleted:completedExtraStages([...known],variant),extraStudied:studiedExtraStages([...known],variant)};
 }
