@@ -1,0 +1,1921 @@
+{
+  "version": "2026-12-08.1",
+  "status": "planning-only",
+  "sourcePolicy": "source candidates not item-by-item verified; verify before release",
+  "units": [
+    {
+      "id": "island.postcard.01",
+      "world": "island",
+      "level": "Pre-A1",
+      "anchor": "island.courtesy",
+      "prop": "caneca junto à banca",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Chá e hospitalidade britânica",
+        "targets": [
+          "cup",
+          "tea",
+          "welcome"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Receber visitas no México",
+        "targets": [
+          "casa",
+          "bienvenido",
+          "visita"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "island.postcard.02",
+      "world": "island",
+      "level": "Pre-A1",
+      "anchor": "island.identify",
+      "prop": "concha junto ao cais",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Faróis das costas britânicas",
+        "targets": [
+          "lighthouse",
+          "sea",
+          "light"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Farol de Cabo de Palos, Espanha",
+        "targets": [
+          "faro",
+          "mar",
+          "luz"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "village.postcard.01",
+      "world": "village",
+      "level": "A1",
+      "anchor": "village.identity",
+      "prop": "placa de rua",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Uma rua de Londres",
+        "targets": [
+          "street",
+          "neighbourhood",
+          "address"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Bairros de Buenos Aires",
+        "targets": [
+          "barrio",
+          "calle",
+          "dirección"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "village.postcard.02",
+      "world": "village",
+      "level": "A1",
+      "anchor": "village.home",
+      "prop": "vaso de flores numa janela",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Casas e bairros de Dublin",
+        "targets": [
+          "door",
+          "home",
+          "neighbour"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Pátios de Córdoba",
+        "targets": [
+          "patio",
+          "vecino",
+          "maceta"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "forest.postcard.01",
+      "world": "forest",
+      "level": "A1",
+      "anchor": "forest.routine",
+      "prop": "banco do parque",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Parques de Londres",
+        "targets": [
+          "park",
+          "walk",
+          "bench"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Chapultepec na Cidade do México",
+        "targets": [
+          "parque",
+          "pasear",
+          "árbol"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "forest.postcard.02",
+      "world": "forest",
+      "level": "A1",
+      "anchor": "forest.weather",
+      "prop": "folha movida pelo vento",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Lake District e caminhadas",
+        "targets": [
+          "hill",
+          "rain",
+          "trail"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Patagônia e paisagens",
+        "targets": [
+          "viento",
+          "montaña",
+          "sendero"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "city.postcard.01",
+      "world": "city",
+      "level": "A1",
+      "anchor": "city.menu",
+      "prop": "bandeja junto ao restaurante",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Fish and chips",
+        "targets": [
+          "fish",
+          "chips",
+          "takeaway"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Mercados e tacos mexicanos",
+        "targets": [
+          "taco",
+          "tortilla",
+          "puesto"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "city.postcard.02",
+      "world": "city",
+      "level": "A1",
+      "anchor": "city.places",
+      "prop": "relógio de rua",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Arquitetura e transportes de Nova York",
+        "targets": [
+          "building",
+          "avenue",
+          "subway"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Centro histórico da Cidade do México",
+        "targets": [
+          "edificio",
+          "plaza",
+          "metro"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "desert.postcard.01",
+      "world": "desert",
+      "level": "A1",
+      "anchor": "desert.transport",
+      "prop": "placa de estação",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Trens e estações britânicas",
+        "targets": [
+          "platform",
+          "single",
+          "return"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Camino de Santiago",
+        "targets": [
+          "camino",
+          "etapa",
+          "mochila"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "desert.postcard.02",
+      "world": "desert",
+      "level": "A1",
+      "anchor": "desert.reservation",
+      "prop": "mala junto à hospedaria",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Viagens pelo interior da Austrália",
+        "targets": [
+          "journey",
+          "booking",
+          "distance"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Deserto do Atacama, Chile",
+        "targets": [
+          "desierto",
+          "reserva",
+          "distancia"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "mountains.postcard.01",
+      "world": "mountains",
+      "level": "A2",
+      "anchor": "mountains.pastregular",
+      "prop": "rocha com inscrição",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Muralha de Adriano",
+        "targets": [
+          "wall",
+          "border",
+          "remains"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Alhambra de Granada",
+        "targets": [
+          "palacio",
+          "muralla",
+          "patio"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "mountains.postcard.02",
+      "world": "mountains",
+      "level": "A2",
+      "anchor": "mountains.story",
+      "prop": "pergaminho na cabana",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Histórias das Highlands escocesas",
+        "targets": [
+          "legend",
+          "castle",
+          "story"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Monte Albán, México",
+        "targets": [
+          "ruinas",
+          "historia",
+          "antiguo"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "future.postcard.01",
+      "world": "future",
+      "level": "A2",
+      "anchor": "future.intentions",
+      "prop": "lanterna colorida",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Preparativos para o Ano-Novo em Edimburgo",
+        "targets": [
+          "celebrate",
+          "fireworks",
+          "plan"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Preparativos para Las Fallas",
+        "targets": [
+          "fiesta",
+          "preparar",
+          "celebrar"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "future.postcard.02",
+      "world": "future",
+      "level": "A2",
+      "anchor": "future.invitations",
+      "prop": "convite sobre mesa",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Convite para um piquenique",
+        "targets": [
+          "invite",
+          "picnic",
+          "bring"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Día de Muertos no México, com respeito à memória",
+        "targets": [
+          "ofrenda",
+          "recuerdo",
+          "familia"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": true
+    },
+    {
+      "id": "ocean.postcard.01",
+      "world": "ocean",
+      "level": "A2",
+      "anchor": "ocean.compare",
+      "prop": "barquinho",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Costa da Nova Zelândia",
+        "targets": [
+          "coast",
+          "bay",
+          "island"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Ilhas Galápagos",
+        "targets": [
+          "isla",
+          "especie",
+          "proteger"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "ocean.postcard.02",
+      "world": "ocean",
+      "level": "A2",
+      "anchor": "ocean.media",
+      "prop": "instrumento musical",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Jazz de Nova Orleans",
+        "targets": [
+          "band",
+          "rhythm",
+          "perform"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Flamenco na Andaluzia",
+        "targets": [
+          "ritmo",
+          "baile",
+          "actuar"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "kingdom.postcard.01",
+      "world": "kingdom",
+      "level": "A2",
+      "anchor": "kingdom.instructions",
+      "prop": "folheto no balcão",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Bibliotecas públicas no Reino Unido",
+        "targets": [
+          "borrow",
+          "return",
+          "library card"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Bibliotecas e serviços comunitários da Espanha",
+        "targets": [
+          "préstamo",
+          "devolver",
+          "carné"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "kingdom.postcard.02",
+      "world": "kingdom",
+      "level": "A2",
+      "anchor": "kingdom.community",
+      "prop": "caixa de cartas",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Comunidades e voluntariado no Canadá",
+        "targets": [
+          "volunteer",
+          "community",
+          "support"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Vida comunitária em Medellín",
+        "targets": [
+          "vecindario",
+          "comunidad",
+          "ayudar"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "crossroads.postcard.01",
+      "world": "crossroads",
+      "level": "B1",
+      "anchor": "crossroads.consequences",
+      "prop": "bússola no cruzamento",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Ellis Island e migração",
+        "targets": [
+          "arrival",
+          "immigrant",
+          "settle"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "História migratória de Buenos Aires",
+        "targets": [
+          "llegada",
+          "inmigrante",
+          "establecerse"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "crossroads.postcard.02",
+      "world": "crossroads",
+      "level": "B1",
+      "anchor": "crossroads.process",
+      "prop": "ponte em miniatura",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Canal Rideau, Canadá",
+        "targets": [
+          "lock",
+          "canal",
+          "connect"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Canal do Panamá",
+        "targets": [
+          "esclusa",
+          "canal",
+          "conectar"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "ruins.postcard.01",
+      "world": "ruins",
+      "level": "B1",
+      "anchor": "ruins.timeline",
+      "prop": "quadro memorial discreto",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Memória e reconstrução: memorial do 11/09 em Nova York",
+        "targets": [
+          "remember",
+          "memorial",
+          "rebuild"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://www.911memorial.org/visit/memorial"
+        ]
+      },
+      "es": {
+        "title": "Memória e reconstrução: terremoto da Cidade do México de 1985",
+        "targets": [
+          "recordar",
+          "memorial",
+          "reconstruir"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": true
+    },
+    {
+      "id": "ruins.postcard.02",
+      "world": "ruins",
+      "level": "B1",
+      "anchor": "ruins.stories",
+      "prop": "livro junto às ruínas",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Stonehenge e perguntas sobre o passado",
+        "targets": [
+          "monument",
+          "ancient",
+          "evidence"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Machu Picchu e patrimônio",
+        "targets": [
+          "patrimonio",
+          "antiguo",
+          "evidencia"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "harbour.postcard.01",
+      "world": "harbour",
+      "level": "B1",
+      "anchor": "harbour.workstudy",
+      "prop": "caixote no cais",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Porto de Liverpool e trabalho",
+        "targets": [
+          "dock",
+          "cargo",
+          "trade"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Porto de Valparaíso",
+        "targets": [
+          "muelle",
+          "carga",
+          "comercio"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "harbour.postcard.02",
+      "world": "harbour",
+      "level": "B1",
+      "anchor": "harbour.register",
+      "prop": "carta sobre mesa",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Etiqueta em conversas e correspondência britânicas",
+        "targets": [
+          "regards",
+          "request",
+          "informal"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Tratamentos e cortesia no mundo hispânico",
+        "targets": [
+          "tuteo",
+          "usted",
+          "cortesía"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "workshop.postcard.01",
+      "world": "workshop",
+      "level": "B2",
+      "anchor": "workshop.process",
+      "prop": "engrenagem na oficina",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Industrialização em Manchester",
+        "targets": [
+          "invention",
+          "manufacture",
+          "engine"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Engenharia e arquitetura de Gaudí",
+        "targets": [
+          "estructura",
+          "diseñar",
+          "construcción"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "workshop.postcard.02",
+      "world": "workshop",
+      "level": "B2",
+      "anchor": "workshop.proposal",
+      "prop": "maquete sobre bancada",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Ciência e tecnologia no Kennedy Space Center",
+        "targets": [
+          "launch",
+          "research",
+          "design"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Observatórios astronômicos do Chile",
+        "targets": [
+          "observatorio",
+          "investigación",
+          "proyecto"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "debate.postcard.01",
+      "world": "debate",
+      "level": "B2",
+      "anchor": "debate.positions",
+      "prop": "dois jornais",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Diversidade linguística no Reino Unido",
+        "targets": [
+          "dialect",
+          "identity",
+          "perspective"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Diversidade linguística e línguas indígenas no México",
+        "targets": [
+          "lengua",
+          "identidad",
+          "diversidad"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "debate.postcard.02",
+      "world": "debate",
+      "level": "B2",
+      "anchor": "debate.argument",
+      "prop": "cartaz em praça",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Conservação do Grand Canyon",
+        "targets": [
+          "conservation",
+          "access",
+          "preserve"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Conservação da Amazônia colombiana",
+        "targets": [
+          "conservación",
+          "acceso",
+          "preservar"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "observatory.postcard.01",
+      "world": "observatory",
+      "level": "B2",
+      "anchor": "observatory.sources",
+      "prop": "mapa celeste",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Greenwich e tempo universal",
+        "targets": [
+          "meridian",
+          "measurement",
+          "time zone"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Observatório de La Palma",
+        "targets": [
+          "medición",
+          "telescopio",
+          "observación"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    },
+    {
+      "id": "observatory.postcard.02",
+      "world": "observatory",
+      "level": "B2",
+      "anchor": "observatory.summary",
+      "prop": "livro na estante",
+      "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
+      "optional": true,
+      "price": 0,
+      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "en": {
+        "title": "Shakespeare e legado literário",
+        "targets": [
+          "legacy",
+          "interpretation",
+          "adaptation"
+        ],
+        "locales": [
+          "en-GB",
+          "en-US"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.visitbritain.com/",
+          "https://www.nps.gov/",
+          "https://www.911memorial.org/visit/memorial",
+          "https://www.britannica.com/"
+        ]
+      },
+      "es": {
+        "title": "Cervantes e legado literário",
+        "targets": [
+          "legado",
+          "interpretación",
+          "adaptación"
+        ],
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ],
+        "sourceCandidates": [
+          "https://whc.unesco.org/en/list/",
+          "https://www.spain.info/",
+          "https://www.gob.mx/cultura",
+          "https://www.inah.gob.mx/",
+          "https://www.unesco.org/es"
+        ]
+      },
+      "requires": [
+        "approved-anchor",
+        "valid-world-pack",
+        "teach-targets-before-assessment",
+        "fact-and-license-reviewed"
+      ],
+      "audio": "listen-to-each-target-and-context",
+      "media": "pending-licensed-source",
+      "sensitive": false
+    }
+  ],
+  "facilities": [
+    {
+      "id": "village.library",
+      "world": "village",
+      "kind": "library",
+      "anchor": "village.profile",
+      "capacity": "1 initial graded story",
+      "appearance": "building-placed-in-world-art-separate-interactive-layer",
+      "status": "planned"
+    },
+    {
+      "id": "forest.games",
+      "world": "forest",
+      "kind": "games",
+      "anchor": "forest.likes",
+      "capacity": "1 approved semantic memory game initially",
+      "appearance": "small pavilion",
+      "status": "planned-awaiting-individual-game-approval"
+    },
+    {
+      "id": "city.cinema",
+      "world": "city",
+      "kind": "cinema",
+      "anchor": "city.menu",
+      "capacity": "1 licensed everyday dialogue initially",
+      "appearance": "small cinema",
+      "status": "planned-awaiting-media-rights"
+    },
+    {
+      "id": "desert.games",
+      "world": "desert",
+      "kind": "games-expansion",
+      "anchor": "desert.transport",
+      "capacity": "crossword only after approval and taught orthography",
+      "status": "planned-awaiting-individual-game-approval"
+    },
+    {
+      "id": "ocean.cinema",
+      "world": "ocean",
+      "kind": "cinema-expansion",
+      "anchor": "ocean.media",
+      "capacity": "new graded clips with regional voices",
+      "status": "planned"
+    },
+    {
+      "id": "ruins.library",
+      "world": "ruins",
+      "kind": "library-expansion",
+      "anchor": "ruins.stories",
+      "capacity": "graded historical stories",
+      "status": "planned"
+    }
+  ],
+  "adult": [
+    {
+      "id": "ocean.register-adult.01",
+      "world": "ocean",
+      "level": "A2",
+      "anchor": "ocean.opinions",
+      "branch": "ocean.extra.01",
+      "focus": "reconhecer surpresa, frustração e intensidade",
+      "enGB": [
+        "bloody hell",
+        "damn",
+        "shit"
+      ],
+      "enUS": [
+        "damn",
+        "hell",
+        "shit"
+      ],
+      "esES": [
+        "joder",
+        "mierda",
+        "hostia"
+      ],
+      "esMX": [
+        "chingado",
+        "mierda",
+        "carajo"
+      ],
+      "optional": true,
+      "status": "editorial-candidate-not-authored-not-public",
+      "ageGate": {
+        "minAge": 18,
+        "birthDateRequired": true,
+        "explicitOptIn": true,
+        "default": false,
+        "serverRequired": true
+      },
+      "assessment": "recognition-and-neutral-reformulation",
+      "lexicalReview": "isolated-adult-opt-in-queue",
+      "media": "no explicit sexual or discriminatory content",
+      "unlock": "parent-stage-approved-and-branch-discovered-and-adult-gate"
+    },
+    {
+      "id": "harbour.register-adult.01",
+      "world": "harbour",
+      "level": "B1",
+      "anchor": "harbour.register",
+      "branch": "harbour.extra.02",
+      "focus": "distinguir intimidade, conflito e registro profissional; reformular",
+      "enGB": [
+        "pissed off",
+        "bloody",
+        "fuck"
+      ],
+      "enUS": [
+        "pissed off",
+        "bullshit",
+        "fuck"
+      ],
+      "esES": [
+        "coño",
+        "de puta madre",
+        "puto"
+      ],
+      "esMX": [
+        "no mames",
+        "pinche",
+        "chingón"
+      ],
+      "optional": true,
+      "status": "editorial-candidate-not-authored-not-public",
+      "ageGate": {
+        "minAge": 18,
+        "birthDateRequired": true,
+        "explicitOptIn": true,
+        "default": false,
+        "serverRequired": true
+      },
+      "assessment": "recognition-and-neutral-reformulation",
+      "lexicalReview": "isolated-adult-opt-in-queue",
+      "media": "no explicit sexual or discriminatory content",
+      "unlock": "parent-stage-approved-and-branch-discovered-and-adult-gate"
+    },
+    {
+      "id": "debate.register-adult.01",
+      "world": "debate",
+      "level": "B2",
+      "anchor": "debate.register",
+      "branch": "debate.extra.01",
+      "focus": "interpretar tom em mídia e evitar escalada; alternativas neutras",
+      "enGB": [
+        "what the hell",
+        "for fuck's sake",
+        "bollocks"
+      ],
+      "enUS": [
+        "what the hell",
+        "what the fuck",
+        "bullshit"
+      ],
+      "esES": [
+        "qué cojones",
+        "me cago en",
+        "gilipollas"
+      ],
+      "esMX": [
+        "qué chingados",
+        "a la chingada",
+        "pendejo"
+      ],
+      "optional": true,
+      "status": "editorial-candidate-not-authored-not-public",
+      "ageGate": {
+        "minAge": 18,
+        "birthDateRequired": true,
+        "explicitOptIn": true,
+        "default": false,
+        "serverRequired": true
+      },
+      "assessment": "recognition-and-neutral-reformulation",
+      "lexicalReview": "isolated-adult-opt-in-queue",
+      "media": "no explicit sexual or discriminatory content",
+      "unlock": "parent-stage-approved-and-branch-discovered-and-adult-gate"
+    }
+  ]
+}
