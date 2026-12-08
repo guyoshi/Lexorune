@@ -19,11 +19,11 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {createHash} from 'node:crypto';
-          const origin='https://lexorune.pages.dev',base=origin+'/pronunciada/v1/';
+          const origin='https://lexorune.pages.dev',base=origin+'/pronunciada/v2/';
           async function get(url){
             const r=await fetch(url,{signal:AbortSignal.timeout(25000),cache:'no-store'});
             assert.ok(r.ok,url+' '+r.status);
-            assert.ok(!/text\/html/.test(r.headers.get('content-type')||''),url+' returned HTML');
+            assert.ok(!/text\/html/.test(r.headers.get('content-type')||''),url+' returned HTML '+JSON.stringify({type:r.headers.get('content-type'),length:r.headers.get('content-length')}));
             return r;
           }
           let m,err;
