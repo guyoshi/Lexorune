@@ -30,3 +30,18 @@ test("Gemini can be selected, persisted and opened in manual handoff",()=>{
  assert.match(read("src/AiHandoff.tsx"),/preferredAi==="gemini"\?"https:\/\/gemini\.google\.com\/app"/);
  assert.match(read("supabase/migrations/20261208104342_allow_gemini_preferred_ai.sql"),/'chatgpt','claude','gemini','other'/);
 });
+
+test("quick mission has a separate accessible first-use note and reduced-motion support",()=>{
+ const home=read("src/AdventureView.tsx");
+ const tip=read("src/Tip.tsx");
+ const css=read("src/styles.css");
+ assert.match(home,/className="home-quick-row"/);
+ assert.match(home,/kind="note" important seenKey=\{"home-quick-v1:"\+profile\.user_id\}/);
+ assert.match(home,/O que é a missão rápida\?/);
+ assert.match(home,/não uma aula completa/);
+ assert.match(tip,/seen\(seenKey\)/);
+ assert.match(tip,/markSeen\(seenKey\)/);
+ assert.match(tip,/aria-label=\{label\?\?/);
+ assert.match(css,/\.home-quick-row \.tip-button\{width:44px;height:44px;min-height:44px\}/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.tip-blink\{animation:none/);
+});
