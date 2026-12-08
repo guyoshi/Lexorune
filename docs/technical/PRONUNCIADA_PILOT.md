@@ -45,3 +45,15 @@ Quatro avaliações consecutivas retornaram resultado; 2–4 média 3.38 s vs pr
 
 
 Confirmação do criador: nos quatro testes físicos de 22:56–22:57, abriu o laboratório e gravou sem alterar rigor ou limiar. Portanto, considerando a inicialização do Studio em .30/.35, tratar estes quatro resultados como baseline padrão. Não confundir com configuração .70/.65 sugerida para comparação futura. Áudio não disponibilizado; nenhuma alteração de parâmetros de produção autorizada ou realizada.
+
+
+08/12/2026 — Segunda série física, 23:03–23:04, na mesma ordem de quatro pronúncias relatadas. Contexto: solicitada configuração rigor .70 / limiar .65; valores dos sliders não visíveis nas capturas, tratar como configuração presumida pelo contexto, não leitura direta. Áudio não disponibilizado; novas gravações, não reavaliação do mesmo PCM.
+
+| Tentativa relatada | Geral | Good | morning | Tempo s | Sugestão |
+|---|---:|---:|---:|---:|---|
+| Good morning (correta) | .954 | .978 | .930 | 7.66 | nenhuma |
+| Goodie morninghi (sotaque imitado) | .728 | .873 | .584 | 3.37 | morning |
+| Gooda mornan | .829 | .927 | .731 | 3.24 | nenhuma |
+| Gu morna | .403 | .671 | .135 | 3.20 | morning |
+
+Comparação baseline .30/.35: diferenças gerais -.004, -.153, -.070, -.401; contraste correta/truncada de .154 para .551. Três tentativas após inicialização média 3.27 s. O rigor maior é candidato promissor, mas caso 3 continua acima de 2 e passa limiar .65; elevar limiar para capturar caso 3 também captura caso 2. Não classificar sotaque imitado como variação legítima validada, nem afirmar que parâmetro causou diferenças isoladamente: gravações distintas, um falante e uma frase. Próximo experimento recomendado: repetir a mesma amostra PCM local sob diferentes rigores (laboratório), incluir frases não relacionadas, palavras omitidas e múltiplas vozes/sotaques reais; analisar evidências por fonema/alinhamento se API oferecer. Não promover .70/.65 a produção sem calibração mais ampla. Nenhuma alteração de código ou versão neste registro.
