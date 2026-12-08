@@ -32,3 +32,23 @@ test("production packaging pins archive and respects static asset size",()=>{
  assert.match(s,/phones_for\(text,lang\)/);
  assert.match(read("scripts/prepare-pronunciada.mjs"),/process.env.CF_PAGES/);
 });
+
+test("model repetition starts assessment automatically and does not request another opt-in",()=>{
+ const p=read("src/PronunciationPractice.tsx");
+ assert.match(p,/if\(canAssess\)void assess\(blob,q\)/);
+ assert.match(p,/recordQuality==="quiet"\|\|recordQuality==="clipped"/);
+ assert.match(p,/canAssess=\(!independent\|\|modelPractice\)/);
+ assert.match(p,/Tentar avaliar novamente/);
+ assert.doesNotMatch(p,/Avaliação opcional · primeiro uso/);
+});
+test("versioned public pronunciation assets share a cache; never cache recordings or arbitrary requests",()=>{
+ const s=read("public/sw.js");
+ assert.match(s,/lexorune-pronunciada-v2/);
+ assert.match(s,/request.method!=="GET"\|\|url.origin!==self.location.origin/);
+ assert.match(s,/!url.search&&PACKAGE_PATHS.has\(url.pathname\)/);
+ assert.match(s,/const saved=await cache.match\(request\);if\(saved\)return saved/);
+ assert.match(s,/cache.put\(request,response.clone\(\)\)/);
+ assert.match(s,/\[0,1,2\].map\(n=>/);
+ assert.match(s,/\["en","es"\].flatMap/);
+ assert.doesNotMatch(s,/cache.put\(request,.*audio/);
+});
