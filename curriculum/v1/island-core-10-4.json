@@ -370,8 +370,8 @@
             "Leo"
           ],
           "passage": {
-            "en": "Good morning! My name is Leo. I have water. I need a map. I'm tired.",
-            "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa. Estoy cansado."
+            "en": "Good morning! My name is Leo. I have water. I need a map.",
+            "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa."
           },
           "question": {
             "en": "What's the name?",
@@ -400,8 +400,8 @@
             "agua"
           ],
           "passage": {
-            "en": "Good morning! My name is Leo. I have water. I need a map. I'm tired.",
-            "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa. Estoy cansado."
+            "en": "Good morning! My name is Leo. I have water. I need a map.",
+            "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa."
           },
           "question": {
             "en": "What does the person have?",
@@ -430,8 +430,8 @@
             "mapa"
           ],
           "passage": {
-            "en": "Good morning! My name is Leo. I have water. I need a map. I'm tired.",
-            "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa. Estoy cansado."
+            "en": "Good morning! My name is Leo. I have water. I need a map.",
+            "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa."
           },
           "question": {
             "en": "What does the person need?",
@@ -460,8 +460,8 @@
             "Eva"
           ],
           "passage": {
-            "en": "Hello! I'm Eva. I have a ticket. I need water. I'm fine.",
-            "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua. Estoy bien."
+            "en": "Hello! I'm Eva. I have a ticket. I need water.",
+            "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua."
           },
           "question": {
             "en": "What's the name?",
@@ -495,8 +495,8 @@
             "un pasaje"
           ],
           "passage": {
-            "en": "Hello! I'm Eva. I have a ticket. I need water. I'm fine.",
-            "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua. Estoy bien."
+            "en": "Hello! I'm Eva. I have a ticket. I need water.",
+            "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua."
           },
           "question": {
             "en": "What does the person have?",
@@ -525,8 +525,8 @@
             "agua"
           ],
           "passage": {
-            "en": "Hello! I'm Eva. I have a ticket. I need water. I'm fine.",
-            "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua. Estoy bien."
+            "en": "Hello! I'm Eva. I have a ticket. I need water.",
+            "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua."
           },
           "question": {
             "en": "What does the person need?",

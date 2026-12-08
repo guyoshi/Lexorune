@@ -291,7 +291,7 @@ export function chunkExamples(id:string,locale:string,ui:string){
  const f=examples.find(x=>x.ids.includes(id));if(!f)return [];
  const es=locale.startsWith("es"),english=ui==="en-GB";
  const prefix=id==="have-water"&&locale==="en-GB"?"Have you got ":f.en;
- return f.slots.map(([en,spanish,pt])=>({fixed:es?f.es:prefix,variable:es?(locale==="es-MX"?spanish.replace("un billete","un boleto"):spanish):en,suffix:es?f.esEnd??f.end:f.end,gloss:english?prefix+en+f.end:f.pt+pt+(f.ptEnd??(f.end.endsWith("?")?"?":"."))}));
+ return f.slots.map(([en,spanish,pt])=>({fixed:es?f.es:prefix,variable:es?(locale==="es-MX"?spanish.replace("un billete","un boleto"):spanish).replace("cansado/a","cansado"):en,suffix:es?f.esEnd??f.end:f.end,gloss:english?prefix+en+f.end:f.pt+pt+(f.ptEnd??(f.end.endsWith("?")?"?":"."))}));
 }
 
  // Only reuse previously introduced lexical slots in the live lesson. New fictional names are explicitly modelled.
