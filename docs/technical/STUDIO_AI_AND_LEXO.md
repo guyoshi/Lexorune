@@ -20,3 +20,6 @@
 
 
 08/12/2026 — Teste físico do criador: Lexo feliz após acerto no laboratório Aulas, sem som de acerto. Confirmado que IslandStudy e LessonReview já chamavam playFeedback, mas EarlyIslandLab apenas exibia feedback visual. Laboratório passa a chamar o mesmo playFeedback para acerto, nota ortográfica e erro após verificar resposta, com bloqueio contra duplicação, ID único por tentativa, cancelamento de fala anterior e supressão do clique genérico no botão Verificar. Respeita preferências de som, volume e vibração; sem salvar progresso/recibos e sem mudar regras de avaliação ou som em produção. CI/publicação e teste auditivo físico pendentes.
+
+
+08/12/2026 — Teste físico de escrita do criador: Thank yo (U final ausente) para agradecimento. Studio mostrava apenas Compare sua resposta quando incorreto, diferentemente da prática normal. Feedback do laboratório passa a explicitar correto/atenção à escrita/incorreto e mostrar resposta escrita e modelo. Adicionado par autoral exato thank yo → thank you ao cliente e catálogo privado do servidor; sem distância de edição, sem aceitação de palavra inteira ausente, sem alteração geral de gates, pontuação ou progressão. Revisões e atividades preservam suas políticas de evidência existentes; Studio não persiste progresso. Testes e publicação pendentes.

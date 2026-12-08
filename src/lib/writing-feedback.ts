@@ -22,6 +22,7 @@ const pairs:Record<string,string[][]>={
       "thankyou",
       "thank you"
     ],
+    ["thank yo","thank you"],
     [
       "pleaes",
       "please"

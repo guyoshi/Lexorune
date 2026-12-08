@@ -1,5 +1,6 @@
 begin;
 do $$ begin
+ if not lexorune_private.matches_minor_spelling('thank yo','thank you','en') or lexorune_private.matches_minor_spelling('thank','thank you','en') or lexorune_private.matches_minor_spelling('thank no','thank you','en') then raise exception 'thank you typo classification regression';end if;
  if not lexorune_private.matches_minor_spelling('holá muchas gracias','hola muchas gracias','es') then raise exception 'curated span not accepted';end if;
  if not lexorune_private.matches_minor_spelling('helo thankyou','hello thank you','en') then raise exception 'two curated spans not accepted';end if;
  if lexorune_private.matches_minor_spelling('holá no gracias','hola gracias','es') or lexorune_private.matches_minor_spelling('si','sí','es') or lexorune_private.matches_minor_spelling('ano','año','es') then raise exception 'semantic change accepted as spelling';end if;
