@@ -1,4 +1,5 @@
-export type PronunciationWord={text:string;prob:number;omitted:boolean};
+export type PronunciationPhone={ipa:string;prob:number;start?:number;end?:number};
+export type PronunciationWord={text:string;prob:number;omitted:boolean;presentProb?:number;soundsProb?:number;start?:number;end?:number;phones?:PronunciationPhone[]};
 export type LocalPronunciationResult={prob:number;words:PronunciationWord[];warnings:string[];focus:number|null};
 export type LocalPronunciationStatus="loading"|"scoring";
 export function parseLocalPronunciationResult(raw:unknown):LocalPronunciationResult{
@@ -8,7 +9,15 @@ export function parseLocalPronunciationResult(raw:unknown):LocalPronunciationRes
  if(r.error||!probability(r.prob)||!Array.isArray(r.words)||r.words.length<1||r.words.length>80||!Array.isArray(r.warnings)||r.warnings.some(w=>typeof w!=="string"))throw Error("invalid result");
  const words:PronunciationWord[]=r.words.map(w=>{
   if(!w||typeof w.text!=="string"||!w.text.trim()||w.text.length>100||!probability(w.prob)||typeof w.omitted!=="boolean")throw Error("invalid word");
-  return {text:w.text,prob:w.prob,omitted:w.omitted};
+  const time=(x:unknown):x is number=>typeof x==="number"&&Number.isFinite(x)&&x>=0&&x<=13.1;
+  const span=(x:{start?:unknown;end?:unknown})=>time(x.start)&&time(x.end)&&x.end>=x.start?{start:x.start,end:x.end}:{};
+  // Optional upstream fields: an older or incomplete result must not fabricate acoustic evidence.
+  const phones:PronunciationPhone[]|undefined=Array.isArray(w.phones)&&w.phones.length<=100?w.phones.flatMap((p:unknown)=>{
+   if(!p||typeof p!=="object")return [];
+   const q=p as Record<string,unknown>;
+   return typeof q.ipa==="string"&&q.ipa.trim()&&q.ipa.length<=32&&probability(q.prob)?[{ipa:q.ipa,prob:q.prob,...span(q)}]:[];
+  }):undefined;
+  return {text:w.text,prob:w.prob,omitted:w.omitted,...span(w),...(probability(w.present_prob)?{presentProb:w.present_prob}:{}),...(probability(w.sounds_prob)?{soundsProb:w.sounds_prob}:{}),...(phones?.length?{phones}:{})};
  });
  // A conservative suggestion, not a pass/fail judgement or calibrated percentage.
  const warnings=r.warnings.slice(0,20) as string[];
@@ -19,6 +28,17 @@ export function pronunciationFocus(words:readonly PronunciationWord[],warnings:r
  const limit=Number.isFinite(threshold)&&threshold>=0&&threshold<=1?threshold:0.35;
  if(warnings.length)return null;
  return words.map((w,i)=>({w,i})).filter(({w})=>!w.omitted&&w.prob<limit).sort((a,b)=>a.w.prob-b.w.prob)[0]?.i??null;
+}
+// Do not treat forced alignment as independent recognition or a calibrated verdict.
+export function pronunciationFeedback(result:LocalPronunciationResult,phrase:string,threshold=0.35){
+ const missing=result.words.filter(w=>w.omitted);
+ const focus=pronunciationFocus(result.words,result.warnings,threshold);
+ const naturalReduction=/^how are you[?!.]?$/i.test(phrase.trim());
+ if(result.warnings.length)return {kind:"uncertain" as const,focus:null};
+ if(missing.length)return {kind:"coverage" as const,focus:null};
+ if(focus!==null&&naturalReduction)return {kind:"natural-variation" as const,focus:null};
+ if(focus!==null)return {kind:"practice" as const,focus};
+ return {kind:"no-signal" as const,focus:null};
 }
 export function localPronunciationSupported(){return typeof Worker!=="undefined"&&typeof WebAssembly!=="undefined"&&typeof AudioContext!=="undefined"&&typeof OfflineAudioContext!=="undefined"&&typeof crypto!=="undefined"&&!!crypto.subtle;}
 export async function decodePronunciation(blob:Blob):Promise<Float32Array>{

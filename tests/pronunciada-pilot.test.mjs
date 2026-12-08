@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";
-import {parseLocalPronunciationResult,localPronunciationSupported,pronunciationFocus} from "../src/lib/local-pronunciation.ts";
+import {parseLocalPronunciationResult,localPronunciationSupported,pronunciationFocus,pronunciationFeedback} from "../src/lib/local-pronunciation.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const sample={prob:.7,words:[{text:"Good",prob:.9,omitted:false},{text:"morning",prob:.2,omitted:false}],warnings:[]};
 test("local results validate real probabilities and suggest a single uncertain word, not mastery",()=>{
@@ -55,4 +55,25 @@ test("versioned public pronunciation assets share a cache; never cache recording
 
 test("repeated scoring reuses one engine, failures and idle release resources, retry keeps audio",()=>{const c=read("src/lib/local-pronunciation.ts"),w=read("public/pronunciada-worker.js"),p=read("src/PronunciationPractice.tsx");assert.match(w,/if\(!scorer\)/);assert.match(w,/busy=false;\}/);assert.match(c,/idle=setTimeout\(release,60000\)/);assert.match(c,/if\(error\)\{release\(\);reject\(error\);\}/);assert.match(p,/engine.current\?\.dispose\(\);void assess\(\)/);assert.match(p,/Código do diagnóstico local/);});
 
-test("Studio threshold changes the suggestion for the reported false-negative sample without changing raw scores",()=>{const result=parseLocalPronunciationResult({prob:.731,words:[{text:"Good",prob:.981,omitted:false},{text:"morning",prob:.481,omitted:false}],warnings:[]});assert.equal(result.focus,null);assert.equal(pronunciationFocus(result.words,[],.65),1);assert.equal(pronunciationFocus(result.words,[],.35),null);assert.equal(pronunciationFocus(result.words,["uncertain"],.65),null);assert.equal(result.words[0].prob,.981);assert.match(read("src/PronunciationPractice.tsx"),/pronunciationFocus\(report.words,report.warnings,lab\?\.threshold\)/);assert.match(read("src/Studio.tsx"),/key=\{variant\+phrase\+strictness\}/);});
+test("Studio threshold changes the suggestion for the reported false-negative sample without changing raw scores",()=>{const result=parseLocalPronunciationResult({prob:.731,words:[{text:"Good",prob:.981,omitted:false},{text:"morning",prob:.481,omitted:false}],warnings:[]});assert.equal(result.focus,null);assert.equal(pronunciationFocus(result.words,[],.65),1);assert.equal(pronunciationFocus(result.words,[],.35),null);assert.equal(pronunciationFocus(result.words,["uncertain"],.65),null);assert.equal(result.words[0].prob,.981);assert.match(read("src/PronunciationPractice.tsx"),/pronunciationFeedback\(report,phrase,lab\?\.threshold\)/);assert.match(read("src/Studio.tsx"),/key=\{variant\+phrase\}/);});
+
+test("optional real alignment and phone evidence is validated, never invented",()=>{
+ const a=parseLocalPronunciationResult({...sample,words:[{text:"Thank",prob:.8,omitted:false,present_prob:.92,sounds_prob:.7,start:.1,end:.8,phones:[{ipa:"θ",prob:.4,start:.1,end:.2},{ipa:"x",prob:2},{ipa:"æ",prob:.9,start:2,end:1}]}]});
+ assert.equal(a.words[0].presentProb,.92);assert.equal(a.words[0].soundsProb,.7);
+ assert.deepEqual(a.words[0].phones,[{ipa:"θ",prob:.4,start:.1,end:.2},{ipa:"æ",prob:.9}]);
+ assert.equal(parseLocalPronunciationResult(sample).words[0].phones,undefined);
+});
+test("pedagogical interpretation prioritises unconfirmed words and avoids overcorrecting known natural reductions",()=>{
+ const report=parseLocalPronunciationResult({prob:.649,words:[{text:"How",prob:.793,omitted:false},{text:"are",prob:.726,omitted:false},{text:"you",prob:.430,omitted:false}],warnings:[]});
+ assert.deepEqual(pronunciationFeedback(report,"How are you?",.65),{kind:"natural-variation",focus:null});
+ assert.deepEqual(pronunciationFeedback({...report,words:[...report.words.slice(0,2),{...report.words[2],omitted:true}]},"How are you?",.65),{kind:"coverage",focus:null});
+ assert.deepEqual(pronunciationFeedback(report,"Another reference",.65),{kind:"practice",focus:2});
+ assert.equal(pronunciationFeedback({...report,warnings:["noise"]},"How are you?",.65).kind,"uncertain");
+});
+test("Studio compares same retained blob serially and does not remount on strictness changes",()=>{
+ const p=read("src/PronunciationPractice.tsx"),s=read("src/Studio.tsx");
+ assert.match(p,/const blob=captured.current;/);assert.match(p,/\[\.3,\.5,\.7,\.9\]/);
+ assert.match(p,/await engine.current!\.assess\(blob,job.phrase,variant/);
+ assert.match(p,/lab.references\?\.includes\(alternative\)/);
+ assert.match(s,/key=\{variant\+phrase\}/);assert.doesNotMatch(s,/key=\{variant\+phrase\+strictness/);
+});

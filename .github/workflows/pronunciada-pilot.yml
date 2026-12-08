@@ -70,6 +70,8 @@ jobs:
               for(const x of [result.valid.result,result.authored.result,result.lab.result]){
                 assert.ok(Number.isFinite(x.prob)&&x.prob>=0&&x.prob<=1);
                 assert.ok(x.words.length&&x.words.every(w=>typeof w.text==='string'&&Number.isFinite(w.prob)));
+                assert.ok(x.words.some(w=>Array.isArray(w.phones)&&w.phones.some(p=>typeof p.ipa==='string'&&Number.isFinite(p.prob))),'real WASM phone evidence missing');
+                assert.ok(x.words.some(w=>Number.isFinite(w.present_prob)),'real WASM presence evidence missing');
                 console.log(lang,'real score',x.prob,'words',x.words.length,'warnings',JSON.stringify(x.warnings));
               }
               assert.equal(result.quiet.code,'quiet');
