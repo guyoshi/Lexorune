@@ -1,0 +1,51 @@
+name: Published PWA smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publication-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  public-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check public HTML, PWA assets and current Island features
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const origin='https://lexorune.pages.dev';
+          async function get(path,type) {
+            const url=new URL(path,origin);
+            assert.equal(url.origin,origin);
+            const r=await fetch(url,{signal:AbortSignal.timeout(20000),cache:'no-store'});
+            assert.ok(r.ok,url+' HTTP '+r.status);
+            assert.ok(type.test(r.headers.get('content-type')||''),url+' wrong MIME');
+            console.log(url.pathname,r.status,r.headers.get('content-type'));
+            return r;
+          }
+          const html=await (await get('/',/text\/html/)).text();
+          const manifest=await (await get('/manifest.webmanifest',/json|manifest/)).json();
+          assert.equal(manifest.display,'standalone');
+          assert.equal(manifest.start_url,'/');
+          for(const size of [192,512]){
+            const icon=manifest.icons.find(x=>x.sizes===size+'x'+size&&x.type==='image/png');
+            assert.ok(icon);
+            const bytes=new Uint8Array(await (await get(icon.src,/image\/png/)).arrayBuffer());
+            assert.deepEqual([...bytes.slice(0,8)],[137,80,78,71,13,10,26,10]);
+          }
+          await get('/sw.js',/javascript/);
+          await get('/offline.html',/text\/html/);
+          const scripts=[...html.matchAll(/<script[^>]+src=["']([^"']+\.js)["']/g)].map(x=>x[1]);
+          assert.ok(scripts.length,'No script in public HTML');
+          const bundles=await Promise.all(scripts.map(async x=>await (await get(x,/javascript/)).text()));
+          const bundle=bundles.join('\n');
+          console.log('Island lexical and postcard markers:',bundle.includes('lex-')&&bundle.includes('island.postcard.01'));
+          assert.ok(bundle.includes('lex-')&&bundle.includes('island.postcard.01'),'New Island feature markers not in public entry bundle; deploy or lazy chunk needs separate verification');
+          console.log('Public HTML, manifest, icons, offline worker and Island feature markers passed. Native installation and authenticated UI are not tested.');
+          JS
