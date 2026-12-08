@@ -10,7 +10,7 @@ export function ApplicationScene({id}:{id:unknown}){
  const label=s.label[locale==="en-GB"?1:0];
  return <figure className="oral-scene" style={{"--oral-light":`url("${s.light}")`,"--oral-dark":`url("${s.dark}")`} as CSSProperties}>
  {photo&&failed!==photo.id&&<img className={"oral-photo"+(showing?" ready":"")} src={photo.url} referrerPolicy="no-referrer" alt={photo.alt[locale==="en-GB"?1:0]} decoding="async" onLoad={()=>setLoaded(photo.id)} onError={()=>setFailed(photo.id)}/>}
- <svg hidden={showing} viewBox="0 0 320 144" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
+ <svg className={showing?"oral-fallback-hidden":undefined} aria-hidden={showing||undefined} viewBox="0 0 320 144" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
  <g stroke="#554C55" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
  <ellipse cx="160" cy="127" rx="98" ry="9" fill="#53495B" opacity=".22" stroke="none"/>
  {id==="bakery"&&<><rect x="83" y="46" width="154" height="82" rx="5" fill="#F6D6AD"/><path d="M75 48L90 20H230L245 48Z" fill="#F6EFE0"/><path d="M100 20L93 48M130 20L128 48M160 20V48M190 20L192 48M220 20L227 48" stroke="#D27D6A" strokeWidth="16"/><rect x="94" y="59" width="132" height="46" rx="3" fill="#C5E4E5"/>{[118,160,202].map(x=><g key={x}><path d={`M${x-13} 92q-6-16 13-22q18 5 13 22Z`} fill="#DBAA63"/><path d={`M${x-5} 79l5 4m3-6 5 4`} stroke="#FBE8B9"/></g>)}<rect x="76" y="104" width="168" height="12" rx="4" fill="#A87953"/></>}
