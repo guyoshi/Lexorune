@@ -2,7 +2,7 @@ import {earlyPhases,target} from "./early-island.ts";
 import type {TargetLocale} from "./early-island";
 import type {GrammarError} from "./review";
 export type BlockExercise={id:string;phase_id:string;frame_id:string;required_chunks:string[];target_locale:string;prompt_pt:string;prompt_en:string;model:string};
-export type BlockAttempt={id:string;exercise_id:string;mode:"model"|"recognition"|"production";result:"ungraded"|"correct"|"incorrect";grammar_error:GrammarError|null;created_at:string;elapsed_ms?:number|null};
+export type BlockAttempt={id:string;exercise_id:string;mode:"model"|"recognition"|"production";result:"ungraded"|"correct"|"incorrect";grammar_error:GrammarError|null;feedback_note?:"spelling"|null;created_at:string;elapsed_ms?:number|null};
 export type BlockPlan={exercise:BlockExercise;scaffold:boolean};
 // Model words must come from the actual taught canonical forms, not merely a phase's theme.
 const chunks=new Map(earlyPhases.flatMap(p=>p.chunks.map(c=>[c.id,c] as const)));
