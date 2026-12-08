@@ -110,9 +110,10 @@ export function lexicalEntries(set:LexicalSet,locale:string):LexicalEntry[]{
  const es=locale.startsWith("es");
  if(set.priority){const lang=es?"es":"en";if(set.language!==lang)return [];return set.priority.map(([form,pt,cue,model,translationPt])=>{
   const example=locale==="es-MX"?model.replace(/\bbilletes\b/g,"boletos").replace(/\bbillete\b/g,"boleto"):model;
+  const phrase=lang==="en"&&form==="i"?"I":form;
   const aliases=form==="sólo"||form==="solo"?["solo","sólo"]:form==="gonna"?["gonna","going to"]:[form];
   const note:readonly [string,string]=form==="sólo"?["A grafia usual é solo, sem acento. Você pode encontrar sólo em textos mais antigos ou em casos de ambiguidade; ambas serão aceitas aqui.","The usual spelling is solo. Sólo occurs in older texts or permitted ambiguous contexts; both are accepted here."]:form==="gonna"?["Forma informal da fala. Em escrita neutra, use going to.","Informal spoken form. In neutral writing, use going to."]:["Neste exercício, pratique apenas a palavra destacada no modelo.","Practise only the highlighted word in this model."];
-  return {id:"lex-"+locale.toLowerCase()+"-freq-"+String(priorityRanks[lang][form]).padStart(3,"0"),phase:set.phase,setId:set.id,phrase:form,meaning:[pt,cue],example,note,aliases,cloze:priorityCloze(form,example),translationPt};
+  return {id:"lex-"+locale.toLowerCase()+"-freq-"+String(priorityRanks[lang][form]).padStart(3,"0"),phase:set.phase,setId:set.id,phrase,meaning:[pt,cue],example,note,aliases,cloze:priorityCloze(form,example),translationPt};
  });}
  return set.rows.map(row=>{
   // rows are compact: id, EN, ES, EN cue, EN example, ES example.
