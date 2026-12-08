@@ -466,3 +466,5 @@ progress{height:14px;border:2px solid var(--line)}
 :root[data-theme=dark] .optional-scene{background-image:linear-gradient(0deg,#29234025,#29234020),var(--extra-dark)}
 @media(prefers-color-scheme:dark){:root[data-theme=auto] .optional-scene{background-image:linear-gradient(0deg,#29234025,#29234020),var(--extra-dark)}}
 @media(prefers-reduced-motion:reduce){.world-node.extra-node.extra-revealing,.world-node.extra-node.extra-revealing::after,.extra-reveal-path{animation:none}}
+
+.pronunciation-assessment{display:grid;gap:8px;margin-top:8px}.pronunciation-assessment .tip-row{justify-content:flex-start;align-items:center;gap:8px}.pronunciation-assessment .icon-action{flex:1}.pronunciation-words{line-height:1.75;overflow-wrap:anywhere}.pronunciation-focus{font-weight:700;text-decoration:underline 2px;text-underline-offset:4px;color:var(--text);background:var(--soft);border-radius:4px;padding:2px}.pronunciation-uncertain{text-decoration:underline dotted;text-underline-offset:4px}.pronunciation-assessment a{font-size:.75rem;justify-self:start}
