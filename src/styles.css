@@ -448,3 +448,5 @@ progress{height:14px;border:2px solid var(--line)}
 @media(prefers-color-scheme:dark){:root[data-theme=auto] .oral-scene{background-image:linear-gradient(0deg,#29234044,#29234033),var(--oral-dark)}}
 
 .oral-scene svg.oral-fallback-hidden{display:none}.oral-photo{display:none;width:100%;height:auto;max-height:168px;object-fit:contain;background:var(--surface)}.oral-photo.ready{display:block}.oral-photo-credit{font-size:.7rem}.oral-photo-credit a,.media-admin a{color:var(--accent);text-decoration:underline}.media-admin{margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:12px}.media-admin summary{cursor:pointer}.media-admin-row{display:grid;gap:4px;padding:8px 0;border-bottom:1px solid var(--border)}
+
+.postcard-illustration{display:grid;place-items:center;min-height:84px;font-size:3rem;background:var(--soft);border:1px solid var(--border);border-radius:14px}
