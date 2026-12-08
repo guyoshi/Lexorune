@@ -50,7 +50,7 @@ export type LessonMinutes=5|15|30;
 export type LessonModality="writing"|"recognition"|"listening"|"speaking";
 export type LessonReviewKey={item_id:string;modality:LessonModality};
 export type GrammarError="conjugation"|"article"|"pronoun"|"word_order";
-export type LessonEvent=LessonReviewKey&{id:string;result:"correct"|"incorrect";created_at:string;elapsed_ms?:number|null;error_kind?:"spelling"|"unclassified";grammar_error?:GrammarError|null;timing_policy?:"active-v2"|null};
+export type LessonEvent=LessonReviewKey&{id:string;result:"correct"|"incorrect";created_at:string;elapsed_ms?:number|null;error_kind?:"spelling"|"unclassified"|null;grammar_error?:GrammarError|null;timing_policy?:"active-v2"|null};
 export type LessonMemory=ReturnType<typeof schedule>&{errors:number};
 export const lessonKey=(x:LessonReviewKey)=>x.item_id+":"+x.modality;
 export const lessonBudget=(minutes:LessonMinutes)=>minutes===5?{seconds:60,cap:3}:minutes===15?{seconds:240,cap:8}:{seconds:480,cap:12};
