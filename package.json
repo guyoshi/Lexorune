@@ -11,7 +11,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postbuild": "node scripts/prepare-pronunciada.mjs",
+    "prepare:pronunciation": "node scripts/prepare-pronunciada.mjs --required"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.108.1",
