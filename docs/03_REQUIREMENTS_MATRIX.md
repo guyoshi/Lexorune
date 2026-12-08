@@ -222,3 +222,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Personalização de voz do Lexo solicitada pelo criador: usar naturalmente o nome/apelido escolhido no cadastro, sem repetir em cada frase. Implementado vocativo local na interface (cadastro, saudações selecionadas, início de fase, instruções e feedback espaçados, revisão e celebração de meta), com fallback sem nome. Frequência inicial determinística: instruções em ordinais 2 mod 5 e feedback 4 mod 5, sem mudar conteúdo pedagógico, áudio-modelo, correção, progressão, payloads IA ou banco. Manter textos breves e naturais, nome editável pelo perfil. Testes automatizados adicionados; confirmar CI e validação visual. Versão 0.1.1 mantida.
+
+
+08/12/2026 — Ilha: expansão lexical suplementar e dois postais piloto implementados; ortografia leve persistente em revisão e blocos. Gates e metas CEFR mantidos. Verificação SQL/CI e HTTP concluída; frequência prioritária e testes reais ainda abertos. [Relatório de validação](pedagogy/ISLAND_VALIDATION_2026-12-08.md).
