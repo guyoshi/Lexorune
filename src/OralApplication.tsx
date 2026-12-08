@@ -3,6 +3,7 @@ import {PronunciationPractice} from "./PronunciationPractice";
 import {RuneCompanion} from "./RuneCompanion";
 import {useUi} from "./lib/i18n";
 import {oralApplication} from "./lib/oral-application";
+import {ApplicationScene} from "./ApplicationScene";
 import {useActiveStudy} from "./lib/use-daily-journey";
 import {syncDaily} from "./lib/journey-sync";
 import type {Adventure} from "./lib/onboarding";
@@ -13,5 +14,5 @@ export function OralApplication({adventure,phase,known}:{adventure:Adventure;pha
  useActiveStudy(adventure,open&&!!mission);
  useEffect(()=>()=>{void syncDaily(adventure).catch(()=>{});},[adventure.id,adventure.target_locale]);
  if(!mission)return null;
- return <section className="oral-application"><RuneCompanion say={mission.prompt[locale==="en-GB"?1:0]}/><details open={open} onToggle={e=>setOpen(e.currentTarget.open)}><summary>{l("Aplicar na vida real · falar","Use it in real life · speak")}</summary>{open&&<PronunciationPractice independent key={phase+":"+variant} phrase={mission.phrase} variant={variant} itemId={mission.chunks[0]}/>}</details></section>;
+ return <section className="oral-application"><RuneCompanion say={mission.prompt[locale==="en-GB"?1:0]}/><details open={open} onToggle={e=>setOpen(e.currentTarget.open)}><summary>{l("Aplicar na vida real · falar","Use it in real life · speak")}</summary>{open&&<><ApplicationScene id={mission.sceneId}/><PronunciationPractice independent key={phase+":"+variant} phrase={mission.phrase} variant={variant} itemId={mission.chunks[0]}/></>}</details></section>;
 }

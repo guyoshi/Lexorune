@@ -1,4 +1,5 @@
 import {earlyPhases,target} from "./early-island.ts";
+import {sceneForPhase} from "./application-scenes.ts";
 import type {TargetLocale} from "./early-island";
 type Mission={chunks:string[];prompt:readonly [string,string]};
 const missions:Record<string,Mission>={
@@ -18,5 +19,5 @@ const missions:Record<string,Mission>={
 const chunks=new Map(earlyPhases.flatMap(p=>p.chunks.map(c=>[c.id,c] as const)));
 export function oralApplication(phase:string,variant:TargetLocale,known:ReadonlySet<string>){
  const m=missions[phase];if(!m||!m.chunks.every(id=>known.has(id)&&chunks.has(id)))return null;
- return {prompt:m.prompt,phrase:m.chunks.map(id=>target(chunks.get(id)!,variant)).join(" "),chunks:m.chunks};
+ return {sceneId:sceneForPhase(phase),prompt:m.prompt,phrase:m.chunks.map(id=>target(chunks.get(id)!,variant)).join(" "),chunks:m.chunks};
 }
