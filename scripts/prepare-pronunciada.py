@@ -10,7 +10,7 @@ UPSTREAM = "https://raw.githubusercontent.com/moglearn/pronunciada/d2bbedcf558ac
 PREFIX = "pronunciada-browser/"
 CHUNK = 20 * 1024 * 1024
 CACHE = ROOT / "node_modules/.cache/lexorune-pronunciada"
-DEST = ROOT / "dist/pronunciada/v1"
+DEST = ROOT / "dist/pronunciada/v2"
 
 def get(url, maximum):
     with urllib.request.urlopen(url, timeout=100) as response:
@@ -47,7 +47,7 @@ def prepare(smoke=False):
             assert len(model) == 52323977
             parts = []
             for index, offset in enumerate(range(0, len(model), CHUNK)):
-                name = "models/model-" + str(index) + ".part"
+                name = "models/model-" + str(index) + ".bin"
                 data = model[offset:offset+CHUNK]
                 write(name, data)
                 parts.append({"path":name,"size":len(data),"sha256":hashlib.sha256(data).hexdigest()})
