@@ -245,3 +245,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Lexo: 100 falas gerais, 20 por interesse, sete dias e janela datada de 30 dias, fallback independente da IA. Nivelamento base: catálogo do mundo e aprendizagem seletiva, histórico unificado e erros, não abre mundos nem atribui domínio. 236 testes aprovados (48168328041), ver [relatório](pedagogy/WORLD_KNOWLEDGE_AND_LEXO.md).
+
+
+08/12/2026 — Studio: proprietário confirmado abre administrador antes de onboarding, modo Jogo voluntário, laboratório IA manual isolado (mesmos validadores, exemplos locais, comparação de falas e aulas), CSS de seleção touch/desktop estabilizado. Lexo prioriza expressões realmente praticadas há 2–3 dias civis sem ultrapassar datas especiais; 7 falas de aniversário e 3 por ocasião catalogada, sem exportar datas privadas. CI 238/238 em 48170310335. Teste real proprietário/dispositivo e resposta IA externa pendentes. Sem versão nova. [Relatório]( technical/STUDIO_AI_AND_LEXO.md)

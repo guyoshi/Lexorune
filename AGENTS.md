@@ -77,3 +77,6 @@ Regra vinculante: antes de ampliar conteúdos, consultar docs/pedagogy/FREQUENCY
 
 
 08/12/2026 — Gui aprovou Lexo sete dias, histórico 30 dias civis e base do nivelamento: catálogo de conhecimentos por mundo com consulta sem evidência, aprendizagem seletiva e revisão de itens realmente reconhecidos, erros não aprendidos sinalizados como lacuna; jamais atribuir aprovação de fases puladas. 100 falas gerais, 20 por interesse, prioridade datas especiais. Não abrir mundos/alterar gates antes da avaliação de nivelamento validada; futuras fases usam catálogo autorado, extras secretos não revelados. [Base](docs/pedagogy/WORLD_KNOWLEDGE_AND_LEXO.md).
+
+
+08/12/2026 — Studio: proprietário confirmado abre administrador antes de onboarding, modo Jogo voluntário, laboratório IA manual isolado (mesmos validadores, exemplos locais, comparação de falas e aulas), CSS de seleção touch/desktop estabilizado. Lexo prioriza expressões realmente praticadas há 2–3 dias civis sem ultrapassar datas especiais; 7 falas de aniversário e 3 por ocasião catalogada, sem exportar datas privadas. CI 238/238 em 48170310335. Teste real proprietário/dispositivo e resposta IA externa pendentes. Sem versão nova. [Relatório]( docs/technical/STUDIO_AI_AND_LEXO.md)

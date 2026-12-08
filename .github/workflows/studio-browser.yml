@@ -8,6 +8,10 @@ on:
       - 'src/Studio.tsx'
       - 'src/StudioAiLab.tsx'
       - 'src/LearnerApp.tsx'
+      - 'src/lib/locale-route.ts'
+      - 'src/lib/lexo-calendar.ts'
+      - 'src/StudioAiLab.tsx'
+      - 'src/LearnerApp.tsx'
       - 'src/SettingsView.tsx'
       - 'src/TeachingPack.tsx'
       - 'src/lib/lexo-calendar.ts'
@@ -88,6 +92,22 @@ jobs:
               await p.getByRole('button',{name:'Revisão',exact:true}).click();
               await p.getByLabel('Dias simulados').selectOption('30');
               await fit();
+              await p.getByRole('button',{name:'IA e personalização',exact:true}).click();
+              await p.getByRole('heading',{name:'Laboratório de IA e personalização'}).waitFor();
+              await p.getByLabel('Interesse',{exact:true}).selectOption('travel');
+              await p.getByRole('button',{name:'Carregar exemplo local (não é resposta de IA)'}).click();
+              await p.getByRole('button',{name:'Validar e visualizar'}).click();
+              await p.getByRole('heading',{name:'Falas validadas',exact:false}).waitFor();
+              await p.getByLabel('Resultado da IA').fill('[{"template_id":"invented"}]');
+              await p.getByRole('button',{name:'Validar e visualizar'}).click();
+              await p.getByText('Resposta inválida para esta missão.',{exact:false}).waitFor();
+              await p.getByRole('button',{name:'Personalizar aulas',exact:true}).click();
+              await p.getByRole('button',{name:'Carregar exemplo local (não é resposta de IA)'}).click();
+              await p.getByRole('button',{name:'Validar e visualizar'}).click();
+              await p.getByRole('heading',{name:'Aula com IA'}).waitFor();
+              await fit();
+              assert.deepEqual(errors,[]);
+              console.log(name,'manual AI lab with local examples and invalid JSON passed; no actual AI response requested');
               await p.getByRole('button',{name:'Novidades',exact:true}).click();
               await p.getByRole('heading',{name:'Uma nova aventura te espera!'}).waitFor();
               await p.getByLabel('JSON do anúncio').fill('bad json');
@@ -198,7 +218,7 @@ jobs:
               const html=await (await fetch(origin+'/?studio-smoke='+i,{cache:'no-store',signal:AbortSignal.timeout(15000)})).text();
               const scripts=[...html.matchAll(/<script[^>]+src=["']([^"']+\.js)["']/g)].map(x=>x[1]);
               const js=(await Promise.all(scripts.map(x=>fetch(new URL(x,origin),{signal:AbortSignal.timeout(15000)}).then(r=>r.text())))).join('');
-              found=js.includes('Lexorune Studio')&&js.includes('release_notice_seen')&&js.includes('Diagnóstico técnico local')&&js.includes('Conhecimentos do mundo')&&js.includes('Aprender esta expressão')&&js.includes('Minha cauda pediu férias')&&js.includes('Laboratório de IA e personalização')&&js.includes('Minha cauda lembra de');
+              found=js.includes('Lexorune Studio')&&js.includes('release_notice_seen')&&js.includes('Diagnóstico técnico local')&&js.includes('Conhecimentos do mundo')&&js.includes('Aprender esta expressão')&&js.includes('Minha cauda pediu férias')&&js.includes('Laboratório de IA e personalização')&&js.includes('Feliz aniversário! Eu ia acender as velas')&&js.includes('Laboratório de IA e personalização')&&js.includes('Minha cauda lembra de');
               if(found)break;
             }catch{}
             await new Promise(r=>setTimeout(r,10000));
