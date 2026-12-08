@@ -16,3 +16,6 @@ Implementação 07/12: Lexo usa coleção cultural curada em src/lib/lexo-discov
 
 
 08/12/2026 — Personalização de voz do Lexo solicitada pelo criador: usar naturalmente o nome/apelido escolhido no cadastro, sem repetir em cada frase. Implementado vocativo local na interface (cadastro, saudações selecionadas, início de fase, instruções e feedback espaçados, revisão e celebração de meta), com fallback sem nome. Frequência inicial determinística: instruções em ordinais 2 mod 5 e feedback 4 mod 5, sem mudar conteúdo pedagógico, áudio-modelo, correção, progressão, payloads IA ou banco. Manter textos breves e naturais, nome editável pelo perfil. Testes automatizados adicionados; confirmar CI e validação visual. Versão 0.1.1 mantida.
+
+
+08/12/2026 — Criador solicitou evolução do Lexo para idioma-alvo por compreensão real. Regra em docs/pedagogy/LEXO_LANGUAGE_PROGRESSION.md: Pre-A1 expressões conhecidas, A1 frases curtas, A2 humor literal e microdiálogos, B1 conversas naturais, B2 alvo padrão elegível; complexidade pragmática e pré-requisitos por fala/modalidade, apoio opcional, datas especiais/rotação preservadas. Não confundir meta lexical, mundo ou nivelamento com domínio. Sem porcentagem obrigatória de idioma, sem implementação ainda; integrar aos inventários, Studio e piloto humano.

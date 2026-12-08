@@ -134,3 +134,6 @@ Incremento em branch: revisão FSRS por expressão descoberta, modalidade escrit
 
 
 08/12/2026 — Base de nivelamento autorizada e construída: catálogo por mundo, recuperação pontual, reconhecimento e reforço via revisão; próximos: diagnóstico adaptativo, acesso por evidência, mapeamento de pré-requisitos em mundos avançados, catálogo de cada mundo autorado e validação humana. Não liberar mundos em preparação. Lexo sete dias implementado.
+
+
+08/12/2026 — Criador solicitou evolução do Lexo para idioma-alvo por compreensão real. Regra em docs/pedagogy/LEXO_LANGUAGE_PROGRESSION.md: Pre-A1 expressões conhecidas, A1 frases curtas, A2 humor literal e microdiálogos, B1 conversas naturais, B2 alvo padrão elegível; complexidade pragmática e pré-requisitos por fala/modalidade, apoio opcional, datas especiais/rotação preservadas. Não confundir meta lexical, mundo ou nivelamento com domínio. Sem porcentagem obrigatória de idioma, sem implementação ainda; integrar aos inventários, Studio e piloto humano.

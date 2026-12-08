@@ -259,3 +259,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Studio: proprietário confirmado abre administrador antes de onboarding, modo Jogo voluntário, laboratório IA manual isolado (mesmos validadores, exemplos locais, comparação de falas e aulas), CSS de seleção touch/desktop estabilizado. Lexo prioriza expressões realmente praticadas há 2–3 dias civis sem ultrapassar datas especiais; 7 falas de aniversário e 3 por ocasião catalogada, sem exportar datas privadas. CI 238/238 em 48170310335. Teste real proprietário/dispositivo e resposta IA externa pendentes. Sem versão nova. [Relatório]( technical/STUDIO_AI_AND_LEXO.md)
+
+
+08/12/2026 — Criador solicitou evolução do Lexo para idioma-alvo por compreensão real. Regra em docs/pedagogy/LEXO_LANGUAGE_PROGRESSION.md: Pre-A1 expressões conhecidas, A1 frases curtas, A2 humor literal e microdiálogos, B1 conversas naturais, B2 alvo padrão elegível; complexidade pragmática e pré-requisitos por fala/modalidade, apoio opcional, datas especiais/rotação preservadas. Não confundir meta lexical, mundo ou nivelamento com domínio. Sem porcentagem obrigatória de idioma, sem implementação ainda; integrar aos inventários, Studio e piloto humano.
