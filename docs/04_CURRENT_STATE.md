@@ -279,3 +279,15 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Teste físico do criador: referência Good morning!, pronúncia deliberadamente alterada descrita como 'Guuda mornan', resultado bruto geral .731, Good .981, morning .481, 8.65 s; sem sugestão a .35 (parâmetros efetivos do teste não exibidos). Relato de falso negativo pedagógico, áudio não disponível para auditoria; não afirmar erro fonético específico. Identificado bug do Studio: slider de limiar só afetava rótulo diagnóstico, foco mantinha .35 fixo. Corrigido foco compartilhado parametrizado, slider não desmonta gravação nem recalcula probabilidade; mensagem sem sinalização esclarece que não confirma correção. Rigor continua exigindo nova gravação, padrão .30/.35 inalterado. Teste reproduz números relatados, .65 sinaliza morning mas não Good, sem alegar solução de precisão. Próxima calibração: mesma frase corretamente, vogais/sílabas alteradas, omissões, silêncio e sotaques legítimos, comparar vários rigores/limiares e falsos positivos/negativos por idioma; não aumentar globalmente por uma amostra. CI novo pendente; CI anterior do motor 48179283326 e 48179283441 concluído com sucesso, não valida precisão humana. Sem versão nova.
+
+
+08/12/2026 — Teste comparativo físico Studio 22:56–22:57 (quatro capturas, ordem e pronúncia informadas pelo criador; áudio e parâmetros de rigor/limiar não constam nas capturas; não presumir .70/.65). Referência Good morning!, versão 0.2.0. Todos sem indicação abaixo do limiar.
+
+| Tentativa relatada | Geral | Good | morning | Tempo s |
+|---|---:|---:|---:|---:|
+| Good morning (correta) | .958 | .977 | .940 | 8.75 |
+| Goodie morninghi (sotaque brasileiro imitado) | .881 | .956 | .850 | 3.12 |
+| Gooda mornan (alterada) | .899 | .970 | .861 | 3.34 |
+| Gu morna (truncada) | .804 | .946 | .934 | 3.67 |
+
+Quatro avaliações consecutivas retornaram resultado; 2–4 média 3.38 s vs primeira 8.75 s (~61% menos tempo), compatível com reutilização, não certifica estabilidade prolongada. Ordem geral não separa sotaque imitado de alteração (caso 3 acima de 2); limiar único por palavra tampouco separa estes exemplos, caso 4 morning quase igual à tentativa 1. Não há classificação fonética humana/áudio e não há prova de mecanismo exato. Não aumentar rigor/limiar global, nem atribuir nota/aprovação. Próxima investigação: inspecionar API real para evidência de fonemas, alinhamento, duração e omissões; distinguir reconhecimento de conteúdo e qualidade fonética; comparar repetição correta, variação legítima, vogais/consoantes alteradas, truncamento, palavra ausente, frase não relacionada e silêncio; registrar configurações reais por amostra e tempos. Usar corpus diversificado e controles, não criar limiares com quatro amostras. Considerar indicador de incerteza por frase apenas após calibração; preservar feedback conservador e prática local gratuita. CI da correção de limiar confirmado 48180711973, 48180712042, 48180711982. Apenas documentação nesta entrega, nenhuma mudança de runtime ou versão.
