@@ -9,7 +9,7 @@ test("64 authored lexical units per locale with explicit models, valid parent st
  const all=new Set();
  assert.equal(lexicalSets.length,11);
  for(const set of lexicalSets){assert.ok(earlyPhases.some(p=>p.id===set.phase&&p.chunks.length));assert.ok(set.rows.length>=5&&set.rows.length<=6);}
- for(const v of locales){const entries=lexicalCatalogue(v);assert.equal(entries.length,64);assert.equal(new Set(entries.map(e=>e.phrase)).size,64);
+ for(const v of locales){const entries=lexicalSets.flatMap(s=>lexicalEntries(s,v));assert.equal(entries.length,64);assert.equal(new Set(entries.map(e=>e.phrase)).size,64);
  for(const e of entries){assert.ok(e.meaning.every(Boolean));assert.ok(e.example.toLowerCase().includes(e.phrase.toLowerCase())||({uno:"un",esperar:"espera",hablar:"habla",escuchar:"escucha",llamar:"llama"}[e.phrase]&&e.example.toLowerCase().includes({uno:"un",esperar:"espera",hablar:"habla",escuchar:"escucha",llamar:"llama"}[e.phrase])),e.id);assert.ok(e.aliases.includes(e.phrase));assert.ok(isLexicalItemId(e.id));assert.ok(!all.has(e.id));all.add(e.id);}
  }
  assert.equal(all.size,256);
