@@ -389,3 +389,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 - Quatro encontros opcionais no arquipélago receberam cenários claro/escuro autorais em WebP leve e pequenos objetos no terreno, com arte compartilhada entre EN/ES.
 - O primeiro toque no brilho revela o medalhão e o caminho com animação curta e som de descoberta existente; o segundo abre a atividade. Movimento reduzido respeitado.
 - A versão oficial permanece 0.1.1; validação completa depende de CI e revisão visual.
+
+
+08/12/2026 — 0.1.1: restauração de mix de áudio e feedback tátil; ponte pedagógica local por idioma/nível e opção de contexto nos prompts manuais; banco de 100 formas prioritárias EN/ES, reconhecimento contextual e recuperação escrita, revisão; testes CI aprovados. Sem nova dependência ou migração; fala fonética automática continua não implementada. [Contrato e evidências](docs/technical/PERSONALISATION_WITHOUT_AI.md).
