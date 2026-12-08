@@ -49,3 +49,44 @@ jobs:
           assert.ok(bundle.includes('lex-')&&bundle.includes('island.postcard.01'),'New Island feature markers not in public entry bundle; deploy or lazy chunk needs separate verification');
           console.log('Public HTML, manifest, icons, offline worker and Island feature markers passed. Native installation and authenticated UI are not tested.');
           JS
+  public-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.55.0
+      - name: Open published login on desktop and emulated mobile
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium,devices} from 'playwright';
+          const browser=await chromium.launch({channel:'chrome',headless:true});
+          try {
+            for(const [name,options] of [['desktop',{viewport:{width:1366,height:768}}],['mobile',{...devices['Pixel 7']}]]){
+              const context=await browser.newContext(options);
+              const page=await context.newPage();
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              await page.goto('https://lexorune.pages.dev',{waitUntil:'domcontentloaded'});
+              await page.locator('form').waitFor({timeout:30000});
+              assert.ok(await page.locator('form').isVisible());
+              assert.ok(await page.locator('#heading').isVisible());
+              const dimensions=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+              assert.ok(dimensions.scroll<=dimensions.viewport+2,JSON.stringify(dimensions));
+              const active=await page.evaluate(async()=>Promise.race([navigator.serviceWorker.ready.then(r=>!!r.active),new Promise(resolve=>setTimeout(()=>resolve(false),15000))]));
+              assert.ok(active,'No active service worker');
+              assert.deepEqual(errors,[]);
+              console.log(name,dimensions,'visible login, active service worker, no page error');
+              await page.screenshot({path:'lexorune-'+name+'.png',fullPage:true});
+              await context.close();
+            }
+          } finally {await browser.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-browser-screenshots
+          path: lexorune-*.png
+          retention-days: 7
