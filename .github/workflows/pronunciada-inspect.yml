@@ -1,0 +1,30 @@
+name: Pronunciada upstream inspection
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pronunciada-inspect.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Resolve immutable upstream browser archive and inspect required files
+        run: |
+          python3 - <<'PY'
+          import urllib.request,json,hashlib,zipfile,io
+          base='https://huggingface.co'
+          meta=json.load(urllib.request.urlopen(base+'/api/models/kimitonatsu/pronunciada?blobs=true',timeout=30))
+          rev=meta['sha']; entry=next(x for x in meta['siblings'] if x['rfilename']=='browser/pronunciada-browser.zip')
+          print('UPSTREAM',rev,json.dumps(entry),flush=True)
+          url=base+'/kimitonatsu/pronunciada/resolve/'+rev+'/browser/pronunciada-browser.zip'
+          with urllib.request.urlopen(url,timeout=90) as r: data=r.read(140*1024*1024+1)
+          assert len(data)<140*1024*1024
+          print('ARCHIVE SHA256',hashlib.sha256(data).hexdigest(),'bytes',len(data),flush=True)
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              for f in z.infolist():
+                  if any(f.filename.endswith(x) for x in ('pronunciada-wasm-main.js','pronunciada-wasm-main.wasm','pronunciada.js','model.onnx','pronunciada-en.bin','pronunciada-es.bin','README.txt','LICENSE','NOTICE','sentences.json','en.wav','es.wav','en.target.json','es.target.json')):
+                      print(f.filename,f.file_size,flush=True)
+          PY
