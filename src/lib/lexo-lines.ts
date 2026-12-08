@@ -1,7 +1,7 @@
-import {islandImmersionLines} from "./lexo-immersion.ts";
+import {islandImmersionLines,immersionEntries} from "./lexo-immersion.ts";
 import {moreGeneral,moreInterests} from "./lexo-variety.ts";
 import {discoveriesFor,discoveryText} from "./lexo-discoveries.ts";
-import {calendarOccasion,calendarLines,occasionAlternatives} from "./lexo-calendar.ts";
+import {calendarOccasion,calendarLines,occasionAlternatives,fixedOccasions,movingOccasions} from "./lexo-calendar.ts";
 // Original bilingual lines, no external service required.
 export type LineCategory="general"|"interest"|"practice"|"birthday"|"holiday"|"discovery";
 export type LexoLine={id:string;category:LineCategory;binding:string;text:string;phrase?:string;region?:string;immersion?:{support:string;translation:string}};
@@ -468,3 +468,25 @@ export function parseLexoSuggestions(raw:string,ctx:SuggestionContext):LexoLine[
 }
 
 export function mergeImportedLines(old:readonly LexoLine[],add:readonly LexoLine[]){const result=new Map<string,LexoLine>();for(const x of [...old,...add]){const k=x.text.normalize("NFC").trim().replace(/\s+/g," ").toLocaleLowerCase();if(!result.has(k))result.set(k,x);}return [...result.values()].slice(-60);}
+
+// Editorial catalogue: same authored sources as runtime, no learner data, no synthetic copy.
+// A pair is an editorial unit, not a count of all possible substitutions or utterances.
+export type EditorialCategory="humour"|"encouragement"|"rest"|"interest"|"practice"|"birthday"|"holiday"|"discovery"|"immersion"|"ai";
+export type EditorialLine={id:string;category:EditorialCategory;binding:string;pt:string;en:string;target?:string;phrase?:string;minimum?:number;translation?:Pair;alternatePhrase?:string};
+export function lexoEditorialCatalogue():EditorialLine[]{
+ const out:EditorialLine[]=[];
+ const add=(category:EditorialCategory,binding:string,values:readonly Pair[],prefix:string=category)=>values.forEach(([pt,en],i)=>out.push({id:prefix+":"+binding+":"+i,category,binding,pt,en}));
+ [...general,...moreGeneral].forEach(([pt,en],i)=>{const mood=generalMood({id:"general::"+i,category:"general",binding:"",text:pt});out.push({id:"general::"+i,category:mood==="humour"?"humour":mood==="rest"?"rest":"encouragement",binding:"",pt,en});});
+ for(const [key,value] of Object.entries(interests))add("interest",key,[...value,...(moreInterests[key]??[])]);
+ add("practice","{item_id}",practice);add("birthday","birthday",birthdays);
+ for(const key of new Set([...Object.keys(holidays),...Object.keys(fixedOccasions),...Object.keys(movingOccasions)])){
+  add("holiday",key,[...(holidays[key]??calendarLines(key)??[]),...occasionAlternatives(key)].slice(0,3));
+ }
+ const seen=new Set<string>();
+ for(const variant of ["en-GB","en-US","es-ES","es-MX"])for(const d of discoveriesFor(variant,Number.MAX_SAFE_INTEGER)){
+  if(seen.has(d.id))continue;seen.add(d.id);out.push({id:"discovery:"+d.id,category:"discovery",binding:d.id,pt:discoveryText(d,"pt-BR"),en:discoveryText(d,"en-GB"),target:d.region,phrase:d.phrase,minimum:d.min});
+ }
+ for(const x of immersionEntries)out.push({id:"immersion:"+x.id,category:"immersion",binding:x.id,pt:x.support[0],en:x.support[1],target:"en / es",phrase:x.en,alternatePhrase:x.es,translation:x.meaning});
+ add("ai","general",extraGeneral,"ai-general");add("ai","practice",extraPractice,"ai-practice");
+ return out;
+}

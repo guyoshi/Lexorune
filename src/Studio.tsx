@@ -4,6 +4,7 @@ import {supabase} from "./lib/supabase";
 import {appVersion} from "./brand";
 import {RuneIcon} from "./RuneIcon";
 import {AudioAdmin} from "./AudioAdmin";
+import {StudioLexoCatalogue} from "./StudioLexoCatalogue";
 import {StudioAiLab} from "./StudioAiLab";
 import {EarlyIslandLab} from "./EarlyIslandLab";
 import {PronunciationPractice} from "./PronunciationPractice";
@@ -17,12 +18,13 @@ import {AnnouncementCard} from "./ReleaseNotice";
 import {announcementTemplate,parseAnnouncement} from "./lib/release-announcements";
 import {buildId,devices,variants,statuses,studioTests,validationFor,countPassed} from "./lib/studio";
 import type {Device,Variant,TestStatus,Snapshot,Validation} from "./lib/studio";
-type Section="overview"|"validation"|"voice"|"lessons"|"review"|"curriculum"|"media"|"releases"|"ai";
+type Section="overview"|"validation"|"voice"|"lessons"|"review"|"curriculum"|"media"|"releases"|"ai"|"lexo";
 const modules:readonly {id:Section;icon:string;pt:string;en:string}[]=[
  {id:"overview",icon:"home",pt:"Visão geral",en:"Overview"},
  {id:"validation",icon:"check",pt:"Validação",en:"Validation"},
  {id:"voice",icon:"mic",pt:"Voz",en:"Voice"},
  {id:"lessons",icon:"book",pt:"Aulas",en:"Lessons"},
+ {id:"lexo",icon:"chat",pt:"Falas do Lexo",en:"Lexo dialogue"},
  {id:"ai",icon:"plug",pt:"IA e personalização",en:"AI and personalisation"},
  {id:"review",icon:"brain",pt:"Revisão",en:"Review"},
  {id:"curriculum",icon:"map",pt:"Currículo",en:"Curriculum"},
@@ -45,6 +47,7 @@ export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<
  {section==="validation"&&<ValidationPanel rows={snapshot.validations} onSave={update}/>}
  {section==="voice"&&<VoiceLab/>}
  {section==="lessons"&&<EarlyIslandLab embedded/>}
+ {section==="lexo"&&<StudioLexoCatalogue/>}
  {section==="ai"&&<StudioAiLab/>}
  {section==="review"&&<ReviewLab/>}
  {section==="curriculum"&&<Curriculum/>}
@@ -60,7 +63,7 @@ function Overview({snapshot,onRefresh,onValidate}:{snapshot:Snapshot;onRefresh:(
  return <><div className="studio-section-heading"><h3>{l("Saúde do produto","Product health")}</h3><button className="secondary icon-action" onClick={onRefresh}><RuneIcon name="repeat"/>{l("Atualizar","Refresh")}</button></div><div className="studio-stats">{stats.map(([labels,n])=><div key={labels[0]} className="studio-card"><small>{l(...labels)}</small><strong>{n.toLocaleString(locale)}</strong></div>)}</div>
  <div className="studio-card"><h3>{l("Alunos ativos por dia","Active learners per day")}</h3><div className="studio-chart" role="img" aria-label={m.daily.map(d=>d.day+": "+d.active).join(", ")}>{m.daily.map(d=><div key={d.day}><strong>{d.active}</strong><div className="studio-bar-track"><span style={{height:(d.active/max*100)+"%"}}/></div><small>{d.day.slice(5)}</small></div>)}</div><small>{l("UTC · contas distintas com início de estudo ou tentativa de revisão. Não inclui esta conta administradora; pode incluir outras contas de teste.","UTC · distinct accounts with a study start or review attempt. Excludes this administrator; other test accounts may be included.")}</small></div>
  <DeviceDiagnostics/>
- <div className="studio-card"><h3>{l("Validação do alpha","Alpha validation")}</h3><p>{l("Próximo marco proposto: 0.2.0. Testes humanos são separados de CI; aprovação em um aparelho/variante não aprova todos.","Next proposed milestone: 0.2.0. Human checks are separate from CI; passing on one device/variety does not pass all.")}</p><button onClick={onValidate}>{l("Abrir checklist","Open checklist")}</button><a href="https://github.com/guyoshi/Lexorune/actions" target="_blank" rel="noopener noreferrer">{l("Testes automatizados e builds no GitHub","Automated checks and builds on GitHub")}</a></div>
+ <div className="studio-card"><h3>{l("Validação do alpha","Alpha validation")}</h3><p>{l("Versão de desenvolvimento 0.2.0. Testes humanos são separados de CI; aprovação em um aparelho/variante não aprova todos.","Development version 0.2.0. Human checks are separate from CI; passing on one device/variety does not pass all.")}</p><button onClick={onValidate}>{l("Abrir checklist","Open checklist")}</button><a href="https://github.com/guyoshi/Lexorune/actions" target="_blank" rel="noopener noreferrer">{l("Testes automatizados e builds no GitHub","Automated checks and builds on GitHub")}</a></div>
  <small>{l("Dados reais agregados; não incluem áudio, respostas ou nomes. Sessões concluídas são contagens no período, não taxa de conclusão da mesma coorte.","Real aggregate data; no voice, responses or names. Completed sessions are period counts, not a same-cohort completion rate.")} · {new Date(snapshot.asOf).toLocaleString(locale)}</small></>;
 }
 function DeviceDiagnostics(){
