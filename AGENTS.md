@@ -65,3 +65,6 @@ Regra vinculante: antes de ampliar conteúdos, consultar docs/pedagogy/FREQUENCY
 
 
 08/12/2026 — Criador aprovou personalização independente da IA. Pack padrão e IA usam o mesmo validador e templates de cenário revisados, com variedade estável e ação Continuar sem IA; gabaritos/gates preservados. Novas falas IA são seleções por template_id, resolvidas localmente com contexto autorizado, fallback autoral e histórico preservado; não geração arbitrária. Pronunciada investigado, apenas proposta de piloto local, sem integração ou custo. Versão 0.1.1 mantida. [Contrato](docs/technical/PERSONALISATION_WITHOUT_AI.md).
+
+
+08/12/2026 — Piloto Pronunciada autorizado: avaliação fonética opcional apenas repetição de modelo explícito, local WASM e pacote fixo por hash, sem enviar áudio/nota/gates. Ler docs/technical/PRONUNCIADA_PILOT.md antes de alterações; não introduzir julgamento de sotaque nem dependência paga. [Relatório](docs/technical/PRONUNCIADA_PILOT.md).
