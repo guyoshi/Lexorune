@@ -11,7 +11,7 @@ Aprendizagem de idiomas em forma de aventura: explore Lexoland, pratique com Lex
 
 ## Estado atual
 - Interface PT-BR/EN-GB; alvos EN-GB, EN-US, ES-ES, ES-MX.
-- Primeiro mundo Pre-A1: 12 fases centrais e duas descobertas opcionais implementadas para piloto. Planejamento até B2: 15 mundos, 134 fases EN/136 ES, 36 extras. Demais mundos ainda não jogáveis.
+- Primeiro mundo Pre-A1: 12 fases centrais e duas descobertas opcionais (6 expressões por variante) integradas à meta diária, mochila e revisão após 24h, em validação. Planejamento até B2: 15 mundos, 134 fases EN/136 ES, 36 extras. Demais mundos ainda não jogáveis.
 - Preparação padrão sem IA; personalização JSON opcional; GitHub requer ativação e teste, Drive/MCP pendentes.
 - Layouts desktop/mobile, PWA, revisão espaçada, falas culturais, áudio com fallback do dispositivo, feedback tátil quando suportado. Sem APK/AAB/IPA publicado comprovadamente.
 - Testes automatizados não comprovam proficiência, publicação ou experiência real em dispositivos.

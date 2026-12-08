@@ -1,4 +1,4 @@
-import {extraCatalogue,extraLocales,completedExtraStages} from "./expression-extras";
+import {extraCatalogue,extraLocales,completedExtraStages,studiedExtraStages} from "./expression-extras";
 import type {CoreChunk} from "./early-island";
 import {supabase} from "./supabase";
 import type {Adventure} from "./onboarding";
@@ -14,7 +14,7 @@ const activities=new Map(earlyPhases.flatMap(p=>(["practice","transfer","retenti
 type History={id:string;phase_id:string;mode:StudyMode;step_id:string;result:"correct"|"incorrect"|"ungraded";feedback_note:string|null;grammar_error:GrammarError|null;created_at:string};
 type Page<T>={data:T[]|null;error:unknown};
 async function pages<T>(get:(from:number,to:number)=>PromiseLike<Page<T>>):Promise<T[]>{const all:T[]=[];for(let from=0;;from+=500){const r=await get(from,from+499);if(r.error||!r.data)throw Error("review history");all.push(...r.data);if(r.data.length<500)return all;}}
-export type ReviewHistory={known:string[];blockKnown:string[];events:LessonEvent[];seeds:LegacySeed[];lastActivity:number|null;reviewAttempts:LessonEvent[];extraCompleted:string[]};
+export type ReviewHistory={known:string[];blockKnown:string[];events:LessonEvent[];seeds:LegacySeed[];lastActivity:number|null;reviewAttempts:LessonEvent[];extraCompleted:string[];extraStudied:string[]};
 export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHistory>{
  const client=supabase;if(!client)throw Error("offline");const variant=adventure.target_locale;
  const [history,attempts,legacy,checkpoint,blocks]=await Promise.all([
@@ -40,5 +40,5 @@ export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHisto
  const extras=new Set(extraCatalogue(variant).map(x=>x.id));for(const row of attempts)if(extras.has(row.item_id)&&row.modality==="recognition"&&row.result==="correct")known.add(row.item_id);
  const reviewAttempts=attempts.filter(x=>known.has(x.item_id));const dates=[...history,...reviewAttempts,...blocks].map(x=>Date.parse(x.created_at)).filter(Number.isFinite);
  const blockEvidence:LessonEvent[]=blocks.filter(x=>x.mode==="production"&&x.result!=="ungraded").map(x=>({id:x.id,item_id:"block:"+x.exercise_id,modality:"writing",result:x.result as "correct"|"incorrect",grammar_error:x.grammar_error,created_at:x.created_at}));
- return {known:[...known],blockKnown:[...blockKnown],events:[...events,...reviewAttempts,...blockEvidence],seeds,lastActivity:dates.length?Math.max(...dates):null,reviewAttempts,extraCompleted:completedExtraStages([...known],variant)};
+ return {known:[...known],blockKnown:[...blockKnown],events:[...events,...reviewAttempts,...blockEvidence],seeds,lastActivity:dates.length?Math.max(...dates):null,reviewAttempts,extraCompleted:completedExtraStages([...known],variant),extraStudied:studiedExtraStages([...known],variant)};
 }

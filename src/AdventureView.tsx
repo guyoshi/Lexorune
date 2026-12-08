@@ -83,7 +83,7 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  const place=(p:RoutePhase)=>phasePlace(p.id,locale)??t(label(p));
  const visualRoute=advanceFrom&&!revealAfter?chartBeforeApproval(route,advanceFrom):route;
  const current=chartFocus(route,focus),visible=revealedChart(visualRoute);
- const extras=eligibleExtras(visualRoute,!!remote?.pack&&!remote.failed),visited=[...new Set([...readExtraVisits(adventure),...(overview?.extraCompleted??[])])],revealed=revealedExtraIds([...revelations,...readExtraReveals(adventure)],visited),discovered=extras.filter(s=>revealed.includes(s.id));
+ const extras=eligibleExtras(visualRoute,!!remote?.pack&&!remote.failed),visited=[...new Set([...readExtraVisits(adventure),...(overview?.extraCompleted??[])])],revealed=revealedExtraIds([...revelations,...readExtraReveals(adventure),...(overview?.extraStudied??[])],visited),discovered=extras.filter(s=>revealed.includes(s.id));
  function touchExtra(s:ExtraStage){if(opening||travelling||!extras.some(e=>e.id===s.id))return;if(!revealed.includes(s.id)){markExtraRevealed(adventure,s.id);setRevelations(prev=>revealedExtraIds([...prev,s.id]));setSecretAnnouncement((locale==="en-GB"?"New path: ":"Novo caminho: ")+s.title[locale==="en-GB"?1:0]);playSfxOnce("discovery",key+":reveal:"+s.id);return;}setExtra(s);}
 
  function choose(id:string){if(opening)return;setSheet("peek");if(moveTimer.current!==null)clearTimeout(moveTimer.current);setFocus(id);onFocus?.(id);
