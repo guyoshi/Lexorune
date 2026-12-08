@@ -676,5 +676,25 @@
         }
       ]
     }
+  },
+  "prioritySupplement": {
+    "date": "2026-12-08",
+    "reference": "curriculum/planning/high-frequency-100.json",
+    "authoredModels": "src/lib/priority-frequency.ts",
+    "runtime": "src/lib/island-lexical.ts",
+    "coverage": {
+      "en": 100,
+      "es": 100
+    },
+    "variants": [
+      "en-GB",
+      "en-US",
+      "es-ES",
+      "es-MX"
+    ],
+    "records": 400,
+    "mode": "optional-contextual-preview",
+    "evidence": "model-first recognition and contextual written recall; review after 24h",
+    "limits": "surface forms not lemma/family counts; no proof of mastery; full grammar and future planned deepening unchanged; existing core occurrence counts above remain historical"
   }
 }
