@@ -1,12 +1,16 @@
+import {useState} from "react";
+import {photoForScene} from "./lib/external-media";
 import type {CSSProperties} from "react";
 import {applicationScene} from "./lib/application-scenes";
 import {useUi} from "./lib/i18n";
 export function ApplicationScene({id}:{id:unknown}){
- const {locale}=useUi(),s=applicationScene(id);if(!s)return null;
+ const {locale}=useUi(),s=applicationScene(id),photo=photoForScene(id),[loaded,setLoaded]=useState<string|null>(null),[failed,setFailed]=useState<string|null>(null);if(!s)return null;
+ const showing=!!photo&&loaded===photo.id&&failed!==photo.id;
  // Compact illustrated vignette: no target-language words, answers or automatic audio.
  const label=s.label[locale==="en-GB"?1:0];
  return <figure className="oral-scene" style={{"--oral-light":`url("${s.light}")`,"--oral-dark":`url("${s.dark}")`} as CSSProperties}>
- <svg viewBox="0 0 320 144" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
+ {photo&&failed!==photo.id&&<img className={"oral-photo"+(showing?" ready":"")} src={photo.url} referrerPolicy="no-referrer" alt={photo.alt[locale==="en-GB"?1:0]} decoding="async" onLoad={()=>setLoaded(photo.id)} onError={()=>setFailed(photo.id)}/>}
+ <svg hidden={showing} viewBox="0 0 320 144" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
  <g stroke="#554C55" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
  <ellipse cx="160" cy="127" rx="98" ry="9" fill="#53495B" opacity=".22" stroke="none"/>
  {id==="bakery"&&<><rect x="83" y="46" width="154" height="82" rx="5" fill="#F6D6AD"/><path d="M75 48L90 20H230L245 48Z" fill="#F6EFE0"/><path d="M100 20L93 48M130 20L128 48M160 20V48M190 20L192 48M220 20L227 48" stroke="#D27D6A" strokeWidth="16"/><rect x="94" y="59" width="132" height="46" rx="3" fill="#C5E4E5"/>{[118,160,202].map(x=><g key={x}><path d={`M${x-13} 92q-6-16 13-22q18 5 13 22Z`} fill="#DBAA63"/><path d={`M${x-5} 79l5 4m3-6 5 4`} stroke="#FBE8B9"/></g>)}<rect x="76" y="104" width="168" height="12" rx="4" fill="#A87953"/></>}
@@ -19,5 +23,5 @@ export function ApplicationScene({id}:{id:unknown}){
  {(id==="station"||id==="city")&&<><rect x="69" y="53" width="182" height="71" rx="4" fill="#EFE1C7"/><path d="M58 54l102-38 102 38Z" fill="#698FA9"/><rect x="95" y="68" width="38" height="28" rx="3" fill="#A9CED7"/><rect x="187" y="68" width="38" height="28" rx="3" fill="#A9CED7"/><rect x="145" y="85" width="30" height="39" rx="3" fill="#956F55"/><circle cx="160" cy="48" r="13" fill="#FFF6E6"/><path d="M160 39v9l6 4" stroke="#536678"/>{id==="station"&&<g><path d="M67 124h186M81 134h158" stroke="#606978" strokeWidth="3"/><path d="M95 120l-4 17m37-17-2 17m40-17 1 17m35-17 4 17" stroke="#927252" strokeWidth="3"/></g>}</>}
  {id==="help"&&<><path d="M92 124q44-43 68-70 24 27 68 70" fill="none" stroke="#E9D1A5" strokeWidth="18"/><path d="M180 31v94" stroke="#8F6B4E" strokeWidth="8"/><path d="M180 32h52l14 12-14 12h-52M180 66h-42l-14 12 14 12h42" fill="#E9BF83"/><circle cx="122" cy="46" r="14" fill="#D9A17E"/><path d="M102 112V77q0-17 20-17t20 17v35Z" fill="#78A8B5"/></>}
  {id==="note"&&<><rect x="92" y="30" width="136" height="93" rx="6" fill="#FFF4D8" transform="rotate(-5 160 76)"/><path d="M110 54h96m-96 15h83m-83 15h60m-60 15h45" stroke="#A8A4A0" strokeWidth="3"/><circle cx="207" cy="103" r="14" fill="#D28C79"/><path d="M201 102l4 4 8-8" fill="none" stroke="#FCE7BA" strokeWidth="3"/></>}
- </g></svg><figcaption>{label}</figcaption></figure>;
+ </g></svg><figcaption>{label}{showing&&photo&&<small className="oral-photo-credit"> · <a href={photo.sourcePage} target="_blank" rel="noopener noreferrer">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">CC0</a></small>}</figcaption></figure>;
 }

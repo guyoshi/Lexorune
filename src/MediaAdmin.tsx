@@ -1,0 +1,12 @@
+import {useRef,useState,useEffect} from "react";
+import {useUi} from "./lib/i18n";
+import {externalPhotos,checkPhoto} from "./lib/external-media";
+import type {MediaCheck} from "./lib/external-media";
+// Mounted exclusively in the existing authenticated admin-plan view. No new database permissions.
+export function MediaAdmin(){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
+ const [states,setStates]=useState<Record<string,MediaCheck>>({}),[checked,setChecked]=useState<string|null>(null),[running,setRunning]=useState(false);
+ const alive=useRef(true),busy=useRef(false);useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
+ async function check(){if(busy.current)return;busy.current=true;setRunning(true);setStates(Object.fromEntries(externalPhotos.map(p=>[p.id,"checking"])));for(const p of externalPhotos){const s=await checkPhoto(p.url);if(!alive.current)break;setStates(prev=>({...prev,[p.id]:s}));}busy.current=false;if(alive.current){setChecked(new Date().toISOString());setRunning(false);}}
+ return <details className="media-admin"><summary>{l("Imagens externas","External images")} · {externalPhotos.length}</summary><p className="hint">{l("Verifica se as imagens carregam neste dispositivo. Falhas podem ser temporárias; a aula mantém a ilustração local.","Checks whether images load on this device. Failures may be temporary; lessons retain their local illustration.")}</p><button className="secondary" disabled={running} onClick={()=>void check()}>{running?l("Verificando…","Checking…"):l("Verificar imagens","Check images")}</button>{checked&&<p>{l("Última verificação neste aparelho","Last check on this device")}: {new Date(checked).toLocaleString(locale)}</p>}{externalPhotos.map(p=><div key={p.id} className="media-admin-row"><strong>{p.title}</strong><small>{p.author} · {p.license}</small><span role="status">{states[p.id]==="available"?l("Disponível","Available"):states[p.id]==="unavailable"?l("Não carregou · investigar","Did not load · investigate"):states[p.id]==="checking"?l("Verificando","Checking"):l("Não verificada","Not checked")}</span><a href={p.sourcePage} target="_blank" rel="noopener noreferrer">{l("Fonte e licença","Source and licence")}</a></div>)}<a href="https://github.com/guyoshi/Lexorune/actions/workflows/media-health.yml" target="_blank" rel="noopener noreferrer">{l("Histórico das verificações automáticas no GitHub","Automatic check history on GitHub")}</a></details>;
+}

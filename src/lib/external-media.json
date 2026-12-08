@@ -1,0 +1,19 @@
+[
+  {
+    "id": "bakery-bread-cc0",
+    "sceneId": "bakery",
+    "title": "Bread in bakery",
+    "author": "Kurt Kaiser",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bread_in_bakery.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Bread_in_bakery.jpg/960px-Bread_in_bakery.jpg",
+    "licenseReviewedOn": "2026-12-08",
+    "status": "pilot",
+    "alt": [
+      "Pães expostos numa padaria",
+      "Bread on display in a bakery"
+    ],
+    "fallback": "bakery"
+  }
+]

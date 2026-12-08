@@ -1,0 +1,7 @@
+import catalogue from "./external-media.json";
+export type ExternalPhoto={id:string;sceneId:string;title:string;author:string;license:string;licenseUrl:string;sourcePage:string;url:string;licenseReviewedOn:string;status:string;alt:string[];fallback:string};
+export function validExternalPhoto(p:ExternalPhoto){try{const u=new URL(p.url),s=new URL(p.sourcePage);return u.protocol==="https:"&&u.hostname==="upload.wikimedia.org"&&!u.username&&!u.password&&!u.port&&!u.search&&!u.hash&&u.pathname.startsWith("/wikipedia/commons/")&&s.protocol==="https:"&&s.hostname==="commons.wikimedia.org"&&s.pathname.startsWith("/wiki/File:")&&p.license==="CC0-1.0"&&p.licenseUrl==="https://creativecommons.org/publicdomain/zero/1.0/"&&!!p.author&&p.alt.length===2&&p.fallback===p.sceneId;}catch{return false;}}
+export const externalPhotos:ExternalPhoto[]=catalogue.filter(p=>p.status==="pilot"&&validExternalPhoto(p));
+export function photoForScene(id:unknown){return externalPhotos.find(p=>p.sceneId===id);}
+export type MediaCheck="pending"|"checking"|"available"|"unavailable";
+export function checkPhoto(url:string,timeout=10000):Promise<MediaCheck>{return new Promise(resolve=>{const img=new Image();let done=false;const finish=(status:MediaCheck)=>{if(done)return;done=true;clearTimeout(timer);img.onload=img.onerror=null;resolve(status);};const timer=setTimeout(()=>finish("unavailable"),timeout);img.referrerPolicy="no-referrer";img.onload=()=>finish(img.naturalWidth>0?"available":"unavailable");img.onerror=()=>finish("unavailable");img.src=url;});}
