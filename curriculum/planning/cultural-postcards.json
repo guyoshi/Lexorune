@@ -1,0 +1,636 @@
+{
+  "name": "Postais do Mundo",
+  "status": "design-proposal-reserved-only",
+  "worlds": [
+    {
+      "world": "island",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "island.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Saudações e hospitalidade",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "island.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Um símbolo local e seu nome",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "village",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "village.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Vida de bairro e mercados",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "village.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Hábitos de conversa e cumprimentos",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "forest",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "forest.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Parques e natureza",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "forest.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Rotinas e lazer",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "city",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "city.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Arquitetura e cidade",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "city.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Gastronomia e pedidos",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "desert",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "desert.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Viagens e paisagens",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "desert.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Transportes e caminhos",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "mountains",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "mountains.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "História local e tempo",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "mountains.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Tradições e memória",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "future",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "future.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Invenções e futuro",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "future.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Planos e festas",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "ocean",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "ocean.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Cultura costeira e mar",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "ocean.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Música e encontros",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "kingdom",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "kingdom.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Serviços e vida cotidiana",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "kingdom.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Costumes e etiqueta",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "crossroads",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "crossroads.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Migração e escolhas",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "crossroads.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Rotas e culturas em contato",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "ruins",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "ruins.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Memória histórica e monumentos",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "ruins.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Patrimônio cultural",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "harbour",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "harbour.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Portos e comércio",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "harbour.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Hospitalidade e comunidade",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "workshop",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "workshop.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Ciência e invenções",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "workshop.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Artesanato e trabalho",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "debate",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "debate.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Costumes em debate",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "debate.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Perspectivas culturais",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "observatory",
+      "levelScope": "Pre-A1-B2",
+      "slots": [
+        {
+          "id": "observatory.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "Literatura e ideias",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "observatory.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "Ciência e diversidade",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "library",
+      "levelScope": "future-out-of-scope",
+      "slots": [
+        {
+          "id": "library.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "A definir em expansão futura",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "library.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "A definir em expansão futura",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "diplomacy",
+      "levelScope": "future-out-of-scope",
+      "slots": [
+        {
+          "id": "diplomacy.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "A definir em expansão futura",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "diplomacy.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "A definir em expansão futura",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "atelier",
+      "levelScope": "future-out-of-scope",
+      "slots": [
+        {
+          "id": "atelier.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "A definir em expansão futura",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "atelier.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "A definir em expansão futura",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "labyrinth",
+      "levelScope": "future-out-of-scope",
+      "slots": [
+        {
+          "id": "labyrinth.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "A definir em expansão futura",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "labyrinth.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "A definir em expansão futura",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "constellations",
+      "levelScope": "future-out-of-scope",
+      "slots": [
+        {
+          "id": "constellations.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "A definir em expansão futura",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "constellations.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "A definir em expansão futura",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    },
+    {
+      "world": "horizon",
+      "levelScope": "future-out-of-scope",
+      "slots": [
+        {
+          "id": "horizon.postcard.01",
+          "status": "reserved-not-implemented",
+          "topic": "A definir em expansão futura",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        },
+        {
+          "id": "horizon.postcard.02",
+          "status": "reserved-not-implemented",
+          "topic": "A definir em expansão futura",
+          "anchor": null,
+          "unlock": "ambient-after-authored-prerequisite",
+          "optional": true,
+          "price": 0,
+          "lexicalObjective": null,
+          "source": null,
+          "mediaLicence": null
+        }
+      ]
+    }
+  ]
+}

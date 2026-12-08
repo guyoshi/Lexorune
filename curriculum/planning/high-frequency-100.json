@@ -1,0 +1,2208 @@
+{
+  "version": "2026-12-08.1",
+  "status": "editorial-planning-only",
+  "description": "100 distinct surface forms per language from dialogue subtitles, not a universal lemma ranking. EN removes explicit split-contraction artefacts; informal gonna remains recognition-only until taught. ES preserves accents and distinctions; source has regional/scripted bias. Counts are literal occurrences in canonical core models, not evidence of acquisition, not total vocabulary, not a runtime unlock authority.",
+  "source": {
+    "name": "FrequencyWords / OpenSubtitles 2018",
+    "urls": [
+      "https://github.com/hermitdave/FrequencyWords",
+      "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_50k.txt",
+      "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/es/es_50k.txt"
+    ],
+    "license": "Source data CC BY-SA 4.0; this editorial derived inventory remains attributed, separate from runtime; review licence before commercial redistribution.",
+    "crosscheck": [
+      "https://ucrel.lancs.ac.uk/bncfreq/flists.html",
+      "https://www.rae.es/banco-de-datos/corpes-xxi"
+    ],
+    "excludedEnglish": [
+      "'s",
+      "'t",
+      "'m",
+      "don",
+      "'re",
+      "'ll",
+      "'ve",
+      "'d",
+      "didn"
+    ]
+  },
+  "en": [
+    {
+      "priority": 1,
+      "sourceRank": 1,
+      "form": "you",
+      "coreOccurrences": [
+        "thanks",
+        "meet",
+        "and-you",
+        "repeat",
+        "how",
+        "have-water",
+        "need-help-question",
+        "can-help",
+        "help-thanks"
+      ],
+      "firstCorePhase": "island.courtesy",
+      "authoringTarget": "island.courtesy",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 2,
+      "sourceRank": 2,
+      "form": "i",
+      "coreOccurrences": [
+        "sorry",
+        "understand",
+        "fine",
+        "tired",
+        "not-well",
+        "have-map",
+        "yes-have",
+        "no-have",
+        "need-water",
+        "like-water",
+        "want-map",
+        "need-help",
+        "lost"
+      ],
+      "firstCorePhase": "island.courtesy",
+      "authoringTarget": "island.courtesy",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 3,
+      "sourceRank": 3,
+      "form": "the",
+      "coreOccurrences": [
+        "where-station",
+        "where-water"
+      ],
+      "firstCorePhase": "island.location",
+      "authoringTarget": "island.location",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 4,
+      "sourceRank": 4,
+      "form": "to",
+      "coreOccurrences": [
+        "meet"
+      ],
+      "firstCorePhase": "island.name",
+      "authoringTarget": "island.name",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 5,
+      "sourceRank": 5,
+      "form": "a",
+      "coreOccurrences": [
+        "map",
+        "ticket",
+        "have-map",
+        "want-map"
+      ],
+      "firstCorePhase": "island.identify",
+      "authoringTarget": "island.identify",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 6,
+      "sourceRank": 7,
+      "form": "it",
+      "coreOccurrences": [
+        "water",
+        "map",
+        "ticket"
+      ],
+      "firstCorePhase": "island.identify",
+      "authoringTarget": "island.identify",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 7,
+      "sourceRank": 8,
+      "form": "and",
+      "coreOccurrences": [
+        "and-you"
+      ],
+      "firstCorePhase": "island.name",
+      "authoringTarget": "island.name",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 8,
+      "sourceRank": 9,
+      "form": "that",
+      "coreOccurrences": [
+        "repeat",
+        "meaning"
+      ],
+      "firstCorePhase": "island.repair",
+      "authoringTarget": "island.repair",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 9,
+      "sourceRank": 11,
+      "form": "of",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 10,
+      "sourceRank": 12,
+      "form": "is",
+      "coreOccurrences": [
+        "my-name",
+        "where-station",
+        "where-water"
+      ],
+      "firstCorePhase": "island.name",
+      "authoringTarget": "island.name",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 11,
+      "sourceRank": 13,
+      "form": "in",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 12,
+      "sourceRank": 14,
+      "form": "what",
+      "coreOccurrences": [
+        "your-name",
+        "meaning",
+        "what-this"
+      ],
+      "firstCorePhase": "island.name",
+      "authoringTarget": "island.name",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 13,
+      "sourceRank": 15,
+      "form": "we",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 14,
+      "sourceRank": 16,
+      "form": "me",
+      "coreOccurrences": [
+        "excuse",
+        "can-help"
+      ],
+      "firstCorePhase": "island.courtesy",
+      "authoringTarget": "island.courtesy",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 15,
+      "sourceRank": 17,
+      "form": "this",
+      "coreOccurrences": [
+        "what-this"
+      ],
+      "firstCorePhase": "island.identify",
+      "authoringTarget": "island.identify",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 16,
+      "sourceRank": 18,
+      "form": "he",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 17,
+      "sourceRank": 19,
+      "form": "for",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.need",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 18,
+      "sourceRank": 20,
+      "form": "my",
+      "coreOccurrences": [
+        "my-name"
+      ],
+      "firstCorePhase": "island.name",
+      "authoringTarget": "island.name",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 19,
+      "sourceRank": 21,
+      "form": "on",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 20,
+      "sourceRank": 22,
+      "form": "have",
+      "coreOccurrences": [
+        "have-map",
+        "have-water"
+      ],
+      "firstCorePhase": "island.have",
+      "authoringTarget": "island.have",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 21,
+      "sourceRank": 23,
+      "form": "your",
+      "coreOccurrences": [
+        "your-name"
+      ],
+      "firstCorePhase": "island.name",
+      "authoringTarget": "island.name",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 22,
+      "sourceRank": 24,
+      "form": "do",
+      "coreOccurrences": [
+        "have-water",
+        "yes-have",
+        "need-help-question"
+      ],
+      "firstCorePhase": "island.have",
+      "authoringTarget": "island.have",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 23,
+      "sourceRank": 25,
+      "form": "was",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "mountains",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 24,
+      "sourceRank": 27,
+      "form": "no",
+      "coreOccurrences": [
+        "no-have"
+      ],
+      "firstCorePhase": "island.have",
+      "authoringTarget": "island.have",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 25,
+      "sourceRank": 28,
+      "form": "not",
+      "coreOccurrences": [
+        "not-well"
+      ],
+      "firstCorePhase": "island.state",
+      "authoringTarget": "island.state",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 26,
+      "sourceRank": 29,
+      "form": "be",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.state",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 27,
+      "sourceRank": 30,
+      "form": "are",
+      "coreOccurrences": [
+        "how"
+      ],
+      "firstCorePhase": "island.state",
+      "authoringTarget": "island.state",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 28,
+      "sourceRank": 33,
+      "form": "know",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.repair",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 29,
+      "sourceRank": 34,
+      "form": "can",
+      "coreOccurrences": [
+        "repeat",
+        "can-help"
+      ],
+      "firstCorePhase": "island.repair",
+      "authoringTarget": "island.repair",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 30,
+      "sourceRank": 35,
+      "form": "with",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.need",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 31,
+      "sourceRank": 36,
+      "form": "but",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 32,
+      "sourceRank": 37,
+      "form": "all",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 33,
+      "sourceRank": 38,
+      "form": "so",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.state",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 34,
+      "sourceRank": 39,
+      "form": "just",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 35,
+      "sourceRank": 40,
+      "form": "there",
+      "coreOccurrences": [
+        "there"
+      ],
+      "firstCorePhase": "island.location",
+      "authoringTarget": "island.location",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 36,
+      "sourceRank": 41,
+      "form": "here",
+      "coreOccurrences": [
+        "here"
+      ],
+      "firstCorePhase": "island.location",
+      "authoringTarget": "island.location",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 37,
+      "sourceRank": 42,
+      "form": "they",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 38,
+      "sourceRank": 43,
+      "form": "like",
+      "coreOccurrences": [
+        "like-water"
+      ],
+      "firstCorePhase": "island.need",
+      "authoringTarget": "island.need",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 39,
+      "sourceRank": 45,
+      "form": "get",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 40,
+      "sourceRank": 46,
+      "form": "she",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 41,
+      "sourceRank": 47,
+      "form": "go",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 42,
+      "sourceRank": 48,
+      "form": "if",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 43,
+      "sourceRank": 49,
+      "form": "right",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 44,
+      "sourceRank": 50,
+      "form": "out",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 45,
+      "sourceRank": 51,
+      "form": "about",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 46,
+      "sourceRank": 52,
+      "form": "up",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 47,
+      "sourceRank": 53,
+      "form": "at",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 48,
+      "sourceRank": 54,
+      "form": "him",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 49,
+      "sourceRank": 55,
+      "form": "now",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 50,
+      "sourceRank": 56,
+      "form": "oh",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.greet",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 51,
+      "sourceRank": 57,
+      "form": "one",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 52,
+      "sourceRank": 58,
+      "form": "come",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 53,
+      "sourceRank": 59,
+      "form": "well",
+      "coreOccurrences": [
+        "not-well"
+      ],
+      "firstCorePhase": "island.state",
+      "authoringTarget": "island.state",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 54,
+      "sourceRank": 60,
+      "form": "her",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 55,
+      "sourceRank": 61,
+      "form": "how",
+      "coreOccurrences": [
+        "how"
+      ],
+      "firstCorePhase": "island.state",
+      "authoringTarget": "island.state",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 56,
+      "sourceRank": 62,
+      "form": "yeah",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.greet",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 57,
+      "sourceRank": 64,
+      "form": "will",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "forest",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 58,
+      "sourceRank": 65,
+      "form": "got",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.have",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 59,
+      "sourceRank": 66,
+      "form": "want",
+      "coreOccurrences": [
+        "want-map"
+      ],
+      "firstCorePhase": "island.need",
+      "authoringTarget": "island.need",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 60,
+      "sourceRank": 67,
+      "form": "think",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.repair",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 61,
+      "sourceRank": 68,
+      "form": "as",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 62,
+      "sourceRank": 69,
+      "form": "see",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 63,
+      "sourceRank": 70,
+      "form": "did",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "mountains",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 64,
+      "sourceRank": 71,
+      "form": "good",
+      "coreOccurrences": [
+        "morning"
+      ],
+      "firstCorePhase": "island.greet",
+      "authoringTarget": "island.greet",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 65,
+      "sourceRank": 72,
+      "form": "who",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 66,
+      "sourceRank": 73,
+      "form": "why",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 67,
+      "sourceRank": 74,
+      "form": "from",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 68,
+      "sourceRank": 75,
+      "form": "let",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 69,
+      "sourceRank": 76,
+      "form": "his",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 70,
+      "sourceRank": 77,
+      "form": "yes",
+      "coreOccurrences": [
+        "yes-have"
+      ],
+      "firstCorePhase": "island.have",
+      "authoringTarget": "island.have",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 71,
+      "sourceRank": 78,
+      "form": "when",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 72,
+      "sourceRank": 79,
+      "form": "going",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "forest",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 73,
+      "sourceRank": 80,
+      "form": "time",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 74,
+      "sourceRank": 81,
+      "form": "an",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 75,
+      "sourceRank": 82,
+      "form": "okay",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.greet",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 76,
+      "sourceRank": 83,
+      "form": "back",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 77,
+      "sourceRank": 84,
+      "form": "look",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 78,
+      "sourceRank": 85,
+      "form": "us",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 79,
+      "sourceRank": 86,
+      "form": "would",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.need",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 80,
+      "sourceRank": 87,
+      "form": "them",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 81,
+      "sourceRank": 88,
+      "form": "where",
+      "coreOccurrences": [
+        "where-station",
+        "where-water"
+      ],
+      "firstCorePhase": "island.location",
+      "authoringTarget": "island.location",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 82,
+      "sourceRank": 89,
+      "form": "were",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "mountains",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 83,
+      "sourceRank": 90,
+      "form": "take",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 84,
+      "sourceRank": 91,
+      "form": "then",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 85,
+      "sourceRank": 92,
+      "form": "had",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "mountains",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 86,
+      "sourceRank": 93,
+      "form": "or",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 87,
+      "sourceRank": 94,
+      "form": "been",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "mountains",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 88,
+      "sourceRank": 95,
+      "form": "our",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 89,
+      "sourceRank": 96,
+      "form": "gonna",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "forest",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 90,
+      "sourceRank": 97,
+      "form": "tell",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.repair",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 91,
+      "sourceRank": 98,
+      "form": "really",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.state",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 92,
+      "sourceRank": 99,
+      "form": "man",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 93,
+      "sourceRank": 100,
+      "form": "some",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.have",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 94,
+      "sourceRank": 101,
+      "form": "say",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.repair",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 95,
+      "sourceRank": 102,
+      "form": "hey",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.greet",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 96,
+      "sourceRank": 103,
+      "form": "could",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.repair",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 97,
+      "sourceRank": 106,
+      "form": "by",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 98,
+      "sourceRank": 107,
+      "form": "need",
+      "coreOccurrences": [
+        "need-water",
+        "need-help-question",
+        "need-help"
+      ],
+      "firstCorePhase": "island.need",
+      "authoringTarget": "island.need",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 99,
+      "sourceRank": 108,
+      "form": "something",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 100,
+      "sourceRank": 109,
+      "form": "has",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.have",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    }
+  ],
+  "es": [
+    {
+      "priority": 1,
+      "sourceRank": 1,
+      "form": "de",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 2,
+      "sourceRank": 2,
+      "form": "que",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 3,
+      "sourceRank": 3,
+      "form": "no",
+      "coreOccurrences": [
+        "understand",
+        "not-well",
+        "no-have"
+      ],
+      "firstCorePhase": "island.repair",
+      "authoringTarget": "island.repair",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 4,
+      "sourceRank": 4,
+      "form": "a",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 5,
+      "sourceRank": 5,
+      "form": "la",
+      "coreOccurrences": [
+        "where-station"
+      ],
+      "firstCorePhase": "island.location",
+      "authoringTarget": "island.location",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 6,
+      "sourceRank": 6,
+      "form": "el",
+      "coreOccurrences": [
+        "where-water"
+      ],
+      "firstCorePhase": "island.location",
+      "authoringTarget": "island.location",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 7,
+      "sourceRank": 7,
+      "form": "y",
+      "coreOccurrences": [
+        "and-you"
+      ],
+      "firstCorePhase": "island.name",
+      "authoringTarget": "island.name",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 8,
+      "sourceRank": 8,
+      "form": "es",
+      "coreOccurrences": [
+        "what-this",
+        "water",
+        "map",
+        "ticket"
+      ],
+      "firstCorePhase": "island.identify",
+      "authoringTarget": "island.identify",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 9,
+      "sourceRank": 9,
+      "form": "en",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 10,
+      "sourceRank": 10,
+      "form": "lo",
+      "coreOccurrences": [
+        "sorry"
+      ],
+      "firstCorePhase": "island.courtesy",
+      "authoringTarget": "island.courtesy",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 11,
+      "sourceRank": 11,
+      "form": "un",
+      "coreOccurrences": [
+        "map",
+        "ticket",
+        "have-map",
+        "want-map"
+      ],
+      "firstCorePhase": "island.identify",
+      "authoringTarget": "island.identify",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 12,
+      "sourceRank": 12,
+      "form": "por",
+      "coreOccurrences": [
+        "please",
+        "repeat",
+        "slowly",
+        "like-water"
+      ],
+      "firstCorePhase": "island.courtesy",
+      "authoringTarget": "island.courtesy",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 13,
+      "sourceRank": 13,
+      "form": "qué",
+      "coreOccurrences": [
+        "meaning",
+        "what-this"
+      ],
+      "firstCorePhase": "island.repair",
+      "authoringTarget": "island.repair",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 14,
+      "sourceRank": 14,
+      "form": "me",
+      "coreOccurrences": [
+        "my-name"
+      ],
+      "firstCorePhase": "island.name",
+      "authoringTarget": "island.name",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 15,
+      "sourceRank": 15,
+      "form": "una",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 16,
+      "sourceRank": 16,
+      "form": "los",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 17,
+      "sourceRank": 17,
+      "form": "se",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 18,
+      "sourceRank": 18,
+      "form": "te",
+      "coreOccurrences": [
+        "your-name"
+      ],
+      "firstCorePhase": "island.name",
+      "authoringTarget": "island.name",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 19,
+      "sourceRank": 19,
+      "form": "con",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.need",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 20,
+      "sourceRank": 20,
+      "form": "para",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.need",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 21,
+      "sourceRank": 21,
+      "form": "está",
+      "coreOccurrences": [
+        "where-station",
+        "where-water"
+      ],
+      "firstCorePhase": "island.location",
+      "authoringTarget": "island.location",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 22,
+      "sourceRank": 22,
+      "form": "mi",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 23,
+      "sourceRank": 23,
+      "form": "pero",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 24,
+      "sourceRank": 24,
+      "form": "sí",
+      "coreOccurrences": [
+        "yes-have"
+      ],
+      "firstCorePhase": "island.have",
+      "authoringTarget": "island.have",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 25,
+      "sourceRank": 25,
+      "form": "si",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 26,
+      "sourceRank": 26,
+      "form": "bien",
+      "coreOccurrences": [
+        "fine",
+        "not-well"
+      ],
+      "firstCorePhase": "island.state",
+      "authoringTarget": "island.state",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 27,
+      "sourceRank": 27,
+      "form": "eso",
+      "coreOccurrences": [
+        "meaning"
+      ],
+      "firstCorePhase": "island.repair",
+      "authoringTarget": "island.repair",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 28,
+      "sourceRank": 28,
+      "form": "su",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 29,
+      "sourceRank": 29,
+      "form": "las",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 30,
+      "sourceRank": 30,
+      "form": "yo",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 31,
+      "sourceRank": 31,
+      "form": "del",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 32,
+      "sourceRank": 32,
+      "form": "como",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 33,
+      "sourceRank": 33,
+      "form": "aquí",
+      "coreOccurrences": [
+        "here"
+      ],
+      "firstCorePhase": "island.location",
+      "authoringTarget": "island.location",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 34,
+      "sourceRank": 34,
+      "form": "tu",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 35,
+      "sourceRank": 35,
+      "form": "al",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 36,
+      "sourceRank": 36,
+      "form": "más",
+      "coreOccurrences": [
+        "slowly"
+      ],
+      "firstCorePhase": "island.repair",
+      "authoringTarget": "island.repair",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 37,
+      "sourceRank": 37,
+      "form": "le",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 38,
+      "sourceRank": 38,
+      "form": "esto",
+      "coreOccurrences": [
+        "what-this"
+      ],
+      "firstCorePhase": "island.identify",
+      "authoringTarget": "island.identify",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 39,
+      "sourceRank": 39,
+      "form": "todo",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 40,
+      "sourceRank": 40,
+      "form": "ya",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 41,
+      "sourceRank": 41,
+      "form": "estoy",
+      "coreOccurrences": [
+        "fine",
+        "tired",
+        "not-well",
+        "lost"
+      ],
+      "firstCorePhase": "island.state",
+      "authoringTarget": "island.state",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 42,
+      "sourceRank": 42,
+      "form": "ahora",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 43,
+      "sourceRank": 43,
+      "form": "muy",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.need",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 44,
+      "sourceRank": 44,
+      "form": "ha",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "mountains",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 45,
+      "sourceRank": 45,
+      "form": "esta",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 46,
+      "sourceRank": 46,
+      "form": "así",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 47,
+      "sourceRank": 47,
+      "form": "vamos",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 48,
+      "sourceRank": 48,
+      "form": "algo",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 49,
+      "sourceRank": 49,
+      "form": "hay",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.location",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 50,
+      "sourceRank": 50,
+      "form": "bueno",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.greet",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 51,
+      "sourceRank": 51,
+      "form": "tengo",
+      "coreOccurrences": [
+        "have-map"
+      ],
+      "firstCorePhase": "island.have",
+      "authoringTarget": "island.have",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 52,
+      "sourceRank": 52,
+      "form": "él",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 53,
+      "sourceRank": 53,
+      "form": "cuando",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 54,
+      "sourceRank": 54,
+      "form": "estás",
+      "coreOccurrences": [
+        "how"
+      ],
+      "firstCorePhase": "island.state",
+      "authoringTarget": "island.state",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 55,
+      "sourceRank": 55,
+      "form": "sé",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.repair",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 56,
+      "sourceRank": 56,
+      "form": "tú",
+      "coreOccurrences": [
+        "and-you"
+      ],
+      "firstCorePhase": "island.name",
+      "authoringTarget": "island.name",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 57,
+      "sourceRank": 57,
+      "form": "nos",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 58,
+      "sourceRank": 58,
+      "form": "nada",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.repair",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 59,
+      "sourceRank": 59,
+      "form": "cómo",
+      "coreOccurrences": [
+        "your-name",
+        "how"
+      ],
+      "firstCorePhase": "island.name",
+      "authoringTarget": "island.name",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 60,
+      "sourceRank": 60,
+      "form": "este",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 61,
+      "sourceRank": 61,
+      "form": "o",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 62,
+      "sourceRank": 62,
+      "form": "he",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "mountains",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 63,
+      "sourceRank": 63,
+      "form": "ser",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.state",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 64,
+      "sourceRank": 64,
+      "form": "tiene",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.have",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 65,
+      "sourceRank": 65,
+      "form": "puedo",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.need",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 66,
+      "sourceRank": 66,
+      "form": "ella",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 67,
+      "sourceRank": 67,
+      "form": "quiero",
+      "coreOccurrences": [
+        "want-map"
+      ],
+      "firstCorePhase": "island.need",
+      "authoringTarget": "island.need",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 68,
+      "sourceRank": 68,
+      "form": "hacer",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 69,
+      "sourceRank": 69,
+      "form": "fue",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "mountains",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 70,
+      "sourceRank": 70,
+      "form": "gracias",
+      "coreOccurrences": [
+        "thanks",
+        "help-thanks"
+      ],
+      "firstCorePhase": "island.courtesy",
+      "authoringTarget": "island.courtesy",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 71,
+      "sourceRank": 71,
+      "form": "vez",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "forest",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 72,
+      "sourceRank": 72,
+      "form": "era",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "mountains",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 73,
+      "sourceRank": 73,
+      "form": "soy",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.state",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 74,
+      "sourceRank": 74,
+      "form": "sólo",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.repair",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 75,
+      "sourceRank": 75,
+      "form": "todos",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 76,
+      "sourceRank": 76,
+      "form": "porque",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 77,
+      "sourceRank": 77,
+      "form": "son",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.state",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 78,
+      "sourceRank": 78,
+      "form": "tienes",
+      "coreOccurrences": [
+        "have-water"
+      ],
+      "firstCorePhase": "island.have",
+      "authoringTarget": "island.have",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 79,
+      "sourceRank": 79,
+      "form": "creo",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.repair",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 80,
+      "sourceRank": 80,
+      "form": "voy",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 81,
+      "sourceRank": 81,
+      "form": "sabes",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.repair",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 82,
+      "sourceRank": 82,
+      "form": "estaba",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "mountains",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 83,
+      "sourceRank": 83,
+      "form": "puede",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.need",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 84,
+      "sourceRank": 84,
+      "form": "eres",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.state",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 85,
+      "sourceRank": 85,
+      "form": "ese",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 86,
+      "sourceRank": 86,
+      "form": "usted",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.name",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 87,
+      "sourceRank": 87,
+      "form": "entonces",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 88,
+      "sourceRank": 88,
+      "form": "hola",
+      "coreOccurrences": [
+        "hello"
+      ],
+      "firstCorePhase": "island.greet",
+      "authoringTarget": "island.greet",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 89,
+      "sourceRank": 89,
+      "form": "solo",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.repair",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 90,
+      "sourceRank": 90,
+      "form": "verdad",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.repair",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 91,
+      "sourceRank": 91,
+      "form": "casa",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 92,
+      "sourceRank": 92,
+      "form": "tan",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 93,
+      "sourceRank": 93,
+      "form": "quién",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 94,
+      "sourceRank": 94,
+      "form": "sus",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 95,
+      "sourceRank": 95,
+      "form": "tiempo",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 96,
+      "sourceRank": 96,
+      "form": "dos",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 97,
+      "sourceRank": 97,
+      "form": "esa",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "island.identify",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 98,
+      "sourceRank": 98,
+      "form": "nunca",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "forest",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 99,
+      "sourceRank": 99,
+      "form": "dónde",
+      "coreOccurrences": [
+        "where-station",
+        "where-water"
+      ],
+      "firstCorePhase": "island.location",
+      "authoringTarget": "island.location",
+      "status": "occurrence-not-mastery",
+      "requiredBeforeAssessment": true
+    },
+    {
+      "priority": 100,
+      "sourceRank": 100,
+      "form": "va",
+      "coreOccurrences": [],
+      "firstCorePhase": null,
+      "authoringTarget": "village",
+      "status": "not-yet-authored",
+      "requiredBeforeAssessment": true
+    }
+  ]
+}
