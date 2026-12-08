@@ -241,3 +241,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Criador aprovou personalização independente da IA. Pack padrão e IA usam o mesmo validador e templates de cenário revisados, com variedade estável e ação Continuar sem IA; gabaritos/gates preservados. Novas falas IA são seleções por template_id, resolvidas localmente com contexto autorizado, fallback autoral e histórico preservado; não geração arbitrária. Pronunciada investigado, apenas proposta de piloto local, sem integração ou custo. Versão 0.1.1 mantida. [Contrato](technical/PERSONALISATION_WITHOUT_AI.md).
+
+
+08/12/2026 — Próxima validação Pronunciada: conferir pacote publicado 48136475667 e testar com conta no Android físico e iOS, qualidade de gravação e latência/memória/sotaques. Não incluir aprovação automática, nota, FSRS ou histórico de fonemas até calibração. Relatório docs/technical/PRONUNCIADA_PILOT.md. [Relatório](technical/PRONUNCIADA_PILOT.md).
