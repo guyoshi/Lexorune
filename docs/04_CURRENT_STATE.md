@@ -240,3 +240,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Ilha 0.1.1: áudio com restaurar padrão (efeitos 30%, música 16%, autoplay/efeitos/música/haptic ativos); notas de idiomas conhecidas em descoberta e opção manual de contexto IA por nível. Banco de 100 formas EN e ES completo em modelos e atividades complementares. CI 48117013182 aprovado. Gui confirmou gravação física; reprodução/avaliação fonética e instalação nativa ainda não comprovadas. Nenhum custo novo, nenhuma migração. [Contrato e evidências](technical/PERSONALISATION_WITHOUT_AI.md).
+
+
+08/12/2026 — Criador aprovou personalização independente da IA. Pack padrão e IA usam o mesmo validador e templates de cenário revisados, com variedade estável e ação Continuar sem IA; gabaritos/gates preservados. Novas falas IA são seleções por template_id, resolvidas localmente com contexto autorizado, fallback autoral e histórico preservado; não geração arbitrária. Pronunciada investigado, apenas proposta de piloto local, sem integração ou custo. Versão 0.1.1 mantida. [Contrato](technical/PERSONALISATION_WITHOUT_AI.md).
