@@ -415,8 +415,8 @@ const specialStudy:Record<string,Record<StudyMode,SpecialTask[]>>={
           "Leo"
         ],
         "passage": {
-          "en": "Good morning! My name is Leo. I have water. I need a map. I'm tired.",
-          "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa. Estoy cansado."
+          "en": "Good morning! My name is Leo. I have water. I need a map.",
+          "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa."
         },
         "question": {
           "en": "What's the name?",
@@ -445,8 +445,8 @@ const specialStudy:Record<string,Record<StudyMode,SpecialTask[]>>={
           "agua"
         ],
         "passage": {
-          "en": "Good morning! My name is Leo. I have water. I need a map. I'm tired.",
-          "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa. Estoy cansado."
+          "en": "Good morning! My name is Leo. I have water. I need a map.",
+          "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa."
         },
         "question": {
           "en": "What does the person have?",
@@ -475,8 +475,8 @@ const specialStudy:Record<string,Record<StudyMode,SpecialTask[]>>={
           "mapa"
         ],
         "passage": {
-          "en": "Good morning! My name is Leo. I have water. I need a map. I'm tired.",
-          "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa. Estoy cansado."
+          "en": "Good morning! My name is Leo. I have water. I need a map.",
+          "es": "¡Buenos días! Me llamo Leo. Tengo agua. Necesito un mapa."
         },
         "question": {
           "en": "What does the person need?",
@@ -505,8 +505,8 @@ const specialStudy:Record<string,Record<StudyMode,SpecialTask[]>>={
           "Eva"
         ],
         "passage": {
-          "en": "Hello! I'm Eva. I have a ticket. I need water. I'm fine.",
-          "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua. Estoy bien."
+          "en": "Hello! I'm Eva. I have a ticket. I need water.",
+          "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua."
         },
         "question": {
           "en": "What's the name?",
@@ -540,8 +540,8 @@ const specialStudy:Record<string,Record<StudyMode,SpecialTask[]>>={
           "un pasaje"
         ],
         "passage": {
-          "en": "Hello! I'm Eva. I have a ticket. I need water. I'm fine.",
-          "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua. Estoy bien."
+          "en": "Hello! I'm Eva. I have a ticket. I need water.",
+          "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua."
         },
         "question": {
           "en": "What does the person have?",
@@ -570,8 +570,8 @@ const specialStudy:Record<string,Record<StudyMode,SpecialTask[]>>={
           "agua"
         ],
         "passage": {
-          "en": "Hello! I'm Eva. I have a ticket. I need water. I'm fine.",
-          "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua. Estoy bien."
+          "en": "Hello! I'm Eva. I have a ticket. I need water.",
+          "es": "¡Hola! Soy Eva. Tengo un billete. Necesito agua."
         },
         "question": {
           "en": "What does the person need?",
@@ -1132,7 +1132,7 @@ const specialStudy:Record<string,Record<StudyMode,SpecialTask[]>>={
   }
 };
 function specialActivities(id:string,mode:StudyMode):EarlyActivity[]{return specialStudy[id][mode].map(x=>({id:id+"."+mode+"."+x.id,kind:"recall",chunk:x,options:[],passage:x.passage??undefined,question:x.question??undefined,skill:x.skill}));}
-export function readingText(a:EarlyActivity,locale:TargetLocale){return a.passage?(locale.startsWith("es")?a.passage.es:a.passage.en):"";}
+export function readingText(a:EarlyActivity,locale:TargetLocale){if(!a.passage)return "";const text=locale.startsWith("es")?a.passage.es:a.passage.en;return locale==="es-MX"?text.replace(/\bun billete\b/g,"un boleto"):text;}
 export function readingQuestion(a:EarlyActivity,locale:TargetLocale){return a.question?(locale.startsWith("es")?a.question.es:a.question.en):"";}
 export function skillLabel(skill:string,ui:SupportLocale){const labels:Record<string,[string,string]>={reading:["Compreensão de leitura","Reading comprehension"],greeting:["Cumprimentos","Greetings"],introduction:["Apresentação","Introduction"],needs:["Necessidades","Needs"],location:["Localização","Location"],repair:["Esclarecimento","Clarification"],help:["Pedir ajuda","Asking for help"]};return labels[skill]?.[ui==="en-GB"?1:0]??skill;}
 export const finalTeachingRequirements={

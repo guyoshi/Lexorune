@@ -46,3 +46,14 @@ export function extraReviewReadyAt(events:readonly {item_id:string;modality:stri
 export function firstExtraRecallPending(id:string,events:readonly {item_id:string;modality:string;result:string;created_at:string}[],readyAt:number,now:Date){return isExtraItemId(id)&&Number.isFinite(readyAt)&&readyAt<=now.getTime()&&!events.some(e=>e.item_id===id&&Date.parse(e.created_at)>=readyAt&&Date.parse(e.created_at)<=now.getTime());}
 
 export function studiedExtraStages(known:readonly string[],locale:string){const ids=new Set(known);return extraStages.filter(stage=>extraItems(stage,locale).some((_,i)=>ids.has(extraItemId(stage,locale,i)))).map(stage=>stage.id);}
+
+// Meaning-based alternatives, tailored to the encounter. No new target-language words are needed to answer.
+const contrast:Record<string,readonly [Pair,Pair]> = {
+ "island.extra.01:0":[["Cumprimentar alguém que está chegando.","Greet someone who is arriving."],["Pedir que alguém espere.","Ask someone to wait."]],
+ "island.extra.01:1":[["Pedir um favor.","Ask for a favour."],["Perguntar como alguém está.","Ask how someone is."]],
+ "island.extra.01:2":[["Pedir desculpas por um atraso.","Apologise for being late."],["Pedir licença para passar.","Ask to pass politely."]],
+ "island.extra.02:0":[["Pedir que a pessoa se desculpe.","Ask the person to apologise."],["Dizer que não entendeu.","Say you did not understand."]],
+ "island.extra.02:1":[["Recusar um pedido de ajuda.","Decline a request for help."],["Pedir que alguém repita.","Ask someone to repeat."]],
+ "island.extra.02:2":[["Despedir-se de alguém.","Say goodbye to someone."],["Dizer que precisa de água.","Say that you need water."]]
+ };
+ export function extraChoiceSet(stage:ExtraStage,index:number,locale:string){const entry=extraItems(stage,locale)[index],other=contrast[stage.id+":"+index];if(!entry||!other)return [];return [{id:"meaning",text:entry.meaning,correct:true},...other.map((text,i)=>({id:"contrast-"+i,text,correct:false}))];}
