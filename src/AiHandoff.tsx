@@ -13,7 +13,7 @@ export function AiHandoff({lexo,prompt,preferredAi,raw,onRaw,maxBytes,busy,actio
  <RuneCompanion><p>{lexo}</p></RuneCompanion>
  <button disabled={!prompt||busy} onClick={copy}>{copied?l("Missão copiada ✓","Mission copied ✓"):l("Copiar missão","Copy mission")}</button>
  {manual&&<textarea rows={4} readOnly value={prompt} aria-label={l("Missão","Mission")} onFocus={e=>e.currentTarget.select()}/>}
- {preferredAi!=="other"&&<a className="mission-link" href={preferredAi==="claude"?"https://claude.ai/new":"https://chatgpt.com/"} target="_blank" rel="noopener noreferrer">{l("Abrir IA","Open AI")}</a>}
+ {preferredAi!=="other"&&<a className="mission-link" href={preferredAi==="claude"?"https://claude.ai/new":preferredAi==="gemini"?"https://gemini.google.com/app":"https://chatgpt.com/"} target="_blank" rel="noopener noreferrer">{l("Abrir IA","Open AI")}</a>}
  <textarea rows={3} maxLength={maxBytes} value={raw} onChange={e=>onRaw(e.target.value)} placeholder={l("Cole aqui o resultado da IA","Paste the AI result here")} aria-label={l("Resultado da IA","AI result")}/>
  <div className="ai-handoff-row"><button className="secondary" disabled={busy} onClick={paste}>{l("Colar","Paste")}</button><button disabled={busy||!raw.trim()} onClick={onAction}>{actionLabel}</button></div>
  <details><summary>{l("Usar arquivo .json","Use a .json file")}</summary><input type="file" accept=".json,application/json" aria-label={l("Selecionar arquivo JSON","Select JSON file")} onChange={e=>void file(e.target.files?.[0])}/></details>
