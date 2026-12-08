@@ -101,7 +101,7 @@ export function planLessonReview(known:readonly string[],events:readonly LessonE
  const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=options?.quick?{seconds:300,cap:12}:lessonBudget(minutes),cost=calibratedReviewCost(events,now),episodes=mistakeEpisodes(events,now,seeds),grammar=grammarMemory(events,now);
  const modalities:LessonModality[]=ids.length>1?["writing","recognition","listening"]:["writing"];if(oral)modalities.push("speaking");
  const extraReady=extraReviewReadyAt(events,now),firstPending=new Set(ids.filter(id=>firstExtraRecallPending(id,events,extraReady.get(id)??Infinity,now)));
- const all:LessonReviewKey[]=ids.filter(id=>(!only||id===only)&&(!isExtraItemId(id)||!!only||(extraReady.get(id)??Infinity)<=now.getTime())).flatMap(item_id=>(!only&&firstPending.has(item_id)?["recognition"] as LessonModality[]:modalities).map(modality=>({item_id,modality}))).filter(x=>!options?.exclude?.has(lessonKey(x)));
+ const all:LessonReviewKey[]=ids.filter(id=>(!only||id===only)&&(!isExtraItemId(id)||!!only||(extraReady.get(id)??Infinity)<=now.getTime())).flatMap(item_id=>(!only&&firstPending.has(item_id)?["recognition"] as LessonModality[]:modalities).filter(modality=>!item_id.includes("-freq-")||modality==="writing"||modality==="recognition").map(modality=>({item_id,modality}))).filter(x=>!options?.exclude?.has(lessonKey(x)));
  let due=all.filter(x=>!!only||firstPending.has(x.item_id)||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
  const priority=(x:LessonReviewKey)=>{const r=m.get(lessonKey(x));return r?.last_result==="incorrect"?3:firstPending.has(x.item_id)?2:!r?0:1;};
  const modalityOrder:LessonModality[]=["writing","speaking","listening","recognition"];
