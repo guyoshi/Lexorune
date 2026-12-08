@@ -10,3 +10,6 @@ Cada forma tem ID lógico de planejamento, ranking, chunks existentes ou alvo ed
 |---|---:|---:|---:|
 | EN | 100 | 30 | 70 |
 | ES | 100 | 28 | 72 |
+
+
+08/12/2026 — Acabamento lexical: as 30 formas EN/28 ES de referência que aparecem no núcleo agora têm explicações contextuais explícitas nos passos de descoberta (não lista de traduções isoladas); variante UK got apenas no modelo que contém a forma. Exemplo e glossário só apresentam forma presente no próprio bloco. Recuperação segue evidência por chunk, não domínio isolado de cada palavra. Demais 70/72 ainda requerem autoramento, versão curricular e chave de servidor. Feedback âmbar também suporta composição de pares ortográficos explicitamente curados quando todos os outros tokens da resposta correspondem, sem apagar negação ou equivaler si/sí, ano/año. Laboratório dev e prática legada exibem nota, histórico/autoridade de aprovação preservados; tela de aprovação mostra avisos de grafia registrados. CI 3dcdf2da run 48041856564 aprovado; CI novo a conferir. Não alterar versão 0.1.1 nem afirmar validação física ou publicação.

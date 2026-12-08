@@ -243,5 +243,12 @@ export function writingFeedback(answer:string,expected:readonly string[],locale:
  const entered=normalizeWriting(answer),valid=new Set(expected.map(normalizeWriting));
  if(!entered||entered==="__unknown__")return "incorrect";
  if(valid.has(entered))return "correct";
- return (pairs[locale.slice(0,2)]??[]).some(([wrong,right])=>entered===wrong&&valid.has(right))?"note":"incorrect";
+ const approved=(pairs[locale.slice(0,2)]??[]).filter(([wrong,right])=>wrong!==right).map(([wrong,right])=>[wrong.split(" "),right.split(" ")] as const);
+ // In compound responses the same explicitly approved whole-expression corrections may
+ // appear as complete token spans; every other token must be identical.
+ function matches(expected:string){const a=entered.split(" "),b=expected.split(" "),seen=new Set<string>();
+  function visit(i:number,j:number):boolean{if(i===a.length&&j===b.length)return true;if(i>=a.length||j>=b.length)return false;const key=i+":"+j;if(seen.has(key))return false;seen.add(key);if(a[i]===b[j]&&visit(i+1,j+1))return true;for(const [wrong,right] of approved)if(wrong.every((w,k)=>a[i+k]===w)&&right.every((w,k)=>b[j+k]===w)&&visit(i+wrong.length,j+right.length))return true;return false;}
+  return visit(0,0);
+ }
+ return [...valid].some(matches)?"note":"incorrect";
 }
