@@ -131,3 +131,6 @@ Incremento em branch: revisão FSRS por expressão descoberta, modalidade escrit
 
 
 08/12/2026 — Studio fase inicial implementada com foco no alpha. Próxima validação: conta real, UI mobile/desktop, gravações e revisão; nível 0.2.0 somente após gates. Backlog: métrica de retenção/abandono com evidência, teste de segurança, qualidade pedagógica; nivelamento sem lacunas ainda planejamento. Anúncios de release significativa já têm contrato/preview, sem anúncio ativo. Ver technical/STUDIO_IMPLEMENTATION.md.
+
+
+08/12/2026 — Base de nivelamento autorizada e construída: catálogo por mundo, recuperação pontual, reconhecimento e reforço via revisão; próximos: diagnóstico adaptativo, acesso por evidência, mapeamento de pré-requisitos em mundos avançados, catálogo de cada mundo autorado e validação humana. Não liberar mundos em preparação. Lexo sete dias implementado.

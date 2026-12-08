@@ -74,3 +74,6 @@ Regra vinculante: antes de ampliar conteúdos, consultar docs/pedagogy/FREQUENCY
 
 
 08/12/2026 — Studio autorizado: foco em métricas reais agregadas, QA persistente, diagnóstico e laboratórios isolados; não duplicar edição da IA. Reutilizar componentes/contratos, jamais avançar gates, armazenar áudio ou abrir dados privados. Autorização UUID server-side, build independente da versão. Anúncios significativos via src/release-announcements.json e preview padronizado, versão aprovada somente, mostrar no home, uma vez por conta/versão; patches main silenciosos. Consultar docs/technical/STUDIO_IMPLEMENTATION.md. Não promover 0.1.1 sem aprovação.
+
+
+08/12/2026 — Gui aprovou Lexo sete dias, histórico 30 dias civis e base do nivelamento: catálogo de conhecimentos por mundo com consulta sem evidência, aprendizagem seletiva e revisão de itens realmente reconhecidos, erros não aprendidos sinalizados como lacuna; jamais atribuir aprovação de fases puladas. 100 falas gerais, 20 por interesse, prioridade datas especiais. Não abrir mundos/alterar gates antes da avaliação de nivelamento validada; futuras fases usam catálogo autorado, extras secretos não revelados. [Base](docs/pedagogy/WORLD_KNOWLEDGE_AND_LEXO.md).

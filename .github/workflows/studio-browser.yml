@@ -6,6 +6,13 @@ on:
     paths:
       - '.github/workflows/studio-browser.yml'
       - 'src/Studio.tsx'
+      - 'src/WorldKnowledge.tsx'
+      - 'src/lib/world-knowledge.ts'
+      - 'src/lib/lesson-history.ts'
+      - 'src/lib/lexo-lines.ts'
+      - 'src/LexoGreeting.tsx'
+      - 'src/lib/lexo-variety.ts'
+      - 'src/lib/lexo-sync.ts'
       - 'src/ReleaseNotice.tsx'
       - 'src/lib/studio.ts'
       - 'src/lib/release-announcements.ts'
@@ -80,6 +87,37 @@ jobs:
               await fit();
               assert.deepEqual(errors,[]);
               console.log(name,'synthetic component UI, validation scope and release preview passed');
+              const receipts=[];
+              await c.route('https://studio-fixture.supabase.co/rest/v1/**',async route=>{
+                const u=new URL(route.request().url()),headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
+                if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+                if(u.pathname.endsWith('/lesson_review_attempts')){
+                  if(route.request().method()==='POST'){
+                    const body=route.request().postDataJSON();assert.equal(body.item_id,'hello');const v={...body,created_at:new Date().toISOString()};receipts.push(v);return route.fulfill({status:201,headers,json:v});
+                  }
+                  return route.fulfill({status:200,headers,json:receipts});
+                }
+                return route.fulfill({status:200,headers,json:[]});
+              });
+              await p.goto(origin+'/tests/studio-preview.html?knowledge=1');
+              await p.getByRole('heading',{name:'Conhecimentos'}).waitFor();
+              await p.getByRole('searchbox',{name:'Buscar conhecimento'}).fill('¡Hola!');
+              await p.locator('.knowledge-phrase').filter({hasText:'¡Hola!'}).first().click();
+              assert.equal(receipts.length,0);
+              await p.getByRole('button',{name:'Aprender esta expressão'}).click();
+              await p.getByRole('button',{name:'Olá',exact:true}).click();
+              await p.getByLabel('Sua resposta').waitFor();
+              await p.getByLabel('Sua resposta').fill('incorrect');
+              await p.getByRole('button',{name:'Verificar',exact:true}).click();
+              await p.getByText('Prática registrada.',{exact:false}).waitFor();
+              assert.equal(receipts.length,2);
+              assert.equal(receipts[0].result,'correct');
+              assert.equal(receipts[1].result,'incorrect');
+              await p.getByRole('button',{name:'Concluir',exact:true}).click();
+              await p.locator('.knowledge-phrase').filter({hasText:'¡Hola!'}).filter({hasText:'Reforçar'}).waitFor();
+              await fit();
+              assert.deepEqual(errors,[]);
+              console.log(name,'world knowledge consultation writes nothing; selective learning and error receipts passed with synthetic history');
               await c.close();
             }
             const c=await browser.newContext(),p=await c.newPage();
@@ -115,7 +153,7 @@ jobs:
               const html=await (await fetch(origin+'/?studio-smoke='+i,{cache:'no-store',signal:AbortSignal.timeout(15000)})).text();
               const scripts=[...html.matchAll(/<script[^>]+src=["']([^"']+\.js)["']/g)].map(x=>x[1]);
               const js=(await Promise.all(scripts.map(x=>fetch(new URL(x,origin),{signal:AbortSignal.timeout(15000)}).then(r=>r.text())))).join('');
-              found=js.includes('Lexorune Studio')&&js.includes('release_notice_seen')&&js.includes('Diagnóstico técnico local');
+              found=js.includes('Lexorune Studio')&&js.includes('release_notice_seen')&&js.includes('Diagnóstico técnico local')&&js.includes('Conhecimentos do mundo')&&js.includes('Aprender esta expressão')&&js.includes('Minha cauda pediu férias');
               if(found)break;
             }catch{}
             await new Promise(r=>setTimeout(r,10000));

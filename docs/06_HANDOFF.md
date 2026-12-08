@@ -253,3 +253,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Studio primeira entrega em main, versão 0.1.1. Leia technical/STUDIO_IMPLEMENTATION.md e STUDIO_PROPOSAL.md (refinamento aprovado); confirmar login admin, execução SQL transacional, browser fixture, aparelhos físicos e QA por build. Nivelamento futuro: ler pedagogy/PLACEMENT_WITHOUT_GAPS.md antes de propor, não programar sem nova aprovação. Anúncios: IA preenche catálogo e preview, nenhuma mensagem ativa; manter patches main silenciosos.
+
+
+08/12/2026 — Lexo cotidiano e conhecimentos por mundo: [relatório](pedagogy/WORLD_KNOWLEDGE_AND_LEXO.md), código d1d1bb5c 236 testes aprovados. Verificar publicação/teste de catálogo em conta real, especialmente lacuna->reconhecimento->erro->revisão. Nivelamento completo ainda não; preservar gates e sem version bump. Studio checklist atualizado.

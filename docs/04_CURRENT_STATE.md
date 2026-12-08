@@ -252,3 +252,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Studio 0.1.1: função studio ACTIVE verify_jwt, duas migrações aplicadas, permissões estruturais confirmadas; painel publicado (marcadores/401), 230 testes e WASM real com parâmetros aprovados. Fixture visual e RLS transacional ainda a confirmar; login administrador e aparelho físico não testados. Anúncios desativados até release aprovada. Relatório technical/STUDIO_IMPLEMENTATION.md.
+
+
+08/12/2026 — Implementação de rotação Lexo e catálogo por mundo na Ilha. Base de nivelamento somente, revisão seletiva sem aprovação falsa. 236 testes, build/audit aprovados em 48168328041. Validação visual/autenticada e integração de nivelamento posterior pendentes. [Relatório](pedagogy/WORLD_KNOWLEDGE_AND_LEXO.md).

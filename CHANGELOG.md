@@ -404,3 +404,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — 0.1.1: Studio privado inicial, métricas agregadas reais, evidência manual por build/aparelho/variante, diagnóstico, laboratórios de voz/aulas/FSRS, catálogo e preview de anúncios oficiais. Migrações e função protegida implantadas; 230 testes e WASM real aprovados; limitações no relatório docs/technical/STUDIO_IMPLEMENTATION.md. Sem versão nova ou anúncio ativo.
+
+
+08/12/2026 — 0.1.1: 100 falas gerais Lexo, 20 por interesse, rotação nos sete dias com histórico de 30 dias civis; catálogo de conhecimentos por mundo, consulta, prática seletiva e memória integrada; base de nivelamento, sem desbloqueio ou mudança de gates. 236 testes, build/audit aprovados. Sem dependência ou migração nova.

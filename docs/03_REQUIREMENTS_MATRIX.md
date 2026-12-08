@@ -242,3 +242,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Studio primeira etapa implementada: agregados reais, QA por build/aparelho/locale, simulações locais de aula/revisão, laboratório de voz com parâmetros locais, reuso de áudio/mídia, currículo e anúncios versionados. Ver relatório technical/STUDIO_IMPLEMENTATION.md para evidências e limites; não considerar validação humana ou 0.2.0 concluída.
+
+
+08/12/2026 — Lexo: 100 falas gerais, 20 por interesse, sete dias e janela datada de 30 dias, fallback independente da IA. Nivelamento base: catálogo do mundo e aprendizagem seletiva, histórico unificado e erros, não abre mundos nem atribui domínio. 236 testes aprovados (48168328041), ver [relatório](pedagogy/WORLD_KNOWLEDGE_AND_LEXO.md).
