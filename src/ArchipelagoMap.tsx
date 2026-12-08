@@ -1,4 +1,5 @@
 import type {ExtraStage} from "./lib/expression-extras";
+import {postcardStages} from "./lib/expression-extras";
 import {useMapPinch} from "./lib/use-map-pinch";
 import {useEffect,useId,useLayoutEffect,useRef,useState} from "react";
 import type {RoutePhase} from "./lib/locale-route";
@@ -40,6 +41,7 @@ export function ArchipelagoMap({route,visible,current,label,onSelect,opening,onW
     <g className="world-ripples"><ellipse cx="672" cy="206" rx="64" ry="9"/><ellipse cx="672" cy="206" rx="92" ry="13"/></g>
     <g className="world-cloud c1"><ellipse cx="300" cy="70" rx="120" ry="24"/><ellipse cx="370" cy="58" rx="70" ry="22"/></g>
     <g className="world-cloud c2"><ellipse cx="1000" cy="48" rx="110" ry="20"/><ellipse cx="1060" cy="38" rx="60" ry="18"/></g></g>
+   {postcardStages.map(s=><g key={s.id} transform={`translate(${s.position.x} ${s.position.y})`} pointerEvents="none" opacity=".8">{s.id==="island.postcard.01"?<><path d="M-15 -12H13L10 9Q0 16 -10 9Z" fill="#F4E3B7" stroke="#573B43" strokeWidth="2"/><path d="M12 -8Q26 -10 22 2Q19 8 11 5" fill="none" stroke="#573B43" strokeWidth="3"/><ellipse cx="-1" cy="-12" rx="14" ry="3" fill="#976043"/></>:<><path d="M-18 9Q-19 -13 0 -18Q19 -13 18 9Q0 20 -18 9Z" fill="#F2D8B9" stroke="#A87864" strokeWidth="2"/><path d="M0 -15V12M-12 -9L-4 12M12 -9L4 12" fill="none" stroke="#A87864" strokeWidth="2"/></>}</g>)}
    {edges.map(e=>{const a=worldPoint(e.from),b=worldPoint(e.to),done=e.to.state==="approved",mx=(a.x+b.x)/2,my=(a.y+b.y)/2-Math.min(60,Math.hypot(a.x-b.x,a.y-b.y)*.12),d=`M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}`;
     return <g key={e.from.id+":"+e.to.id} className={justApproved===e.from.id&&isOpen(e.to)?"newly-open-path":undefined}><path d={d} fill="none" stroke="#2B2D42" strokeWidth="11" strokeLinecap="round" opacity=".35" vectorEffect="non-scaling-stroke"/><path d={d} fill="none" stroke={done?"#FFD166":"#FFFFFF"} strokeWidth="6" strokeLinecap="round" strokeDasharray={done?undefined:"2 12"} vectorEffect="non-scaling-stroke"/></g>;})}
    {discovered.map(s=>{const anchor=route.find(p=>p.id===s.anchor);if(!anchor)return null;const p=worldPoint(anchor);return <path key={s.id} d={`M${p.x} ${p.y} Q${(p.x+s.position.x)/2+22} ${(p.y+s.position.y)/2} ${s.position.x} ${s.position.y}`} fill="none" stroke="#FFF1AA" strokeWidth="4" strokeDasharray="4 7" vectorEffect="non-scaling-stroke"/>;})}<rect className="world-fog" width={worldMap.width} height={worldMap.height} mask={`url(#${fogId})`}/>
