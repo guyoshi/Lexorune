@@ -6,10 +6,10 @@ test("AI lines must match context, never export DOB",()=>{const c={locale:"pt-BR
 
 test("AI template imports reject free text and duplicated selections",()=>{const c={locale:"pt-BR",target:"en-GB",interest:null,practised:[{id:"hello",phrase:"Hello!"}]};const a=parseLexoSuggestions('[{"template_id":"practice:hello:0"}]',c);assert.ok(a[0].text.includes("Hello!"));assert.throws(()=>parseLexoSuggestions('[{"template_id":"general::0","text":"invented"}]',c));assert.throws(()=>parseLexoSuggestions('[{"template_id":"general::0"},{"template_id":"general::0"}]',c));assert.throws(()=>parseLexoSuggestions('[{"category":"general","binding":"","text":"invented"}]',c));assert.ok(linePool(ctx,new Date(2026,11,7),[]).some(x=>x.category==="general"));});
 
-test("100 local general lines and 20 per interest; independent of AI",()=>{
+test("37 selected general lines and 8 per interest; independent of AI",()=>{
  const d=new Date(2026,11,7),base={...ctx,interest:null,practised:[],target:"es-ES",completed:0};
- assert.equal(linePool(base,d).filter(x=>x.category==="general").length,100);
- for(const interest of ["games","films","travel","nature","food","sport","reading"])assert.equal(linePool({...base,interest},d).filter(x=>x.category==="interest").length,20);
+ assert.equal(linePool(base,d).filter(x=>x.category==="general").length,37);
+ for(const interest of ["games","films","travel","nature","food","sport","reading"])assert.equal(linePool({...base,interest},d).filter(x=>x.category==="interest").length,8);
 });
 test("seven-day rotation, thirty-day no-repeat window and no adjacent repeated target phrase",()=>{
  const c={...ctx,target:"es-ES",completed:12,practised:[{id:"hello",phrase:"¡Hola!"},{id:"bye",phrase:"¡Adiós!"}]};
@@ -30,7 +30,7 @@ test("30 calendar days of visits survive multiple same-day achievements",()=>{
  const c={...ctx,target:"es-MX",practised:[],interest:null};let state=null,seen=[];
  for(let i=0;i<35;i++)for(let completed=0;completed<3;completed++){
  const d=new Date(2027,4,1+i,12),r=selectLine({...c,completed},d,"s",state);
- if(!occasion(c,d)){assert.ok(!seen.some(x=>i-x.day<=30&&x.text===r.line.text));seen.push({day:i,text:r.line.text});}
+ if(!occasion(c,d)){const fresh=linePool({...c,completed},d).some(x=>!seen.some(v=>i-v.day<=30&&v.text===x.text));if(fresh)assert.ok(!seen.some(x=>i-x.day<=30&&x.text===r.line.text));seen.push({day:i,text:r.line.text});}
  state=parseLineState(r.state);
  }
 });

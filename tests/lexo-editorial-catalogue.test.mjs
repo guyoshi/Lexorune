@@ -8,8 +8,8 @@ test("catalogue derives all recurring authored pairs and unique editorial IDs",(
  const a=lexoEditorialCatalogue(),count=c=>a.filter(x=>x.category===c).length;
  assert.equal(new Set(a.map(x=>x.id)).size,a.length);
  assert.ok(a.every(x=>x.pt.trim()&&x.en.trim()));
- assert.equal(count("humour")+count("encouragement")+count("rest"),100);
- assert.equal(count("interest"),140);assert.equal(count("birthday"),7);assert.equal(count("practice"),14);assert.equal(count("ai"),6);assert.equal(count("immersion"),5);
+ assert.equal(count("humour")+count("encouragement")+count("rest"),37);
+ assert.equal(count("interest"),56);assert.equal(count("birthday"),7);assert.equal(count("practice"),32);assert.equal(count("ai"),6);assert.equal(count("immersion"),5);
  assert.equal(count("discovery"),new Set(["en-GB","en-US","es-ES","es-MX"].flatMap(v=>discoveriesFor(v,1000)).map(x=>x.id)).size);
  for(const key of [...Object.keys(fixedOccasions),...Object.keys(movingOccasions)])assert.equal(a.filter(x=>x.category==="holiday"&&x.binding===key).length,3);
  for(const locale of ["pt-BR","en-GB"]){const pool=linePool({locale,country:"PT",practised:[],completed:0},new Date(2027,1,1,12));for(const row of pool.filter(x=>x.category==="general"))assert.equal(a.find(x=>x.id===row.id)[locale==="pt-BR"?"pt":"en"],row.text);}
