@@ -391,12 +391,12 @@ export function linePool(ctx:LexoContext,now:Date,imported:readonly LexoLine[]=[
  for(const entry of discoveriesFor(ctx.target??"",ctx.completed))pool.push({id:"discovery:"+entry.id,category:"discovery",binding:entry.id,text:discoveryText(entry,ctx.locale),phrase:entry.phrase,region:entry.region});
  if(ctx.interest&&Object.hasOwn(interests,ctx.interest))pool.push(...lines("interest",ctx.interest,[...interests[ctx.interest],...(moreInterests[ctx.interest]??[])],ctx.locale));
  for(const item of ctx.practised.slice(0,20))pool.push(...lines("practice",item.id,practice,ctx.locale).map(x=>({...x,text:x.text.replace("{phrase}",()=>item.phrase),phrase:item.phrase})));
- const ids=new Set(ctx.practised.map(x=>x.id));const selected=imported.filter(x=>x.category==="general"||x.category==="interest"&&x.binding===ctx.interest||x.category==="practice"&&ids.has(x.binding));const seen=new Set<string>();return [...pool,...selected].filter(x=>{const key=x.text.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
+ const ids=new Set(ctx.practised.map(x=>x.id));const selected=imported.filter(x=>x.category==="general"||x.category==="interest"&&x.binding===ctx.interest||x.category==="practice"&&ids.has(x.binding)).map(x=>x.category==="practice"?{...x,phrase:ctx.practised.find(p=>p.id===x.binding)?.phrase}:x);const seen=new Set<string>();return [...pool,...selected].filter(x=>{const key=x.text.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
 }
 export type LineState={slot:string;id:string;recent:string[];lastPhrase?:string;recentText?:string[]};
 function hash(s:string){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 // Every calendar day has a preferred style, including weekends. Fallbacks remain useful without IA or history.
-const weekly:readonly LineCategory[]=["general","general","practice","discovery","interest","general","practice"];
+export const weeklyLexoStyles:readonly LineCategory[]=["general","general","practice","discovery","interest","general","practice"];
 const phraseKey=(line:LexoLine|undefined)=>line?.phrase?.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,"").trim()||((line?.category==="practice"||line?.category==="discovery")?line.category+":"+line.binding:"");
 const textKey=(line:LexoLine)=>hash(line.text.normalize("NFC").trim().toLowerCase()).toString(36);
 export function selectLine(ctx:LexoContext,now:Date,scope:string,state:LineState|null,imported:readonly LexoLine[]=[]){
@@ -407,7 +407,7 @@ export function selectLine(ctx:LexoContext,now:Date,scope:string,state:LineState
  const fresh=distinct.filter(x=>!history.includes(x.id)&&!textHistory.includes(textKey(x)));
  const available=fresh.length?fresh:distinct.length?distinct:pool;
  const progressChanged=!!state&&state.slot.slice(0,10)===day(now)&&state.slot.split(":").at(-1)!==String(ctx.completed);
- const preferred=progressChanged?"discovery":weekly[now.getDay()];
+ const preferred=progressChanged?"discovery":weeklyLexoStyles[now.getDay()];
  const preferredGroup=available.filter(x=>x.category===preferred),fallback=available.filter(x=>x.category==="general");
  const group=preferredGroup.length?preferredGroup:fallback.length?fallback:available;
  const line=group[hash(slot+scope+preferred)%group.length];

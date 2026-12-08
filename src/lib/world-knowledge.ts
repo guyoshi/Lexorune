@@ -1,9 +1,9 @@
 import {earlyPhases,target,support} from "./early-island.ts";
-import type {TargetLocale,SupportLocale,CoreChunk} from "./early-island.ts";
+import type {TargetLocale,SupportLocale} from "./early-island.ts";
 import {lexicalCatalogue} from "./island-lexical.ts";
 import {extraCatalogue} from "./expression-extras.ts";
-import type {LessonEvent,LegacySeed} from "./review";
-import {lessonMemory,mistakeEpisodes,lessonKey} from "./review";
+import type {LessonEvent,LegacySeed} from "./review.ts";
+import {lessonMemory,mistakeEpisodes,lessonKey} from "./review.ts";
 export type KnowledgeItem={id:string;phase:string;title:string;phrase:string;meaning:string;context:string;aliases:readonly string[];example?:string;translation?:string;note?:string;cloze?:string;optional?:boolean};
 export function coreKnowledgeIds(){return new Set(earlyPhases.flatMap(p=>p.chunks.map(c=>c.id)));}
 export function worldKnowledge(world:string,variant:TargetLocale,ui:SupportLocale,known:readonly string[]=[]):KnowledgeItem[]{

@@ -9,7 +9,7 @@ export async function synchroniseGreeting(a:JourneyScope,ctx:LexoContext,now:Dat
  const scope=scopeOf(a),kind=kindOf(ctx.locale);
  for(let i=0;i<2;i++){
   const result=await transactSyncDocument(a,kind,async doc=>{
-   const remote=doc?parseLineState(doc.payload.state):null,local=readLineState(scope,ctx.locale);const newest=remote&&local?(remote.slot.slice(0,10)>=local.slot.slice(0,10)?remote:local):remote??local;const state=newest?{...newest,recent:[...new Set([...(remote?.recent??[]),...(local?.recent??[])])].slice(-30),recentText:[...new Set([...(remote?.recentText??[]),...(local?.recentText??[])])].slice(-30)}:null;
+   const remote=doc?parseLineState(doc.payload.state):null,local=readLineState(scope,ctx.locale),fallback=readLineState(scope+":fallback",ctx.locale);const newest=remote&&local?(remote.slot.slice(0,10)>=local.slot.slice(0,10)?remote:local):remote??local;const state=newest?{...newest,recent:[...new Set([...(remote?.recent??[]),...(local?.recent??[]),...(fallback?.recent??[])])].slice(-30),recentText:[...new Set([...(remote?.recentText??[]),...(local?.recentText??[]),...(fallback?.recentText??[])])].slice(-30)}:null;
    const lines=doc?imported(doc.payload.lines):readImportedLines(scope,ctx.locale);
    const picked=selectLine(ctx,now,scope,state,lines.filter(x=>x.category!=="interest"||shareInterest));
    if(!doc||JSON.stringify(remote)!==JSON.stringify(picked.state)){

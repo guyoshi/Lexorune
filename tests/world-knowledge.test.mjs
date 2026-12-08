@@ -1,0 +1,37 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {worldKnowledge,knowledgeStatus,catalogueAdmission,coreKnowledgeIds} from "../src/lib/world-knowledge.ts";
+import {planLessonReview} from "../src/lib/review.ts";
+import {extraCatalogue} from "../src/lib/expression-extras.ts";
+import {readFileSync} from "node:fs";
+const date=new Date("2026-12-08T10:00:00Z");
+test("world inventory distinguishes unobserved, covers current variants and never exposes unrevealed optional expressions",()=>{
+ for(const v of ["en-GB","en-US","es-ES","es-MX"]){
+ const a=worldKnowledge("island",v,"pt-BR"),ids=a.map(x=>x.id);
+ assert.ok(a.length>=164);assert.equal(ids.length,new Set(ids).size);
+ assert.ok(a.every(x=>x.phrase&&x.meaning&&x.aliases.length&&!x.optional));
+ assert.ok(a.some(x=>x.id==="hello"));assert.ok(a.some(x=>x.id.includes("-freq-")));
+ assert.equal(knowledgeStatus(a,[],[]).get("hello"),"unobserved");
+ assert.deepEqual(worldKnowledge("village",v,"pt-BR"),[]);
+ const extra=extraCatalogue(v)[0];assert.ok(!ids.includes(extra.id));
+ assert.ok(worldKnowledge("island",v,"pt-BR",[extra.id]).some(x=>x.id===extra.id&&x.optional));
+ }
+});
+test("browsing or skipping does not admit items; actual recognition and a writing error lead to normal reinforcement",()=>{
+ const known=new Set(),eligible=coreKnowledgeIds(),base={item_id:"hello",modality:"recognition",result:"correct",created_at:date.toISOString(),id:"a"};
+ catalogueAdmission(known,[],eligible);assert.equal(known.size,0);
+ catalogueAdmission(known,[{...base,result:"incorrect"},{...base,item_id:"invented"}],eligible);assert.equal(known.size,0);
+ catalogueAdmission(known,[base],eligible);assert.deepEqual([...known],["hello"]);
+ const err={...base,id:"b",modality:"writing",result:"incorrect",created_at:new Date(date.getTime()+1000).toISOString()};
+ const now=new Date(date.getTime()+86400000);
+ assert.equal(knowledgeStatus(worldKnowledge("island","en-GB","pt-BR"),[...known],[base,err],[],now).get("hello"),"reinforce");
+ assert.ok(planLessonReview([...known],[base,err],now,15).some(x=>x.item_id==="hello"&&x.modality==="writing"));
+ assert.equal(planLessonReview([],[],now,15).length,0);
+});
+test("catalogue practice writes independent review receipts, not gates or progress",()=>{
+ const p=readFileSync(new URL("../src/WorldKnowledge.tsx",import.meta.url),"utf8"),h=readFileSync(new URL("../src/lib/lesson-history.ts",import.meta.url),"utf8");
+ assert.match(p,/\.from\("lesson_review_attempts"\)\.insert/);
+ assert.match(p,/record\("recognition",x.id===item.id\?"correct":"incorrect"\)/);
+ assert.match(p,/writingFeedback\(answer,item.aliases,variant\)/);
+ assert.doesNotMatch(p,/approve_phase|locale_phase_approvals|island_study_receipts|world_approvals|\.rpc\(/);
+ assert.match(h,/catalogueAdmission\(known,attempts,eligible\)/);
+});

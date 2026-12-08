@@ -1,7 +1,27 @@
-import test from "node:test";import assert from "node:assert/strict";import {linePool,selectLine,occasion,parseLexoSuggestions,lexoSuggestionPrompt} from "../src/lib/lexo-lines.ts";
+import test from "node:test";import assert from "node:assert/strict";import {linePool,selectLine,occasion,parseLexoSuggestions,lexoSuggestionPrompt,weeklyLexoStyles,parseLineState} from "../src/lib/lexo-lines.ts";
 const ctx={locale:"pt-BR",country:"PT",birthDate:"1995-04-30",interest:"games",practised:[{id:"hello",phrase:"Hello!"}],completed:0};
 test("local lines include interests and real practice; ordinary visits are stable",()=>{const date=new Date(2026,11,7),pool=linePool(ctx,date);assert.ok(pool.length>=40);assert.ok(pool.some(x=>x.category==="interest"));assert.ok(pool.some(x=>x.category==="practice"&&x.text.includes("Hello!")));const first=selectLine(ctx,date,"scope",null);assert.equal(selectLine(ctx,date,"scope",first.state).line.id,first.line.id);const next=selectLine({...ctx,completed:1},date,"scope",first.state);assert.notEqual(next.line.id,first.line.id);const nextDay=selectLine({...ctx,completed:1},new Date(2026,11,8),"scope",next.state);assert.notEqual(nextDay.line.id,next.line.id);});
 test("birthday takes priority over holiday and persists through lessons",()=>{const c={...ctx,birthDate:"1995-12-25"},date=new Date(2026,11,25);assert.equal(occasion(c,date),"birthday");const a=selectLine(c,date,"scope",null);assert.equal(a.line.category,"birthday");assert.equal(selectLine({...c,completed:10},date,"scope",a.state).line.id,a.line.id);assert.equal(occasion({...c,birthDate:null},date),"12-25");assert.equal(occasion(ctx,new Date(2027,3,25)),"PT:04-25");});
 test("AI lines must match context, never export DOB",()=>{const c={locale:"pt-BR",target:"en-GB",interest:null,practised:[{id:"hello",phrase:"Hello!"}]};const a=parseLexoSuggestions('[{"template_id":"practice:hello:0"}]',c);assert.equal(a.length,1);assert.throws(()=>parseLexoSuggestions('[{"template_id":"interest:games:0"}]',c));assert.throws(()=>parseLexoSuggestions('[{"template_id":"practice:unknown:0"}]',c));assert.doesNotMatch(lexoSuggestionPrompt({...c,birthDate:ctx.birthDate}),/1995-04-30/);});
 
 test("AI template imports reject free text and duplicated selections",()=>{const c={locale:"pt-BR",target:"en-GB",interest:null,practised:[{id:"hello",phrase:"Hello!"}]};const a=parseLexoSuggestions('[{"template_id":"practice:hello:0"}]',c);assert.ok(a[0].text.includes("Hello!"));assert.throws(()=>parseLexoSuggestions('[{"template_id":"general::0","text":"invented"}]',c));assert.throws(()=>parseLexoSuggestions('[{"template_id":"general::0"},{"template_id":"general::0"}]',c));assert.throws(()=>parseLexoSuggestions('[{"category":"general","binding":"","text":"invented"}]',c));assert.ok(linePool(ctx,new Date(2026,11,7),[]).some(x=>x.category==="general"));});
+
+test("100 local general lines and 20 per interest; independent of AI",()=>{
+ const d=new Date(2026,11,7),base={...ctx,interest:null,practised:[],target:"es-ES",completed:0};
+ assert.equal(linePool(base,d).filter(x=>x.category==="general").length,100);
+ for(const interest of ["games","films","travel","nature","food","sport","reading"])assert.equal(linePool({...base,interest},d).filter(x=>x.category==="interest").length,20);
+});
+test("seven-day rotation, thirty-day no-repeat window and no adjacent repeated target phrase",()=>{
+ const c={...ctx,target:"es-ES",completed:12,practised:[{id:"hello",phrase:"¡Hola!"},{id:"bye",phrase:"¡Adiós!"}]};
+ assert.equal(weeklyLexoStyles.length,7);
+ let state=null,seen=[],prevPhrase="";
+ for(let i=0;i<60;i++){
+ const d=new Date(2027,1,1+i,12),special=occasion(c,d),r=selectLine(c,d,"test-scope",state);
+ assert.equal(selectLine(c,d,"test-scope",r.state).line.id,r.line.id);
+ if(!special){assert.ok(!seen.slice(-30).includes(r.line.text),r.line.text);if(r.state.lastPhrase&&prevPhrase)assert.notEqual(r.state.lastPhrase,prevPhrase);}
+ if(!special)seen.push(r.line.text);prevPhrase=r.state.lastPhrase;state=parseLineState(r.state);
+ }
+ const sat=new Date(2027,1,6,12),sun=new Date(2027,1,7,12);
+ assert.equal(selectLine(c,sat,"s",null).line.category,"practice");
+ assert.equal(selectLine(c,sun,"s",null).line.category,"general");
+});
