@@ -444,3 +444,5 @@ progress{height:14px;border:2px solid var(--line)}
 .home-quick-row{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}.home-quick-row .home-quick{width:auto;margin:0;min-height:44px}.home-quick-row .tip-button{width:44px;height:44px;min-height:44px}.home-quick-row .tip-box{top:auto;bottom:calc(100% + 8px);right:0;width:min(250px,68vw)}
 
 .oral-scene{margin:8px 0;overflow:hidden;border-radius:14px;border:1px solid var(--border);background-image:linear-gradient(0deg,#fff1ce22,#fff8eb33),var(--oral-light);background-position:center;background-size:cover}.oral-scene svg{width:100%;height:auto;max-height:168px;display:block;filter:drop-shadow(0 2px 3px #36304730)}.oral-scene figcaption{padding:5px 9px;background:var(--surface);color:var(--ink);font-size:.77rem}.dark .oral-scene,[data-theme="dark"] .oral-scene{background-image:linear-gradient(0deg,#29234044,#29234033),var(--oral-dark)}
+
+@media(prefers-color-scheme:dark){:root[data-theme=auto] .oral-scene{background-image:linear-gradient(0deg,#29234044,#29234033),var(--oral-dark)}}
