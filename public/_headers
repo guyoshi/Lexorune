@@ -9,7 +9,8 @@
 /pronunciada-worker.js
   Cache-Control: no-cache
   Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'
-/pronunciada/v1/*
+/pronunciada/v2/*
   Cache-Control: public, max-age=86400
-/pronunciada/v1/models/*
+/pronunciada/v2/models/*
   Cache-Control: public, max-age=31536000, immutable
+  Content-Type: application/octet-stream
