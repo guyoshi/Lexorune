@@ -35,7 +35,7 @@ test("production packaging pins archive and respects static asset size",()=>{
 
 test("model repetition starts assessment automatically and does not request another opt-in",()=>{
  const p=read("src/PronunciationPractice.tsx");
- assert.match(p,/if\(canAssess\)void assess\(blob,q\)/);
+ assert.match(p,/if\(canAssess\)void assess\(blob,q,"recording"\)/);
  assert.match(p,/recordQuality==="quiet"\|\|recordQuality==="clipped"/);
  assert.match(p,/canAssess=\(!independent\|\|modelPractice\)/);
  assert.match(p,/Tentar avaliar novamente/);
@@ -77,3 +77,5 @@ test("Studio compares same retained blob serially and does not remount on strict
  assert.match(p,/lab.references\?\.includes\(alternative\)/);
  assert.match(s,/key=\{variant\+phrase\}/);assert.doesNotMatch(s,/key=\{variant\+phrase\+strictness/);
 });
+
+test("voice history is an optional Studio sink, not learner telemetry",()=>{const p=read("src/PronunciationPractice.tsx"),s=read("src/Studio.tsx"),e=read("supabase/functions/studio/index.ts");assert.match(p,/if\(!lab\?\.onTest\|\|!id\)return/);assert.match(s,/onTest:saveTest/);assert.ok(e.indexOf("user.data.user.id!==uid")<e.indexOf('if(b.action==="voice_save")'));assert.match(e,/cleanVoiceResult\(b.result\)/);assert.match(e,/delete\(\).eq\("admin_id",uid\)/);assert.match(e,/b.confirm!==true/);});

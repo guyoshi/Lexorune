@@ -1,4 +1,6 @@
-import {useEffect,useState} from "react";
+import {useEffect,useRef,useState} from "react";
+import {StudioVoiceHistory} from "./StudioVoiceHistory";
+import type {VoiceTest} from "./lib/studio-voice-types";
 import {useUi} from "./lib/i18n";
 import {supabase} from "./lib/supabase";
 import {invokeStudio,checkStudioAccess} from "./lib/studio-access";
@@ -92,17 +94,28 @@ function ValidationEditor({test,existing,device,variant,onSave}:{test:typeof stu
 function VoiceLab(){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [variant,setVariant]=useState<TargetLocale>("en-GB"),[phrases,setPhrases]=useState<string[]>([]),[phrase,setPhrase]=useState(""),[strictness,setStrictness]=useState(.3),[threshold,setThreshold]=useState(.35),[error,setError]=useState(false),[cache,setCache]=useState<number|null>(null);
+ const [sessionId]=useState(()=>crypto.randomUUID()),[historyRevision,setHistoryRevision]=useState(0),[pendingCount,setPendingCount]=useState(0),[failed,setFailed]=useState<VoiceTest[]>([]);
+ const sending=useRef(new Set<string>());
+ function saveTest(test:VoiceTest){
+  if(sending.current.has(test.id))return;
+  sending.current.add(test.id);setPendingCount(n=>n+1);
+  void invokeStudio({action:"voice_save",session_id:sessionId,...test}).then(r=>{
+   if(r.error||r.data?.saved!==true)throw Error("save");
+   setFailed(xs=>xs.filter(x=>x.id!==test.id));setHistoryRevision(n=>n+1);
+  }).catch(()=>setFailed(xs=>xs.some(x=>x.id===test.id)?xs:[...xs,test])).finally(()=>{sending.current.delete(test.id);setPendingCount(n=>Math.max(0,n-1));});
+ }
  const family=variant.slice(0,2);
  useEffect(()=>{let alive=true;setPhrases([]);setPhrase("");setError(false);void fetch("/pronunciada/v2/targets/"+family+".json").then(r=>{if(!r.ok||/text\/html/.test(r.headers.get("content-type")||""))throw Error();return r.json();}).then(data=>{if(!alive)return;if(!data||typeof data!=="object"||Array.isArray(data))throw Error();const xs=Object.keys(data).filter(x=>x.trim()&&x.length<=160).sort();if(!xs.length)throw Error();setPhrases(xs);setPhrase(xs.includes(family==="en"?"Good morning!":"¡Buenos días!")?(family==="en"?"Good morning!":"¡Buenos días!"):xs[0]);}).catch(()=>{if(alive)setError(true);});return()=>{alive=false;};},[family]);
  async function cacheStatus(){try{const names=await caches.keys();if(!names.includes("lexorune-pronunciada-v2")){setCache(0);return;}const c=await caches.open("lexorune-pronunciada-v2");setCache((await c.keys()).length);}catch{setCache(null);}}
- return <><h3>{l("Laboratório de voz","Voice lab")}</h3><div className="studio-card"><p>{l("O mesmo gravador e motor dos alunos. Ajustes abaixo são locais e experimentais; não alteram a produção nem registram áudio.","The same recorder and engine as learners. Settings below are local experiments; they do not change production or save audio.")}</p><small>{localPronunciationSupported()?l("APIs locais disponíveis","Local APIs available"):l("APIs locais indisponíveis","Local APIs unavailable")}</small><button className="secondary" onClick={()=>void cacheStatus()}>{l("Verificar cache do modelo","Check model cache")}</button>{cache!==null&&<p>{cache} {l("arquivos no cache do pacote","files in package cache")}</p>}</div>
+ return <><h3>{l("Laboratório de voz","Voice lab")}</h3><div className="studio-card"><p>{l("O mesmo gravador e motor dos alunos. No Studio, resultados técnicos são salvos automaticamente. O áudio nunca é enviado. Ajustes não alteram a produção.","The same recorder and engine as learners. Studio saves technical results automatically. Audio is never uploaded. Settings do not change production.")}</p><small>{localPronunciationSupported()?l("APIs locais disponíveis","Local APIs available"):l("APIs locais indisponíveis","Local APIs unavailable")}</small><button className="secondary" onClick={()=>void cacheStatus()}>{l("Verificar cache do modelo","Check model cache")}</button>{cache!==null&&<p>{cache} {l("arquivos no cache do pacote","files in package cache")}</p>}</div>
  <label>{l("Variante","Variety")}<select aria-label={l("Variante","Variety")} value={variant} onChange={e=>setVariant(e.target.value as TargetLocale)}>{variants.filter(v=>v!=="all").map(x=><option key={x}>{x}</option>)}</select></label>
  <label>{l("Modelo de referência","Reference phrase")}<select aria-label={l("Modelo de referência","Reference phrase")} value={phrase} onChange={e=>setPhrase(e.target.value)}>{phrases.map(x=><option key={x}>{x}</option>)}</select></label>
  <label>{l("Rigor do motor (produção: 0,30)","Engine strictness (production: 0.30)")} · {strictness.toFixed(2)}<input type="range" min="0" max="1" step=".05" value={strictness} onChange={e=>setStrictness(Number(e.target.value))}/></label>
  <label>{l("Limiar de sugestão (produção: 0,35)","Suggestion threshold (production: 0.35)")} · {threshold.toFixed(2)}<input type="range" min="0" max="1" step=".05" value={threshold} onChange={e=>setThreshold(Number(e.target.value))}/></label>
  <p className="hint">{l("Rigor altera a próxima avaliação. Use Comparar a mesma gravação para testar vários rigores sem gravar de novo. Limiar altera apenas a sugestão. Nenhum valor é nota de acerto.","Strictness changes the next assessment. Use Compare the same recording to test several values without recording again. Threshold changes only the suggestion. Neither value is an accuracy grade.")}</p>
  <button className="secondary" onClick={()=>{setStrictness(.3);setThreshold(.35);}}>{l("Restaurar parâmetros","Restore parameters")}</button>
- {error?<p role="alert">{l("Referências publicadas indisponíveis.","Published references unavailable.")}</p>:phrase?<><p className="phrase" lang={variant}>{phrase}</p><PronunciationPractice key={variant+phrase} phrase={phrase} variant={variant} itemId="studio" lab={{strictness,threshold,references:phrases}}/></>:<p>{l("Carregando referências…","Loading references…")}</p>}
+ {error?<p role="alert">{l("Referências publicadas indisponíveis.","Published references unavailable.")}</p>:phrase?<><p className="phrase" lang={variant}>{phrase}</p><PronunciationPractice key={variant+phrase} phrase={phrase} variant={variant} itemId="studio" lab={{strictness,threshold,references:phrases,onTest:saveTest}}/></>:<p>{l("Carregando referências…","Loading references…")}</p>}
+ <StudioVoiceHistory revision={historyRevision} pending={pendingCount} failed={failed.length} onRetry={()=>failed.forEach(saveTest)}/>
  <p className="hint">{l("Compare várias gravações, inclusive omissões, silêncio e sotaques. Probabilidades brutas não são notas de proficiência. Registre a conclusão no checklist.","Compare several recordings, including omissions, silence and accents. Raw probabilities are not proficiency grades. Record your findings in the checklist.")}</p></>;
 }
 function ReviewLab(){

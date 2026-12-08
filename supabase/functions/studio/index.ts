@@ -4,6 +4,26 @@ const tests=new Set(["account","journey","audio","pronunciation","cache","pwa","
 const devices=new Set(["desktop","android-browser","android-pwa","ios-browser","ios-pwa"]);
 const variants=new Set(["all","en-GB","en-US","es-ES","es-MX"]);
 const statuses=new Set(["passed","failed","blocked","pending"]);
+const uuid=(x:unknown):x is string=>typeof x==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
+const probability=(x:unknown):x is number=>typeof x==="number"&&Number.isFinite(x)&&x>=0&&x<=1;
+const seconds=(x:unknown):x is number=>typeof x==="number"&&Number.isFinite(x)&&x>=0&&x<=13.1;
+const object=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==="object"&&!Array.isArray(x);
+const span=(x:Record<string,unknown>)=>seconds(x.start)&&seconds(x.end)&&x.end>=x.start?{start:x.start,end:x.end}:{};
+const voiceStatuses=new Set(["ready","recording","assets","runtime","scoring","result","timeout","quiet","reference","unavailable","clipped","cancelled"]);
+const voiceModes=new Set(["recording","retry","rigor","reference"]);
+// Reconstruct the technical payload; never persist binary/audio, arbitrary nested fields or tokens.
+function cleanVoiceResult(x:unknown){
+ if(!object(x)||!probability(x.prob)||!Array.isArray(x.words)||!x.words.length||x.words.length>80||!Array.isArray(x.warnings)||x.warnings.length>20||x.warnings.some(w=>typeof w!=="string"||w.length>300))throw Error("result");
+ const words=x.words.map(w=>{
+  if(!object(w)||typeof w.text!=="string"||!w.text.trim()||w.text.length>100||!probability(w.prob)||typeof w.omitted!=="boolean")throw Error("word");
+  const phones=Array.isArray(w.phones)&&w.phones.length<=100?w.phones.map(q=>{
+   if(!object(q)||typeof q.ipa!=="string"||!q.ipa.trim()||q.ipa.length>32||!probability(q.prob))throw Error("phone");
+   return {ipa:q.ipa,prob:q.prob,...span(q)};
+  }):undefined;
+  return {text:w.text,prob:w.prob,omitted:w.omitted,...span(w),...(probability(w.presentProb)?{presentProb:w.presentProb}:{}),...(probability(w.soundsProb)?{soundsProb:w.soundsProb}:{}),...(phones?.length?{phones}:{})};
+ });
+ return {prob:x.prob,words,warnings:x.warnings};
+}
 Deno.serve(async req=>{
  const origin=req.headers.get("origin")??"";
  const headers={"Content-Type":"application/json","Cache-Control":"no-store",...(origins.has(origin)?{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}:{})};
@@ -21,9 +41,34 @@ Deno.serve(async req=>{
   const user=await admin.auth.getUser(token);
   if(user.error||!user.data.user)return reply({error:"auth"},401);
   if(user.data.user.id!==uid||!user.data.user.email_confirmed_at)return reply({admin:false},403);
-  const bodyText=await req.text();if(bodyText.length>4096)return reply({error:"size"},400);
+  const bodyText=await req.text();if(bodyText.length>96000)return reply({error:"size"},400);
   const b=JSON.parse(bodyText);
+  if(b.action!=="voice_save"&&bodyText.length>4096)return reply({error:"size"},400);
   if(b.action==="access")return reply({admin:true});
+  if(b.action==="voice_save"){
+   if(!uuid(b.id)||!uuid(b.session_id)||!uuid(b.recording_id)||!variants.has(b.variant)||b.variant==="all"||typeof b.reference!=="string"||!b.reference.trim()||b.reference.length>160||!probability(b.rigor)||!probability(b.threshold)||!voiceModes.has(b.mode)||!voiceStatuses.has(b.status)||!Number.isInteger(b.elapsed_ms)||b.elapsed_ms<0||b.elapsed_ms>300000)return reply({error:"invalid"},400);
+   const result=b.status==="ready"?cleanVoiceResult(b.result):null;
+   const v=await admin.from("studio_voice_tests").upsert({id:b.id,admin_id:uid,session_id:b.session_id,recording_id:b.recording_id,variant:b.variant,reference:b.reference,rigor:b.rigor,threshold:b.threshold,mode:b.mode,elapsed_ms:b.elapsed_ms,status:b.status,result},{onConflict:"id",ignoreDuplicates:true});
+   return v.error?reply({error:"save_failed"},503):reply({admin:true,saved:true});
+  }
+  if(b.action==="voice_list"){
+   const offset=Number.isInteger(b.offset)&&b.offset>=0&&b.offset<=100000?b.offset:0;
+   const v=await admin.from("studio_voice_tests").select("id,session_id,recording_id,created_at,variant,reference,rigor,threshold,mode,elapsed_ms,status,result,note",{count:"exact"}).eq("admin_id",uid).order("created_at",{ascending:false}).order("id",{ascending:false}).range(offset,offset+19);
+   return v.error?reply({error:"unavailable"},503):reply({admin:true,rows:v.data,count:v.count??0});
+  }
+  if(b.action==="voice_note"){
+   if(!uuid(b.id)||typeof b.note!=="string"||b.note.length>300)return reply({error:"invalid"},400);
+   const v=await admin.from("studio_voice_tests").update({note:b.note.trim()}).eq("admin_id",uid).eq("id",b.id).select("id").maybeSingle();
+   return v.error||!v.data?reply({error:"note_failed"},503):reply({admin:true,saved:true});
+  }
+  if(b.action==="voice_delete"){
+   if(b.confirm!==true||!["one","session","all"].includes(b.scope)||(b.scope!=="all"&&!uuid(b.id)))return reply({error:"invalid"},400);
+   let q=admin.from("studio_voice_tests").delete().eq("admin_id",uid);
+   if(b.scope==="one")q=q.eq("id",b.id);
+   if(b.scope==="session")q=q.eq("session_id",b.id);
+   const v=await q;
+   return v.error?reply({error:"delete_failed"},503):reply({admin:true,deleted:true});
+  }
   if(b.action==="snapshot"){
    const [m,v]=await Promise.all([admin.rpc("studio_metrics",{p_admin:uid}),admin.from("studio_validation").select("build_id,test_key,device,variant,status,note,updated_at").eq("admin_id",uid).order("updated_at",{ascending:false}).limit(300)]);
    if(m.error||v.error)return reply({error:"unavailable"},503);

@@ -1,5 +1,6 @@
 import {createPronunciationEngine,localPronunciationSupported,pronunciationFeedback} from "./lib/local-pronunciation";
 import type {LocalPronunciationResult} from "./lib/local-pronunciation";
+import type {VoiceHistorySink,VoiceMode} from "./lib/studio-voice-types";
 import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
@@ -9,7 +10,7 @@ import {createCourseAudioPlayer} from "./lib/course-audio";
 import {useAutoPlayback} from "./lib/use-auto-playback";
 import {beginSpeechDucking} from "./lib/sfx";
 import {recordingQuality,acousticFrame,pronunciationTip} from "./lib/pronunciation-practice";
-export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=false,independent=false,lab}:{phrase:string;variant:TargetLocale;itemId:string;onBefore?:()=>void;disabled?:boolean;independent?:boolean;lab?:{strictness:number;threshold:number;references?:readonly string[]}}){
+export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=false,independent=false,lab}:{phrase:string;variant:TargetLocale;itemId:string;onBefore?:()=>void;disabled?:boolean;independent?:boolean;lab?:{strictness:number;threshold:number;references?:readonly string[];onTest?:VoiceHistorySink}}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [state,setState]=useState<"idle"|"permission"|"recording"|"ready"|"unavailable">("idle"),[url,setUrl]=useState(""),[quality,setQuality]=useState<ReturnType<typeof recordingQuality>>("unknown"),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
  const [ownPlaying,setOwnPlaying]=useState(false),[playError,setPlayError]=useState(false),[revealed,setRevealed]=useState(false);
@@ -22,13 +23,18 @@ export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=f
  const [elapsed,setElapsed]=useState<number|null>(null),[assessmentError,setAssessmentError]=useState("");
  const engine=useRef<ReturnType<typeof createPronunciationEngine>|null>(null);
  if(!engine.current)engine.current=createPronunciationEngine();
- const captured=useRef<Blob|null>(null),assessmentAbort=useRef<AbortController|null>(null);
+ const captured=useRef<Blob|null>(null),assessmentAbort=useRef<AbortController|null>(null),recordingId=useRef("");
+ function logTest(id:string,reference:string,rigor:number,mode:VoiceMode,status:string,result:LocalPronunciationResult|null,ms:number){
+  if(!lab?.onTest||!id)return;
+  lab.onTest({id:crypto.randomUUID(),recording_id:id,variant,reference,rigor,threshold:lab.threshold,mode,status,result,elapsed_ms:Math.min(300000,Math.max(0,Math.round(ms)))});
+ }
  function cancelAssessment(){assessmentAbort.current?.abort();assessmentAbort.current=null;captured.current=null;setAssessment("idle");setAssessmentError("");setAssessmentProgress(undefined);setReport(null);setComparisons([]);setComparing(false);setCompareError(false);setScoredRigor(null);}
- async function assess(blob:Blob|null=captured.current,recordQuality=quality){
+ async function assess(blob:Blob|null=captured.current,recordQuality=quality,mode:VoiceMode="retry"){
   if(!blob||!canAssess||assessmentAbort.current||disabled||recordQuality==="quiet"||recordQuality==="clipped")return;
   cancelAuto();player.current.stop();setAudio("idle");stopPlayback();const controller=new AbortController();assessmentAbort.current=controller;setReport(null);setAssessment("loading");setAssessmentProgress(undefined);setElapsed(null);setAssessmentError("");const started=performance.now();
-  try{const result=await engine.current!.assess(blob,phrase,variant,controller.signal,(status,progress)=>{if(!controller.signal.aborted){setAssessment(status);setAssessmentProgress(progress);}},lab?.strictness);if(!controller.signal.aborted){setReport(result);setScoredRigor(lab?.strictness??.3);setElapsed(performance.now()-started);setAssessment("ready");}}
-  catch(e){if(!controller.signal.aborted){const code=e instanceof Error?e.message:"unavailable";setAssessmentError(["recording","assets","runtime","scoring","result","timeout","quiet","reference"].includes(code)?code:"unavailable");setAssessment(code==="reference"?"reference":code==="quiet"?"quiet":"unavailable");}}
+  const id=recordingId.current,rigor=lab?.strictness??.3;
+  try{const result=await engine.current!.assess(blob,phrase,variant,controller.signal,(status,progress)=>{if(!controller.signal.aborted){setAssessment(status);setAssessmentProgress(progress);}},rigor);if(!controller.signal.aborted){logTest(id,phrase,rigor,mode,"ready",result,performance.now()-started);setReport(result);setScoredRigor(lab?.strictness??.3);setElapsed(performance.now()-started);setAssessment("ready");}}
+  catch(e){if(!controller.signal.aborted){const code=e instanceof Error?e.message:"unavailable";const safe=["recording","assets","runtime","scoring","result","timeout","quiet","reference"].includes(code)?code:"unavailable";logTest(id,phrase,rigor,mode,safe,null,performance.now()-started);setAssessmentError(safe);setAssessment(code==="reference"?"reference":code==="quiet"?"quiet":"unavailable");}else logTest(id,phrase,rigor,mode,"cancelled",null,performance.now()-started);}
   finally{if(assessmentAbort.current===controller)assessmentAbort.current=null;}
  }
  // Studio only: bounded serial runs on the same captured recording; never persist or upload it.
@@ -40,10 +46,13 @@ export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=f
   const jobs=mode==="rigor"?[.3,.5,.7,.9].map(rigor=>({phrase,rigor})):[{phrase,rigor:lab.strictness},{phrase:alt!,rigor:lab.strictness}];
   cancelAuto();player.current.stop();stopPlayback();setAudio("idle");
   const controller=new AbortController();assessmentAbort.current=controller;setComparisons([]);setComparing(true);setCompareError(false);
+  const id=recordingId.current;
   try{for(const job of jobs){
    if(controller.signal.aborted)break;
-   const start=performance.now(),result=await engine.current!.assess(blob,job.phrase,variant,controller.signal,()=>{},job.rigor);
-   if(!controller.signal.aborted)setComparisons(prev=>[...prev,{...job,result,ms:performance.now()-start}]);
+   const start=performance.now();
+   try{const result=await engine.current!.assess(blob,job.phrase,variant,controller.signal,()=>{},job.rigor);
+    if(!controller.signal.aborted){logTest(id,job.phrase,job.rigor,mode,"ready",result,performance.now()-start);setComparisons(prev=>[...prev,{...job,result,ms:performance.now()-start}]);}
+   }catch(e){const code=e instanceof Error?e.message:"unavailable";logTest(id,job.phrase,job.rigor,mode,controller.signal.aborted?"cancelled":["recording","assets","runtime","scoring","result","timeout","quiet","reference"].includes(code)?code:"unavailable",null,performance.now()-start);throw e;}
   }}catch{if(!controller.signal.aborted)setCompareError(true);}
   finally{if(assessmentAbort.current===controller){assessmentAbort.current=null;setComparing(false);}}
  }
@@ -53,15 +62,15 @@ export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=f
  function discard(){cancelAssessment();epoch.current++;const r=rec.current;rec.current=null;if(r&&r.state!=="inactive"){r.onstop=null;r.ondataavailable=null;r.onerror=null;try{r.stop();}catch{}}clearCapture();player.current.stop();stopPlayback();if(objectUrl.current)URL.revokeObjectURL(objectUrl.current);objectUrl.current="";}
  useEffect(()=>{setModelPractice(false);setRevealed(false);const hidden=()=>{if(document.hidden){discard();engine.current?.dispose();setUrl("");setState("idle");setAudio("idle");}};document.addEventListener("visibilitychange",hidden);return()=>{document.removeEventListener("visibilitychange",hidden);discard();engine.current?.dispose();};},[phrase,variant]);
  function stop(){const r=rec.current;if(r&&r.state==="recording")try{r.stop();}catch{discard();setState("unavailable");}}
- async function record(){if(disabled||state==="permission"||state==="recording")return;cancelAuto();onBefore?.();discard();setUrl("");setAudio("idle");setQuality("unknown");setPlayError(false);const token=epoch.current;setState("permission");
+ async function record(){if(disabled||state==="permission"||state==="recording")return;cancelAuto();onBefore?.();discard();setUrl("");setAudio("idle");setQuality("unknown");setPlayError(false);const token=epoch.current;recordingId.current=lab?.onTest?crypto.randomUUID():"";setState("permission");
  try{if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined")throw Error("unsupported");const media=await navigator.mediaDevices.getUserMedia({audio:true});if(token!==epoch.current||document.hidden){media.getTracks().forEach(x=>x.stop());return;}stream.current=media;release.current=beginSpeechDucking();
  const r=new MediaRecorder(media),parts:Blob[]=[],frames:{rms:number;clipped:number}[]=[];rec.current=r;
  try{const c=new AudioContext(),source=c.createMediaStreamSource(media),analyser=c.createAnalyser();ctx.current=c;analyser.fftSize=1024;source.connect(analyser);const buffer=new Float32Array(analyser.fftSize);void c.resume().catch(()=>{});tick.current=setInterval(()=>{analyser.getFloatTimeDomainData(buffer);frames.push(acousticFrame(buffer));},120);}catch{/* Recording remains available without acoustic diagnostics. */}
  r.ondataavailable=e=>{if(token===epoch.current&&e.data.size)parts.push(e.data);};
- r.onerror=()=>{if(token!==epoch.current)return;discard();setState("unavailable");};
- r.onstop=()=>{if(token!==epoch.current)return;rec.current=null;clearCapture();const blob=new Blob(parts,{type:r.mimeType||parts[0]?.type});if(!blob.size){setState("unavailable");return;}captured.current=blob;objectUrl.current=URL.createObjectURL(blob);setUrl(objectUrl.current);const q=recordingQuality(frames);setQuality(q);setState("ready");if(independent)setRevealed(true);if(canAssess)void assess(blob,q);};
+ r.onerror=()=>{if(token!==epoch.current)return;logTest(recordingId.current,phrase,lab?.strictness??.3,"recording","recording",null,0);discard();setState("unavailable");};
+ r.onstop=()=>{if(token!==epoch.current)return;rec.current=null;clearCapture();const blob=new Blob(parts,{type:r.mimeType||parts[0]?.type});if(!blob.size){logTest(recordingId.current,phrase,lab?.strictness??.3,"recording","recording",null,0);setState("unavailable");return;}captured.current=blob;objectUrl.current=URL.createObjectURL(blob);setUrl(objectUrl.current);const q=recordingQuality(frames);setQuality(q);setState("ready");if(independent)setRevealed(true);if(canAssess)void assess(blob,q,"recording");if(lab?.onTest&&(!canAssess||q==="quiet"||q==="clipped"))logTest(recordingId.current,phrase,lab.strictness,"recording",q==="quiet"||q==="clipped"?q:"unavailable",null,0);};
  r.start(250);limit.current=setTimeout(stop,12000);setState("recording");
- }catch{if(token===epoch.current){discard();setState("unavailable");}}}
+ }catch{if(token===epoch.current){logTest(recordingId.current,phrase,lab?.strictness??.3,"recording","recording",null,0);discard();setState("unavailable");}}}
  function listenModel(){if(!modelVisible)return;cancelAuto();if(audio==="playing"){player.current.stop();setAudio("idle");return;}onBefore?.();stopPlayback();setPlayError(false);player.current.play(phrase,variant,setAudio);}
  function listenOwn(){cancelAuto();const el=element.current;if(!el)return;if(!el.paused){el.pause();return;}onBefore?.();player.current.stop();setAudio("idle");setPlayError(false);void el.play().catch(()=>{setOwnPlaying(false);setPlayError(true);});}
  useEffect(()=>{if(disabled){discard();engine.current?.dispose();setUrl("");setState("idle");setAudio("idle");}},[disabled]);
