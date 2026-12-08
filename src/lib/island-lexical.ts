@@ -99,7 +99,7 @@ export function lexicalEntries(set:LexicalSet,locale:string){
   // rows are compact: id, EN, ES, EN cue, EN example, ES example.
   const [key,en,spanish,cue,enExample,esExample]=row;
   const phrase=es?(locale==="es-MX"&&key==="juice"?"jugo":locale==="es-MX"&&key==="pen"?"pluma":spanish):(locale==="en-US"&&key==="favour"?"favor":locale==="en-US"&&key==="surname"?"last name":en);
-  const example=es?(locale==="es-MX"?esExample.replace(/\bbilletes\b/g,"boletos").replace(/\bbillete\b/g,"boleto").replace(/\bZumo\b/g,"Jugo").replace(/\bbolígrafo\b/g,"pluma"):esExample):(locale==="en-US"?enExample.replace(/\bfavour\b/g,"favor").replace(/\bsurname\b/g,"last name"):enExample);
+  const example=es?(locale==="es-MX"?esExample.replace("Es un bolígrafo.","Es una pluma.").replace(/\bbilletes\b/g,"boletos").replace(/\bbillete\b/g,"boleto").replace(/\bZumo\b/g,"Jugo").replace(/\bbolígrafo\b/g,"pluma"):esExample):(locale==="en-US"?enExample.replace(/\bfavour\b/g,"favor").replace(/\bsurname\b/g,"last name"):enExample);
   const meaning=es&&key==="hungry"?"fome":es&&key==="thirsty"?"sede":pt[key];
   const note=es&&["hungry","thirsty","cold","hot"].includes(key)?["Em espanhol, a sensação é expressa com tener neste exemplo.","Spanish uses tener for the sensation in this example."] as const:["",""] as const;
   const aliases=[phrase,...(key==="friend"&&es?["amiga"]:key==="doctor"&&es?["médica"]:[])];
