@@ -47,7 +47,8 @@ jobs:
           const bundle=bundles.join('\n');
           console.log('Island lexical and postcard markers:',bundle.includes('lex-')&&bundle.includes('island.postcard.01'));
           assert.ok(bundle.includes('lex-')&&bundle.includes('island.postcard.01'),'New Island feature markers not in public entry bundle; deploy or lazy chunk needs separate verification');
-          console.log('Public HTML, manifest, icons, offline worker and Island feature markers passed. Native installation and authenticated UI are not tested.');
+          assert.ok(bundle.includes('freq-')&&bundle.includes('Restaurar padrão')&&bundle.includes('buongiorno'),'Priority forms, audio reset or language bridge markers absent from live bundle');
+          console.log('Public HTML, manifest, icons, offline worker and new priority/audio/language bridge markers passed. Native installation and authenticated UI are not tested.');
           JS
   public-browser:
     runs-on: ubuntu-latest
