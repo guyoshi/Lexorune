@@ -57,3 +57,16 @@ Confirmação do criador: nos quatro testes físicos de 22:56–22:57, abriu o l
 | Gu morna | .403 | .671 | .135 | 3.20 | morning |
 
 Comparação baseline .30/.35: diferenças gerais -.004, -.153, -.070, -.401; contraste correta/truncada de .154 para .551. Três tentativas após inicialização média 3.27 s. O rigor maior é candidato promissor, mas caso 3 continua acima de 2 e passa limiar .65; elevar limiar para capturar caso 3 também captura caso 2. Não classificar sotaque imitado como variação legítima validada, nem afirmar que parâmetro causou diferenças isoladamente: gravações distintas, um falante e uma frase. Próximo experimento recomendado: repetir a mesma amostra PCM local sob diferentes rigores (laboratório), incluir frases não relacionadas, palavras omitidas e múltiplas vozes/sotaques reais; analisar evidências por fonema/alinhamento se API oferecer. Não promover .70/.65 a produção sem calibração mais ampla. Nenhuma alteração de código ou versão neste registro.
+
+
+08/12/2026 — Terceira série física, referência Thank you!, 5 capturas e rótulos informados pelo criador; configuração .70/.65 presumida pela sequência do experimento, não exibida nas capturas; sem áudio para verificação fonética independente.
+
+| Tentativa relatada | Geral | Thank | you | Tempo s |
+|---|---:|---:|---:|---:|
+| Thank you correta | .972 | .969 | .977 | 7.44 |
+| Thank you com T em vez de TH | .964 | .959 | .977 | 3.24 |
+| Tonk you | .445 | .019 | .871 | 3.45 |
+| Apenas Thank | .369 | .674 | .063 (omitida) | 3.15 |
+| Good morning | .000 | .000 (omitida) | .000 (omitida) | 2.84 |
+
+Nesta série, motor separou palavra bastante alterada (Thank .019), omissão de you e frase não relacionada; não distinguiu substituição TH/T (.969 vs .959). Não generalizar desempenho para outras frases, falantes ou fonemas. Tempos aquecidos média 3.17 s, cinco resultados consecutivos; acumula evidência de funcionamento físico mas não valida estabilidade prolongada. Próximos testes: How are you? (omissão, ordem, redução natural) e contraste mínimo de fonemas em referências disponíveis; avaliar diagnóstico fonêmico da API antes de mudar feedback. Não tratar diferença de sotaque como erro automático, nem usar probabilidades como nota. Manter produção .30/.35 até calibração mais ampla. Apenas documentação; sem alteração de runtime, versão ou parâmetros.
