@@ -400,7 +400,7 @@ const contextualPairs:Record<string,Pair>={
  bye:["“{phrase}” serve para se despedir. Da mochila, não: ela vem junto!","Use ‘{phrase}’ to say farewell. Not to the backpack, though; it's coming with us!"],
  thanks:["Já praticamos “{phrase}”. Se eu dividir meus biscoitos, você tem a expressão certa para agradecer.","We've practised ‘{phrase}’. If I share my biscuits, you've got a phrase to thank me."],
  please:["“{phrase}” deixa um pedido mais educado. Até quando o pedido é pelo último biscoito.","‘{phrase}’ makes a request more polite. Even when you're asking for the last biscuit."],
- excuse:["Lembra de “{phrase}”? É útil para chamar a atenção sem precisar abanando a cauda.","Remember ‘{phrase}’? Useful for getting attention without having to wag your tail."],
+ excuse:["Lembra de “{phrase}”? É útil para chamar a atenção sem precisar abanar a cauda.","Remember ‘{phrase}’? Useful for getting attention without having to wag your tail."],
  sorry:["“{phrase}” ajuda quando cometemos um engano. Especialmente se a minha cauda derrubar algo.","‘{phrase}’ helps when we make a mistake. Especially if my tail knocks something over."],
  "your-name":["“{phrase}” serve para perguntar o nome de alguém. O meu continua sendo Lexo!","Use ‘{phrase}’ to ask someone's name. Mine is still Lexo!"],
  understand:["“{phrase}” é útil quando algo não faz sentido. Minhas orelhas agradecem a sinceridade.","‘{phrase}’ is useful when something doesn't make sense. My ears appreciate the honesty."],
@@ -445,7 +445,7 @@ export function recentPracticeIds(items:readonly PractisedPhrase[],now:Date){
 export function selectLine(ctx:LexoContext,now:Date,scope:string,state:LineState|null,imported:readonly LexoLine[]=[]){
  const special=occasion(ctx,now),slot=day(now)+":"+(special??ctx.completed),pool=linePool(ctx,now,imported);
  const visits=recentLineVisits(now,state?.visits??[]);const visit=(line:LexoLine)=>recentLineVisits(now,[...visits,{day:day(now),id:line.id,text:textKey(line),category:line.category}]);
- const existing=state?.slot===slot?pool.find(x=>x.id===state.id):undefined;const hasContext=pool.some(x=>x.category==="practice"||x.category==="discovery"||x.category==="interest");if(existing&&(special||now.getDay()===0||existing.category!=="general"||!hasContext))return {line:existing,state:{...state!,lastPhrase:phraseKey(existing),recentText:[...new Set([...(state?.recentText??[]),textKey(existing)])].slice(-30),visits:visit(existing)}};
+ const existing=state?.slot===slot?pool.find(x=>x.id===state.id):undefined;const seenIds=new Set([...(state?.recent??[]),...visits.map(v=>v.id)]),seenTexts=new Set([...(state?.recentText??[]),...visits.map(v=>v.text)]);const hasFreshContext=pool.some(x=>x.category!=="general"&&!seenIds.has(x.id)&&!seenTexts.has(textKey(x)));if(existing&&(special||now.getDay()===0||existing.category!=="general"||!hasFreshContext))return {line:existing,state:{...state!,lastPhrase:phraseKey(existing),recentText:[...new Set([...(state?.recentText??[]),textKey(existing)])].slice(-30),visits:visit(existing)}};
  const history=state?.recent??[],textHistory=state?.recentText??[],lastPhrase=state?.lastPhrase||phraseKey(pool.find(x=>x.id===state?.id));
  const distinct=pool.filter(x=>x.id!==state?.id&&(!lastPhrase||phraseKey(x)!==lastPhrase));
  const usedIds=new Set([...history,...visits.map(v=>v.id)]),usedText=new Set([...textHistory,...visits.map(v=>v.text)]);
@@ -460,14 +460,15 @@ export function selectLine(ctx:LexoContext,now:Date,scope:string,state:LineState
   const ai=practice.filter(x=>importedText.has(textKey(x))),specific=practice.filter(x=>x.id.endsWith(":context-0")),immersive=practice.filter(x=>x.immersion);
   const review=practice.filter(x=>x.binding==="review-due"),discover=xs.filter(x=>x.category==="discovery"),interest=xs.filter(x=>x.category==="interest"),general=xs.filter(x=>x.category==="general"),humour=general.filter(x=>generalMood(x)==="humour");
   const learning=[...new Set([...recent,...practice])];
+  const recentAi=recent.filter(x=>importedText.has(textKey(x))),recentSpecific=recent.filter(x=>x.id.endsWith(":context-0")),recentImmersion=recent.filter(x=>x.immersion);
   if(special)return [xs];
-  if(progressChanged)return [discover,recent,ai,specific,immersive,review,learning,interest,general];
+  if(progressChanged)return [discover,recentAi,recentSpecific,recentImmersion,recent,ai,specific,immersive,review,learning,interest,general];
   if(now.getDay()===0)return [humour,general,recent,learning,discover,interest];
-  if(now.getDay()===3)return [discover,recent,ai,immersive,specific,review,learning,interest,general];
-  if(now.getDay()===5)return [recent,ai,interest,specific,immersive,review,learning,discover,general];
+  if(now.getDay()===3)return [discover,recentAi,recentSpecific,recentImmersion,recent,ai,immersive,specific,review,learning,interest,general];
+  if(now.getDay()===5)return [recentAi,recentSpecific,recentImmersion,recent,ai,interest,specific,immersive,review,learning,discover,general];
   // Two immersion days, with actual eligible recognition; recent spaced recalls and imported
   // contextual selections otherwise come before generic encouragement.
-  return [recent,ai,...(now.getDay()===2||now.getDay()===4?[immersive,specific]:[specific,immersive]),review,learning,discover,interest,general];
+  return [recentAi,...(now.getDay()===2||now.getDay()===4?[recentImmersion,recentSpecific]:[recentSpecific,recentImmersion]),recent,ai,...(now.getDay()===2||now.getDay()===4?[immersive,specific]:[specific,immersive]),review,learning,discover,interest,general];
  };
  const candidates=buckets(available).find(x=>x.length)??pool;
  const line=candidates[hash(slot+scope+preferred)%candidates.length];

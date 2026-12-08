@@ -16,3 +16,5 @@ test("approved AI learning choices precede generic fallback; retired imports can
  assert.ok(!linePool(c,date,[{id:"ai:retired",category:"general",binding:"",text:"Retired text"}]).some(x=>x.id==="ai:retired"));
  const a=lexoEditorialCatalogue();assert.ok(a.some(x=>x.id==="general::100"));assert.ok(a.some(x=>x.id==="practice:thanks:context-0"));
 });
+
+test("generic fallback stays stable when all contextual lines were already shown",()=>{const c={...base,practised:[{id:"thanks",phrase:"Thank you."}]},date=new Date(2027,1,1,12),prior={slot:"2027-01-31:0",id:"general::0",recent:linePool(c,date).filter(x=>x.category!=="general").map(x=>x.id)};const a=selectLine(c,date,"stable",prior);assert.equal(a.line.category,"general");assert.equal(selectLine(c,date,"stable",a.state).line.id,a.line.id);});
