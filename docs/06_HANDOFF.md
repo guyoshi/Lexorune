@@ -238,3 +238,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Prioridades EN/ES: 100/100 com modelo + cloze + revisão, sem gate novo. Continuar profundidade/avaliação humana conforme plano. Áudio reset e pontes de idiomas por nível disponíveis; não enviar perfil a IA sem opção explícita; fallback autoral obrigatório. Gravação física confirmada pelo criador; testar reprodução, PWA nativa, dois aparelhos e avaliar modelo fonético local antes de integrar. Manter 0.1.1. [Contrato e evidências](technical/PERSONALISATION_WITHOUT_AI.md).
+
+
+08/12/2026 — Criador aprovou personalização independente da IA. Pack padrão e IA usam o mesmo validador e templates de cenário revisados, com variedade estável e ação Continuar sem IA; gabaritos/gates preservados. Novas falas IA são seleções por template_id, resolvidas localmente com contexto autorizado, fallback autoral e histórico preservado; não geração arbitrária. Pronunciada investigado, apenas proposta de piloto local, sem integração ou custo. Versão 0.1.1 mantida. [Contrato](technical/PERSONALISATION_WITHOUT_AI.md).
