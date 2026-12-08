@@ -11,7 +11,7 @@ try{
  run(python,["-m","pip","install","--disable-pip-version-check","pronunciada==1.3.0"]);
  run(python,["scripts/prepare-pronunciada.py",...(smoke?["--smoke"]:[])]);
 }catch(e){
- rmSync("dist/pronunciada/v1",{recursive:true,force:true});
+ rmSync("dist/pronunciada/v2",{recursive:true,force:true});
  console.error("Optional pronunciation package unavailable; core app remains usable:",String(e));
  if(required)process.exitCode=1;
 }
