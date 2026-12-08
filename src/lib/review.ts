@@ -1,3 +1,4 @@
+import {extraReviewReadyAt,firstExtraRecallPending,isExtraItemId} from "./expression-extras.ts";
 import {createEmptyCard,fsrs,Rating} from "ts-fsrs";
 import {grammarMemory} from "./grammar-memory.ts";
 import type {Card} from "ts-fsrs";
@@ -99,9 +100,10 @@ export function mistakeEpisodes(events:readonly LessonEvent[],now:Date,seeds:rea
 export function planLessonReview(known:readonly string[],events:readonly LessonEvent[],now:Date,minutes:LessonMinutes,seeds:readonly LegacySeed[]=[],oral=false,only?:string,options?:{quick?:boolean;dueOnly?:boolean;exclude?:ReadonlySet<string>}):LessonReviewKey[]{
  const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=options?.quick?{seconds:300,cap:12}:lessonBudget(minutes),cost=calibratedReviewCost(events,now),episodes=mistakeEpisodes(events,now,seeds),grammar=grammarMemory(events,now);
  const modalities:LessonModality[]=ids.length>1?["writing","recognition","listening"]:["writing"];if(oral)modalities.push("speaking");
- const all:LessonReviewKey[]=ids.filter(id=>!only||id===only).flatMap(item_id=>modalities.map(modality=>({item_id,modality}))).filter(x=>!options?.exclude?.has(lessonKey(x)));
- let due=all.filter(x=>!!only||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
- const priority=(x:LessonReviewKey)=>{const r=m.get(lessonKey(x));return !r?0:r.last_result==="incorrect"?3:1;};
+ const extraReady=extraReviewReadyAt(events,now),firstPending=new Set(ids.filter(id=>firstExtraRecallPending(id,events,extraReady.get(id)??Infinity,now)));
+ const all:LessonReviewKey[]=ids.filter(id=>(!only||id===only)&&(!isExtraItemId(id)||!!only||(extraReady.get(id)??Infinity)<=now.getTime())).flatMap(item_id=>(!only&&firstPending.has(item_id)?["recognition"] as LessonModality[]:modalities).map(modality=>({item_id,modality}))).filter(x=>!options?.exclude?.has(lessonKey(x)));
+ let due=all.filter(x=>!!only||firstPending.has(x.item_id)||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
+ const priority=(x:LessonReviewKey)=>{const r=m.get(lessonKey(x));return r?.last_result==="incorrect"?3:firstPending.has(x.item_id)?2:!r?0:1;};
  const modalityOrder:LessonModality[]=["writing","speaking","listening","recognition"];
  const activeErrors=(x:LessonReviewKey)=>{const e=episodes.get(lessonKey(x));return e?.active?e.occurrences:0;};
  const grammarPriority=(x:LessonReviewKey)=>x.modality==="writing"?grammar.filter(g=>g.recurring&&g.items.includes(x.item_id)).length:0;

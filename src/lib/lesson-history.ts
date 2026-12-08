@@ -1,3 +1,5 @@
+import {extraCatalogue,extraLocales,completedExtraStages} from "./expression-extras";
+import type {CoreChunk} from "./early-island";
 import {supabase} from "./supabase";
 import type {Adventure} from "./onboarding";
 import {earlyPhases,studyActivities} from "./early-island";
@@ -6,12 +8,13 @@ import {legacySeed,discovered} from "./review";
 import type {LessonEvent,ReviewRow,LegacySeed,GrammarError} from "./review";
 import {validSnapshot} from "./practice";
 export const reviewVersion="0.1.0";
-export const reviewCatalogue=new Map(earlyPhases.flatMap(p=>p.chunks.map(c=>[c.id,c] as const)));
+export const reviewCatalogue=new Map<string,CoreChunk>(earlyPhases.flatMap(p=>p.chunks.map(c=>[c.id,c] as const)));
+for(const locale of extraLocales)for(const {id,entry} of extraCatalogue(locale))reviewCatalogue.set(id,{id,en:entry.phrase,es:entry.phrase,meaning:{pt:entry.meaning[0],en:entry.meaning[1]},context:{pt:entry.context[0],en:entry.context[1]},aliasesEn:[entry.phrase],aliasesEs:[entry.phrase]});
 const activities=new Map(earlyPhases.flatMap(p=>(["practice","transfer","retention"] as const).flatMap(mode=>studyActivities(p,mode).map(a=>[p.id+":"+mode+":"+a.id,a] as const))));
 type History={id:string;phase_id:string;mode:StudyMode;step_id:string;result:"correct"|"incorrect"|"ungraded";feedback_note:string|null;grammar_error:GrammarError|null;created_at:string};
 type Page<T>={data:T[]|null;error:unknown};
 async function pages<T>(get:(from:number,to:number)=>PromiseLike<Page<T>>):Promise<T[]>{const all:T[]=[];for(let from=0;;from+=500){const r=await get(from,from+499);if(r.error||!r.data)throw Error("review history");all.push(...r.data);if(r.data.length<500)return all;}}
-export type ReviewHistory={known:string[];blockKnown:string[];events:LessonEvent[];seeds:LegacySeed[];lastActivity:number|null;reviewAttempts:LessonEvent[]};
+export type ReviewHistory={known:string[];blockKnown:string[];events:LessonEvent[];seeds:LegacySeed[];lastActivity:number|null;reviewAttempts:LessonEvent[];extraCompleted:string[]};
 export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHistory>{
  const client=supabase;if(!client)throw Error("offline");const variant=adventure.target_locale;
  const [history,attempts,legacy,checkpoint,blocks]=await Promise.all([
@@ -33,7 +36,9 @@ export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHisto
  // Legacy audio never proves the selected accent; keep original records intact.
  if(validSnapshot(checkpoint.data?.snapshot))for(const id of discovered(checkpoint.data.snapshot.cursor))known.add(id==="goodbye"?"bye":id);
  for(const row of (legacy.data??[]) as ReviewRow[]){const id=row.item_id==="goodbye"?"bye":row.item_id;if(reviewCatalogue.has(id))known.add(id);const seed=legacySeed(row);if(seed)seeds.push(seed);}
+ // A saved, correct recognition receipt is the first actual observation of an optional expression.
+ const extras=new Set(extraCatalogue(variant).map(x=>x.id));for(const row of attempts)if(extras.has(row.item_id)&&row.modality==="recognition"&&row.result==="correct")known.add(row.item_id);
  const reviewAttempts=attempts.filter(x=>known.has(x.item_id));const dates=[...history,...reviewAttempts,...blocks].map(x=>Date.parse(x.created_at)).filter(Number.isFinite);
  const blockEvidence:LessonEvent[]=blocks.filter(x=>x.mode==="production"&&x.result!=="ungraded").map(x=>({id:x.id,item_id:"block:"+x.exercise_id,modality:"writing",result:x.result as "correct"|"incorrect",grammar_error:x.grammar_error,created_at:x.created_at}));
- return {known:[...known],blockKnown:[...blockKnown],events:[...events,...reviewAttempts,...blockEvidence],seeds,lastActivity:dates.length?Math.max(...dates):null,reviewAttempts};
+ return {known:[...known],blockKnown:[...blockKnown],events:[...events,...reviewAttempts,...blockEvidence],seeds,lastActivity:dates.length?Math.max(...dates):null,reviewAttempts,extraCompleted:completedExtraStages([...known],variant)};
 }
