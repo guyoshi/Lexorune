@@ -1,3 +1,4 @@
+import {VillagePreview} from "./VillagePreview";
 import {useEffect,useRef,useState} from "react";
 import {StudioVoiceHistory} from "./StudioVoiceHistory";
 import type {VoiceTest} from "./lib/studio-voice-types";
@@ -49,7 +50,7 @@ export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<
  {section==="overview"&&<Overview snapshot={snapshot} onRefresh={()=>setReload(n=>n+1)} onValidate={()=>setSection("validation")}/>}
  {section==="validation"&&<ValidationPanel rows={snapshot.validations} onSave={update}/>}
  {section==="voice"&&<VoiceLab/>}
- {section==="lessons"&&<EarlyIslandLab embedded/>}
+ {section==="lessons"&&<><EarlyIslandLab embedded/><VillagePreview/></>}
  {section==="lexo"&&<StudioLexoCatalogue/>}
  {section==="ai"&&<StudioAiLab/>}
  {section==="review"&&<ReviewLab/>}
