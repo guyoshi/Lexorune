@@ -45,7 +45,7 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selec
     })}
    </div>
   </div>
-  <div className="map-overlay"><div className="mobile-only map-zoom-controls"><button type="button" aria-label={en?"Zoom in":"Aproximar"} onClick={()=>setPinch(x=>Math.min(2.4,x*1.25))}><RuneIcon name="plus"/></button><button type="button" aria-label={en?"Zoom out":"Afastar"} onClick={()=>setPinch(x=>Math.max(.5,x/1.25))}><RuneIcon name="minus"/></button></div><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/></div>
+  <div className="map-overlay"><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/></div>
   </div>
   {info&&<div className="map-info">{info}</div>}
  </section>;
