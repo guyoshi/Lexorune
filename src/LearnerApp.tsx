@@ -30,6 +30,8 @@ import {SceneStage} from "./SceneIntro";
 import {ExchangePreferences} from "./ExchangePreferences";
 import {LearningMemory} from "./LearningMemory";
 import {AudioAdmin} from "./AudioAdmin";
+import {Studio,StudioEntry} from "./Studio";
+import {ReleaseNotice} from "./ReleaseNotice";
 import {SettingsView,SettingsSubpage} from "./SettingsView";
 import type {SettingsSection} from "./SettingsView";
 import {ProfileEditor} from "./ProfileEditor";
@@ -97,7 +99,7 @@ function AdventureWizard({userId,profile,existing,initial,onSave,onCancel}:{user
 }
 export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{userId:string;onLogout:()=>Promise<void>;requestedLocale:UiLocale|null;onLocaleApplied:()=>void}){
  const {locale,setLocale,t}=useUi();
- const [profile,setProfile]=useState<Profile|null>(null),[adventures,setAdventures]=useState<Adventure[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[view,setView]=useState<'home'|'profile'|'new'|'edit'|'settings'|'practice'|'conversation'|'personalise'|'worldpack'|'study'|'review'|'map'|'integration'|'memory'|'daily'|'daily-review'|'daily-extra'|'quick'|'commands'|'audioadmin'|'intro'>(()=>new URLSearchParams(window.location.search).has('drive_return')?'integration':'home'),[retry,setRetry]=useState(0),[saving,setSaving]=useState(false),[password,setPassword]=useState(''),[notice,setNotice]=useState('');
+ const [profile,setProfile]=useState<Profile|null>(null),[adventures,setAdventures]=useState<Adventure[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[view,setView]=useState<'home'|'profile'|'new'|'edit'|'settings'|'practice'|'conversation'|'personalise'|'worldpack'|'study'|'review'|'map'|'integration'|'memory'|'daily'|'daily-review'|'daily-extra'|'quick'|'commands'|'audioadmin'|'studio'|'intro'>(()=>new URLSearchParams(window.location.search).has('drive_return')?'integration':'home'),[retry,setRetry]=useState(0),[saving,setSaving]=useState(false),[password,setPassword]=useState(''),[notice,setNotice]=useState('');
  useEffect(()=>{const u=new URL(window.location.href);if(u.searchParams.has("drive_return")){u.searchParams.delete("drive_return");window.history.replaceState(window.history.state,"",u.href);}},[]);
  const [studyPhase,setStudyPhase]=useState("island.greet"),[studyMinutes,setStudyMinutes]=useState<5|15|30|null>(null);
  const [mapMemory,setMapMemory]=useState<{key:string;id:string;advance?:boolean}|null>(null),introMap=useRef(false); // depois da abertura, o mapa começa em Lexoland, onde a câmera parou
@@ -165,7 +167,8 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  const page=(()=>{
  if(loading)return <div className="app-splash"><img className="splash-logo" src="/icon.svg" alt=""/><img className="splash-lexo" src="/mascot/lexo-head-happy.webp" alt=""/><h2 id="heading" role="status">{t("Abrindo sua aventura…")}</h2></div>;
  if(error||!profile)return <><h2 id="heading">{t("Não foi possível abrir sua conta")}</h2><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Tentar novamente")}</button><button className="secondary" onClick={leave}>{t("Sair")}</button></>;
- if(!profile.onboarding_complete)return <><ProfileWizard initial={profile} onSave={async p=>{await saveProfile(p);setView('home');}}/><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
+ if(view==='studio')return <Studio onExit={()=>setView('home')}/>;
+ if(!profile.onboarding_complete)return <><StudioEntry onOpen={()=>setView('studio')}/><ProfileWizard initial={profile} onSave={async p=>{await saveProfile(p);setView('home');}}/><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
  if(view==='intro')return <Intro onDone={()=>{markIntroSeen(userId);introMap.current=true;setView('map');}}/>;
  if(view==='profile')return settingsPage("profile",<ProfileEditor initial={profile} onSave={saveProfile} onBack={()=>setView('settings')}/>,true);
  if(view==='new'||adventures.length===0)return <><div className="locale-control"><label htmlFor="adventure-ui-language">{t("Idioma da interface e das explicações")}</label><select id="adventure-ui-language" value={profile.interface_locale} disabled={saving} onChange={e=>changeInterface(e.target.value as UiLocale)}><option lang="pt-BR" value="pt-BR">Português</option><option lang="en-GB" value="en-GB">English</option></select><small>{t("Não é o idioma que você vai aprender.")}</small></div>{notice&&<p role="alert" className="notice">{notice}</p>}<AdventureWizard userId={userId} profile={profile} existing={adventures} onSave={saveAdventure} onCancel={adventures.length?()=>setView('home'):undefined}/><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
@@ -186,5 +189,5 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  if(view==='settings')return <><SettingsView initialSection={settingsSection} profile={profile} hasAdventure={!!active} saving={saving} notice={notice} go={v=>setView(v)} onPreference={c=>{void preference(c);}} onPassword={updatePassword} onReset={resetAllData}/><Nav target={active?.target_locale} current="settings" onHome={()=>setView('home')} onMap={()=>setView('map')} onBag={()=>setView('review')} onSettings={()=>{}}/></>;
  return active?<AdventureHome key={active.id+":"+active.target_locale} profile={profile} adventure={active} progress={progress} total={steps.length} progressError={progressError} onContinue={()=>{if(!mapMemory?.advance)setMapMemory(null);setView('map');}} onQuick={()=>setView('quick')} onReview={extra=>setView(extra?'daily-extra':'daily-review')} onLegacy={()=>setView('practice')} onMap={()=>setView('map')} onBag={()=>setView('review')} onSettings={()=>setView('settings')}/>:null;
  })();
- return <LearnerVoiceProvider name={profile?.display_name}>{profile?.onboarding_complete&&!loading&&!error&&<AccountMenu adventures={adventures} activeId={active?.id} onSelect={id=>{select(id);setView('home');}} onNew={()=>setView('new')} onLogout={()=>{void leave();}}/>}{page}{goalOpen&&active&&<DailyGoal adventure={active} state={daily} onContinue={()=>{setGoalOpen(false);setView("map");}} onStop={()=>{setGoalOpen(false);setView("home");}}/>}</LearnerVoiceProvider>;
+ return <LearnerVoiceProvider name={profile?.display_name}>{profile?.onboarding_complete&&!loading&&!error&&<AccountMenu adventures={adventures} activeId={active?.id} onSelect={id=>{select(id);setView('home');}} onNew={()=>setView('new')} onStudio={()=>setView('studio')} onLogout={()=>{void leave();}}/>}{page}{view==='home'&&profile?.onboarding_complete&&active&&!loading&&!error&&!goalOpen&&<ReleaseNotice key={userId} userId={userId}/>} {goalOpen&&active&&<DailyGoal adventure={active} state={daily} onContinue={()=>{setGoalOpen(false);setView("map");}} onStop={()=>{setGoalOpen(false);setView("home");}}/>}</LearnerVoiceProvider>;
 }

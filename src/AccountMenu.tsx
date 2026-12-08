@@ -4,8 +4,9 @@ import type {Adventure} from "./lib/onboarding";
 import {useUi} from "./lib/i18n";
 import {TargetDisplay} from "./TargetDisplay";
 import {RuneIcon} from "./RuneIcon";
+import {StudioEntry} from "./Studio";
 // Fixed account button in the header (slot #header-actions, rendered by App): switch/new adventure and sign out.
-export function AccountMenu({adventures,activeId,onSelect,onNew,onLogout}:{adventures:Adventure[];activeId?:string;onSelect:(id:string)=>void;onNew:()=>void;onLogout:()=>void}){
+export function AccountMenu({adventures,activeId,onSelect,onNew,onLogout,onStudio}:{adventures:Adventure[];activeId?:string;onSelect:(id:string)=>void;onNew:()=>void;onLogout:()=>void;onStudio?:()=>void}){
  const {t}=useUi();
  const [open,setOpen]=useState(false),[slot,setSlot]=useState<HTMLElement|null>(null),ref=useRef<HTMLDivElement>(null);
  useEffect(()=>{setSlot(document.getElementById("header-actions"));},[]);
@@ -22,6 +23,7 @@ export function AccountMenu({adventures,activeId,onSelect,onNew,onLogout}:{adven
   {open&&<div className="menu-panel" role="menu">
    {others.map(a=><button key={a.id} type="button" role="menuitem" className="secondary" onClick={run(()=>onSelect(a.id))}>{t("Trocar para")} <TargetDisplay code={a.target_locale}/></button>)}
    {adventures.length<2&&<button type="button" role="menuitem" className="secondary icon-action" onClick={run(onNew)}><RuneIcon name="plus"/>{t("Nova aventura")}</button>}
+   {onStudio&&<StudioEntry menu onOpen={run(onStudio)}/>}
    <button type="button" role="menuitem" className="secondary icon-action" onClick={run(onLogout)}><RuneIcon name="exit"/>{t("Sair")}</button>
   </div>}
  </div>,slot);

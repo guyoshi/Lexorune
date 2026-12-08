@@ -1,5 +1,5 @@
 export type PronunciationWord={text:string;prob:number;omitted:boolean};
-export type LocalPronunciationResult={words:PronunciationWord[];warnings:string[];focus:number|null};
+export type LocalPronunciationResult={prob:number;words:PronunciationWord[];warnings:string[];focus:number|null};
 export type LocalPronunciationStatus="loading"|"scoring";
 export function parseLocalPronunciationResult(raw:unknown):LocalPronunciationResult{
  if(!raw||typeof raw!=="object")throw Error("invalid result");
@@ -13,7 +13,7 @@ export function parseLocalPronunciationResult(raw:unknown):LocalPronunciationRes
  // A conservative suggestion, not a pass/fail judgement or calibrated percentage.
  const warnings=r.warnings.slice(0,20) as string[];
  const candidates=words.map((w,i)=>({w,i})).filter(({w})=>!w.omitted&&w.prob<0.35).sort((a,b)=>a.w.prob-b.w.prob);
- return {words,warnings,focus:warnings.length?null:candidates[0]?.i??null};
+ return {prob:r.prob,words,warnings,focus:warnings.length?null:candidates[0]?.i??null};
 }
 export function localPronunciationSupported(){return typeof Worker!=="undefined"&&typeof WebAssembly!=="undefined"&&typeof AudioContext!=="undefined"&&typeof OfflineAudioContext!=="undefined"&&typeof crypto!=="undefined"&&!!crypto.subtle;}
 export async function decodePronunciation(blob:Blob):Promise<Float32Array>{
@@ -26,7 +26,7 @@ export async function decodePronunciation(blob:Blob):Promise<Float32Array>{
  src.buffer=audio;src.connect(off.destination);src.start();
  return (await off.startRendering()).getChannelData(0).slice();
 }
-export async function assessPronunciation(blob:Blob,phrase:string,variant:string,signal:AbortSignal,onStatus:(s:LocalPronunciationStatus,progress?:number)=>void):Promise<LocalPronunciationResult>{
+export async function assessPronunciation(blob:Blob,phrase:string,variant:string,signal:AbortSignal,onStatus:(s:LocalPronunciationStatus,progress?:number)=>void,labStrictness?:number):Promise<LocalPronunciationResult>{
  if(!localPronunciationSupported()||!["en-GB","en-US","es-ES","es-MX"].includes(variant)||!phrase.trim()||phrase.length>160)throw Error("unavailable");
  if(signal.aborted)throw Error("cancelled");
  onStatus("loading");
@@ -51,6 +51,6 @@ export async function assessPronunciation(blob:Blob,phrase:string,variant:string
    else if(d?.type==="result"){try{finish(undefined,parseLocalPronunciationResult(d.result));}catch{finish(Error("unavailable"));}}
    else finish(Error("unavailable"));
   };
-  try{worker.postMessage({lang:variant.slice(0,2),phrase,samples},[samples.buffer]);}catch{finish(Error("unavailable"));}
+  try{if(labStrictness===undefined)worker.postMessage({lang:variant.slice(0,2),phrase,samples},[samples.buffer]);else worker.postMessage({lang:variant.slice(0,2),phrase,samples,labStrictness},[samples.buffer]);}catch{finish(Error("unavailable"));}
  });
 }

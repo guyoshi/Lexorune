@@ -11,7 +11,7 @@ async function asset(path,format){
 async function digest(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");}
 self.onmessage=async e=>{
  if(started)return;started=true;
- const {lang,phrase,samples,smokeTarget}=e.data||{};
+ const {lang,phrase,samples,smokeTarget,labStrictness}=e.data||{};
  let scorer;
  try{
   if(!["en","es"].includes(lang)||typeof phrase!=="string"||!phrase.trim()||phrase.length>160||!(samples instanceof Float32Array)||samples.length<3200||samples.length>208000||samples.some(x=>!Number.isFinite(x)||Math.abs(x)>1.01))throw Error("invalid recording");
@@ -39,7 +39,7 @@ self.onmessage=async e=>{
   scorer=createPronunciationScorer(self.Module,model,bundle,1);
   if(scorer.language!==lang)throw Error("wrong language model");
   self.postMessage({type:"stage",stage:"scoring"});
-  const result=scorer.score(samples,16000,target,0.3);
+  const result=typeof labStrictness==='number'&&Number.isFinite(labStrictness)&&labStrictness>=0&&labStrictness<=1?scorer.score(samples,16000,target,labStrictness):scorer.score(samples,16000,target,0.3);
   if(result?.error)throw Error("scoring unavailable");
   self.postMessage({type:"result",result});
  }catch(err){
