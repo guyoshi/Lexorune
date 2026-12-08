@@ -68,3 +68,6 @@ Regra vinculante: antes de ampliar conteúdos, consultar docs/pedagogy/FREQUENCY
 
 
 08/12/2026 — Piloto Pronunciada autorizado: avaliação fonética opcional apenas repetição de modelo explícito, local WASM e pacote fixo por hash, sem enviar áudio/nota/gates. Ler docs/technical/PRONUNCIADA_PILOT.md antes de alterações; não introduzir julgamento de sotaque nem dependência paga. [Relatório](docs/technical/PRONUNCIADA_PILOT.md).
+
+
+08/12/2026 — Decisão superveniente do criador: Pronunciada padrão para todo aluno, automático após gravação de repetição com referência fixa, cache reutilizável do pacote por dispositivo/versão e modelo comum entre idiomas. Sem cobrança, sem segunda ativação, sem obrigar microfone, sem nota/gate, sem cache de áudio ou dados pessoais. [Relatório](docs/technical/PRONUNCIADA_PILOT.md).
