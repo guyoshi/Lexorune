@@ -233,3 +233,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Criador aprovou personalização independente da IA. Pack padrão e IA usam o mesmo validador e templates de cenário revisados, com variedade estável e ação Continuar sem IA; gabaritos/gates preservados. Novas falas IA são seleções por template_id, resolvidas localmente com contexto autorizado, fallback autoral e histórico preservado; não geração arbitrária. Pronunciada investigado, apenas proposta de piloto local, sem integração ou custo. Versão 0.1.1 mantida. [Contrato](technical/PERSONALISATION_WITHOUT_AI.md).
+
+
+08/12/2026 — PED-004: piloto Pronunciada local integrado, referência fixa 59 EN/57 ES, feedback conservador por palavra; WASM real desktop/mobile emulado aprovado. Precisão humana/variantes, celular físico e memória fonética ainda não validados. [Relatório](technical/PRONUNCIADA_PILOT.md).
