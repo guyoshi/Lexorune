@@ -11,7 +11,7 @@ import {validSnapshot} from "./practice";
 export const reviewVersion="0.1.0";
 export const reviewCatalogue=new Map<string,CoreChunk>(earlyPhases.flatMap(p=>p.chunks.map(c=>[c.id,c] as const)));
 for(const locale of extraLocales)for(const {id,entry} of extraCatalogue(locale))reviewCatalogue.set(id,{id,en:entry.phrase,es:entry.phrase,meaning:{pt:entry.meaning[0],en:entry.meaning[1]},context:{pt:entry.context[0],en:entry.context[1]},aliasesEn:[entry.phrase],aliasesEs:[entry.phrase]});
-for(const locale of extraLocales)for(const e of lexicalCatalogue(locale))reviewCatalogue.set(e.id,{id:e.id,en:e.phrase,es:e.phrase,note:e.meaning[1],meaning:{pt:e.meaning[0],en:e.meaning[1]},context:{pt:e.meaning[0],en:e.meaning[1]},aliasesEn:e.aliases,aliasesEs:e.aliases});
+for(const locale of extraLocales)for(const e of lexicalCatalogue(locale))reviewCatalogue.set(e.id,{id:e.id,en:e.phrase,es:e.phrase,note:e.meaning[1],meaning:{pt:e.meaning[0],en:e.meaning[1]},context:{pt:e.cloze?e.cloze+" · "+e.meaning[0]:e.meaning[0],en:e.cloze?e.cloze+" · "+e.meaning[1]:e.meaning[1]},aliasesEn:e.aliases,aliasesEs:e.aliases});
 const activities=new Map(earlyPhases.flatMap(p=>(["practice","transfer","retention"] as const).flatMap(mode=>studyActivities(p,mode).map(a=>[p.id+":"+mode+":"+a.id,a] as const))));
 type History={id:string;phase_id:string;mode:StudyMode;step_id:string;result:"correct"|"incorrect"|"ungraded";feedback_note:string|null;grammar_error:GrammarError|null;created_at:string};
 type Page<T>={data:T[]|null;error:unknown};
