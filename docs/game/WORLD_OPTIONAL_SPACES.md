@@ -55,3 +55,9 @@ A2 Oceano: ramo das reações, depois de ocean.opinions e descoberta da fase ext
 
 
 08/12/2026 — Os dois postais da Ilha estão implementados como piloto gratuito: três alvos por idioma por postal, âncora aprovada e pack válido, descoberta ambiental, reconhecimento, áudio existente, mochila/revisão; demais mundos reservados. Fontes culturais e arte local, sem foto externa adicional. Posição/cadência visual a validar. [Relatório de validação](../pedagogy/ISLAND_VALIDATION_2026-12-08.md).
+
+### Acabamento visual do piloto — 08/12/2026
+
+As quatro descobertas do mundo 1 ganharam cenas autorais claro/escuro e pequenos elementos passivos sobre a pintura existente: bandeirolas na vila, fonte junto ao caminho, chá perto das barracas e concha na praia. As posições foram ajustadas às áreas pintadas da ilha. EN e ES compartilham paisagem; o texto e a variante regional continuam específicos. A cena WebP só entra em tela quando a atividade é aberta; cada arquivo fica abaixo de 100 KB. A fase central selecionada continua destacada.
+
+O segredo elegível mantém só o brilho discreto até toque voluntário. O primeiro toque muda o brilho para medalhão, desenha o pequeno caminho com movimento breve e toca o efeito de descoberta já existente quando o som está habilitado; o segundo toque abre o encontro. Em movimento reduzido, a mudança é estática. Não se adicionou minigame, aviso de segredo, contador, progressão central nem conteúdo novo.

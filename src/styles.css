@@ -450,3 +450,19 @@ progress{height:14px;border:2px solid var(--line)}
 .oral-scene svg.oral-fallback-hidden{display:none}.oral-photo{display:none;width:100%;height:auto;max-height:168px;object-fit:contain;background:var(--surface)}.oral-photo.ready{display:block}.oral-photo-credit{font-size:.7rem}.oral-photo-credit a,.media-admin a{color:var(--accent);text-decoration:underline}.media-admin{margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:12px}.media-admin summary{cursor:pointer}.media-admin-row{display:grid;gap:4px;padding:8px 0;border-bottom:1px solid var(--border)}
 
 .postcard-illustration{display:grid;place-items:center;min-height:84px;font-size:3rem;background:var(--soft);border:1px solid var(--border);border-radius:14px}
+
+/* Small stage props stay anchored to the painted terrain; secrets bloom into a stage medallion. */
+.optional-map-prop{filter:drop-shadow(0 2px 2px #392b4033)}
+.extra-emblem{display:grid;place-items:center;position:relative;width:28px;height:28px}
+.extra-emblem>.rune-icon:first-child{width:26px;height:26px}
+.extra-emblem>.rune-icon:nth-child(2){position:absolute;right:-7px;bottom:-6px;width:13px;height:13px;background:#fff;border-radius:50%}
+.world-node.extra-node.extra-revealing{animation:extra-bloom .8s cubic-bezier(.16,1,.3,1) both}
+.world-node.extra-node.extra-revealing::after{content:"";position:absolute;inset:-9px;border:2px solid #fff4bd;border-radius:50%;animation:extra-ring .8s ease-out both;pointer-events:none}
+.extra-reveal-path{animation:extra-path-appear .8s ease-out both}
+@keyframes extra-bloom{0%{transform:translate(-50%,-50%) scale(.3);opacity:.2;box-shadow:0 0 0 2px #fff4bd}55%{transform:translate(-50%,-50%) scale(1.24);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes extra-ring{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes extra-path-appear{from{opacity:0;stroke-dashoffset:95}to{opacity:1;stroke-dashoffset:0}}
+.optional-scene{width:100%;height:clamp(100px,20vw,185px);border:1px solid var(--border);border-radius:16px;background-color:var(--soft);background-image:linear-gradient(0deg,#fff1ce15,#fff8eb12),var(--extra-light);background-position:center;background-size:cover;box-shadow:inset 0 -12px 20px #2b2d4210}
+:root[data-theme=dark] .optional-scene{background-image:linear-gradient(0deg,#29234025,#29234020),var(--extra-dark)}
+@media(prefers-color-scheme:dark){:root[data-theme=auto] .optional-scene{background-image:linear-gradient(0deg,#29234025,#29234020),var(--extra-dark)}}
+@media(prefers-reduced-motion:reduce){.world-node.extra-node.extra-revealing,.world-node.extra-node.extra-revealing::after,.extra-reveal-path{animation:none}}

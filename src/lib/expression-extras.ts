@@ -13,12 +13,12 @@ const pleasure=item("My pleasure!","Com prazer! / De nada!","Glad to help!","Voc
 const pasa=item("No pasa nada","Tudo bem, sem problema.","It's all right, no problem.","Uma pessoa pede desculpas por um pequeno erro.","Someone apologises for a small mistake.");
 const gusto=item("Con gusto","Com prazer!","Gladly!","Alguém pede um pequeno favor e você aceita.","Someone asks a small favour and you agree.","Pode responder a pedidos ou agradecimentos, conforme a região e o contexto.","Can reply to requests or thanks, depending on region and context.");
 const expressionStages=[
- {id:"island.extra.01",anchor:"island.courtesy",position:{x:365,y:735},title:["A saudação escondida","The hidden greeting"] as Pair,common:{en:[goodbye,care],es:[pronto,bien]},regional:{
+ {id:"island.extra.01",anchor:"island.courtesy",position:{x:340,y:500},title:["A saudação escondida","The hidden greeting"] as Pair,common:{en:[goodbye,care],es:[pronto,bien]},regional:{
  "en-GB":item("Cheers!","Valeu! / Obrigado!","Thanks!","Alguém segura a porta para você.","Someone holds the door for you.","Agradecimento informal britânico; também significa um brinde.","Informal British thanks; also a toast."),
  "en-US":item("Hey there!","Oi!","Hello!","Você encontra um conhecido.","You meet someone you know.","Cumprimento informal.","Informal greeting."),
  "es-ES":item("¡Buenas!","Oi!","Hello!","Você entra numa pequena loja e cumprimenta a pessoa.","You enter a small shop and greet someone.","Cumprimento informal abreviado, não exclusivo da Espanha.","Short informal greeting, not exclusive to Spain."),
  "es-MX":item("¡Qué tal!","E aí? / Como vai?","How's it going?","Você encontra um conhecido no caminho.","You meet an acquaintance on the way.","Cumprimento comum, não exclusivo do México.","Common greeting, not exclusive to Mexico.")}},
- {id:"island.extra.02",anchor:"island.repair",position:{x:430,y:390},title:["A fonte da gentileza","The fountain of kindness"] as Pair,common:{en:[worries,pleasure],es:[pasa,gusto]},regional:{
+ {id:"island.extra.02",anchor:"island.repair",position:{x:650,y:535},title:["A fonte da gentileza","The fountain of kindness"] as Pair,common:{en:[worries,pleasure],es:[pasa,gusto]},regional:{
  "en-GB":item("That's all right","Tudo bem, não tem problema.","It's okay, no problem.","Alguém pede desculpas por esbarrar de leve em você.","Someone apologises for gently bumping into you."),
  "en-US":item("You bet!","Claro! / Com certeza!","Of course!","Um amigo pergunta se você pode ajudar.","A friend asks if you can help.","Informal; também usado em resposta a agradecimento.","Informal; also used in reply to thanks."),
  "es-ES":item("¡Vale!","Tá bom!","OK!","Um amigo sugere encontrar você mais tarde.","A friend suggests meeting you later.","Muito comum na Espanha para concordar.","Very common in Spain to agree."),
@@ -40,8 +40,8 @@ const faro=item("faro","farol","a lighthouse","Você identifica a torre que orie
 const mar=item("mar","mar","the sea","Você aponta para a água salgada junto à costa.","You point at the salt water by the coast.","Exemplo: el mar (o mar).","Example: el mar (the sea).");
 const luz=item("luz","luz","illumination","A torre acende uma luz para orientar embarcações.","The tower switches on illumination to guide vessels.","Exemplo: la luz (a luz).","Example: la luz (the light).");
 export const postcardStages=[
- {id:"island.postcard.01",anchor:"island.courtesy",position:{x:250,y:740},title:["Postal: Uma visita","Postcard: A visit"] as Pair,common:{en:[tea,cup],es:[casa,bienvenido]},regional:{"en-GB":welcome,"en-US":welcome,"es-ES":visita,"es-MX":visita}},
- {id:"island.postcard.02",anchor:"island.identify",position:{x:650,y:735},title:["Postal: Luz na costa","Postcard: Light on the coast"] as Pair,common:{en:[lighthouse,sea],es:[faro,mar]},regional:{"en-GB":light,"en-US":light,"es-ES":luz,"es-MX":luz}}
+ {id:"island.postcard.01",anchor:"island.courtesy",position:{x:465,y:585},title:["Postal: Uma visita","Postcard: A visit"] as Pair,common:{en:[tea,cup],es:[casa,bienvenido]},regional:{"en-GB":welcome,"en-US":welcome,"es-ES":visita,"es-MX":visita}},
+ {id:"island.postcard.02",anchor:"island.identify",position:{x:570,y:785},title:["Postal: Luz na costa","Postcard: Light on the coast"] as Pair,common:{en:[lighthouse,sea],es:[faro,mar]},regional:{"en-GB":light,"en-US":light,"es-ES":luz,"es-MX":luz}}
 ] as const;
 export const extraStages=[...expressionStages,...postcardStages] as const;
 export function isPostcard(id:string){return postcardStages.some(p=>p.id===id);}

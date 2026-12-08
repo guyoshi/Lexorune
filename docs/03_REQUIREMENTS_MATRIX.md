@@ -225,3 +225,5 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Ilha: expansão lexical suplementar e dois postais piloto implementados; ortografia leve persistente em revisão e blocos. Gates e metas CEFR mantidos. Verificação SQL/CI e HTTP concluída; frequência prioritária e testes reais ainda abertos. [Relatório de validação](pedagogy/ISLAND_VALIDATION_2026-12-08.md).
+
+08/12/2026 — Mundo 1 / arte opcional: quatro cenas claro/escuro em fontes PNG e WebP de execução (<100 KB cada); props SVG integrados à paisagem e revelação visual/sonora no primeiro toque. EN/ES compartilham arte, com conteúdo já contextual por locale. Verificação local focal de WebP e fluxo; CI completo e revisão visual no navegador pendentes. Versão oficial preservada: 0.1.1.

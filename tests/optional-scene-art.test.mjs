@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync,statSync} from "node:fs";
+import {extraStages} from "../src/lib/expression-extras.ts";
+
+const sceneNames=["hidden-greeting","kindness-fountain","visit-postcard","coast-postcard"];
+test("each discoverable scene has a small light and dark WebP, loaded only in its encounter",()=>{
+ assert.equal(extraStages.length,sceneNames.length);
+ const screen=readFileSync(new URL("../src/ExpressionDiscovery.tsx",import.meta.url),"utf8");
+ for(const name of sceneNames)for(const mode of ["light","dark"]){
+  const file=new URL(`../public/worlds/optional/world1/${name}-${mode}.webp`,import.meta.url);
+  const header=readFileSync(file).subarray(0,12);
+  assert.equal(header.toString("ascii",0,4),"RIFF");
+  assert.equal(header.toString("ascii",8,12),"WEBP");
+  assert.ok(statSync(file).size<100_000,`${name}-${mode} exceeds 100 KB`);
+ }
+ assert.match(screen,/optional-scene/);
+ assert.match(screen,/\$\{scene\}-light\.webp/);
+ assert.match(screen,/\$\{scene\}-dark\.webp/);
+ const map=readFileSync(new URL("../src/ArchipelagoMap.tsx",import.meta.url),"utf8");
+ assert.doesNotMatch(map,/optional\/world1\/.*webp/);
+});
+
+test("optional props have mapped island locations and secrets reveal before entry",()=>{
+ for(const stage of extraStages){assert.ok(stage.position.x>=300&&stage.position.x<=700);assert.ok(stage.position.y>=450&&stage.position.y<=820);}
+ const map=readFileSync(new URL("../src/ArchipelagoMap.tsx",import.meta.url),"utf8");
+ const view=readFileSync(new URL("../src/AdventureView.tsx",import.meta.url),"utf8");
+ assert.match(map,/extraStages\.map\(s=><g/);
+ assert.match(map,/extra-revealing/);
+ assert.match(view,/playSfxOnce\("discovery",key\+":reveal:"\+s\.id\)/);
+ assert.match(view,/if\(!revealed\.includes\(s\.id\)\)/);
+});

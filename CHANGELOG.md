@@ -383,3 +383,9 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — 0.1.1 (sem promoção): expansão lexical 64 por variante e 11 conjuntos; dois postais Ilha; memória ortográfica normalizada; auditoria lexical; testes SQL, CI e smoke de produção; monitor externo com foto CC0 disponível. Validação real de aparelhos e cobertura completa ainda pendentes. [Relatório de validação](docs/pedagogy/ISLAND_VALIDATION_2026-12-08.md).
+
+## Em desenvolvimento — 08/12/2026
+
+- Quatro encontros opcionais no arquipélago receberam cenários claro/escuro autorais em WebP leve e pequenos objetos no terreno, com arte compartilhada entre EN/ES.
+- O primeiro toque no brilho revela o medalhão e o caminho com animação curta e som de descoberta existente; o segundo abre a atividade. Movimento reduzido respeitado.
+- A versão oficial permanece 0.1.1; validação completa depende de CI e revisão visual.

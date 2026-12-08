@@ -233,3 +233,5 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Não tratar a Ilha como integralmente validada: completar lista prioritária, avaliação receptiva/produtiva e testar instalação nativa, microfone/reprodução, fluxo autenticado novo e sincronização/retorno em dois aparelhos após 24h real. Manter versão 0.1.1 até aprovação explícita. Código e SQL implementados, publicação HTTP confirmada. [Relatório de validação](pedagogy/ISLAND_VALIDATION_2026-12-08.md).
+
+08/12/2026 — Arte opcional do Mundo 1: fontes `assets/backgrounds/world1/optional/*.png`; execução `public/worlds/optional/world1/*.webp` (<100 KB por cena). `ArchipelagoMap` encaixa bandeirolas (340,500), fonte (650,535), chá (465,585) e concha (570,785); `AdventureView` controla 900 ms de transformação com som `map-discovery.mp3` e retorno ao fluxo de dois toques. `ExpressionDiscovery` usa a cena claro/escuro apenas dentro do encontro. Confirmar CI, preview visual e localização real dos quatro props em desktop/mobile; nenhum teste autenticado/deploy físico nesta etapa. Versão 0.1.1 sem mudança.
