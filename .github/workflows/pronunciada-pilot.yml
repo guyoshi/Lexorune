@@ -8,6 +8,7 @@ on:
       - 'scripts/prepare-pronunciada.*'
       - 'scripts/pronunciation-references.mjs'
       - 'public/pronunciada-worker.js'
+      - 'public/sw.js'
       - 'src/lib/local-pronunciation.ts'
       - 'src/PronunciationPractice.tsx'
       - 'tests/pronunciada-pilot.test.mjs'
@@ -42,6 +43,7 @@ jobs:
               const context=await browser.newContext(options),page=await context.newPage(),outbound=[];
               await context.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin!=='http://127.0.0.1:8765'){outbound.push(url.origin);return route.abort();}assert.equal(route.request().method(),'GET');return route.continue();});
               await page.goto('http://127.0.0.1:8765/offline.html');
+              await page.evaluate(async()=>{await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));});
               const result=await page.evaluate(async lang=>{
                 const response=await fetch('/pronunciada/v2/samples/'+lang+'.wav');
                 if(!response.ok)throw Error('sample unavailable');
@@ -63,6 +65,13 @@ jobs:
               }
               assert.equal(result.quiet.code,'quiet');
               assert.deepEqual(outbound,[]);
+              const cached=await page.evaluate(async()=>{const cache=await caches.open('lexorune-pronunciada-v2');return (await cache.keys()).map(x=>new URL(x.url).pathname).sort();});
+              for(const p of ['manifest.json','pronunciada.js','pronunciada-wasm-main.js','pronunciada-wasm-main.wasm','models/model-0.bin','models/model-1.bin','models/model-2.bin','models/pronunciada-'+lang+'.bin','targets/'+lang+'.json'])assert.ok(cached.includes('/pronunciada/v2/'+p),'missing cache entry '+p);
+              await context.setOffline(true);
+              const cachedModelBytes=await page.evaluate(async()=>{const r=await fetch('/pronunciada/v2/models/model-0.bin');return (await r.arrayBuffer()).byteLength;});
+              assert.equal(cachedModelBytes,20*1024*1024);
+              await context.setOffline(false);
+              console.log(lang,'persistent cache verified; model slice accessible without network');
               await context.close();
             }
           }finally{await browser.close();}
