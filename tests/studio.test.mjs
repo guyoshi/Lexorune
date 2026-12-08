@@ -52,7 +52,8 @@ test("labs share real engines but do not write learning evidence",()=>{
  const s=read("src/Studio.tsx"),l=read("src/EarlyIslandLab.tsx"),p=read("src/PronunciationPractice.tsx"),w=read("public/pronunciada-worker.js");
  assert.match(s,/lessonMemory\(events,now\)/);
  assert.match(s,/planLessonReview\(known,events,now,minutes\)/);
- assert.match(s,/lab=\{\{strictness,threshold\}\}/);
+ assert.match(s,/lab=\{\{strictness,threshold,references:phrases,onTest:saveTest\}\}/);
+ assert.match(p,/if\(!lab\?\.onTest\|\|!id\)return/);
  assert.match(l,/studyActivities\(phase,mode\)/);
  assert.match(l,/gradeActivity\(a,locale,answer\)/);
  assert.doesNotMatch(l,/supabase|approve_phase/);
