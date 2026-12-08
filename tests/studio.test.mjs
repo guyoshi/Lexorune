@@ -60,3 +60,17 @@ test("labs share real engines but do not write learning evidence",()=>{
  assert.match(w,/scorer.score\(samples,16000,target,labStrictness\):scorer.score\(samples,16000,target,0.3\)/);
  assert.doesNotMatch(s,/\.from\("island_study_runs"|\.from\("lesson_review_attempts"|\.rpc\("approve/);
 });
+
+test("owner routing is verified before onboarding and the AI lab is isolated",()=>{
+ const a=read("src/LearnerApp.tsx"),f=read("supabase/functions/studio/index.ts"),lab=read("src/StudioAiLab.tsx"),p=read("src/TeachingPack.tsx");
+ assert.ok(a.indexOf('if(view==="studio")return <Studio')<a.indexOf('if(!profile.onboarding_complete)return'));
+ assert.match(a,/setView\(v=>v==="home"\?"studio":v\)/);
+ assert.match(f,/user\.data\.user\.id!==uid\|\|!user\.data\.user\.email_confirmed_at/);
+ assert.doesNotMatch(a,/8952017f|hotmail\.com/);
+ assert.match(lab,/parseTeachingResponse\(raw,request,options\)/);
+ assert.match(lab,/parseLexoSuggestions\(raw,context\)/);
+ assert.match(lab,/standardTeachingSlots\(options,goal,"studio"\)/);
+ assert.match(lab,/gradeActivity\(activity,variant,answer\)/);
+ assert.doesNotMatch(lab,/supabase|localStorage|updateLexoLines|saveLineState/);
+ assert.match(p,/preferencesReady\?sharedInterest\(prefs\)/);
+});

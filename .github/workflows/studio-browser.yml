@@ -6,6 +6,13 @@ on:
     paths:
       - '.github/workflows/studio-browser.yml'
       - 'src/Studio.tsx'
+      - 'src/StudioAiLab.tsx'
+      - 'src/LearnerApp.tsx'
+      - 'src/SettingsView.tsx'
+      - 'src/TeachingPack.tsx'
+      - 'src/lib/lexo-calendar.ts'
+      - 'src/lib/locale-route.ts'
+      - 'supabase/functions/studio/index.ts'
       - 'src/WorldKnowledge.tsx'
       - 'src/lib/world-knowledge.ts'
       - 'src/lib/lesson-history.ts'
@@ -50,6 +57,7 @@ jobs:
                 const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
                 if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
                 const b=route.request().postDataJSON();
+                if(b.action==='access')return route.fulfill({status:200,headers,json:{admin:true}});
                 if(b.action==='snapshot')return route.fulfill({status:200,headers,json:{admin:true,metrics,validations:[],asOf:'2026-01-07T12:00:00Z'}});
                 if(b.action==='save'){const {action,...v}=b;return route.fulfill({status:200,headers,json:{admin:true,validation:{...v,updated_at:'2026-01-07T12:01:00Z'}}});}
                 return route.fulfill({status:403,headers,json:{admin:false}});
@@ -87,6 +95,26 @@ jobs:
               await fit();
               assert.deepEqual(errors,[]);
               console.log(name,'synthetic component UI, validation scope and release preview passed');
+              await p.getByRole('button',{name:'IA e personalização',exact:true}).click();
+              await p.getByRole('heading',{name:'Laboratório de IA e personalização'}).waitFor();
+              await p.getByLabel('Interesse',{exact:true}).selectOption('travel');
+              await p.getByLabel('Detalhe fictício (opcional)').fill('camping e cidades');
+              await p.getByRole('button',{name:'Carregar exemplo local (não é resposta de IA)'}).click();
+              await p.getByRole('button',{name:'Validar e visualizar'}).click();
+              await p.getByRole('heading',{name:'Falas validadas'}).waitFor();
+              assert.ok(await p.getByText('Com IA:',{exact:false}).count()>=7);
+              await p.getByLabel('Resultado da IA').fill('[{"template_id":"invalid"}]');
+              await p.getByRole('button',{name:'Validar e visualizar'}).click();
+              await p.getByRole('alert').waitFor();
+              await p.getByRole('button',{name:'Personalizar aulas',exact:true}).click();
+              await p.getByRole('button',{name:'Carregar exemplo local (não é resposta de IA)'}).click();
+              const raw=p.getByLabel('Resultado da IA'),valid=JSON.parse(await raw.inputValue());valid.slots['island.greet'].context='culture';
+              await raw.fill(JSON.stringify(valid));await p.getByRole('button',{name:'Validar e visualizar'}).click();
+              await p.getByRole('heading',{name:'Aula com IA'}).waitFor();
+              await p.getByLabel('Resposta de teste').fill('Hola');await p.getByRole('button',{name:'Conferir gabarito'}).click();
+              await p.getByText('Correto · ¡Hola!',{exact:true}).waitFor();
+              await fit();
+              console.log(name,'AI lab accepted valid manual replies, rejected invalid IDs and preserved lesson answer');
               const receipts=[];
               await c.route('https://studio-fixture.supabase.co/rest/v1/**',async route=>{
                 const u=new URL(route.request().url()),headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
@@ -118,6 +146,23 @@ jobs:
               await fit();
               assert.deepEqual(errors,[]);
               console.log(name,'world knowledge consultation writes nothing; selective learning and error receipts passed with synthetic history');
+              await c.route('https://studio-fixture.supabase.co/rest/v1/profiles**',r=>r.fulfill({status:200,headers:{'access-control-allow-origin':origin,'access-control-allow-headers':'*','content-type':'application/json'},body:'null'}));
+              await p.goto(origin+'/tests/studio-preview.html?account=1');
+              await p.getByRole('heading',{name:'Lexorune Studio',exact:true}).waitFor();
+              await p.getByRole('heading',{name:'Saúde do produto'}).waitFor();
+              await p.getByRole('button',{name:'Jogo',exact:true}).click();
+              await p.getByText('Como podemos chamar você?',{exact:false}).first().waitFor();
+              await p.goto(origin+'/tests/studio-preview.html?settings=1');
+              if(name==='mobile')await p.getByRole('button',{name:'Aparência',exact:true}).click();
+              const dark=p.getByRole('button',{name:'Escuro',exact:true});
+              await dark.click();
+              await p.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+              assert.equal(await dark.getAttribute('aria-pressed'),'true');
+              const bg=await dark.evaluate(e=>getComputedStyle(e).backgroundColor);
+              if(name==='desktop')await dark.hover();
+              assert.equal(await dark.evaluate(e=>getComputedStyle(e).backgroundColor),bg);
+              await fit();
+              console.log(name,'owner without profile enters Studio; settings selected theme remains stable');
               await c.close();
             }
             const c=await browser.newContext(),p=await c.newPage();
@@ -153,7 +198,7 @@ jobs:
               const html=await (await fetch(origin+'/?studio-smoke='+i,{cache:'no-store',signal:AbortSignal.timeout(15000)})).text();
               const scripts=[...html.matchAll(/<script[^>]+src=["']([^"']+\.js)["']/g)].map(x=>x[1]);
               const js=(await Promise.all(scripts.map(x=>fetch(new URL(x,origin),{signal:AbortSignal.timeout(15000)}).then(r=>r.text())))).join('');
-              found=js.includes('Lexorune Studio')&&js.includes('release_notice_seen')&&js.includes('Diagnóstico técnico local')&&js.includes('Conhecimentos do mundo')&&js.includes('Aprender esta expressão')&&js.includes('Minha cauda pediu férias');
+              found=js.includes('Lexorune Studio')&&js.includes('release_notice_seen')&&js.includes('Diagnóstico técnico local')&&js.includes('Conhecimentos do mundo')&&js.includes('Aprender esta expressão')&&js.includes('Minha cauda pediu férias')&&js.includes('Laboratório de IA e personalização')&&js.includes('Minha cauda lembra de');
               if(found)break;
             }catch{}
             await new Promise(r=>setTimeout(r,10000));

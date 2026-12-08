@@ -304,22 +304,10 @@ const practice:readonly Pair[]=[
  ["Não precisa de bússola para reencontrar “{phrase}”.","No compass needed to find ‘{phrase}’ again."]
 ];
 const birthdays:readonly Pair[]=[
- [
-  "Feliz aniversário! Hoje a aventura tem um explorador especial: você!",
-  "Happy birthday! Today's adventure has a very special explorer: you!"
- ],
- [
-  "Parabéns! Eu trouxe um bolo imaginário e uma cauda muito animada.",
-  "Happy birthday! I've brought an imaginary cake and a very excited tail."
- ],
- [
-  "Hoje é seu aniversário! Espero que o dia tenha boas descobertas e muita alegria.",
-  "It's your birthday! I hope your day is full of discoveries and joy."
- ],
- [
-  "Parabéns! Seu maior presente hoje pode ser uma aventura no seu ritmo.",
-  "Happy birthday! Today's greatest gift might be an adventure at your own pace."
- ],
+ ["Feliz aniversário! Hoje a missão é especial: descobrir quem comeu a cobertura. Não olhe para o meu focinho.","Happy birthday! Today's special quest: find out who ate the icing. Don't look at my snout."],
+ ["Parabéns! Eu trouxe um bolo imaginário e uma cauda muito animada. Pelo menos o bolo não suja a mochila.","Happy birthday! I've brought an imaginary cake and a very excited tail. At least the cake won't make a mess in the bag."],
+ ["Feliz aniversário! Queria cantar parabéns, mas as gaivotas pediram para eu ensaiar primeiro.","Happy birthday! I wanted to sing, but the gulls asked me to rehearse first."],
+ ["Parabéns! Hoje até a minha bússola aponta para o bolo. Que coincidência.","Happy birthday! Even my compass points towards the cake today. What a coincidence."],
  ["Feliz aniversário! Eu ia acender as velas, mas minhas patas não têm polegares. O bolo fica por sua conta!","Happy birthday! I was going to light the candles, but my paws have no thumbs. The cake is up to you!"],
  ["Parabéns! A missão de hoje é comer bolo. A raposa se voluntaria para ajudar.","Happy birthday! Today's quest is to eat cake. This fox volunteers to help."],
  ["Feliz aniversário! Tentei embrulhar um presente. Acabei embrulhando minha cauda.","Happy birthday! I tried to wrap a present. I ended up wrapping my tail."]
