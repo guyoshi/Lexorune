@@ -1,3 +1,4 @@
+import {lexicalCatalogue} from "./lib/island-lexical";
 import {readExtraVisits,extraStages,extraItems,extraCatalogue,extraLocales,extraReviewReadyAt,isExtraItemId} from "./lib/expression-extras";
 import {RuneCompanion} from "./RuneCompanion";
 import {BlockPractice} from "./BlockPractice";
@@ -17,7 +18,7 @@ import {RuneIcon} from "./RuneIcon";
 import type {TargetLocale} from "./lib/early-island";
 import {createCourseAudioPlayer} from "./lib/course-audio";
 import {oralAvailable} from "./lib/oral-review";
-const phaseOf=new Map([...earlyPhases.flatMap(p=>p.chunks.map(c=>[c.id,p.id] as const)),...extraLocales.flatMap(locale=>extraCatalogue(locale).map(e=>[e.id,e.stageId] as const))]);
+const phaseOf=new Map([...earlyPhases.flatMap(p=>p.chunks.map(c=>[c.id,p.id] as const)),...extraLocales.flatMap(locale=>extraCatalogue(locale).map(e=>[e.id,e.stageId] as const)),...extraLocales.flatMap(locale=>lexicalCatalogue(locale).map(e=>[e.id,e.phase] as const))]);
 export function Review({adventure,onMap}:{adventure:Adventure;onMap?:()=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
  const [history,setHistory]=useState<ReviewHistory|null>(null),[error,setError]=useState(false),[retry,setRetry]=useState(0),[query,setQuery]=useState(""),[selected,setSelected]=useState<string|null>(null),[needsOnly,setNeedsOnly]=useState(false),[mobileList,setMobileList]=useState(false),[detailOpen,setDetailOpen]=useState(false),[category,setCategory]=useState("all"),[session,setSession]=useState<{minutes:LessonMinutes;only?:string}|null>(null),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
