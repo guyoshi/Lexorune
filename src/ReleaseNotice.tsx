@@ -15,10 +15,10 @@ export function ReleaseNotice({userId}:{userId:string}){
  const key=active?"lexorune:release-seen:"+userId+":"+active.version:"";
  useEffect(()=>{let alive=true;if(!active||!supabase)return;
   try{if(localStorage.getItem(key)==="1")return;}catch{}
-  const client=supabase;void client.from("release_notice_seen").select("version").eq("user_id",userId).eq("version",active.version).maybeSingle().then(r=>{if(alive&&!r.error&&!r.data)setOpen(true);}).catch(()=>{});
+  const client=supabase;void Promise.resolve(client.from("release_notice_seen").select("version").eq("user_id",userId).eq("version",active.version).maybeSingle()).then(r=>{if(alive&&!r.error&&!r.data)setOpen(true);}).catch(()=>{});
   return()=>{alive=false;};
  },[userId,key]);
  useEffect(()=>{if(open&&dialog.current&&!dialog.current.open)dialog.current.showModal();},[open]);
- function dismiss(){if(!active)return;try{localStorage.setItem(key,"1");}catch{}dialog.current?.close();setOpen(false);if(supabase)void supabase.from("release_notice_seen").insert({user_id:userId,version:active.version}).then(()=>{}).catch(()=>{});}
+ function dismiss(){if(!active)return;try{localStorage.setItem(key,"1");}catch{}dialog.current?.close();setOpen(false);if(supabase)void Promise.resolve(supabase.from("release_notice_seen").insert({user_id:userId,version:active.version})).then(()=>{}).catch(()=>{});}
  return active&&open?<dialog ref={dialog} className="release-dialog" aria-labelledby="release-heading" onCancel={e=>{e.preventDefault();dismiss();}}><AnnouncementCard notice={active} onDismiss={dismiss}/></dialog>:null;
 }
