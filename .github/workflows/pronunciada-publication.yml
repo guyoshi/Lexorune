@@ -1,0 +1,44 @@
+name: Published pronunciation pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pronunciada-publication.yml']
+permissions:
+  contents: read
+jobs:
+  public-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm production model, references and worker
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const origin='https://lexorune.pages.dev',base=origin+'/pronunciada/v1/';
+          async function get(url){
+            const r=await fetch(url,{signal:AbortSignal.timeout(25000),cache:'no-store'});
+            assert.ok(r.ok,url+' '+r.status);
+            assert.ok(!/text\/html/.test(r.headers.get('content-type')||''),url+' returned HTML');
+            return r;
+          }
+          let m,err;
+          for(let i=0;i<18;i++){
+            try{m=await (await get(base+'manifest.json')).json();assert.equal(m.revision,'568fda17cd0064dc49fd4ded480e5dd7c002e3a0');break;}catch(e){m=null;err=e;await new Promise(r=>setTimeout(r,15000));}
+          }
+          if(!m)throw err||Error('Production pronunciation assets missing');
+          assert.equal(m.modelSize,52323977);assert.equal(m.modelParts.length,3);
+          let total=0;
+          for(const p of m.modelParts){const bytes=Buffer.from(await (await get(base+p.path)).arrayBuffer());assert.equal(bytes.length,p.size);assert.equal(createHash('sha256').update(bytes).digest('hex'),p.sha256);total+=bytes.length;}
+          assert.equal(total,m.modelSize);
+          for(const [lang,phrase] of [['en','Good morning!'],['es','¡Buenos días!']]){const targets=await (await get(base+'targets/'+lang+'.json')).json();assert.ok(targets[phrase]?.words?.length);assert.equal(Object.keys(targets).length,m.counts[lang]);await get(base+'models/pronunciada-'+lang+'.bin');}
+          for(const file of ['pronunciada.js','pronunciada-wasm-main.js','pronunciada-wasm-main.wasm','licenses/README.txt'])await get(base+file);
+          const worker=await get(origin+'/pronunciada-worker.js');
+          assert.match(await worker.text(),/createPronunciationScorer/);
+          assert.match(worker.headers.get('content-security-policy')||'',/connect-src 'self'/);
+          console.log('Production phonetic pilot assets passed',JSON.stringify(m.counts),'verified model bytes',total);
+          JS
