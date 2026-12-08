@@ -1,3 +1,4 @@
+import {scenarioContexts,standardContext,stableScenarioIndex} from "./scenario-templates.ts";
 import {bridgePrompt} from "./language-bridges.ts";
 export function parseCopiedJson(raw:string):unknown{
  const text=raw.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,"").replace(/\s*\x60\x60\x60$/,"");
@@ -12,7 +13,7 @@ export type RoutePhase={id:string;order:number;groups:string[][];state:RouteStat
 export type PackOption={id:string;order:number;phrases:string[]};
 export type TeachingSlot={context:string;phrase:string};
 export type TeachingSlots=Record<string,TeachingSlot>;
-export const contexts=["community","travel","work","study","daily_life","culture"] as const;
+export const contexts=scenarioContexts;
 const object=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==="object"&&!Array.isArray(x);
 const exact=(x:Record<string,unknown>,keys:string[])=>Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 const isId=(x:unknown):x is string=>typeof x==="string"&&/^[a-z][a-z0-9._-]{1,100}$/.test(x);
@@ -77,7 +78,6 @@ export function parseTeachingResponse(raw:string,req:TeachingRequest,options:Pac
 export function contextLabel(context:string,ui:string){const labels:Record<string,[string,string]>={community:["Comunidade","Community"],travel:["Viagem","Travel"],work:["Trabalho","Work"],study:["Estudo","Study"],daily_life:["Dia a dia","Daily life"],culture:["Cultura","Culture"]};const pair=labels[context];return pair?pair[ui==="en-GB"?1:0]:context;}
 
 // Standard, complete, authored pack: no external AI or learner data required.
-export function standardTeachingSlots(options:PackOption[],goal:string):TeachingSlots{
- const goals:Record<string,string>={travel:"travel",work:"work",study:"study",everyday:"daily_life",culture:"culture"};
- return parseTeachingSlots(Object.fromEntries(options.map(o=>[o.id,{context:goals[goal]??"community",phrase:o.phrases[0]}])),options);
+export function standardTeachingSlots(options:PackOption[],goal:string,seed=""):TeachingSlots{
+ return parseTeachingSlots(Object.fromEntries(options.map(o=>[o.id,{context:standardContext(goal,o.id,seed),phrase:o.phrases[seed?stableScenarioIndex(seed+":"+o.id+":phrase",o.phrases.length):0]}])),options);
 }
