@@ -244,3 +244,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Próxima validação Pronunciada: conferir pacote publicado 48136475667 e testar com conta no Android físico e iOS, qualidade de gravação e latência/memória/sotaques. Não incluir aprovação automática, nota, FSRS ou histórico de fonemas até calibração. Relatório docs/technical/PRONUNCIADA_PILOT.md. [Relatório](technical/PRONUNCIADA_PILOT.md).
+
+
+08/12/2026 — Criador quer pronúncia ativa por padrão para todos; fluxo automático e cache versionado implementados. Verificar CI de cache, deploy e aparelho físico, manter alternativas de ouvir/comparar e sem nota. Não obrigar download no login nem gravar áudio sem ação do aluno. [Relatório](technical/PRONUNCIADA_PILOT.md).
