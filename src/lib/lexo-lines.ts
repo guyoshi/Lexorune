@@ -1,9 +1,10 @@
+import {islandImmersionLines} from "./lexo-immersion.ts";
 import {moreGeneral,moreInterests} from "./lexo-variety.ts";
 import {discoveriesFor,discoveryText} from "./lexo-discoveries.ts";
 import {calendarOccasion,calendarLines,occasionAlternatives} from "./lexo-calendar.ts";
 // Original bilingual lines, no external service required.
 export type LineCategory="general"|"interest"|"practice"|"birthday"|"holiday"|"discovery";
-export type LexoLine={id:string;category:LineCategory;binding:string;text:string;phrase?:string;region?:string};
+export type LexoLine={id:string;category:LineCategory;binding:string;text:string;phrase?:string;region?:string;immersion?:{support:string;translation:string}};
 type Pair=readonly [string,string];
 const general:readonly Pair[]=[
  [
@@ -377,7 +378,7 @@ const holidays:Record<string,readonly Pair[]>={
  ]
 };
 export type PractisedPhrase={id:string;phrase:string;practisedAt?:string};
-export type LexoContext={locale:string;country:string;birthDate?:string|null;interest?:string|null;practised:readonly PractisedPhrase[];completed:number;target?:string};
+export type LexoContext={locale:string;country:string;birthDate?:string|null;interest?:string|null;practised:readonly PractisedPhrase[];completed:number;target?:string;immersionIds?:readonly string[]};
 const lang=(locale:string)=>locale==="en-GB"?1:0;
 const day=(now:Date)=>[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
 export function occasion(ctx:LexoContext,now:Date){const md=day(now).slice(5);const birthday=ctx.birthDate?.slice(5);if(birthday===md||birthday==="02-29"&&md==="02-28"&&new Date(now.getFullYear(),1,29).getMonth()!==1)return "birthday";return holidays[ctx.country+":"+md]?ctx.country+":"+md:calendarOccasion(ctx.country,now)??(holidays[md]?md:null);}
@@ -388,6 +389,7 @@ export function linePool(ctx:LexoContext,now:Date,imported:readonly LexoLine[]=[
  for(const entry of discoveriesFor(ctx.target??"",ctx.completed))pool.push({id:"discovery:"+entry.id,category:"discovery",binding:entry.id,text:discoveryText(entry,ctx.locale),phrase:entry.phrase,region:entry.region});
  if(ctx.interest&&Object.hasOwn(interests,ctx.interest))pool.push(...lines("interest",ctx.interest,[...interests[ctx.interest],...(moreInterests[ctx.interest]??[])],ctx.locale));
  for(const item of ctx.practised.slice(0,20))pool.push(...lines("practice",item.id,practice,ctx.locale).map(x=>({...x,text:x.text.replace("{phrase}",()=>item.phrase),phrase:item.phrase})));
+ pool.push(...islandImmersionLines(ctx.target,ctx.locale,ctx.immersionIds??[]));
  const ids=new Set(ctx.practised.map(x=>x.id));const selected=imported.filter(x=>x.category==="general"||x.category==="interest"&&x.binding===ctx.interest||x.category==="practice"&&ids.has(x.binding)).map(x=>x.category==="practice"?{...x,phrase:ctx.practised.find(p=>p.id===x.binding)?.phrase}:x);const seen=new Set<string>();return [...pool,...selected].filter(x=>{const key=x.text.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
 }
 export type LineVisit={day:string;id:string;text:string;category?:LineCategory};

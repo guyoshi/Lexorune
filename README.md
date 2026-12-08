@@ -3,7 +3,7 @@
 <img src="public/icon.svg" width="96" alt="Ícone oficial Lexorune: livro-raposa azul">
 **Aprenda de verdade. Explore sem limites.**
 
-**Versão oficial: 0.1.1 — desenvolvimento / piloto interno, não lançamento comercial.**
+**Versão oficial: 0.2.0 — desenvolvimento / piloto interno, não lançamento comercial.**
 
 Aprendizagem de idiomas em forma de aventura: explore Lexoland, pratique com Lexo e revise por evidência. Descoberta orgânica, ajuda contextual e caminhos opcionais.
 
@@ -22,6 +22,6 @@ Node 22.12+. `npm install`, `npm test`, `npm run build`, `npm run dev`. Copiar .
 ## Documentação
 - [Regras](AGENTS.md), [comece aqui](docs/00_START_HERE.md), [estado real](docs/04_CURRENT_STATE.md), [roadmap](docs/05_ROADMAP.md)
 - [Currículo](docs/pedagogy/MASTER_CURRICULUM.md), [descobertas](docs/pedagogy/EXPRESSION_EXTRAS.md)
-- [Política de versões](docs/releases/VERSION_POLICY.md), [0.1.1](docs/releases/0.1.1.md), [changelog](CHANGELOG.md), [prontidão comercial](docs/releases/COMMERCIAL_READINESS.md)
+- [Política de versões](docs/releases/VERSION_POLICY.md), [0.2.0](docs/releases/0.2.0.md), [0.1.1](docs/releases/0.1.1.md), [changelog](CHANGELOG.md), [prontidão comercial](docs/releases/COMMERCIAL_READINESS.md)
 
 Marca/domínio pendentes de validação jurídica. Backup histórico preservado; dados pessoais antigos ainda exigem tratamento. Veja docs/technical/HISTORY_CLEANUP.md.
