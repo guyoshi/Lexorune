@@ -1,6 +1,6 @@
 {
   "name": "Postais do Mundo",
-  "status": "design-proposal-reserved-only",
+  "status": "island-pilot-implemented-other-worlds-reserved",
   "worlds": [
     {
       "world": "island",
@@ -8,27 +8,27 @@
       "slots": [
         {
           "id": "island.postcard.01",
-          "status": "reserved-not-implemented",
+          "status": "pilot-implemented",
           "topic": "Saudações e hospitalidade",
-          "anchor": null,
+          "anchor": "island.courtesy",
           "unlock": "ambient-after-authored-prerequisite",
           "optional": true,
           "price": 0,
-          "lexicalObjective": null,
-          "source": null,
-          "mediaLicence": null
+          "lexicalObjective": "three contextual targets per language",
+          "source": "src/lib/expression-extras.ts#postcardSource",
+          "mediaLicence": "original-local-svg-no-external-photo"
         },
         {
           "id": "island.postcard.02",
-          "status": "reserved-not-implemented",
+          "status": "pilot-implemented",
           "topic": "Um símbolo local e seu nome",
-          "anchor": null,
+          "anchor": "island.identify",
           "unlock": "ambient-after-authored-prerequisite",
           "optional": true,
           "price": 0,
-          "lexicalObjective": null,
-          "source": null,
-          "mediaLicence": null
+          "lexicalObjective": "three contextual targets per language",
+          "source": "src/lib/expression-extras.ts#postcardSource",
+          "mediaLicence": "original-local-svg-no-external-photo"
         }
       ]
     },
