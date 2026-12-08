@@ -1,3 +1,4 @@
+import {moreGeneral,moreInterests} from "./lexo-variety.ts";
 import {discoveriesFor,discoveryText} from "./lexo-discoveries.ts";
 import {calendarOccasion,calendarLines} from "./lexo-calendar.ts";
 // Original bilingual lines, no external service required.
@@ -386,21 +387,34 @@ export function occasion(ctx:LexoContext,now:Date){const md=day(now).slice(5);co
 function lines(category:LineCategory,binding:string,values:readonly Pair[],locale:string):LexoLine[]{return values.map((p,i)=>({id:category+":"+binding+":"+i,category,binding,text:p[lang(locale)]}));}
 export function linePool(ctx:LexoContext,now:Date,imported:readonly LexoLine[]=[]):LexoLine[]{
  const special=occasion(ctx,now);if(special==="birthday")return lines("birthday","birthday",birthdays,ctx.locale);if(special)return lines("holiday",special,holidays[special]??calendarLines(special)??[],ctx.locale);
- const pool=lines("general","",general,ctx.locale);
+ const pool=lines("general","",[...general,...moreGeneral],ctx.locale);
  for(const entry of discoveriesFor(ctx.target??"",ctx.completed))pool.push({id:"discovery:"+entry.id,category:"discovery",binding:entry.id,text:discoveryText(entry,ctx.locale),phrase:entry.phrase,region:entry.region});
- if(ctx.interest&&Object.hasOwn(interests,ctx.interest))pool.push(...lines("interest",ctx.interest,interests[ctx.interest],ctx.locale));
- for(const item of ctx.practised.slice(0,6))pool.push(...lines("practice",item.id,practice,ctx.locale).map(x=>({...x,text:x.text.replace("{phrase}",item.phrase)})));
- const ids=new Set(ctx.practised.map(x=>x.id));const selected=imported.filter(x=>x.category==="general"||x.category==="interest"&&x.binding===ctx.interest||x.category==="practice"&&ids.has(x.binding));const seen=new Set<string>();return [...selected,...pool].filter(x=>{const key=x.text.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
+ if(ctx.interest&&Object.hasOwn(interests,ctx.interest))pool.push(...lines("interest",ctx.interest,[...interests[ctx.interest],...(moreInterests[ctx.interest]??[])],ctx.locale));
+ for(const item of ctx.practised.slice(0,20))pool.push(...lines("practice",item.id,practice,ctx.locale).map(x=>({...x,text:x.text.replace("{phrase}",()=>item.phrase),phrase:item.phrase})));
+ const ids=new Set(ctx.practised.map(x=>x.id));const selected=imported.filter(x=>x.category==="general"||x.category==="interest"&&x.binding===ctx.interest||x.category==="practice"&&ids.has(x.binding));const seen=new Set<string>();return [...pool,...selected].filter(x=>{const key=x.text.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
 }
-export type LineState={slot:string;id:string;recent:string[]};
+export type LineState={slot:string;id:string;recent:string[];lastPhrase?:string;recentText?:string[]};
 function hash(s:string){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-export function selectLine(ctx:LexoContext,now:Date,scope:string,state:LineState|null,imported:readonly LexoLine[]=[]){const special=occasion(ctx,now),slot=day(now)+":"+(special??ctx.completed),pool=linePool(ctx,now,imported);
- const existing=state?.slot===slot?pool.find(x=>x.id===state.id):undefined;if(existing)return {line:existing,state:state!};
- const history=state?.recent??[],fresh=pool.filter(x=>!history.includes(x.id)),candidates=fresh.length?fresh:pool.filter(x=>x.id!==state?.id),available=candidates.length?candidates:pool;
- const categories=[...new Set(available.map(x=>x.category))];const progressChanged=!!state&&state.slot.split(":").at(-1)!==String(ctx.completed);const category=categories.includes("discovery")&&(progressChanged||hash(scope+slot)%3===0)?"discovery":categories[hash(scope+slot)%categories.length],group=available.filter(x=>x.category===category);const line=group[hash(slot+scope+category)%group.length];return {line,state:{slot,id:line.id,recent:[...history.filter(x=>x!==line.id),line.id].slice(-24)}};
+// Every calendar day has a preferred style, including weekends. Fallbacks remain useful without IA or history.
+const weekly:readonly LineCategory[]=["general","general","practice","discovery","interest","general","practice"];
+const phraseKey=(line:LexoLine|undefined)=>line?.phrase?.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,"").trim()||((line?.category==="practice"||line?.category==="discovery")?line.category+":"+line.binding:"");
+const textKey=(line:LexoLine)=>hash(line.text.normalize("NFC").trim().toLowerCase()).toString(36);
+export function selectLine(ctx:LexoContext,now:Date,scope:string,state:LineState|null,imported:readonly LexoLine[]=[]){
+ const special=occasion(ctx,now),slot=day(now)+":"+(special??ctx.completed),pool=linePool(ctx,now,imported);
+ const existing=state?.slot===slot?pool.find(x=>x.id===state.id):undefined;if(existing)return {line:existing,state:{...state!,lastPhrase:phraseKey(existing),recentText:[...new Set([...(state?.recentText??[]),textKey(existing)])].slice(-30)}};
+ const history=state?.recent??[],textHistory=state?.recentText??[],lastPhrase=state?.lastPhrase||phraseKey(pool.find(x=>x.id===state?.id));
+ const distinct=pool.filter(x=>x.id!==state?.id&&(!lastPhrase||phraseKey(x)!==lastPhrase));
+ const fresh=distinct.filter(x=>!history.includes(x.id)&&!textHistory.includes(textKey(x)));
+ const available=fresh.length?fresh:distinct.length?distinct:pool;
+ const progressChanged=!!state&&state.slot.slice(0,10)===day(now)&&state.slot.split(":").at(-1)!==String(ctx.completed);
+ const preferred=progressChanged?"discovery":weekly[now.getDay()];
+ const preferredGroup=available.filter(x=>x.category===preferred),fallback=available.filter(x=>x.category==="general");
+ const group=preferredGroup.length?preferredGroup:fallback.length?fallback:available;
+ const line=group[hash(slot+scope+preferred)%group.length];
+ return {line,state:{slot,id:line.id,lastPhrase:phraseKey(line),recent:[...history.filter(x=>x!==line.id),line.id].slice(-30),recentText:[...textHistory.filter(x=>x!==textKey(line)),textKey(line)].slice(-30)}};
 }
 const storeKey=(scope:string,locale:string)=>"lexorune:lexo-lines:v1:"+scope+":"+locale;
-export function parseLineState(v:unknown):LineState|null{if(!v||typeof v!=="object")return null;const x=v as Partial<LineState>;if(typeof x.slot!=="string"||x.slot.length>80||typeof x.id!=="string"||x.id.length>120||!Array.isArray(x.recent))return null;return {slot:x.slot,id:x.id,recent:x.recent.filter((s:unknown)=>typeof s==="string"&&s.length<=120).slice(-24)};}
+export function parseLineState(v:unknown):LineState|null{if(!v||typeof v!=="object")return null;const x=v as Partial<LineState>;if(typeof x.slot!=="string"||x.slot.length>80||typeof x.id!=="string"||x.id.length>120||!Array.isArray(x.recent))return null;return {slot:x.slot,id:x.id,recent:x.recent.filter((s:unknown)=>typeof s==="string"&&s.length<=120).slice(-30),lastPhrase:typeof x.lastPhrase==="string"&&x.lastPhrase.length<=180?x.lastPhrase:undefined,recentText:Array.isArray(x.recentText)?x.recentText.filter((s:unknown)=>typeof s==="string"&&s.length<=20).slice(-30):[]};}
 export function readLineState(scope:string,locale:string):LineState|null{try{return parseLineState(JSON.parse(localStorage.getItem(storeKey(scope,locale))??"null"));}catch{return null;}}
 export function saveLineState(scope:string,locale:string,state:LineState){try{localStorage.setItem(storeKey(scope,locale),JSON.stringify(state));}catch{}}
 const importKey=(scope:string,locale:string)=>storeKey(scope,locale)+":imported";

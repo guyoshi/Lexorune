@@ -1,3 +1,4 @@
+import {catalogueAdmission,coreKnowledgeIds} from "./world-knowledge";
 import {lexicalCatalogue} from "./island-lexical";
 import {extraCatalogue,extraLocales,completedExtraStages,studiedExtraStages} from "./expression-extras";
 import type {CoreChunk} from "./early-island";
@@ -39,7 +40,7 @@ export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHisto
  if(validSnapshot(checkpoint.data?.snapshot))for(const id of discovered(checkpoint.data.snapshot.cursor))known.add(id==="goodbye"?"bye":id);
  for(const row of (legacy.data??[]) as ReviewRow[]){const id=row.item_id==="goodbye"?"bye":row.item_id;if(reviewCatalogue.has(id))known.add(id);const seed=legacySeed(row);if(seed)seeds.push(seed);}
  // A saved, correct recognition receipt is the first actual observation of an optional expression.
- const extras=new Set([...extraCatalogue(variant),...lexicalCatalogue(variant)].map(x=>x.id));for(const row of attempts)if(extras.has(row.item_id)&&row.modality==="recognition"&&row.result==="correct")known.add(row.item_id);
+ const eligible=new Set([...coreKnowledgeIds(),...extraCatalogue(variant).map(x=>x.id),...lexicalCatalogue(variant).map(x=>x.id)]);catalogueAdmission(known,attempts,eligible);
  const reviewAttempts=attempts.filter(x=>known.has(x.item_id));const dates=[...history,...reviewAttempts,...blocks].map(x=>Date.parse(x.created_at)).filter(Number.isFinite);
  const blockEvidence:LessonEvent[]=blocks.filter(x=>x.mode==="production"&&x.result!=="ungraded").map(x=>({id:x.id,item_id:"block:"+x.exercise_id,modality:"writing",result:x.result as "correct"|"incorrect",grammar_error:x.grammar_error,error_kind:x.feedback_note==="spelling"?"spelling":x.result==="incorrect"?"unclassified":undefined,created_at:x.created_at}));
  return {known:[...known],blockKnown:[...blockKnown],events:[...events,...reviewAttempts,...blockEvidence],seeds,lastActivity:dates.length?Math.max(...dates):null,reviewAttempts,extraCompleted:completedExtraStages([...known],variant),extraStudied:studiedExtraStages([...known],variant)};

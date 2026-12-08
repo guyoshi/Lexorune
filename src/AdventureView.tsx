@@ -13,6 +13,7 @@ import {phasePlace} from "./lib/phase-scenes";
 import {IslandArt} from "./WorldArt";
 import {RuneCompanion} from "./RuneCompanion";
 import {LexoGreeting} from "./LexoGreeting";
+import {WorldKnowledge} from "./WorldKnowledge";
 import {useEffect,useRef,useState} from "react";
 import {ArchipelagoMap} from "./ArchipelagoMap";
 import {chartFocus,nextChartFocus,revealedChart,isOpen,chartBeforeApproval} from "./lib/archipelago";
@@ -65,7 +66,7 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  const [scope,setScope]=useState<"local"|"world">(startScope??"local"),[sheet,setSheet]=useState<"peek"|"full">("peek");const sheetStart=useRef<number|null>(null),dragged=useRef(false);
  useEffect(()=>{setAudioScene(scope==="world"?"world":"archipelago");},[scope]);
  useEffect(()=>{onScopeStarted?.();},[]);
- const [selectedWorld,setSelectedWorld]=useState<string>("island");
+ const [selectedWorld,setSelectedWorld]=useState<string>("island"),[knowledgeWorld,setKnowledgeWorld]=useState<string|null>(null);
  const [focus,setFocus]=useState<string>(initialFocus??""),[opening,setOpening]=useState(false),[travelling,setTravelling]=useState(false),[revealAfter,setRevealAfter]=useState(false);
  const openTimer=useRef<ReturnType<typeof setTimeout>|null>(null),moveTimer=useRef<ReturnType<typeof setTimeout>|null>(null),revealTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>()=>{if(openTimer.current!==null)clearTimeout(openTimer.current);if(moveTimer.current!==null)clearTimeout(moveTimer.current);if(revealTimer.current!==null)clearTimeout(revealTimer.current);},[]);
@@ -103,9 +104,10 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  const world=firstJourney.find(w=>w.id===selectedWorld)??firstJourney[0];
  const phaseLabel=current?.state==="approved"?"Aplicação escrita aprovada":current?.state==="available"?"Disponível":current?.state==="locked"?"Bloqueada":"Em preparação";
 
+ if(knowledgeWorld)return <WorldKnowledge key={knowledgeWorld} adventure={adventure} world={knowledgeWorld} title={t(firstJourney.find(w=>w.id===knowledgeWorld)?.title??knowledgeWorld)} onExit={()=>{setKnowledgeWorld(null);journey.retry();}}/>;
  if(extra&&extras.some(s=>s.id===extra.id))return <div className="extra-session" data-no-page-swipe><ExpressionDiscovery key={extra.id} adventure={adventure} stage={extra} onExit={()=>{setExtra(null);journey.retry();}}/></div>;
  return <div className="map-screen"><Nav target={adventure.target_locale} current="map" onHome={onHome} onMap={()=>{}} onBag={onBag} onSettings={onSettings}/><div className="dashboard-body">
- <div className="map-heading"><div><span className="eyebrow">{scope==="local"?t("Prólogo")+" · A0":t("Jornada da Independência")+" · A0–B2"}</span><h2 id="heading">{scope==="local"?t("Arquipélago das Primeiras Palavras"):"Lexoland"}</h2></div><TargetDisplay code={adventure.target_locale}/><Tip>{locale==="en-GB"?"Drag to explore and pinch to zoom. Select an available stage to enter. Locked places open as you progress.":"Arraste para explorar e use dois dedos para ampliar. Toque numa fase disponível para entrar. Lugares bloqueados abrem conforme você avança."}</Tip></div>
+ <div className="map-heading"><div><span className="eyebrow">{scope==="local"?t("Prólogo")+" · A0":t("Jornada da Independência")+" · A0–B2"}</span><h2 id="heading">{scope==="local"?t("Arquipélago das Primeiras Palavras"):"Lexoland"}</h2></div><TargetDisplay code={adventure.target_locale}/><button type="button" className="secondary knowledge-open" aria-label={locale==="en-GB"?"World knowledge":"Conhecimentos do mundo"} title={locale==="en-GB"?"World knowledge":"Conhecimentos do mundo"} onClick={()=>setKnowledgeWorld(scope==="local"?"island":selectedWorld)}><RuneIcon name="book"/></button><Tip>{locale==="en-GB"?"Drag to explore and pinch to zoom. Select an available stage to enter. Locked places open as you progress.":"Arraste para explorar e use dois dedos para ampliar. Toque numa fase disponível para entrar. Lugares bloqueados abrem conforme você avança."}</Tip></div>
  {scope==="world"?<>
  <WorldAtlas selected={selectedWorld} onSelect={setSelectedWorld} info={<><span className="eyebrow">{world.chapter.toUpperCase()} · {t(world.id==="island"?"Mundo atual":"Em preparação")}</span><h3>{t(world.title)}</h3></>}/>
  {world.id==="island"&&<button className="icon-action enter-map" onClick={()=>setScope("local")}><RuneIcon name="map"/>{t("Entrar no mapa")}</button>}
