@@ -1,0 +1,680 @@
+{
+  "method": "Canonical core and supplemental target surface forms (not lemmas, family counts or proficiency); examples and optional postcards excluded",
+  "coreChunks": 39,
+  "supplementalUnitsPerLanguage": 64,
+  "languages": {
+    "en": {
+      "coreSurfaceForms": 62,
+      "additionalTargetForms": 64,
+      "combinedSurfaceForms": 126,
+      "priority100CoreOccurrences": 30,
+      "priority100CombinedOccurrences": 32,
+      "priority100StillAbsent": [
+        "of",
+        "in",
+        "we",
+        "he",
+        "for",
+        "on",
+        "was",
+        "be",
+        "know",
+        "with",
+        "but",
+        "all",
+        "so",
+        "just",
+        "they",
+        "get",
+        "she",
+        "go",
+        "if",
+        "out",
+        "about",
+        "up",
+        "at",
+        "him",
+        "now",
+        "oh",
+        "come",
+        "her",
+        "yeah",
+        "will",
+        "got",
+        "think",
+        "as",
+        "see",
+        "did",
+        "who",
+        "why",
+        "from",
+        "let",
+        "his",
+        "when",
+        "going",
+        "time",
+        "an",
+        "okay",
+        "back",
+        "look",
+        "us",
+        "would",
+        "them",
+        "were",
+        "take",
+        "then",
+        "had",
+        "or",
+        "been",
+        "our",
+        "gonna",
+        "tell",
+        "really",
+        "man",
+        "some",
+        "say",
+        "hey",
+        "could",
+        "by",
+        "something",
+        "has"
+      ],
+      "supplementalTargets": [
+        {
+          "id": "afternoon",
+          "target": "afternoon"
+        },
+        {
+          "id": "night",
+          "target": "night"
+        },
+        {
+          "id": "day",
+          "target": "day"
+        },
+        {
+          "id": "friend",
+          "target": "friend"
+        },
+        {
+          "id": "today",
+          "target": "today"
+        },
+        {
+          "id": "tomorrow",
+          "target": "tomorrow"
+        },
+        {
+          "id": "favour",
+          "target": "favour"
+        },
+        {
+          "id": "moment",
+          "target": "moment"
+        },
+        {
+          "id": "wait",
+          "target": "wait"
+        },
+        {
+          "id": "enter",
+          "target": "enter"
+        },
+        {
+          "id": "pass",
+          "target": "pass"
+        },
+        {
+          "id": "permission",
+          "target": "permission"
+        },
+        {
+          "id": "country",
+          "target": "country"
+        },
+        {
+          "id": "city",
+          "target": "city"
+        },
+        {
+          "id": "language",
+          "target": "language"
+        },
+        {
+          "id": "person",
+          "target": "person"
+        },
+        {
+          "id": "age",
+          "target": "age"
+        },
+        {
+          "id": "surname",
+          "target": "surname"
+        },
+        {
+          "id": "word",
+          "target": "word"
+        },
+        {
+          "id": "sentence",
+          "target": "sentence"
+        },
+        {
+          "id": "question",
+          "target": "question"
+        },
+        {
+          "id": "answer",
+          "target": "answer"
+        },
+        {
+          "id": "speak",
+          "target": "speak"
+        },
+        {
+          "id": "listen",
+          "target": "listen"
+        },
+        {
+          "id": "happy",
+          "target": "happy"
+        },
+        {
+          "id": "sad",
+          "target": "sad"
+        },
+        {
+          "id": "hungry",
+          "target": "hungry"
+        },
+        {
+          "id": "thirsty",
+          "target": "thirsty"
+        },
+        {
+          "id": "cold",
+          "target": "cold"
+        },
+        {
+          "id": "hot",
+          "target": "hot"
+        },
+        {
+          "id": "phone",
+          "target": "phone"
+        },
+        {
+          "id": "bag",
+          "target": "bag"
+        },
+        {
+          "id": "book",
+          "target": "book"
+        },
+        {
+          "id": "pen",
+          "target": "pen"
+        },
+        {
+          "id": "key",
+          "target": "key"
+        },
+        {
+          "id": "money",
+          "target": "money"
+        },
+        {
+          "id": "one",
+          "target": "one"
+        },
+        {
+          "id": "two",
+          "target": "two"
+        },
+        {
+          "id": "three",
+          "target": "three"
+        },
+        {
+          "id": "four",
+          "target": "four"
+        },
+        {
+          "id": "five",
+          "target": "five"
+        },
+        {
+          "id": "six",
+          "target": "six"
+        },
+        {
+          "id": "seven",
+          "target": "seven"
+        },
+        {
+          "id": "eight",
+          "target": "eight"
+        },
+        {
+          "id": "nine",
+          "target": "nine"
+        },
+        {
+          "id": "ten",
+          "target": "ten"
+        },
+        {
+          "id": "bread",
+          "target": "bread"
+        },
+        {
+          "id": "milk",
+          "target": "milk"
+        },
+        {
+          "id": "coffee",
+          "target": "coffee"
+        },
+        {
+          "id": "fruit",
+          "target": "fruit"
+        },
+        {
+          "id": "food",
+          "target": "food"
+        },
+        {
+          "id": "juice",
+          "target": "juice"
+        },
+        {
+          "id": "left",
+          "target": "left"
+        },
+        {
+          "id": "right",
+          "target": "right"
+        },
+        {
+          "id": "near",
+          "target": "near"
+        },
+        {
+          "id": "far",
+          "target": "far"
+        },
+        {
+          "id": "street",
+          "target": "street"
+        },
+        {
+          "id": "hotel",
+          "target": "hotel"
+        },
+        {
+          "id": "doctor",
+          "target": "doctor"
+        },
+        {
+          "id": "police",
+          "target": "police"
+        },
+        {
+          "id": "hospital",
+          "target": "hospital"
+        },
+        {
+          "id": "pharmacy",
+          "target": "pharmacy"
+        },
+        {
+          "id": "emergency",
+          "target": "emergency"
+        },
+        {
+          "id": "call",
+          "target": "call"
+        }
+      ]
+    },
+    "es": {
+      "coreSurfaceForms": 57,
+      "additionalTargetForms": 63,
+      "combinedSurfaceForms": 120,
+      "priority100CoreOccurrences": 28,
+      "priority100CombinedOccurrences": 29,
+      "priority100StillAbsent": [
+        "de",
+        "que",
+        "a",
+        "en",
+        "una",
+        "los",
+        "se",
+        "con",
+        "para",
+        "mi",
+        "pero",
+        "si",
+        "su",
+        "las",
+        "yo",
+        "del",
+        "como",
+        "tu",
+        "al",
+        "le",
+        "todo",
+        "ya",
+        "ahora",
+        "muy",
+        "ha",
+        "esta",
+        "así",
+        "vamos",
+        "algo",
+        "hay",
+        "bueno",
+        "él",
+        "cuando",
+        "sé",
+        "nos",
+        "nada",
+        "este",
+        "o",
+        "he",
+        "ser",
+        "tiene",
+        "puedo",
+        "ella",
+        "hacer",
+        "fue",
+        "vez",
+        "era",
+        "soy",
+        "sólo",
+        "todos",
+        "porque",
+        "son",
+        "creo",
+        "voy",
+        "sabes",
+        "estaba",
+        "puede",
+        "eres",
+        "ese",
+        "usted",
+        "entonces",
+        "solo",
+        "verdad",
+        "casa",
+        "tan",
+        "quién",
+        "sus",
+        "tiempo",
+        "esa",
+        "nunca",
+        "va"
+      ],
+      "supplementalTargets": [
+        {
+          "id": "afternoon",
+          "target": "tarde"
+        },
+        {
+          "id": "night",
+          "target": "noche"
+        },
+        {
+          "id": "day",
+          "target": "día"
+        },
+        {
+          "id": "friend",
+          "target": "amigo"
+        },
+        {
+          "id": "today",
+          "target": "hoy"
+        },
+        {
+          "id": "tomorrow",
+          "target": "mañana"
+        },
+        {
+          "id": "favour",
+          "target": "favor"
+        },
+        {
+          "id": "moment",
+          "target": "momento"
+        },
+        {
+          "id": "wait",
+          "target": "esperar"
+        },
+        {
+          "id": "enter",
+          "target": "entrar"
+        },
+        {
+          "id": "pass",
+          "target": "pasar"
+        },
+        {
+          "id": "permission",
+          "target": "permiso"
+        },
+        {
+          "id": "country",
+          "target": "país"
+        },
+        {
+          "id": "city",
+          "target": "ciudad"
+        },
+        {
+          "id": "language",
+          "target": "idioma"
+        },
+        {
+          "id": "person",
+          "target": "persona"
+        },
+        {
+          "id": "age",
+          "target": "edad"
+        },
+        {
+          "id": "surname",
+          "target": "apellido"
+        },
+        {
+          "id": "word",
+          "target": "palabra"
+        },
+        {
+          "id": "sentence",
+          "target": "frase"
+        },
+        {
+          "id": "question",
+          "target": "pregunta"
+        },
+        {
+          "id": "answer",
+          "target": "respuesta"
+        },
+        {
+          "id": "speak",
+          "target": "hablar"
+        },
+        {
+          "id": "listen",
+          "target": "escuchar"
+        },
+        {
+          "id": "happy",
+          "target": "feliz"
+        },
+        {
+          "id": "sad",
+          "target": "triste"
+        },
+        {
+          "id": "hungry",
+          "target": "hambre"
+        },
+        {
+          "id": "thirsty",
+          "target": "sed"
+        },
+        {
+          "id": "cold",
+          "target": "frío"
+        },
+        {
+          "id": "hot",
+          "target": "calor"
+        },
+        {
+          "id": "phone",
+          "target": "teléfono"
+        },
+        {
+          "id": "bag",
+          "target": "bolsa"
+        },
+        {
+          "id": "book",
+          "target": "libro"
+        },
+        {
+          "id": "pen",
+          "target": "bolígrafo"
+        },
+        {
+          "id": "key",
+          "target": "llave"
+        },
+        {
+          "id": "money",
+          "target": "dinero"
+        },
+        {
+          "id": "one",
+          "target": "uno"
+        },
+        {
+          "id": "two",
+          "target": "dos"
+        },
+        {
+          "id": "three",
+          "target": "tres"
+        },
+        {
+          "id": "four",
+          "target": "cuatro"
+        },
+        {
+          "id": "five",
+          "target": "cinco"
+        },
+        {
+          "id": "six",
+          "target": "seis"
+        },
+        {
+          "id": "seven",
+          "target": "siete"
+        },
+        {
+          "id": "eight",
+          "target": "ocho"
+        },
+        {
+          "id": "nine",
+          "target": "nueve"
+        },
+        {
+          "id": "ten",
+          "target": "diez"
+        },
+        {
+          "id": "bread",
+          "target": "pan"
+        },
+        {
+          "id": "milk",
+          "target": "leche"
+        },
+        {
+          "id": "coffee",
+          "target": "café"
+        },
+        {
+          "id": "fruit",
+          "target": "fruta"
+        },
+        {
+          "id": "food",
+          "target": "comida"
+        },
+        {
+          "id": "juice",
+          "target": "zumo"
+        },
+        {
+          "id": "left",
+          "target": "izquierda"
+        },
+        {
+          "id": "right",
+          "target": "derecha"
+        },
+        {
+          "id": "near",
+          "target": "cerca"
+        },
+        {
+          "id": "far",
+          "target": "lejos"
+        },
+        {
+          "id": "street",
+          "target": "calle"
+        },
+        {
+          "id": "hotel",
+          "target": "hotel"
+        },
+        {
+          "id": "doctor",
+          "target": "médico"
+        },
+        {
+          "id": "police",
+          "target": "policía"
+        },
+        {
+          "id": "hospital",
+          "target": "hospital"
+        },
+        {
+          "id": "pharmacy",
+          "target": "farmacia"
+        },
+        {
+          "id": "emergency",
+          "target": "emergencia"
+        },
+        {
+          "id": "call",
+          "target": "llamar"
+        }
+      ]
+    }
+  }
+}
