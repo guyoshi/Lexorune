@@ -1,3 +1,4 @@
+import {isLexicalItemId} from "./island-lexical.ts";
 // Side paths never participate in the mandatory route or CEFR evidence.
 export type ExtraLocale="en-GB"|"en-US"|"es-ES"|"es-MX";
 type Pair=readonly [string,string];
@@ -67,7 +68,7 @@ export function markExtraRevealed(a:{id:string;target_locale:string},id:string){
 export const extraLocales=["en-GB","en-US","es-ES","es-MX"] as const;
 export function extraItemId(stage:ExtraStage,locale:string,index:number){return "extra-"+locale.toLowerCase()+"-"+(stage.id==="island.postcard.01"?"03":stage.id==="island.postcard.02"?"04":stage.id.split(".").at(-1))+"-"+(index+1);}
 export function extraCatalogue(locale:string){return extraStages.flatMap(stage=>extraItems(stage,locale).map((entry,index)=>({id:extraItemId(stage,locale,index),stageId:stage.id,entry})));}
-export function isExtraItemId(id:string){return /^extra-(en-gb|en-us|es-es|es-mx)-0[1-4]-[1-3]$/.test(id);}
+export function isExtraItemId(id:string){return /^extra-(en-gb|en-us|es-es|es-mx)-0[1-4]-[1-3]$/.test(id)||isLexicalItemId(id);}
 export function completedExtraStages(known:readonly string[],locale:string){const ids=new Set(known);return extraStages.filter(stage=>{const items=extraItems(stage,locale);return items.length>0&&items.every((_,i)=>ids.has(extraItemId(stage,locale,i)));}).map(stage=>stage.id);}
 export function extraReviewReadyAt(events:readonly {item_id:string;modality:string;result:string;created_at:string}[],now:Date){const first=new Map<string,number>();for(const e of events){const at=Date.parse(e.created_at);if(isExtraItemId(e.item_id)&&e.modality==="recognition"&&e.result==="correct"&&Number.isFinite(at)&&at<=now.getTime())first.set(e.item_id,Math.min(first.get(e.item_id)??Infinity,at));}return new Map([...first].map(([id,at])=>[id,at+86400000]));}
 export function firstExtraRecallPending(id:string,events:readonly {item_id:string;modality:string;result:string;created_at:string}[],readyAt:number,now:Date){return isExtraItemId(id)&&Number.isFinite(readyAt)&&readyAt<=now.getTime()&&!events.some(e=>e.item_id===id&&Date.parse(e.created_at)>=readyAt&&Date.parse(e.created_at)<=now.getTime());}
