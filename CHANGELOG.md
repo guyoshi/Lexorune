@@ -392,3 +392,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — 0.1.1: restauração de mix de áudio e feedback tátil; ponte pedagógica local por idioma/nível e opção de contexto nos prompts manuais; banco de 100 formas prioritárias EN/ES, reconhecimento contextual e recuperação escrita, revisão; testes CI aprovados. Sem nova dependência ou migração; fala fonética automática continua não implementada. [Contrato e evidências](docs/technical/PERSONALISATION_WITHOUT_AI.md).
+
+
+08/12/2026 — Criador aprovou personalização independente da IA. Pack padrão e IA usam o mesmo validador e templates de cenário revisados, com variedade estável e ação Continuar sem IA; gabaritos/gates preservados. Novas falas IA são seleções por template_id, resolvidas localmente com contexto autorizado, fallback autoral e histórico preservado; não geração arbitrária. Pronunciada investigado, apenas proposta de piloto local, sem integração ou custo. Versão 0.1.1 mantida. [Contrato](docs/technical/PERSONALISATION_WITHOUT_AI.md).
