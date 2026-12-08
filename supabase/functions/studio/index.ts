@@ -15,12 +15,12 @@ Deno.serve(async req=>{
   const token=req.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];if(!token)return reply({error:"auth"},401);
   let secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??"";
   const raw=Deno.env.get("SUPABASE_SECRET_KEYS");if(raw){const keys=JSON.parse(raw);if(typeof keys.default==="string")secret=keys.default;}
-  const uid=Deno.env.get("LEXORUNE_AUDIO_ADMIN_ID");
+  const uid="8952017f-b1a7-4bd0-91f2-c6bd83e7299c"; // confirmed creator Auth UUID; Studio only
   if(!secret||!uid)return reply({error:"unavailable"},503);
   const admin=createClient(Deno.env.get("SUPABASE_URL")!,secret,{auth:{persistSession:false,autoRefreshToken:false}});
   const user=await admin.auth.getUser(token);
   if(user.error||!user.data.user)return reply({error:"auth"},401);
-  if(user.data.user.id!==uid)return reply({admin:false},403);
+  if(user.data.user.id!==uid||!user.data.user.email_confirmed_at)return reply({admin:false},403);
   const bodyText=await req.text();if(bodyText.length>4096)return reply({error:"size"},400);
   const b=JSON.parse(bodyText);
   if(b.action==="access")return reply({admin:true});

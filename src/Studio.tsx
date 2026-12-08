@@ -4,6 +4,7 @@ import {supabase} from "./lib/supabase";
 import {appVersion} from "./brand";
 import {RuneIcon} from "./RuneIcon";
 import {AudioAdmin} from "./AudioAdmin";
+import {StudioAiLab} from "./StudioAiLab";
 import {EarlyIslandLab} from "./EarlyIslandLab";
 import {PronunciationPractice} from "./PronunciationPractice";
 import {localPronunciationSupported} from "./lib/local-pronunciation";
@@ -16,12 +17,13 @@ import {AnnouncementCard} from "./ReleaseNotice";
 import {announcementTemplate,parseAnnouncement} from "./lib/release-announcements";
 import {buildId,devices,variants,statuses,studioTests,validationFor,countPassed} from "./lib/studio";
 import type {Device,Variant,TestStatus,Snapshot,Validation} from "./lib/studio";
-type Section="overview"|"validation"|"voice"|"lessons"|"review"|"curriculum"|"media"|"releases";
+type Section="overview"|"validation"|"voice"|"lessons"|"review"|"curriculum"|"media"|"releases"|"ai";
 const modules:readonly {id:Section;icon:string;pt:string;en:string}[]=[
  {id:"overview",icon:"home",pt:"Visão geral",en:"Overview"},
  {id:"validation",icon:"check",pt:"Validação",en:"Validation"},
  {id:"voice",icon:"mic",pt:"Voz",en:"Voice"},
  {id:"lessons",icon:"book",pt:"Aulas",en:"Lessons"},
+ {id:"ai",icon:"plug",pt:"IA e personalização",en:"AI and personalisation"},
  {id:"review",icon:"brain",pt:"Revisão",en:"Review"},
  {id:"curriculum",icon:"map",pt:"Currículo",en:"Curriculum"},
  {id:"media",icon:"sound",pt:"Áudio e mídia",en:"Audio and media"},
@@ -32,17 +34,18 @@ export function StudioEntry({onOpen,menu=false}:{onOpen:()=>void;menu?:boolean})
  useEffect(()=>{let alive=true;if(supabase)void supabase.functions.invoke("studio",{body:{action:"access"}}).then(r=>{if(alive&&!r.error&&r.data?.admin===true)setAllowed(true);}).catch(()=>{});return()=>{alive=false;};},[]);
  return allowed?<button type="button" role={menu?"menuitem":undefined} className="secondary settings-item" onClick={onOpen}><RuneIcon name="shield"/>Lexorune Studio</button>:null;
 }
-export function Studio({onExit}:{onExit:()=>void}){
+export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<void>}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [section,setSection]=useState<Section>("overview"),[snapshot,setSnapshot]=useState<Snapshot|null>(null),[error,setError]=useState(false),[reload,setReload]=useState(0);
  useEffect(()=>{let alive=true;setError(false);setSnapshot(null);if(!supabase){setError(true);return;}void supabase.functions.invoke("studio",{body:{action:"snapshot"}}).then(r=>{if(!alive)return;if(r.error||r.data?.admin!==true||!r.data.metrics||!Array.isArray(r.data.validations)){setError(true);return;}setSnapshot(r.data as Snapshot);}).catch(()=>{if(alive)setError(true);});return()=>{alive=false;};},[reload]);
  const update=(v:Validation)=>setSnapshot(s=>s?{...s,validations:[v,...s.validations.filter(x=>!(x.build_id===v.build_id&&x.test_key===v.test_key&&x.device===v.device&&x.variant===v.variant))]}:s);
- return <section className="studio"><header className="studio-header"><div><h2 id="heading">Lexorune Studio</h2><small>v{appVersion} · {buildId.slice(0,12)}</small></div><button className="secondary icon-action" onClick={onExit}><RuneIcon name="exit"/>{l("Jogo","Game")}</button></header>
+ return <section className="studio"><header className="studio-header"><div><h2 id="heading">Lexorune Studio</h2><small>v{appVersion} · {buildId.slice(0,12)}</small></div><div className="studio-header-actions"><button className="secondary icon-action" onClick={onExit}><RuneIcon name="map"/>{l("Jogo","Game")}</button>{onLogout&&<button className="secondary icon-action" onClick={()=>void onLogout()}><RuneIcon name="exit"/>{l("Sair","Sign out")}</button>}</div></header>
  {!snapshot?<div role="status" className="notice">{error?<>{l("Acesso não autorizado ou painel indisponível.","Access denied or Studio unavailable.")}<button className="secondary" onClick={()=>setReload(n=>n+1)}>{l("Tentar novamente","Retry")}</button></>:l("Verificando acesso e dados…","Checking access and data…")}</div>:<div className="studio-layout"><nav className="studio-nav" aria-label="Studio">{modules.map(m=><button type="button" key={m.id} className={"secondary studio-tab "+(section===m.id?"selected":"")} aria-current={section===m.id?"page":undefined} onClick={()=>setSection(m.id)}><RuneIcon name={m.icon}/>{l(m.pt,m.en)}</button>)}</nav><div className="studio-content">
  {section==="overview"&&<Overview snapshot={snapshot} onRefresh={()=>setReload(n=>n+1)} onValidate={()=>setSection("validation")}/>}
  {section==="validation"&&<ValidationPanel rows={snapshot.validations} onSave={update}/>}
  {section==="voice"&&<VoiceLab/>}
  {section==="lessons"&&<EarlyIslandLab embedded/>}
+ {section==="ai"&&<StudioAiLab/>}
  {section==="review"&&<ReviewLab/>}
  {section==="curriculum"&&<Curriculum/>}
  {section==="media"&&<AudioAdmin onExit={()=>setSection("overview")}/>}
