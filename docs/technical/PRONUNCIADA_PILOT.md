@@ -70,3 +70,17 @@ Comparação baseline .30/.35: diferenças gerais -.004, -.153, -.070, -.401; co
 | Good morning | .000 | .000 (omitida) | .000 (omitida) | 2.84 |
 
 Nesta série, motor separou palavra bastante alterada (Thank .019), omissão de you e frase não relacionada; não distinguiu substituição TH/T (.969 vs .959). Não generalizar desempenho para outras frases, falantes ou fonemas. Tempos aquecidos média 3.17 s, cinco resultados consecutivos; acumula evidência de funcionamento físico mas não valida estabilidade prolongada. Próximos testes: How are you? (omissão, ordem, redução natural) e contraste mínimo de fonemas em referências disponíveis; avaliar diagnóstico fonêmico da API antes de mudar feedback. Não tratar diferença de sotaque como erro automático, nem usar probabilidades como nota. Manter produção .30/.35 até calibração mais ampla. Apenas documentação; sem alteração de runtime, versão ou parâmetros.
+
+
+08/12/2026 — Quarta série física, How are you?, seis capturas 1000263760–3765 na ordem confirmada pelo criador, rigor .70/limiar .65 presumidos pelo contexto, sliders não visíveis; sem áudio para auditoria independente. 
+
+| Tentativa relatada | Geral | How | are | you | Tempo s |
+|---|---:|---:|---:|---:|---:|
+| Natural, reduzida/ligada | .649 | .793 | .726 | .430 (abaixo) | 8.60 |
+| Bem articulada | .896 | .944 | .959 | .974 | 3.18 |
+| Sotaque brasileiro carregado imitado | .971 | .993 | .961 | .985 | 3.31 |
+| How you (are omitida) | .854 | .971 | .644 (abaixo, não marcada omitida) | .948 | 7.25 |
+| You are how (ordem invertida) | .306 | .072 (abaixo) | .829 | .016 (abaixo) | 3.49 |
+| Hello | .372 | .527 (abaixo) | .528 (abaixo) | .062 (omitida) | 7.66 |
+
+Evidências deste falante: naturalidade/redução pode receber sugestão indevida (you .430), sotaque imitado recebeu maior valor; não concluir que sotaque é erro ou que fala natural foi validada sem áudio humano. Omissão de are não recebeu flag explícita apesar de .644 abaixo do limiar; ordem invertida produziu valores baixos nas extremidades, não prova detector de ordem independente; Hello recebeu .372, diferente do controle Thank you/Good morning zero. Limiares únicos não resolvem. 19 gravações nas quatro séries principais (4+4+5+6), mais tentativa exploratória anterior. Sem erro de disponibilidade relatado nestas séries, mas não ensaio contínuo; tempos 3.18–8.60s nesta série. Não promover .70/.65 a produção. Prioridade: laboratório de reavaliação da mesma gravação com rigor variável, evidência de fonemas e alinhamento se upstream permitir, investigar variantes reduzidas de fala natural e separar conteúdo de qualidade fonética; calibrar com diversos falantes EN/ES, não acumular apenas testes manuais de um falante. Nenhuma alteração de código, parâmetros, versão ou dados de aluno nesta entrega.
