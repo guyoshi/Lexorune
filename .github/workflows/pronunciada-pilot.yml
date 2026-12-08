@@ -43,7 +43,7 @@ jobs:
               await context.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin!=='http://127.0.0.1:8765'){outbound.push(url.origin);return route.abort();}assert.equal(route.request().method(),'GET');return route.continue();});
               await page.goto('http://127.0.0.1:8765/offline.html');
               const result=await page.evaluate(async lang=>{
-                const response=await fetch('/pronunciada/v1/samples/'+lang+'.wav');
+                const response=await fetch('/pronunciada/v2/samples/'+lang+'.wav');
                 if(!response.ok)throw Error('sample unavailable');
                 const ctx=new AudioContext(),audio=await ctx.decodeAudioData(await response.arrayBuffer());await ctx.close();
                 const off=new OfflineAudioContext(1,Math.ceil(audio.duration*16000),16000),source=off.createBufferSource();source.buffer=audio;source.connect(off.destination);source.start();const pcm=(await off.startRendering()).getChannelData(0).slice();
