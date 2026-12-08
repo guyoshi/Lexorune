@@ -250,3 +250,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Criador solicitou proposta antes de construir painel administrador. [Studio e backlog](technical/STUDIO_PROPOSAL.md) registra arquitetura, módulos, testes alpha, recuperação segura, modo sandbox e pendências. Novo pedido futuro: popup de novidades somente em releases significativas selecionadas; manter main e patches silenciosos, sem updater adicional obrigatório. Nivelamento sem lacunas continua proposta, não implementado. Nenhuma senha, role, código, schema, versão ou configuração alterada. Aguardar aprovação do criador para começar o Studio.
+
+
+08/12/2026 — Studio primeira entrega em main, versão 0.1.1. Leia technical/STUDIO_IMPLEMENTATION.md e STUDIO_PROPOSAL.md (refinamento aprovado); confirmar login admin, execução SQL transacional, browser fixture, aparelhos físicos e QA por build. Nivelamento futuro: ler pedagogy/PLACEMENT_WITHOUT_GAPS.md antes de propor, não programar sem nova aprovação. Anúncios: IA preenche catálogo e preview, nenhuma mensagem ativa; manter patches main silenciosos.

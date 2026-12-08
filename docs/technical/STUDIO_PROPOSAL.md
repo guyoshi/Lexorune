@@ -36,3 +36,5 @@ D — editor controlado, configuração de produção com confirmação/auditori
 - Futuro: lembretes push, integrações IA/Drive/GitHub automáticas conforme autorização, curso EN/ES até B2 antes de expansão de idiomas, apps nativos, analytics/privacidade e laboratório final. Ver roadmap, evitar transformar escopo futuro em gate da alpha.
 
 Fontes: AudioAdmin.tsx, MediaAdmin.tsx, App.tsx, supabase/functions/course-audio/index.ts, docs/releases/VERSION_POLICY.md, COMMERCIAL_READINESS.md, docs/pedagogy/PLACEMENT_WITHOUT_GAPS.md, REVIEW_ENGINE.md, LEVEL_READINESS.md, docs/technical/PRONUNCIADA_PILOT.md, MOBILE_READINESS.md, 05_ROADMAP.md, 06_HANDOFF.md. Proposta, não implementação.
+
+08/12/2026 — Proposta aprovada com refinamento: priorizar o que exige observação/teste humano e dados reais; IA produz código e anúncios, Studio é preview e diagnóstico. Primeira etapa construída, não confundir proposta original com estado atual. Ver STUDIO_IMPLEMENTATION.md.

@@ -249,3 +249,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Pronunciada v2 publicado (smoke 48136981044 aprovado, 52.323.977 bytes verificados, 59 EN/57 ES). Ajuste posterior: avaliação automática após gravação elegível, Cache Storage limitado ao pacote público; cache pode ser removido pelo navegador. Testes e publicação deste ajuste separados. [Relatório](technical/PRONUNCIADA_PILOT.md).
+
+
+08/12/2026 — Studio 0.1.1: função studio ACTIVE verify_jwt, duas migrações aplicadas, permissões estruturais confirmadas; painel publicado (marcadores/401), 230 testes e WASM real com parâmetros aprovados. Fixture visual e RLS transacional ainda a confirmar; login administrador e aparelho físico não testados. Anúncios desativados até release aprovada. Relatório technical/STUDIO_IMPLEMENTATION.md.

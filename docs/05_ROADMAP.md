@@ -128,3 +128,6 @@ Incremento em branch: revisão FSRS por expressão descoberta, modalidade escrit
 
 
 08/12/2026 — Criador solicitou proposta antes de construir painel administrador. [Studio e backlog](technical/STUDIO_PROPOSAL.md) registra arquitetura, módulos, testes alpha, recuperação segura, modo sandbox e pendências. Novo pedido futuro: popup de novidades somente em releases significativas selecionadas; manter main e patches silenciosos, sem updater adicional obrigatório. Nivelamento sem lacunas continua proposta, não implementado. Nenhuma senha, role, código, schema, versão ou configuração alterada. Aguardar aprovação do criador para começar o Studio.
+
+
+08/12/2026 — Studio fase inicial implementada com foco no alpha. Próxima validação: conta real, UI mobile/desktop, gravações e revisão; nível 0.2.0 somente após gates. Backlog: métrica de retenção/abandono com evidência, teste de segurança, qualidade pedagógica; nivelamento sem lacunas ainda planejamento. Anúncios de release significativa já têm contrato/preview, sem anúncio ativo. Ver technical/STUDIO_IMPLEMENTATION.md.

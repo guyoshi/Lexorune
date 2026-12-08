@@ -239,3 +239,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — PED-004: avaliação local automática por padrão nas repetições elegíveis; cache PWA versionado compartilhado entre idiomas, com fallback. Sem opt-in extra ou exigência de gravação; validação física/calibração continuam pendentes. [Relatório](technical/PRONUNCIADA_PILOT.md).
+
+
+08/12/2026 — Studio primeira etapa implementada: agregados reais, QA por build/aparelho/locale, simulações locais de aula/revisão, laboratório de voz com parâmetros locais, reuso de áudio/mídia, currículo e anúncios versionados. Ver relatório technical/STUDIO_IMPLEMENTATION.md para evidências e limites; não considerar validação humana ou 0.2.0 concluída.

@@ -401,3 +401,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — 0.1.1: Pronunciada inicia automaticamente após gravação elegível e reutiliza pacote estático versionado em cache PWA, compartilhando modelo entre idiomas; recuperação de cache e fallback preservados. [Relatório](docs/technical/PRONUNCIADA_PILOT.md).
+
+
+08/12/2026 — 0.1.1: Studio privado inicial, métricas agregadas reais, evidência manual por build/aparelho/variante, diagnóstico, laboratórios de voz/aulas/FSRS, catálogo e preview de anúncios oficiais. Migrações e função protegida implantadas; 230 testes e WASM real aprovados; limitações no relatório docs/technical/STUDIO_IMPLEMENTATION.md. Sem versão nova ou anúncio ativo.

@@ -71,3 +71,6 @@ Regra vinculante: antes de ampliar conteúdos, consultar docs/pedagogy/FREQUENCY
 
 
 08/12/2026 — Decisão superveniente do criador: Pronunciada padrão para todo aluno, automático após gravação de repetição com referência fixa, cache reutilizável do pacote por dispositivo/versão e modelo comum entre idiomas. Sem cobrança, sem segunda ativação, sem obrigar microfone, sem nota/gate, sem cache de áudio ou dados pessoais. [Relatório](docs/technical/PRONUNCIADA_PILOT.md).
+
+
+08/12/2026 — Studio autorizado: foco em métricas reais agregadas, QA persistente, diagnóstico e laboratórios isolados; não duplicar edição da IA. Reutilizar componentes/contratos, jamais avançar gates, armazenar áudio ou abrir dados privados. Autorização UUID server-side, build independente da versão. Anúncios significativos via src/release-announcements.json e preview padronizado, versão aprovada somente, mostrar no home, uma vez por conta/versão; patches main silenciosos. Consultar docs/technical/STUDIO_IMPLEMENTATION.md. Não promover 0.1.1 sem aprovação.
