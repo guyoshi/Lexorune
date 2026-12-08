@@ -1,0 +1,127 @@
+name: Studio browser checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/studio-browser.yml'
+      - 'src/Studio.tsx'
+      - 'src/ReleaseNotice.tsx'
+      - 'src/lib/studio.ts'
+      - 'src/lib/release-announcements.ts'
+      - 'tests/studio-preview.*'
+      - 'src/styles.css'
+permissions:
+  contents: read
+jobs:
+  synthetic-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          npm install --no-save --package-lock=false playwright@1.55.0
+      - name: Test real Studio components with synthetic network fixtures
+        run: |
+          VITE_SUPABASE_URL=https://studio-fixture.supabase.co VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_studio_fixture npm run dev -- --host 127.0.0.1 > /tmp/lexorune-studio.log 2>&1 &
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium,devices} from 'playwright';
+          const origin='http://127.0.0.1:5173';
+          for(let i=0;i<30;i++){try{if((await fetch(origin+'/tests/studio-preview.html')).ok)break;}catch{}await new Promise(r=>setTimeout(r,500));}
+          const browser=await chromium.launch({channel:'chrome',headless:true});
+          const metrics={profiles:4,onboarded:3,active7:2,started7:8,completed7:5,review7:12,daily:Array.from({length:7},(_,i)=>({day:'2026-01-0'+(i+1),active:i%3,reviews:i}))};
+          try{
+            for(const [name,opts] of [['desktop',{viewport:{width:1366,height:768}}],['mobile',{...devices['Pixel 7']}]]) {
+              const c=await browser.newContext(opts);const p=await c.newPage(),errors=[];
+              p.on('pageerror',e=>errors.push(e.message));
+              await c.route('https://studio-fixture.supabase.co/**',async route=>{
+                const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
+                if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+                const b=route.request().postDataJSON();
+                if(b.action==='snapshot')return route.fulfill({status:200,headers,json:{admin:true,metrics,validations:[],asOf:'2026-01-07T12:00:00Z'}});
+                if(b.action==='save'){const {action,...v}=b;return route.fulfill({status:200,headers,json:{admin:true,validation:{...v,updated_at:'2026-01-07T12:01:00Z'}}});}
+                return route.fulfill({status:403,headers,json:{admin:false}});
+              });
+              await c.route('**/pronunciada/v2/targets/en.json',r=>r.fulfill({json:{'Good morning!':{words:[{}]}}}));
+              await p.goto(origin+'/tests/studio-preview.html');
+              await p.getByRole('heading',{name:'Saúde do produto'}).waitFor();
+              assert.ok(await p.getByRole('heading',{name:'Neste aparelho'}).isVisible());
+              await p.screenshot({path:'studio-'+name+'.png',fullPage:true});
+              const fit=async()=>{const d=await p.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.w+2,JSON.stringify(d));};
+              await fit();
+              await p.getByRole('button',{name:'Validação',exact:true}).click();
+              await p.getByLabel('Resultado manual').selectOption('passed');
+              await p.getByLabel('Observações (sem dados pessoais)').fill('Synthetic validation only');
+              await p.getByRole('button',{name:'Salvar resultado'}).click();
+              await p.getByText('1/16 aprovados neste build e filtro').waitFor();
+              await p.getByLabel('Variante',{exact:true}).selectOption('en-GB');
+              await p.getByText('0/16 aprovados neste build e filtro').waitFor();
+              await fit();
+              await p.getByRole('button',{name:'Voz',exact:true}).click();
+              await p.getByRole('heading',{name:'Laboratório de voz'}).waitFor();
+              await p.getByLabel('Modelo de referência').selectOption('Good morning!');
+              await p.getByRole('button',{name:'Restaurar parâmetros'}).click();
+              await fit();
+              await p.getByRole('button',{name:'Aulas',exact:true}).click();
+              await p.getByLabel('Modo',{exact:true}).selectOption('retention');
+              await fit();
+              await p.getByRole('button',{name:'Revisão',exact:true}).click();
+              await p.getByLabel('Dias simulados').selectOption('30');
+              await fit();
+              await p.getByRole('button',{name:'Novidades',exact:true}).click();
+              await p.getByRole('heading',{name:'Uma nova aventura te espera!'}).waitFor();
+              await p.getByLabel('JSON do anúncio').fill('bad json');
+              await p.getByRole('alert').waitFor();
+              await fit();
+              assert.deepEqual(errors,[]);
+              console.log(name,'synthetic component UI, validation scope and release preview passed');
+              await c.close();
+            }
+            const c=await browser.newContext(),p=await c.newPage();
+            await c.route('https://studio-fixture.supabase.co/**',route=>route.fulfill({status:403,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'POST,OPTIONS'},json:{admin:false}}));
+            await p.goto(origin+'/tests/studio-preview.html');
+            await p.getByText('Acesso não autorizado ou painel indisponível.').waitFor();
+            assert.equal(await p.getByRole('heading',{name:'Saúde do produto'}).count(),0);
+            await c.close();
+            console.log('Denied fixture does not render private dashboard; actual authorization is server-side.');
+          }finally{await browser.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-synthetic-screenshots
+          path: studio-*.png
+          retention-days: 7
+  public-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check published UI bundle and unauthenticated Studio denial
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const origin='https://lexorune.pages.dev';
+          let found=false;
+          for(let i=0;i<16;i++){
+            try{
+              const html=await (await fetch(origin+'/?studio-smoke='+i,{cache:'no-store',signal:AbortSignal.timeout(15000)})).text();
+              const scripts=[...html.matchAll(/<script[^>]+src=["']([^"']+\.js)["']/g)].map(x=>x[1]);
+              const js=(await Promise.all(scripts.map(x=>fetch(new URL(x,origin),{signal:AbortSignal.timeout(15000)}).then(r=>r.text())))).join('');
+              found=js.includes('Lexorune Studio')&&js.includes('release_notice_seen')&&js.includes('Diagnóstico técnico local');
+              if(found)break;
+            }catch{}
+            await new Promise(r=>setTimeout(r,10000));
+          }
+          assert.ok(found,'Studio markers absent from live bundle');
+          const deny=await fetch('https://lhggfbxrwkgjeqpzdbzp.supabase.co/functions/v1/studio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'snapshot'}),signal:AbortSignal.timeout(15000)});
+          assert.ok([401,403].includes(deny.status),'unexpected unauthenticated status '+deny.status);
+          console.log('Studio bundle markers published, unauthenticated endpoint rejected',deny.status);
+          JS

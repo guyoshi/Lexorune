@@ -1,0 +1,62 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {announcementTemplate,parseAnnouncement,announcementForVersion} from "../src/lib/release-announcements.ts";
+import {studioTests,validationFor,countPassed,devices,variants,statuses} from "../src/lib/studio.ts";
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+test("announcements match exactly the approved release and do not activate on ordinary patch builds",()=>{
+ const a=announcementTemplate("0.2.0");
+ assert.deepEqual(parseAnnouncement(a),a);
+ assert.equal(announcementForVersion([a],"0.1.1"),null);
+ assert.deepEqual(announcementForVersion([a],"0.2.0"),a);
+ assert.equal(announcementForVersion([{...a,enabled:false}],"0.2.0"),null);
+ assert.equal(announcementForVersion([a,a],"0.2.0"),null);
+ for(const invalid of [{...a,version:"latest"},{...a,image:"https://example.com/a.png"},{...a,image:"/worlds/../x.png"},{...a,en:{...a.en,body:""}},{...a,pt:{...a.pt,highlights:Array(6).fill("a")}}])assert.equal(parseAnnouncement(invalid),null);
+ const catalogue=JSON.parse(read("src/release-announcements.json")).releases;
+ assert.ok(catalogue.every(x=>parseAnnouncement(x)));
+ assert.equal(new Set(catalogue.map(x=>x.version)).size,catalogue.length);
+});
+test("manual validation evidence is scoped to a build, device, variant and test",()=>{
+ assert.equal(new Set(studioTests.map(x=>x.id)).size,16);
+ const v={build_id:"aaa",test_key:"audio",device:"desktop",variant:"en-GB",status:"passed",note:"",updated_at:"2026-01-01"};
+ assert.equal(countPassed([v],"aaa","desktop","en-GB"),1);
+ assert.equal(countPassed([v],"bbb","desktop","en-GB"),0);
+ assert.equal(countPassed([v],"aaa","android-pwa","en-GB"),0);
+ assert.equal(countPassed([v],"aaa","desktop","en-US"),0);
+ assert.equal(validationFor([v],"aaa","voice","desktop","en-GB"),undefined);
+ assert.ok(devices.includes("ios-pwa")&&variants.includes("es-MX")&&statuses.includes("blocked"));
+});
+test("admin access is enforced by server UUID, not email or local client state",()=>{
+ const f=read("supabase/functions/studio/index.ts"),u=read("src/Studio.tsx"),m=read("supabase/migrations/20261208211332_studio_validation_and_aggregate_metrics.sql");
+ assert.ok(f.indexOf("admin.auth.getUser(token)")<f.indexOf('b.action==="snapshot"'));
+ assert.ok(f.indexOf("user.data.user.id!==uid")<f.indexOf('b.action==="save"'));
+ assert.match(f,/\.eq\("admin_id",uid\)/);
+ assert.match(f,/admin_id:uid/);
+ assert.match(m,/enable row level security/i);
+ assert.match(m,/revoke all on function public.studio_metrics\(uuid\) from public,anon,authenticated/i);
+ assert.match(m,/security invoker/i);
+ assert.match(u,/r.data\?\.admin===true/);
+ assert.doesNotMatch(u,/SUPABASE_SERVICE_ROLE_KEY|LEXORUNE_AUDIO_ADMIN_ID|hotmail\.com/);
+});
+test("announcements are account-scoped and only shown at a safe home screen",()=>{
+ const c=read("src/ReleaseNotice.tsx"),p=read("src/LearnerApp.tsx"),m=read("supabase/migrations/20261208211505_release_notice_seen_per_account.sql");
+ assert.match(c,/announcementForVersion\(catalogue.releases,appVersion\)/);
+ assert.match(c,/release-seen:"\+userId\+":"\+active.version/);
+ assert.match(c,/\.eq\("user_id",userId\)\.eq\("version",active.version\)/);
+ assert.match(p,/view==='home'&&profile\?\.onboarding_complete&&active&&!loading&&!error&&!goalOpen&&<ReleaseNotice/);
+ assert.match(m,/primary key\(user_id,version\)/i);
+ assert.match(m,/using \(\(select auth.uid\(\)\)=user_id\)/i);
+ assert.match(m,/with check \(\(select auth.uid\(\)\)=user_id\)/i);
+});
+test("labs share real engines but do not write learning evidence",()=>{
+ const s=read("src/Studio.tsx"),l=read("src/EarlyIslandLab.tsx"),p=read("src/PronunciationPractice.tsx"),w=read("public/pronunciada-worker.js");
+ assert.match(s,/lessonMemory\(events,now\)/);
+ assert.match(s,/planLessonReview\(known,events,now,minutes\)/);
+ assert.match(s,/lab=\{\{strictness,threshold\}\}/);
+ assert.match(l,/studyActivities\(phase,mode\)/);
+ assert.match(l,/gradeActivity\(a,locale,answer\)/);
+ assert.doesNotMatch(l,/supabase|approve_phase/);
+ assert.match(p,/lab\?\.strictness/);
+ assert.match(w,/scorer.score\(samples,16000,target,labStrictness\):scorer.score\(samples,16000,target,0.3\)/);
+ assert.doesNotMatch(s,/\.from\("island_study_runs"|\.from\("lesson_review_attempts"|\.rpc\("approve/);
+});
