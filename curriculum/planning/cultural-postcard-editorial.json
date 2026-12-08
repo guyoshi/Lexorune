@@ -1,6 +1,6 @@
 {
   "version": "2026-12-08.1",
-  "status": "planning-only",
+  "status": "island-pilot-other-worlds-planning",
   "sourcePolicy": "source candidates not item-by-item verified; verify before release",
   "units": [
     {
@@ -12,7 +12,7 @@
       "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
       "optional": true,
       "price": 0,
-      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "status": "pilot-implemented-awaiting-browser-validation",
       "en": {
         "title": "Chá e hospitalidade britânica",
         "targets": [
@@ -57,8 +57,8 @@
         "teach-targets-before-assessment",
         "fact-and-license-reviewed"
       ],
-      "audio": "listen-to-each-target-and-context",
-      "media": "pending-licensed-source",
+      "audio": "target audio with device fallback; optional speech",
+      "media": "original-local-svg-no-external-photo",
       "sensitive": false
     },
     {
@@ -70,7 +70,7 @@
       "unlock": "persistent-scenery-activate-after-anchor-on-next-map-entry",
       "optional": true,
       "price": 0,
-      "status": "editorial-proposal-awaiting-factual-media-language-validation",
+      "status": "pilot-implemented-awaiting-browser-validation",
       "en": {
         "title": "Faróis das costas britânicas",
         "targets": [
@@ -115,8 +115,8 @@
         "teach-targets-before-assessment",
         "fact-and-license-reviewed"
       ],
-      "audio": "listen-to-each-target-and-context",
-      "media": "pending-licensed-source",
+      "audio": "target audio with device fallback; optional speech",
+      "media": "original-local-svg-no-external-photo",
       "sensitive": false
     },
     {
