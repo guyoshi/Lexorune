@@ -35,7 +35,7 @@ test("admin access is enforced by server UUID, not email or local client state",
  assert.match(m,/enable row level security/i);
  assert.match(m,/revoke all on function public.studio_metrics\(uuid\) from public,anon,authenticated/i);
  assert.match(m,/security invoker/i);
- assert.match(u,/r.data\?\.admin===true/);
+ assert.match(read("src/lib/studio-access.ts"),/r.data\?\.admin===true/);
  assert.doesNotMatch(u,/SUPABASE_SERVICE_ROLE_KEY|LEXORUNE_AUDIO_ADMIN_ID|hotmail\.com/);
 });
 test("announcements are account-scoped and only shown at a safe home screen",()=>{
@@ -74,3 +74,5 @@ test("owner routing is verified before onboarding and the AI lab is isolated",()
  assert.doesNotMatch(lab,/supabase|localStorage|updateLexoLines|saveLineState/);
  assert.match(p,/preferencesReady\?sharedInterest\(prefs\)/);
 });
+
+test("Studio calls explicitly carry the current session token and errors do not silently enter onboarding",()=>{const h=read("src/lib/studio-access.ts"),a=read("src/LearnerApp.tsx"),s=read("src/Studio.tsx");assert.match(h,/auth\.getSession\(\)/);assert.match(h,/Authorization:"Bearer "\+token/);assert.match(h,/apikey:import\.meta\.env\.VITE_SUPABASE_PUBLISHABLE_KEY/);assert.match(h,/response\.status===403/);assert.match(h,/payload\?\.admin===false/);assert.ok(a.indexOf('if(studioAccess==="unavailable"&&!allowLearnerFallback)')<a.indexOf("if(!profile.onboarding_complete)return"));assert.match(s,/invokeStudio\(\{action:"snapshot"\}\)/);assert.match(s,/invokeStudio\(\{action:"save"/);});

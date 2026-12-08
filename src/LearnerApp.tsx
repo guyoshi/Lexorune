@@ -31,6 +31,7 @@ import {ExchangePreferences} from "./ExchangePreferences";
 import {LearningMemory} from "./LearningMemory";
 import {AudioAdmin} from "./AudioAdmin";
 import {Studio,StudioEntry} from "./Studio";
+import {checkStudioAccess} from "./lib/studio-access";
 import {ReleaseNotice} from "./ReleaseNotice";
 import {SettingsView,SettingsSubpage} from "./SettingsView";
 import type {SettingsSection} from "./SettingsView";
@@ -102,7 +103,8 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  const [profile,setProfile]=useState<Profile|null>(null),[adventures,setAdventures]=useState<Adventure[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[view,setView]=useState<'home'|'profile'|'new'|'edit'|'settings'|'practice'|'conversation'|'personalise'|'worldpack'|'study'|'review'|'map'|'integration'|'memory'|'daily'|'daily-review'|'daily-extra'|'quick'|'commands'|'audioadmin'|'studio'|'intro'>(()=>new URLSearchParams(window.location.search).has('studio')?'studio':new URLSearchParams(window.location.search).has('drive_return')?'integration':'home'),[retry,setRetry]=useState(0),[saving,setSaving]=useState(false),[password,setPassword]=useState(''),[notice,setNotice]=useState('');
  useEffect(()=>{const u=new URL(window.location.href);if(u.searchParams.has("drive_return")||u.searchParams.has("studio")){u.searchParams.delete("drive_return");u.searchParams.delete("studio");window.history.replaceState(window.history.state,"",u.href);}},[]);
  const [studioAccess,setStudioAccess]=useState<"checking"|"allowed"|"ordinary"|"unavailable">("checking");
- useEffect(()=>{let alive=true;if(!supabase){setStudioAccess("unavailable");return;}const timeout=setTimeout(()=>{if(alive)setStudioAccess(x=>x==="checking"?"unavailable":x);},8000);void supabase.functions.invoke("studio",{body:{action:"access"}}).then(r=>{if(!alive)return;clearTimeout(timeout);if(!r.error&&r.data?.admin===true){setStudioAccess("allowed");setView(v=>v==="home"?"studio":v);}else setStudioAccess("ordinary");}).catch(()=>{if(alive){clearTimeout(timeout);setStudioAccess("unavailable");}});return()=>{alive=false;clearTimeout(timeout);};},[userId]);
+ const [studioRetry,setStudioRetry]=useState(0),[allowLearnerFallback,setAllowLearnerFallback]=useState(false);
+ useEffect(()=>{let alive=true;setStudioAccess("checking");const timeout=setTimeout(()=>{if(alive)setStudioAccess(x=>x==="checking"?"unavailable":x);},8000);void checkStudioAccess().then(access=>{if(!alive)return;clearTimeout(timeout);setStudioAccess(access);if(access==="allowed")setView(v=>v==="home"?"studio":v);});return()=>{alive=false;clearTimeout(timeout);};},[userId,studioRetry]);
  const [studyPhase,setStudyPhase]=useState("island.greet"),[studyMinutes,setStudyMinutes]=useState<5|15|30|null>(null);
  const [mapMemory,setMapMemory]=useState<{key:string;id:string;advance?:boolean}|null>(null),introMap=useRef(false); // depois da abertura, o mapa começa em Lexoland, onde a câmera parou
  const [selected,setSelected]=useState(()=>readDraft('lexorune:active:'+userId,{id:''}).id);
@@ -169,6 +171,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  const page=(()=>{
  if(view==="studio")return <Studio onExit={()=>setView("home")} onLogout={leave}/>;
  if(loading||studioAccess==="checking")return <div className="app-splash"><img className="splash-logo" src="/icon.svg" alt=""/><img className="splash-lexo" src="/mascot/lexo-head-happy.webp" alt=""/><h2 id="heading" role="status">{t("Abrindo sua aventura…")}</h2></div>;
+ if(studioAccess==="unavailable"&&!allowLearnerFallback)return <><h2 id="heading">{locale==="en-GB"?"Could not verify Studio access":"Não foi possível verificar o acesso ao Studio"}</h2><p role="alert">{locale==="en-GB"?"Your sign-in succeeded, but the access check did not. Try again or explicitly continue to the game.":"O login foi concluído, mas a verificação de acesso falhou. Tente novamente ou escolha continuar no jogo."}</p><button onClick={()=>{setStudioAccess("checking");setStudioRetry(x=>x+1);}}>{t("Tentar novamente")}</button><button className="secondary" onClick={()=>setAllowLearnerFallback(true)}>{locale==="en-GB"?"Continue to game":"Continuar para o jogo"}</button><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
  if(error||!profile)return <><h2 id="heading">{t("Não foi possível abrir sua conta")}</h2><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Tentar novamente")}</button><button className="secondary" onClick={leave}>{t("Sair")}</button></>;
  if(!profile.onboarding_complete)return <>{studioAccess==="allowed"?<button className="secondary settings-item" onClick={()=>setView("studio")}>Lexorune Studio</button>:<StudioEntry onOpen={()=>setView('studio')}/> }<ProfileWizard initial={profile} onSave={async p=>{await saveProfile(p);setView('home');}}/><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
  if(view==='intro')return <Intro onDone={()=>{markIntroSeen(userId);introMap.current=true;setView('map');}}/>;

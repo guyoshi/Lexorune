@@ -1,6 +1,7 @@
 import {useEffect,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {supabase} from "./lib/supabase";
+import {invokeStudio,checkStudioAccess} from "./lib/studio-access";
 import {appVersion} from "./brand";
 import {RuneIcon} from "./RuneIcon";
 import {AudioAdmin} from "./AudioAdmin";
@@ -33,13 +34,13 @@ const modules:readonly {id:Section;icon:string;pt:string;en:string}[]=[
 ];
 export function StudioEntry({onOpen,menu=false}:{onOpen:()=>void;menu?:boolean}){
  const [allowed,setAllowed]=useState(false);
- useEffect(()=>{let alive=true;if(supabase)void supabase.functions.invoke("studio",{body:{action:"access"}}).then(r=>{if(alive&&!r.error&&r.data?.admin===true)setAllowed(true);}).catch(()=>{});return()=>{alive=false;};},[]);
+ useEffect(()=>{let alive=true;if(supabase)void checkStudioAccess().then(r=>{if(alive&&r==="allowed")setAllowed(true);}).catch(()=>{});return()=>{alive=false;};},[]);
  return allowed?<button type="button" role={menu?"menuitem":undefined} className="secondary settings-item" onClick={onOpen}><RuneIcon name="shield"/>Lexorune Studio</button>:null;
 }
 export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<void>}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [section,setSection]=useState<Section>("overview"),[snapshot,setSnapshot]=useState<Snapshot|null>(null),[error,setError]=useState(false),[reload,setReload]=useState(0);
- useEffect(()=>{let alive=true;setError(false);setSnapshot(null);if(!supabase){setError(true);return;}void supabase.functions.invoke("studio",{body:{action:"snapshot"}}).then(r=>{if(!alive)return;if(r.error||r.data?.admin!==true||!r.data.metrics||!Array.isArray(r.data.validations)){setError(true);return;}setSnapshot(r.data as Snapshot);}).catch(()=>{if(alive)setError(true);});return()=>{alive=false;};},[reload]);
+ useEffect(()=>{let alive=true;setError(false);setSnapshot(null);if(!supabase){setError(true);return;}void invokeStudio({action:"snapshot"}).then(r=>{if(!alive)return;if(r.error||r.data?.admin!==true||!r.data.metrics||!Array.isArray(r.data.validations)){setError(true);return;}setSnapshot(r.data as Snapshot);}).catch(()=>{if(alive)setError(true);});return()=>{alive=false;};},[reload]);
  const update=(v:Validation)=>setSnapshot(s=>s?{...s,validations:[v,...s.validations.filter(x=>!(x.build_id===v.build_id&&x.test_key===v.test_key&&x.device===v.device&&x.variant===v.variant))]}:s);
  return <section className="studio"><header className="studio-header"><div><h2 id="heading">Lexorune Studio</h2><small>v{appVersion} · {buildId.slice(0,12)}</small></div><div className="studio-header-actions"><button className="secondary icon-action" onClick={onExit}><RuneIcon name="map"/>{l("Jogo","Game")}</button>{onLogout&&<button className="secondary icon-action" onClick={()=>void onLogout()}><RuneIcon name="exit"/>{l("Sair","Sign out")}</button>}</div></header>
  {!snapshot?<div role="status" className="notice">{error?<>{l("Acesso não autorizado ou painel indisponível.","Access denied or Studio unavailable.")}<button className="secondary" onClick={()=>setReload(n=>n+1)}>{l("Tentar novamente","Retry")}</button></>:l("Verificando acesso e dados…","Checking access and data…")}</div>:<div className="studio-layout"><nav className="studio-nav" aria-label="Studio">{modules.map(m=><button type="button" key={m.id} className={"secondary studio-tab "+(section===m.id?"selected":"")} aria-current={section===m.id?"page":undefined} onClick={()=>setSection(m.id)}><RuneIcon name={m.icon}/>{l(m.pt,m.en)}</button>)}</nav><div className="studio-content">
@@ -85,7 +86,7 @@ function statusLabel(s:TestStatus,l:(a:string,b:string)=>string){return s==="pas
 function ValidationEditor({test,existing,device,variant,onSave}:{test:typeof studioTests[number];existing?:Validation;device:Device;variant:Variant;onSave:(v:Validation)=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [status,setStatus]=useState<TestStatus>(existing?.status??"pending"),[note,setNote]=useState(existing?.note??""),[busy,setBusy]=useState(false),[error,setError]=useState(false);
- async function save(){if(!supabase||busy)return;setBusy(true);setError(false);try{const r=await supabase.functions.invoke("studio",{body:{action:"save",build_id:buildId,test_key:test.id,device,variant,status,note}});if(r.error||!r.data?.validation)throw Error();onSave(r.data.validation as Validation);}catch{setError(true);}finally{setBusy(false);}}
+ async function save(){if(!supabase||busy)return;setBusy(true);setError(false);try{const r=await invokeStudio({action:"save",build_id:buildId,test_key:test.id,device,variant,status,note});if(r.error||!r.data?.validation)throw Error();onSave(r.data.validation as Validation);}catch{setError(true);}finally{setBusy(false);}}
  return <div className="studio-card"><h4>{l(...test.title)}</h4><p>{l(...test.steps)}</p><label>{l("Resultado manual","Manual result")}<select aria-label={l("Resultado manual","Manual result")} value={status} onChange={e=>setStatus(e.target.value as TestStatus)}>{statuses.map(s=><option key={s} value={s}>{statusLabel(s,l)}</option>)}</select></label><label>{l("Observações (sem dados pessoais)","Notes (no personal data)")}<textarea rows={3} maxLength={500} value={note} onChange={e=>setNote(e.target.value)}/></label><button disabled={busy} onClick={()=>void save()}>{busy?l("Salvando…","Saving…"):l("Salvar resultado","Save result")}</button>{error&&<p role="alert">{l("Não foi possível salvar. Tente novamente.","Could not save. Try again.")}</p>}{existing&&<small>{l("Última evidência","Last evidence")}: {new Date(existing.updated_at).toLocaleString(locale)}</small>}</div>;
 }
 function VoiceLab(){

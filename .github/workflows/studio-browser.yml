@@ -26,6 +26,8 @@ on:
       - 'src/lib/lexo-sync.ts'
       - 'src/ReleaseNotice.tsx'
       - 'src/lib/studio.ts'
+      - 'src/lib/studio-access.ts'
+      - 'src/StudioLexoCatalogue.tsx'
       - 'src/lib/release-announcements.ts'
       - 'tests/studio-preview.*'
       - 'src/styles.css'
@@ -52,15 +54,17 @@ jobs:
           const origin='http://127.0.0.1:5173';
           for(let i=0;i<30;i++){try{if((await fetch(origin+'/tests/studio-preview.html')).ok)break;}catch{}await new Promise(r=>setTimeout(r,500));}
           const browser=await chromium.launch({channel:'chrome',headless:true});
+          const seed=async c=>c.addInitScript(()=>{const now=Math.floor(Date.now()/1000),user={id:'synthetic-user',aud:'authenticated',role:'authenticated',app_metadata:{},user_metadata:{},created_at:'2026-01-01T00:00:00Z'};const token=btoa(JSON.stringify({alg:'HS256',typ:'JWT'}))+'.'+btoa(JSON.stringify({sub:user.id,exp:now+3600,role:'authenticated'}))+'.fixture';localStorage.setItem('sb-studio-fixture-auth-token',JSON.stringify({access_token:token,refresh_token:'fixture-refresh',token_type:'bearer',expires_in:3600,expires_at:now+3600,user}));});
           const metrics={profiles:4,onboarded:3,active7:2,started7:8,completed7:5,review7:12,daily:Array.from({length:7},(_,i)=>({day:'2026-01-0'+(i+1),active:i%3,reviews:i}))};
           try{
             for(const [name,opts] of [['desktop',{viewport:{width:1366,height:768}}],['mobile',{...devices['Pixel 7']}]]) {
-              const c=await browser.newContext(opts);const p=await c.newPage(),errors=[];
+              const c=await browser.newContext(opts);await seed(c);const p=await c.newPage(),errors=[];
               p.on('pageerror',e=>errors.push(e.message));
               await c.route('https://studio-fixture.supabase.co/**',async route=>{
                 const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
                 if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
                 const b=route.request().postDataJSON();
+                assert.match(route.request().headers().authorization??'',/^Bearer .+\.fixture$/);assert.equal(route.request().headers().apikey,'sb_publishable_studio_fixture');
                 if(b.action==='access')return route.fulfill({status:200,headers,json:{admin:true}});
                 if(b.action==='snapshot')return route.fulfill({status:200,headers,json:{admin:true,metrics,validations:[],asOf:'2026-01-07T12:00:00Z'}});
                 if(b.action==='save'){const {action,...v}=b;return route.fulfill({status:200,headers,json:{admin:true,validation:{...v,updated_at:'2026-01-07T12:01:00Z'}}});}
@@ -185,11 +189,16 @@ jobs:
               console.log(name,'owner without profile enters Studio; settings selected theme remains stable');
               await c.close();
             }
-            const c=await browser.newContext(),p=await c.newPage();
+            const c=await browser.newContext();await seed(c);const p=await c.newPage();
             await c.route('https://studio-fixture.supabase.co/**',route=>route.fulfill({status:403,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'POST,OPTIONS'},json:{admin:false}}));
             await p.goto(origin+'/tests/studio-preview.html');
             await p.getByText('Acesso não autorizado ou painel indisponível.').waitFor();
             assert.equal(await p.getByRole('heading',{name:'Saúde do produto'}).count(),0);
+            await c.route('https://studio-fixture.supabase.co/rest/v1/**',r=>r.fulfill({status:200,headers:{'access-control-allow-origin':origin,'access-control-allow-headers':'*','content-type':'application/json'},body:new URL(r.request().url()).pathname.endsWith('/profiles')?'null':'[]'}));
+            await c.route('https://studio-fixture.supabase.co/functions/v1/studio',r=>r.fulfill({status:401,headers:{'access-control-allow-origin':origin,'access-control-allow-headers':'*','access-control-allow-methods':'POST,OPTIONS'},json:{error:'auth'}}));
+            await p.goto(origin+'/tests/studio-preview.html?account=1');
+            await p.getByRole('heading',{name:'Não foi possível verificar o acesso ao Studio'}).waitFor();
+            assert.equal(await p.getByText('Como podemos chamar você?',{exact:false}).count(),0);
             await c.close();
             console.log('Denied fixture does not render private dashboard; actual authorization is server-side.');
           }finally{await browser.close();}
