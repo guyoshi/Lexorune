@@ -246,3 +246,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Pronunciada local 0.1.1: motor real, 59 EN/57 ES, 3 pedaços de modelo <=20 MiB, postbuild CF_PAGES, áudio mono 16 kHz, worker local cancelável, sugestão experimental sem nota. CI real 48136125580 aprovado. Não afirmar teste físico ou publicação sem conferir smoke 48136475667. [Relatório](technical/PRONUNCIADA_PILOT.md).
+
+
+08/12/2026 — Pronunciada v2 publicado (smoke 48136981044 aprovado, 52.323.977 bytes verificados, 59 EN/57 ES). Ajuste posterior: avaliação automática após gravação elegível, Cache Storage limitado ao pacote público; cache pode ser removido pelo navegador. Testes e publicação deste ajuste separados. [Relatório](technical/PRONUNCIADA_PILOT.md).
