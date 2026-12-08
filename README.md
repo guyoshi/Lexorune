@@ -1,4 +1,6 @@
 # Lexorune
+
+<img src="public/icon.svg" width="96" alt="Ícone oficial Lexorune: livro-raposa azul">
 **Aprenda de verdade. Explore sem limites.**
 
 **Versão oficial: 0.1.1 — desenvolvimento / piloto interno, não lançamento comercial.**
