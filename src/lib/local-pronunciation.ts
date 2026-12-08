@@ -12,8 +12,13 @@ export function parseLocalPronunciationResult(raw:unknown):LocalPronunciationRes
  });
  // A conservative suggestion, not a pass/fail judgement or calibrated percentage.
  const warnings=r.warnings.slice(0,20) as string[];
- const candidates=words.map((w,i)=>({w,i})).filter(({w})=>!w.omitted&&w.prob<0.35).sort((a,b)=>a.w.prob-b.w.prob);
- return {prob:r.prob,words,warnings,focus:warnings.length?null:candidates[0]?.i??null};
+ return {prob:r.prob,words,warnings,focus:pronunciationFocus(words,warnings)};
+}
+// The Studio can vary the presentation threshold without changing the engine scores.
+export function pronunciationFocus(words:readonly PronunciationWord[],warnings:readonly string[],threshold=0.35):number|null{
+ const limit=Number.isFinite(threshold)&&threshold>=0&&threshold<=1?threshold:0.35;
+ if(warnings.length)return null;
+ return words.map((w,i)=>({w,i})).filter(({w})=>!w.omitted&&w.prob<limit).sort((a,b)=>a.w.prob-b.w.prob)[0]?.i??null;
 }
 export function localPronunciationSupported(){return typeof Worker!=="undefined"&&typeof WebAssembly!=="undefined"&&typeof AudioContext!=="undefined"&&typeof OfflineAudioContext!=="undefined"&&typeof crypto!=="undefined"&&!!crypto.subtle;}
 export async function decodePronunciation(blob:Blob):Promise<Float32Array>{

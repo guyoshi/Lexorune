@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";
-import {parseLocalPronunciationResult,localPronunciationSupported} from "../src/lib/local-pronunciation.ts";
+import {parseLocalPronunciationResult,localPronunciationSupported,pronunciationFocus} from "../src/lib/local-pronunciation.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const sample={prob:.7,words:[{text:"Good",prob:.9,omitted:false},{text:"morning",prob:.2,omitted:false}],warnings:[]};
 test("local results validate real probabilities and suggest a single uncertain word, not mastery",()=>{
@@ -54,3 +54,5 @@ test("versioned public pronunciation assets share a cache; never cache recording
 });
 
 test("repeated scoring reuses one engine, failures and idle release resources, retry keeps audio",()=>{const c=read("src/lib/local-pronunciation.ts"),w=read("public/pronunciada-worker.js"),p=read("src/PronunciationPractice.tsx");assert.match(w,/if\(!scorer\)/);assert.match(w,/busy=false;\}/);assert.match(c,/idle=setTimeout\(release,60000\)/);assert.match(c,/if\(error\)\{release\(\);reject\(error\);\}/);assert.match(p,/engine.current\?\.dispose\(\);void assess\(\)/);assert.match(p,/Código do diagnóstico local/);});
+
+test("Studio threshold changes the suggestion for the reported false-negative sample without changing raw scores",()=>{const result=parseLocalPronunciationResult({prob:.731,words:[{text:"Good",prob:.981,omitted:false},{text:"morning",prob:.481,omitted:false}],warnings:[]});assert.equal(result.focus,null);assert.equal(pronunciationFocus(result.words,[],.65),1);assert.equal(pronunciationFocus(result.words,[],.35),null);assert.equal(pronunciationFocus(result.words,["uncertain"],.65),null);assert.equal(result.words[0].prob,.981);assert.match(read("src/PronunciationPractice.tsx"),/pronunciationFocus\(report.words,report.warnings,lab\?\.threshold\)/);assert.match(read("src/Studio.tsx"),/key=\{variant\+phrase\+strictness\}/);});
