@@ -148,3 +148,36 @@ export function calendarOccasion(country:string,now:Date):string|null{
  return null;
 }
 export function calendarLines(key:string){return fixedOccasions[key]??movingOccasions[key];}
+
+ // Respectful, original alternatives, preserving the original index of existing messages.
+ const alternatives:Record<string,readonly Pair[]>={
+ "01-01":[["Feliz ano novo! Minha bússola está pronta para mais aventuras.","Happy New Year! My compass is ready for more adventures."]],
+ "12-24":[["Boa véspera de Natal! Que a noite traga tranquilidade e bons encontros.","Happy Christmas Eve! May the evening bring peace and good company."],["Uma noite de Natal tranquila, com espaço para descansar e descobrir.","A peaceful Christmas Eve, with time to rest and discover."]],
+ "12-25":[["Feliz Natal! Deixei uma meia para o Papai Noel. Com quatro patas, fiquei na dúvida.","Happy Christmas! I've left a stocking for Father Christmas. With four paws, I wasn't sure which one."]],
+ "12-31":[["Boa passagem de ano! O mapa de amanhã está cheio de possibilidades.","Happy New Year's Eve! Tomorrow's map is full of possibilities."],["Última aventura do ano? Minha cauda já está pronta para a contagem regressiva.","Last adventure of the year? My tail is ready for the countdown."]],
+ "10-31":[["Feliz Halloween! Minha fantasia é de raposa. Muito convincente, né?","Happy Halloween! My costume is a fox. Rather convincing, isn't it?"],["Doçuras ou palavras? Hoje aceito os dois.","Treats or words? Today I'll take both."]],
+ "PT:04-25":[["Um feliz 25 de Abril, com respeito à história e novas descobertas.","Happy 25 April, with respect for history and new discoveries."],["Hoje Portugal celebra a liberdade. Desejo uma boa jornada!","Portugal celebrates freedom today. Wishing you a lovely journey!"]],
+ "PT:06-10":[["Dia de Portugal! Que tal celebrar com uma pequena descoberta?","Portugal Day! Fancy celebrating with a little discovery?"],["Feliz 10 de Junho! Hoje celebramos Portugal e as suas comunidades.","Happy 10 June! Today we celebrate Portugal and its communities."]],
+ "BR:09-07":[["Feliz 7 de Setembro! Que o dia traga bons encontros.","Happy 7 September! May the day bring good company."],["Hoje é dia de celebrar a história do Brasil. Boa jornada!","Today is a day to celebrate Brazilian history. Enjoy your journey!"]],
+ "BR:11-15":[["Um bom 15 de Novembro! Hoje o Brasil relembra a Proclamação da República.","Happy 15 November! Brazil marks the Proclamation of the Republic today."],["Boa jornada neste feriado brasileiro, com tempo para aprender ou descansar.","Enjoy this Brazilian holiday, with time to learn or rest."]],
+ "US:07-04":[["Feliz 4 de Julho! Minha cauda prefere as estrelas aos fogos barulhentos.","Happy Fourth of July! My tail prefers stars to noisy fireworks."]],
+ "CA:07-01":[["Feliz Dia do Canadá! Que a aventura tenha boas descobertas.","Happy Canada Day! May your adventure bring lovely discoveries."],["Um bom 1 de Julho para quem celebra no Canadá.","A lovely 1 July to those celebrating in Canada."]],
+ "ES:10-12":[["Boa Festa Nacional da Espanha! Que seja um dia de boas descobertas.","Happy Spanish National Day! May it bring good discoveries."],["Hoje a Espanha celebra sua Festa Nacional. Boa jornada!","Spain celebrates its National Day today. Enjoy your journey!"]],
+ "ES:01-06":[["Feliz Dia de Reis! Minha mochila não caberia numa coroa.","Happy Three Kings' Day! My backpack wouldn't fit in a crown."],["Que o Dia de Reis traga alegria a quem celebra.","May Three Kings' Day bring joy to those celebrating."]],
+ "MX:09-16":[["Feliz 16 de Setembro! Hoje celebramos a independência do México.","Happy 16 September! Today we celebrate Mexico's independence."],["Uma boa jornada neste Dia da Independência do México.","Enjoy your journey on Mexican Independence Day."]],
+ "MX:11-02":[["Um Día de Muertos cheio de carinho para quem lembra seus entes queridos.","A Día de Muertos full of affection for those remembering loved ones."],["Hoje é dia de memória e tradição no México. Que seja um dia tranquilo.","Today marks remembrance and tradition in Mexico. Wishing you a peaceful day."]],
+ "GB:12-26":[["Feliz Boxing Day! A única caixa que procuro é a dos biscoitos.","Happy Boxing Day! The only box I'm looking for is the biscuit tin."],["Um Boxing Day tranquilo, com tempo para descansar.","A peaceful Boxing Day, with time to rest."]],
+ "IE:03-17":[["Feliz São Patrício! Um dos meus olhos já está vestido de verde.","Happy St Patrick's Day! One of my eyes is already wearing green."],["Boa celebração de São Patrício a quem comemora.","Enjoy St Patrick's Day if you're celebrating."]],
+ "FR:07-14":[["Feliz 14 de Julho! Boa aventura neste dia de celebração na França.","Happy 14 July! Enjoy your adventure on France's national day."],["Um bom Dia Nacional da França, com curiosidade e bons encontros.","A lovely French National Day, with curiosity and good company."]],
+ "DE:10-03":[["Feliz Dia da Unidade Alemã! Que seja uma boa jornada.","Happy German Unity Day! Wishing you a good journey."],["Hoje a Alemanha celebra a unidade. Boas descobertas!","Germany celebrates unity today. Happy discoveries!"]],
+ "IT:06-02":[["Feliz Festa da República Italiana! Boa jornada.","Happy Italian Republic Day! Enjoy your journey."],["Um bom 2 de Junho a quem celebra na Itália.","A lovely 2 June to those celebrating in Italy."]],
+ "PT:10-05":[["Um feliz 5 de Outubro, dia da República em Portugal.","Happy 5 October, Portugal's Republic Day."],["Boa jornada neste dia de celebração da história portuguesa.","Enjoy your journey on this day marking Portuguese history."]],
+ "BR:06-24":[["Feliz São João! Minhas patas ainda estão ensaiando a quadrilha.","Happy São João! My paws are still rehearsing the festival dance."],["Hoje tem clima de São João. Minha mochila não esqueceu a pipoca.","It's São João today. My bag hasn't forgotten the popcorn."]],
+ "easter":[["Boa Páscoa a quem celebra! Que o dia tenha encontros felizes.","Happy Easter to those celebrating! May the day bring happy reunions."]],
+ "good-friday":[["Uma Sexta-feira Santa de paz para quem observa a data.","Wishing peace on Good Friday to those observing the day."],["Que hoje seja um dia tranquilo, com espaço para reflexão.","May today be peaceful, with room for reflection."]],
+ "carnival":[["Bom Carnaval! Minha fantasia de raposa ficou pronta sem esforço.","Happy Carnival! My fox costume took no effort at all."]],
+ "corpus-christi":[["Uma celebração tranquila de Corpus Christi para quem celebra.","A peaceful Corpus Christi celebration to those observing it."],["Que este dia traga paz a quem observa Corpus Christi.","May this day bring peace to those observing Corpus Christi."]],
+ "us-thanksgiving":[["Feliz Thanksgiving! Obrigado por compartilhar esta aventura comigo.","Happy Thanksgiving! Thank you for sharing this adventure with me."],["Um bom Dia de Ação de Graças a quem celebra.","A lovely Thanksgiving to those celebrating."]],
+ "ca-thanksgiving":[["Feliz Thanksgiving no Canadá! Que o dia tenha bons encontros.","Happy Canadian Thanksgiving! May the day bring good company."],["Hoje é uma boa ocasião para agradecer. Feliz Thanksgiving!","Today is a lovely occasion to give thanks. Happy Thanksgiving!"]]
+ };
+ export function occasionAlternatives(key:string){return alternatives[key]??[];}
