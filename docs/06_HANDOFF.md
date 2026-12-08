@@ -247,3 +247,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Criador quer pronúncia ativa por padrão para todos; fluxo automático e cache versionado implementados. Verificar CI de cache, deploy e aparelho físico, manter alternativas de ouvir/comparar e sem nota. Não obrigar download no login nem gravar áudio sem ação do aluno. [Relatório](technical/PRONUNCIADA_PILOT.md).
+
+
+08/12/2026 — Criador solicitou proposta antes de construir painel administrador. [Studio e backlog](technical/STUDIO_PROPOSAL.md) registra arquitetura, módulos, testes alpha, recuperação segura, modo sandbox e pendências. Novo pedido futuro: popup de novidades somente em releases significativas selecionadas; manter main e patches silenciosos, sem updater adicional obrigatório. Nivelamento sem lacunas continua proposta, não implementado. Nenhuma senha, role, código, schema, versão ou configuração alterada. Aguardar aprovação do criador para começar o Studio.
