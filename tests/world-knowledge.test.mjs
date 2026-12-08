@@ -11,6 +11,7 @@ test("world inventory distinguishes unobserved, covers current variants and neve
  assert.ok(a.every(x=>x.phrase&&x.meaning&&x.aliases.length&&!x.optional));
  assert.ok(a.some(x=>x.id==="hello"));assert.ok(a.some(x=>x.id.includes("-freq-")));
  assert.equal(knowledgeStatus(a,[],[]).get("hello"),"unobserved");
+ assert.equal(knowledgeStatus(a,[],[],[],date,["hello"]).get("hello"),"learn");
  assert.deepEqual(worldKnowledge("village",v,"pt-BR"),[]);
  const extra=extraCatalogue(v)[0];assert.ok(!ids.includes(extra.id));
  assert.ok(worldKnowledge("island",v,"pt-BR",[extra.id]).some(x=>x.id===extra.id&&x.optional));

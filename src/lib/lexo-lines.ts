@@ -393,28 +393,35 @@ export function linePool(ctx:LexoContext,now:Date,imported:readonly LexoLine[]=[
  for(const item of ctx.practised.slice(0,20))pool.push(...lines("practice",item.id,practice,ctx.locale).map(x=>({...x,text:x.text.replace("{phrase}",()=>item.phrase),phrase:item.phrase})));
  const ids=new Set(ctx.practised.map(x=>x.id));const selected=imported.filter(x=>x.category==="general"||x.category==="interest"&&x.binding===ctx.interest||x.category==="practice"&&ids.has(x.binding)).map(x=>x.category==="practice"?{...x,phrase:ctx.practised.find(p=>p.id===x.binding)?.phrase}:x);const seen=new Set<string>();return [...pool,...selected].filter(x=>{const key=x.text.trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
 }
-export type LineState={slot:string;id:string;recent:string[];lastPhrase?:string;recentText?:string[]};
+export type LineVisit={day:string;id:string;text:string};
+export type LineState={slot:string;id:string;recent:string[];lastPhrase?:string;recentText?:string[];visits?:LineVisit[]};
 function hash(s:string){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 // Every calendar day has a preferred style, including weekends. Fallbacks remain useful without IA or history.
 export const weeklyLexoStyles:readonly LineCategory[]=["general","general","practice","discovery","interest","general","practice"];
 const phraseKey=(line:LexoLine|undefined)=>line?.phrase?.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,"").trim()||((line?.category==="practice"||line?.category==="discovery")?line.category+":"+line.binding:"");
 const textKey=(line:LexoLine)=>hash(line.text.normalize("NFC").trim().toLowerCase()).toString(36);
+export function recentLineVisits(now:Date,visits:readonly LineVisit[]){const today=day(now),cutoff=day(new Date(now.getFullYear(),now.getMonth(),now.getDate()-30,12));const map=new Map<string,LineVisit>();for(const v of visits)if(v.day>=cutoff&&v.day<=today)map.set(v.day+":"+v.id+":"+v.text,v);return [...map.values()].sort((a,b)=>a.day.localeCompare(b.day)).slice(-120);}
+const generalMood=(line:LexoLine)=>{const index=Number(line.id.split(":").at(-1));return line.category!=="general"?"":([1,3,6,8,15,18,22,24,28,29,33,38,43,47,50,59,65,66,74,78,82,85,89,93,97].includes(index)?"humour":[9,14,19,25,32,36,37,42,45,54,55,60,67,69,75,79,80,83,84,88,94].includes(index)?"rest":"encourage");};
 export function selectLine(ctx:LexoContext,now:Date,scope:string,state:LineState|null,imported:readonly LexoLine[]=[]){
  const special=occasion(ctx,now),slot=day(now)+":"+(special??ctx.completed),pool=linePool(ctx,now,imported);
- const existing=state?.slot===slot?pool.find(x=>x.id===state.id):undefined;if(existing)return {line:existing,state:{...state!,lastPhrase:phraseKey(existing),recentText:[...new Set([...(state?.recentText??[]),textKey(existing)])].slice(-30)}};
+ const visits=recentLineVisits(now,state?.visits??[]);const visit=(line:LexoLine)=>recentLineVisits(now,[...visits,{day:day(now),id:line.id,text:textKey(line)}]);
+ const existing=state?.slot===slot?pool.find(x=>x.id===state.id):undefined;if(existing)return {line:existing,state:{...state!,lastPhrase:phraseKey(existing),recentText:[...new Set([...(state?.recentText??[]),textKey(existing)])].slice(-30),visits:visit(existing)}};
  const history=state?.recent??[],textHistory=state?.recentText??[],lastPhrase=state?.lastPhrase||phraseKey(pool.find(x=>x.id===state?.id));
  const distinct=pool.filter(x=>x.id!==state?.id&&(!lastPhrase||phraseKey(x)!==lastPhrase));
- const fresh=distinct.filter(x=>!history.includes(x.id)&&!textHistory.includes(textKey(x)));
+ const usedIds=new Set([...history,...visits.map(v=>v.id)]),usedText=new Set([...textHistory,...visits.map(v=>v.text)]);
+ const fresh=distinct.filter(x=>!usedIds.has(x.id)&&!usedText.has(textKey(x)));
  const available=fresh.length?fresh:distinct.length?distinct:pool;
  const progressChanged=!!state&&state.slot.slice(0,10)===day(now)&&state.slot.split(":").at(-1)!==String(ctx.completed);
  const preferred=progressChanged?"discovery":weeklyLexoStyles[now.getDay()];
  const preferredGroup=available.filter(x=>x.category===preferred),fallback=available.filter(x=>x.category==="general");
  const group=preferredGroup.length?preferredGroup:fallback.length?fallback:available;
- const line=group[hash(slot+scope+preferred)%group.length];
- return {line,state:{slot,id:line.id,lastPhrase:phraseKey(line),recent:[...history.filter(x=>x!==line.id),line.id].slice(-30),recentText:[...textHistory.filter(x=>x!==textKey(line)),textKey(line)].slice(-30)}};
+ const mood=now.getDay()===1?"humour":now.getDay()===0?"rest":now.getDay()===5?"encourage":null;
+ const themed=mood?group.filter(x=>generalMood(x)===mood):[];const candidates=themed.length?themed:group;
+ const line=candidates[hash(slot+scope+preferred)%candidates.length];
+ return {line,state:{slot,id:line.id,lastPhrase:phraseKey(line),recent:[...history.filter(x=>x!==line.id),line.id].slice(-30),recentText:[...textHistory.filter(x=>x!==textKey(line)),textKey(line)].slice(-30),visits:visit(line)}};
 }
 const storeKey=(scope:string,locale:string)=>"lexorune:lexo-lines:v1:"+scope+":"+locale;
-export function parseLineState(v:unknown):LineState|null{if(!v||typeof v!=="object")return null;const x=v as Partial<LineState>;if(typeof x.slot!=="string"||x.slot.length>80||typeof x.id!=="string"||x.id.length>120||!Array.isArray(x.recent))return null;return {slot:x.slot,id:x.id,recent:x.recent.filter((s:unknown)=>typeof s==="string"&&s.length<=120).slice(-30),lastPhrase:typeof x.lastPhrase==="string"&&x.lastPhrase.length<=180?x.lastPhrase:undefined,recentText:Array.isArray(x.recentText)?x.recentText.filter((s:unknown)=>typeof s==="string"&&s.length<=20).slice(-30):[]};}
+export function parseLineState(v:unknown):LineState|null{if(!v||typeof v!=="object")return null;const x=v as Partial<LineState>;if(typeof x.slot!=="string"||x.slot.length>80||typeof x.id!=="string"||x.id.length>120||!Array.isArray(x.recent))return null;return {slot:x.slot,id:x.id,recent:x.recent.filter((s:unknown)=>typeof s==="string"&&s.length<=120).slice(-30),lastPhrase:typeof x.lastPhrase==="string"&&x.lastPhrase.length<=180?x.lastPhrase:undefined,recentText:Array.isArray(x.recentText)?x.recentText.filter((s:unknown)=>typeof s==="string"&&s.length<=20).slice(-30):[],visits:Array.isArray(x.visits)?x.visits.filter((v):v is LineVisit=>!!v&&typeof v==="object"&&typeof v.day==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v.day)&&typeof v.id==="string"&&v.id.length<=120&&typeof v.text==="string"&&v.text.length<=20).slice(-120):[]};}
 export function readLineState(scope:string,locale:string):LineState|null{try{return parseLineState(JSON.parse(localStorage.getItem(storeKey(scope,locale))??"null"));}catch{return null;}}
 export function saveLineState(scope:string,locale:string,state:LineState){try{localStorage.setItem(storeKey(scope,locale),JSON.stringify(state));}catch{}}
 const importKey=(scope:string,locale:string)=>storeKey(scope,locale)+":imported";

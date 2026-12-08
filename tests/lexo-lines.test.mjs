@@ -18,10 +18,19 @@ test("seven-day rotation, thirty-day no-repeat window and no adjacent repeated t
  for(let i=0;i<60;i++){
  const d=new Date(2027,1,1+i,12),special=occasion(c,d),r=selectLine(c,d,"test-scope",state);
  assert.equal(selectLine(c,d,"test-scope",r.state).line.id,r.line.id);
- if(!special){assert.ok(!seen.slice(-30).includes(r.line.text),r.line.text);if(r.state.lastPhrase&&prevPhrase)assert.notEqual(r.state.lastPhrase,prevPhrase);}
- if(!special)seen.push(r.line.text);prevPhrase=r.state.lastPhrase;state=parseLineState(r.state);
+ if(!special){assert.ok(!seen.filter(x=>i-x.day<=30).some(x=>x.text===r.line.text),r.line.text);if(r.state.lastPhrase&&prevPhrase)assert.notEqual(r.state.lastPhrase,prevPhrase);}
+ if(!special)seen.push({day:i,text:r.line.text});prevPhrase=r.state.lastPhrase;state=parseLineState(r.state);
  }
  const sat=new Date(2027,1,6,12),sun=new Date(2027,1,7,12);
  assert.equal(selectLine(c,sat,"s",null).line.category,"practice");
  assert.equal(selectLine(c,sun,"s",null).line.category,"general");
+});
+
+test("30 calendar days of visits survive multiple same-day achievements",()=>{
+ const c={...ctx,target:"es-MX",practised:[],interest:null};let state=null,seen=[];
+ for(let i=0;i<35;i++)for(let completed=0;completed<3;completed++){
+ const d=new Date(2027,4,1+i,12),r=selectLine({...c,completed},d,"s",state);
+ if(!occasion(c,d)){assert.ok(!seen.some(x=>i-x.day<=30&&x.text===r.line.text));seen.push({day:i,text:r.line.text});}
+ state=parseLineState(r.state);
+ }
 });
