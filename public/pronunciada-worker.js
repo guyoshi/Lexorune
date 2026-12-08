@@ -1,7 +1,7 @@
 /* Lexorune local pronunciation worker. Audio exists only in this worker's memory.
  * Upstream WASM and model are pinned and prepared at build time. */
 "use strict";
-const base="/pronunciada/v1/",revision="568fda17cd0064dc49fd4ded480e5dd7c002e3a0";
+const base="/pronunciada/v2/",revision="568fda17cd0064dc49fd4ded480e5dd7c002e3a0";
 let started=false;
 async function asset(path,format){
  const r=await fetch(base+path,{credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
@@ -26,7 +26,7 @@ self.onmessage=async e=>{
   const model=new Uint8Array(manifest.modelSize);let offset=0;
   for(let i=0;i<manifest.modelParts.length;i++){
    const p=manifest.modelParts[i];
-   if(p.path!=="models/model-"+i+".part"||!Number.isInteger(p.size)||p.size<1||p.size>20*1024*1024||offset+p.size>model.length||!/^[a-f0-9]{64}$/.test(p.sha256))throw Error("invalid model part");
+   if(p.path!=="models/model-"+i+".bin"||!Number.isInteger(p.size)||p.size<1||p.size>20*1024*1024||offset+p.size>model.length||!/^[a-f0-9]{64}$/.test(p.sha256))throw Error("invalid model part");
    const data=await asset(p.path);if(data.length!==p.size||await digest(data)!==p.sha256)throw Error("invalid model checksum");
    model.set(data,offset);offset+=data.length;self.postMessage({type:"stage",stage:"loading",loaded:offset,total:model.length});
   }
