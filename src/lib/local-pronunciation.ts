@@ -24,33 +24,52 @@ export async function decodePronunciation(blob:Blob):Promise<Float32Array>{
  if(!Number.isFinite(audio.duration)||audio.duration<0.2||audio.duration>13)throw Error("invalid duration");
  const off=new OfflineAudioContext(1,Math.ceil(audio.duration*16000),16000),src=off.createBufferSource();
  src.buffer=audio;src.connect(off.destination);src.start();
- return (await off.startRendering()).getChannelData(0).slice();
+ const samples=(await off.startRendering()).getChannelData(0).slice();
+ for(let i=0;i<samples.length;i++){if(!Number.isFinite(samples[i]))throw Error("recording");samples[i]=Math.max(-1,Math.min(1,samples[i]));}
+ return samples;
 }
-export async function assessPronunciation(blob:Blob,phrase:string,variant:string,signal:AbortSignal,onStatus:(s:LocalPronunciationStatus,progress?:number)=>void,labStrictness?:number):Promise<LocalPronunciationResult>{
- if(!localPronunciationSupported()||!["en-GB","en-US","es-ES","es-MX"].includes(variant)||!phrase.trim()||phrase.length>160)throw Error("unavailable");
- if(signal.aborted)throw Error("cancelled");
- onStatus("loading");
- const samples=await decodePronunciation(blob);
- if(signal.aborted){samples.fill(0);throw Error("cancelled");}
- return new Promise((resolve,reject)=>{
-  const worker=new Worker("/pronunciada-worker.js");
-  let finished=false;
-  const timer=setTimeout(()=>finish(Error("timeout")),180000);
-  function finish(error?:Error,result?:LocalPronunciationResult){
-   if(finished)return;finished=true;clearTimeout(timer);signal.removeEventListener("abort",cancel);worker.terminate();
-   if(error)reject(error);else resolve(result!);
-  }
-  function cancel(){finish(Error("cancelled"));}
-  signal.addEventListener("abort",cancel,{once:true});
-  if(signal.aborted){cancel();samples.fill(0);return;}
-  worker.onerror=()=>finish(Error("unavailable"));
-  worker.onmessage=e=>{
-   const d=e.data;
-   if(d?.type==="stage"){if(d.stage==="loading"||d.stage==="scoring")onStatus(d.stage,typeof d.loaded==="number"&&typeof d.total==="number"&&d.total>0?Math.min(100,Math.round(d.loaded/d.total*100)):undefined);}
-   else if(d?.type==="error")finish(Error(d.code==="reference"?"reference":d.code==="quiet"?"quiet":"unavailable"));
-   else if(d?.type==="result"){try{finish(undefined,parseLocalPronunciationResult(d.result));}catch{finish(Error("unavailable"));}}
-   else finish(Error("unavailable"));
-  };
-  try{if(labStrictness===undefined)worker.postMessage({lang:variant.slice(0,2),phrase,samples},[samples.buffer]);else worker.postMessage({lang:variant.slice(0,2),phrase,samples,labStrictness},[samples.buffer]);}catch{finish(Error("unavailable"));}
- });
+// One warm engine per mounted practice component; release on idle, error or exit.
+export function createPronunciationEngine(){
+ let worker:Worker|null=null,language="",idle:ReturnType<typeof setTimeout>|null=null;
+ let pendingCancel:(()=>void)|null=null;
+ function release(){if(idle!==null)clearTimeout(idle);idle=null;worker?.terminate();worker=null;language="";}
+ function dispose(){pendingCancel?.();release();}
+ async function assess(blob:Blob,phrase:string,variant:string,signal:AbortSignal,onStatus:(s:LocalPronunciationStatus,progress?:number)=>void,labStrictness?:number):Promise<LocalPronunciationResult>{
+  if(!localPronunciationSupported()||!["en-GB","en-US","es-ES","es-MX"].includes(variant)||!phrase.trim()||phrase.length>160)throw Error("unavailable");
+  if(signal.aborted)throw Error("cancelled");
+  onStatus("loading");
+  let samples:Float32Array;
+  try{samples=await decodePronunciation(blob);}catch{throw Error("recording");}
+  if(signal.aborted){samples.fill(0);throw Error("cancelled");}
+  pendingCancel?.();
+  const lang=variant.slice(0,2);
+  if(worker&&language!==lang)release();
+  if(idle!==null)clearTimeout(idle);idle=null;
+  try{if(!worker){worker=new Worker("/pronunciada-worker.js?engine=2");language=lang;}}catch{samples.fill(0);throw Error("runtime");}
+  const active=worker;
+  return new Promise((resolve,reject)=>{
+   let finished=false;
+   const timer=setTimeout(()=>finish(Error("timeout")),180000);
+   function finish(error?:Error,result?:LocalPronunciationResult){
+    if(finished)return;finished=true;clearTimeout(timer);signal.removeEventListener("abort",cancel);
+    active.onmessage=null;active.onerror=null;active.onmessageerror=null;pendingCancel=null;
+    if(error){release();reject(error);}
+    else{idle=setTimeout(release,60000);resolve(result!);}
+   }
+   function cancel(){finish(Error("cancelled"));}
+   pendingCancel=cancel;signal.addEventListener("abort",cancel,{once:true});
+   if(signal.aborted){samples.fill(0);cancel();return;}
+   active.onerror=()=>finish(Error("runtime"));
+   active.onmessageerror=()=>finish(Error("runtime"));
+   active.onmessage=e=>{
+    const d=e.data;
+    if(d?.type==="stage"){if(d.stage==="loading"||d.stage==="scoring")onStatus(d.stage,typeof d.loaded==="number"&&typeof d.total==="number"&&d.total>0?Math.min(100,Math.round(d.loaded/d.total*100)):undefined);}
+    else if(d?.type==="error")finish(Error(["reference","quiet","recording","assets","runtime","scoring"].includes(d.code)?d.code:"unavailable"));
+    else if(d?.type==="result"){try{finish(undefined,parseLocalPronunciationResult(d.result));}catch{finish(Error("result"));}}
+    else finish(Error("result"));
+   };
+   try{active.postMessage({lang,phrase,samples,labStrictness},[samples.buffer]);}catch{if(samples.byteLength)samples.fill(0);finish(Error("runtime"));}
+  });
+ }
+ return {assess,dispose};
 }

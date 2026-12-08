@@ -9,11 +9,11 @@ test("local results validate real probabilities and suggest a single uncertain w
  for(const x of [null,{error:"not ready"},{...sample,prob:NaN},{...sample,words:[]},{...sample,words:[{text:"x",prob:2,omitted:false}]}])assert.throws(()=>parseLocalPronunciationResult(x));
  assert.equal(localPronunciationSupported(),false);
 });
-test("scoring stays in a disposable local worker and never approves a phase",()=>{
+test("scoring stays in a bounded reusable local worker and never approves a phase",()=>{
  const c=read("src/lib/local-pronunciation.ts"),w=read("public/pronunciada-worker.js"),p=read("src/PronunciationPractice.tsx");
  assert.match(c,/OfflineAudioContext\(1,Math.ceil\(audio.duration\*16000\),16000\)/);
- assert.match(c,/worker\.postMessage\(\{lang:variant.slice\(0,2\),phrase,samples\},\[samples.buffer\]\)/);
- assert.match(c,/worker.terminate\(\)/);
+ assert.match(c,/active\.postMessage\(\{lang,phrase,samples,labStrictness\},\[samples.buffer\]\)/);
+ assert.match(c,/worker\?\.terminate\(\)/);
  assert.match(w,/createPronunciationScorer\(self.Module,model,bundle,1\)/);
  assert.match(w,/scorer.score\(samples,16000,target,0.3\)/);
  assert.match(w,/samples.fill\(0\)/);
@@ -52,3 +52,5 @@ test("versioned public pronunciation assets share a cache; never cache recording
  assert.match(s,/\["en","es"\].flatMap/);
  assert.doesNotMatch(s,/cache.put\(request,.*audio/);
 });
+
+test("repeated scoring reuses one engine, failures and idle release resources, retry keeps audio",()=>{const c=read("src/lib/local-pronunciation.ts"),w=read("public/pronunciada-worker.js"),p=read("src/PronunciationPractice.tsx");assert.match(w,/if\(!scorer\)/);assert.match(w,/busy=false;\}/);assert.match(c,/idle=setTimeout\(release,60000\)/);assert.match(c,/if\(error\)\{release\(\);reject\(error\);\}/);assert.match(p,/engine.current\?\.dispose\(\);void assess\(\)/);assert.match(p,/Código do diagnóstico local/);});

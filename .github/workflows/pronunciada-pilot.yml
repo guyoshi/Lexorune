@@ -55,7 +55,14 @@ jobs:
                 const authored=await score(pcm.slice(),reference,false);
                 const lab=await score(pcm.slice(),reference,false,.8);
                 const quiet=await score(new Float32Array(16000),reference,false);
-                return {valid,authored,lab,quiet};
+                const warm=await new Promise((resolve,reject)=>{
+                  const worker=new Worker('/pronunciada-worker.js?engine=2'),results=[],timer=setTimeout(()=>{worker.terminate();reject(Error('warm timeout'));},180000);
+                  let attempt=0,loads=0;
+                  const send=()=>{const samples=attempt===3?new Float32Array(16000):pcm.slice();worker.postMessage({lang,phrase:reference,samples,labStrictness:attempt%2?.8:.3},[samples.buffer]);};
+                  worker.onerror=e=>{clearTimeout(timer);worker.terminate();reject(Error(e.message));};
+                  worker.onmessage=e=>{const d=e.data;if(d.type==='stage'&&d.stage==='loading')loads++;if(d.type==='result'||d.type==='error'){results.push(d);attempt++;if(attempt<7)send();else{clearTimeout(timer);worker.terminate();resolve({results,loads});}}};send();
+                });
+                return {valid,authored,lab,quiet,warm};
               },lang);
               assert.equal(result.valid.type,'result',JSON.stringify(result.valid));
               assert.equal(result.authored.type,'result',JSON.stringify(result.authored));
@@ -66,6 +73,10 @@ jobs:
                 console.log(lang,'real score',x.prob,'words',x.words.length,'warnings',JSON.stringify(x.warnings));
               }
               assert.equal(result.quiet.code,'quiet');
+              assert.equal(result.warm.results.length,7);
+              for(const [i,r] of result.warm.results.entries())if(i===3)assert.equal(r.code,'quiet');else assert.equal(r.type,'result',JSON.stringify(r));
+              assert.equal(result.warm.loads,4,'model loads only once per warm worker');
+              console.log(lang,'six consecutive scores with intervening silence succeeded in same worker');
               assert.deepEqual(outbound,[]);
               const cached=await page.evaluate(async()=>{const cache=await caches.open('lexorune-pronunciada-v2');return (await cache.keys()).map(x=>new URL(x.url).pathname).sort();});
               for(const p of ['manifest.json','pronunciada.js','pronunciada-wasm-main.js','pronunciada-wasm-main.wasm','models/model-0.bin','models/model-1.bin','models/model-2.bin','models/pronunciada-'+lang+'.bin','targets/'+lang+'.json'])assert.ok(cached.includes('/pronunciada/v2/'+p),'missing cache entry '+p);
