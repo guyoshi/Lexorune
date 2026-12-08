@@ -18,8 +18,8 @@ export function StudioAiLab(){
  const request:TeachingRequest={id:"studio-synthetic-v1",world_id:"island",target_locale:variant,curriculum_version:curriculum.version};
  const base=new Date(2027,1,1,12),today=new Date(2027,1,1+offset,12);
  const practiced=earlyPhases[0].chunks.slice(0,3).map(c=>({id:c.id,phrase:target(c,variant),practisedAt:base.toISOString()}));
- const context:SuggestionContext={locale,target:variant,interest:interest||null,interestDetail:detail.trim().slice(0,120)||null,practised:practiced,journey:{completed:1,approved:[],available:["island.greet"]}};
- const lexoContext:LexoContext={locale,target:variant,interest:interest||null,practised:practiced,country:"PT",completed:1};
+ const context:SuggestionContext={worldId:"island",locale,target:variant,interest:interest||null,interestDetail:detail.trim().slice(0,120)||null,practised:practiced,journey:{completed:1,approved:[],available:["island.greet"]}};
+ const lexoContext:LexoContext={worldId:"island",locale,target:variant,interest:interest||null,practised:practiced,country:"PT",completed:1};
  const prompt=kind==="lexo"?lexoSuggestionPrompt(context):packPrompt(request,options,goal,locale,"beginner",[],interest?{interest,detail:detail.trim().slice(0,120)}:undefined);
  function reset(){setRaw("");setLines(null);setSlots(null);setError("");setAnswer("");setChecked(false);}
  function inspect(){try{if(kind==="lexo")setLines(parseLexoSuggestions(raw,context));else setSlots(parseTeachingResponse(raw,request,options));setError("");setChecked(false);}catch{setLines(null);setSlots(null);setError(l("Resposta inválida para esta missão. Use apenas as opções e os identificadores permitidos.","Invalid reply for this mission. Use only the allowed options and identifiers."));}}
