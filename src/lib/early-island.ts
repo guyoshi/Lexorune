@@ -1,3 +1,4 @@
+import {scenarioPlace} from "./scenario-templates.ts";
 // Original authored core: shared within each language, regional display overrides below.
 export type TargetLocale="en-GB"|"en-US"|"es-ES"|"es-MX";
 export type SupportLocale="pt-BR"|"en-GB";
@@ -165,9 +166,8 @@ export function languageNote(phase:string,targetLocale:TargetLocale,ui:SupportLo
 }
 
 // Approved context changes the real exercise prompt, not merely a decorative badge.
-export function contextualPracticePrompt(a:EarlyActivity,context:string,ui:SupportLocale){
- const places:Record<string,[string,string]>={travel:["na recepção de um hotel","at hotel reception"],work:["no trabalho","at work"],study:["na escola","at school"],daily_life:["numa loja","in a shop"],culture:["num museu","in a museum"],community:["num centro comunitário","at a community centre"]};
- const place=places[context]??places.community,loc=ui==="en-GB"?1:0;
+export function contextualPracticePrompt(a:EarlyActivity,context:string,ui:SupportLocale,seed=""){
+ const place=scenarioPlace(context,seed),loc=ui==="en-GB"?1:0;
  const prompts:Record<string,[string,string]>={
  "hello":[`Você chega ${place[0]}. Cumprimente sem indicar horário.`,`You arrive ${place[1]}. Greet someone without mentioning the time.`],
  "morning":[`São 9h. Você chega ${place[0]}. Cumprimente.`,`It is 9 am. You arrive ${place[1]}. Greet someone.`],
