@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {pronunciationFeedback} from "../src/lib/local-pronunciation.ts";
+import {defaultGameMix} from "../src/lib/sfx.ts";
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+test("course autoplay is default and uses gesture-unlocked shared context after download",()=>{
+ assert.equal(defaultGameMix.autoplayEnabled,true);
+ const s=read("src/lib/course-audio.ts"),effects=read("src/lib/sfx.ts");
+ assert.match(effects,/coursePlaybackContext\(\):AudioContext\|null\{return unlocked&&visible\(\)&&ctx\?\.state==="running"\?ctx:null/);
+ assert.match(s,/context\.decodeAudioData\(await clip\.arrayBuffer\(\)\)/);
+ assert.match(s,/if\(!active\(\)\)return;\s*if\(context\.state==="running"\)/);
+ assert.match(s,/source\.onended=null;try\{source\.stop\(\)/);
+ assert.match(read("src/IslandStudy.tsx"),/\["discover","listen"\]\.includes\(a\.kind\)/);
+ assert.match(read("src/PronunciationPractice.tsx"),/useAutoPlayback\(independent\?null/);
+});
+test("feedback distinguishes clear suggestion, uncertainty and no suggestion without changing assessment",()=>{
+ const word=(prob,omitted=false)=>({text:"Hola",prob,omitted});
+ const result=(words,warnings=[])=>({prob:.5,words,warnings,focus:null});
+ assert.equal(pronunciationFeedback(result([word(.8)]),"Hola").kind,"no-signal");
+ assert.equal(pronunciationFeedback(result([word(.1)]),"Hola").kind,"practice");
+ assert.equal(pronunciationFeedback(result([word(.8,true)]),"Hola").kind,"coverage");
+ assert.equal(pronunciationFeedback(result([word(.8)],["warning"]),"Hola").kind,"uncertain");
+ const s=read("src/PronunciationPractice.tsx");
+ assert.match(s,/pronunciation-loading.*role="status"/);
+ assert.match(s,/assessmentProgress!==undefined&&<><progress max=\{100\}/);
+ assert.match(s,/Muito bem!/);
+ assert.match(s,/Não encontrei nenhum ajuste claro/);
+ assert.match(s,/não uma confirmação de pronúncia correta/);
+ assert.match(s,/pronunciation-credits/);
+});
