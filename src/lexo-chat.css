@@ -1,1 +1,44 @@
 .lexo-chat{display:grid;gap:12px;border:1px solid var(--border,#9ba5a2);border-radius:18px;padding:12px;max-width:640px;margin:auto;width:100%;min-width:0}.lexo-chat header{display:flex;align-items:center;gap:10px}.lexo-chat header>div{flex:1;display:grid;gap:3px}.lexo-chat-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f0d7ae;font-size:25px}.lexo-chat header button,.lexo-compose button{min-width:44px;width:44px;min-height:44px;padding:8px;display:grid;place-items:center}.lexo-chat-history{height:320px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:12px;background:var(--surface,#f2f0e9);min-width:0}.lexo-bubble{display:grid;gap:5px;border-radius:12px;padding:10px 12px;width:fit-content;max-width:86%;white-space:pre-wrap;overflow-wrap:anywhere;flex-shrink:0}.lexo-bubble.lexo{align-self:flex-start;background:#fff;color:#302b24;border-bottom-left-radius:3px}.lexo-bubble.user{align-self:flex-end;background:#dcebc8;color:#273922;border-bottom-right-radius:3px}.lexo-bubble small{font-size:.72rem;text-align:right}.lexo-bubble audio{width:100%;max-width:230px;height:42px}.lexo-compose{display:flex;gap:8px;align-items:center;min-width:0}.lexo-compose textarea{flex:1;min-width:0;margin:0;resize:vertical}.lexo-chat>small{font-size:.8rem;line-height:1.4}.lexo-chat .rune-icon{width:21px;height:21px}
+
+/* Messenger layout: the history is the sole scrolling area. Studio keeps its own compact panel. */
+.whatslexo{--chat-bg:#e8f4f9;--chat-in:#fff;--chat-out:#dcefd3;--chat-ink:#26333d;--chat-muted:#52646d;--chat-edge:#b8ced7;--chat-compose:#fff;--chat-accent:#347e69;color:var(--chat-ink);display:flex;flex-direction:column;min-height:0;gap:6px;max-width:760px;margin:0 auto;width:100%}
+:root[data-theme=dark] .whatslexo{--chat-bg:#17242d;--chat-in:#293c48;--chat-out:#285047;--chat-ink:#f2f4ef;--chat-muted:#bacdd0;--chat-edge:#49616d;--chat-compose:#263742;--chat-accent:#9adcc7}
+@media(prefers-color-scheme:dark){:root[data-theme=auto] .whatslexo{--chat-bg:#17242d;--chat-in:#293c48;--chat-out:#285047;--chat-ink:#f2f4ef;--chat-muted:#bacdd0;--chat-edge:#49616d;--chat-compose:#263742;--chat-accent:#9adcc7}}
+.whatslexo>.page-heading{flex:0 0 auto;margin:0;padding:0 4px;min-height:44px}
+.whatslexo>.page-heading h2{font-size:clamp(1.15rem,4.5vw,1.65rem);color:var(--ink)}
+.lexo-chat-learner{display:flex;flex-direction:column;flex:1;min-height:0;max-width:none;gap:0;border:0;border-radius:0;padding:0;margin:0;background:transparent}
+.lexo-chat-learner>header{flex:0 0 auto;padding:7px 8px 10px;gap:9px}
+.lexo-chat-avatar img{width:40px;height:40px;object-fit:contain}
+.lexo-chat-learner>header strong{font-size:1.04rem;line-height:1.2;color:var(--ink)}
+.lexo-chat-learner>header small{font-size:.76rem;color:var(--muted)}
+.lexo-chat-learner>header button.chat-new{border:0;box-shadow:none;background:transparent;color:var(--ink);margin:0;border-radius:50%}
+.lexo-chat-learner .lexo-chat-history{flex:1;min-height:0;height:auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;display:flex;flex-direction:column;gap:9px;background:var(--chat-bg);padding:12px 10px;border:1px solid var(--chat-edge);border-radius:16px}
+.lexo-chat-learner .lexo-bubble{position:relative;max-width:86%;min-width:0;padding:9px 12px 5px;line-height:1.42;font-size:.95rem;gap:4px;box-shadow:0 1px 2px #0001;color:var(--chat-ink)}
+.lexo-chat-learner .lexo-bubble.lexo{background:var(--chat-in);border-bottom-left-radius:3px}
+.lexo-chat-learner .lexo-bubble.user{background:var(--chat-out);border-bottom-right-radius:3px}
+.lexo-chat-learner .lexo-bubble small{color:var(--chat-muted);font-size:.7rem}
+.lexo-chat-learner .chat-time{justify-self:end;white-space:nowrap;line-height:1.2}
+.lexo-chat-learner .chat-transcript{font-size:.82rem;color:var(--chat-muted)}
+.lexo-chat-learner .chat-audio{display:flex;align-items:center;gap:5px;min-width:0}
+.lexo-chat-learner .chat-audio audio{width:min(230px,55vw);height:40px;max-width:100%}
+.lexo-chat-learner .lexo-voice-button{display:flex;align-items:center;gap:6px;width:fit-content;min-height:36px;border:0;box-shadow:none;background:transparent;color:var(--chat-accent);margin:0;padding:4px;font-size:.8rem}
+.lexo-chat-learner .chat-notices{flex:0 1 auto;max-height:70px;overflow:auto;min-height:0;padding:0 5px}
+.lexo-chat-learner .chat-notices p{font-size:.78rem;line-height:1.3;margin:4px 0;color:var(--ink)}
+.lexo-chat-learner .lexo-compose{flex:0 0 auto;padding:8px 0 0;gap:7px;align-items:flex-end}
+.lexo-chat-learner .lexo-compose textarea{resize:none;min-height:46px;max-height:80px;overflow-y:auto;border:1px solid var(--chat-edge);border-radius:24px;padding:12px 15px;box-shadow:none;line-height:1.25;font:inherit;font-size:16px;background:var(--chat-compose);color:var(--chat-ink)}
+.lexo-chat-learner .lexo-compose .chat-action{flex:0 0 46px;min-width:46px;max-width:46px;width:46px;height:46px;min-height:46px;margin:0;border-radius:50%;border:1px solid var(--chat-edge);box-shadow:none;background:var(--cta);color:var(--on-cta)}
+.lexo-chat-learner .chat-recording{flex:1;min-width:0;border-radius:24px;background:var(--chat-compose);padding:10px;font-size:.83rem;color:var(--chat-ink)}
+.lexo-chat-learner .chat-typing{font-size:.85rem;letter-spacing:3px;color:var(--chat-muted)}
+@media(min-width:1000px){.shell.signed-in:has(.whatslexo){height:100dvh;min-height:0;overflow:hidden;padding-bottom:14px;gap:8px}.shell.signed-in:has(.whatslexo)>.brand{flex:0 0 auto}.shell.signed-in:has(.whatslexo)>.panel{flex:1;min-height:0;display:flex;overflow:hidden}.whatslexo{height:100%}.whatslexo>.notice{overflow:auto}}
+@media(max-width:999px){
+ html:has(.whatslexo),body:has(.whatslexo){overflow:hidden;overscroll-behavior:none}
+ .shell.signed-in:has(.whatslexo){position:fixed;top:var(--visual-top,0px);left:0;right:0;height:var(--visual-height,100dvh);min-height:0;max-width:740px;overflow:hidden;padding:max(4px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:4px;margin:0 auto}
+ .shell.signed-in:has(.whatslexo)>.brand{flex:0 0 auto;position:relative;top:auto}
+ .shell.signed-in:has(.whatslexo)>.panel{display:flex;flex:1;min-height:0;width:100%;overflow:hidden}
+ .whatslexo{height:100%;min-height:0}
+ .whatslexo>.notice{overflow:auto}
+ :root[data-keyboard-open] .shell.signed-in:has(.whatslexo){padding-bottom:4px}
+ :root[data-keyboard-open] .lexo-chat-learner>header{padding-block:3px}
+ :root[data-keyboard-open] .lexo-chat-learner>header .lexo-chat-avatar{width:32px;height:32px}
+ :root[data-keyboard-open] .lexo-chat-learner>header .lexo-chat-avatar img{width:30px;height:30px}
+}
