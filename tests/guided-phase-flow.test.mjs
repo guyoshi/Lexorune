@@ -37,6 +37,6 @@ test("only one real-life step is mounted; report and AI do not clutter completio
  assert.equal((s.match(/<OralApplication\b/g)??[]).length,1);assert.match(s,/<OralApplication guided/);
  assert.match(s,/onComplete=\{hasExercises=>\{if\(hasExercises\)finishGuided\("create"\)/);
  const end=s.slice(s.indexOf("if(run.completed_at&&!feedback){"),s.indexOf("if(run.completed_at&&!feedback){")+4300);
- assert.match(end,/<StageCelebration/);assert.doesNotMatch(end,/run\.correct|spent<60|<LearningMemory|<OralApplication|setExchangeRun/);
+ assert.match(end,/<StageCelebration/);assert.match(end,/<\/StageCelebration>\{!village&&passed&&run.mode==="transfer"&&firstApproval&&practiceId&&<LearningMemory/);assert.doesNotMatch(end,/run\.correct|spent<60|<LearningMemory|<OralApplication|setExchangeRun/);
  assert.match(room,/Agora você já consegue, por escrito/);assert.match(room,/<details key=\{c.id\}/);assert.match(voice,/softFeedback\?l\("Soou bem!"/);
 });
