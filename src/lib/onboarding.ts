@@ -89,3 +89,22 @@ export function prepareAdventureDraft(draft:AdventureDraft,firstTarget?:string):
  const same=draft.input.target_locale===firstTarget;
  return {input:chooseTarget(same?draft.input:defaultAdventure(),firstTarget),step:0,firstTarget};
 }
+
+// v5 uses semantic step IDs; preserve legacy answers when removing redundant questions.
+export function profileWizardOrder(seed?:string){return validFirstTarget(seed)?[0,2,4]:[0,2,3,4];}
+export function prepareFirstProfileDraft(draft:FirstProfileDraft,initial:Profile,seed?:string):FirstProfileDraft{
+ const old=draft.version===5?draft:upgradeFirstProfileDraft(draft,initial),profile={...initial,...old.profile,user_id:initial.user_id,interface_locale:initial.interface_locale,theme:initial.theme};
+ const firstTarget=validFirstTarget(seed)?seed:validFirstTarget(old.firstTarget)?old.firstTarget:"";
+ const order=profileWizardOrder(seed);let step=old.step===1?2:old.step===5?4:old.step;
+ if(!profile.display_name.trim()||!validBirthDate(profile.birth_date))step=0;
+ else if(!(profile.origin_country.trim()||profile.residence_country.trim()))step=Math.min(step,2);
+ else if(!firstTarget&&step>3)step=3;
+ if(!order.includes(step))step=order.find(x=>x>=step)??order[0];
+ return {...old,profile,version:5,localeChosen:true,firstTarget,step};
+}
+export function readFirstTarget(userId:string){const key=firstTargetKey(userId);try{const v=localStorage.getItem(key);if(validFirstTarget(v))return v;}catch{}const old=readDraft(key,{target:""}).target;return validFirstTarget(old)?old:"";}
+export function saveFirstTarget(userId:string,target:string){if(!validFirstTarget(target))return;const key=firstTargetKey(userId);saveDraft(key,{target});try{localStorage.setItem(key,target);}catch{}}
+export function clearFirstTarget(userId:string){const key=firstTargetKey(userId);clearDraft(key);try{localStorage.removeItem(key);}catch{}}
+const resetTargetKey=(userId:string)=>"lexorune:first-target-reset:"+userId;
+export function markFirstTargetReset(userId:string){try{localStorage.setItem(resetTargetKey(userId),"1");}catch{}try{sessionStorage.setItem(resetTargetKey(userId),"1");}catch{}}
+export function initialTargetAfterReset(userId:string,target:unknown){try{if(localStorage.getItem(resetTargetKey(userId))==="1")return "";}catch{}try{if(sessionStorage.getItem(resetTargetKey(userId))==="1")return "";}catch{}return validFirstTarget(target)?target:"";}

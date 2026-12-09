@@ -71,7 +71,7 @@ jobs:
           const metrics={profiles:4,onboarded:3,active7:2,started7:8,completed7:5,review7:12,daily:Array.from({length:7},(_,i)=>({day:'2026-01-0'+(i+1),active:i%3,reviews:i}))};
           try{
             for(const [name,opts] of [['desktop',{viewport:{width:1366,height:768}}],['mobile',{...devices['Pixel 7']}]]) {
-              const c=await browser.newContext(opts);await seed(c);const p=await c.newPage(),errors=[];
+              const c=await browser.newContext({...opts,locale:"pt-BR"});await seed(c);const p=await c.newPage(),errors=[];
               p.on('pageerror',e=>errors.push(e.message));
               await c.route('https://studio-fixture.supabase.co/**',async route=>{
                 const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
@@ -354,7 +354,7 @@ jobs:
               console.log(name,'room transitions, progressive reader, glossary, continuous synthetic narration, movie transcript and isolated previews passed');
               await c.close();
             }
-            const c=await browser.newContext();await seed(c);const p=await c.newPage();
+            const c=await browser.newContext({locale:"pt-BR"});await seed(c);const p=await c.newPage();
             await c.route('https://studio-fixture.supabase.co/**',route=>route.fulfill({status:403,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'POST,OPTIONS'},json:{admin:false}}));
             await p.goto(origin+'/tests/studio-preview.html');
             await p.getByText('Acesso não autorizado ou painel indisponível.').waitFor();
