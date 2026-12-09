@@ -443,3 +443,6 @@ A pedido do criador: objetivo diário visível (1 revisão + 1 aula, 15/30 min c
 
 
 08/12/2026 — Studio: proprietário confirmado abre administrador antes de onboarding, modo Jogo voluntário, laboratório IA manual isolado (mesmos validadores, exemplos locais, comparação de falas e aulas), CSS de seleção touch/desktop estabilizado. Lexo prioriza expressões realmente praticadas há 2–3 dias civis sem ultrapassar datas especiais; 7 falas de aniversário e 3 por ocasião catalogada, sem exportar datas privadas. CI 238/238 em 48170310335. Teste real proprietário/dispositivo e resposta IA externa pendentes. Sem versão nova. [Relatório]( docs/technical/STUDIO_AI_AND_LEXO.md)
+
+
+08/12/2026 — Mundo 2, Vila das Conexões: prévia editorial navegável em Studio > Aulas, 9 fases EN / 10 ES, três modelos por fase, duas descobertas de expressão e dois postais por variante, mapa vetorial preliminar e biblioteca vazia após village.profile + pack simulado. Nenhuma aprovação real, persistência, migração, ativação pública do mundo ou livro criado. Versão 0.2.0 mantida. Ver [especificação e pendências](docs/game/VILLAGE_WORLD_PREVIEW.md). Próximo: autoramento integral e integração de pack/gates/rota por world e locale, acabamento visual e testes autenticados; não declarar Mundo 2 concluído.
