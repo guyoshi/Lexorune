@@ -1,6 +1,6 @@
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
-import {parsePilotInput,pilotMessages,pilotReservation,parsePilotReply,pilotModel,pilotMaxCompletion,worldPackMessages,parseWorldPackReply,parseCompanionChoices,companionMessages,parseCompanionReply,chatFreeEnds,chatSpeechText,chatReplyHash,chatAudioKey} from "./protocol.ts";
-import type {WorldChoice,CompanionChoice} from "./protocol.ts";
+import {parsePilotInput,pilotMessages,pilotReservation,parsePilotReply,pilotModel,pilotMaxCompletion,worldPackMessages,parseWorldPackReply,parseCompanionChoices,companionMessages,parseCompanionReply,chatFreeEnds,chatSpeechText,chatReplyHash,chatAudioKey,lexoGuard,localLexoRedirect,contextualLexoMessages,parseContextualLexoReply} from "./protocol.ts";
+import type {WorldChoice,CompanionChoice,ContextualCourse,PilotInput} from "./protocol.ts";
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
 const uid="8952017f-b1a7-4bd0-91f2-c6bd83e7299c"; // Same confirmed creator as Studio.
 const uuid=(x:unknown):x is string=>typeof x==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
@@ -62,9 +62,9 @@ Deno.serve(async req=>{
    return reply({url:url.data.signedUrl,cached:false});
   }catch{await admin.from("lexorune_chat_audio").update({state:"failed"}).eq("asset_key",asset).eq("user_id",uid);return reply({error:"audio_review_required"},502);}
  }
- if(!uuid(b.requestId)||!["test","prepare_world","companion_choice"].includes(b.action))return reply({error:"invalid"},400);
+ if(!uuid(b.requestId)||!["test","prepare_world","companion_choice","whatslexo"].includes(b.action))return reply({error:"invalid"},400);
  if(!enabled)return reply({error:"disabled"},503);
- let purpose:string,messages:{role:string;content:string}[],worldOptions:WorldChoice[]|null=null,companionOptions:CompanionChoice[]|null=null;
+ let purpose:string,messages:{role:string;content:string}[],worldOptions:WorldChoice[]|null=null,companionOptions:CompanionChoice[]|null=null,course:ContextualCourse|null=null,chatInput:PilotInput|null=null,memoryRevision:number|null=null;
  if(b.action==="prepare_world"){
   // Resolve the request and all choices from the owner's authenticated server data.
   const request=await admin.from("world_pack_requests").select("id,adventure_id,world_id,target_locale,curriculum_version").eq("id",b.requestId).eq("user_id",uid).maybeSingle();
@@ -96,6 +96,29 @@ Deno.serve(async req=>{
   const level=["beginner","some","intermediate","advanced","unsure"].includes(a.data.self_reported_level)?a.data.self_reported_level:"unsure";
   const interest=consent&&["games","films","travel","nature","food","sport","reading"].includes(m.data?.interest)?m.data?.interest:undefined;
   companionOptions=choices;purpose=b.purpose;messages=companionMessages(choices,{purpose,variant:a.data.target_locale,ui:p.data?.interface_locale==="en-GB"?"en-GB":"pt-BR",goal,level,interest});
+ }else if(b.action==="whatslexo"){
+  if(b.confirm!==true||!uuid(b.adventureId))return reply({error:"invalid"},400);
+  const [a,p,m]=await Promise.all([admin.from("adventures").select("target_locale,goal,self_reported_level").eq("id",b.adventureId).eq("user_id",uid).maybeSingle(),admin.from("profiles").select("interface_locale,birth_date").eq("user_id",uid).maybeSingle(),admin.from("learner_personal_memory").select("personalisation_consent,interest,interest_question_state,revision").eq("user_id",uid).maybeSingle()]);
+  if(a.error||p.error||m.error||!a.data||!p.data)return reply({error:"invalid"},400);
+  const ui=p.data.interface_locale==="en-GB"?"en-GB":"pt-BR";
+  const input=parsePilotInput({purpose:"chat",variant:a.data.target_locale,ui,message:b.message,history:b.history});
+  if(!input)return reply({error:"invalid"},400);
+  const blocked=lexoGuard(input.message);
+  if(blocked)return reply({result:localLexoRedirect(ui,blocked),usage:{inputTokens:0,outputTokens:0,reserved:0,elapsed:0},speechRequestId:null,local:true});
+  if(input.history&&(lexoGuard(input.history.learner)||lexoGuard(input.history.lexo)))delete input.history;
+  const [approved,options]=await Promise.all([
+   admin.from("locale_phase_approvals").select("phase_id,transfer_at,retained_at").eq("adventure_id",b.adventureId).eq("target_locale",a.data.target_locale).eq("route_version","0.1.0").not("transfer_at","is",null).order("transfer_at",{ascending:false}).limit(12),
+   admin.from("curriculum_locale_phases").select("phase_id,phrase_options").eq("target_locale",a.data.target_locale).eq("route_version","0.1.0").eq("world_id","island").order("display_order").limit(30)
+  ]);
+  if(approved.error||options.error)return reply({error:"context_unavailable"},503);
+  const ids=(approved.data??[]).map(r=>r.phase_id).filter(x=>typeof x==="string");
+  const examples=(options.data??[]).filter(r=>ids.includes(r.phase_id)).flatMap(r=>Array.isArray(r.phrase_options)?r.phrase_options.filter((v:unknown)=>typeof v==="string"&&v.length<=80).slice(0,1):[]).slice(-6);
+  const today=new Date();today.setUTCFullYear(today.getUTCFullYear()-18);
+  const consent=m.data?.personalisation_consent===true&&typeof p.data.birth_date==="string"&&p.data.birth_date<=today.toISOString().slice(0,10)&&b.useMemory===true;
+  const interest=consent&&["games","films","travel","nature","food","sport","reading"].includes(m.data?.interest)?m.data?.interest:undefined;
+  const allowMemory=consent&&m.data?.interest===null&&m.data?.interest_question_state==="unasked";
+  course={variant:input.variant,ui,goal:["travel","work","everyday","study","culture","other"].includes(a.data.goal)?a.data.goal:"other",declaredLevel:["beginner","some","intermediate","advanced","unsure"].includes(a.data.self_reported_level)?a.data.self_reported_level:"unsure",approvedPhases:ids.slice(0,8),reviewedExamples:examples,interest,allowMemory};
+  memoryRevision=allowMemory?Number(m.data?.revision):null;chatInput=input;purpose="chat";messages=contextualLexoMessages(input,course);
  }else{
   const input=parsePilotInput(b);if(!input)return reply({error:"invalid"},400);messages=pilotMessages(input);purpose=input.purpose;
  }
@@ -108,7 +131,7 @@ Deno.serve(async req=>{
  let inputTokens:number|null=null,outputTokens:number|null=null,status="failed",result=null;
  try{
   const response=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:pilotModel,messages,max_completion_tokens:pilotMaxCompletion,reasoning_effort:"low",response_format:{type:"json_object"},temperature:0.2}),signal:AbortSignal.timeout(25000)});
-  if(response.ok){const data=await response.json();inputTokens=safeCount(data.usage?.prompt_tokens);outputTokens=safeCount(data.usage?.completion_tokens);result=worldOptions?parseWorldPackReply(data.choices?.[0]?.message?.content,worldOptions):companionOptions?parseCompanionReply(data.choices?.[0]?.message?.content,companionOptions):parsePilotReply(data.choices?.[0]?.message?.content);if(result&&inputTokens!==null&&outputTokens!==null)status="ok";}
+  if(response.ok){const data=await response.json();inputTokens=safeCount(data.usage?.prompt_tokens);outputTokens=safeCount(data.usage?.completion_tokens);result=worldOptions?parseWorldPackReply(data.choices?.[0]?.message?.content,worldOptions):companionOptions?parseCompanionReply(data.choices?.[0]?.message?.content,companionOptions):course&&chatInput?parseContextualLexoReply(data.choices?.[0]?.message?.content,chatInput,course):parsePilotReply(data.choices?.[0]?.message?.content);if(result&&inputTokens!==null&&outputTokens!==null)status="ok";}
  }catch{/* No retry; uncertain provider usage remains reserved. */}
  const elapsed=Math.min(120000,Date.now()-start);
  const spoken=status==="ok"&&b.action==="test"&&result&&"feedback" in result&&typeof result.feedback==="string"?chatSpeechText([result.feedback,result.next].filter(Boolean).join("\n")):null;
@@ -116,6 +139,10 @@ Deno.serve(async req=>{
  const settled=await admin.from("lexorune_ai_pilot_usage").update({status,input_tokens:inputTokens,output_tokens:outputTokens,elapsed_ms:elapsed,reply_audio_hash}).eq("request_id",b.requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
  if(settled.error||!settled.data)return reply({error:"ledger_unavailable"},503);
  if(status!=="ok")return reply({error:"provider_unavailable"},503);
+ // Recheck consent and revision atomically; never overwrite existing memory or retry a conflict.
+ if(course?.allowMemory&&memoryRevision!==null&&result&&"memoryInterest" in result&&typeof result.memoryInterest==="string"){
+  await admin.from("learner_personal_memory").update({interest:result.memoryInterest,interest_question_state:"answered"}).eq("user_id",uid).eq("revision",memoryRevision).eq("personalisation_consent",true).eq("interest_question_state","unasked").is("interest",null);
+ }
  return reply({result,speechRequestId:reply_audio_hash?b.requestId:null,usage:{inputTokens,outputTokens,reserved,elapsed}});
  }catch{return reply({error:"unavailable"},503);}
 });
