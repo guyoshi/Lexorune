@@ -12,7 +12,7 @@ import {sharedInterest} from "./lib/ai-exchange";
 import {AiHandoff} from "./AiHandoff";
 import {islandPhases} from "./lib/island-phases";
 const fields="id,world_id,target_locale,curriculum_version";
-export function TeachingPack({world="island",adventure,preferredAi,knownLanguages=[],onExit,onEnter}:{world?:"island"|"village";adventure:Adventure;preferredAi:Profile["preferred_ai"];knownLanguages?:readonly string[];onExit:()=>void;onEnter:()=>void}){
+export function ManualTeachingPack({world="island",adventure,preferredAi,knownLanguages=[],onExit,onEnter}:{world?:"island"|"village";adventure:Adventure;preferredAi:Profile["preferred_ai"];knownLanguages?:readonly string[];onExit:()=>void;onEnter:()=>void}){
  const {prefs,ready:preferencesReady}=useExchangePreferences(adventure);
  const {t,locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [options,setOptions]=useState<PackOption[]>([]),[req,setReq]=useState<TeachingRequest|null>(null),[raw,setRaw]=useState(""),[preview,setPreview]=useState<TeachingSlots|null>(null),[saved,setSaved]=useState(false),[busy,setBusy]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState(""),[show,setShow]=useState(false),[retry,setRetry]=useState(0),[standardMode,setStandardMode]=useState(false),[shareLanguages,setShareLanguages]=useState(false),[shareInterest,setShareInterest]=useState(false);
@@ -33,4 +33,41 @@ export function TeachingPack({world="island",adventure,preferredAi,knownLanguage
  {preview&&<><details open={!saved}><summary>{l("Conteúdo selecionado","Selected content")} ({options.length})</summary>{options.map(o=><div key={o.id} className="notice"><strong>{t(islandPhases.find(p=>p.id===o.id)?.title??o.id)}</strong><p>{contextLabel(preview[o.id].context,locale)} · <span lang={adventure.target_locale}>{preview[o.id].phrase}</span></p></div>)}</details>{!saved&&<button disabled={busy} onClick={save}>{l("Confirmar preparação","Confirm preparation")}</button>}</>}
  {saved&&<button onClick={()=>{playSfxOnce("portal","world:"+adventure.id+":"+adventure.target_locale);onEnter();}}>{world==="village"?l("Entrar na Vila","Enter the Village"):l("Entrar na Ilha","Enter the Island")}</button>}
  {error&&<><p role="alert" className="notice">{error}</p><button className="secondary" disabled={busy} onClick={()=>setRetry(x=>x+1)}>{t("Tentar novamente")}</button></>}{notice&&<p role="status">{notice}</p>}<button className="text-button" disabled={busy} onClick={onExit}>{t("Voltar à aventura")}</button></div>;
+}
+
+// Share an in-flight preparation across React strict-mode remounts; the server
+// request ID deduplicates provider calls and the existing pack trigger validates all slots.
+const automaticInFlight=new Map<string,Promise<void>>();
+async function prepareAutomatically(adventure:Adventure,world:"island"|"village",owner:boolean){
+ const client=supabase;if(!client)throw Error("unavailable");
+ const o=await client.from("curriculum_locale_phases").select("phase_id,display_order,phrase_options").eq("target_locale",adventure.target_locale).eq("world_id",world).eq("route_version","0.1.0");if(o.error)throw o.error;
+ const options=parsePackOptions(o.data);
+ const findPack=()=>client.from("world_teaching_packs").select("slots").eq("adventure_id",adventure.id).eq("world_id",world).eq("target_locale",adventure.target_locale).eq("curriculum_version","0.1.0").maybeSingle();
+ const existing=await findPack();if(existing.error)throw existing.error;if(existing.data){parseTeachingSlots(existing.data.slots,options);return;}
+ const old=await client.from("world_pack_requests").select(fields).eq("adventure_id",adventure.id).eq("world_id",world).eq("target_locale",adventure.target_locale).eq("curriculum_version","0.1.0").order("created_at",{ascending:false}).order("id",{ascending:false}).limit(1).maybeSingle();
+ if(old.error)throw old.error;
+ let request=old.data as TeachingRequest|null;
+ if(!request){const created=await client.from("world_pack_requests").insert({adventure_id:adventure.id,world_id:world}).select(fields).single();if(created.error||!created.data)throw Error("request");request=created.data as TeachingRequest;}
+ let slots=standardTeachingSlots(options,adventure.goal,adventure.id+":"+adventure.target_locale);
+ // Only verified owner can call the current native gateway. Ordinary learners
+ // get the deterministic personalised fallback until the public AI gate is approved.
+ if(owner){try{const session=await client.auth.getSession();if(session.error||!session.data.session?.access_token)throw Error("auth");
+ const r=await client.functions.invoke("native-ai-pilot",{body:{action:"prepare_world",requestId:request.id},headers:{Authorization:"Bearer "+session.data.session.access_token,apikey:import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY.trim()}});
+ if(!r.error)slots=parseTeachingSlots(r.data?.result,options);
+ }catch{/* no automatic provider retry; use validated authored fallback */}}
+ const saved=await client.from("world_teaching_packs").insert({request_id:request.id,slots}).select("slots").single();
+ if(saved.error||!saved.data){const other=await findPack();if(other.error||!other.data)throw saved.error??Error("save");parseTeachingSlots(other.data.slots,options);return;}
+ parseTeachingSlots(saved.data.slots,options);
+}
+export function TeachingPack({world="island",adventure,owner=false,onExit,onEnter}:{world?:"island"|"village";adventure:Adventure;owner?:boolean;onExit:()=>void;onEnter:()=>void}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
+ const [error,setError]=useState(false),[retry,setRetry]=useState(0);
+ const enter=useRef(onEnter);enter.current=onEnter;
+ useEffect(()=>{let alive=true;setError(false);const key=adventure.id+":"+adventure.target_locale+":"+world+":"+owner;
+ let work=automaticInFlight.get(key);
+ if(!work){work=prepareAutomatically(adventure,world,owner);automaticInFlight.set(key,work);const current=work;void work.finally(()=>{if(automaticInFlight.get(key)===current)automaticInFlight.delete(key);}).catch(()=>{});}
+ void work.then(()=>{if(alive){playSfxOnce("portal","world:"+adventure.id+":"+adventure.target_locale);enter.current();}},()=>{if(alive)setError(true);});
+ return()=>{alive=false;};
+ },[adventure.id,adventure.target_locale,world,owner,retry]);
+ return <section className="mission"><h2 id="heading">{world==="village"?l("Preparando a Vila","Preparing the Village"):l("Preparando a Ilha","Preparing the Island")}</h2><RuneCompanion say={error?l("Vamos tentar novamente?","Shall we try again?"):l("Estou preparando sua aventura!","I'm preparing your adventure!")}/>{error?<><p role="alert">{l("Não conseguimos preparar o mundo. Confira sua conexão.","We couldn't prepare the world. Check your connection.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Try again")}</button></>:<progress aria-label={l("Preparando atividades","Preparing activities")}/>}<button className="text-button" onClick={onExit}>{l("Voltar","Back")}</button></section>;
 }

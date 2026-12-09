@@ -16,3 +16,5 @@ test("date change cannot bypass model-specific approval, budget or reservation",
  assert.ok(s.indexOf('rpc("reserve_course_audio"')<s.indexOf('fetch("https://api.fish.audio/'));
  assert.equal((s.match(/fetch\("https:\/\/api\.fish\.audio/g)||[]).length,1);
 });
+
+test("course audio identity survives synthesis model changes",async()=>{const {courseAudioKey}=await import("../src/lib/audio-key.ts");const a=await courseAudioKey("en-GB","Hello");assert.equal(a,await courseAudioKey("en-GB"," Hello "));assert.notEqual(a,await courseAudioKey("en-US","Hello"));assert.notEqual(a,await courseAudioKey("en-GB","Hi"));const source=readFileSync(new URL("../supabase/functions/course-audio/index.ts",import.meta.url),"utf8");assert.match(source,/if\(reservation.data==="existing"\)return reply\(\{status:"existing"\}\)/);assert.match(source,/upsert:false/);});
