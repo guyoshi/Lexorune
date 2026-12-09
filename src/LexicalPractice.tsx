@@ -32,7 +32,7 @@ export function LexicalPractice({adventure,set,onExit}:{adventure:Adventure;set:
   try{const fields="id,item_id,modality,result,error_kind",payload={id:receipt.id,adventure_id:adventure.id,target_locale:variant,route_version:"0.1.0",item_id:entry.id,modality,result,error_kind};
    let r=await supabase.from("lesson_review_attempts").insert(payload).select(fields).single();if(r.error)r=await supabase.from("lesson_review_attempts").select(fields).eq("id",receipt.id).single();
    if(r.error||!r.data||r.data.id!==receipt.id||r.data.item_id!==entry.id||r.data.modality!==modality||r.data.result!==result||r.data.error_kind!==error_kind)throw Error("receipt");
-   pending.current=null;playFeedback(grade,receipt.id);
+   pending.current=null;playFeedback(grade,receipt.id,modality==="writing"?"production":"recognition");
    if(modality==="recognition"){if(grade==="correct"){setWrong(false);setMode("write");}else{setWrong(true);setMode("learn");}}else{setFeedback(grade);setMode("feedback");}
   }catch{setError(true);}finally{lock.current=false;setBusy(false);}
  }
