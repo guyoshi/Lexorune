@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/studio-browser.yml'
       - 'src/Studio.tsx'
+      - 'src/StudioSpaces.tsx'
+      - 'src/Room*.tsx'
+      - 'src/room-experience.css'
+      - 'src/lib/collections/**'
       - 'src/StudioEntry.tsx'
       - 'src/AudioAdminEntry.tsx'
       - 'src/DeferredScreen.tsx'
@@ -97,6 +101,17 @@ jobs:
               await fit();
               await p.getByRole('button',{name:'Aulas',exact:true}).click();
               await p.getByLabel('Modo',{exact:true}).selectOption('retention');
+              await fit();
+              await p.getByRole('button',{name:'Espaços opcionais',exact:true}).click();
+              for(const title of ['Biblioteca','Cinema','Salão de jogos']){
+                await p.locator('.studio-card').filter({has:p.getByRole('heading',{name:title,exact:true})}).getByRole('button',{name:'Entrar (prévia)'}).click();
+                const room=p.getByRole('dialog',{name:title});
+                await room.locator('.room-empty').waitFor();
+                await p.locator('dialog.room').waitFor();
+                await p.screenshot({path:'studio-'+name+'-'+title.replaceAll(' ','-')+'.png'});
+                await room.getByRole('button',{name:'Voltar ao mapa'}).click();
+                await room.waitFor({state:'detached'});
+              }
               await fit();
               await p.getByRole('button',{name:'Revisão',exact:true}).click();
               await p.getByLabel('Dias simulados').selectOption('30');
@@ -200,6 +215,41 @@ jobs:
               assert.equal(await dark.evaluate(e=>getComputedStyle(e).backgroundColor),bg);
               await fit();
               console.log(name,'owner without profile enters Studio; settings selected theme remains stable');
+              await p.addInitScript(()=>{
+                let timer;
+                Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text;}}});
+                Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'en-GB'}],cancel:()=>clearTimeout(timer),paused:false,speak:u=>{timer=setTimeout(()=>u.onend?.(),20);}}});
+              });
+              if(name==='mobile')await p.emulateMedia({reducedMotion:'reduce'});
+              await c.route('**/collections/films/test-fixture.mp4',r=>r.fulfill({status:404,body:''}));
+              await p.goto(origin+'/tests/studio-preview.html?rooms=1');
+              await p.getByRole('button',{name:'library',exact:true}).click();
+              await p.locator('dialog.room').waitFor();
+              const library=p.getByRole('dialog',{name:'Biblioteca'});
+              await library.getByText('Test story',{exact:true}).waitFor();
+              assert.equal(await library.getByText('Future story',{exact:true}).count(),0);
+              assert.equal(await library.getByRole('img',{name:'Novo',exact:true}).count(),1);
+              await library.getByRole('button',{name:/Test story/}).click();
+              await library.getByRole('button',{name:'Hello',exact:true}).click();
+              await library.getByText('Olá',{exact:true}).waitFor();
+              await library.getByRole('button',{name:'Ouvir livro'}).click();
+              await library.getByText('2/2',{exact:true}).waitFor();
+              await library.getByRole('button',{name:'Concluir leitura'}).click();
+              await library.getByRole('button',{name:'Voltar à coleção'}).click();
+              assert.equal(await library.getByRole('img',{name:'Novo',exact:true}).count(),0);
+              await library.getByText('Concluído',{exact:true}).waitFor();
+              await library.getByRole('button',{name:'Voltar ao mapa'}).click();await library.waitFor({state:'detached'});
+              await p.getByRole('button',{name:'cinema',exact:true}).click();await p.locator('dialog.room').waitFor();
+              const cinema=p.getByRole('dialog',{name:'Cinema'});await cinema.getByRole('button',{name:/Test screening/}).click();
+              await cinema.locator('video').waitFor();
+              assert.equal(await cinema.locator('video track').getAttribute('srclang'),'en-GB');
+              await cinema.getByText('Transcrição',{exact:true}).click();await cinema.getByText('Hello!',{exact:true}).waitFor();
+              await cinema.getByRole('button',{name:'Voltar ao mapa'}).click();await cinema.waitFor({state:'detached'});
+              await p.getByRole('button',{name:'games',exact:true}).click();await p.locator('dialog.room').waitFor();
+              await p.keyboard.press('Escape');await p.getByRole('dialog',{name:'Salão de jogos'}).waitFor({state:'detached'});
+              assert.equal(await p.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('lexorune:collections:'))),false);
+              await fit();assert.deepEqual(errors,[]);
+              console.log(name,'room transitions, progressive reader, glossary, continuous synthetic narration, movie transcript and isolated previews passed');
               await c.close();
             }
             const c=await browser.newContext();await seed(c);const p=await c.newPage();
@@ -239,8 +289,17 @@ jobs:
             try{
               const html=await (await fetch(origin+'/?studio-smoke='+i,{cache:'no-store',signal:AbortSignal.timeout(15000)})).text();
               const scripts=[...html.matchAll(/<script[^>]+src=["']([^"']+\.js)["']/g)].map(x=>x[1]);
-              const js=(await Promise.all(scripts.map(x=>fetch(new URL(x,origin),{signal:AbortSignal.timeout(15000)}).then(r=>r.text())))).join('');
-              found=js.includes('Lexorune Studio')&&js.includes('release_notice_seen')&&js.includes('Diagnóstico técnico local')&&js.includes('Conhecimentos do mundo')&&js.includes('Aprender esta expressão')&&js.includes('Minha cauda pediu férias')&&js.includes('Laboratório de IA e personalização')&&js.includes('Feliz aniversário! Eu ia acender as velas')&&js.includes('Laboratório de IA e personalização')&&js.includes('Minha cauda lembra de');
+              // Studio and rooms are lazy chunks. Follow only same-origin Vite JS assets,
+              // never mistake absence from the entry chunk for an unpublished feature.
+              const queue=scripts.map(x=>new URL(x,origin).href),seen=new Set(),parts=[];
+              while(queue.length&&seen.size<64){
+                const u=new URL(queue.shift());if(u.origin!==origin||seen.has(u.href)||!u.pathname.endsWith('.js'))continue;seen.add(u.href);
+                const res=await fetch(u,{signal:AbortSignal.timeout(15000)});if(!res.ok)continue;
+                const code=await res.text();parts.push(code);
+                for(const match of code.matchAll(/(?:\.\/|\/assets\/|assets\/)([A-Za-z0-9_-]+\.js)/g))queue.push(new URL('/assets/'+match[1],origin).href);
+              }
+              const js=parts.join('');
+              found=js.includes('Lexorune Studio')&&js.includes('release_notice_seen')&&js.includes('Diagnóstico técnico local')&&js.includes('Aprender esta expressão')&&js.includes('Laboratório de IA e personalização')&&js.includes('Optional spaces')&&js.includes('Listen to book');
               if(found)break;
             }catch{}
             await new Promise(r=>setTimeout(r,10000));

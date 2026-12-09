@@ -37,3 +37,5 @@ test("each optional room loads a committed WebP in its first world",()=>{
   assert.equal(image.toString("ascii",8,12),"WEBP");
  }
 });
+
+test("continuous listening, distinct page and arcade transitions, and empty engine registry are explicit",()=>{const r=read("src/RoomCollection.tsx"),css=read("src/room-experience.css");assert.match(r,/continuous&&p\+1<book.pages.length/);assert.match(r,/playbackTimeoutMs:90000,speechTimeoutMs:60000/);assert.match(r,/registeredGameEngines/);assert.match(read("src/lib/collections/game-engines.tsx"),/Object.freeze\(Object.create\(null\)\)/);assert.match(css,/book-left-close/);assert.match(css,/arcade-top-close/);assert.match(css,/room-background\{position:fixed/);assert.match(read("supabase/functions/course-audio/catalog.ts"),/narrationRows\(collectionCatalogue,locale\)/);});
