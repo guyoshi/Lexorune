@@ -1,5 +1,5 @@
 // Editorial coordinates on the creator's 1671 × 941 paintings. No production authorization.
-export type UpcomingWorld="forest"|"city";
+export type UpcomingWorld="forest"|"city"|"desert";
 export type MapLocale="en-GB"|"en-US"|"es-ES"|"es-MX";
 type XY=readonly [number,number];
 type Pair=readonly [string,string];
@@ -27,6 +27,16 @@ const city:readonly Slot[]=[
  {id:"city.quantitycontrast",esId:"city.genderquantity",name:["Galeria das Escolhas","Choice Gallery"],esName:["Galeria dos Produtos","Product Gallery"],xy:[86,30]},
  {id:"city.receipt",name:["Quadro dos Avisos","Noticeboard"],xy:[72,31]}
 ];
+const desert:readonly Slot[]=[
+ {id:"desert.directions",name:["Bússola dos Exploradores","Explorers' Compass"],xy:[15,84]},
+ {id:"desert.transport",name:["Estação das Dunas","Dune Station"],xy:[24,61]},
+ {id:"desert.reservation",name:["Hospedaria do Oásis","Oasis Inn"],xy:[44,82]},
+ {id:"desert.rules",name:["Arco dos Avisos","Warning Arch"],xy:[52,57]},
+ {id:"desert.messages",name:["Torre dos Recados","Message Tower"],xy:[66,42]},
+ {id:"desert.emergency",name:["Posto de Assistência","Help Station"],xy:[86,65]},
+ {id:"desert.connected",esId:"desert.spelling",name:["Círculo dos Ecos","Echo Circle"],esName:["Círculo dos Sons e Letras","Circle of Sounds and Letters"],xy:[32,29]},
+ {id:"desert.a1check",name:["Portal Solar","Sun Gate"],xy:[87,19]}
+];
 export const upcomingWorlds={
  forest:{title:["Floresta da Rotina","Forest of Routines"] as Pair,src:"/worlds/forest-map.webp",size:[1672,941] as const,slots:forest,extras:[
  {id:"forest.extra.01",anchor:"forest.time",xy:[59,74],kind:"expression",name:["O relógio atrasado","The slow clock"],proposedAnchor:true},
@@ -41,6 +51,13 @@ export const upcomingWorlds={
  {id:"city.postcard.01",anchor:"city.menu",xy:[31,76],kind:"postcard",name:["Postal: gastronomia","Postcard: food"]},
  {id:"city.postcard.02",anchor:"city.places",xy:[53,51],kind:"postcard",name:["Postal: transportes","Postcard: transport"]},
  {id:"city.cinema",anchor:"city.menu",xy:[41,88],kind:"cinema",name:["Cinema","Cinema"]}
+ ] as readonly MapExtra[]},
+ desert:{title:["Deserto dos Exploradores","Desert of Explorers"] as Pair,src:"/worlds/desert-map.webp",size:[1672,941] as const,slots:desert,extras:[
+ {id:"desert.extra.01",anchor:"desert.directions",xy:[14,75],kind:"expression",name:["A placa misteriosa","The mysterious sign"],proposedAnchor:true},
+ {id:"desert.extra.02",anchor:"desert.transport",xy:[77,18],kind:"expression",name:["A partida","The departure"],proposedAnchor:true},
+ {id:"desert.postcard.01",anchor:"desert.transport",xy:[30,51],kind:"postcard",name:["Postal: caminhos e estações","Postcard: routes and stations"]},
+ {id:"desert.postcard.02",anchor:"desert.reservation",xy:[50,79],kind:"postcard",name:["Postal: viagens e paisagens","Postcard: journeys and landscapes"]},
+ {id:"desert.games",anchor:"desert.transport",xy:[11,53],kind:"games",name:["Abrigo de jogos","Games shelter"]}
  ] as readonly MapExtra[]}
 } as const;
 export function upcomingRoute(world:UpcomingWorld,locale:MapLocale){
@@ -50,7 +67,19 @@ export function upcomingRoute(world:UpcomingWorld,locale:MapLocale){
 // transition (no line across the chasm). Lines are editorial preview overlays only.
 export const upcomingTrails:Record<UpcomingWorld,readonly (readonly XY[])[]>={
  forest:[[[24,89],[39,86],[46,83],[55,80],[64,78],[68,70],[73,66],[82,61],[87,58],[94,61]],[[65,29],[69,32],[62,36],[50,41],[49,47],[42,51],[33,59],[24,60],[17,56],[17,52],[26,52]],[[49,40],[35,38],[31,34],[28,28]],[[28,28],[35,38],[49,40],[62,36],[65,29],[71,33],[80,34]]],
- city:[[[27,80],[34,81],[43,77],[55,78],[69,77],[82,75],[88,70],[89,65],[85,61],[80,59],[71,58],[61,58],[51,59],[42,58],[29,60],[20,59],[16,56]],[[16,56],[23,53],[25,44],[30,40],[38,39],[46,34],[55,35],[67,36],[77,34],[83,31],[86,30],[80,34],[72,31]]]
+ city:[[[27,80],[34,81],[43,77],[55,78],[69,77],[82,75],[88,70],[89,65],[85,61],[80,59],[71,58],[61,58],[51,59],[42,58],[29,60],[20,59],[16,56]],[[16,56],[23,53],[25,44],[30,40],[38,39],[46,34],[55,35],[67,36],[77,34],[83,31],[86,30],[80,34],[72,31]]],
+ // Follow the painted paths as a network, not straight prerequisite edges.
+ desert:[
+ [[15,84],[18,79],[20,73],[21,69],[19,65],[14,62],[10,59],[11,56],[17,58],[24,61]],
+ [[15,84],[22,88],[30,88],[37,86],[44,82]],
+ [[44,82],[52,86],[56,84],[58,79],[57,74],[60,70],[65,67],[70,66],[74,65],[86,65]],
+ [[24,61],[30,60],[35,57],[37,53],[37,50],[41,48],[44,49],[48,55],[52,57]],
+ [[52,57],[60,59],[64,62],[69,66]],
+ [[52,57],[59,56],[63,53],[69,55],[72,59],[74,63]],
+ [[63,53],[63,48],[68,45],[74,43],[78,40],[77,38],[71,40],[66,42]],
+ [[37,50],[37,44],[32,41],[28,37],[30,34],[35,32],[32,29]],
+ [[32,29],[39,29],[43,26],[46,23],[50,21],[55,20],[60,17],[65,15],[69,15],[74,17],[79,19],[83,20],[87,19]]
+ ]
 };
 export const forestPortal={from:[94,61] as XY,to:[65,29] as XY,status:"proposal-not-approved"} as const;
 

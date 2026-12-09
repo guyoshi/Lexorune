@@ -327,3 +327,6 @@ A paisagem da Vila das Conexões agora é `public/worlds/vila-das-conexoes.svg` 
 
 
 09/12/2026 — Mapa autoral do Mundo 5, Deserto dos Exploradores, criado em `public/worlds/desert-map.webp` (1672×941, 562752 bytes) na mesma pasta dos demais mundos. Cenário ocre/terracota/violeta com estação, hospedaria no oásis, posto de assistência, sinais, torre de recados, pedras sonoras e portal solar para as oito fases A1 EN/ES. Referências aproximadas de posições e reservas opcionais em docs/game/DESERT_MAP_ART.md; sem configuração, rota, aulas, interações ou desbloqueio. Arte final conferida, teste de integridade do asset adicionado; CI e uso no navegador do jogo a verificar. Versão 0.2.0 mantida.
+
+
+09/12/2026 — Deserto dos Exploradores integrado na prévia Studio > Aulas > Mundos 3 a 5: 8 fases (incluindo travessia A1), quatro locales, arte WebP oficial inspecionada, trilhas editoriais, 5 reservas opcionais, retomada por mundo/locale e transição compartilhadas. Sem aulas, aprovação real, minigames, eventos ou liberação ao aluno. Ver docs/game/DESERT_MAP_ART.md. CI novo a conferir; versão 0.2.0 mantida.

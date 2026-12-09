@@ -524,3 +524,6 @@ Ao autorar, revisar ou ampliar QUALQUER mundo, avaliar oportunidades naturais de
 
 
 09/12/2026 — Mapas Floresta e Cidade versionados e carregados diretamente no Studio > Aulas. Prévia 9+9 por variante, proporções reais, foco em dois eixos, última fase editorial por mundo/locale no dispositivo, aproximação/fade na troca de mundo e passagem Floresta 4↔5, reduced motion. Sem aulas, progresso ou desbloqueio real; portal narrativo ainda proposta. Testes anteriores aprovados, novo CI a conferir. Versão 0.2.0 mantida. Ver docs/game/FOREST_CITY_MAP_PREVIEW.md.
+
+
+09/12/2026 — Deserto dos Exploradores integrado na prévia Studio > Aulas > Mundos 3 a 5: 8 fases (incluindo travessia A1), quatro locales, arte WebP oficial inspecionada, trilhas editoriais, 5 reservas opcionais, retomada por mundo/locale e transição compartilhadas. Sem aulas, aprovação real, minigames, eventos ou liberação ao aluno. Ver docs/game/DESERT_MAP_ART.md. CI novo a conferir; versão 0.2.0 mantida.
