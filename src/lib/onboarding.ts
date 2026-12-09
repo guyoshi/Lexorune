@@ -65,3 +65,27 @@ export function upgradeProfileDraft(draft:ProfileDraft,initial:Profile):ProfileD
 // Never forward database metadata (created_at, user_id, or future read-only columns).
 export function editableProfile(p:Profile){return {display_name:p.display_name,birth_date:p.birth_date??null,interface_locale:p.interface_locale,origin_country:p.origin_country,residence_country:p.residence_country,native_language:p.native_language,known_languages:p.known_languages,preferred_ai:p.preferred_ai,theme:p.theme,sound_enabled:p.sound_enabled,onboarding_complete:p.onboarding_complete};}
 export function preferencePatch(change:Partial<Profile>){const result:Partial<Pick<Profile,"interface_locale"|"native_language"|"theme"|"sound_enabled">>={};if(change.interface_locale!==undefined)result.interface_locale=change.interface_locale;if(change.native_language!==undefined)result.native_language=change.native_language;if(change.theme!==undefined)result.theme=change.theme;if(change.sound_enabled!==undefined)result.sound_enabled=change.sound_enabled;return result;}
+
+ // First-journey target is a temporary handoff, never a new profile/database field.
+export type FirstProfileDraft=ProfileDraft&{firstTarget?:string};
+export function firstTargetKey(userId:string){return "lexorune:first-target:"+userId;}
+export function validFirstTarget(value:unknown):value is string{return typeof value==="string"&&selectableTargets.includes(value);}
+export function upgradeFirstProfileDraft(draft:FirstProfileDraft,initial:Profile):FirstProfileDraft{
+ const firstTarget=validFirstTarget(draft.firstTarget)?draft.firstTarget:"";
+ if(draft.version===4){
+  const step=Math.max(0,Math.min(5,Math.trunc(Number(draft.step)||0)));
+  return {...draft,profile:{...initial,...draft.profile,user_id:initial.user_id},version:4,firstTarget,step:!draft.localeChosen&&step>0?1:!firstTarget&&step>3?3:step};
+ }
+ const old=upgradeProfileDraft(draft,initial);
+ return {...old,version:4,firstTarget,step:Math.min(old.step,3)};
+}
+export type AdventureDraft={input:AdventureInput;step:number;firstTarget?:string};
+export function adventureWizardOrder(editing:boolean,firstTarget?:string){
+ return editing?[0,1,3,4]:validFirstTarget(firstTarget)?[2,1,3,4]:[0,1,2,3,4];
+}
+export function prepareAdventureDraft(draft:AdventureDraft,firstTarget?:string):AdventureDraft{
+ if(!validFirstTarget(firstTarget))return draft;
+ if(draft.firstTarget===firstTarget&&draft.input.target_locale===firstTarget)return draft;
+ const same=draft.input.target_locale===firstTarget;
+ return {input:chooseTarget(same?draft.input:defaultAdventure(),firstTarget),step:0,firstTarget};
+}
