@@ -11,7 +11,7 @@ function Cottage({x,y,roof="#a75b5d",scale=1}:{x:number;y:number;roof?:string;sc
  return <g transform={`translate(${x} ${y}) scale(${scale})`}><ellipse cx="0" cy="24" rx="33" ry="12" fill="#466f50" opacity=".25"/><path d="M-25 -8 L0 -24 27 -9 27 19 0 34 -25 18Z" fill="#f3d9ac"/><path d="M0 5 27 -9 27 19 0 34Z" fill="#c69a72"/><path d="M-32 -9 0 -33 34 -10 0 8Z" fill={roof}/><path d="M0 -33 34 -10 0 8Z" fill="#633e50" opacity=".25"/><path d="M-9 12v15l12 7V19Z" fill="#765748"/><path d="M9 8l10 -6v10l-10 6Z" fill="#f9da8e"/></g>;
 }
 function Tree({x,y,scale=1}:{x:number;y:number;scale?:number}){return <g transform={`translate(${x} ${y}) scale(${scale})`}><ellipse cy="15" rx="13" ry="6" fill="#426d52" opacity=".35"/><path d="M-3 -5h6v22h-6Z" fill="#805d43"/><circle cy="-12" r="15" fill="#477c58"/><circle cx="-7" cy="-17" r="10" fill="#6ba66c"/><circle cx="7" cy="-9" r="9" fill="#548f60"/></g>}
-function VillageLandscape(){return <svg viewBox="0 0 1000 560" className="village-landscape" aria-hidden="true">
+export function VillageLandscape(){return <svg viewBox="0 0 1000 560" className="village-landscape" aria-hidden="true">
  <defs><linearGradient id="village-grass" x2="0" y2="1"><stop stopColor="#b8d993"/><stop offset="1" stopColor="#7cb281"/></linearGradient><linearGradient id="village-water" x2="1" y2="1"><stop stopColor="#8fd3de"/><stop offset="1" stopColor="#539eae"/></linearGradient></defs>
  <rect width="1000" height="560" fill="url(#village-grass)"/><path d="M0 95Q100 30 220 70T420 66T620 56T820 70T1000 20V0H0Z" fill="#769e7f"/>
  <path d="M0 440Q170 345 345 414T600 445T1000 338V560H0Z" fill="#8bb67c"/>
