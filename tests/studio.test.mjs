@@ -73,7 +73,7 @@ test("owner routing is verified before onboarding and the AI lab is isolated",()
  assert.match(lab,/standardTeachingSlots\(options,goal,"studio"\)/);
  assert.match(lab,/gradeActivity\(activity,variant,answer\)/);
  assert.doesNotMatch(lab,/supabase|localStorage|updateLexoLines|saveLineState/);
- assert.match(p,/preferencesReady\?sharedInterest\(prefs\)/);
+ assert.match(p,/preferencesReady\?sharedInterest\(\{\.\.\.prefs,share_interest:shareInterest\}\)/);
 });
 
 test("Studio calls explicitly carry the current session token and errors do not silently enter onboarding",()=>{const h=read("src/lib/studio-access.ts"),a=read("src/LearnerApp.tsx"),s=read("src/Studio.tsx");assert.match(h,/auth\.getSession\(\)/);assert.match(h,/Authorization:"Bearer "\+token/);assert.match(h,/apikey:import\.meta\.env\.VITE_SUPABASE_PUBLISHABLE_KEY/);assert.match(h,/response\.status===403/);assert.match(h,/payload\?\.admin===false/);assert.ok(a.indexOf('if(studioAccess==="unavailable"&&!allowLearnerFallback)')<a.indexOf("if(!profile.onboarding_complete)return"));assert.match(s,/invokeStudio\(\{action:"snapshot"\}\)/);assert.match(s,/invokeStudio\(\{action:"save"/);});
