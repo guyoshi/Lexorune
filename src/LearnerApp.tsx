@@ -1,3 +1,4 @@
+import {useLearnerOpening} from "./lib/use-learner-opening";
 import {LearnerVoiceProvider} from "./LearnerVoice";
 import {addressLearner} from "./lib/learner-voice";
 import {clearResetStorage,RESET_CONFIRMATION} from "./lib/reset-data";
@@ -130,6 +131,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  }catch{if(!cancelled)setError(t("Não conseguimos abrir sua conta."));}finally{if(!cancelled)setLoading(false);}}void load();return()=>{cancelled=true;};},[userId,retry]);
  useEffect(()=>{if(profile){document.documentElement.dataset.theme=profile.theme;}return()=>{delete document.documentElement.dataset.theme;};},[profile?.theme]);
  useEffect(()=>{if(profile)setSfxEnabled(profile.sound_enabled);},[profile?.sound_enabled]);
+ useLearnerOpening(studioAccess==="ordinary"&&!loading&&!error&&!!profile&&view!=="studio"&&view!=="audioadmin"&&(!profile.onboarding_complete||view==="new"||adventures.length===0));
  useEffect(()=>{if(view!=="map")setAudioScene(view==="intro"?"world":view==="study"||view==="practice"||view==="quick"||view==="daily-review"||view==="daily-extra"?"archipelago":"silent");},[view]);
  useEffect(()=>()=>setAudioScene("silent"),[]);
  usePageSwipe(view,!!active&&!!profile?.onboarding_complete&&!loading&&!error&&!goalOpen,setView);
@@ -192,7 +194,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  if(view==='integration'&&active)return settingsPage("integration",<ExchangePreferences key={active.id} adventure={active} onExit={()=>setView('settings')}/>);
  if(view==='audioadmin')return settingsPage("audioadmin",<AudioAdmin onExit={()=>{setSettingsSection("audio");setView('settings');}}/>);
  if(view==='settings')return <><SettingsView initialSection={settingsSection} profile={profile} hasAdventure={!!active} saving={saving} notice={notice} go={v=>setView(v)} onPreference={c=>{void preference(c);}} onPassword={updatePassword} onReset={resetAllData}/><Nav target={active?.target_locale} current="settings" onHome={()=>setView('home')} onMap={()=>setView('map')} onBag={()=>setView('review')} onSettings={()=>{}}/></>;
- return active?<AdventureHome key={active.id+":"+active.target_locale} profile={profile} adventure={active} progress={progress} total={steps.length} progressError={progressError} onContinue={()=>{if(!mapMemory?.advance)setMapMemory(null);setView('map');}} onQuick={()=>setView('quick')} onReview={extra=>setView(extra?'daily-extra':'daily-review')} onLegacy={()=>setView('practice')} onMap={()=>setView('map')} onBag={()=>setView('review')} onSettings={()=>setView('settings')}/>:null;
+ return active?<AdventureHome openingSound={studioAccess==="ordinary"&&!loading&&!error} key={active.id+":"+active.target_locale} profile={profile} adventure={active} progress={progress} total={steps.length} progressError={progressError} onContinue={()=>{if(!mapMemory?.advance)setMapMemory(null);setView('map');}} onQuick={()=>setView('quick')} onReview={extra=>setView(extra?'daily-extra':'daily-review')} onLegacy={()=>setView('practice')} onMap={()=>setView('map')} onBag={()=>setView('review')} onSettings={()=>setView('settings')}/>:null;
  })();
  return <LearnerVoiceProvider name={profile?.display_name}>{profile?.onboarding_complete&&!loading&&!error&&<AccountMenu adventures={adventures} activeId={active?.id} onSelect={id=>{select(id);setView('home');}} onNew={()=>setView('new')} onStudio={()=>setView('studio')} onLogout={()=>{void leave();}}/>}{page}{view==='home'&&profile?.onboarding_complete&&active&&!loading&&!error&&!goalOpen&&<ReleaseNotice key={userId} userId={userId}/>} {goalOpen&&active&&<DailyGoal adventure={active} state={daily} onContinue={()=>{setGoalOpen(false);setView("map");}} onStop={()=>{setGoalOpen(false);setView("home");}}/>}</LearnerVoiceProvider>;
 }
