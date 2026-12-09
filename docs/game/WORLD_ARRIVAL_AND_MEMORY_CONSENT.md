@@ -1,6 +1,6 @@
 # Entrada cinematográfica e memória opcional — 09/12/2026
 
-> **Status e autoridade (09/12/2026):** Fonte de referência para chegada cinematográfica, consentimento e oportunidade de conhecer o aluno. Consentimento explícito e revogável, perguntas naturais opcionais só com consumidor pedagógico identificado; dados pessoais globais por conta, evidência pedagógica por aventura, sem repetição nem recompensa/penalidade. Dados externos apenas com autorização, extração automática de chat não habilitada. Integração técnica em [chat/memória](../technical/LEXO_CHAT_AND_MEMORY.md); idioma do Lexo em [progressão](../pedagogy/LEXO_LANGUAGE_PROGRESSION.md). [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/f2bd178555ff1830591d7f344fa527b24b4c4b7c/docs/game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md).
+> **Status e autoridade (09/12/2026):** Fonte de referência para chegada cinematográfica, consentimento e oportunidade de conhecer o aluno. Consentimento explícito e revogável, perguntas naturais opcionais só com consumidor pedagógico identificado; dados pessoais globais por conta, evidência pedagógica por aventura, sem repetição nem recompensa/penalidade. Dados externos apenas com autorização, extração automática de chat não habilitada. Integração técnica em [chat/memória](../technical/LEXO_CHAT_AND_MEMORY.md); idioma do Lexo em [progressão](../pedagogy/LEXO_LANGUAGE_PROGRESSION.md).
 
 
 ## Direção visual aprovada

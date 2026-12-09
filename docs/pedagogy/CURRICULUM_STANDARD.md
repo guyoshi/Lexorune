@@ -1,12 +1,12 @@
 # Currículo universal
 
-> **Status e autoridade (09/12/2026):** Padrão de currículo vigente, subordinado à Constituição e ADRs. Os lotes 5–7 e proporção 70/20/10 são hipóteses históricas, não contrato atual: pack completo validado antes do mundo, opção padrão sem IA, personalização desde primeira fase (ampliada na terceira). Consultar [contrato](LESSON_AUTHORING_CONTRACT.md), [plano mestre](MASTER_CURRICULUM.md) e [arquitetura de conteúdo](../standards/CONTENT_ARCHITECTURE.md). [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/591c463ac464b5f9806f0a8dcd80caad12e2cc8d/docs/pedagogy/CURRICULUM_STANDARD.md).
+> **Status e autoridade (09/12/2026):** Padrão de currículo vigente, subordinado à Constituição e ADRs. Os lotes 5–7 e proporção 70/20/10 são hipóteses históricas, não contrato atual: pack completo validado antes do mundo, opção padrão sem IA, personalização desde primeira fase (ampliada na terceira). Consultar [contrato](LESSON_AUTHORING_CONTRACT.md), [plano mestre](MASTER_CURRICULUM.md) e [arquitetura de conteúdo](../standards/CONTENT_ARCHITECTURE.md).
 
 A0 Prólogo (primeiros sons e expressões); A1 Sobrevivente (interações simples); A2 Explorador (rotina e necessidades); B1 Viajante independente (narrativas e situações inesperadas); B2 Comunicador (opiniões e trabalho); C1 Mestre da comunicação (flexibilidade e precisão); C2 Domínio avançado (nuances complexas). Níveis indicativos, não certificação.
 Cada competência possui ID, descritor can-do, pré-requisitos, conhecimentos, modalidades, condições de teste, evidências de transferência e revisão. Cada mundo tem objetivo universal, grafo de fases e skin; cada idioma define sequência própria. Primeiras estruturas: cumprimento, agradecimento, licença, nome, identidade/estado, ter, querer, precisar, poder, gostar, identificar, localização, preço, como, ter?, incompreensão, repetir, ajuda, como se diz. Adaptar pragmaticamente; não traduzir literalmente.
 Conteúdo oficial versionado: aulas, exemplos, alternativas aceitas, diálogos, áudio, leituras graduadas, ditados, escrita, gramática de referência, cultura, fonética, tarefas abertas e avaliações cumulativas. Personalização só nos slots permitidos, desde fase 1 e ampliada na fase 3; pack completo validado antes de novo mundo, sem dependência obrigatória de IA externa. Níveis avançados demandam volume crescente de textos, áudio e produção, não só repetir frases curtas.
 
-Implementação etapa 5: curriculum/v1/universal.json e island.blueprint.json; 7 capítulos, 21 mundos planejados, 12 fases blueprint da Ilha. Ordem recomendada clara, competências com IDs, modalidades, transferência e revisão tardia. A0 é nome interno para Pre-A1; CEFR também inclui interação e mediação. Quantidade de fases varia por língua quando necessário; EN/ES partilham a primeira sequência provisoriamente, não pressupor equivalência de dificuldade. Preço, gostos, números, como fazer/dizer seguem nos mundos A1 (não todos na ilha). Uma microleitura original e perguntas de compreensão como referência, não corpus suficiente. Motor e fase executável etapa 6; conteúdo integral e revisão linguística etapa 10. Nenhum nível certificado.
+Catálogo: curriculum/v1/universal.json e island.blueprint.json. A0 é nome interno de Pre-A1; incluir interação e mediação, variar fases por língua e evidência. Preço, gostos, números e como fazer/dizer seguem nos mundos A1; não comprimir tudo na Ilha. [Plano mestre](MASTER_CURRICULUM.md).
 
 ADR-0008: fase é objetivo, pode conter várias missões; dimensionar volume por descritores, modalidade, variedade, transferência e retenção, não fixar 12 por mundo. Nivelamento diagnóstico e adaptativo por habilidade; autodeclaração opcional. Preparar pack completo antes da primeira entrada de cada mundo; personalização desde fase 1, ampliar na 3. Ver LEARNING_LAB.md e ../technical/WORLD_PACK_SPEC.md; estágio final 16.
 
@@ -16,8 +16,5 @@ ADR-0012: rota por locale/versão é autoridade de quantidade, ordem e grupos de
 
 ADR-0013: núcleo por língua, overlays mínimos de variante; rotas locale derivadas, preservar evidências. Antes de autorar cada aula, declarar IDs de vocabulário/comandos/gramática, itens novos e condições de compreensão. Gradual alvo prioritário, apoio disponível; cultura plural como aplicação real, fatos revisados e fontes. Ver ADR-0013.
 
-10.3: quatro competências adicionais autoradas EN/ES, overlay en-GB have got e es-MX boleto; chaves estáveis e comandos de aula em alvo com apoio visível. Não inferir compreensão por exposição. Currículo específico por língua, não duplicar variante; cultura factual graduada ainda deve ser autorada com fontes.
-
-10.4: dez fases de chunks de sobrevivência, leitura com bilhetes distintos por modo, Guardião escrito com cenários cumulativos, retenção e feedback de habilidade. 303 tarefas por variante; não suficiente para certificar A0/A1. Avaliação oral independente, revisão humana e próximo mundo permanecem pendentes. Não usar apenas aprovação escrita para declarar domínio.
-
-
+## Referências complementares
+- [ISLAND_COMPLETION](ISLAND_COMPLETION.md)

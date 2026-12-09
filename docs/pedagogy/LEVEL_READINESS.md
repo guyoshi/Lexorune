@@ -1,6 +1,6 @@
 # Prontidão de nível e orçamento curricular — 2026-12-06.3
 
-> **Status e autoridade (09/12/2026):** Metas editoriais e critérios de prontidão, não certificação CEFR nem cobertura já demonstrada. Consultar inventário atual e [contrato](LESSON_AUTHORING_CONTRACT.md); imersão do Lexo por evidência específica, não pelo número de palavras. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/591c463ac464b5f9806f0a8dcd80caad12e2cc8d/docs/pedagogy/LEVEL_READINESS.md).
+> **Status e autoridade (09/12/2026):** Metas editoriais e critérios de prontidão, não certificação CEFR nem cobertura já demonstrada. Consultar inventário atual e [contrato](LESSON_AUTHORING_CONTRACT.md); imersão do Lexo por evidência específica, não pelo número de palavras.
 
 Complemento ao plano mestre. Planejamento apenas. Não altera 134 fases EN/136 ES, IDs, conteúdos ativos, banco, progressão, áudio ou gates existentes. Metas de produto experimentais, não cortes CEFR e não inventário de itens autorados.
 
@@ -149,10 +149,9 @@ CEFR descritores: https://www.coe.int/en/web/common-european-framework-reference
 
 
 ### 2026-12-07 — integração GitHub e cobertura curricular
-- GitHub: migração 20261207211140 aplicada, Edge Function github-exchange v2 ACTIVE; autorização de device flow, seleção privada de um único repositório, tokens criptografados e expiração curta, teste de leitura/escrita, publicação/revisão de missão e leitura/validação de resultado. **Bloqueado na configuração e autorização real do GitHub App**, teste externo de ida e volta pendente. [Ativação](https://github.com/guyoshi/Lexorune/blob/main/docs/technical/GITHUB_SETUP.md). Drive e MCP adiados. Sem API paga.
-- Exportação de contexto JSON com evidências por modalidade, sem informações identificáveis; editor manual de frases do Lexo e importação IA revisada/deduplicada, sincronização existente. Testes automatizados não substituem teste browser/dispositivos.
-- [Inventário curricular](https://github.com/guyoshi/Lexorune/blob/main/docs/pedagogy/PHASE_CONTENT_LEDGER.md): EN 134 fases/1.466 formas, ES 136/1.471; 15 mundos, 46 macrocompetências, checkpoints sem formas novas explícitas; tarefas de saída por 6 modalidades. Planejamento, não curso ativo nem prova B2; completar inventário de famílias/lemmas, conteúdo e avaliação humana. Não mudar gates da Ilha. C1/C2 preservados para depois.
-- [Preparação mobile](https://github.com/guyoshi/Lexorune/blob/main/docs/technical/MOBILE_READINESS.md) e [análise do teardown](https://github.com/guyoshi/Lexorune/blob/main/docs/pedagogy/DUOLINGO_TEARDOWN_REVIEW.md): sem dependências nativas novas ou APK; propostas não implementadas.
 
 
 08/12/2026 — Criador solicitou evolução do Lexo para idioma-alvo por compreensão real. Regra em docs/pedagogy/LEXO_LANGUAGE_PROGRESSION.md: Pre-A1 expressões conhecidas, A1 frases curtas, A2 humor literal e microdiálogos, B1 conversas naturais, B2 alvo padrão elegível; complexidade pragmática e pré-requisitos por fala/modalidade, apoio opcional, datas especiais/rotação preservadas. Não confundir meta lexical, mundo ou nivelamento com domínio. Sem porcentagem obrigatória de idioma, sem implementação ainda; integrar aos inventários, Studio e piloto humano.
+
+## Referências complementares
+- [MASTER_CURRICULUM](MASTER_CURRICULUM.md)

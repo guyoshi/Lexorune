@@ -1,9 +1,9 @@
 # Imersão progressiva do Lexo — regra de autoramento e implementação (08/12/2026)
 
-> **Status e autoridade (09/12/2026):** Contrato de imersão por evidência; níveis e contagens são diretrizes, não autorização por XP ou fase. O piloto de cinco chunks e curadoria posterior estão nos registros datados. Catálogo real e contexto consentido: [memória](../technical/LEXO_CHAT_AND_MEMORY.md), [consentimento](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md). [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/47754c5ded0ec35af0a57fa35e30e5aed4a98bec/docs/pedagogy/LEXO_LANGUAGE_PROGRESSION.md).
+> **Status e autoridade (09/12/2026):** Contrato de imersão por evidência; níveis e contagens são diretrizes, não autorização por XP ou fase. O piloto de cinco chunks e curadoria posterior estão nos registros datados. Catálogo real e contexto consentido: [memória](../technical/LEXO_CHAT_AND_MEMORY.md), [consentimento](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md).
 
 
-Solicitação do criador: a raposa deve passar a falar cada vez mais no idioma estudado conforme a compreensão real do aluno, preservando personalidade, humor e motivação. Esta entrega formaliza regras; não ativa novas falas, níveis ou gates. Versão 0.1.1 intacta.
+Solicitação do criador: a raposa deve passar a falar cada vez mais no idioma estudado conforme a compreensão real do aluno, preservando personalidade, humor e motivação. Progressão já integrada em piloto; verificar elegibilidade real no runtime. Não autoriza novos níveis ou gates.
 
 ## Progressão
 Metas de inventário cumulativo de LEVEL_READINESS.md, não cortes CEFR, nem requisitos isolados de acesso a falas. EN = famílias receptivas; ES = lema+classe receptivos, não unidades equivalentes. Validar por língua/variante, sentido, gramática, modalidade e evidência individual.
