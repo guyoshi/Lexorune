@@ -139,7 +139,7 @@ export function villageAssessmentPrompt(phaseId:string,chunkId:string,variant:Ta
 }
 export function villageActivities(phase:EarlyPhase,mode:StudyMode):EarlyActivity[]{
  const make=(kind:EarlyActivity["kind"],chunk:CoreChunk,i:number):EarlyActivity=>{
- const batch=phase.chunks.slice(Math.floor(i/4)*4,Math.floor(i/4)*4+4);const choices=kind==="listen"||kind==="choose"?[chunk,...batch.filter(c=>c.id!==chunk.id)]:[];
+ const begin=Math.floor(i/4)*4,batch=phase.chunks.slice(Math.max(0,begin-(phase.chunks.length-begin===1?1:0)),begin+4);const choices=kind==="listen"||kind==="choose"?[chunk,...batch.filter(c=>c.id!==chunk.id)]:[];
  const unique=[...new Map(choices.map(c=>[c.id,c])).values()];const pivot=unique.length?i%unique.length:0;
  return {id:phase.id+"."+(mode==="practice"?kind:mode)+"."+chunk.id,kind,chunk,options:[...unique.slice(pivot),...unique.slice(0,pivot)]};
  };
