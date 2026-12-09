@@ -304,3 +304,6 @@ Quatro avaliações consecutivas retornaram resultado; 2–4 média 3.38 s vs pr
 
 
 08/12/2026 — Mundo 2, Vila das Conexões: prévia editorial navegável em Studio > Aulas, 9 fases EN / 10 ES, três modelos por fase, duas descobertas de expressão e dois postais por variante, mapa vetorial preliminar e biblioteca vazia após village.profile + pack simulado. Nenhuma aprovação real, persistência, migração, ativação pública do mundo ou livro criado. Versão 0.2.0 mantida. Ver [especificação e pendências](game/VILLAGE_WORLD_PREVIEW.md). Próximo: autoramento integral e integração de pack/gates/rota por world e locale, acabamento visual e testes autenticados; não declarar Mundo 2 concluído.
+
+
+09/12/2026 — Som app-opening: removido disparo global no primeiro clique. Som somente após confirmação de acesso ordinary, perfil carregado sem erro e tela de onboarding ou home com dados da jornada renderizada (dois frames); Studio/admin, acesso indeterminado, login e splash não autorizam. Respeita efeitos/volume, visibilidade e política de autoplay; se áudio ainda bloqueado, primeira interação elegível libera. Uma tentativa por carregamento do app, sem repetição ao navegar. Sem alteração de versão 0.2.0, demais efeitos ou banco. Testes estruturais em tests/learner-opening.test.mjs; validar som real em navegador/PWA e CI final.
