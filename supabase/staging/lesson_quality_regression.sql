@@ -58,5 +58,5 @@ do $$declare u uuid;begin
  if jsonb_array_length(public.studio_quality_snapshot('e9999999-0000-4000-8000-000000000000')->'samples')<>0 then raise exception 'small cohort exposed';end if;
 end$$;
 update lexorune_quality_private.samples set created_at=now()-interval '91 days';
-do $$begin if lexorune_quality_private.purge_expired()<>8 or exists(select 1 from lexorune_quality_private.samples) then raise exception 'purge failed';end if;end$$;
+do $declare n bigint;begin n:=lexorune_quality_private.purge_expired();if n<>8 then raise exception 'purge count %',n;end if;if exists(select 1 from lexorune_quality_private.samples) then raise exception 'purge left rows';end if;end$;
 rollback;
