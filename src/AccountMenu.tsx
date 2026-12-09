@@ -4,7 +4,7 @@ import type {Adventure} from "./lib/onboarding";
 import {useUi} from "./lib/i18n";
 import {TargetDisplay} from "./TargetDisplay";
 import {RuneIcon} from "./RuneIcon";
-import {StudioEntry} from "./Studio";
+import {StudioEntry} from "./StudioEntry";
 // Fixed account button in the header (slot #header-actions, rendered by App): switch/new adventure and sign out.
 export function AccountMenu({adventures,activeId,onSelect,onNew,onLogout,onStudio}:{adventures:Adventure[];activeId?:string;onSelect:(id:string)=>void;onNew:()=>void;onLogout:()=>void;onStudio?:()=>void}){
  const {t}=useUi();

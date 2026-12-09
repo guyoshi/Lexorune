@@ -6,8 +6,8 @@ import type {Profile} from "./lib/onboarding";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
 import {Tip} from "./Tip";
-import {AudioAdminEntry} from "./AudioAdmin";
-import {StudioEntry} from "./Studio";
+import {AudioAdminEntry} from "./AudioAdminEntry";
+import {StudioEntry} from "./StudioEntry";
 export type SettingsSection="appearance"|"audio"|"account";
 type Go="profile"|"edit"|"integration"|"memory"|"worldpack"|"audioadmin"|"studio";
 function Item({icon,label,onClick}:{icon:string;label:string;onClick:()=>void}){return <button type="button" className="secondary settings-item" onClick={onClick}><RuneIcon name={icon}/><span>{label}</span></button>;}

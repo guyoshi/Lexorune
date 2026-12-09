@@ -5,11 +5,6 @@ import {useUi} from "./lib/i18n";
 import {courseAudioBucket} from "./lib/audio-key";
 type Row={key:string;locale:string;text:string;bytes:number;state:string;generatedModel:string|null;configurationChanged:boolean};
 type Plan={admin:true;enabled:boolean;keyConfigured:boolean;model:string;pricePerMillion:number|null;digest:string;maxBytes:number;usedBytes:number;voices:{locale:string;configured:boolean}[];rows:Row[]};
-export function AudioAdminEntry({onOpen}:{onOpen:()=>void}){
- const [admin,setAdmin]=useState(false);const {locale}=useUi();
- useEffect(()=>{let alive=true;if(supabase)void supabase.functions.invoke("course-audio",{body:{action:"plan"}}).then(r=>{if(alive&&!r.error&&r.data?.admin===true)setAdmin(true);}).catch(()=>{});return()=>{alive=false;};},[]);
- return admin?<button className="secondary" onClick={onOpen}>{locale==="en-GB"?"Audio administration":"Administração de áudio"}</button>:null;
-}
 export function AudioAdmin({onExit}:{onExit:()=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [plan,setPlan]=useState<Plan|null>(null),[filter,setFilter]=useState("all"),[confirmed,setConfirmed]=useState(false),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),[error,setError]=useState(false),[selected,setSelected]=useState(""),[preview,setPreview]=useState<{key:string;url:string}|null>(null);

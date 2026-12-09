@@ -11,7 +11,7 @@ import {claimDailyCelebration} from "./lib/journey-sync";
 import {dailyGoalReached,changeDaily} from "./lib/daily-journey";
 import {setSfxEnabled,setAudioScene} from "./lib/sfx";
 import {usePageSwipe} from "./lib/use-page-swipe";
-import {useEffect,useRef,useState} from "react";
+import {lazy,useEffect,useRef,useState} from "react";
 import type {ReactNode,CSSProperties} from "react";
 import {supabase} from "./lib/supabase";
 import {Practice} from "./Practice";
@@ -34,8 +34,8 @@ import {phaseScenes} from "./lib/phase-scenes";
 import {SceneStage} from "./SceneIntro";
 import {ExchangePreferences} from "./ExchangePreferences";
 import {LearningMemory} from "./LearningMemory";
-import {AudioAdmin} from "./AudioAdmin";
-import {Studio,StudioEntry} from "./Studio";
+import {StudioEntry} from "./StudioEntry";
+import {DeferredScreen} from "./DeferredScreen";
 import {checkStudioAccess} from "./lib/studio-access";
 import {ReleaseNotice} from "./ReleaseNotice";
 import {SettingsView,SettingsSubpage} from "./SettingsView";
@@ -49,6 +49,9 @@ import {useUi,normaliseUi} from "./lib/i18n";
 import type {UiLocale} from "./lib/i18n";
 import {languages,goals,levels,targets,selectableTargets,uiFlag,nativeChoices,defaultProfile,defaultAdventure,langLabel,chooseTarget,validAdventure,validProfile,validBirthDate,readDraft,saveDraft,clearDraft,upgradeFirstProfileDraft,firstTargetKey,validFirstTarget,adventureWizardOrder,prepareAdventureDraft,suggestNativeLanguage,editableProfile,preferencePatch} from "./lib/onboarding";
 import type {Profile,Adventure,AdventureInput,FirstProfileDraft,AdventureDraft} from "./lib/onboarding";
+// Admin-only screens load only when selected, not by normal lessons or account menus.
+const Studio=lazy(()=>import("./Studio").then(m=>({default:m.Studio})));
+const AudioAdmin=lazy(()=>import("./AudioAdmin").then(m=>({default:m.AudioAdmin})));
 type Pair=readonly [string,string];
 function Choices({items,value,onChange}:{items:readonly Pair[];value:string;onChange:(value:string)=>void}){
  const {t}=useUi();
@@ -179,7 +182,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  const settingsNav=<Nav target={active?.target_locale} current="settings" onHome={()=>setView("home")} onMap={()=>setView("map")} onBag={()=>setView("review")} onSettings={()=>setView("settings")}/>;
  const settingsPage=(current:"profile"|"edit"|"integration"|"memory"|"audioadmin",content:ReactNode,mobileNav=false)=><><SettingsSubpage current={current} hasAdventure={!!active} go={v=>setView(v)} onSection={section=>{setSettingsSection(section);setView("settings");}}>{content}</SettingsSubpage>{mobileNav?settingsNav:<div className="desktop-only settings-desktop-nav">{settingsNav}</div>}</>;
  const page=(()=>{
- if(view==="studio")return <Studio onExit={()=>setView("home")} onLogout={leave}/>;
+ if(view==="studio")return <DeferredScreen key="studio"><Studio onExit={()=>setView("home")} onLogout={leave}/></DeferredScreen>;
  if(loading||studioAccess==="checking")return <div className="app-splash"><img className="splash-logo" src="/icon.svg" alt=""/><img className="splash-lexo" src="/mascot/lexo-head-happy.webp" alt=""/><h2 id="heading" role="status">{t("Abrindo sua aventura…")}</h2></div>;
  if(studioAccess==="unavailable"&&!allowLearnerFallback)return <><h2 id="heading">{locale==="en-GB"?"Could not verify Studio access":"Não foi possível verificar o acesso ao Studio"}</h2><p role="alert">{locale==="en-GB"?"Your sign-in succeeded, but the access check did not. Try again or explicitly continue to the game.":"O login foi concluído, mas a verificação de acesso falhou. Tente novamente ou escolha continuar no jogo."}</p><button onClick={()=>{setStudioAccess("checking");setStudioRetry(x=>x+1);}}>{t("Tentar novamente")}</button><button className="secondary" onClick={()=>setAllowLearnerFallback(true)}>{locale==="en-GB"?"Continue to game":"Continuar para o jogo"}</button><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
  if(error||!profile)return <><h2 id="heading">{t("Não foi possível abrir sua conta")}</h2><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Tentar novamente")}</button><button className="secondary" onClick={leave}>{t("Sair")}</button></>;
@@ -201,7 +204,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied}:{us
  if(view==='commands'&&active)return <CommandPractice key={active.id} adventure={active} onExit={()=>setView('settings')}/>;
  if(view==='memory'&&active)return settingsPage("memory",<LearningMemory eligible={adultMemoryEligible(profile.birth_date)} key={active.id} adventure={active} onExit={()=>setView('settings')}/>);
  if(view==='integration'&&active)return settingsPage("integration",<ExchangePreferences key={active.id} adventure={active} onExit={()=>setView('settings')}/>);
- if(view==='audioadmin')return settingsPage("audioadmin",<AudioAdmin onExit={()=>{setSettingsSection("audio");setView('settings');}}/>);
+ if(view==='audioadmin')return settingsPage("audioadmin",<DeferredScreen key="audioadmin"><AudioAdmin onExit={()=>{setSettingsSection("audio");setView('settings');}}/></DeferredScreen>);
  if(view==='settings')return <><SettingsView initialSection={settingsSection} profile={profile} hasAdventure={!!active} saving={saving} notice={notice} go={v=>setView(v)} onPreference={c=>{void preference(c);}} onPassword={updatePassword} onReset={resetAllData}/><Nav target={active?.target_locale} current="settings" onHome={()=>setView('home')} onMap={()=>setView('map')} onBag={()=>setView('review')} onSettings={()=>{}}/></>;
  return active?<AdventureHome openingSound={studioAccess==="ordinary"&&!loading&&!error} key={active.id+":"+active.target_locale} profile={profile} adventure={active} progress={progress} total={steps.length} progressError={progressError} onContinue={()=>{if(!mapMemory?.advance)setMapMemory(null);setView('map');}} onQuick={()=>setView('quick')} onReview={extra=>setView(extra?'daily-extra':'daily-review')} onLegacy={()=>setView('practice')} onMap={()=>setView('map')} onBag={()=>setView('review')} onSettings={()=>setView('settings')}/>:null;
  })();

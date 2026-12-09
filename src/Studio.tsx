@@ -39,11 +39,6 @@ const modules:readonly {id:Section;icon:string;pt:string;en:string}[]=[
  {id:"media",icon:"sound",pt:"Áudio e mídia",en:"Audio and media"},
  {id:"releases",icon:"chat",pt:"Novidades",en:"Announcements"}
 ];
-export function StudioEntry({onOpen,menu=false}:{onOpen:()=>void;menu?:boolean}){
- const [allowed,setAllowed]=useState(false);
- useEffect(()=>{let alive=true;if(supabase)void checkStudioAccess().then(r=>{if(alive&&r==="allowed")setAllowed(true);}).catch(()=>{});return()=>{alive=false;};},[]);
- return allowed?<button type="button" role={menu?"menuitem":undefined} className="secondary settings-item" onClick={onOpen}><RuneIcon name="shield"/>Lexorune Studio</button>:null;
-}
 export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<void>}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [section,setSection]=useState<Section>("overview"),[snapshot,setSnapshot]=useState<Snapshot|null>(null),[error,setError]=useState(false),[reload,setReload]=useState(0),[replay,setReplay]=useState(false),[replayBusy,setReplayBusy]=useState(false),[replayError,setReplayError]=useState(false);

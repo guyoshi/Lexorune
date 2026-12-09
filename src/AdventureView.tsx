@@ -1,7 +1,7 @@
 import {WorldArrival,arrivalSeen,markArrivalSeen,atlasName} from "./WorldArrival";
 import {readWorldFocus,rememberWorldFocus,validWorldFocus} from "./lib/world-focus";
 import {VillageLearnerMap} from "./VillageLearnerMap";
-import {VillageLandscape} from "./VillagePreview";
+import {VillageLandscape} from "./VillageLandscape";
 import {activeWorld,villageUnlocked,worldRoute} from "./lib/world-route";
 import type {TargetLocale} from "./lib/early-island";
 import {useLearnerOpening} from "./lib/use-learner-opening";

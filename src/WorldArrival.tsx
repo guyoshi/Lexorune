@@ -4,7 +4,7 @@ import {RuneCompanion} from "./RuneCompanion";
 import {useUi} from "./lib/i18n";
 import {playSfxOnce} from "./lib/sfx";
 import {worldMap,worldLandmarks as islandLandmarks} from "./lib/world-map";
-import {VillageLandscape} from "./VillagePreview";
+import {VillageLandscape} from "./VillageLandscape";
 import {villageRoute} from "./lib/village-preview";
 import type {TargetLocale} from "./lib/early-island";
 import "./world-arrival.css";

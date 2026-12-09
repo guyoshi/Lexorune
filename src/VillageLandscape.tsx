@@ -1,3 +1,4 @@
+import "./village-preview.css";
 // The artwork is a standalone image; the route and discoverable landmarks remain
 // independent interactive layers in VillagePreview and VillageLearnerMap.
 export function VillageLandscape(){

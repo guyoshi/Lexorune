@@ -6,6 +6,11 @@ on:
     paths:
       - '.github/workflows/studio-browser.yml'
       - 'src/Studio.tsx'
+      - 'src/StudioEntry.tsx'
+      - 'src/AudioAdminEntry.tsx'
+      - 'src/DeferredScreen.tsx'
+      - 'src/AccountMenu.tsx'
+      - 'src/main.tsx'
       - 'src/StudioAiLab.tsx'
       - 'src/LearnerApp.tsx'
       - 'src/lib/locale-route.ts'

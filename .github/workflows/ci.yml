@@ -15,8 +15,26 @@ jobs:
       - run: |
           if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
       - run: npm test
-      - run: npm run build
+      - name: Build configured game and report initial bundle
+        run: |
+          npm run build -- --manifest
+          node scripts/report-bundle.mjs dist --check-isolation
+        env:
+          VITE_SUPABASE_URL: https://studio-fixture.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_studio_fixture
         if: ${{ success() || failure() }}
+      - name: One-time comparable pre-optimisation build
+        if: github.event_name == 'push' && github.event.before == 'e7a08427713c3cacd0837dc227ff90f3da74a0b4'
+        env:
+          VITE_SUPABASE_URL: https://studio-fixture.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_studio_fixture
+        run: |
+          git fetch --depth=1 origin e7a08427713c3cacd0837dc227ff90f3da74a0b4
+          git worktree add --detach "$RUNNER_TEMP/lexorune-before" e7a08427713c3cacd0837dc227ff90f3da74a0b4
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/lexorune-before/node_modules"
+          (cd "$RUNNER_TEMP/lexorune-before" && "$GITHUB_WORKSPACE/node_modules/.bin/vite" build --manifest)
+          node scripts/report-bundle.mjs "$RUNNER_TEMP/lexorune-before/dist"
+          git worktree remove --force "$RUNNER_TEMP/lexorune-before"
       - run: npm audit --omit=dev
         if: ${{ success() || failure() }}
       - uses: actions/upload-artifact@v4

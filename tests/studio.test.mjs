@@ -64,7 +64,7 @@ test("labs share real engines but do not write learning evidence",()=>{
 
 test("owner routing is verified before onboarding and the AI lab is isolated",()=>{
  const a=read("src/LearnerApp.tsx"),f=read("supabase/functions/studio/index.ts"),lab=read("src/StudioAiLab.tsx"),p=read("src/TeachingPack.tsx");
- assert.ok(a.indexOf('if(view==="studio")return <Studio')<a.indexOf('if(!profile.onboarding_complete)return'));
+ assert.ok(a.indexOf('if(view==="studio")return <DeferredScreen')<a.indexOf('if(!profile.onboarding_complete)return'));
  assert.match(a,/setView\(v=>v==="home"\?"studio":v\)/);
  assert.match(f,/user\.data\.user\.id!==uid\|\|!user\.data\.user\.email_confirmed_at/);
  assert.doesNotMatch(a,/8952017f|hotmail\.com/);
