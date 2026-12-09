@@ -4,6 +4,7 @@ import {readFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
 import {experimentSQL} from "./greeting-revision-sql.mjs";
 import {candidateEngineSQL} from "./greeting-candidate-engine.mjs";
+import {greetingClientStartSQL} from "./greeting-client-start-sql.mjs";
 const fixture=name=>readFileSync(new URL("../supabase/staging/"+name,import.meta.url),"utf8");
 export function buildFullStackGreetingFixture(){
  const experiment=experimentSQL();
@@ -21,6 +22,8 @@ export function buildFullStackGreetingFixture(){
  fixture("greeting_fixture_after.sql"),
  candidateEngineSQL(),
  candidate.slice(idx),
+ greetingClientStartSQL(),
+ fixture("greeting_client_start_regression.sql"),
  fixture("greeting_full_stack_reset.sql"),
  "rollback;",
  "do $$ begin if exists(select 1 from auth.users) or exists(select 1 from public.adventures) or to_regclass('lexorune_private.phase_revision_evidence') is not null then raise exception 'full stack fixture rollback failed';end if;end $$;"
