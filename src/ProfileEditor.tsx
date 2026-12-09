@@ -1,3 +1,4 @@
+import {PageHeader} from "./PageHeader";
 import {useState} from "react";
 import type {Profile} from "./lib/onboarding";
 import {validProfile,suggestNativeLanguage} from "./lib/onboarding";
@@ -14,7 +15,7 @@ export function ProfileEditor({initial,onSave,onBack}:{initial:Profile;onSave:(p
  const multi=["CA","CH","BE","LU"].includes(countryCode(p.origin_country));
  const ok=validProfile(p)&&!(multi&&p.native_language==="other");
  async function save(thenBack=false){if(!ok||busy)return;setBusy(true);setNotice("");try{await onSave({...p,display_name:p.display_name.trim()});setSaved(p);setAsking(false);if(thenBack){onBack();return;}setNotice(l("Perfil salvo.","Profile saved."));}catch{setNotice(l("Não conseguimos salvar. Tente novamente.","We could not save. Try again."));}finally{setBusy(false);}}
- return <section className="profile-editor"><h2 id="heading">{l("Perfil","Profile")}</h2>
+ return <section className="profile-editor"><PageHeader title={l("Perfil","Profile")} onBack={()=>dirty?setAsking(true):onBack()} disabled={busy}/>
  <label htmlFor="pe-name">{l("Nome","Name")}</label><input id="pe-name" maxLength={80} autoComplete="nickname" value={p.display_name} onChange={e=>set({display_name:e.target.value})}/>
  <label htmlFor="pe-birth">{l("Data de nascimento (opcional)","Date of birth (optional)")}</label><input id="pe-birth" type="date" min="1900-01-01" autoComplete="bday" value={p.birth_date??""} onChange={e=>set({birth_date:e.target.value||null})}/><small className="hint">{l("Para os parabéns do Lexo. Não é enviada à IA externa.","For Lexo’s birthday wishes. Not shared with external AI.")}</small>
  <label htmlFor="pe-origin">{l("País de origem","Country of origin")}</label><CountrySelect id="pe-origin" value={p.origin_country} onChange={v=>set({origin_country:v,native_language:suggestNativeLanguage(countryCode(v))})}/>
@@ -23,6 +24,6 @@ export function ProfileEditor({initial,onSave,onBack}:{initial:Profile;onSave:(p
  <h3>{l("Outros idiomas","Other languages")}</h3><KnownLanguages value={p.known_languages} native={p.native_language} onChange={v=>set({known_languages:v})}/>
 
  {!(p.origin_country.trim()||p.residence_country.trim())&&<p className="hint" role="status">{l("Informe pelo menos um país.","Enter at least one country.")}</p>}
- {notice&&<p role="status">{notice}</p>}<button disabled={!ok||busy} onClick={()=>void save()}>{busy?l("Salvando…","Saving…"):l("Salvar","Save")}</button><button type="button" className="secondary" disabled={busy} onClick={()=>dirty?setAsking(true):onBack()}>{l("Voltar","Back")}</button>
+ {notice&&<p role="status">{notice}</p>}<button disabled={!ok||busy} onClick={()=>void save()}>{busy?l("Salvando…","Saving…"):l("Salvar","Save")}</button>
  {asking&&<div className="confirm-backdrop" onClick={()=>setAsking(false)}><div className="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="pe-confirm" onClick={e=>e.stopPropagation()}><h3 id="pe-confirm">{l("Gravar as alterações?","Save your changes?")}</h3><button type="button" disabled={!ok||busy} onClick={()=>void save(true)}>{l("Salvar e voltar","Save and go back")}</button><button type="button" className="secondary" disabled={busy} onClick={onBack}>{l("Descartar","Discard")}</button><button type="button" className="text-button" onClick={()=>setAsking(false)}>{l("Continuar editando","Keep editing")}</button></div></div>}</section>;
 }
