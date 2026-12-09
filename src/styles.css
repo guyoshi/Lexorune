@@ -498,3 +498,5 @@ progress{height:14px;border:2px solid var(--line)}
 .world-knowledge .chip-row .chip{width:auto;flex:0 0 auto}.world-knowledge .knowledge-count progress{width:100%}
 .map-help{position:absolute;top:10px;right:10px;z-index:8;pointer-events:auto}.map-help .tip-box{max-width:min(280px,70vw)}
 @media(min-width:1000px){.shell.signed-in:has(.map-screen)>.brand{background:transparent;border-bottom:1px solid var(--border);position:relative;top:auto}.map-screen .map-heading{background:transparent;box-shadow:none;padding:0 0 4px;align-items:center}}
+
+.settings-interface-flag{display:block;width:28px;height:21px;object-fit:contain;border-radius:3px;box-shadow:0 0 0 1px #0002;flex-shrink:0}

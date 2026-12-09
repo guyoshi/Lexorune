@@ -1,4 +1,6 @@
 import {StudioNativeAi} from "./StudioNativeAi";
+import {Intro} from "./Intro";
+import {setAudioScene} from "./lib/sfx";
 import {VillagePreview} from "./VillagePreview";
 import {useEffect,useRef,useState} from "react";
 import {StudioVoiceHistory} from "./StudioVoiceHistory";
@@ -43,13 +45,15 @@ export function StudioEntry({onOpen,menu=false}:{onOpen:()=>void;menu?:boolean})
 }
 export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<void>}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const [section,setSection]=useState<Section>("overview"),[snapshot,setSnapshot]=useState<Snapshot|null>(null),[error,setError]=useState(false),[reload,setReload]=useState(0);
+ const [section,setSection]=useState<Section>("overview"),[snapshot,setSnapshot]=useState<Snapshot|null>(null),[error,setError]=useState(false),[reload,setReload]=useState(0),[replay,setReplay]=useState(false),[replayBusy,setReplayBusy]=useState(false),[replayError,setReplayError]=useState(false);
  useEffect(()=>{let alive=true;setError(false);setSnapshot(null);if(!supabase){setError(true);return;}void invokeStudio({action:"snapshot"}).then(r=>{if(!alive)return;if(r.error||r.data?.admin!==true||!r.data.metrics||!Array.isArray(r.data.validations)){setError(true);return;}setSnapshot(r.data as Snapshot);}).catch(()=>{if(alive)setError(true);});return()=>{alive=false;};},[reload]);
+ async function openReplay(){if(!snapshot||replayBusy)return;setReplayBusy(true);setReplayError(false);try{if(await checkStudioAccess()==="allowed")setReplay(true);else setReplayError(true);}catch{setReplayError(true);}finally{setReplayBusy(false);}}
+ useEffect(()=>{if(!replay)return;setAudioScene("world");return()=>setAudioScene("silent");},[replay]);
  const update=(v:Validation)=>setSnapshot(s=>s?{...s,validations:[v,...s.validations.filter(x=>!(x.build_id===v.build_id&&x.test_key===v.test_key&&x.device===v.device&&x.variant===v.variant))]}:s);
  return <section className="studio"><header className="studio-header"><div><h2 id="heading">Lexorune Studio</h2><small>v{appVersion} · {buildId.slice(0,12)}</small></div><div className="studio-header-actions"><button className="secondary icon-action" onClick={onExit}><RuneIcon name="map"/>{l("Jogo","Game")}</button>{onLogout&&<button className="secondary icon-action" onClick={()=>void onLogout()}><RuneIcon name="exit"/>{l("Sair","Sign out")}</button>}</div></header>
  {!snapshot?<div role="status" className="notice">{error?<>{l("Acesso não autorizado ou painel indisponível.","Access denied or Studio unavailable.")}<button className="secondary" onClick={()=>setReload(n=>n+1)}>{l("Tentar novamente","Retry")}</button></>:l("Verificando acesso e dados…","Checking access and data…")}</div>:<div className="studio-layout"><nav className="studio-nav" aria-label="Studio">{modules.map(m=><button type="button" key={m.id} className={"secondary studio-tab "+(section===m.id?"selected":"")} aria-current={section===m.id?"page":undefined} onClick={()=>setSection(m.id)}><RuneIcon name={m.icon}/>{l(m.pt,m.en)}</button>)}</nav><div className="studio-content">
  {section==="overview"&&<Overview snapshot={snapshot} onRefresh={()=>setReload(n=>n+1)} onValidate={()=>setSection("validation")}/>}
- {section==="validation"&&<ValidationPanel rows={snapshot.validations} onSave={update}/>}
+ {section==="validation"&&<><div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div><ValidationPanel rows={snapshot.validations} onSave={update}/></>}
  {section==="voice"&&<VoiceLab/>}
  {section==="lessons"&&<><EarlyIslandLab embedded/><VillagePreview/></>}
  {section==="lexo"&&<StudioLexoCatalogue/>}
@@ -59,6 +63,7 @@ export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<
  {section==="media"&&<AudioAdmin onExit={()=>setSection("overview")}/>}
  {section==="releases"&&<ReleaseLab/>}
  </div></div>}
+ {snapshot&&replay&&<Intro onDone={()=>setReplay(false)}/>}
  </section>;
 }
 function Overview({snapshot,onRefresh,onValidate}:{snapshot:Snapshot;onRefresh:()=>void;onValidate:()=>void}){
