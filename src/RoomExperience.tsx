@@ -1,3 +1,4 @@
+import {useBackLayer} from "./lib/use-back-history";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
@@ -27,6 +28,7 @@ export function RoomExperience({kind,variant,adventureId,approved,preview=false,
   return()=>clearTimeout(timer);
  },[phase]);
  function leave(){if(phase==="exit-close"||phase==="exit-open")return;if(reduced||phase==="enter-close"){done.current();return;}setPhase("exit-close");}
+ useBackLayer(1,()=>{leave();return false;},70);
  const show=phase==="enter-open"||phase==="room"||phase==="exit-close",art=roomPresentation[kind].background,hasArt=!!art&&!artFailed;
  return <dialog ref={dialog} className={"room-experience room-"+kind+" "+phase} aria-label={title} onCancel={e=>{e.preventDefault();leave();}} data-no-page-swipe>
  {art&&!artFailed&&!show&&<img className="room-preload" src={art} alt="" aria-hidden="true" loading="eager" onError={()=>setArtFailed(true)}/>}

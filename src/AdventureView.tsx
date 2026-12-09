@@ -1,3 +1,4 @@
+import {useBackLayer} from "./lib/use-back-history";
 import {WorldArrival,arrivalSeen,markArrivalSeen,atlasName} from "./WorldArrival";
 import {readWorldFocus,rememberWorldFocus,validWorldFocus} from "./lib/world-focus";
 import {VillageLearnerMap} from "./VillageLearnerMap";
@@ -79,6 +80,10 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  const worldTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>()=>{if(worldTimer.current!==null)clearTimeout(worldTimer.current);},[]);
  const [selectedWorld,setSelectedWorld]=useState<string>("island"),[knowledgeWorld,setKnowledgeWorld]=useState<string|null>(null);
+ useBackLayer(scope==="world"?1:0,()=>{if(worldEntering)return false;setScope("local");return true;},10);
+ useBackLayer(sheet==="full"&&scope==="local"?1:0,()=>{setSheet("peek");return true;},15);
+ useBackLayer(extra?1:0,()=>{setExtra(null);return true;},25);
+ useBackLayer(knowledgeWorld?1:0,()=>{setKnowledgeWorld(null);return true;},25);
  const [focus,setFocus]=useState<string>(initialFocus??""),[opening,setOpening]=useState(false),[travelling,setTravelling]=useState(false),[revealAfter,setRevealAfter]=useState(false);
  const openTimer=useRef<ReturnType<typeof setTimeout>|null>(null),moveTimer=useRef<ReturnType<typeof setTimeout>|null>(null),revealTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>()=>{if(openTimer.current!==null)clearTimeout(openTimer.current);if(moveTimer.current!==null)clearTimeout(moveTimer.current);if(revealTimer.current!==null)clearTimeout(revealTimer.current);},[]);

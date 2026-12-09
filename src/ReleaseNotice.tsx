@@ -1,3 +1,4 @@
+import {useBackLayer} from "./lib/use-back-history";
 import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {supabase} from "./lib/supabase";
@@ -20,5 +21,6 @@ export function ReleaseNotice({userId}:{userId:string}){
  },[userId,key]);
  useEffect(()=>{if(open&&dialog.current&&!dialog.current.open)dialog.current.showModal();},[open]);
  function dismiss(){if(!active)return;try{localStorage.setItem(key,"1");}catch{}dialog.current?.close();setOpen(false);if(supabase)void Promise.resolve(supabase.from("release_notice_seen").insert({user_id:userId,version:active.version})).then(()=>{}).catch(()=>{});}
+ useBackLayer(active&&open?1:0,()=>{dismiss();return true;},100);
  return active&&open?<dialog ref={dialog} className="release-dialog" aria-labelledby="release-heading" onCancel={e=>{e.preventDefault();dismiss();}}><AnnouncementCard notice={active} onDismiss={dismiss}/></dialog>:null;
 }

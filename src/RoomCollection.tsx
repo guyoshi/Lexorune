@@ -1,3 +1,4 @@
+import {useBackLayer} from "./lib/use-back-history";
 import {Suspense,useEffect,useMemo,useRef,useState} from "react";
 import {gameEngines,registeredGameEngines} from "./lib/collections/game-engines";
 import {useUi} from "./lib/i18n";
@@ -22,6 +23,8 @@ export function RoomCollection({kind,variant,adventureId,approved,preview,active
  const [selected,setSelected]=useState<CollectionItem|null>(null),[browse,setBrowse]=useState(false),[genre,setGenre]=useState<Genre|null>(null),[limit,setLimit]=useState(12);
  const catalogue=useMemo(()=>eligibleCollection(preview&&previewItems?previewItems:collectionCatalogue,kind,variant,approved,registeredGameEngines),[kind,variant,approved,preview,previewItems]);
  const available=selected?catalogue.find(x=>itemKey(x)===itemKey(selected)):undefined;
+ useBackLayer(browse?1:0,()=>{setBrowse(false);setGenre(null);setLimit(12);return true;},75);
+ useBackLayer(available?1:0,()=>{setSelected(null);return true;},80);
  function save(item:CollectionItem,patch:Partial<ItemProgress>){const next=updateCollectionProgress(current.current,item,patch);current.current=next;setProgress(next);if(key)storeProgress(key,next);}
  function open(item:CollectionItem){save(item,{seen:true});setSelected(item);playRoomEffect(kind,"select");}
  const status=(item:CollectionItem)=>progress[itemKey(item)]??emptyProgress;

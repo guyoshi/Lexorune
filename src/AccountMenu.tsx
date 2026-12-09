@@ -1,3 +1,4 @@
+import {useBackLayer} from "./lib/use-back-history";
 import {useEffect,useRef,useState} from "react";
 import {createPortal} from "react-dom";
 import type {Adventure} from "./lib/onboarding";
@@ -9,6 +10,7 @@ import {StudioEntry} from "./StudioEntry";
 export function AccountMenu({adventures,activeId,onSelect,onNew,onLogout,onStudio}:{adventures:Adventure[];activeId?:string;onSelect:(id:string)=>void;onNew:()=>void;onLogout:()=>void;onStudio?:()=>void}){
  const {t}=useUi();
  const [open,setOpen]=useState(false),[slot,setSlot]=useState<HTMLElement|null>(null),ref=useRef<HTMLDivElement>(null);
+ useBackLayer(open?1:0,()=>{setOpen(false);return true;},90);
  useEffect(()=>{setSlot(document.getElementById("header-actions"));},[]);
  useEffect(()=>{if(!open)return;
   const down=(e:PointerEvent)=>{if(ref.current&&!ref.current.contains(e.target as Node))setOpen(false);};

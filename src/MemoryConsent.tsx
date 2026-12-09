@@ -1,3 +1,4 @@
+import {useBackLayer} from "./lib/use-back-history";
 import {useEffect,useRef,useState} from "react";
 import {readAccountMemory,saveAccountMemory} from "./lib/account-memory";
 import {defaultPreferences} from "./lib/ai-exchange";
@@ -14,6 +15,7 @@ export function MemoryConsent({adventure,onDone,eligible}:{adventure:Adventure;o
  async function finish(allow:boolean){if(!supabase||busy||lock.current)return;lock.current=true;setBusy(true);setError(false);try{
  await saveAccountMemory(adventure.user_id,{...defaultPreferences,personalisation_consent:allow&&eligible,memory_questions_enabled:allow&&eligible},null);onDone();
  }catch{setError(true);}finally{lock.current=false;setBusy(false);}}
+ useBackLayer(busy?1:0,()=>false,100);
  if(checking)return <p role="status">{l("Preparando sua aventura…","Preparing your adventure…")}</p>;
  return <section className="practice memory-consent" aria-labelledby="heading">
  <div className="memory-consent-header">
