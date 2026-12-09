@@ -681,3 +681,5 @@ button.hold-record{touch-action:none;user-select:none;-webkit-user-select:none;-
 .lesson-quality .quality-sample p{margin:0}
 .lesson-quality .quality-sample select{max-width:100%}
 .lesson-quality .optional-pair{align-items:end}
+/* Creator-approved: the shared brand header blends into the page gradient, never a solid stripe. */
+.shell.signed-in>.brand,.shell.signed-in:has(.map-screen)>.brand,.shell.signed-in:has(.rune-nav)>.brand{background:transparent;box-shadow:none;border-bottom:0}
