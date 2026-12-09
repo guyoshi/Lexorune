@@ -57,8 +57,9 @@ function reconcile(){
 }
 function reconcileSoon(){if(scheduled)return;scheduled=true;queueMicrotask(()=>{scheduled=false;reconcile();});}
 export function getAudioScene(){return desired;}
-// The first journey white-out is 450 ms; cancel any in-flight playback as well.
-export function finishOnboardingMusic(seconds=.45){if(desired!=="onboarding")return;desired="silent";if(pending?.scene==="onboarding"){const p=pending;pending=null;dispose(p);}if(current?.scene==="onboarding"){const old=current;current=null;retire(old,seconds);}reconcileSoon();}
+export const ONBOARDING_FADE_MS=450;
+// Finish the registration track before revealing the atlas; hard-stop any retiring copy at the white midpoint.
+export function finishOnboardingMusic(seconds=ONBOARDING_FADE_MS/1000){if(desired==="onboarding")desired="silent";if(pending?.scene==="onboarding"){const p=pending;pending=null;dispose(p);}if(current?.scene==="onboarding"){const old=current;current=null;retire(old,seconds);}if(seconds<=0)for(const track of [...retiring])if(track.scene==="onboarding")dispose(track);reconcileSoon();}
 export function setAudioScene(scene:AudioScene){if(desired===scene)return;desired=scene;reconcileSoon();}
 export function setSfxEnabled(value:boolean){enabled=value;try{localStorage.setItem(preferenceKey,value?"1":"0");}catch{}if(!value)stopShots();}
 export function sfxEnabled(){return enabled;}

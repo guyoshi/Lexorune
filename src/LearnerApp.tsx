@@ -9,7 +9,7 @@ import {LessonReview} from "./LessonReview";
 import {useDailyState,useJourneySync} from "./lib/use-daily-journey";
 import {claimDailyCelebration} from "./lib/journey-sync";
 import {dailyGoalReached,changeDaily} from "./lib/daily-journey";
-import {setSfxEnabled,setAudioScene,finishOnboardingMusic} from "./lib/sfx";
+import {setSfxEnabled,setAudioScene,finishOnboardingMusic,ONBOARDING_FADE_MS} from "./lib/sfx";
 import {usePageSwipe} from "./lib/use-page-swipe";
 import {lazy,useEffect,useRef,useState} from "react";
 import type {ReactNode,CSSProperties} from "react";
@@ -150,10 +150,18 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied,init
  },[profile?.theme]);
  useEffect(()=>{if(profile)setSfxEnabled(profile.sound_enabled);},[profile?.sound_enabled]);
  useLearnerOpening(studioAccess==="ordinary"&&!loading&&!error&&!!profile&&view!=="studio"&&view!=="audioadmin"&&(!profile.onboarding_complete||view==="new"||adventures.length===0));
- const onboardingMusicFinished=useRef(false);
- const firstJourneyMusic=!!profile&&!loading&&!error&&(studioAccess==="ordinary"||studioAccess==="allowed"||studioAccess==="unavailable"&&allowLearnerFallback)&&view!=="studio"&&view!=="audioadmin"&&!introSeen(userId)&&(adventures.length===0||adventures.length===1&&(view==="memory-consent"||view==="intro"));
- useEffect(()=>{if(firstJourneyMusic){if(!onboardingMusicFinished.current)setAudioScene("onboarding");return;}if(view!=="map")setAudioScene(view==="intro"?"world":view==="study"||view==="practice"||view==="quick"||view==="daily-review"||view==="daily-extra"?"archipelago":"silent");},[view,firstJourneyMusic]);
- useEffect(()=>()=>setAudioScene("silent"),[]);
+ const [onboardingFade,setOnboardingFade]=useState(false);
+ const firstJourneyMusic=!!profile&&!loading&&!error&&(studioAccess==="ordinary"||studioAccess==="allowed"||studioAccess==="unavailable"&&allowLearnerFallback)&&view!=="studio"&&view!=="audioadmin"&&!introSeen(userId)&&(adventures.length===0||adventures.length===1&&view==="memory-consent");
+ useEffect(()=>{if(firstJourneyMusic){if(!onboardingFade)setAudioScene("onboarding");return;}if(view!=="map")setAudioScene(view==="intro"?"world":view==="study"||view==="practice"||view==="quick"||view==="daily-review"||view==="daily-extra"?"archipelago":"silent");},[view,firstJourneyMusic,onboardingFade]);
+ useEffect(()=>{
+  if(!onboardingFade)return;
+  if(view!=="memory-consent"){setOnboardingFade(false);return;}
+  const duration=matchMedia("(prefers-reduced-motion: reduce)").matches?0:ONBOARDING_FADE_MS;
+  finishOnboardingMusic(duration/1000);
+  const timer=setTimeout(()=>{finishOnboardingMusic(0);setAudioScene("world");setView("intro");setOnboardingFade(false);},duration);
+  return()=>{clearTimeout(timer);finishOnboardingMusic(0);};
+ },[onboardingFade,view]);
+ useEffect(()=>()=>{finishOnboardingMusic(0);setAudioScene("silent");},[]);
  usePageSwipe(view,!!active&&!!profile?.onboarding_complete&&!loading&&!error&&!goalOpen,setView);
  async function saveProfile(p:Profile){
   if(!supabase||p.user_id!==userId)throw Error();
@@ -196,8 +204,8 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied,init
  if(studioAccess==="unavailable"&&!allowLearnerFallback)return <><h2 id="heading">{locale==="en-GB"?"Could not verify Studio access":"Não foi possível verificar o acesso ao Studio"}</h2><p role="alert">{locale==="en-GB"?"Your sign-in succeeded, but the access check did not. Try again or explicitly continue to the game.":"O login foi concluído, mas a verificação de acesso falhou. Tente novamente ou escolha continuar no jogo."}</p><button onClick={()=>{setStudioAccess("checking");setStudioRetry(x=>x+1);}}>{t("Tentar novamente")}</button><button className="secondary" onClick={()=>setAllowLearnerFallback(true)}>{locale==="en-GB"?"Continue to game":"Continuar para o jogo"}</button><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
  if(error||!profile)return <><h2 id="heading">{t("Não foi possível abrir sua conta")}</h2><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Tentar novamente")}</button><button className="secondary" onClick={leave}>{t("Sair")}</button></>;
  if(!profile.onboarding_complete)return <>{studioAccess==="allowed"?<button className="secondary settings-item" onClick={()=>setView("studio")}>Lexorune Studio</button>:<StudioEntry onOpen={()=>setView('studio')}/> }<ProfileWizard initial={profile} initialTarget={initialTarget} onSave={async (p,target)=>{saveDraft(firstTargetKey(userId),{target});setFirstTarget(target);await saveProfile(p);setView('home');}}/><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
- if(view==='memory-consent'&&active)return <MemoryConsent eligible={adultMemoryEligible(profile.birth_date)} adventure={active} onDone={()=>setView(!introSeen(userId)?'intro':'map')}/>;
- if(view==='intro'&&active)return <Intro scope={active.id+":"+active.target_locale} variant={active.target_locale as import("./lib/early-island").TargetLocale} onBeforeArrival={firstJourneyMusic?(seconds)=>{onboardingMusicFinished.current=true;finishOnboardingMusic(seconds);}:undefined} onDone={()=>{markIntroSeen(userId);markArrivalSeen(active.id+":"+active.target_locale+":island");introMap.current=false;setMapMemory({key:active.id+":"+active.target_locale,id:"island.greet"});setView('map');}}/>;
+ if(view==='memory-consent'&&active)return <><MemoryConsent eligible={adultMemoryEligible(profile.birth_date)} adventure={active} onDone={()=>{if(introSeen(userId)){setView("map");return;}setOnboardingFade(true);}}/>{onboardingFade&&<div className="onboarding-white-out" aria-hidden="true" style={{animationDuration:ONBOARDING_FADE_MS+"ms"}}/>}</>;
+ if(view==='intro'&&active)return <Intro scope={active.id+":"+active.target_locale} variant={active.target_locale as import("./lib/early-island").TargetLocale} onDone={()=>{markIntroSeen(userId);markArrivalSeen(active.id+":"+active.target_locale+":island");introMap.current=false;setMapMemory({key:active.id+":"+active.target_locale,id:"island.greet"});setView('map');}}/>;
  if(view==='profile')return settingsPage("profile",<ProfileEditor initial={profile} onSave={saveProfile} onBack={()=>setView('settings')}/>,true);
  if(view==='new'||adventures.length===0)return <>{studioAccess==="allowed"?<button className="secondary settings-item" onClick={()=>setView("studio")}>Lexorune Studio</button>:null}<div className="locale-control"><label htmlFor="adventure-ui-language">{t("Idioma da interface e das explicações")}</label><select id="adventure-ui-language" value={profile.interface_locale} disabled={saving} onChange={e=>changeInterface(e.target.value as UiLocale)}><option lang="pt-BR" value="pt-BR">Português</option><option lang="en-GB" value="en-GB">English</option></select><small>{t("Não é o idioma que você vai aprender.")}</small></div>{notice&&<p role="alert" className="notice">{notice}</p>}<AdventureWizard userId={userId} profile={profile} existing={adventures} firstTarget={firstTarget} onSave={async a=>{await saveAdventure(a);clearDraft(firstTargetKey(userId));setFirstTarget("");}} onCancel={adventures.length?()=>setView('home'):undefined}/><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
  if(view==='edit'&&active)return settingsPage("edit",<AdventureWizard key={active.id} userId={userId} profile={profile} existing={adventures} initial={active} onSave={a=>saveAdventure(a,active)} onCancel={()=>setView('home')}/>);
