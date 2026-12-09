@@ -22,7 +22,7 @@ G09/G10 são critérios cumulativos, não calendário. Não ativar pagamentos ou
 | Falas Lexo / contextos / exercícios | seleção owner-only de falas diárias e perguntas naturais autorais, fallback local; restante pools/importação manual | daily_greeting/memory_question, tokens, cache e variante; demais contextos/exercícios pendentes, conteúdo arbitrário não validado |
 | Memória e pontes de idiomas | memória global consentida e notas locais | extração/uso nativo de fatos permitidos, privacidade, minimização, tokens; não presumir extração ativa |
 | Áudio oficial curso/livros | Fish course-audio, cache locale/texto, ledger administrativo | bytes por modelo, preço e fatura, reuse/miss e integridade; nenhuma regeneração por troca de modelo |
-| Voz dinâmica Lexo e narração personalizada | não ativa | Fish TTS por bytes, licença, cache, custo e autorização |
+| Voz dinâmica Lexo e narração personalizada | botão Ouvir no chat sintético owner-only, Fish free sob demanda condicionado a secrets; narração dinâmica pendente | ledger privado, bytes/modelo/custo/cache; comprovar voz licenciada, chamada real, retenção/expurgo e decisão comercial antes de produção |
 | Fala livre e reconhecimento | gravação local, reconhecimento de browser quando autorizado; ASR pago não integrado | Groq Whisper/Fish ASR por segundos faturáveis, consentimento e limites; não confundir transcrição com pronúncia |
 | Avaliação pedagógica | motor e gabaritos locais | nenhuma IA deve conceder domínio por si; qualquer extensão precisa de validação independente |
 | Jogos, biblioteca, cinema e outros futuros | não inferir usos; catálogos/contratos próprios | registrar cada chamada antes de ativar, custos de voz e interação, alternativa local |
