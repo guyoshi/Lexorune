@@ -540,3 +540,7 @@ Ao autorar, revisar ou ampliar QUALQUER mundo, avaliar oportunidades naturais de
 ## 09/12/2026 — Piloto de organização da arte da Ilha
 - 22 PNGs originais movidos, blobs Git idênticos, para assets/worlds/01-island/{backgrounds,discoveries}; README atualizado. Sem duplicar ou converter arte.
 - Oito pares de cenas reutilizados por 12 fases em src/lib/worlds/island/scenes.ts; API e URLs anteriores preservadas, equivalência coberta por teste. Arte pública, mapas, conteúdo curricular, SQL e versão 0.2.0 inalterados.
+
+## 09/12/2026 — Recursos públicos dos cinco mundos
+- [Migração](https://github.com/guyoshi/Lexorune/commit/862d2f9dd94947937fb3dd8c9a056d1135e7afc6): 30 caminhos antigos para 29 imagens únicas, blobs preservados; 88.102 bytes redundantes retirados da árvore. Pastas numeradas por mundo; nenhum mapa ou cenário foi redesenhado.
+- 12 aplicações orais reutilizam o catálogo visual da Ilha, preservando a associação original de cada missão (inclusive quando difere do fundo da fase). Caminhos novos e 30 redirecionamentos HTTP 302 testados estruturalmente; publicação e navegador não comprovados. Sem alteração de currículo, progressão, SQL, dependências ou versão.

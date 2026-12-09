@@ -24,7 +24,7 @@ As bifurcações e a ordem são definidas pela rota de locale/versão no servido
 
 ## Conferência cartográfica
 
-Conferidos visualmente os pixels da arte `public/worlds/arquipelago-primeiras-palavras.webp` (1672 × 941) e as âncoras de `src/lib/world-map.ts`. As fases 1–8 estão na ilha principal; 9–12 estão em quatro ilhas distintas. A ilhota no extremo noroeste e a ilha do barco com caixas ao norte não possuem âncoras de fase atualmente. Não confundir o desenho SVG anterior com a arte vigente.
+Conferidos visualmente os pixels da arte `public/worlds/01-island/map/map.webp` (1672 × 941) e as âncoras de `src/lib/world-map.ts`. As fases 1–8 estão na ilha principal; 9–12 estão em quatro ilhas distintas. A ilhota no extremo noroeste e a ilha do barco com caixas ao norte não possuem âncoras de fase atualmente. Não confundir o desenho SVG anterior com a arte vigente.
 
 | Fase | Âncora (x, y) | Elemento visual |
 |---|---|---|

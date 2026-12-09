@@ -4,7 +4,7 @@ Fontes PNG de cenário do arquipélago inicial: `backgrounds/` (fases obrigatór
 
 | Ordem | ID da fase | Cenário |
 | --- | --- | --- |
-| 1 | `island.greet` | praça da aldeia (par existente, fora desta entrega) |
+| 1 | `island.greet` | praça da aldeia (par público existente; PNG original não está nesta pasta) |
 | 2 | `island.courtesy` | praça da aldeia (reutilizar o par da fase 1) |
 | 3 | `island.name` | `orchard` — jardim e pomar |
 | 4 | `island.repair` | `pier` — cais e barco |

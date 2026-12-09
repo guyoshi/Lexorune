@@ -4,15 +4,15 @@ Versão de referência: 0.2.0 (package.json). Os critérios abaixo são decompos
 |---|---|---|
 | 0.3.0 — fundação pedagógica e expansão segura | G03-1 governança/estrutura e CI validados; G03-2 auditar 203 unidades da Ilha, integrar núcleo e fechar metas/avaliação Pre-A1; G03-3 E2E autenticado quatro variantes, mobile/desktop, voz/mic, revisão 24h e multiaparelho; G03-4 Vila completa por EN/ES com oralidade/recombinação/revisão, biblioteca conforme escopo, gates servidor e piloto; G03-5 lacunas/privacidade críticas fechadas e autorização de ativação conforme regras | pendente |
 | 0.4.0 — A1 completo | G04-1 Vila, Floresta, Cidade, Deserto completos nas variantes com protocolo e inventário; G04-2 espaços opcionais previstos aprovados/licenciados ou exceção documentada; G04-3 avaliação de saída A1, transferência/retenção, piloto humano e regressões | pendente |
-| 0.5.0 — A2 completo | G05-1 Montanhas, Portal, Oceano, Reino completos nas variantes; G05-2 revisão cumulativa, autonomia, Lexo e avaliação A2 com piloto humano; G05-3 regressão de continuidade e segurança | pendente |
-| 0.6.0 — B1 funcional | G06-1 Vale, Ruínas, Porto completos nas variantes; G06-2 conversação e produção/interação contextual, avaliação de autonomia e retenção com humanos; G06-3 personalização opcional/fallback, nivelamento sem lacunas validado, ou alternativa explícita autorizada | pendente |
-| 0.7.0 — B2 funcional autorado | G07-1 Cidade das Invenções, Ilhas do Debate e Observatório completos nas variantes; G07-2 inventário, 6 modalidades, avaliação/transferência B2 e auditoria cumulativa; G07-3 nenhum mundo publicado com lacuna obrigatória; teste humano, não certificação CEFR | pendente |
+| 0.5.0 — A2 completo | G05-1 Montanhas do Tempo (mountains), Portal do Amanhã (future), Oceano das Conversas (ocean), Reino da Independência (kingdom) completos nas variantes; G05-2 revisão cumulativa, autonomia, Lexo e avaliação A2 com piloto humano; G05-3 regressão de continuidade e segurança | pendente |
+| 0.6.0 — B1 funcional | G06-1 Vale dos Caminhos (crossroads), Ruínas das Memórias (ruins), Porto dos Encontros (harbour) completos nas variantes; G06-2 conversação e produção/interação contextual, avaliação de autonomia e retenção com humanos; G06-3 personalização opcional/fallback, nivelamento sem lacunas validado, ou alternativa explícita autorizada | pendente |
+| 0.7.0 — B2 funcional autorado | G07-1 Cidade das Invenções (workshop), Ilhas do Debate (debate) e Observatório das Ideias (observatory) completos nas variantes; G07-2 inventário, 6 modalidades, avaliação/transferência B2 e auditoria cumulativa; G07-3 nenhum mundo publicado com lacuna obrigatória; teste humano, não certificação CEFR | pendente |
 | 0.8.0 — validação integral | G08-1 laboratório etapa 16 com três perfis, todas rotas/variantes, correção e repetição; G08-2 piloto humano documentado com retenção/transferência, critérios predefinidos, falhas tratadas; G08-3 IA opcional, acessibilidade, sincronização, privacidade, segurança e recuperação validadas | pendente |
 | 0.9.0 — candidata comercial | G09-1 escopo anunciado completo e auditado; G09-2 zero bloqueadores críticos conhecidos, E2E real nos dispositivos suportados, suporte/monitoramento/backup; G09-3 termos, RGPD, licenças/marca, custos e distribuição avaliados; release candidate estável | pendente |
 | 1.0.0 — primeira versão comercial estável | G10-1 critérios RC comprovados e regressão final; G10-2 escopo comercial explícito, autorizações de operação/publicação e requisitos aplicáveis satisfeitos; G10-3 publicação/monitoramento, suporte e comunicação verdadeiros, sem prometer níveis não comprovados | pendente |
 
 ## Próxima entrega / 0.3
-- G03-1: governança, contratos e auditoria de links concluídas; piloto de fontes PNG e catálogo de cenas da Ilha implementado; migração pública, conteúdo, equivalência e simulação ainda pendentes. Limpeza semântica contínua.
+- G03-1: governança, contratos e auditoria de links concluídas; fontes PNG da Ilha e derivados públicos dos cinco mundos reorganizados; equivalência binária conferida, CI/deploy real, conteúdo e simulação ainda pendentes. Limpeza semântica contínua.
 - G03-2: [contrato](../pedagogy/LESSON_AUTHORING_CONTRACT.md) registra pendência prioritária de 203 unidades base; não expandir/liberar antes da auditoria e integração.
 - G03-3: [validação Ilha](../pedagogy/ISLAND_VALIDATION_2026-12-08.md) tem evidências automáticas e SQL; E2E autenticado físico, áudio e multiaparelho real não comprovados.
 - G03-4: [Vila](../game/VILLAGE_CURRICULUM_PROGRESS.md) estágio/preview, desativada; oral/recombinação/revisão e liberação pendentes.
@@ -22,7 +22,7 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 | Gate | Status | Evidência | Restante |
 |---|---|---|---|
-| G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Documentação consolidada; piloto de fontes PNG e catálogo da Ilha; migração pública e conteúdo, equivalência, CI e simulação |
+| G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Documentação e arte reorganizadas; CI/deploy de URLs, equivalência curricular, modularização e simulação |
 | G03-2 | pendente | — | Comprovar critérios do gate acima |
 | G03-3 | pendente | — | Comprovar critérios do gate acima |
 | G03-4 | pendente | — | Comprovar critérios do gate acima |

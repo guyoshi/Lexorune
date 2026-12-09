@@ -3,7 +3,7 @@
 > **Status e autoridade (09/12/2026):** Relatório editorial do mundo 5, arte e prévia; coordenadas iniciais aproximadas são históricas, integração posterior define a prévia. Evento de mudança de plataforma continua ideia. Pergunta sobre meio de transporte aprovada, mas não ativada antes de aula autorizada, persistência/eligibilidade e consentimento. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/f2bd178555ff1830591d7f344fa527b24b4c4b7c/docs/game/DESERT_MAP_ART.md).
 
 
-O fundo autoral está em `public/worlds/desert-map.webp` (1672 × 941, WebP), junto aos mapas dos mundos 1–4. É um panorama de terraços de arenito, pontes altas, oásis e dunas em ocre, terracota, coral, violeta e turquesa. Atravessar o portal solar encerra visualmente a jornada A1. A imagem não contém números, botões ou rótulos: rota e interações deverão ficar em camadas acessíveis separadas, conforme os mapas anteriores.
+O fundo autoral está em `public/worlds/05-desert/map/map.webp` (1672 × 941, WebP), junto aos mapas dos mundos 1–4. É um panorama de terraços de arenito, pontes altas, oásis e dunas em ocre, terracota, coral, violeta e turquesa. Atravessar o portal solar encerra visualmente a jornada A1. A imagem não contém números, botões ou rótulos: rota e interações deverão ficar em camadas acessíveis separadas, conforme os mapas anteriores.
 
 As posições abaixo são **referências editoriais aproximadas** para a futura configuração; nenhum ponto ou rota foi alterado no código. Inspecionar no Studio e ajustar sobre a imagem antes de publicar, sem reivindicar validação de clique nesta entrega.
 

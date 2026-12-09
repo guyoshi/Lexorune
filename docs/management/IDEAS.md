@@ -3,7 +3,7 @@ Status: vigente. Toda ideia nova do Gui entra aqui no momento em que for apresen
 | ID | Data | Ideia / origem | Status | Marco / dependências |
 |---|---|---|---|---|
 | I-001 | 09/12/2026 | Reorganizar toda documentação, uma fonte por regra e roteador IA | em execução | 0.3 / auditoria e CI |
-| I-002 | 09/12/2026 | Modularizar mundos, recursos e elementos comuns para 10+ línguas, sem perder qualidade | aprovada | 0.3 / migração incremental |
+| I-002 | 09/12/2026 | Modularizar mundos, recursos e elementos comuns para 10+ línguas, sem perder qualidade | em execução | 0.3 / arte migrada, conteúdo pendente |
 | I-003 | 09/12/2026 | Benchmarking recorrente sistema e conteúdo, com impacto curricular anterior/futuro | implementada | 0.3 / protocolo |
 | I-004 | 09/12/2026 | Protocolo de criação de mundo e gates de qualidade/avaliação | implementada | 0.3 |
 | I-005 | 09/12/2026 | Marcos verificáveis 0.3–1.0 e promoção de versão sem aprovação numérica separada | implementada | 0.3 / política vigente |
