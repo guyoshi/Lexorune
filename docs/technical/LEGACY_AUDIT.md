@@ -1,4 +1,5 @@
-# Auditoria estática inicial — 2026-12-05
+# Auditoria do legado — registro de mudanças e candidatos a reuso (05/12/2026)
+Consultar somente quando for investigar reuso específico ou privacidade do histórico; não usar stack legada como instrução atual.
 Origem: 29d2ceb706bb1904780ded769393fba7c323bef0; árvore Git 79ef0472a8fc6f094c1d2169aad43afb5e0b5149 (listagem completa, não truncada). Backup confirmado: archive/focuslyra-before-lexorune-2026-12-05.
 Lido README, requirements*.txt, .gitignore, docs/PROJECT_STATE.md, LEARNING_PHILOSOPHY.md, JAPANESE_INPUT.md; inspecionadas declarações dos módulos activity_engine.py, providers.py, review_service.py, japanese_service.py e static/japanese-input.js. Sem execução de código, auditoria linha a linha, inspeção dos áudios ou varredura de histórico.
 | Recurso legado | Decisão |

@@ -1,4 +1,5 @@
-# Lexo Chat, memória específica e limites — 09/12/2026
+# Lexo Chat e memória — contrato e evidências
+Memória pessoal global por conta, pedagógica por aventura, consentimento inicial e revogação. O piloto nativo continua admin-only e não extrai automaticamente memórias do chat. Regras de autoramento de perguntas em [consentimento](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md).
 
 ## Chat no Studio
 - Criador aprovou mensageiro inspirado no WhatsApp (não chamada de voz em tempo real). Studio > IA: StudioLexoChat, mensagens, horário, digitação durante requisição real, gravação local até 12 s e 3 áudios, reprodução nativa e descarte de URLs/microfone ao sair. Até 3 tentativas de texto por conversa; situação inicial guiada, termina ao aceitar resposta, usa só última troca limitada (120/180 caracteres no cliente; 700 bytes totais no servidor). Nova conversa não zera orçamento servidor. Não é chat livre de produção. Gravação local não é enviada, nem transcrita, nem respondida; TTS Fish dinâmico ainda não autorizado. Não simular resposta de voz. Cotas, autorização de proprietário e ledger do piloto continuam aplicados. 
@@ -7,7 +8,7 @@
 - Limites definitivos e telas de aluno não liberadas. Sem custo contratado ou versão nova.
 
 ## Memória
-Migração 20261209115615_specific_personal_memory: ai_exchange_preferences.personal_memory JSONB, quatro chaves dreams/interests/projects/preferences, max 200 caracteres cada, default vazio, RLS de proprietário preservada, anon sem leitura. Não fabricar dados nem preencher automaticamente perfis. Em Configurações > Memória de aprendizagem > Mais sobre mim, aluno edita, salva e apaga. Escopo atual por aventura, não memória global entre aventuras. compactPersonalMemory seleciona chaves e limita contexto a 800 bytes; exportação manual exige checkbox explícito por missão. Drive/GitHub não recebem novos detalhes automaticamente. A troca antiga usa categorias genéricas e observações protocol_version 2.0, não importa biografia automaticamente. Contratos antigos e gates intactos. Futuro: IA propõe fatos específicos com evidência textual, categoria, origem/data e consentimento; deduplicar, revisar e confirmar antes de escrever, respeitar revogação/edição, nunca inferir dados sensíveis; compartilhar contexto selecionado só quando apropriado, sem exportar detalhes a armazenamento externo por padrão. Memória linguística/erros continua por recibos. Ainda não há escrita automática pela IA, contexto real na IA nativa ou sync entre aventuras.
+Registro de migração anterior 20261209115615: armazenamento específico por aventura foi sucedido pela migração global 20261209124914; conferir esquema atual e preservar dados conforme migrações. Não usar a estrutura antiga para novos campos.
 
 ## Onde alterar os limites
 - Emergência: Supabase Lexorune > Edge Functions > Secrets > LEXORUNE_AI_PILOT_ENABLED=false. LEXORUNE_AI_FREE_ACCOUNT_CONFIRMED é atestado manual, não verificação do plano; nunca ativar billing sem aprovação.

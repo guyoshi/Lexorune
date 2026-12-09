@@ -1,6 +1,6 @@
 # Piloto de avaliação fonética local — 08/12/2026
 
-Criador autorizou integração Pronunciada. Versão oficial Lexorune 0.1.1 mantida.
+Direção aprovada: avaliação local automática na repetição elegível, feedback experimental sem nota/gate, microfone opcional, sem upload. Evidências, calibração e alterações abaixo preservadas por rastreabilidade; não repetir valores históricos como configuração atual, consultar código.
 ## Motor e empacotamento
 - Pronunciada C++/WASM single-thread do arquivo original browser/pronunciada-browser.zip, HF revisão imutável 568fda17cd0064dc49fd4ded480e5dd7c002e3a0, SHA256 b096f9a2c54b58a880e90b74bf75db7d4f27e513a7391f87c6e2eff82cd6bfa8. Inspeção real [48135224674](https://github.com/guyoshi/Lexorune/actions/runs/48135224674).
 - Código Apache-2.0, ZIPA compactado CC BY 4.0, notices/lexicon licenses em /pronunciada/v2/licenses/. Somente bundles en/es, sem demais idiomas, ORT threaded ou gravações de exemplo em produção. Ver auditoria upstream https://github.com/moglearn/pronunciada/blob/d2bbedcf558accab8f27c32e0585a1cff43315d1/docs/LICENSING.md e https://huggingface.co/kimitonatsu/pronunciada. Licenciamento tem questões abertas upstream; revisar antes de release comercial.

@@ -137,3 +137,5 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [technical/TESTING.md](technical/TESTING.md)
 - [technical/WORLD_PACK_SPEC.md](technical/WORLD_PACK_SPEC.md)
 - [standards/PEDAGOGY_GAME_ROUTING.md](standards/PEDAGOGY_GAME_ROUTING.md)
+- [decisions/README.md](decisions/README.md)
+- [decisions/0017-active-documentation-cleanup.md](decisions/0017-active-documentation-cleanup.md)
