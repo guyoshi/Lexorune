@@ -39,3 +39,19 @@ test("onboarding explains personalisation concretely and preserves a free choice
  assert.match(css,/@media\(max-width:650px\)/);
  assert.doesNotMatch(c,/defaultChecked|autoFocus/);
 });
+
+test("memory settings only reviews recorded facts; questions stay after learning encounters",()=>{
+ const m=read("src/LearningMemory.tsx"),study=read("src/IslandStudy.tsx");
+ const boundary=m.indexOf("// Settings is a memory review");
+ assert.ok(boundary>0);
+ const encounters=m.slice(0,boundary),settings=m.slice(boundary);
+ assert.match(encounters,/if\(runId\)\{/);
+ assert.match(encounters,/nextMemoryQuestion\(prefs,count,runId\)/);
+ assert.match(encounters,/Prefiro não responder/);
+ assert.match(settings,/personalMemoryKeys\.filter\(key=>!!prefs\.personal_memory\?\.\[key\]\?\.trim\(\)\)/);
+ assert.match(settings,/!hasFacts\?<RuneCompanion/);
+ assert.match(settings,/recordedKeys\.map\(key=><label/);
+ assert.doesNotMatch(settings,/questionText\(|optionText\(|personalMemoryKeys\.map\(/);
+ assert.match(settings,/Corrigir ou apagar registros/);
+ assert.match(study,/firstApproval&&practiceId&&<LearningMemory/);
+});
