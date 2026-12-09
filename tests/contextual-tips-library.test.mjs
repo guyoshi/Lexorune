@@ -8,7 +8,7 @@ test("grammar recap requires practice or approval; orientation alone may precede
  assert.match(s,/\(phase\.chunks\.length===0\|\|practiced\|\|approval\)&&<Tip/);
  assert.doesNotMatch(s,/important seenKey=\{phaseId\}/);
  assert.match(s,/study&&a\.kind==="discover"&&\(\(\)=>\{const note=discoveryLanguageNote/);
- assert.match(s,/run\.mode==="practice"&&phase\.chunks\.length>0&&<details className="optional-box"><summary>\{l\("Resumo gramatical"/);
+ assert.match(s,/practiced&&phase\.chunks\.length>0&&<details className="optional-box"><summary>\{l\("Resumo gramatical"/);
 });
 test("greeting notes do not reveal later expressions; variants and support language respected",()=>{
  for(const v of ["es-ES","es-MX"]){assert.match(discoveryLanguageNote("hello",v,"pt-BR"),/hola/);assert.doesNotMatch(discoveryLanguageNote("hello",v,"en-GB"),/Buenos días/);assert.match(discoveryLanguageNote("morning",v,"en-GB"),/Buenos días/);}
