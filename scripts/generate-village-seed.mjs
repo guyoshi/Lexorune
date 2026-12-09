@@ -10,7 +10,7 @@ export function generateVillageSeed(){
  for(const variant of variants){
   const phases=villageStudyPhases(variant);
   for(const [i,p] of phases.entries()){
-   if(!seen.has(p.id)){seen.add(p.id);rows.push([quote(p.id),"'village'",quote(p.title.pt),i+1,quote(version),"false","true"].join(","));}
+   if(!seen.has(p.id)){seen.add(p.id);rows.push([quote(p.id),"'village'",quote(p.title.pt),seen.size,quote(version),"false","true"].join(","));}
    // One global route order; first Village stage depends on the Island Guardian.
    const requirements=[[i===0?"island.boss":phases[i-1].id]];
    const options=p.chunks.filter(c=>!c.id.startsWith("v-letter-")&&!c.id.startsWith("v-number-")).map(c=>target(c,variant));
