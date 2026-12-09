@@ -73,3 +73,18 @@ test("full stack fixture uses actual pack and reset APIs and a single rollback t
  assert.equal(sql.match(/insert into public.adventures\(/g)?.length,1);
  assert.doesNotMatch(sql,/create function auth\.uid/);
 });
+
+import {greetingClientStartSQL} from "../scripts/greeting-client-start-sql.mjs";
+test("explicit client contract isolates legacy tables and exposes only owner-checked run metadata",()=>{
+ const sql=greetingClientStartSQL();
+ assert.ok(sql.includes("if new.content_revision is null then"));
+ assert.ok(sql.includes("requested revision unavailable"));
+ assert.ok(sql.includes("alter policy \"owner reads study runs\""));
+ assert.ok(sql.includes("alter policy \"owner records study receipts\""));
+ assert.ok(sql.includes("security invoker set search_path=''"));
+ assert.ok(sql.includes("and user_id=auth.uid() for update"));
+ assert.ok(sql.includes("completed_at is null for update"));
+ assert.doesNotMatch(sql,/grant insert\(content_revision\)/i);
+ assert.ok(buildGreetingFixture().includes("old client saw candidate run"));
+ assert.ok(buildGreetingFixture().includes("blocked direct submission mutated run"));
+});
