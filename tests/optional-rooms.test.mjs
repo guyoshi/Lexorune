@@ -39,3 +39,11 @@ test("each optional room loads a committed WebP in its first world",()=>{
 });
 
 test("continuous listening, distinct page and arcade transitions, and empty engine registry are explicit",()=>{const r=read("src/RoomCollection.tsx"),css=read("src/room-experience.css");assert.match(r,/continuous&&p\+1<book.pages.length/);assert.match(r,/playbackTimeoutMs:90000,speechTimeoutMs:60000/);assert.match(r,/registeredGameEngines/);assert.match(read("src/lib/collections/game-engines.tsx"),/Object.freeze\(Object.create\(null\)\)/);assert.match(css,/book-left-close/);assert.match(css,/arcade-top-close/);assert.match(css,/room-background\{position:fixed/);assert.match(read("supabase/functions/course-audio/catalog.ts"),/narrationRows\(collectionCatalogue,locale\)/);});
+
+import {createHash} from "node:crypto";
+test("uploaded room audio has verified bytes, quiet scene mix and one deliberate effect per action",()=>{
+ const manifest=JSON.parse(read("docs/game/SOUND_ASSETS.json"));assert.equal(manifest.roomAssets.length,11);
+ for(const row of manifest.roomAssets){const bytes=readFileSync(new URL("../"+row.file,import.meta.url));assert.equal(bytes.length,row.bytes);assert.equal(createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex"),row.sha);}
+ assert.equal(roomPresentation.library.music.volume,.065);assert.equal(roomPresentation.games.music.volume,.045);assert.equal(roomPresentation.cinema.music,null);assert.notEqual(roomPresentation.cinema.effects.open,roomPresentation.cinema.effects.close);assert.equal(roomPresentation.games.effects.open,undefined);assert.equal(roomPresentation.cinema.effects.select,"/audio/sfx/cinema-clapper.mp3");
+ const room=read("src/RoomExperience.tsx"),collection=read("src/RoomCollection.tsx");assert.match(room,/lastEffect.current!==phase/);assert.match(collection,/data-sfx="none" onClick=\{\(\)=>open\(item\)\}/);assert.match(collection,/data-sfx="none" onClick=\{\(\)=>move\(page\+1\)\}/);
+});

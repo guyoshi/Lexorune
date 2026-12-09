@@ -13,15 +13,16 @@ export function RoomExperience({kind,variant,adventureId,approved,preview=false,
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,title=l(...roomNames[kind]);
  const [reduced]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches),[phase,setPhase]=useState<Phase>(reduced?"room":"enter-close"),[artFailed,setArtFailed]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null),back=useRef<HTMLButtonElement>(null),done=useRef(onExit),originalScene=useRef(getAudioScene());done.current=onExit;
+ const lastEffect=useRef<Phase|null>(null);
  const scene=kind==="library"?"library":kind==="games"?"games":"cinema";
  useLayoutEffect(()=>{const el=dialog.current;if(!el)return;const focused=document.activeElement instanceof HTMLElement?document.activeElement:null;el.showModal();return()=>{if(el.open)el.close();focused?.focus({preventScroll:true});};},[]);
- useEffect(()=>{if(reduced){setAudioScene(scene);return;}playRoomEffect(kind,"close");},[]);
+ useEffect(()=>{if(reduced)setAudioScene(scene);},[reduced,scene]);
  useEffect(()=>()=>{if(getAudioScene()===scene)setAudioScene(originalScene.current);},[scene]);
  useEffect(()=>{
   if(phase==="room"){back.current?.focus({preventScroll:true});return;}
-  if(phase==="enter-open"){setAudioScene(scene);playRoomEffect(kind,"open");}
-  if(phase==="exit-close")playRoomEffect(kind,"close");
-  if(phase==="exit-open"){setAudioScene(originalScene.current);playRoomEffect(kind,"open");}
+  if(phase==="enter-open")setAudioScene(scene);
+  if(phase==="exit-open")setAudioScene(originalScene.current);
+  if(lastEffect.current!==phase){lastEffect.current=phase;playRoomEffect(kind,phase.endsWith("close")?"close":"open");}
   const timer=setTimeout(()=>{if(phase==="enter-close")setPhase("enter-open");else if(phase==="enter-open")setPhase("room");else if(phase==="exit-close")setPhase("exit-open");else done.current();},360);
   return()=>clearTimeout(timer);
  },[phase]);

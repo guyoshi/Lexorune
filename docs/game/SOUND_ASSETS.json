@@ -164,5 +164,128 @@
   "verification": {
     "workflow": 47843757577,
     "method": "FFmpeg decoded PCM RMS 50 ms; selected windows separated at low-energy points; FFmpeg decoded every output without error; subjective listening not verified."
-  }
+  },
+  "roomAssets": [
+    {
+      "source": "soumages-book-opening-345808.mp3",
+      "file": "public/audio/sfx/library-page-open.mp3",
+      "startMs": 330,
+      "endMs": 920,
+      "sha": "b4507346128fcdca16995af151fb0bb3ebb875e0",
+      "bytes": 7880,
+      "durationSeconds": 0.626939,
+      "licence": "pending individual verification",
+      "provenance": "Creator supplied, processed preview package; uploaded by creator, Git blob hash matched local ZIP"
+    },
+    {
+      "source": "creatorshome-turn-a-page-336933.mp3",
+      "file": "public/audio/sfx/library-page-turn.mp3",
+      "startMs": 0,
+      "endMs": 420,
+      "sha": "445383f292a68984b34603c22d020ce9c79c92bd",
+      "bytes": 5999,
+      "durationSeconds": 0.470204,
+      "licence": "pending individual verification",
+      "provenance": "Creator supplied, processed preview package; uploaded by creator, Git blob hash matched local ZIP"
+    },
+    {
+      "source": "oxidvideos-book-closing-466850.mp3",
+      "file": "public/audio/sfx/library-page-close.mp3",
+      "startMs": 0,
+      "endMs": 300,
+      "sha": "3c6b93de5737938f86147ddcd2c9924212a9f4a5",
+      "bytes": 4432,
+      "durationSeconds": 0.339592,
+      "licence": "pending individual verification",
+      "provenance": "Creator supplied, processed preview package; uploaded by creator, Git blob hash matched local ZIP"
+    },
+    {
+      "source": "666herohero-click-21156.mp3",
+      "file": "public/audio/sfx/library-book-select.mp3",
+      "startMs": 0,
+      "endMs": 235,
+      "sha": "a09a6e1936ac27c88a0399fa06f3ada1bf62a53b",
+      "bytes": 3492,
+      "durationSeconds": 0.261224,
+      "licence": "pending individual verification",
+      "provenance": "Creator supplied, processed preview package; uploaded by creator, Git blob hash matched local ZIP"
+    },
+    {
+      "source": "u_dreamysoul-library-ambience-542977.mp3",
+      "file": "public/audio/music/library.mp3",
+      "startMs": 0,
+      "endMs": 62520,
+      "sha": "127c5cad844a55e8b37149fed2b6fca036219de1",
+      "bytes": 751116,
+      "durationSeconds": 62.563265,
+      "licence": "pending individual verification",
+      "provenance": "Creator supplied, processed preview package; uploaded by creator, Git blob hash matched local ZIP"
+    },
+    {
+      "source": "freesound_community-curtains-opening-or-closing-2-93377.mp3",
+      "file": "public/audio/sfx/cinema-curtain-open.mp3",
+      "startMs": 250,
+      "endMs": 1500,
+      "sha": "5fc333f23bea3e743fc24ce0fc0f50cb66ea4e7f",
+      "bytes": 6313,
+      "durationSeconds": 0.496327,
+      "licence": "pending individual verification",
+      "provenance": "Creator supplied, processed preview package; uploaded by creator, Git blob hash matched local ZIP"
+    },
+    {
+      "source": "freesound_community-curtains-opening-or-closing-2-93377.mp3",
+      "file": "public/audio/sfx/cinema-curtain-close.mp3",
+      "startMs": 2150,
+      "endMs": 3800,
+      "sha": "907bd8719e3a9a356c3303adbef9facd2330cc53",
+      "bytes": 5999,
+      "durationSeconds": 0.470204,
+      "licence": "pending individual verification",
+      "provenance": "Creator supplied, processed preview package; uploaded by creator, Git blob hash matched local ZIP"
+    },
+    {
+      "source": "freesound_community-jm_movie_clapperboard-98185.mp3",
+      "file": "public/audio/sfx/cinema-clapper.mp3",
+      "startMs": 125,
+      "endMs": 290,
+      "sha": "a3140d4812dbd8dd251aeb8ff7816a72c6bf5f0f",
+      "bytes": 2865,
+      "durationSeconds": 0.20898,
+      "licence": "pending individual verification",
+      "provenance": "Creator supplied, processed preview package; uploaded by creator, Git blob hash matched local ZIP"
+    },
+    {
+      "source": "cartoon_music-correct-8bit-gaming-alert-494538.mp3",
+      "file": "public/audio/sfx/games-entry-close.mp3",
+      "startMs": 0,
+      "endMs": 2450,
+      "sha": "f86679bb3ee96f887e7cdcd29c41e2c4b8c60770",
+      "bytes": 30137,
+      "durationSeconds": 2.481633,
+      "licence": "pending individual verification",
+      "provenance": "Creator supplied, processed preview package; uploaded by creator, Git blob hash matched local ZIP"
+    },
+    {
+      "source": "vadim_makes_sound-retro-arcade-coin-pickup-622953.mp3",
+      "file": "public/audio/sfx/games-select.mp3",
+      "startMs": 0,
+      "endMs": 510,
+      "sha": "727574776f52a3bf9b3c247761086fe3c6544520",
+      "bytes": 6940,
+      "durationSeconds": 0.548571,
+      "licence": "pending individual verification",
+      "provenance": "Creator supplied, processed preview package; uploaded by creator, Git blob hash matched local ZIP"
+    },
+    {
+      "source": "freesound_community-arcade-ambience-2-17112.mp3",
+      "file": "public/audio/music/game-hall.mp3",
+      "startMs": 0,
+      "endMs": 183456,
+      "sha": "08ff2adf9a2a6fa86e6d6d9f765e925b27e07e3b",
+      "bytes": 2202166,
+      "durationSeconds": 183.484082,
+      "licence": "pending individual verification",
+      "provenance": "Creator supplied, processed preview package; uploaded by creator, Git blob hash matched local ZIP"
+    }
+  ]
 }
