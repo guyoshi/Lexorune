@@ -1,3 +1,4 @@
+import {useLearnerOpening} from "./lib/use-learner-opening";
 import {eligibleExtras,readExtraVisits,readExtraReveals,markExtraRevealed,revealedExtraIds} from "./lib/expression-extras";
 import type {ExtraStage} from "./lib/expression-extras";
 import {ExpressionDiscovery} from "./ExpressionDiscovery";
@@ -42,8 +43,9 @@ function RecommendedReview({review,dueCount,onReview}:{review:"pending"|"done"|"
  const done=display==="done",label=done?(en?"Review completed today":"Revisão concluída hoje"):(en?"Review recommended":"Revisão recomendada");
  return <button type="button" className={"secondary icon-action recommended-review"+(done?" review-done":"")} onClick={()=>onReview(done)} aria-label={done?(en?"Review completed today. Practise again if you like.":"Revisão concluída hoje. Revisar novamente se quiser."):label}><RuneIcon name="reviewagain"/><span>{label}</span>{done&&<span className="review-done-check"><RuneIcon name="check"/></span>}</button>;
 }
-export function AdventureHome({profile,adventure,progress,total,progressError,onContinue,onLegacy,onMap,onBag,onSettings,onQuick,onReview}:Shared&{onLegacy:()=>void;profile:Profile;onMap:()=>void;onQuick:()=>void;onReview:(extra?:boolean)=>void}){
+export function AdventureHome({openingSound=false,profile,adventure,progress,total,progressError,onContinue,onLegacy,onMap,onBag,onSettings,onQuick,onReview}:Shared&{openingSound?:boolean;onLegacy:()=>void;profile:Profile;onMap:()=>void;onQuick:()=>void;onReview:(extra?:boolean)=>void}){
  const {t,locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,daily=useDailyState(adventure),{data,failed,retry}=useJourneyOverview(adventure);
+ useLearnerOpening(openingSound&&!!data&&!failed);
  const milestone=communicationMilestones[0],approved=data?.route.filter(p=>p.state==="approved").length??0,due=data?dueRetention(data.approvals):new Set<string>(),retained=data?.approvals.filter(p=>!!p.retained_at).length??0;
  const welcome=!!data&&returningAfterAbsence(data.lastActivity)&&!daily.welcomeSeen;
  useEffect(()=>{if(welcome)playSfxOnce("welcome",dailyKey(adventure));},[welcome,adventure.id,adventure.target_locale]);
