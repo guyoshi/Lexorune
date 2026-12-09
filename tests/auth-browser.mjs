@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import {chromium,devices} from "playwright";
+import {mkdtemp,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+const origin="http://127.0.0.1:5173";
+const api="https://studio-fixture.supabase.co";
+for(let i=0;i<40;i++){try{if((await fetch(origin)).ok)break;}catch{}await new Promise(r=>setTimeout(r,500));}
+const now=Math.floor(Date.now()/1000),user={id:"e030b2b2-7ac0-4b1f-8ca0-55f34e252571",aud:"authenticated",role:"authenticated",email:"fixture@example.invalid",app_metadata:{},user_metadata:{},created_at:"2026-01-01T00:00:00Z"};
+const enc=x=>Buffer.from(JSON.stringify(x)).toString("base64url");
+const session={access_token:enc({alg:"HS256",typ:"JWT"})+"."+enc({sub:user.id,exp:now+3600,role:"authenticated"})+".fixture",refresh_token:"fixture-only",token_type:"bearer",expires_in:3600,expires_at:now+3600,user};
+async function network(c,google=false){
+ await c.route(api+"/**",async route=>{
+ const req=route.request(),path=new URL(req.url()).pathname,headers={"access-control-allow-origin":origin,"access-control-allow-headers":"*","access-control-allow-methods":"GET,POST,PATCH,OPTIONS,DELETE","content-type":"application/json"};
+ if(req.method()==="OPTIONS")return route.fulfill({status:204,headers});
+ if(path==="/auth/v1/settings")return route.fulfill({headers,json:{external:{google}}});
+ if(path==="/auth/v1/token")return route.fulfill({headers,json:session});
+ if(path==="/auth/v1/user")return route.fulfill({headers,json:user});
+ if(path==="/functions/v1/studio")return route.fulfill({headers,json:{admin:false}});
+ if(path==="/rest/v1/profiles")return route.fulfill({headers,body:"null"});
+ return route.fulfill({headers,json:[]});
+ });
+}
+const browser=await chromium.launch({channel:"chrome",headless:true});
+try{
+ for(const [name,opts] of [["desktop",{viewport:{width:1366,height:768}}],["mobile",{...devices["Pixel 7"]}],["compact",{viewport:{width:360,height:640},isMobile:true,hasTouch:true}]]){
+ const c=await browser.newContext(opts);await network(c,name==="desktop");const p=await c.newPage();await p.goto(origin);
+ const start=p.getByRole("button",{name:"Começar agora",exact:true});
+ await start.waitFor();assert.equal(await p.locator("form").count(),0);
+ const b=await start.boundingBox();assert.ok(b&&b.y+b.height<=await p.evaluate(()=>innerHeight),"primary CTA below fold "+name);
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+ await p.screenshot({path:"auth-"+name+".png",fullPage:true});
+ await start.click();await p.getByRole("heading",{name:"Qual idioma quer aprender?"}).waitFor();await p.getByRole("button",{name:/English.*Reino Unido/}).click();
+ await p.getByRole("heading",{name:"Criar conta",exact:true}).waitFor();assert.ok(await p.locator("#email").isVisible());
+ const google=p.getByRole("button",{name:"Continuar com Google"});if(name==="desktop")await google.waitFor();else assert.equal(await google.count(),0);
+ await p.getByRole("button",{name:"Voltar ao login",exact:true}).click();
+ await p.getByRole("heading",{name:"Entrar",exact:true}).waitFor();
+ await c.close();
+ }
+}finally{await browser.close();}
+const dir=await mkdtemp(join(tmpdir(),"lexorune-auth-"));
+try{
+ let c=await chromium.launchPersistentContext(dir,{channel:"chrome",headless:true});await network(c);let p=c.pages()[0]??await c.newPage();await p.goto(origin);
+ await p.getByRole("button",{name:"Já tenho uma conta",exact:true}).click();
+ await p.locator("#email").fill("fixture@example.invalid");await p.locator("#password").fill("fixture-password-only");await p.getByRole("button",{name:"Entrar",exact:true}).click();
+ await p.locator(".signed-in").waitFor();
+ await p.waitForFunction(()=>localStorage.getItem("lexorune:auth-session-seen")==="1"&&!!localStorage.getItem("sb-studio-fixture-auth-token"));
+ await p.reload();await p.locator(".signed-in").waitFor();await c.close();
+ c=await chromium.launchPersistentContext(dir,{channel:"chrome",headless:true});await network(c);p=c.pages()[0]??await c.newPage();await p.goto(origin);await p.locator(".signed-in").waitFor();
+ assert.equal(await p.getByRole("button",{name:"Começar agora",exact:true}).count(),0);
+ await p.evaluate(()=>{localStorage.removeItem("sb-studio-fixture-auth-token");localStorage.setItem("lexorune:auth-session-seen","1");});await p.reload();
+ await p.getByRole("heading",{name:"Não foi possível recuperar sua sessão"}).waitFor();await p.getByRole("button",{name:"Entrar novamente"}).click();await p.getByRole("heading",{name:"Entrar",exact:true}).waitFor();
+ await c.close();
+ console.log("Synthetic desktop profile reopened without login; missing session offers explicit recovery.");
+}finally{await rm(dir,{recursive:true,force:true});}

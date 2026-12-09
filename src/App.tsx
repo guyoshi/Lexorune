@@ -71,7 +71,7 @@ function AppContent(){
    try{const {error}=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+"/"}});if(error)setNotice("Não foi possível entrar com Google. Tente novamente.");}
    catch{setNotice("Sem conexão. Tente novamente.");}finally{setBusy(false);}
  }
- function changeMode(next:Mode){setMode(next);setNotice("");setPassword("");setConfirmation("");}
+ function changeMode(next:Mode){if(next==="login"){writePendingTarget("");setFirstTarget("");}setMode(next);setNotice("");setPassword("");setConfirmation("");}
  async function submit(event:FormEvent<HTMLFormElement>){
    event.preventDefault();
    if(!supabase||busy)return;

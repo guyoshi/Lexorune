@@ -1,0 +1,37 @@
+name: Auth browser checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/App.tsx'
+      - 'src/lib/auth-flow.ts'
+      - 'src/lib/supabase.ts'
+      - 'src/LearnerApp.tsx'
+      - 'src/styles.css'
+      - 'tests/auth-browser.mjs'
+      - '.github/workflows/auth-browser.yml'
+permissions:
+  contents: read
+jobs:
+  auth-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm ci
+          npm install --no-save --package-lock=false playwright@1.55.0
+      - name: Test welcome and session with synthetic backend
+        run: |
+          VITE_SUPABASE_URL=https://studio-fixture.supabase.co VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_studio_fixture npm run dev -- --host 127.0.0.1 > /tmp/lexorune-auth.log 2>&1 &
+          node tests/auth-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auth-synthetic-screenshots
+          path: auth-*.png
+          retention-days: 7

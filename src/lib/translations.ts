@@ -1,5 +1,6 @@
 import type {UiLocale} from "./locale";
 export const english:Record<string,string>={
+  "Alterar":"Change",
   "Começar agora":"Get started",
   "Já tenho uma conta":"I already have an account",
   "Continuar com Google":"Continue with Google",
