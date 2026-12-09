@@ -1,0 +1,9 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {cleanPersonalMemory,compactPersonalMemory} from "../src/lib/personal-memory.ts";
+import {sessionPrompt,defaultPreferences} from "../src/lib/ai-exchange.ts";
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+test("personal memory permits specific facts but strips unexpected keys and bounds context",()=>{const p=cleanPersonalMemory({dreams:"  Travel to Africa  ",projects:"Writes fantasy books",email:"no",interests:"x".repeat(300)});assert.equal(p.dreams,"Travel to Africa");assert.equal(p.projects,"Writes fantasy books");assert.equal(p.interests.length,200);assert.equal(p.email,undefined);assert.deepEqual(compactPersonalMemory(p,["projects"]),{projects:"Writes fantasy books"});assert.deepEqual(compactPersonalMemory(p,["projects"],10),{});});
+test("specific personal details are absent from all default exchanges and require explicit manual consent",()=>{const p={...defaultPreferences,personal_memory:{dreams:"Travel to Africa"}};const req={id:"synthetic",phase_id:"island.greet",target_locale:"en-GB",route_version:"0.1.0",objectives:["hello"]};assert.doesNotMatch(sessionPrompt(req,1,{hello:"Hello"},p,"en-GB"),/Travel to Africa/);assert.match(sessionPrompt(req,1,{hello:"Hello"},p,"en-GB",undefined,undefined,[],true),/Travel to Africa/);const s=read("src/SessionExchange.tsx");assert.match(s,/shareLanguages\?knownLanguages:\[\],sharePersonal/);assert.doesNotMatch(s,/const githubPrompt[^\n]*sharePersonal/);});
+test("chat sends only text and one bounded exchange, records locally with explicit controls",()=>{const s=read("src/StudioLexoChat.tsx");assert.match(s,/send\(text,previous.current\)/);assert.match(s,/URL.createObjectURL\(blob\)/);assert.match(s,/cap=12,maxTurns=3/);assert.match(s,/getTracks\(\).forEach/);assert.match(s,/URL.revokeObjectURL/);assert.doesNotMatch(s,/fetch\(|functions.invoke|FormData/);});
