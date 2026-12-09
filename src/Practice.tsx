@@ -67,7 +67,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
    let r=await supabase.from("practice_attempts").insert(payload).select("id,adventure_id,mission_id,content_version,step_id,result").single();
    if(r.error?.code==="23505")r=await supabase.from("practice_attempts").select("id,adventure_id,mission_id,content_version,step_id,result").eq("id",key.id).single();
    if(r.error||!r.data||r.data.id!==key.id||r.data.adventure_id!==adventure.id||r.data.mission_id!==payload.mission_id||r.data.content_version!==content.version||r.data.step_id!==step.id||!["correct","incorrect"].includes(r.data.result))throw Error("invalid receipt");
-   if(mounted.current){playFeedback(r.data.result as "correct"|"incorrect",key.id);setFeedback({id:step.id,modality:step.kind==="recall"?"writing":step.kind==="listen"&&!fallback?"listening":"reading",result:r.data.result as Outcome["result"],assisted:fallback});}
+   if(mounted.current){playFeedback(r.data.result as "correct"|"incorrect",key.id,step.kind==="recall"?"production":"recognition");setFeedback({id:step.id,modality:step.kind==="recall"?"writing":step.kind==="listen"&&!fallback?"listening":"reading",result:r.data.result as Outcome["result"],assisted:fallback});}
   }catch{if(mounted.current)setError(t("Não conseguimos salvar. Tente novamente ou recarregue o progresso."));}finally{if(mounted.current)setBusy(false);}
  }
  const leave=()=>{speech.current.stop();onExit();},exit=useConfirmExit(leave);
