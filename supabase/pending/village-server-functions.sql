@@ -1,5 +1,5 @@
--- Candidate server integration from current live definitions. NOT APPLIED.
--- Run alongside generated private curriculum keys. Keep village disabled until verified.
+-- Applied in Lexorune as migration 20261209110955; canonical version is in supabase/migrations.
+-- Keep village disabled until authenticated gates and curriculum are validated.
 CREATE OR REPLACE FUNCTION public.lexorune_locale_route(p_adventure_id uuid)
  RETURNS TABLE(phase_id text, display_order integer, requirement_groups jsonb, state text)
  LANGUAGE sql
