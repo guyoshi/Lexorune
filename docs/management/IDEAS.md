@@ -10,7 +10,7 @@ Status: vigente. Toda ideia nova do Gui entra aqui no momento em que for apresen
 | I-006 | 09/12/2026 | Registro de toda ideia nova e distinção ideia/aprovada/implementada/validada | implementada | 0.3 |
 | I-007 | 09/12/2026 | Portal narrativo Floresta entre trechos | discussão | 0.4 / [preview](../game/FOREST_CITY_MAP_PREVIEW.md), não autorizado |
 | I-008 | 09/12/2026 | Nivelamento sem lacunas | aprovada para planejamento | 0.6 / [especificação](../pedagogy/PLACEMENT_WITHOUT_GAPS.md), implementação exige gate previsto |
-| I-009 | 09/12/2026 | Biblioteca, cinema, jogos graduais | aprovada como direção | 0.3–0.4 / [espaços](../game/WORLD_OPTIONAL_SPACES.md); minigames individuais exigem aprovação |
+| I-009 | 09/12/2026 | Biblioteca, cinema, jogos graduais, ambientes, transições, áudio e coleção progressiva | implementada (estrutura) | 0.3–0.4 / [experiência](../game/OPTIONAL_ROOM_EXPERIENCE.md); conteúdo, artes, áudio, testes e gates pendentes; minigames individuais exigem aprovação |
 Inventário inicial parcial; recuperar ideias históricas de ADRs, handoff, roadmap e propostas durante auditoria, sem inventar status. Para ideias novas, adicionar origem, critérios, decisão, dependências e evidência/link conforme evolui.
 
 Implementada nestas entradas significa contrato/registro gravado, não aplicação em todos os mundos nem promoção de versão. Ver [commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8).

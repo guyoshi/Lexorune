@@ -1,4 +1,7 @@
 # Changelog
+## 09/12/2026 — espaços opcionais, leitor e cinema
+- Estrutura compartilhada de coleção progressiva, Biblioteca, Cinema e Salão de Jogos, transições, prévia Studio, narração editorial e manifestos de mídia. Sem conteúdo real ou liberação de mundo. [Contrato](docs/game/OPTIONAL_ROOM_EXPERIENCE.md).
+
 ## 09/12/2026 — sincronização diária e renderização sem duplicação
 - Mantém assinatura de sincronização por aventura, uma RPC programada por navegação visível em vez de duas; evita atualizar snapshots idênticos. Preserva união de buckets, flush final, frequência de sincronização e gates. Evidências e limites em [auditoria](docs/technical/PERFORMANCE_AUDIT.md).
 
