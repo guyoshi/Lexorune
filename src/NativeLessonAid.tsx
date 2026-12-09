@@ -1,3 +1,4 @@
+import {useBackLayer} from "./lib/use-back-history";
 import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {invokeNativeAi} from "./StudioNativeAi";
@@ -6,6 +7,7 @@ import type {Adventure} from "./lib/onboarding";
 export function NativeLessonAid({adventure,phaseId,kind,runId,attemptId,prompt,localNote,onOpenChange}:{adventure:Adventure;phaseId:string;kind:"lesson_help"|"oral_feedback"|"phrase_feedback";runId?:string;attemptId?:string;prompt?:string;localNote?:string;onOpenChange?:(open:boolean)=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [open,setOpen]=useState(false),[message,setMessage]=useState(""),[reply,setReply]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(false),[recording,setRecording]=useState(false);
+ useBackLayer(open?1:0,()=>{if(busy||recording)return false;setOpen(false);onOpenChange?.(false);return true;},85);
  const lock=useRef(false),alive=useRef(true),rec=useRef<MediaRecorder|null>(null),stream=useRef<MediaStream|null>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null);
  function stop(){if(timer.current){clearTimeout(timer.current);timer.current=null;}if(rec.current?.state==="recording")rec.current.stop();stream.current?.getTracks().forEach(t=>t.stop());stream.current=null;setRecording(false);}
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;if(timer.current)clearTimeout(timer.current);if(rec.current){rec.current.onstop=null;if(rec.current.state==="recording")rec.current.stop();}stream.current?.getTracks().forEach(t=>t.stop());onOpenChange?.(false);};},[]);

@@ -51,6 +51,7 @@ function Passage({segment,variant,choose}:{segment:Segment;variant:string;choose
 function BookReader({book,initial,save,active}:{book:Book;initial:ItemProgress;save:Save;active:boolean}){
  const {locale}=useUi(),l:L=(pt,en)=>locale==="en-GB"?en:pt;
  const [page,setPage]=useState(()=>Math.max(0,Math.min(book.pages.length-1,Math.floor(initial.position)))),[audio,setAudio]=useState<AudioState>("idle"),[spoken,setSpoken]=useState(-1),[word,setWord]=useState<{term:string;meaning:string}|null>(null),[finished,setFinished]=useState(initial.completed);
+ useBackLayer(word?1:0,()=>{setWord(null);return true;},90);
  const player=useRef<ReturnType<typeof createCourseAudioPlayer>|null>(null),generation=useRef(0);
  function stop(){generation.current++;player.current?.stop();setAudio("idle");setSpoken(-1);}
  useEffect(()=>{const hidden=()=>{if(document.hidden)stop();};document.addEventListener("visibilitychange",hidden);return()=>{generation.current++;player.current?.stop();document.removeEventListener("visibilitychange",hidden);};},[]);

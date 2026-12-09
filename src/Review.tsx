@@ -30,7 +30,6 @@ export function Review({adventure,onMap}:{adventure:Adventure;onMap?:()=>void}){
  useEffect(()=>{let alive=true;setHistory(null);setError(false);void loadLessonHistory(adventure).then(h=>{if(alive)setHistory(h);}).catch(()=>{if(alive)setError(true);});return()=>{alive=false;player.current.stop();};},[adventure.id,variant,retry]);
  function end(){setSession(null);setRetry(x=>x+1);}
  useBackLayer(session?1:0,()=>{end();return true;},20);
- useBackLayer(blocks?1:0,()=>{setBlocks(false);setRetry(x=>x+1);return true;},20);
  useBackLayer(detailOpen?1:0,()=>{setDetailOpen(false);return true;},80);
  useBackLayer(mobileList&&!session&&!blocks?1:0,()=>{setMobileList(false);return true;},15);
  function begin(minutes:LessonMinutes,only?:string){setDetailOpen(false);player.current.stop();setSession({minutes,only});}

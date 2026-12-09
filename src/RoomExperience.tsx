@@ -1,4 +1,5 @@
-import {useBackLayer} from "./lib/use-back-history";
+import {useBackLayer,BackHistoryContext} from "./lib/use-back-history";
+import {useContext} from "react";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
@@ -28,9 +29,10 @@ export function RoomExperience({kind,variant,adventureId,approved,preview=false,
   return()=>clearTimeout(timer);
  },[phase]);
  function leave(){if(phase==="exit-close"||phase==="exit-open")return;if(reduced||phase==="enter-close"){done.current();return;}setPhase("exit-close");}
+ const backHistory=useContext(BackHistoryContext);
  useBackLayer(1,()=>{leave();return false;},70);
  const show=phase==="enter-open"||phase==="room"||phase==="exit-close",art=roomPresentation[kind].background,hasArt=!!art&&!artFailed;
- return <dialog ref={dialog} className={"room-experience room-"+kind+" "+phase} aria-label={title} onCancel={e=>{e.preventDefault();leave();}} data-no-page-swipe>
+ return <dialog ref={dialog} className={"room-experience room-"+kind+" "+phase} aria-label={title} onCancel={e=>{e.preventDefault();if(!backHistory?.localBack())leave();}} data-no-page-swipe>
  {art&&!artFailed&&!show&&<img className="room-preload" src={art} alt="" aria-hidden="true" loading="eager" onError={()=>setArtFailed(true)}/>}
  {show&&<div className={"room-interior"+(hasArt?" has-room-art":"")}>{hasArt&&art&&<img className="room-background" src={art} alt="" decoding="async" onError={()=>setArtFailed(true)}/>}<header className="room-header"><button ref={back} type="button" className="secondary room-inline" data-sfx="none" onClick={leave} aria-label={l("Voltar ao mapa","Back to map")}><RuneIcon name="back"/>{l("Mapa","Map")}</button><h1>{title}</h1>{preview&&<small>{l("Prévia","Preview")}</small>}</header>
  <div className="room-hero" aria-hidden="true">{hasArt?null:kind==="library"?<LibraryBackdrop/>:<div className="room-placeholder-art" aria-hidden="true">{kind==="cinema"?<><div className="room-screen"/><div className="room-seats"><i/><i/><i/><i/><i/></div></>:<div className="room-machines"><i/><i/><i/><i/></div>}</div>}</div>

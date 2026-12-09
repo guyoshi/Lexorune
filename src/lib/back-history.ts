@@ -57,6 +57,13 @@ export class BackHistory{
   if(want<this.depth){this.travel(want);return;}
   while(this.depth<want){this.port.push({id:this.id,depth:this.depth+1});this.depth++;}
  }
+ // Native dialog cancel can happen before a browser history traversal.
+ // Run the same highest-priority local action without consuming a screen.
+ localBack(){
+  const top=[...this.layers.values()].sort((a,b)=>a.priority-b.priority).at(-1);
+  if(!top)return false;
+  top.back();this.request();return true;
+ }
  pop(state:unknown){
   if(!this.attached)return;
   const mark=readBackMark(state);

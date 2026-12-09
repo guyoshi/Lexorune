@@ -66,7 +66,6 @@ function LegacyIslandStudy({owner=false,adventure,phaseId,preferredAi,knownLangu
  const [answer,setAnswer]=useState(""),[feedback,setFeedback]=useState<{activity:EarlyActivity;receipt:FeedbackReceipt;entered:string}|null>(null),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
  const [helpOpen,setHelpOpen]=useState(false),[blockOpen,setBlockOpen]=useState(false),[oralOpen,setOralOpen]=useState(false),[lexicalOpen,setLexicalOpen]=useState<LexicalSet|null>(null);
  const [pendingReview,setPendingReview]=useState<StudyMode|null>(null),[reviewDone,setReviewDone]=useState(false);
- useBackLayer(helpOpen?1:0,()=>{setHelpOpen(false);return true;},75);
  useBackLayer(lexicalOpen?1:0,()=>{setLexicalOpen(null);return true;},35);
  useBackLayer(pendingReview?1:0,()=>{setPendingReview(null);return true;},25);
  useBackLayer(run&&!run.completed_at&&!pendingReview&&!lexicalOpen&&!blockOpen&&!oralOpen?1:0,()=>{if(!busy){if(exit.open)exit.dismiss();else exit.ask();}return false;},50);
