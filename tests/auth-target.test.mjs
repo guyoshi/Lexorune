@@ -17,3 +17,6 @@ test("recovery marker cannot be reused for another account",()=>{
  assert.equal(recoverForUser("a","b"),false);
  assert.equal(recoverForUser("a",undefined),false);
 });
+
+import {startupDisposition} from "../src/lib/auth-flow.ts";
+test("startup distinguishes missing session from temporary restore failure",()=>{const base={hasSession:false,previousSession:false,online:true};assert.equal(startupDisposition(base),"welcome");assert.equal(startupDisposition({...base,previousSession:true}),"retry");assert.equal(startupDisposition({...base,online:false}),"retry");assert.equal(startupDisposition({...base,error:{name:"AuthRetryableFetchError",status:503}}),"retry");assert.equal(startupDisposition({...base,previousSession:true,error:{code:"refresh_token_not_found"}}),"welcome");assert.equal(startupDisposition({...base,hasSession:true}),"session");});

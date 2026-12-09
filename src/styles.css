@@ -500,3 +500,9 @@ progress{height:14px;border:2px solid var(--line)}
 @media(min-width:1000px){.map-screen .map-heading{background:transparent;box-shadow:none;padding:0 0 4px;align-items:center}}
 
 .settings-interface-flag{display:block;width:28px;height:21px;object-fit:contain;border-radius:3px;box-shadow:0 0 0 1px #0002;flex-shrink:0}
+
+/* Welcome is a distinct, low-friction entry; forms appear only when requested. */
+.welcome-actions{display:grid;gap:12px;text-align:center}.welcome-actions p{margin:0 0 8px;color:var(--muted)}.welcome-actions>button{margin:0;min-height:48px}.welcome-shell .auth-heading{justify-content:center;text-align:center}.welcome-shell .auth-heading h2{font-size:clamp(1.7rem,4vw,2.4rem)}.welcome-shell .auth-art-copy{display:none}.welcome-shell .panel{border:0;box-shadow:none;background:transparent}.auth-target-summary{display:flex;align-items:center;justify-content:space-between;gap:10px}.auth-target-summary .text-button{width:auto}.google-auth{min-height:48px}.auth-shell .locale-select select{min-height:44px;font-size:.88rem}.auth-shell .locale-select{max-width:160px}
+@media(min-width:850px){.welcome-shell{grid-template-rows:auto auto 1fr auto}.welcome-shell .auth-art{border:0;box-shadow:none}.welcome-shell .auth-map{border-radius:24px}.welcome-shell .panel{max-width:460px}}
+@media(max-width:849px){.welcome-shell{gap:8px}.welcome-shell .brand img{width:42px;height:42px}.welcome-shell .brand h1{font-size:clamp(1.6rem,6vw,2.25rem)}.welcome-shell .brand p{display:none}.welcome-shell .auth-map{height:clamp(150px,34dvh,310px)}.welcome-shell .panel{margin-top:0;padding:14px max(20px,env(safe-area-inset-right))}.welcome-shell .auth-heading{margin-bottom:10px}.welcome-shell footer{display:none}.welcome-shell .welcome-actions{gap:8px}}
+@media(max-height:600px) and (max-width:849px){.welcome-shell .auth-map{height:130px}.welcome-shell .panel{padding-block:8px}.welcome-shell .brand img{width:32px;height:32px}}

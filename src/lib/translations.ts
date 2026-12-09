@@ -1,5 +1,12 @@
 import type {UiLocale} from "./locale";
 export const english:Record<string,string>={
+  "Começar agora":"Get started",
+  "Já tenho uma conta":"I already have an account",
+  "Continuar com Google":"Continue with Google",
+  "Não foi possível entrar com Google. Tente novamente.":"Could not sign in with Google. Try again.",
+  "Não foi possível recuperar sua sessão":"Could not restore your session",
+  "Sua conexão ou sessão pode estar temporariamente indisponível. Tente novamente antes de entrar de novo.":"Your connection or session may be temporarily unavailable. Try again before signing in again.",
+  "Entrar novamente":"Sign in again",
   "Rever aventura": "Review adventure",
   "Oi! Eu sou o Lexo. Vou te ajudar a montar sua aventura. Leva um minuto.": "Hi! I'm Lexo. I'll help you set up your adventure. It takes a minute.",
   "Escolha o idioma dos menus e das explicações.": "Pick the language for menus and explanations.",
