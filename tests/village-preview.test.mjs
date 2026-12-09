@@ -48,13 +48,13 @@ test("Village shares a wider internal map in Studio and learner view without cha
 
 
 test("Village art is a separate 1600 × 760 image behind unchanged route layers",()=>{
- const art=readFileSync(new URL("../public/worlds/vila-das-conexoes.svg",import.meta.url),"utf8");
+ const art=readFileSync(new URL("../public/worlds/02-village/map/map.svg",import.meta.url),"utf8");
  const landscape=readFileSync(new URL("../src/VillageLandscape.tsx",import.meta.url),"utf8");
  const preview=readFileSync(new URL("../src/VillagePreview.tsx",import.meta.url),"utf8");
  const learner=readFileSync(new URL("../src/VillageLearnerMap.tsx",import.meta.url),"utf8");
  assert.match(art,/<svg[^>]*width="1600" height="760" viewBox="0 0 1600 760"/);
  assert.match(art,/translate\(1453 102\)/); // The library stays beneath its 91%, 14% marker.
- assert.match(landscape,/src="\/worlds\/vila-das-conexoes\.svg"/);
+ assert.match(landscape,/src="\/worlds\/02-village\/map\/map\.svg"/);
  assert.match(preview,/<VillageLandscape\/>[\s\S]*className="village-map-paths"/);
  assert.match(learner,/<VillageLandscape\/>[\s\S]*className="village-map-paths"/);
  assert.match(learner,/left:"91%",top:"14%"/);

@@ -8,7 +8,7 @@ test("each discoverable scene has a small light and dark WebP, loaded only in it
  assert.equal(extraStages.length,sceneNames.length);
  const screen=readFileSync(new URL("../src/ExpressionDiscovery.tsx",import.meta.url),"utf8");
  for(const name of sceneNames)for(const mode of ["light","dark"]){
-  const file=new URL(`../public/worlds/optional/world1/${name}-${mode}.webp`,import.meta.url);
+  const file=new URL(`../public/worlds/01-island/discoveries/${name}-${mode}.webp`,import.meta.url);
   const header=readFileSync(file).subarray(0,12);
   assert.equal(header.toString("ascii",0,4),"RIFF");
   assert.equal(header.toString("ascii",8,12),"WEBP");
@@ -18,7 +18,7 @@ test("each discoverable scene has a small light and dark WebP, loaded only in it
  assert.match(screen,/\$\{scene\}-light\.webp/);
  assert.match(screen,/\$\{scene\}-dark\.webp/);
  const map=readFileSync(new URL("../src/ArchipelagoMap.tsx",import.meta.url),"utf8");
- assert.doesNotMatch(map,/optional\/world1\/.*webp/);
+ assert.doesNotMatch(map,/01-island\/discoveries\/.*webp/);
 });
 
 test("optional props have mapped island locations and secrets reveal before entry",()=>{

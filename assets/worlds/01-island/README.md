@@ -1,6 +1,6 @@
 # Arte original — Mundo 1 (Ilha)
 
-Fontes PNG de cenário do arquipélago inicial: `backgrounds/` (fases obrigatórias) e `discoveries/` (encontros opcionais). Os derivados WebP já são utilizados pelo app, ainda nas URLs públicas existentes. Cada par claro/escuro serve a EN/ES e às variantes; nunca duplicar por idioma de interface.
+Fontes PNG de cenário do arquipélago inicial: `backgrounds/` (fases obrigatórias) e `discoveries/` (encontros opcionais). Os derivados WebP já são utilizados pelo app, em `public/worlds/01-island/`. Cada par claro/escuro serve a EN/ES e às variantes; nunca duplicar por idioma de interface.
 
 | Ordem | ID da fase | Cenário |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Para novas cenas, gere versões WebP/AVIF dimensionadas para a tela, carregue ap
 
 ## Cenários das quatro descobertas opcionais (08/12/2026)
 
-Arte fonte em `discoveries/`, pares PNG claro/escuro. Uso no app: WebP de até 1200 px, menos de 100 KB por arquivo, em `public/worlds/optional/world1/`, carregado somente quando o encontro abre.
+Arte fonte em `discoveries/`, pares PNG claro/escuro. Uso no app: WebP de até 1200 px, menos de 100 KB por arquivo, em `public/worlds/01-island/discoveries/`, carregado somente quando o encontro abre.
 
 | Encontro | Cena | Elemento integrado ao mapa |
 | --- | --- | --- |
@@ -34,4 +34,4 @@ Arte fonte em `discoveries/`, pares PNG claro/escuro. Uso no app: WebP de até 1
 
 As cenas são temas ambientais reutilizáveis. A arte do mapa é comum a EN e ES; as frases e variantes culturais seguem o curso selecionado. Os PNGs são fontes, não são enviados na tela do jogador.
 
-O catálogo de fases está em `src/lib/worlds/island/scenes.ts`, exposto por `src/lib/phase-scenes.ts`. A separação de pasta fonte/derivado é deliberada. Nenhum PNG deve ser copiado para `public/`; preservar arte original e licença. URLs públicas antigas permanecem nesta unidade para compatibilidade.
+O catálogo de fases está em `src/lib/worlds/island/scenes.ts`, exposto por `src/lib/phase-scenes.ts`. A separação de pasta fonte/derivado é deliberada. Nenhum PNG deve ser copiado para `public/`; preservar arte original e licença. Os caminhos antigos têm redirecionamento em `public/_redirects`; não criar cópias públicas para compatibilidade.

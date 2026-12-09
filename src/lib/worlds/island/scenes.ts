@@ -3,50 +3,50 @@ export type PhaseScene={light:string;dark:string;lightBase:string;darkBase:strin
 // One scene per physical environment, independent of phase, language and theme selection.
 const islandSceneArt={
   "welcomeSquare": {
-    "light": "/worlds/fase-1-praca-das-boas-vindas-claro.webp",
-    "dark": "/worlds/fase-1-praca-das-boas-vindas-escuro.webp",
+    "light": "/worlds/01-island/backgrounds/praca-das-boas-vindas-light.webp",
+    "dark": "/worlds/01-island/backgrounds/praca-das-boas-vindas-dark.webp",
     "lightBase": "#fde8d7",
     "darkBase": "#a692a6"
   },
   "orchard": {
-    "light": "/worlds/fase-orchard-claro.webp",
-    "dark": "/worlds/fase-orchard-escuro.webp",
+    "light": "/worlds/01-island/backgrounds/orchard-light.webp",
+    "dark": "/worlds/01-island/backgrounds/orchard-dark.webp",
     "lightBase": "#a6e3fa",
     "darkBase": "#537c92"
   },
   "pier": {
-    "light": "/worlds/fase-pier-claro.webp",
-    "dark": "/worlds/fase-pier-escuro.webp",
+    "light": "/worlds/01-island/backgrounds/pier-light.webp",
+    "dark": "/worlds/01-island/backgrounds/pier-dark.webp",
     "lightBase": "#aedfe0",
     "darkBase": "#5f73af"
   },
   "market": {
-    "light": "/worlds/fase-market-claro.webp",
-    "dark": "/worlds/fase-market-escuro.webp",
+    "light": "/worlds/01-island/backgrounds/market-light.webp",
+    "dark": "/worlds/01-island/backgrounds/market-dark.webp",
     "lightBase": "#bcd6b6",
     "darkBase": "#656c9b"
   },
   "crossroads": {
-    "light": "/worlds/fase-crossroads-claro.webp",
-    "dark": "/worlds/fase-crossroads-escuro.webp",
+    "light": "/worlds/01-island/backgrounds/crossroads-light.webp",
+    "dark": "/worlds/01-island/backgrounds/crossroads-dark.webp",
     "lightBase": "#addcf0",
     "darkBase": "#5878a6"
   },
   "lighthouse": {
-    "light": "/worlds/fase-lighthouse-claro.webp",
-    "dark": "/worlds/fase-lighthouse-escuro.webp",
+    "light": "/worlds/01-island/backgrounds/lighthouse-light.webp",
+    "dark": "/worlds/01-island/backgrounds/lighthouse-dark.webp",
     "lightBase": "#bbe6fd",
     "darkBase": "#48688f"
   },
   "book": {
-    "light": "/worlds/fase-book-claro.webp",
-    "dark": "/worlds/fase-book-escuro.webp",
+    "light": "/worlds/01-island/backgrounds/book-light.webp",
+    "dark": "/worlds/01-island/backgrounds/book-dark.webp",
     "lightBase": "#bfdbc4",
     "darkBase": "#536d96"
   },
   "guardian": {
-    "light": "/worlds/fase-guardian-claro.webp",
-    "dark": "/worlds/fase-guardian-escuro.webp",
+    "light": "/worlds/01-island/backgrounds/guardian-light.webp",
+    "dark": "/worlds/01-island/backgrounds/guardian-dark.webp",
     "lightBase": "#a7d4bc",
     "darkBase": "#5371b2"
   }
@@ -67,3 +67,6 @@ const phaseSceneIds={
 } as const satisfies Record<string,keyof typeof islandSceneArt>;
 // Preserve the existing public shape and independent scene objects for each phase.
 export const islandPhaseScenes:Record<string,PhaseScene>=Object.fromEntries(Object.entries(phaseSceneIds).map(([id,scene])=>[id,{...islandSceneArt[scene]}]));
+
+// Allowlisted backdrop lookup shared by oral missions; does not expose a URL override.
+export function islandSceneImages(id:keyof typeof islandSceneArt){const {light,dark}=islandSceneArt[id];return {light,dark};}

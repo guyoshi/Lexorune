@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 
 test("World 5 artwork is a real WebP alongside the other world maps",()=>{
- const file=readFileSync(new URL("../public/worlds/desert-map.webp",import.meta.url));
+ const file=readFileSync(new URL("../public/worlds/05-desert/map/map.webp",import.meta.url));
  assert.ok(file.length>100_000);
  assert.equal(file.toString("ascii",0,4),"RIFF");
  assert.equal(file.toString("ascii",8,12),"WEBP");

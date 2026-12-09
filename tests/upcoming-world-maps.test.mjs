@@ -38,8 +38,8 @@ test("forest, city and desert paintings are committed alongside island and villa
   assert.equal(bytes.toString("ascii",0,4),"RIFF");
   assert.equal(bytes.toString("ascii",8,12),"WEBP");
  }
- assert.ok(readFileSync(new URL("../public/worlds/arquipelago-primeiras-palavras.webp",import.meta.url)).length>100_000);
- assert.match(read("src/VillageLandscape.tsx"),/\/worlds\/vila-das-conexoes\.svg/);
+ assert.ok(readFileSync(new URL("../public/worlds/01-island/map/map.webp",import.meta.url)).length>100_000);
+ assert.match(read("src/VillageLandscape.tsx"),/\/worlds\/02-village\/map\/map\.svg/);
 });
 
 test("Studio remembers the selected stage independently per world and locale",()=>{

@@ -38,21 +38,21 @@ const desert:readonly Slot[]=[
  {id:"desert.a1check",name:["Portal Solar","Sun Gate"],xy:[87,19]}
 ];
 export const upcomingWorlds={
- forest:{title:["Floresta da Rotina","Forest of Routines"] as Pair,src:"/worlds/forest-map.webp",size:[1672,941] as const,slots:forest,extras:[
+ forest:{title:["Floresta da Rotina","Forest of Routines"] as Pair,src:"/worlds/03-forest/map/map.webp",size:[1672,941] as const,slots:forest,extras:[
  {id:"forest.extra.01",anchor:"forest.time",xy:[59,74],kind:"expression",name:["O relógio atrasado","The slow clock"],proposedAnchor:true},
  {id:"forest.extra.02",anchor:"forest.schedule",xy:[57,42],kind:"expression",name:["O dia corrido","The busy day"],proposedAnchor:true},
  {id:"forest.postcard.01",anchor:"forest.routine",xy:[12,49],kind:"postcard",name:["Postal: parques","Postcard: parks"]},
  {id:"forest.postcard.02",anchor:"forest.weather",xy:[96,45],kind:"postcard",name:["Postal: paisagens","Postcard: landscapes"]},
  {id:"forest.games",anchor:"forest.likes",xy:[25,43],kind:"games",name:["Pavilhão de jogos","Games pavilion"]}
  ] as readonly MapExtra[]},
- city:{title:["Cidade das Possibilidades","City of Possibilities"] as Pair,src:"/worlds/city-map.webp",size:[1671,941] as const,slots:city,extras:[
+ city:{title:["Cidade das Possibilidades","City of Possibilities"] as Pair,src:"/worlds/04-city/map/map.webp",size:[1671,941] as const,slots:city,extras:[
  {id:"city.extra.01",anchor:"city.quantity",xy:[50,72],kind:"expression",name:["A banca do mercado","The market stall"],proposedAnchor:true},
  {id:"city.extra.02",anchor:"city.menu",xy:[22,74],kind:"expression",name:["A taverna","The tavern"],proposedAnchor:true},
  {id:"city.postcard.01",anchor:"city.menu",xy:[31,76],kind:"postcard",name:["Postal: gastronomia","Postcard: food"]},
  {id:"city.postcard.02",anchor:"city.places",xy:[53,51],kind:"postcard",name:["Postal: transportes","Postcard: transport"]},
  {id:"city.cinema",anchor:"city.menu",xy:[41,88],kind:"cinema",name:["Cinema","Cinema"]}
  ] as readonly MapExtra[]},
- desert:{title:["Deserto dos Exploradores","Desert of Explorers"] as Pair,src:"/worlds/desert-map.webp",size:[1672,941] as const,slots:desert,extras:[
+ desert:{title:["Deserto dos Exploradores","Desert of Explorers"] as Pair,src:"/worlds/05-desert/map/map.webp",size:[1672,941] as const,slots:desert,extras:[
  {id:"desert.extra.01",anchor:"desert.directions",xy:[14,75],kind:"expression",name:["A placa misteriosa","The mysterious sign"],proposedAnchor:true},
  {id:"desert.extra.02",anchor:"desert.transport",xy:[77,18],kind:"expression",name:["A partida","The departure"],proposedAnchor:true},
  {id:"desert.postcard.01",anchor:"desert.transport",xy:[30,51],kind:"postcard",name:["Postal: caminhos e estações","Postcard: routes and stations"]},

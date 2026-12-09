@@ -1,3 +1,4 @@
+import {islandSceneImages} from "./worlds/island/scenes.ts";
 // Original world art is reused as atmosphere; foreground illustrations represent everyday tasks.
 // A future AI may select an allowlisted ID, never inject a URL or fabricate a matching image.
 export const applicationScenes={
@@ -7,8 +8,7 @@ export const applicationScenes={
       "Padaria",
       "Bakery"
     ],
-    "light": "/worlds/fase-1-praca-das-boas-vindas-claro.webp",
-    "dark": "/worlds/fase-1-praca-das-boas-vindas-escuro.webp"
+    ...islandSceneImages("welcomeSquare")
   },
   "street": {
     "phase": "island.courtesy",
@@ -16,8 +16,7 @@ export const applicationScenes={
       "Rua da vila",
       "Village street"
     ],
-    "light": "/worlds/fase-1-praca-das-boas-vindas-claro.webp",
-    "dark": "/worlds/fase-1-praca-das-boas-vindas-escuro.webp"
+    ...islandSceneImages("welcomeSquare")
   },
   "meetup": {
     "phase": "island.name",
@@ -25,8 +24,7 @@ export const applicationScenes={
       "Encontro de viajantes",
       "Travellers' gathering"
     ],
-    "light": "/worlds/fase-orchard-claro.webp",
-    "dark": "/worlds/fase-orchard-escuro.webp"
+    ...islandSceneImages("orchard")
   },
   "information": {
     "phase": "island.repair",
@@ -34,8 +32,7 @@ export const applicationScenes={
       "Balcão de informações",
       "Information desk"
     ],
-    "light": "/worlds/fase-pier-claro.webp",
-    "dark": "/worlds/fase-pier-escuro.webp"
+    ...islandSceneImages("pier")
   },
   "walk": {
     "phase": "island.state",
@@ -43,8 +40,7 @@ export const applicationScenes={
       "Fim de uma caminhada",
       "After a walk"
     ],
-    "light": "/worlds/fase-orchard-claro.webp",
-    "dark": "/worlds/fase-orchard-escuro.webp"
+    ...islandSceneImages("orchard")
   },
   "map": {
     "phase": "island.identify",
@@ -52,8 +48,7 @@ export const applicationScenes={
       "Mapa de viagem",
       "Travel map"
     ],
-    "light": "/worlds/fase-market-claro.webp",
-    "dark": "/worlds/fase-market-escuro.webp"
+    ...islandSceneImages("market")
   },
   "trail": {
     "phase": "island.have",
@@ -61,8 +56,7 @@ export const applicationScenes={
       "Trilha",
       "Walking trail"
     ],
-    "light": "/worlds/fase-orchard-claro.webp",
-    "dark": "/worlds/fase-orchard-escuro.webp"
+    ...islandSceneImages("orchard")
   },
   "cafe": {
     "phase": "island.need",
@@ -70,8 +64,7 @@ export const applicationScenes={
       "Café à beira-mar",
       "Seaside café"
     ],
-    "light": "/worlds/fase-pier-claro.webp",
-    "dark": "/worlds/fase-pier-escuro.webp"
+    ...islandSceneImages("pier")
   },
   "station": {
     "phase": "island.location",
@@ -79,8 +72,7 @@ export const applicationScenes={
       "Estação",
       "Railway station"
     ],
-    "light": "/worlds/fase-crossroads-claro.webp",
-    "dark": "/worlds/fase-crossroads-escuro.webp"
+    ...islandSceneImages("crossroads")
   },
   "help": {
     "phase": "island.help",
@@ -88,8 +80,7 @@ export const applicationScenes={
       "Caminho desconhecido",
       "Unfamiliar road"
     ],
-    "light": "/worlds/fase-lighthouse-claro.webp",
-    "dark": "/worlds/fase-lighthouse-escuro.webp"
+    ...islandSceneImages("lighthouse")
   },
   "note": {
     "phase": "island.book",
@@ -97,8 +88,7 @@ export const applicationScenes={
       "Bilhete de viagem",
       "Travel note"
     ],
-    "light": "/worlds/fase-book-claro.webp",
-    "dark": "/worlds/fase-book-escuro.webp"
+    ...islandSceneImages("book")
   },
   "city": {
     "phase": "island.boss",
@@ -106,8 +96,7 @@ export const applicationScenes={
       "Chegada à cidade",
       "Arrival in town"
     ],
-    "light": "/worlds/fase-crossroads-claro.webp",
-    "dark": "/worlds/fase-crossroads-escuro.webp"
+    ...islandSceneImages("crossroads")
   }
 } as const;
 export type ApplicationSceneId=keyof typeof applicationScenes;

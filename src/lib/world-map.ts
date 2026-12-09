@@ -3,7 +3,7 @@ import {chartEdges,isOpen} from "./archipelago.ts";
 export type WorldPoint={x:number;y:number};
 export type WorldBox={x0:number;y0:number;x1:number;y1:number};
 // Mundo 1 — Arquipélago das Primeiras Palavras. Coordenadas em pixels da imagem original.
-export const worldMap=Object.freeze({id:"island",width:1672,height:941,src:"/worlds/arquipelago-primeiras-palavras.webp",minZoom:.3,maxZoom:1.6,focusMin:.55,focusMax:1.25,reveal:175});
+export const worldMap=Object.freeze({id:"island",width:1672,height:941,src:"/worlds/01-island/map/map.webp",minZoom:.3,maxZoom:1.6,focusMin:.55,focusMax:1.25,reveal:175});
 export const worldLandmarks:Readonly<Record<string,WorldPoint>>=Object.freeze({
  "island.greet":{x:135,y:680},"island.courtesy":{x:335,y:610},
  "island.name":{x:210,y:490},"island.identify":{x:545,y:625},
