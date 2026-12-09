@@ -29,3 +29,13 @@ test("complete candidate bank, deterministic offline import, no overlap or activ
  assert.doesNotMatch(exp,/^commit;/mi);
  assert.throws(()=>experimentSQL("begin;\nrollback;"),/unexpected SQL experiment template/);
 });
+
+import {buildGreetingFixture} from "../scripts/greeting-sql-fixture.mjs";
+test("fixture generator preserves SQL dollar quoting and rollback boundary",()=>{
+ const sql=buildGreetingFixture();
+ assert.ok(sql.includes("do $$\nbegin\n if exists(select s.* from public.fixture_legacy_snapshot"));
+ assert.doesNotMatch(sql,/^do \$\s*$/m);
+ assert.equal(sql.match(/^rollback;$/gm)?.length,1);
+ assert.ok(sql.includes("create trigger grade_island_receipt"));
+ assert.ok(sql.includes("experiment failed to roll back"));
+});
