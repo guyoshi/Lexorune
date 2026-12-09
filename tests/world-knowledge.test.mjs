@@ -36,3 +36,5 @@ test("catalogue practice writes independent review receipts, not gates or progre
  assert.doesNotMatch(p,/approve_phase|locale_phase_approvals|island_study_receipts|world_approvals|\.rpc\(/);
  assert.match(h,/catalogueAdmission\(known,attempts,eligible\)/);
 });
+
+test("world catalogue has explicit map return, Escape and one active overlay",()=>{const p=readFileSync(new URL("../src/WorldKnowledge.tsx",import.meta.url),"utf8"),a=readFileSync(new URL("../src/AdventureView.tsx",import.meta.url),"utf8");assert.match(p,/knowledge-back" onClick=\{close\}/);assert.match(p,/knowledge-return" onClick=\{close\}/);assert.match(p,/event.key!=="Escape"/);assert.match(p,/const close=\(\)=>\{player.current.stop\(\);onExit\(\);\}/);assert.equal((a.match(/if\(knowledgeWorld\)return <WorldKnowledge/g)??[]).length,1);assert.match(a,/onExit=\{\(\)=>\{setKnowledgeWorld\(null\);journey.retry\(\);\}\}/);});

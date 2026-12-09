@@ -1,5 +1,6 @@
 // Small original line icons, no font or external dependency.
 const paths:Record<string,string>={
+ back:"M19 12H5 M11 6l-6 6 6 6",
  mic:"M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 10v2a7 7 0 0 0 14 0v-2 M12 19v3 M8 22h8",stop:"M6 6h12v12H6z",
  music:"M9 18V5l12-3v13 M9 18a3 3 0 1 1-3-3h3 M21 15a3 3 0 1 1-3-3h3",
  alert:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 7v6 M12 16.5h.01",
