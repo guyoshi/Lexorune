@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync,existsSync} from "node:fs";
+import {collectionCatalogue} from "../src/lib/collections/catalogue.ts";
+import {roomPresentation} from "../src/lib/collections/presentation.ts";
+import {validCollectionItem,eligibleCollection,collectionKey,parseCollectionProgress,updateCollectionProgress,narrationRows} from "../src/lib/collections/model.ts";
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+// Synthetic fixture only, not a published book or a learner unlock.
+const book={kind:"library",id:"fixture-book",version:1,locale:"en-GB",title:"Fixture",description:["Teste","Test"],minutes:1,requiredPhases:["village.profile","village.home"],rights:{kind:"original",credit:"Synthetic test",reviewedOn:"2026-12-09"},genre:"adventure",pages:[[{text:"Hello!",glossary:[{term:"Hello",meaning:["Olá","Hello"]}]}],[{text:"Thank you."}]],narration:"approved-course-audio"};
+test("shared collections grow by approved phase and exact variant, not room location or calendar",()=>{
+ assert.ok(validCollectionItem(book));assert.equal(eligibleCollection([book],"library","en-GB",["village.profile"]).length,0);assert.equal(eligibleCollection([book],"library","es-ES",book.requiredPhases).length,0);assert.deepEqual(eligibleCollection([book],"library","en-GB",[...book.requiredPhases,"forest.likes"]),[book]);assert.equal(eligibleCollection([{...book,requiredPhases:["village.home"]}],"library","en-GB",book.requiredPhases).length,0);
+ assert.equal(eligibleCollection([{...book,kind:"games",requiredPhases:["forest.likes"],engine:"fixture"}],"games","en-GB",["forest.likes"]).length,0);
+});
+test("progress is versioned, isolated by adventure and locale, and never resets seen or completion",()=>{
+ const state=updateCollectionProgress({},book,{seen:true,position:1});const done=updateCollectionProgress(state,book,{completed:true});assert.deepEqual(updateCollectionProgress(done,book,{seen:false,completed:false})["fixture-book:v1"],{seen:true,position:1,completed:true});assert.notEqual(collectionKey("a","en-GB"),collectionKey("a","en-US"));assert.notEqual(collectionKey("a","en-GB"),collectionKey("b","en-GB"));assert.equal(Object.keys(parseCollectionProgress({"fixture-book:v1":{position:-1,seen:true,completed:false}})).length,0);
+});
+test("audio catalogue accepts approved short narration, never free-form generation or invalid media",()=>{
+ assert.equal(narrationRows([book],"en-GB").length,2);assert.equal(narrationRows([book],"en-US").length,0);assert.equal(narrationRows([{...book,narration:"device"}],"en-GB").length,0);assert.equal(validCollectionItem({...book,pages:[[{text:"x".repeat(221)}]]}),false);
+ const film={...book,kind:"cinema",requiredPhases:["city.menu"],video:"/collections/films/example.mp4",captions:"/collections/films/example.vtt",transcript:["Hello"]};assert.ok(validCollectionItem(film));assert.equal(validCollectionItem({...film,video:"https://example.com/film.mp4"}),false);assert.equal(validCollectionItem({...film,captions:"/collections/../secret.vtt"}),false);
+ for(const item of collectionCatalogue){assert.ok(validCollectionItem(item));for(const path of [item.cover,item.kind==="cinema"?item.video:null,item.kind==="cinema"?item.captions:null].filter(Boolean))assert.ok(existsSync(new URL("../public"+path,import.meta.url)),path);}
+ assert.equal(new Set(collectionCatalogue.map(x=>x.locale+":"+x.id+":v"+x.version)).size,collectionCatalogue.length);
+ for(const room of Object.values(roomPresentation))for(const path of [room.background,room.music?.url,...Object.values(room.effects)].filter(Boolean))assert.ok(existsSync(new URL("../public"+path,import.meta.url)),path);
+});
+test("room transitions cover the mounted map, restore audio, respect reduced motion and stay gated",()=>{
+ const room=read("src/RoomExperience.tsx"),css=read("src/room-experience.css"),learner=read("src/VillageLearnerMap.tsx"),preview=read("src/UpcomingWorldPreview.tsx"),studio=read("src/Studio.tsx");assert.match(room,/el.showModal\(\)/);assert.match(room,/enter-close/);assert.match(room,/exit-open/);assert.match(room,/prefers-reduced-motion/);assert.match(room,/setAudioScene\(originalScene.current\)/);assert.match(css,/room-cinema .room-transition-left/);assert.match(learner,/library&&eligible&&<DeferredScreen>/);assert.match(learner,/village.profile.*approved/);assert.match(preview,/<RoomExperience kind=\{room\}.*preview/);assert.match(studio,/section==="spaces"&&<StudioSpaces/);
+ assert.doesNotMatch(read("src/AdventureView.tsx"),/UpcomingWorldPreview/);assert.match(read("src/RoomCollection.tsx"),/createCourseAudioPlayer/);assert.match(read("src/RoomCollection.tsx"),/preload="metadata"/);assert.match(read("src/RoomCollection.tsx"),/!preview&&adventureId/);assert.doesNotMatch(read("src/RoomCollection.tsx"),/functions.invoke|world_approvals/);
+});

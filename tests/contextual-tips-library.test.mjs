@@ -15,10 +15,10 @@ test("greeting notes do not reveal later expressions; variants and support langu
  for(const v of ["en-GB","en-US"]){assert.match(discoveryLanguageNote("hello",v,"en-GB"),/hello/);assert.doesNotMatch(discoveryLanguageNote("hello",v,"pt-BR"),/Good morning/);}
  assert.equal(discoveryLanguageNote("unknown","en-GB","pt-BR"),"");
 });
-test("library shell is linked to optional map and contains no authored books",()=>{
- const room=read("src/LibraryRoom.tsx"),map=read("src/VillagePreview.tsx");
- assert.match(room,/libraryCatalogue:readonly Book\[\]=\[\]/);
- for(const id of ["adventure","culture","history","humour","mystery","classics"])assert.match(room,new RegExp('id:"'+id+'"'));
- assert.match(map,/library\?<LibraryRoom\/>:extra\?/);
- assert.doesNotMatch(room,/supabase|localStorage|world_approvals/);
+test("library uses the shared catalogue with all six genres; preview never changes learner progress",()=>{
+ const room=read("src/RoomCollection.tsx"),map=read("src/VillagePreview.tsx"),model=read("src/lib/collections/model.ts"),catalogue=read("src/lib/collections/catalogue.ts");
+ assert.match(catalogue,/books:readonly Book\[\]=\[\]/);
+ for(const id of ["adventure","culture","history","humour","mystery","classics"])assert.match(model,new RegExp('id:"'+id+'"'));
+ assert.match(map,/<RoomExperience kind="library" variant=\{target\} approved=\{done\} preview/);
+ assert.match(room,/!preview&&adventureId\?collectionKey/);assert.doesNotMatch(room,/world_approvals|\.rpc\(/);
 });

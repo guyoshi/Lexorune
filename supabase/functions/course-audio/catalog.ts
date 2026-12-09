@@ -1,8 +1,10 @@
+import {collectionCatalogue} from "../../../src/lib/collections/catalogue.ts";
+import {narrationRows} from "../../../src/lib/collections/model.ts";
 import {earlyPhases,studyActivities,studyCommand,target,readingText,readingQuestion} from "../../../src/lib/early-island.ts";
 import {commandWords} from "../../../src/lib/study-session.ts";
 import {audioLocales,canonicalAudioText,courseAudioKey,sha256} from "../../../src/lib/audio-key.ts";
 export async function catalogue(){
- const rows: {locale:string;text:string;key:string;bytes:number}[]=[];
+ const rows: {locale:string;text:string;key:string;bytes:number;bookIds?:string[]}[]=[];
  for(const locale of audioLocales){
   const texts=new Set<string>();const add=(text:string)=>{const t=canonicalAudioText(text);if(t)texts.add(t);};
   for(const p of earlyPhases){
@@ -14,7 +16,8 @@ export async function catalogue(){
    }
   }
   for(const forms of Object.values(commandWords))for(const text of forms[locale.startsWith("es")?"es":"en"])add(text);
-  for(const text of [...texts].sort())rows.push({locale,text,key:await courseAudioKey(locale,text),bytes:new TextEncoder().encode(text).length});
+  const bookIds=new Map<string,Set<string>>();for(const row of narrationRows(collectionCatalogue,locale)){const text=canonicalAudioText(row.text);add(text);const ids=bookIds.get(text)??new Set<string>();ids.add(row.bookId);bookIds.set(text,ids);}
+  for(const text of [...texts].sort()){const ids=bookIds.get(text);rows.push({locale,text,key:await courseAudioKey(locale,text),bytes:new TextEncoder().encode(text).length,...(ids?{bookIds:[...ids].sort()}: {})});}
  }
  return {rows,digest:await sha256(JSON.stringify(rows.map(r=>r.key)))};
 }

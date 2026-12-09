@@ -1,4 +1,5 @@
 import {StudioNativeAi} from "./StudioNativeAi";
+import {StudioSpaces} from "./StudioSpaces";
 import {Intro} from "./Intro";
 import {setAudioScene} from "./lib/sfx";
 import {VillagePreview} from "./VillagePreview";
@@ -26,12 +27,13 @@ import {AnnouncementCard} from "./ReleaseNotice";
 import {announcementTemplate,parseAnnouncement} from "./lib/release-announcements";
 import {buildId,devices,variants,statuses,studioTests,validationFor,countPassed} from "./lib/studio";
 import type {Device,Variant,TestStatus,Snapshot,Validation} from "./lib/studio";
-type Section="overview"|"validation"|"voice"|"lessons"|"review"|"curriculum"|"media"|"releases"|"ai"|"lexo";
+type Section="overview"|"validation"|"voice"|"lessons"|"review"|"curriculum"|"media"|"releases"|"ai"|"lexo"|"spaces";
 const modules:readonly {id:Section;icon:string;pt:string;en:string}[]=[
  {id:"overview",icon:"home",pt:"Visão geral",en:"Overview"},
  {id:"validation",icon:"check",pt:"Validação",en:"Validation"},
  {id:"voice",icon:"mic",pt:"Voz",en:"Voice"},
  {id:"lessons",icon:"book",pt:"Aulas",en:"Lessons"},
+ {id:"spaces",icon:"map",pt:"Espaços opcionais",en:"Optional spaces"},
  {id:"lexo",icon:"chat",pt:"Falas do Lexo",en:"Lexo dialogue"},
  {id:"ai",icon:"plug",pt:"IA e personalização",en:"AI and personalisation"},
  {id:"review",icon:"brain",pt:"Revisão",en:"Review"},
@@ -52,6 +54,7 @@ export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<
  {section==="validation"&&<><div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div><ValidationPanel rows={snapshot.validations} onSave={update}/></>}
  {section==="voice"&&<VoiceLab/>}
  {section==="lessons"&&<><EarlyIslandLab embedded/><VillagePreview/><UpcomingWorldPreview/></>}
+ {section==="spaces"&&<StudioSpaces onAudio={()=>setSection("media")}/>}
  {section==="lexo"&&<StudioLexoCatalogue/>}
  {section==="ai"&&<><StudioNativeAi/><StudioAiLab/></>}
  {section==="review"&&<ReviewLab/>}
