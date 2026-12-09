@@ -5,3 +5,5 @@ A migração de currículo por mundo ainda não foi realizada. Não copiar inven
 
 ## Consultas editoriais geradas
 `node scripts/curriculum-view.mjs en ledger island` (ou es; plan/ledger; ID de mundo ou all explicitamente). Os quatro documentos de entrada EN/ES em docs/pedagogy são índices pequenos, não cópias. O gerador lê os JSONs de planejamento e o catálogo de extras sem escrever arquivos. Não editar saída gerada. Os JSONs de plano e inventário ainda são separados; manter coerência de campos comuns até migração comprovada.
+
+Os bancos de aula da Ilha/Vila são mantidos em `src/lib/worlds/{island,village}/content.ts`; não confundir banco jogável com plano editorial. Ver [arquitetura de conteúdo](../docs/standards/CONTENT_ARCHITECTURE.md).
