@@ -1,0 +1,15 @@
+# Referências técnicas e registro de pesquisa
+Status: referências para consulta pontual, não instruções de estado atual. Consolidado em 09/12/2026 a partir das pesquisas 9.1 e 10.1–10.4. Revalidar documentação oficial e versões antes de modificar código. Regras vigentes em [segurança](SECURITY.md), [modelo de dados](DATA_MODEL.md), [testes](TESTING.md), [autoria](../pedagogy/LESSON_AUTHORING_CONTRACT.md) e [benchmark](../standards/BENCHMARK_STANDARD.md).
+
+| Tema | Fontes consultadas e aplicação |
+|---|---|
+| Recuperação de senha | [resetPasswordForEmail](https://supabase.com/docs/reference/javascript/auth-resetpasswordforemail), [updateUser](https://supabase.com/docs/reference/javascript/auth-updateuser): PASSWORD_RECOVERY, redirect permitido, resposta sem enumeração de contas, sem chave administrativa. Senha mínima de 12 caracteres foi adotada no cliente na etapa 9.1; não equivale a política servidor. |
+| Acessibilidade | [WCAG 2.2](https://www.w3.org/TR/2023/REC-WCAG22-20231005/), [idioma de partes](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts), [nomes acessíveis](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/): autônimos com lang, região em texto, bandeira decorativa, rótulos, contraste e teclado. |
+| Banco | [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [funções](https://supabase.com/docs/guides/database/functions): propriedade, grants mínimos, invoker, search_path restrito, catálogo de leitura, validação server-side. Preservar versões e recibos; não converter checkpoints em evidências inventadas. |
+| Currículo | [CEFR descriptors](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors), [CEFR in the classroom](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-in-the-classroom), [busca de descritores](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search), [Instituto Cervantes](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/indice.htm): funções comunicativas, não receita de ordem; currículo específico da língua. Seleção escrita não prova escuta, fala, transferência ou nível. |
+
+## Registro das mudanças e limites das consultas
+- 9.1: estudo de recuperação e acessibilidade, sem alteração de RLS/serviços/cobrança. Entrega de e-mail e E2E não comprovados naquela consulta.
+- 10.1–10.2: inspeção de schema seguida de migrações aditivas, com recibos e rotas por variante. Relato histórico de teste SQL com rollback; consultar [ADR-0012](../decisions/0012-locale-routes-and-study-gate.md), migrações e testes para evidências.
+- 10.4: inserção de chaves de conteúdo e ativação de fases sem mudança de políticas registrada; regressão em supabase/tests/locale_study_regression.sql. Acesso à URL de produção e changelog markdown do Supabase não foi confirmado em parte das consultas.
+- Os cinco arquivos de pesquisa anteriores foram consolidados; estados de implementação e próximas tarefas ultrapassados não são regras ativas. Base anterior: 5e63f79a144ef3bc0285cc7922b3018512b4155c. Não executar operações a partir de snapshots históricos.

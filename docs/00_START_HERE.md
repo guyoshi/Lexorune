@@ -11,7 +11,7 @@ Primeiro: [AGENTS](../AGENTS.md) e [Constituição](01_PROJECT_CHARTER.md). A [v
 | Arquivos/motores/locales | [Arquitetura de conteúdo](standards/CONTENT_ARCHITECTURE.md), [arquitetura técnica](technical/ARCHITECTURE.md), [currículo](../curriculum/README.md) |
 | IA/packs | [protocolo](technical/AI_PROTOCOL.md), [pack](technical/WORLD_PACK_SPEC.md), [fallback](technical/PERSONALISATION_WITHOUT_AI.md), [piloto](technical/NATIVE_AI_PILOT.md), [ADR 0014](decisions/0014-provider-independent-ai-and-zero-cost-pilot.md) |
 | DB/segurança | [segurança](technical/SECURITY.md), [dados](technical/DATA_MODEL.md), migrações e testes SQL atuais |
-| Pesquisa/concorrência | [benchmarking](standards/BENCHMARK_STANDARD.md), [pesquisa pedagógica](pedagogy/RESEARCH.md), [concorrência](business/COMPETITIVE_ANALYSIS.md) |
+| Pesquisa/concorrência | [benchmarking](standards/BENCHMARK_STANDARD.md), [pesquisa pedagógica](pedagogy/RESEARCH.md), [referências técnicas](technical/RESEARCH_REFERENCES.md), [concorrência](business/COMPETITIVE_ANALYSIS.md) |
 | Ideia nova / decisão / documentação | [governança](standards/DOCUMENTATION_STANDARD.md), [registro de ideias](management/IDEAS.md), [índice](DOCUMENT_INDEX.md) |
 | Publicação | [versões](releases/VERSION_POLICY.md), [marcos](management/MILESTONES.md), [prontidão comercial](releases/COMMERCIAL_READINESS.md), [deploy](technical/DEPLOYMENT.md), [testes](technical/TESTING.md) |
 

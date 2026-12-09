@@ -43,6 +43,6 @@ Não esgota ideias históricas; conferir status e fonte antes de implementar.
 | I-027 | anterior a 09/12/2026 | Widget com próximo destino e revisão, ícones comemorativos, lembretes opt-in e experimentos de bem-estar/retenção | ideia | [pesquisa de concorrente](../pedagogy/DUOLINGO_TEARDOWN_REVIEW.md); não confundir com I-020/I-021 já registrados |
 | I-028 | 09/12/2026 | Pergunta natural sobre meio de transporte no Deserto e falas contextualizadas | aprovada (prévia de catálogo) | [Deserto](../game/DESERT_MAP_ART.md); após desert.transport autorizado, persistência/eligibilidade e consentimento |
 | I-029 | anterior a 09/12/2026 | NPCs de apoio: bibliotecário, exploradora, mensageiro, guardião, comerciante, criatura misteriosa e músico | ideia | [NPCs](../game/NPC_CATALOG.md); não confundir funções conceituais com NPCs existentes |
-Entradas agrupam catálogos históricos; se uma mecânica for discutida individualmente, atribuir ID próprio e vincular ao grupo. Não presumir que todas são ideias do criador nem que foram aprovadas.
-
 | I-030 | 09/12/2026 | Remover documentação obsoleta da árvore ativa, preservar decisões, evidências e histórico de modificações | em execução | 0.3 / [padrão documental](../standards/DOCUMENTATION_STANDARD.md) |
+
+Entradas agrupam catálogos históricos; se uma mecânica for discutida individualmente, atribuir ID próprio e vincular ao grupo. Não presumir que todas são ideias do criador nem que foram aprovadas.

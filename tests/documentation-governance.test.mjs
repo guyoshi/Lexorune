@@ -7,11 +7,13 @@ const root=fileURLToPath(new URL("../",import.meta.url));
 const read=p=>readFileSync(resolve(root,p),"utf8");
 const inventory="docs/DOCUMENT_INDEX.md";
 const routed=["AGENTS.md","docs/00_START_HERE.md","docs/01_PROJECT_CHARTER.md","docs/releases/VERSION_POLICY.md","docs/standards/DOCUMENTATION_STANDARD.md","docs/standards/CONTENT_ARCHITECTURE.md","docs/standards/WORLD_CREATION_STANDARD.md","docs/standards/BENCHMARK_STANDARD.md","docs/standards/PEDAGOGY_GAME_ROUTING.md","docs/management/MILESTONES.md","docs/management/IDEAS.md",inventory];
-test("governance entry points and local links resolve",()=>{
- for(const file of routed){
+test("documentation and root Markdown local links resolve",()=>{
+ const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[relative(root,resolve(dir,e.name)).split(sep).join("/")]);
+ const all=[...new Set([...routed,...walk(resolve(root,"docs")).filter(p=>p.endsWith(".md")),"README.md","CHANGELOG.md"])];
+ for(const file of all){
   for(const [,target] of read(file).matchAll(/\[[^\]\n]+\]\(([^)\n]+)\)/g)){
-   if(/^(https?:|#)/.test(target))continue;
-   const dest=decodeURIComponent(target.split("#")[0]);
+   if(/^(https?:|#|mailto:)/.test(target.trim()))continue;
+   const dest=decodeURIComponent(target.trim().split("#")[0]);
    assert.ok(existsSync(resolve(root,dirname(file),dest)),file+" -> "+dest);
   }
  }
