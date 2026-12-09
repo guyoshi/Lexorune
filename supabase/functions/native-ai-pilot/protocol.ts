@@ -61,3 +61,14 @@ export function parseCompanionReply(raw:unknown,choices:CompanionChoice[]){
  if(typeof raw!=="string"||raw.length>500)return null;
  try{const x=JSON.parse(raw);return x&&Object.keys(x).join()==="id"&&choices.some(c=>c.id===x.id)?{id:x.id}:null;}catch{return null;}
 }
+
+export const chatFreeEnds=Date.UTC(2027,0,1);
+export function chatSpeechText(value:unknown){
+ if(typeof value!=="string")return null;
+ const text=value.normalize("NFC").trim().replace(/\s+/gu," ");
+ if(!text||text.length>530||new TextEncoder().encode(text).length>2000||/[<>\[\]\u0000-\u001f]|https?:\/\/|www\./i.test(text))return null;
+ return text;
+}
+async function chatHash(value:string){const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");}
+export async function chatReplyHash(variant:string,text:string){return chatHash(JSON.stringify([variant,text]));}
+export async function chatAudioKey(owner:string,variant:string,text:string){return chatHash(JSON.stringify(["lexo-chat-v1",owner,variant,text]));}
