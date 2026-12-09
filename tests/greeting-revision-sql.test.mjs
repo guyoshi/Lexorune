@@ -56,3 +56,20 @@ test("candidate engine preserves legacy entry points and scopes evidence to the 
  assert.ok(fixture.includes("candidate unlock counted as legacy transfer"));
  assert.ok(fixture.includes("legacy run failed with candidate engine installed"));
 });
+
+import {buildFullStackGreetingFixture} from "../scripts/greeting-full-stack-fixture.mjs";
+test("full stack fixture uses actual pack and reset APIs and a single rollback transaction",()=>{
+ const sql=buildFullStackGreetingFixture();
+ assert.equal(sql.match(/^begin;$/gm)?.length,1);
+ assert.equal(sql.match(/^rollback;$/gm)?.length,1);
+ assert.doesNotMatch(sql,/^do \$\s*$/m);
+ assert.ok(sql.includes("fresh empty database required"));
+ assert.ok(sql.includes("explicit disposable fixture marker required"));
+ assert.ok(sql.includes("unpacked practice accepted"));
+ assert.ok(sql.includes("disabled village pack accepted"));
+ assert.ok(sql.includes("insert into public.world_teaching_packs"));
+ assert.ok(sql.includes("lexorune_reset_my_data('RESET_LEXORUNE')"));
+ assert.ok(sql.includes("full stack fixture rollback failed"));
+ assert.equal(sql.match(/insert into public.adventures\(/g)?.length,1);
+ assert.doesNotMatch(sql,/create function auth\.uid/);
+});
