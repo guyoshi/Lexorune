@@ -587,3 +587,24 @@ button.page-back .rune-icon{width:24px;height:24px;stroke-width:2.5}
 .pronunciation-result p,.pronunciation-result strong,.pronunciation-result-heading,.pronunciation-result .pronunciation-words{color:inherit}
 .pronunciation-result .pronunciation-focus{color:inherit;background:transparent;text-decoration-thickness:2px}
 .pronunciation-result .pronunciation-result-heading>span{background:transparent;color:inherit;border:1px solid currentColor}
+
+/* Active exercises prioritise the next action. Longer explanations remain scrollable. */
+button.hold-record{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media(max-width:999px){
+ .lesson-fit:has(.lesson-primary){padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ .lesson-fit .lesson-primary{position:fixed;z-index:15;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),592px);margin:0;min-height:48px;box-shadow:0 3px 0 var(--line),0 0 0 8px var(--surface)}
+ .lesson-fit .lesson-primary:not(:disabled):active{transform:translateX(-50%)}
+ .lesson-fit .phase-checklist{margin:0 0 4px;gap:4px}
+ .lesson-fit .phase-checklist li:not(.is-current){display:none}
+ .lesson-fit .phase-checklist .is-current{padding:3px 8px}
+ .lesson-fit .page-heading{margin-bottom:4px}
+ .lesson-fit .rune-bubble{padding:6px;gap:6px}
+ .lesson-fit .rune-bubble p,.lesson-fit .adaptive-feedback p{margin:4px 0}
+ .lesson-fit .choices{gap:6px}
+ .lesson-fit .choices .choice{padding-top:8px;padding-bottom:8px;min-height:44px}
+ .lesson-fit[data-feedback=true] .choices .choice:not([aria-pressed=true]):not(.feedback-correct){display:none}
+ .lesson-fit[data-feedback=true] .adaptive-feedback{margin-top:8px;padding:10px}
+ :root[data-keyboard-open] .lesson-fit .lesson-primary{position:sticky;left:auto;bottom:0;transform:none;width:100%;margin:8px 0}
+ :root[data-keyboard-open] .lesson-fit:has(.lesson-primary){padding-bottom:12px}
+ :root[data-keyboard-open] .lesson-fit .lesson-primary:not(:disabled):active{transform:none}
+}
