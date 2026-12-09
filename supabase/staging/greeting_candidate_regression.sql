@@ -107,3 +107,37 @@ begin
 end $$;
 -- Restore disabled state before rolling back everything.
 update lexorune_private.phase_content_revisions set enabled=false where content_revision='greet-core-candidate-1';
+
+-- Disable new candidate starts while preserving revision history.
+do $$
+begin
+ if exists(select 1 from lexorune_private.phase_revision_evidence where adventure_id='d3000000-0000-4000-8000-000000000001' and granted_route_access) then raise exception 'old route approval attributed to candidate';end if;
+ if (select count(*) from lexorune_private.phase_revision_evidence where granted_route_access)<>3 then raise exception 'new route unlock provenance missing';end if;
+end $$;
+set local role authenticated;
+do $$
+begin
+ perform set_config('request.jwt.claim.sub','d4000000-0000-4000-8000-000000000002',true);
+ begin
+  insert into public.island_study_runs(adventure_id,phase_id,mode) values('d3000000-0000-4000-8000-000000000002','island.greet','transfer');
+  raise exception 'candidate practice counted as legacy practice';
+ exception when insufficient_privilege then null;end;
+ -- The candidate route approval is too recent now; even an aged access grant must not confer legacy retention.
+end $$;
+reset role;
+update public.locale_phase_approvals set transfer_at=now()-interval '2 days' where adventure_id='d3000000-0000-4000-8000-000000000002';
+set local role authenticated;
+do $$
+begin
+ perform set_config('request.jwt.claim.sub','d4000000-0000-4000-8000-000000000002',true);
+ begin
+  insert into public.island_study_runs(adventure_id,phase_id,mode) values('d3000000-0000-4000-8000-000000000002','island.greet','retention');
+  raise exception 'candidate unlock counted as legacy transfer';
+ exception when insufficient_privilege then null;end;
+ perform set_config('request.jwt.claim.sub','d2000000-0000-4000-8000-000000000001',true);
+ -- Resume the legacy run after the new grade trigger has been installed.
+ insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer)
+ select gen_random_uuid(),id,2,'island.greet.discover.morning','continue' from public.island_study_runs where adventure_id='d1000000-0000-4000-8000-000000000001' and mode='practice';
+ if not exists(select 1 from public.island_study_runs where adventure_id='d1000000-0000-4000-8000-000000000001' and cursor=3 and content_revision='legacy-0.1.0') then raise exception 'legacy run failed with candidate engine installed';end if;
+end $$;
+reset role;
