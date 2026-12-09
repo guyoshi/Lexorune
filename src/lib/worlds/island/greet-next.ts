@@ -41,7 +41,7 @@ export function greetingActivities(locale:TargetLocale,mode:StudyMode):EarlyActi
  }
  return segments.flatMap(segment=>{
   const options=segment.map(u=>u.chunk);
-  return [...segment.flatMap(u=>[make("discover",u),make("repeat",u)]),...(["listen","choose"] as const).flatMap((kind,k)=>segment.map((u,i)=>{const shift=(i+k+1)%options.length;return make(kind,u,[...options.slice(shift),...options.slice(0,shift)]);})),...segment.map(u=>make("recall",u))];
+  return [...segment.flatMap(u=>[make("discover",u),make("repeat",u)]),...(["listen","choose"] as const).flatMap((kind,k)=>segment.map(u=>{const shift=(k+1)%options.length;return make(kind,u,[...options.slice(shift),...options.slice(0,shift)]);})),...segment.map(u=>make("recall",u))];
  });
 }
 export function greetingPrompt(locale:TargetLocale,mode:StudyMode,activity:EarlyActivity,ui:SupportLocale):string{
