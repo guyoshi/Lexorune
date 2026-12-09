@@ -31,3 +31,5 @@ test("lexical evidence remains separate from core and enters automatic review at
  assert.match(read("src/IslandStudy.tsx"),/if\(lexicalOpen\)return <LexicalPractice/);
  assert.match(read("src/lib/lesson-history.ts"),/lexicalCatalogue\(variant\)/);
 });
+
+test("extra vocabulary follows stage approval and is tucked under more options",()=>{const s=read("src/IslandStudy.tsx");assert.ok(s.indexOf('l("Mais opções","More options")')<s.indexOf('approval&&vocabulary.length>0&&<details'));assert.match(s,/approval&&vocabulary.length>0&&<details/);assert.match(s,/Vocabulário extra desta fase/);assert.doesNotMatch(s,/Essential vocabulary/);for(const locale of locales){const sets=lexicalCatalogue(locale).filter(e=>e.phase==="island.greet");assert.ok(sets.length>0);assert.ok(sets.every(e=>e.phase==="island.greet"));}});
