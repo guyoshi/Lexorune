@@ -8,6 +8,7 @@ Primeiro: [AGENTS](../AGENTS.md) e [Constituição](01_PROJECT_CHARTER.md). A [v
 | Lexo | [Imersão](pedagogy/LEXO_LANGUAGE_PROGRESSION.md), [conhecimento e Lexo](pedagogy/WORLD_KNOWLEDGE_AND_LEXO.md), [memória/chat](technical/LEXO_CHAT_AND_MEMORY.md), [chegada e consentimento](game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md) |
 | UX/arte/mapa | [Design](game/DESIGN_SYSTEM.md), [jornada](game/GUIDED_DAILY_JOURNEY.md), [atlas](game/LEXOLAND_ATLAS.md), [chegada](game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md) |
 | Extras | [Espaços](game/WORLD_OPTIONAL_SPACES.md), [descobertas/mídia](game/LEARNING_DISCOVERIES_AND_MEDIA.md), [biblioteca](game/LIBRARY_EDITORIAL_DESIGN.md), [mídia externa](technical/EXTERNAL_MEDIA.md), [minigames](game/MINIGAMES_CATALOG.md) |
+| Desempenho | [Auditoria](technical/PERFORMANCE_AUDIT.md), [arquitetura](technical/ARCHITECTURE.md), [testes](technical/TESTING.md) |
 | Arquivos/motores/locales | [Arquitetura de conteúdo](standards/CONTENT_ARCHITECTURE.md), [arquitetura técnica](technical/ARCHITECTURE.md), [currículo](../curriculum/README.md) |
 | IA/packs | [protocolo](technical/AI_PROTOCOL.md), [pack](technical/WORLD_PACK_SPEC.md), [fallback](technical/PERSONALISATION_WITHOUT_AI.md), [piloto](technical/NATIVE_AI_PILOT.md), [ADR 0014](decisions/0014-provider-independent-ai-and-zero-cost-pilot.md) |
 | DB/segurança | [segurança](technical/SECURITY.md), [dados](technical/DATA_MODEL.md), migrações e testes SQL atuais |

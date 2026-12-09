@@ -45,4 +45,6 @@ Não esgota ideias históricas; conferir status e fonte antes de implementar.
 | I-029 | anterior a 09/12/2026 | NPCs de apoio: bibliotecário, exploradora, mensageiro, guardião, comerciante, criatura misteriosa e músico | ideia | [NPCs](../game/NPC_CATALOG.md); não confundir funções conceituais com NPCs existentes |
 | I-030 | 09/12/2026 | Remover documentação obsoleta da árvore ativa, preservar decisões, evidências e histórico de modificações | em execução | 0.3 / [padrão documental](../standards/DOCUMENTATION_STANDARD.md) |
 
+| I-031 | 09/12/2026 | Otimizar desempenho real sem desfazer refatorações recentes nem mudar pedagogia (pedido Gui) | implementada (parcial) | 0.3 / [auditoria](../technical/PERFORMANCE_AUDIT.md), medir tráfego e dispositivos antes de novas mudanças |
+
 Entradas agrupam catálogos históricos; se uma mecânica for discutida individualmente, atribuir ID próprio e vincular ao grupo. Não presumir que todas são ideias do criador nem que foram aprovadas.
