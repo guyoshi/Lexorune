@@ -3,7 +3,7 @@ import {haptic} from "./haptics.ts";
 const file=(name:string)=>"/audio/sfx/"+name+".mp3";
 export const SFX={
  tap:file("ui-click"),nav:file("ui-transition"),select:file("ui-map-select"),back:file("ui-back"),
- unlock:file("map-unlock"),discovery:file("map-discovery"),correct:file("answer-correct"),correctAlt:file("answer-correct-alt"),
+ unlock:file("map-unlock"),discovery:file("map-discovery"),worldDiscovery:file("world-discovery"),correct:file("answer-correct"),correctAlt:file("answer-correct-alt"),
  note:file("answer-correct-alt"),incorrect:file("answer-incorrect"),complete:file("activity-complete"),
  victory:file("stage-victory"),confetti:file("celebration-confetti"),applause:file("celebration-applause"),reward:file("skill-reward"),
  reviewComplete:file("review-complete"),dailyGoal:file("daily-goal"),bossVictory:file("major-victory-welcome"),portal:file("world-portal"),
