@@ -19,7 +19,7 @@ G09/G10 são critérios cumulativos, não calendário. Não ativar pagamentos ou
 | Conversa livre estilo mensagens | Groq Studio, textos fictícios, última troca | chat: tokens/latência/falhas; contexto pedagógico e acesso aluno ainda não |
 | Dúvida, vida real, criação de frases | Groq Studio sintético | question/real_life/create; integrar contextos de aulas sem alterar evidência/gates |
 | Sessão de conversação e relatório | FLP manual, GitHub/Drive opcionais | migração para nativo e validação de observações, custo e fallback |
-| Falas Lexo / contextos / exercícios | pools/templates locais e importação manual | seleção nativa delimitada, custo, cache e variante; conteúdo arbitrário não validado |
+| Falas Lexo / contextos / exercícios | seleção owner-only de falas diárias e perguntas naturais autorais, fallback local; restante pools/importação manual | daily_greeting/memory_question, tokens, cache e variante; demais contextos/exercícios pendentes, conteúdo arbitrário não validado |
 | Memória e pontes de idiomas | memória global consentida e notas locais | extração/uso nativo de fatos permitidos, privacidade, minimização, tokens; não presumir extração ativa |
 | Áudio oficial curso/livros | Fish course-audio, cache locale/texto, ledger administrativo | bytes por modelo, preço e fatura, reuse/miss e integridade; nenhuma regeneração por troca de modelo |
 | Voz dinâmica Lexo e narração personalizada | não ativa | Fish TTS por bytes, licença, cache, custo e autorização |

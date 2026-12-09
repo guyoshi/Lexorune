@@ -21,8 +21,8 @@ Implementada nestas entradas significa contrato/registro gravado, não aplicaç�
 | I-010 | 08/12/2026 | Studio focado em observação real, QA e calibração, não editor duplicado | implementada (parcial) | 0.3/0.8 / [Studio](../technical/STUDIO_IMPLEMENTATION.md) |
 | I-011 | 08/12/2026 | Pronúncia local automática na repetição elegível, sem nota/gate | implementada (piloto) | 0.3 / [Pronunciada](../technical/PRONUNCIADA_PILOT.md) |
 | I-012 | 09/12/2026 | Biblioteca global seis gêneros, livros só após novo pedido | aprovada (prévia) | 0.3 / [biblioteca](../game/LIBRARY_EDITORIAL_DESIGN.md) |
-| I-013 | 09/12/2026 | Memória global consentida e perguntas naturais nos mundos | implementada (parcial) | 0.3/0.8 / [consentimento](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md) |
-| I-014 | 09/12/2026 | IA nativa pedagógica, dúvidas, aplicação espontânea, voz futura | aprovada (piloto interno) | 0.6/0.8 / [piloto](../technical/NATIVE_AI_PILOT.md) |
+| I-013 | 09/12/2026 | Memória global consentida e perguntas naturais nos mundos; extração automática de fatos das conversas solicitada para backlog | implementada (parcial); extração pendente | 0.3/0.8 / [consentimento](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md), [memória/chat](../technical/LEXO_CHAT_AND_MEMORY.md) |
+| I-014 | 09/12/2026 | IA nativa pedagógica, esclarecimento de dúvidas em aulas (backlog confirmado), aplicação espontânea, voz futura | aprovada (piloto interno; dúvidas em aula pendentes) | 0.6/0.8 / [piloto](../technical/NATIVE_AI_PILOT.md) |
 | I-015 | 09/12/2026 | Chegada cinematográfica atlas e mapa local | implementada (Ilha) | 0.3 / [chegada](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md) |
 | I-016 | 09/12/2026 | Evento mudança de plataforma/aviso de partida Deserto | ideia | 0.4 / [arte](../game/DESERT_MAP_ART.md), decisão futura |
 | I-017 | 07/12/2026 | Segredos ambientais sem anúncio, ajuda contextual | aprovada (parcial) | 0.3/0.4 / [espaços](../game/WORLD_OPTIONAL_SPACES.md) |
