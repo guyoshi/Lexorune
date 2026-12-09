@@ -1,0 +1,15 @@
+import {useState} from "react";
+import {useUi} from "./lib/i18n";
+import {supabase} from "./lib/supabase";
+import {RuneCompanion} from "./RuneCompanion";
+import {RuneIcon} from "./RuneIcon";
+import type {Adventure} from "./lib/onboarding";
+export function MemoryConsent({adventure,onDone}:{adventure:Adventure;onDone:()=>void}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
+ const [allow,setAllow]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(false);
+ async function finish(){if(!supabase||busy)return;setBusy(true);setError(false);try{
+ const patch=allow?{personalisation_consent:true,memory_questions_enabled:true}:{personalisation_consent:false,memory_questions_enabled:false,interest:null,interest_detail:null,share_interest:false,personal_memory:{},specific_question_asked:false,interest_question_state:"unasked",interest_prompt_run_id:null};
+ const r=await supabase.from("ai_exchange_preferences").upsert({adventure_id:adventure.id,...patch},{onConflict:"adventure_id"});if(r.error)throw r.error;onDone();
+ }catch{setError(true);}finally{setBusy(false);}}
+ return <section className="practice memory-consent"><RuneCompanion face="happy" say={l("Cada aventureiro é único! Posso lembrar dos seus interesses para criar missões com a sua cara?","Every adventurer is unique! May I remember your interests to make your quests feel more like you?")}/><h2>{l("Vamos nos conhecer melhor?","Let's get to know each other!")}</h2><p>{l("Se você quiser, vou guardar os interesses, hobbies e sonhos que compartilhar comigo para personalizar suas atividades.","If you choose, I'll remember the interests, hobbies and dreams you share to personalise your activities.")}</p><div className="notice"><p><RuneIcon name="globe"/> {l("Viajar: pratique situações dos destinos dos seus sonhos.","Travel: practise situations from your dream destinations.")}</p><p><RuneIcon name="book"/> {l("Histórias: explore temas que você adora.","Stories: explore topics you love.")}</p></div><label className="toggle"><input type="checkbox" checked={allow} disabled={busy} onChange={e=>setAllow(e.target.checked)}/>{l("Permito que Lexo guarde meus interesses e preferências para personalizar minha aprendizagem.","Allow Lexo to remember my interests and preferences to personalise my learning.")}</label><small>{l("É opcional. Você pode ver, corrigir, apagar e desativar em Configurações → Memória. Sem autorização, o curso funciona normalmente. Seu progresso de aprendizagem é separado. Não enviamos esses detalhes automaticamente a serviços externos.","Optional. View, correct, delete and switch off in Settings → Memory. Without permission, the course works normally. Learning progress is separate. These details are not automatically sent to external services.")}</small><button disabled={busy} onClick={()=>void finish()}>{busy?l("Salvando…","Saving…"):l("Começar aventura","Start adventure")}</button>{error&&<p role="alert">{l("Não conseguimos salvar. Tente novamente.","We couldn't save your choice. Try again.")}</p>}</section>;
+}
