@@ -35,7 +35,7 @@ test("production packaging pins archive and respects static asset size",()=>{
 
 test("model repetition starts assessment automatically and does not request another opt-in",()=>{
  const p=read("src/PronunciationPractice.tsx");
- assert.match(p,/if\(canAssess\)void assess\(blob,q,"recording"\)/);
+ assert.match(p,/if\(canAssess&&q!=="quiet"&&q!=="clipped"\)void assess\(blob,q,"recording"\)/);assert.match(p,/if\(canAssess\)void engine.current\?\.warm\(variant\)/);
  assert.match(p,/recordQuality==="quiet"\|\|recordQuality==="clipped"/);
  assert.match(p,/canAssess=\(!independent\|\|modelPractice\)/);
  assert.match(p,/Tentar avaliar novamente/);
