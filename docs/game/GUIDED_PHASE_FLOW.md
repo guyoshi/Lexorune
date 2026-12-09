@@ -1,5 +1,8 @@
 # Fluxo de fase e independência — 09/12/2026
 
+> **Status e autoridade (09/12/2026):** Especificação do fluxo de interface da fase; fonte de regras pedagógicas é o [contrato](../pedagogy/LESSON_AUTHORING_CONTRACT.md). Registro de pesquisa IA abaixo não autoriza adoção; situação atual em [piloto nativo](../technical/NATIVE_AI_PILOT.md). [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/591c463ac464b5f9806f0a8dcd80caad12e2cc8d/docs/game/GUIDED_PHASE_FLOW.md).
+
+
 Decisões do criador: encerramento é conquista, não relatório; dados detalhados são processados pelo sistema. Prática, aplicação real, criação de frases e desafio têm ordem guiada, com indicação das etapas e apenas duas ações principais na conclusão. IA opcional fora da conclusão; feedback oral em dois tons de texto, mantendo três resultados conceituais.
 
 ## Fluxo
@@ -20,4 +23,3 @@ Decisões do criador: encerramento é conquista, não relatório; dados detalhad
 Referência pedagógica do projeto: CORE_FLUENCY.md, LEARNING_LAB.md, ADR-0014; critérios de prática contextual, recuperação, espaçamento e independência. Auditoria automatizada guided-phase-flow.test.mjs, island-alpha-audit.test.mjs, stage-progression.test.mjs, contextual-tips-library.test.mjs. Necessário teste autenticado de retomada, aplicação oral, criação, variantes e mobile; CI não é prova de aprendizagem nem de publicação. Versão 0.2.0 mantida.
 
 
-09/12/2026 — Regra aprovada pelo criador, vinculante para novas aulas e mundos: ler [LESSON_AUTHORING_CONTRACT.md](../pedagogy/LESSON_AUTHORING_CONTRACT.md). Núcleo lexical/gramatical essencial integrado ao percurso obrigatório na fase adequada, reforço de conteúdo ensinado e extras genuínos separados. Ordem: aula → vida real → criação elegível → celebração compacta → desafio → revisão 24h quando devida; nunca avaliar antes de ensinar. Auditoria granular das 203 unidades base da Ilha e integração dos essenciais é pendência prioritária antes de liberar/expandir mundos; Vila permanece desativada. Coleção ??? por conhecimento não descoberto, ponto verde até consulta, não confundir descoberta/domínio; futuros mundos pulados por nivelamento terão recuperação voluntária, não ativada. Configurações → Nivelamento apenas entrada em preparação. UI mapa desktop sem faixa colorida, divisor fino e ? dentro do mapa. Regras aprovadas; implementação visual em entrega separada. Sem alteração de currículo, IDs, gates, banco, versão 0.2.0 ou IA pública.

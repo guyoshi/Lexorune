@@ -1,5 +1,8 @@
 # Lexo cotidiano e conhecimentos por mundo — primeira base (08/12/2026)
 
+> **Status e autoridade (09/12/2026):** Registro de evolução do catálogo e do Lexo, não contagem atual de falas. A ampliação inicial de 100/20 foi seguida de curadoria de 37 gerais e 8 por interesse; conferir catálogo runtime e [progressão](LEXO_LANGUAGE_PROGRESSION.md). Regras da coleção no [contrato de autoria](LESSON_AUTHORING_CONTRACT.md); diálogo/memória em [chat](../technical/LEXO_CHAT_AND_MEMORY.md). [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/591c463ac464b5f9806f0a8dcd80caad12e2cc8d/docs/pedagogy/WORLD_KNOWLEDGE_AND_LEXO.md).
+
+
 Aprovação explícita do criador: rotação nos sete dias, ampliar falas e começar a base do nivelamento sem lacunas. Sem mudança de versão oficial 0.1.1.
 
 ## Lexo
@@ -24,4 +27,3 @@ Aprovação explícita do criador: rotação nos sete dias, ampliar falas e come
 09/12/2026 — Teste desktop: criador abriu catálogo sem entender função e relatou não conseguir retornar. Código anterior já tinha onExit, causa física não reproduzida. Botão seta para trás + Mapa com texto e aria-label, cabeçalho persistente, retorno adicional no fim da lista e Escape fora dos campos de edição; Escape durante aprendizagem volta ao catálogo. Ao abrir, scroll volta ao topo; overlay priorizado antes do mapa local de vila. Tradução do nome do arquipélago corrigida. Inventário e evidências, gates e dados mantidos. CI e teste físico pendentes.
 
 
-09/12/2026 — Regra aprovada pelo criador, vinculante para novas aulas e mundos: ler [LESSON_AUTHORING_CONTRACT.md](LESSON_AUTHORING_CONTRACT.md). Núcleo lexical/gramatical essencial integrado ao percurso obrigatório na fase adequada, reforço de conteúdo ensinado e extras genuínos separados. Ordem: aula → vida real → criação elegível → celebração compacta → desafio → revisão 24h quando devida; nunca avaliar antes de ensinar. Auditoria granular das 203 unidades base da Ilha e integração dos essenciais é pendência prioritária antes de liberar/expandir mundos; Vila permanece desativada. Coleção ??? por conhecimento não descoberto, ponto verde até consulta, não confundir descoberta/domínio; futuros mundos pulados por nivelamento terão recuperação voluntária, não ativada. Configurações → Nivelamento apenas entrada em preparação. UI mapa desktop sem faixa colorida, divisor fino e ? dentro do mapa. Regras aprovadas; implementação visual em entrega separada. Sem alteração de currículo, IDs, gates, banco, versão 0.2.0 ou IA pública.

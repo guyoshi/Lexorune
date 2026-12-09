@@ -1,4 +1,7 @@
 # Jornada diária guiada e metas comunicativas — 07/12/2026
+
+> **Status e autoridade (09/12/2026):** Especificação da jornada diária e metas. Relatórios de incrementos abaixo são históricos. A regra mais recente de núcleo obrigatório e ordem de fase está no [contrato de autoria](../pedagogy/LESSON_AUTHORING_CONTRACT.md); classificar itens essenciais, não perpetuar sua condição opcional em razão de implementação histórica. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/591c463ac464b5f9806f0a8dcd80caad12e2cc8d/docs/game/GUIDED_DAILY_JOURNEY.md).
+
 Decisões do criador: aprovadas as propostas de jornada diária, revisão unificada, retorno acolhedor, metas flexíveis e interface icon-first; prioridade ao próximo objetivo comunicativo em vez de uma barra A0–B2 inteira. Trabalhar diretamente na main. Não modificar currículo, gates, evidência, mapa, artes ou integrações fora do escopo de cada incremento.
 ## Experiência
 - Minha aventura: texto mínimo, ícones com rótulos acessíveis, troca de aventura no menu, fase/mundo atual, uma barra do objetivo comunicativo atual, habilidades demonstradas e recomendação de revisão somente se necessária. Continuar abre o mapa; planejamento diário nos bastidores. Atalho discreto de 5 minutos. Revisão da aventura pode abrir diretamente uma sessão mista.

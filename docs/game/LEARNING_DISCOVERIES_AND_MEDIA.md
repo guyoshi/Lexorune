@@ -1,4 +1,7 @@
 # Aprendizagem aplicada e Postais do Mundo — 08/12/2026
+
+> **Status e autoridade (09/12/2026):** Diretrizes de aplicação e mídia, com propostas e evidências datadas. A localização/revelação oficial dos espaços é [WORLD_OPTIONAL_SPACES](WORLD_OPTIONAL_SPACES.md); biblioteca desde Mundo 2, não Ilha. Dois postais piloto da Ilha constam da [validação posterior](../pedagogy/ISLAND_VALIDATION_2026-12-08.md). Não aplicar status antigo como atual; minigames exigem aprovação individual. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/591c463ac464b5f9806f0a8dcd80caad12e2cc8d/docs/game/LEARNING_DISCOVERIES_AND_MEDIA.md).
+
 ## Diretriz
 Aprendizagem > aplicação > diversão > recompensa. Home focada em próxima tarefa; não criar novo menu de catálogo, não disputar atenção da missão. Descoberta orgânica inspirada em Zelda: sem listas de segredos inéditos, aviso ou tarefa obrigatória. Fases principais preservadas, conteúdo pedagógico não vendido por moedas. O jogador pode ignorar extras. Não contar visita/visualização como domínio.
 ## Aplicação oral (implementada)

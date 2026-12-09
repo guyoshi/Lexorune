@@ -16,3 +16,5 @@ Primeiro: [AGENTS](../AGENTS.md) e [Constituição](01_PROJECT_CHARTER.md). A [v
 | Publicação | [versões](releases/VERSION_POLICY.md), [marcos](management/MILESTONES.md), [prontidão comercial](releases/COMMERCIAL_READINESS.md), [deploy](technical/DEPLOYMENT.md), [testes](technical/TESTING.md) |
 
 Documentos centrais agora são resumos/índices. A [matriz](03_REQUIREMENTS_MATRIX.md) preserva IDs históricos, não estado atual. Para decisões/evidências antigas, consulte [histórico congelado](history/DEVELOPMENT_RECORDS_2026-12-09.md) por tópico. O [índice geral](DOCUMENT_INDEX.md) localiza documentos especializados. Ideia não é autorização de implementar.
+
+Para dúvidas sobre autoridade e conflitos de pedagogia/game, consultar [roteador de domínio](standards/PEDAGOGY_GAME_ROUTING.md). Não carregar todos os documentos do domínio por padrão.

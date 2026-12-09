@@ -22,7 +22,7 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 | Gate | Status | Evidência | Restante |
 |---|---|---|---|
-| G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Consolidação central feita; auditoria especializada, migração, CI desta unidade e simulação de agente |
+| G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Consolidação central e primeira rodada pedagogy/game; restante da auditoria, migração, CI e simulação de agente |
 | G03-2 | pendente | — | Comprovar critérios do gate acima |
 | G03-3 | pendente | — | Comprovar critérios do gate acima |
 | G03-4 | pendente | — | Comprovar critérios do gate acima |

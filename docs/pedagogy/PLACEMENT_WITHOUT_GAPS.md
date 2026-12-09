@@ -1,5 +1,8 @@
 # Nivelamento sem lacunas — proposta futura (08/12/2026)
 
+> **Status e autoridade (09/12/2026):** Proposta futura, não autorização de implementação do teste ou de saltos. A coleção e a entrada de configurações têm base implementada conforme [contrato](LESSON_AUTHORING_CONTRACT.md); nivelamento completo continua pendente. Não confundir diagnóstico por fase com nivelamento global. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/591c463ac464b5f9806f0a8dcd80caad12e2cc8d/docs/pedagogy/PLACEMENT_WITHOUT_GAPS.md).
+
+
 **Estado: requisito de planejamento registrado a pedido do criador. Não implementado.** Não iniciar código, migração, desbloqueio ou mudança de currículo a partir deste documento. Quando Gui pedir para construir o nivelamento, ler este documento antes de propor a solução; apresentar opções, custos pedagógicos, experiência do aluno e critérios de validação antes de implementar. Não confundir com revisão geral ou diagnóstico adaptativo dentro de uma fase já existente.
 
 ## Problema a resolver
@@ -25,4 +28,3 @@ Consultar [LEVEL_READINESS.md](LEVEL_READINESS.md), [REVIEW_ENGINE.md](REVIEW_EN
 08/12/2026 — Criador autorizou a base: catálogo por mundo, consulta de conhecimentos e aprendizagem seletiva. Não enviar todo conteúdo pulado para revisão; erro em conteúdo já aprendido usa reforço normal, lacuna inédita recebe ensino antes de agendar; reconhecimento real habilita revisão independente. Primeira base implementada na Ilha, sem abrir mundos, sem novo gate, sem evidência fictícia. Teste de nivelamento, acesso alternativo e detecção automática de pré-requisito em mundos posteriores continuam pendentes. [Implementação](WORLD_KNOWLEDGE_AND_LEXO.md).
 
 
-09/12/2026 — Regra aprovada pelo criador, vinculante para novas aulas e mundos: ler [LESSON_AUTHORING_CONTRACT.md](LESSON_AUTHORING_CONTRACT.md). Núcleo lexical/gramatical essencial integrado ao percurso obrigatório na fase adequada, reforço de conteúdo ensinado e extras genuínos separados. Ordem: aula → vida real → criação elegível → celebração compacta → desafio → revisão 24h quando devida; nunca avaliar antes de ensinar. Auditoria granular das 203 unidades base da Ilha e integração dos essenciais é pendência prioritária antes de liberar/expandir mundos; Vila permanece desativada. Coleção ??? por conhecimento não descoberto, ponto verde até consulta, não confundir descoberta/domínio; futuros mundos pulados por nivelamento terão recuperação voluntária, não ativada. Configurações → Nivelamento apenas entrada em preparação. UI mapa desktop sem faixa colorida, divisor fino e ? dentro do mapa. Regras aprovadas; implementação visual em entrega separada. Sem alteração de currículo, IDs, gates, banco, versão 0.2.0 ou IA pública.
