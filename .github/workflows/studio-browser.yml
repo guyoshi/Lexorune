@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/studio-browser.yml'
       - 'src/Studio.tsx'
+      - 'src/GreetingRevision*.tsx'
+      - 'src/StudioGreetingRevision.tsx'
+      - 'src/lib/study/revision-player.ts'
+      - 'src/lib/worlds/island/greet-next.ts'
       - 'src/StudioSpaces.tsx'
       - 'src/Room*.tsx'
       - 'src/room-experience.css'
@@ -57,7 +61,7 @@ jobs:
       - name: Test real Studio components with synthetic network fixtures
         run: |
           VITE_SUPABASE_URL=https://studio-fixture.supabase.co VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_studio_fixture npm run dev -- --host 127.0.0.1 > /tmp/lexorune-studio.log 2>&1 &
-          node --input-type=module <<'JS'
+          node --experimental-strip-types --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium,devices} from 'playwright';
           const origin='http://127.0.0.1:5173';
@@ -116,9 +120,62 @@ jobs:
               await revised.getByRole('button',{name:'Continuar de onde parei'}).click();
               await revised.locator('[data-kind="discover"]').waitFor();
               assert.equal(await revised.locator('progress').getAttribute('value'),'2');
+              const targetLocale=name==='mobile'?'es-MX':'en-GB';
+              const {greetingActivities}=await import('./src/lib/worlds/island/greet-next.ts');
+              const {target}=await import('./src/lib/early-island.ts');
+              const {comprehensionCue}=await import('./src/lib/learning-cues.ts');
+              const runBank=async(mode,from=0)=>{
+                const bank=greetingActivities(targetLocale,mode);
+                for(let i=from;i<bank.length;i++){
+                  const a=bank[i];
+                  await revised.locator('progress[value="'+i+'"]').waitFor();
+                  await revised.locator('[data-kind="'+a.kind+'"]').waitFor();
+                  if(a.kind==='discover'){await revised.getByRole('button',{name:'Continuar',exact:true}).click();continue;}
+                  if(a.kind==='repeat'){await revised.getByRole('button',{name:'Pular fala por agora'}).click();continue;}
+                  if(a.kind==='listen'){
+                    await revised.getByRole('button',{name:'Não posso ouvir agora'}).click();
+                    await revised.locator('.choices').getByRole('button',{name:comprehensionCue(a.chunk,targetLocale,'pt-BR'),exact:true}).click();
+                  }else if(a.kind==='choose'){
+                    await revised.locator('.choices').getByRole('button',{name:target(a.chunk,targetLocale),exact:true}).click();
+                  }else{
+                    if(mode!=='practice')assert.equal(await revised.locator('.phrase').count(),0);
+                    await revised.getByLabel('Sua resposta',{exact:true}).fill(target(a.chunk,targetLocale));
+                  }
+                  await revised.getByRole('button',{name:mode==='practice'?'Verificar':'Continuar',exact:true}).click();
+                  if(mode==='practice'){
+                    await revised.getByRole('status').filter({hasText:'Correto!'}).waitFor();
+                    await revised.getByRole('button',{name:'Continuar',exact:true}).click();
+                  }
+                }
+                await revised.getByRole('button',{name:'Continuar',exact:true}).click();
+              };
+              await runBank('practice',2);
+              await revised.getByRole('heading',{name:'Na vida real',exact:true}).waitFor();
+              await revised.getByRole('button',{name:'Já tentei'}).click();
+              await revised.getByRole('heading',{name:'Crie frases',exact:true}).waitFor();
+              for(const id of ['morning','greet-day']){
+                const chunk=greetingActivities(targetLocale,'practice').find(a=>a.chunk.id===id).chunk;
+                await revised.getByLabel('Sua resposta',{exact:true}).fill(target(chunk,targetLocale));
+                await revised.getByRole('button',{name:'Verificar',exact:true}).click();
+                await revised.getByRole('status').filter({hasText:'Correto!'}).waitFor();
+                await revised.getByRole('button',{name:'Continuar',exact:true}).click();
+              }
+              await revised.getByRole('heading',{name:'Aula concluída!'}).waitFor();
+              await revised.getByRole('button',{name:'Fazer desafio',exact:true}).click();
+              await runBank('transfer');
+              await revised.getByRole('heading',{name:'Parabéns!'}).waitFor();
+              await revised.getByRole('button',{name:'Continuar',exact:true}).click();
+              assert.equal(await revised.getByRole('button',{name:'Revisão de 24h',exact:true}).count(),0);
+              await revised.getByRole('button',{name:'Simular 24h (apenas teste)'}).click();
+              await revised.getByRole('button',{name:'Revisão de 24h',exact:true}).click();
+              await runBank('retention');
+              await revised.getByRole('heading',{name:'Parabéns!'}).waitFor();
+              await revised.getByRole('button',{name:'Continuar',exact:true}).click();
+              assert.equal(await revised.locator('.phase-checklist .is-done').count(),5);
+              await p.screenshot({path:'studio-'+name+'-greeting-complete.png',fullPage:true});
               await fit();
               await revised.getByRole('button',{name:'Voltar',exact:true}).click();
-              console.log(name,'revision preview starts, teaches and resumes without learner writes');
+              console.log(name,'complete revised greeting journey: discovery, resume, oral, creation, transfer and simulated delayed review; no learner writes');
               await p.getByRole('button',{name:'Espaços opcionais',exact:true}).click();
               for(const title of ['Biblioteca','Cinema','Salão de jogos']){
                 await p.locator('.studio-card').filter({has:p.getByRole('heading',{name:title,exact:true})}).getByRole('button',{name:'Entrar (prévia)'}).click();
