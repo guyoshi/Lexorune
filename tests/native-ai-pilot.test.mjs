@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {parsePilotInput,pilotMessages,pilotReservation,parsePilotReply,pilotMaxCompletion} from "../supabase/functions/native-ai-pilot/protocol.ts";
+import {parsePilotInput,pilotMessages,pilotReservation,parsePilotReply,pilotMaxCompletion,worldPackMessages,parseWorldPackReply} from "../supabase/functions/native-ai-pilot/protocol.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("synthetic native AI requests are constrained, independent of real learner history",()=>{
  const a=parsePilotInput({purpose:"real_life",variant:"es-ES",ui:"pt-BR",message:"¡Buenas!",model:"other"});assert.ok(a);assert.deepEqual(Object.keys(a),["purpose","variant","ui","message"]);
@@ -23,3 +23,5 @@ test("disabled-by-default pilot, real admin authentication, reservation before o
 });
 
 test("bounded previous chat turn and invalid history rejected",()=>{const base={purpose:"question",variant:"en-GB",ui:"en-GB",message:"Why?"};assert.equal(parsePilotInput({...base,history:"private"}),null);assert.equal(parsePilotInput({...base,history:{learner:"x".repeat(241),lexo:"hi"}}),null);const x=parsePilotInput({...base,history:{learner:"Hi",lexo:"Hello"}});assert.equal(pilotMessages(x).length,4);assert.ok(pilotReservation(pilotMessages(x))<=3500);});
+
+test("automatic pack chooses only approved slots and free chat stays open",()=>{const options=[{id:"island.greet",phrases:["Hello","Hi"]},{id:"island.name",phrases:["My name is…"]}];assert.deepEqual({...parseWorldPackReply('{"choices":[[1,1],[0,0]]}',options)},{"island.greet":{context:"travel",phrase:"Hi"},"island.name":{context:"community",phrase:"My name is…"}});assert.equal(parseWorldPackReply('{"choices":[[1,2],[0,0]]}',options),null);assert.equal(parseWorldPackReply('{"choices":[[1,1]]}',options),null);assert.ok(pilotReservation(worldPackMessages(options,{variant:"en-GB",ui:"pt-BR",goal:"travel",level:"beginner"}))<3500);assert.match(pilotMessages(parsePilotInput({purpose:"chat",variant:"en-GB",ui:"pt-BR",message:"Hi"}))[0].content,/do not conclude/);});
