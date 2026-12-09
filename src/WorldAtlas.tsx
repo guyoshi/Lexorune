@@ -13,7 +13,7 @@ export const glyphs:Record<string,string>={
  future:"portal",ocean:"boat",kingdom:"castle",crossroads:"crossroads",ruins:"ruins",
  harbour:"harbour",workshop:"gear",debate:"debate",observatory:"telescope"
 };
-export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selected:string;onSelect:(id:string)=>void;currentWorld?:string;info?:ReactNode}){
+export function WorldAtlas({selected,onSelect,currentWorld="island",info,entering=false}:{selected:string;onSelect:(id:string)=>void;currentWorld?:string;info?:ReactNode;entering?:boolean}){
  const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null),lastScale=useRef<number|null>(null);
  const [overview,setOverview]=useState(false),[size,setSize]=useState({width:0,height:0}),[pinch,setPinch]=useState(1);
  useMapPinch(viewport,pinch,setPinch);
@@ -30,7 +30,7 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selec
  },[selected,scale,size.width,size.height,overview]);
  const toggle=()=>{setPinch(1);if(overview){onSelect(currentWorld);setOverview(false);}else setOverview(true);};
  return <section className="lexoland-atlas" aria-label="Lexoland">
-  <div className="atlas-frame">
+  <div className={"atlas-frame"+(entering?" atlas-entering":"")}>
   <div className={"world-atlas"+(overview?" overview":"")} ref={viewport} tabIndex={0} role="region" aria-label={locale==="en-GB"?"Scrollable map of Lexoland":"Mapa navegável de Lexoland"}>
    <div className="atlas-stage" style={{width:lexolandSize.width*scale,height:lexolandSize.height*scale,"--ns":nodeScale} as CSSProperties}>
     <img className="atlas-image" src="/lexoland-map.webp" width={lexolandSize.width} height={lexolandSize.height} alt="" draggable={false}/>
