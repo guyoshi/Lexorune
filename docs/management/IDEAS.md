@@ -49,4 +49,19 @@ Não esgota ideias históricas; conferir status e fonte antes de implementar.
 
 | I-032 | 09/12/2026 | Base de criação de jogos inspirada na Nintendo e nos oito pilares pedagógicos; pedido Gui para documentar seções 1 e 2 | implementada (contrato) | G04-2 / [base de design](../game/MINIGAME_DESIGN_FOUNDATION.md); aprovação individual e testes de jogos futuros |
 
+| I-033 | 09/12/2026 | Mercado das Palavras, inspirado na dinâmica de Overcooked; pedidos auditivos e ação contextual | aprovada (conceito) | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
+| I-034 | 09/12/2026 | Ecos da Floresta, sequência auditiva estilo Genius | discussão | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
+| I-035 | 09/12/2026 | Portas Encantadas, teste de Einstein simplificado com pistas orais | aprovada (conceito) | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
+| I-036 | 09/12/2026 | Correio dos Viajantes, instruções e entregas em cenário interno | discussão | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
+| I-037 | 09/12/2026 | Ponte das Respostas, fala estruturada sem LLM obrigatório; respostas abertas futuras | discussão | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
+| I-038 | 09/12/2026 | Runas da Memória, pares e recuperação posterior | aprovada (conceito) | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
+| I-039 | 09/12/2026 | Orquestra dos Ecos, ritmo natural da fala e reprodução | discussão | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
+| I-040 | 09/12/2026 | Detetive de Lexoland, ouvir depoimentos e escolher culpado | aprovada (conceito) | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
+| I-041 | 09/12/2026 | Corrente da Memória (ideia Gui), expansão acumulativa de expressões em ordem natural, substitui pescaria | aprovada (conceito) | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
+| I-042 | 09/12/2026 | Palavras cruzadas com pistas faladas e adaptação ortográfica | aprovada (conceito) | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
+| I-043 | 09/12/2026 | Desafios, mensagens e áudios assíncronos de aventureiros; pontos autor e resolvedor, moderação | discussão | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
+| I-044 | 09/12/2026 | Pontuação acumulativa que só cresce no Salão de Jogos, sem perda por erro | aprovada (princípio) | [economia](../game/REWARDS_ECONOMY.md); regras e implementação pendentes |
+| I-045 | 09/12/2026 | Jogos somente no Salão; regras de ouro confirmadas; sem centelhas lúdicas espalhadas no mapa | implementada (contrato) | [base](../game/MINIGAME_DESIGN_FOUNDATION.md); preservar segredos pedagógicos existentes |
+| I-046 | 09/12/2026 | Livro A Arte de Aprender Idiomas, guia do Lexo sobre hábito, oralidade, memória, medo de errar e autonomia; leitura opcional, futura narração | aprovada (conceito) | [biblioteca](../game/LIBRARY_EDITORIAL_DESIGN.md); livro ainda não autorado; evitar estatística universal 90% |
+
 Entradas agrupam catálogos históricos; se uma mecânica for discutida individualmente, atribuir ID próprio e vincular ao grupo. Não presumir que todas são ideias do criador nem que foram aprovadas.
