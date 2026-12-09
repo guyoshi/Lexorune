@@ -102,6 +102,23 @@ jobs:
               await p.getByRole('button',{name:'Aulas',exact:true}).click();
               await p.getByLabel('Modo',{exact:true}).selectOption('retention');
               await fit();
+              const revised=p.locator('.studio-card').filter({has:p.getByRole('heading',{name:'Nova aula de Cumprimentos',exact:true})});
+              await revised.getByLabel('Variante da nova aula').selectOption(name==='mobile'?'es-MX':'en-GB');
+              await revised.getByRole('button',{name:'Experimentar nova aula'}).click();
+              await revised.getByRole('button',{name:'Iniciar missão'}).click();
+              await revised.locator('[data-kind="discover"]').waitFor();
+              await revised.getByRole('button',{name:'Continuar',exact:true}).click();
+              await revised.locator('[data-kind="repeat"]').waitFor();
+              await revised.getByRole('button',{name:'Pular fala por agora'}).click();
+              await revised.locator('[data-kind="discover"]').waitFor();
+              await revised.getByRole('button',{name:'Voltar',exact:true}).click();
+              await revised.getByRole('button',{name:'Experimentar nova aula'}).click();
+              await revised.getByRole('button',{name:'Continuar de onde parei'}).click();
+              await revised.locator('[data-kind="discover"]').waitFor();
+              assert.equal(await revised.locator('progress').getAttribute('value'),'2');
+              await fit();
+              await revised.getByRole('button',{name:'Voltar',exact:true}).click();
+              console.log(name,'revision preview starts, teaches and resumes without learner writes');
               await p.getByRole('button',{name:'Espaços opcionais',exact:true}).click();
               for(const title of ['Biblioteca','Cinema','Salão de jogos']){
                 await p.locator('.studio-card').filter({has:p.getByRole('heading',{name:title,exact:true})}).getByRole('button',{name:'Entrar (prévia)'}).click();

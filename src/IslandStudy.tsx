@@ -1,3 +1,4 @@
+import {GreetingRevisionGate} from "./GreetingRevisionGate";
 import {PhaseChecklist,StageCelebration} from "./StageFlow";
 import {nextGuidedStep,phaseStepKey,readPhaseSteps,savePhaseSteps,emptyPhaseSteps} from "./lib/phase-steps";
 import type {GuidedStep,PhaseSteps} from "./lib/phase-steps";
@@ -53,7 +54,7 @@ import type {TeachingSlot} from "./lib/locale-route";
 type Run={id:string;phase_id:string;mode:StudyMode;cursor:number;total:number;correct:number;completed_at:string|null;passed:boolean|null;target_locale:string;route_version:string;activity_policy:"fixed-v1"|"adaptive-v1";activity_order:number[]|null};
 type Approval={transfer_at:string;retained_at:string|null};
 const fields="id,phase_id,mode,cursor,total,correct,completed_at,passed,target_locale,route_version,activity_policy,activity_order";
-export function IslandStudy({adventure,phaseId,preferredAi,knownLanguages=[],onExit,onAdvance,onFinish,minutes=adventure.daily_minutes}:{adventure:Adventure;phaseId:string;preferredAi:Profile["preferred_ai"];knownLanguages?:readonly string[];onExit:()=>void;onAdvance?:()=>void;onFinish?:(approvedNow:boolean)=>void;minutes?:LessonMinutes}){
+function LegacyIslandStudy({adventure,phaseId,preferredAi,knownLanguages=[],onExit,onAdvance,onFinish,minutes=adventure.daily_minutes}:{adventure:Adventure;phaseId:string;preferredAi:Profile["preferred_ai"];knownLanguages?:readonly string[];onExit:()=>void;onAdvance?:()=>void;onFinish?:(approvedNow:boolean)=>void;minutes?:LessonMinutes}){
  const learner=useLearnerName();
  const {locale,t}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale,exit=useConfirmExit(onExit);
  const village=phaseId.startsWith("village."),world=village?"village":"island";
@@ -152,4 +153,9 @@ export function IslandStudy({adventure,phaseId,preferredAi,knownLanguages=[],onE
  {study&&a.kind==="repeat"&&!feedback&&<PronunciationPractice key={run.id+":"+run.cursor} phrase={phrase} variant={variant} itemId={a.chunk.id} disabled={busy} onBefore={()=>{speech.current.stop();setAudio("idle");}}/>}
  {feedback?<><div role="status" aria-live="polite" className={"adaptive-feedback "+feedbackState(feedback.receipt)}><strong>{feedbackState(feedback.receipt)==="note"?"! "+l("Correto, mas atenção!","Correct, with a note!"):feedback.receipt.result==="correct"?"✓ "+addressLearner(l("Correto!","Correct!"),learner,nameOnExercise(run.cursor-1,"feedback")):"✗ "+addressLearner(l("Vamos ajustar!","Let's adjust!"),learner,nameOnExercise(run.cursor-1,"feedback"))}</strong>{feedback.activity.kind==="recall"&&feedback.entered!=="__unknown__"&&<p>{l("Sua resposta:","Your answer:")} <span lang={variant}>{feedback.entered}</span></p>}<p>{l("Uma resposta válida:","One valid answer:")} <strong lang={variant}>{feedback.receipt.corrected_form??phrase}</strong></p>{feedbackState(feedback.receipt)==="note"?<p>{l("O significado está correto. Revise a grafia e os acentos.","The meaning is correct. Review spelling and accents.")}</p>:feedback.receipt.result==="incorrect"?<p>{support(feedback.activity.chunk.meaning,locale)}</p>:null}{feedback.receipt.grammar_error&&<p><strong>{grammarLabel(feedback.receipt.grammar_error,locale)}</strong> · {grammarHint(feedback.receipt.grammar_error,locale)}</p>}</div><button className="lesson-primary" onClick={resetInput}>{t("Continuar")}</button></>:ungraded?<><button className="lesson-primary" disabled={busy} onClick={()=>submit("continue")}>{a.kind==="repeat"?t("Já pratiquei"):t("Continuar")}</button>{a.kind==="repeat"&&<button className="text-button" disabled={busy} onClick={()=>submit("skip")}>{t("Pular fala por agora")}</button>}</>:<><button className="lesson-primary" disabled={busy||!answer.trim()||a.kind==="listen"&&audio!=="played"&&audio!=="fallback"} onClick={()=>submit(answer)}>{study?t("Verificar"):t("Continuar")}</button>{diagnostic&&<button className="secondary" disabled={busy} onClick={()=>submit("__unknown__")}>{l("Ainda não sei","I don't know yet")}</button>}</>}
  {error&&<><p role="alert" className="notice">{error}</p><button className="secondary" disabled={busy} onClick={menu}>{t("Recarregar progresso")}</button></>}{exit.dialog}</div>;
+}
+
+export function IslandStudy(props:Parameters<typeof LegacyIslandStudy>[0]){
+ const fallback=<LegacyIslandStudy {...props}/>;
+ return props.phaseId==="island.greet"?<GreetingRevisionGate adventure={props.adventure} minutes={props.minutes??props.adventure.daily_minutes} onExit={props.onExit} onFinish={props.onFinish} fallback={fallback}/>:fallback;
 }

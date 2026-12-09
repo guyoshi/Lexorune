@@ -26,7 +26,7 @@ test("Studio preview has no server persistence or public course activation",()=>
  assert.match(src,/playSfx\("discovery"\)/);
  assert.match(src,/Simular aprovação da fase/);
  const studio=readFileSync(new URL("../src/Studio.tsx",import.meta.url),"utf8");
- assert.match(studio,/section==="lessons"&&<><EarlyIslandLab embedded\/><VillagePreview\/>/);
+ assert.match(studio,/section==="lessons"&&<><StudioGreetingRevision\/><EarlyIslandLab embedded\/><VillagePreview\/>/);
 });
 
 test("Discovery content is locale-specific and sourced; books remain empty",async()=>{

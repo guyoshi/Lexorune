@@ -24,7 +24,7 @@ import type {LessonMinutes,LessonReviewKey} from "./lib/review";
 import {stableChoices} from "./lib/adaptive-study";
 import {createCourseAudioPlayer} from "./lib/course-audio";
 import {RuneCompanion} from "./RuneCompanion";
-import {loadLessonHistory,reviewCatalogue as catalogue,reviewVersion as version} from "./lib/lesson-history";
+import {loadLessonHistory,reviewCatalogueFor,reviewVersion as version} from "./lib/lesson-history";
 import {createOralCapture,oralAvailable,spokenMatch} from "./lib/oral-review";
 export function LessonReview({adventure,minutes,onDone,onExit,only,quick=false,automatic=false}:{adventure:Adventure;minutes:LessonMinutes;onDone:()=>void;onExit:()=>void;only?:string;quick?:boolean;automatic?:boolean}){
  const learner=useLearnerName();
@@ -32,7 +32,7 @@ export function LessonReview({adventure,minutes,onDone,onExit,only,quick=false,a
  const reviewSync=useRef<ReviewSyncSession|null>(null);
  function saveDraft(draft:import("./lib/daily-journey").DailyReviewDraft){saveReviewDraft(adventure,draft);persistReviewSync(adventure,reviewSync.current,draft);}
  const reviewSoundKey=useRef(crypto.randomUUID()),gradedCount=useRef(0),draftQuick=useRef(quick),returning=useRef(false),consecutiveErrors=useRef(0),todayKeys=useRef<Set<string>>(new Set()),persist=useRef<{queue:LessonReviewKey[];index:number;loaded:boolean}>({queue:[],index:0,loaded:false});
- const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale,catalogue=reviewCatalogueFor(variant);
  const [known,setKnown]=useState<string[]>([]),[queue,setQueue]=useState<LessonReviewKey[]|null>(null),[index,setIndex]=useState(0),[answer,setAnswer]=useState(""),[result,setResult]=useState<"correct"|"incorrect"|null>(null),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle"),[error,setError]=useState(false),[retry,setRetry]=useState(0),[busy,setBusy]=useState(false),[spellingNote,setSpellingNote]=useState(false);
  const player=useRef(createCourseAudioPlayer()),deadline=useRef(0),lock=useRef(false),attempt=useRef<{id:string;result:"correct"|"incorrect";elapsed_ms:number|null;error_kind:"spelling"|null}|null>(null);
  const oral=useRef(createOralCapture()),started=useRef(0),interrupted=useRef(false),clock=useRef(createActiveClock()),eligible=useRef(false),[mic,setMic]=useState<"idle"|"recording"|"uncertain"|"unavailable"|"matched">("idle");

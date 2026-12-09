@@ -17,7 +17,7 @@ import {phaseStepKey,readPhaseSteps,savePhaseSteps} from "./lib/phase-steps";
 import type {GuidedStep} from "./lib/phase-steps";
 
 const steps:GuidedStep[]=["lesson","oral","create","challenge","retention"];
-export function GreetingRevisionFlow({transport,variant,onExit,adventureId,previewClock,onSimulateDay,onPass}:{transport:RevisionTransport;variant:TargetLocale;onExit:()=>void;adventureId?:string;previewClock?:()=>number;onSimulateDay?:()=>void;onPass?:()=>void}){
+export function GreetingRevisionFlow({transport,variant,onExit,adventureId,previewClock,onSimulateDay,onPass,onActive}:{transport:RevisionTransport;variant:TargetLocale;onExit:()=>void;adventureId?:string;previewClock?:()=>number;onSimulateDay?:()=>void;onPass?:()=>void;onActive?:(active:boolean)=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [status,setStatus]=useState<RevisionStatus|null>(null),[run,setRun]=useState<RevisionRun|null>(null),[done,setDone]=useState<RevisionNavigation>(emptyNavigation),[busy,setBusy]=useState(true),[error,setError]=useState(false),[reload,setReload]=useState(0),[celebrate,setCelebrate]=useState(false),[known,setKnown]=useState<CoreChunk[]>([]),[finishedRun,setFinishedRun]=useState<RevisionRun|null>(null);
  const [answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle"),[feedback,setFeedback]=useState<{activity:EarlyActivity;receipt:RevisionReceipt}|null>(null);
@@ -28,6 +28,7 @@ export function GreetingRevisionFlow({transport,variant,onExit,adventureId,previ
  useEffect(()=>{if(navigationKey)setDone(readPhaseSteps(navigationKey));},[navigationKey]);
  useEffect(()=>{let alive=true;const p=status?.runs.find(r=>r.id===practiceId);if(!p){setKnown([]);return;}void transport.get(p).then(d=>{if(alive)setKnown(revisionKnown(d));}).catch(()=>{});return()=>{alive=false;};},[transport,practiceId]);
  const next=status?revisionNext(status,done,previewClock?.()??Date.now()):"lesson";
+ useEffect(()=>{onActive?.(!!run&&!run.completed_at&&!busy&&!feedback||!!status&&!run&&!busy&&["oral","create"].includes(next));return()=>onActive?.(false);},[run?.id,run?.completed_at,busy,feedback,status,next,onActive]);
  const apps=revisionApplications(variant);
  const finished:GuidedStep[]=[...(practiceId?["lesson" as const]:[]),...(done.oral?["oral" as const]:[]),...(done.create?["create" as const]:[]),...(status?.revision_evidence?["challenge" as const]:[]),...(status?.revision_evidence?.retained_at?["retention" as const]:[])];
  const checklist=(current:GuidedStep)=><PhaseChecklist steps={steps} current={current} finished={finished}/>;
