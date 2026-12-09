@@ -324,3 +324,6 @@ A paisagem da Vila das Conexões agora é `public/worlds/vila-das-conexoes.svg` 
 
 
 09/12/2026 — Mapas Floresta e Cidade versionados e carregados diretamente no Studio > Aulas. Prévia 9+9 por variante, proporções reais, foco em dois eixos, última fase editorial por mundo/locale no dispositivo, aproximação/fade na troca de mundo e passagem Floresta 4↔5, reduced motion. Sem aulas, progresso ou desbloqueio real; portal narrativo ainda proposta. Testes anteriores aprovados, novo CI a conferir. Versão 0.2.0 mantida. Ver docs/game/FOREST_CITY_MAP_PREVIEW.md.
+
+
+09/12/2026 — Mapa autoral do Mundo 5, Deserto dos Exploradores, criado em `public/worlds/desert-map.webp` (1672×941, 562752 bytes) na mesma pasta dos demais mundos. Cenário ocre/terracota/violeta com estação, hospedaria no oásis, posto de assistência, sinais, torre de recados, pedras sonoras e portal solar para as oito fases A1 EN/ES. Referências aproximadas de posições e reservas opcionais em docs/game/DESERT_MAP_ART.md; sem configuração, rota, aulas, interações ou desbloqueio. Arte final conferida, teste de integridade do asset adicionado; CI e uso no navegador do jogo a verificar. Versão 0.2.0 mantida.

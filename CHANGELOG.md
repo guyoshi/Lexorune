@@ -1,4 +1,7 @@
 # Changelog
+## 09/12/2026 — mapa do Deserto dos Exploradores
+09/12/2026 — Mapa autoral do Mundo 5, Deserto dos Exploradores, criado em `public/worlds/desert-map.webp` (1672×941, 562752 bytes) na mesma pasta dos demais mundos. Cenário ocre/terracota/violeta com estação, hospedaria no oásis, posto de assistência, sinais, torre de recados, pedras sonoras e portal solar para as oito fases A1 EN/ES. Referências aproximadas de posições e reservas opcionais em docs/game/DESERT_MAP_ART.md; sem configuração, rota, aulas, interações ou desbloqueio. Arte final conferida, teste de integridade do asset adicionado; CI e uso no navegador do jogo a verificar. Versão 0.2.0 mantida.
+
 ## 09/12/2026 — imagens dos mapas 3 e 4
 09/12/2026 — Assets dos mundos 3/4 integrados na pasta `public/worlds`, ao lado do mapa da Ilha e da Vila: `forest-map.webp` (nova arte de floresta densa, mágica, copas largas, céu fechado e folha do postal no mesmo local) e `city-map.webp` (arte aprovada). Posições, rotas, fases, extras e configuração em código permanecem intactos. Floresta 1672×941, Cidade 1671×941; os marcadores percentuais continuam nas mesmas posições. Prévia Studio agora encontra as imagens pelos caminhos existentes; teste de presença e formato acrescentado. Portal segue proposta, sem mecânica aprovada, mundos 3/4 não liberados. CI e teste visual de dispositivos a verificar; versão 0.2.0 mantida.
 
