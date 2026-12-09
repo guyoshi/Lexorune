@@ -27,3 +27,13 @@ test("Studio preview has no server persistence or public course activation",()=>
  const studio=readFileSync(new URL("../src/Studio.tsx",import.meta.url),"utf8");
  assert.match(studio,/section==="lessons"&&<><EarlyIslandLab embedded\/><VillagePreview\/>/);
 });
+
+test("Discovery content is locale-specific and sourced; books remain empty",async()=>{
+ const {villageExpressions,villagePostcard}=await import("../src/lib/village-discoveries.ts");
+ for(const locale of variants){
+  for(const id of ["village.extra.01","village.extra.02"]){const list=villageExpressions(id,locale);assert.equal(list.length,3);for(const x of list){assert.ok(x.text&&x.meaning[0]&&x.meaning[1]&&x.note[0]);}}
+  for(const id of ["village.postcard.01","village.postcard.02"]){const p=villagePostcard(id,locale);assert.equal(p.words.length,3);assert.match(p.source,/^https:\/\//);assert.ok(p.fact[0]&&p.fact[1]);}
+ }
+ assert.notEqual(villageExpressions("village.extra.01","en-GB")[2].text,villageExpressions("village.extra.01","en-US")[2].text);
+ assert.notEqual(villageExpressions("village.extra.01","es-ES")[2].text,villageExpressions("village.extra.01","es-MX")[2].text);
+});
