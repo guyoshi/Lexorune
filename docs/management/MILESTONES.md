@@ -12,7 +12,7 @@ Versão de referência: 0.2.0 (package.json). Os critérios abaixo são decompos
 | 1.0.0 — primeira versão comercial estável | G10-1 critérios RC comprovados e regressão final; G10-2 escopo comercial explícito, autorizações de operação/publicação e requisitos aplicáveis satisfeitos; G10-3 publicação/monitoramento, suporte e comunicação verdadeiros, sem prometer níveis não comprovados | pendente |
 
 ## Próxima entrega / 0.3
-- G03-1: governança, contratos e auditoria de links concluídas; fontes PNG da Ilha e derivados públicos dos cinco mundos reorganizados; equivalência binária conferida, CI/deploy real, conteúdo e simulação ainda pendentes. Limpeza semântica contínua.
+- G03-1: governança, contratos e auditoria de links concluídas; fontes PNG da Ilha e derivados públicos dos cinco mundos reorganizados; equivalência binária conferida; vistas curriculares geradas e núcleo de estudo compartilhado; modularização de bancos, CI/deploy real e simulação pendentes. Limpeza semântica contínua.
 - G03-2: [contrato](../pedagogy/LESSON_AUTHORING_CONTRACT.md) registra pendência prioritária de 203 unidades base; não expandir/liberar antes da auditoria e integração.
 - G03-3: [validação Ilha](../pedagogy/ISLAND_VALIDATION_2026-12-08.md) tem evidências automáticas e SQL; E2E autenticado físico, áudio e multiaparelho real não comprovados.
 - G03-4: [Vila](../game/VILLAGE_CURRICULUM_PROGRESS.md) estágio/preview, desativada; oral/recombinação/revisão e liberação pendentes.
@@ -22,7 +22,7 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 | Gate | Status | Evidência | Restante |
 |---|---|---|---|
-| G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Documentação e arte reorganizadas; CI/deploy de URLs, equivalência curricular, modularização e simulação |
+| G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Documentação e arte reorganizadas; vistas curriculares e núcleo compartilhado; CI/deploy de URLs, modularização de bancos e simulação |
 | G03-2 | pendente | — | Comprovar critérios do gate acima |
 | G03-3 | pendente | — | Comprovar critérios do gate acima |
 | G03-4 | pendente | — | Comprovar critérios do gate acima |

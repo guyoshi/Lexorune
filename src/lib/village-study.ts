@@ -1,6 +1,6 @@
 // World 2 authored core. All examples and assessment cues are original.
 // Each row has an independent PT/EN support prompt, plus separate transfer and retention settings.
-import type {CoreChunk,EarlyPhase,EarlyActivity,TargetLocale,SupportLocale,StudyMode} from "./early-island.ts";
+import type {CoreChunk,EarlyPhase,EarlyActivity,TargetLocale,SupportLocale,StudyMode} from "./study/core.ts";
 type Pair=readonly [string,string];
 type Row=readonly [id:string,en:string,es:string,pt:string,meaningEn:string,taskPt:string,taskEn:string,transferPt:string,transferEn:string,retentionPt:string,retentionEn:string];
 type Bank={id:string;title:Pair;objective:Pair;rows:readonly Row[]};

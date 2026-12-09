@@ -1,12 +1,14 @@
 import {scenarioPlace} from "./scenario-templates.ts";
+import type {TargetLocale,SupportLocale,Bilingual,CoreChunk,EarlyPhase,ActivityKind,EarlyActivity,StudyMode} from "./study/core.ts";
+import {support} from "./study/core.ts";
+export type {TargetLocale,SupportLocale,CoreChunk,EarlyPhase,ActivityKind,EarlyActivity,StudyMode} from "./study/core.ts";
+export {support,gradeActivity} from "./study/core.ts";
 // Original authored core: shared within each language, regional display overrides below.
-export type TargetLocale="en-GB"|"en-US"|"es-ES"|"es-MX";
-export type SupportLocale="pt-BR"|"en-GB";
-type Bilingual={pt:string;en:string};
+
 // Convenção: `meaning` é sempre a tradução direta na língua da interface (ex.: "Bom dia" / "Good morning"), nunca uma descrição;
 // a explicação de uso fica em `note` (aparece só no botão "?"/"!").
-export type CoreChunk={id:string;en:string;es:string;note?:string;meaning:Bilingual;context:Bilingual;aliasesEn:readonly string[];aliasesEs:readonly string[]};
-export type EarlyPhase={id:string;title:Bilingual;objective:Bilingual;chunks:readonly CoreChunk[]};
+
+
 const b=(pt:string,en:string):Bilingual=>({pt,en});
 const c=(id:string,en:string,es:string,pt:string,gloss:string,situationPt:string,situationEn:string,aliasesEn:string[]=[],aliasesEs:string[]=[]):CoreChunk=>({id,en,es,note:gloss,meaning:b(pt,en.replace(/[.!?]+$/,"")),context:b(situationPt,situationEn),aliasesEn:[en,...aliasesEn],aliasesEs:[es,...aliasesEs]});
 export const earlyPhases:readonly EarlyPhase[]=[
@@ -62,23 +64,16 @@ export const earlyPhases:readonly EarlyPhase[]=[
  {id:"island.book",title:b("Leitura da Ilha","Island reading"),objective:b("Compreender bilhetes curtos sem tradução.","Understand short notes without translation."),chunks:[]},
  {id:"island.boss",title:b("Guardião do Porto","Harbour Guardian"),objective:b("Aplicar o que aprendeu em situações novas.","Apply what you learnt in new situations."),chunks:[]}
 ];
-export type ActivityKind="discover"|"repeat"|"listen"|"choose"|"recall";
-export type EarlyActivity={id:string;kind:ActivityKind;chunk:CoreChunk;options:readonly CoreChunk[];passage?:{en:string;es:string};question?:{en:string;es:string};skill?:string};
-export const support=(v:Bilingual,locale:SupportLocale)=>locale==="en-GB"?v.en:v.pt;
+
 export const variantOverrides:Partial<Record<TargetLocale,Record<string,string>>>={"en-GB":{"have-water":"Have you got water?","yes-have":"Yes, I have.","no-have":"No, I haven't."},"es-MX":{"ticket":"Es un boleto."}};
 export const target=(chunk:CoreChunk,locale:TargetLocale)=>variantOverrides[locale]?.[chunk.id]??(locale.startsWith("es")?chunk.es:chunk.en);
-function canonical(s:string){return s.normalize("NFC").toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?¡¿,;:]/g,"").replace(/\s+/g," ").trim();}
+
 export function makeActivities(phase:EarlyPhase):EarlyActivity[]{
  if(specialStudy[phase.id])return specialActivities(phase.id,"practice");
  const make=(kind:ActivityKind,chunk:CoreChunk,_i:number):EarlyActivity=>{const offset=kind==="listen"?1:phase.chunks.length-1;return {id:phase.id+"."+kind+"."+chunk.id,kind,chunk,options:kind==="listen"||kind==="choose"?[...phase.chunks.slice(offset),...phase.chunks.slice(0,offset)]:[]};};
  return [...phase.chunks.flatMap((x,i)=>[make("discover",x,i),make("repeat",x,i)]),...phase.chunks.map((x,i)=>make("listen",x,i)),...phase.chunks.map((x,i)=>make("choose",x,i)),...phase.chunks.map((x,i)=>make("recall",x,i))];
 }
-export function gradeActivity(activity:EarlyActivity,locale:TargetLocale,answer:string):"correct"|"incorrect"|"ungraded"{
- if(activity.kind==="discover"||activity.kind==="repeat")return "ungraded";
- if(activity.kind==="listen"||activity.kind==="choose")return activity.options.some(x=>x.id===answer)&&answer===activity.chunk.id?"correct":"incorrect";
- const aliases=locale.startsWith("es")?activity.chunk.aliasesEs:activity.chunk.aliasesEn;
- return aliases.some(x=>canonical(x)===canonical(answer))?"correct":"incorrect";
-}
+
 
 // Separate contextual assessment prompts (no translation or model on the assessment screen).
 const assessment:Record<string,readonly [string,string,string,string]>={
@@ -122,7 +117,7 @@ const assessment:Record<string,readonly [string,string,string,string]>={
  "slowly":["O anúncio foi rápido; peça que falem mais devagar.","The announcement was fast; ask for slower speech.","A pessoa fala depressa demais. Solicite uma velocidade menor.","Someone speaks too fast. Ask for slower speech."],
  "meaning":["Você vê uma expressão desconhecida. Pergunte o significado.","You see an unfamiliar expression. Ask its meaning.","Uma palavra nova apareceu na conversa. Pergunte o que significa.","A new word came up in conversation. Ask what it means."]
 };
-export type StudyMode="practice"|"transfer"|"retention";
+
 export function studyActivities(phase:EarlyPhase,mode:StudyMode):EarlyActivity[]{
  if(specialStudy[phase.id])return specialActivities(phase.id,mode);
  if(mode==="practice")return makeActivities(phase);
