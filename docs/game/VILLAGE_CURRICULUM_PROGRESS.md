@@ -1,0 +1,16 @@
+# Mundo 2 — aulas e progressão: incremento 09/12/2026
+
+Pedido do criador: completar aulas e avaliações e integrar a passagem real Ilha → Vila, sem criar livros. Estado: banco de atividades autorado e motor frontend ligado; preparação SQL do servidor não aplicada. Não anunciar mundo completo/ativado.
+
+## Evidência do incremento
+- src/lib/village-study.ts: 77 modelos de comunicação distribuídos pelos 11 IDs da união dos currículos. Rota EN 9 fases (63 modelos + 26 letras + 21 números); ES 10 fases (71 modelos + 27 letras + 21 números), quatro variantes. Apresentação, repetição, reconhecimento, escolha e escrita em blocos pequenos; letras praticadas por escuta/reconhecimento, não por grafia de aproximações fonéticas. Desafios escritos sem modelo com enunciados diferentes e retenção em outro contexto; os alvos de resposta ainda são os modelos ensinados, não certificam transferência composicional geral. A seleção de letras/números e tarefas não comprova cobertura curricular integral.
+- Studio > Aulas: seletor de Mundo 1/Mundo 2, prática/transferência/retenção com o banco autorado, sem persistir aprovação.
+- IslandStudy generalizado para os dois mundos, preservando Ilha adaptativa e Vila fixa por blocos; usa o mesmo mecanismo de recibos quando o servidor autorizar. Mapa local da Vila (VillageLearnerMap), home e TeachingPack preparados; entrada depende da rota do servidor, 12 fases da Ilha aprovadas inclusive Guardião, variante e pack. Biblioteca permanece vazia, acesso por descoberta depois do perfil aprovado. Arte preliminar; dois postais e duas expressões ainda só na prévia.
+- supabase/pending/village-server-functions.sql: candidato derivado das funções atuais; protege propriedade, variante, versão, mundo e gates. scripts/generate-village-seed.mjs gera dados de currículo e chaves privadas com a Vila desativada. Não executar SQL por cópia sem revisão; nenhuma alteração no banco nesta sessão. Não usar world_approvals de outra variante para liberar. Não alterar chaves/recibos da Ilha.
+- tests/village-study.test.mjs e tests/village-progression.test.mjs: cobertura de rota, banco, aliases, exposição, geração e gate; não equivalem a teste SQL autenticado.
+
+## Antes de ativar
+1. Revisar cobertura do planejamento (incluindo alvos de alta frequência, profissões, nacionalidades, morfologia, fonologia, diálogos e novas combinações). Verificar variantes, distratores, respostas alternativas e rubricas. Incluir leitura contextual e avaliação de escuta/fala/interação independentes, sem alegar precisão acústica nem atribuir nota falsa. As aulas atuais são incremento do núcleo, não todas as modalidades planejadas.
+2. Integrar revisão FSRS, catálogo por variante, evidências e memória de aprendizagem com o banco de Vila; fluxo de oral independente/IA e blocos da Vila ainda não ligados. Não misturar item de variante com outro.
+3. Gerar migração usando CLI, comparar funções com estado real, aplicar em ambiente de teste com RLS e testar autorização, pack, recibos, transição e retenção em quatro variantes, isolamento entre contas/variantes, regressão da Ilha, restauração e revogação. Não habilitar world nem released antes de passar os testes.
+4. Testar navegador autenticado, deploy, arte e desempenho. Segredos persistentes e áudio de modelos aprovados da Vila pendentes. Nenhum livro criado. Versão 0.2.0 mantida.
