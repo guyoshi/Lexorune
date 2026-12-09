@@ -48,3 +48,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 | G10-1 | pendente | — | Comprovar critérios do gate acima |
 | G10-2 | pendente | — | Comprovar critérios do gate acima |
 | G10-3 | pendente | — | Comprovar critérios do gate acima |
+
+09/12/2026 — G03-4/G04-2: [estrutura dos espaços](../game/OPTIONAL_ROOM_EXPERIENCE.md) em código; CI 48347428669 (358 testes + build) e smoke público 48347428748 passaram. Conteúdos, fundos, sons, teste físico, integração Fish e autorização de mundos não concluídos. Não promover versão com base nesta estrutura.
