@@ -88,3 +88,15 @@ test("explicit client contract isolates legacy tables and exposes only owner-che
  assert.ok(buildGreetingFixture().includes("old client saw candidate run"));
  assert.ok(buildGreetingFixture().includes("blocked direct submission mutated run"));
 });
+
+test("receipt API is write-once and scoped recovery never takes an answer",()=>{
+ for(const sql of [buildGreetingFixture(),buildFullStackGreetingFixture()]){
+  assert.ok(sql.includes("receipt already submitted; recover by id"));
+  assert.ok(sql.includes("conflicting answer accepted"));
+  assert.ok(sql.includes("raw answer retained"));
+  assert.ok(sql.includes("foreign receipt leaked"));
+  assert.ok(sql.includes("legacy access mistaken for candidate evidence"));
+  assert.match(sql,/create function public\.lexorune_get_greeting_receipt_v1\([^\n]*p_step_id text\)/);
+  assert.doesNotMatch(sql,/create function public\.lexorune_get_greeting_receipt_v1\([^\n]*p_answer/);
+ }
+});
