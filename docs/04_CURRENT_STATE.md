@@ -372,3 +372,6 @@ A paisagem da Vila das Conexões agora é `public/worlds/vila-das-conexoes.svg` 
 
 
 09/12/2026 — Assets dos mundos 3/4 integrados na pasta `public/worlds`, ao lado do mapa da Ilha e da Vila: `forest-map.webp` (nova arte de floresta densa, mágica, copas largas, céu fechado e folha do postal no mesmo local) e `city-map.webp` (arte aprovada). Posições, rotas, fases, extras e configuração em código permanecem intactos. Floresta 1672×941, Cidade 1671×941; os marcadores percentuais continuam nas mesmas posições. Prévia Studio agora encontra as imagens pelos caminhos existentes; teste de presença e formato acrescentado. Portal segue proposta, sem mecânica aprovada, mundos 3/4 não liberados. CI e teste visual de dispositivos a verificar; versão 0.2.0 mantida.
+
+
+09/12/2026 — Mapas Floresta e Cidade versionados e carregados diretamente no Studio > Aulas. Prévia 9+9 por variante, proporções reais, foco em dois eixos, última fase editorial por mundo/locale no dispositivo, aproximação/fade na troca de mundo e passagem Floresta 4↔5, reduced motion. Sem aulas, progresso ou desbloqueio real; portal narrativo ainda proposta. Testes anteriores aprovados, novo CI a conferir. Versão 0.2.0 mantida. Ver docs/game/FOREST_CITY_MAP_PREVIEW.md.

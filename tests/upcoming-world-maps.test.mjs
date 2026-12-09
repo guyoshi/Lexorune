@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {upcomingRoute,upcomingWorlds,upcomingTrails,forestPortal} from "../src/lib/upcoming-world-maps.ts";
+import {upcomingRoute,upcomingWorlds,upcomingTrails,forestPortal,readPreviewFocus,savePreviewFocus,previewPortalCrossing} from "../src/lib/upcoming-world-maps.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("both previews use exact planned phase IDs and order for all four locales",()=>{
  for(const locale of ["en-GB","en-US","es-ES","es-MX"]){
@@ -40,4 +40,13 @@ test("forest and city paintings are committed alongside island and village maps"
  }
  assert.ok(readFileSync(new URL("../public/worlds/arquipelago-primeiras-palavras.webp",import.meta.url)).length>100_000);
  assert.match(read("src/VillageLandscape.tsx"),/\/worlds\/vila-das-conexoes\.svg/);
+});
+
+test("Studio remembers the selected stage independently per world and locale",()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ savePreviewFocus("forest","en-GB",7,storage);savePreviewFocus("city","en-GB",4,storage);savePreviewFocus("forest","es-ES",2,storage);
+ assert.equal(readPreviewFocus("forest","en-GB",storage),7);assert.equal(readPreviewFocus("city","en-GB",storage),4);assert.equal(readPreviewFocus("forest","es-ES",storage),2);assert.equal(readPreviewFocus("city","es-MX",storage),0);
+ savePreviewFocus("forest","en-GB",99,storage);assert.equal(readPreviewFocus("forest","en-GB",storage),7);
+ assert.ok(previewPortalCrossing("forest",3,4));assert.ok(previewPortalCrossing("forest",4,3));assert.ok(!previewPortalCrossing("city",3,4));
+ assert.doesNotMatch(read("src/UpcomingWorldPreview.tsx"),/type="file"|URL.createObjectURL/);
 });

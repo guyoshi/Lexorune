@@ -518,3 +518,6 @@ Ao autorar, revisar ou ampliar QUALQUER mundo, avaliar oportunidades naturais de
 
 
 09/12/2026 — Prévia de navegação editorial dos mundos 3/4 em Studio > Aulas. 9 fases por mundo/idioma, quatro variantes, posições e trilhas sobre mapas 1671×941, 5 reservas opcionais por mundo; seleção e próxima/anterior, sem aulas ou progresso. Binários do criador ainda não gravados no GitHub; prévia aceita arquivos locais e caminhos definitivos preparados. Floresta exige decisão sobre transição entre níveis (portal proposto). Ver docs/game/FOREST_CITY_MAP_PREVIEW.md. Nenhum mundo liberado ao aluno, minigame ou vídeo novo. CI a conferir, versão 0.2.0 mantida.
+
+
+09/12/2026 — Mapas Floresta e Cidade versionados e carregados diretamente no Studio > Aulas. Prévia 9+9 por variante, proporções reais, foco em dois eixos, última fase editorial por mundo/locale no dispositivo, aproximação/fade na troca de mundo e passagem Floresta 4↔5, reduced motion. Sem aulas, progresso ou desbloqueio real; portal narrativo ainda proposta. Testes anteriores aprovados, novo CI a conferir. Versão 0.2.0 mantida. Ver docs/game/FOREST_CITY_MAP_PREVIEW.md.

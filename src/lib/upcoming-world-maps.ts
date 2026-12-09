@@ -28,14 +28,14 @@ const city:readonly Slot[]=[
  {id:"city.receipt",name:["Quadro dos Avisos","Noticeboard"],xy:[72,31]}
 ];
 export const upcomingWorlds={
- forest:{title:["Floresta da Rotina","Forest of Routines"] as Pair,src:"/worlds/forest-map.webp",slots:forest,extras:[
+ forest:{title:["Floresta da Rotina","Forest of Routines"] as Pair,src:"/worlds/forest-map.webp",size:[1672,941] as const,slots:forest,extras:[
  {id:"forest.extra.01",anchor:"forest.time",xy:[59,74],kind:"expression",name:["O relógio atrasado","The slow clock"],proposedAnchor:true},
  {id:"forest.extra.02",anchor:"forest.schedule",xy:[57,42],kind:"expression",name:["O dia corrido","The busy day"],proposedAnchor:true},
  {id:"forest.postcard.01",anchor:"forest.routine",xy:[12,49],kind:"postcard",name:["Postal: parques","Postcard: parks"]},
  {id:"forest.postcard.02",anchor:"forest.weather",xy:[96,45],kind:"postcard",name:["Postal: paisagens","Postcard: landscapes"]},
  {id:"forest.games",anchor:"forest.likes",xy:[25,43],kind:"games",name:["Pavilhão de jogos","Games pavilion"]}
  ] as readonly MapExtra[]},
- city:{title:["Cidade das Possibilidades","City of Possibilities"] as Pair,src:"/worlds/city-map.webp",slots:city,extras:[
+ city:{title:["Cidade das Possibilidades","City of Possibilities"] as Pair,src:"/worlds/city-map.webp",size:[1671,941] as const,slots:city,extras:[
  {id:"city.extra.01",anchor:"city.quantity",xy:[50,72],kind:"expression",name:["A banca do mercado","The market stall"],proposedAnchor:true},
  {id:"city.extra.02",anchor:"city.menu",xy:[22,74],kind:"expression",name:["A taverna","The tavern"],proposedAnchor:true},
  {id:"city.postcard.01",anchor:"city.menu",xy:[31,76],kind:"postcard",name:["Postal: gastronomia","Postcard: food"]},
@@ -53,3 +53,13 @@ export const upcomingTrails:Record<UpcomingWorld,readonly (readonly XY[])[]>={
  city:[[[27,80],[34,81],[43,77],[55,78],[69,77],[82,75],[88,70],[89,65],[85,61],[80,59],[71,58],[61,58],[51,59],[42,58],[29,60],[20,59],[16,56]],[[16,56],[23,53],[25,44],[30,40],[38,39],[46,34],[55,35],[67,36],[77,34],[83,31],[86,30],[80,34],[72,31]]]
 };
 export const forestPortal={from:[94,61] as XY,to:[65,29] as XY,status:"proposal-not-approved"} as const;
+
+// Editorial focus only; never writes learner progression or unlocks.
+const previewKey=(world:UpcomingWorld,locale:MapLocale)=>"lexorune:studio-map-focus:"+world+":"+locale;
+export function readPreviewFocus(world:UpcomingWorld,locale:MapLocale,store?:Pick<Storage,"getItem">){
+ try{const id=(store??localStorage).getItem(previewKey(world,locale));return Math.max(0,upcomingRoute(world,locale).findIndex(p=>p.id===id));}catch{return 0;}
+}
+export function savePreviewFocus(world:UpcomingWorld,locale:MapLocale,index:number,store?:Pick<Storage,"setItem">){
+ const phase=upcomingRoute(world,locale)[index];if(!phase)return;try{(store??localStorage).setItem(previewKey(world,locale),phase.id);}catch{/* Optional device-local Studio preference. */}
+}
+export function previewPortalCrossing(world:UpcomingWorld,from:number,to:number){return world==="forest"&&((from===3&&to===4)||(from===4&&to===3));}
