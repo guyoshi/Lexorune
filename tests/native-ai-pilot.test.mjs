@@ -18,7 +18,7 @@ test("disabled-by-default pilot, real admin authentication, reservation before o
  const s=read("supabase/functions/native-ai-pilot/index.ts"),sql=read("supabase/migrations/20261209111248_native_ai_pilot_usage.sql"),studio=read("src/Studio.tsx");
  assert.match(s,/admin.auth.getUser\(token\)/);assert.match(s,/user.data.user.id!==uid/);assert.match(s,/LEXORUNE_AI_PILOT_ENABLED.*==="true".*LEXORUNE_AI_FREE_ACCOUNT_CONFIRMED/);
  assert.ok(s.indexOf('rpc("lexorune_ai_pilot_reserve"')<s.indexOf('fetch("https://api.groq.com/'));
- assert.match(s,/if\(reservation.data!=="reserved"\)return/);assert.match(sql,/pg_advisory_xact_lock/);assert.match(sql,/month_limit/);assert.match(sql,/revoke all on function.*from public,anon,authenticated/);assert.doesNotMatch(s,/locale_phase_approvals|world_approvals|island_study_receipts/);
+ assert.match(s,/if\(reservation.data!=="reserved"\)return/);assert.match(sql,/pg_advisory_xact_lock/);assert.match(sql,/month_limit/);assert.match(sql,/revoke all on function.*from public,anon,authenticated/);assert.doesNotMatch(s,/from\("(?:locale_phase_approvals|world_approvals|island_study_receipts)"\)\s*\.(?:insert|update|upsert|delete)\(/);assert.match(s,/from\("locale_phase_approvals"\)\.select\(/);
  assert.match(studio,/<StudioNativeAi\/><StudioAiLab\/>/);
 });
 
