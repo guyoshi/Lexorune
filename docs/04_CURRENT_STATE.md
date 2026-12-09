@@ -1,4 +1,7 @@
 # Estado real — 2026-12-05
+
+> **Nota de governança vigente (09/12/2026):** este arquivo contém registros acumulados e etapas históricas, ainda não integralmente consolidados. Para regras e tarefas atuais, use [roteador](00_START_HERE.md), [marcos](management/MILESTONES.md) e [política de versões](releases/VERSION_POLICY.md). A versão avança por gates comprovados; instruções antigas de aprovação do número e estados antigos não prevalecem. Consulte somente a seção relevante; preserve as evidências históricas. Não acrescentar cópias de novas decisões nestes logs; atualizar fonte normativa, gate e registro de ideias.
+
 ## Referência atual
 Código 0.0.7-dev em 862a35eacfda0dd9b9bcedcb763cf9f614be8203; GitHub Actions 47558927850 concluído com sucesso, conferido nesta revisão. Atualização atual é documentação apenas. Deploy Cloudflare e E2E autenticado NÃO confirmados; última captura do criador exibia verde. Não afirmar que a versão visual foi publicada.
 ## Implementado (base)

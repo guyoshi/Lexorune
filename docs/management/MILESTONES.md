@@ -3,7 +3,7 @@ Versão de referência: 0.2.0 (package.json). Os critérios abaixo são decompos
 | Marco | Gates obrigatórios | Estado inicial |
 |---|---|---|
 | 0.3.0 — fundação pedagógica e expansão segura | G03-1 governança/estrutura e CI validados; G03-2 auditar 203 unidades da Ilha, integrar núcleo e fechar metas/avaliação Pre-A1; G03-3 E2E autenticado quatro variantes, mobile/desktop, voz/mic, revisão 24h e multiaparelho; G03-4 Vila completa por EN/ES com oralidade/recombinação/revisão, biblioteca conforme escopo, gates servidor e piloto; G03-5 lacunas/privacidade críticas fechadas e autorização de ativação conforme regras | pendente |
-| 0.4.0 — A1 completo | G04-1 Vila, Floresta, Cidade, Deserto completos nas variantes com protocolo e inventário; G04-2 espaços opcionais previstos aprovados/licenciados ou exceção documentada; G04-3 avaliação de saída A1, transferência/retensão, piloto humano e regressões | pendente |
+| 0.4.0 — A1 completo | G04-1 Vila, Floresta, Cidade, Deserto completos nas variantes com protocolo e inventário; G04-2 espaços opcionais previstos aprovados/licenciados ou exceção documentada; G04-3 avaliação de saída A1, transferência/retenção, piloto humano e regressões | pendente |
 | 0.5.0 — A2 completo | G05-1 Montanhas, Portal, Oceano, Reino completos nas variantes; G05-2 revisão cumulativa, autonomia, Lexo e avaliação A2 com piloto humano; G05-3 regressão de continuidade e segurança | pendente |
 | 0.6.0 — B1 funcional | G06-1 Vale, Ruínas, Porto completos nas variantes; G06-2 conversação e produção/interação contextual, avaliação de autonomia e retenção com humanos; G06-3 personalização opcional/fallback, nivelamento sem lacunas validado, ou alternativa explícita autorizada | pendente |
 | 0.7.0 — B2 funcional autorado | G07-1 Cidade das Invenções, Ilhas do Debate e Observatório completos nas variantes; G07-2 inventário, 6 modalidades, avaliação/transferência B2 e auditoria cumulativa; G07-3 nenhum mundo publicado com lacuna obrigatória; teste humano, não certificação CEFR | pendente |
@@ -18,4 +18,33 @@ Versão de referência: 0.2.0 (package.json). Os critérios abaixo são decompos
 - G03-4: [Vila](../game/VILLAGE_CURRICULUM_PROGRESS.md) estágio/preview, desativada; oral/recombinação/revisão e liberação pendentes.
 - G03-5: [prontidão](../releases/COMMERCIAL_READINESS.md), [issues](../KNOWN_ISSUES.md) e estado real a verificar. Floresta/Cidade/Deserto têm arte/planejamento, não aulas liberadas.
 ## Registro de evidência por gate
-Adicionar uma linha por gate: ID | status | evidência/commit/data | restante | dependência. Quando perguntar o que falta para qualquer versão, listar todos os gates não comprovados, evidências e bloqueios; não inferir percentual por quantidade de arquivos. Atualizar critérios se houver decisão expressa de escopo. C1/C2 e expansão de idiomas após primeira jornada, salvo decisão do criador.
+Atualizar a linha existente por gate; status comprovado exige link/commit/data e resultado verificável. Não adicionar IDs duplicados. Quando perguntar o que falta para qualquer versão, listar todos os gates não comprovados, evidências e bloqueios; não inferir percentual por quantidade de arquivos. Atualizar critérios se houver decisão expressa de escopo. C1/C2 e expansão de idiomas após primeira jornada, salvo decisão do criador.
+
+| Gate | Status | Evidência | Restante |
+|---|---|---|---|
+| G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Auditoria, migração, verificação CI e simulação de agente |
+| G03-2 | pendente | — | Comprovar critérios do gate acima |
+| G03-3 | pendente | — | Comprovar critérios do gate acima |
+| G03-4 | pendente | — | Comprovar critérios do gate acima |
+| G03-5 | pendente | — | Comprovar critérios do gate acima |
+| G04-1 | pendente | — | Comprovar critérios do gate acima |
+| G04-2 | pendente | — | Comprovar critérios do gate acima |
+| G04-3 | pendente | — | Comprovar critérios do gate acima |
+| G05-1 | pendente | — | Comprovar critérios do gate acima |
+| G05-2 | pendente | — | Comprovar critérios do gate acima |
+| G05-3 | pendente | — | Comprovar critérios do gate acima |
+| G06-1 | pendente | — | Comprovar critérios do gate acima |
+| G06-2 | pendente | — | Comprovar critérios do gate acima |
+| G06-3 | pendente | — | Comprovar critérios do gate acima |
+| G07-1 | pendente | — | Comprovar critérios do gate acima |
+| G07-2 | pendente | — | Comprovar critérios do gate acima |
+| G07-3 | pendente | — | Comprovar critérios do gate acima |
+| G08-1 | pendente | — | Comprovar critérios do gate acima |
+| G08-2 | pendente | — | Comprovar critérios do gate acima |
+| G08-3 | pendente | — | Comprovar critérios do gate acima |
+| G09-1 | pendente | — | Comprovar critérios do gate acima |
+| G09-2 | pendente | — | Comprovar critérios do gate acima |
+| G09-3 | pendente | — | Comprovar critérios do gate acima |
+| G10-1 | pendente | — | Comprovar critérios do gate acima |
+| G10-2 | pendente | — | Comprovar critérios do gate acima |
+| G10-3 | pendente | — | Comprovar critérios do gate acima |

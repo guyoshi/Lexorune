@@ -1,4 +1,7 @@
 # Roadmap oficial
+
+> **Nota de governança vigente (09/12/2026):** este arquivo contém registros acumulados e etapas históricas, ainda não integralmente consolidados. Para regras e tarefas atuais, use [roteador](00_START_HERE.md), [marcos](management/MILESTONES.md) e [política de versões](releases/VERSION_POLICY.md). A versão avança por gates comprovados; instruções antigas de aprovação do número e estados antigos não prevalecem. Consulte somente a seção relevante; preserve as evidências históricas. Não acrescentar cópias de novas decisões nestes logs; atualizar fonte normativa, gate e registro de ideias.
+
 | Etapa | Entrega / critério de saída |
 |---|---|
 | 1 Auditoria e limpeza | Backup conferido, inventário, componentes candidatos e remoção do legado da árvore ativa; revisão privacidade pendente |

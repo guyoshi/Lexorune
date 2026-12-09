@@ -1,5 +1,5 @@
 # Inventário de documentos e recursos
-Base Git 87353828ba35b5be3042069df171ff32ed5768cd; inventário de caminhos, não auditoria individual. Cada domínio deve ser consolidado conforme [padrão](standards/DOCUMENTATION_STANDARD.md). O roteador é [comece aqui](00_START_HERE.md). Status de cada documento legado deve ser conferido pelo conteúdo/ADR; nomes não comprovam vigência.
+Base Git a69c2bae7ace8a438f566c2fb8b9320c085482f8; inventário de caminhos, não auditoria individual. Cada domínio deve ser consolidado conforme [padrão](standards/DOCUMENTATION_STANDARD.md). O roteador é [comece aqui](00_START_HERE.md). Status de cada documento legado deve ser conferido pelo conteúdo/ADR; nomes não comprovam vigência. Atualizar índice com cada adição/movimentação/remoção de docs.
 
 - [00_START_HERE.md](00_START_HERE.md)
 - [01_PROJECT_CHARTER.md](01_PROJECT_CHARTER.md)

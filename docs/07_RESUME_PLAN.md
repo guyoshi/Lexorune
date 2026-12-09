@@ -1,4 +1,7 @@
 # Plano de retomada — 2026-12-05
+
+> **Nota de governança vigente (09/12/2026):** este arquivo contém registros acumulados e etapas históricas, ainda não integralmente consolidados. Para regras e tarefas atuais, use [roteador](00_START_HERE.md), [marcos](management/MILESTONES.md) e [política de versões](releases/VERSION_POLICY.md). A versão avança por gates comprovados; instruções antigas de aprovação do número e estados antigos não prevalecem. Consulte somente a seção relevante; preserve as evidências históricas. Não acrescentar cópias de novas decisões nestes logs; atualizar fonte normativa, gate e registro de ideias.
+
 ## Ponto exato
 Versão de código 0.0.7-dev, commit de referência 862a35eacfda0dd9b9bcedcb763cf9f614be8203, CI run 47558927850 completed/success confirmado. Este handoff é documentação, não nova implementação. Cloudflare Pages https://lexorune.pages.dev: deploy desta versão e E2E autenticado não verificados; última imagem do criador ainda mostrava UI verde. Não confundir CI com publicação. App.tsx já inclui auth-art, estilo compartilhado e login/registro; confirmação apenas por aviso, recuperação/redefinição de senha não implementadas. LearnerApp.tsx ainda usa Choices com labels "Inglês britânico" etc. Portanto pedidos mais recentes permanecem pendentes. Não refazer etapas 1–8.
 ## Regras de continuidade
