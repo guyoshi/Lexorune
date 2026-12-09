@@ -536,3 +536,7 @@ Ao autorar, revisar ou ampliar QUALQUER mundo, avaliar oportunidades naturais de
 - 29 cópias exatas de registros removidas em pedagogia/game, preservando uma fonte por conteúdo; [commit](https://github.com/guyoshi/Lexorune/commit/5e63f79a144ef3bc0285cc7922b3018512b4155c).
 - Guia Drive consolidado e cinco pesquisas técnicas reunidas em [referências](docs/technical/RESEARCH_REFERENCES.md); removidos seis arquivos redundantes da árvore ativa, sem alterar integração, banco ou código do jogo.
 - Revisados 137 Markdown da base indicada; dois links do changelog corrigidos. Teste de governança ampliado para caminhos locais em todos os Markdown de docs e entrada raiz; não verifica âncoras nem disponibilidade externa. Nenhuma promoção de versão.
+
+## 09/12/2026 — Piloto de organização da arte da Ilha
+- 22 PNGs originais movidos, blobs Git idênticos, para assets/worlds/01-island/{backgrounds,discoveries}; README atualizado. Sem duplicar ou converter arte.
+- Oito pares de cenas reutilizados por 12 fases em src/lib/worlds/island/scenes.ts; API e URLs anteriores preservadas, equivalência coberta por teste. Arte pública, mapas, conteúdo curricular, SQL e versão 0.2.0 inalterados.
