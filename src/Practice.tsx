@@ -14,7 +14,7 @@ import {automaticAudioKind} from "./lib/auto-playback";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
 import {phaseContent} from "./lib/phase-content";
-export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:Adventure;onExit:()=>void;onMission:()=>void;onPersonalise:()=>void}){
+export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:Adventure;onExit:()=>void;onMission?:()=>void;onPersonalise:()=>void}){
  const {t,locale}=useUi(),text=lessonText[supportLanguage(locale)];
  const content=phaseContent(PHASE_ID,CONTENT_VERSION)!;
  const [snapshot,setSnapshot]=useState<Snapshot>(emptySnapshot),[revision,setRevision]=useState(0),[loading,setLoading]=useState(true),[loadFailed,setLoadFailed]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(""),[retry,setRetry]=useState(0);
@@ -74,7 +74,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
  const wasActive=useRef(false);useEffect(()=>{if(loading||loadFailed)return;if(step){wasActive.current=true;}else if(wasActive.current){wasActive.current=false;playSfxOnce("complete","legacy:"+adventure.id+":"+revision);}},[loading,loadFailed,step,revision,adventure.id]);
  if(loading)return <h2 id="heading" role="status">{t("Carregando prática…")}</h2>;
  if(loadFailed)return <><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button><button className="secondary" onClick={leave}>{t("Voltar")}</button></>;
- if(!step)return <><div className="completion-art"><RuneMedal/><span className="eyebrow">{t("Primeira descoberta")}</span></div><h2 id="heading">{text.finished}</h2><RuneCompanion mood="encourage"><p>{text.finishNote}</p><p>{text.reviewNote}</p></RuneCompanion><p>{t("Respostas corretas")}: {snapshot.outcomes.filter(o=>o.result==="correct").length}/{snapshot.outcomes.filter(o=>["correct","incorrect"].includes(o.result)).length}</p><button onClick={onMission}>{t("Conversar com IA")}</button><button className="secondary" onClick={onPersonalise}>{t("Preparar personalização")}</button><button className="text-button" onClick={leave}>{t("Voltar à aventura")}</button></>;
+ if(!step)return <><div className="completion-art"><RuneMedal/><span className="eyebrow">{t("Primeira descoberta")}</span></div><h2 id="heading">{text.finished}</h2><RuneCompanion mood="encourage"><p>{text.finishNote}</p><p>{text.reviewNote}</p></RuneCompanion><p>{t("Respostas corretas")}: {snapshot.outcomes.filter(o=>o.result==="correct").length}/{snapshot.outcomes.filter(o=>["correct","incorrect"].includes(o.result)).length}</p>{onMission&&<button onClick={onMission}>WhatsLexo</button>}<button className="secondary" onClick={onPersonalise}>{t("Continuar aventura")}</button><button className="text-button" onClick={leave}>{t("Voltar à aventura")}</button></>;
  const target=phrase(step.chunk,adventure.target_locale),translation=meaning(step.chunk,locale,adventure.target_locale);
  return <div className="practice">
  <div className="progress-label"><span>{snapshot.cursor+1}/{content.steps.length}</span><progress max={content.steps.length} value={snapshot.cursor+1}/></div>
