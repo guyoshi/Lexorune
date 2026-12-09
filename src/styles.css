@@ -538,7 +538,7 @@ progress{height:14px;border:2px solid var(--line)}
 @media(max-width:849px){.wizard .progress-label{margin-bottom:0}.wizard .rune-dialogue{margin:4px 0}.wizard .choices{margin:6px 0}.wizard .wizard-next{margin-top:12px}.wizard{min-height:0}}
 
 /* WhatsLexo is optional, next to the companion, not a new navigation tab. */
-.home-lexo{position:relative}.whatslexo-entry{position:absolute;right:8px;top:8px;display:grid;place-items:center;min-width:44px;min-height:44px;padding:8px;z-index:2}.whatslexo-heading{display:flex;align-items:center;gap:12px;margin:8px 0}.whatslexo-heading h2{flex:1;margin:0}.whatslexo-heading button{min-width:44px;min-height:44px}.whatslexo{max-width:760px;margin:auto;width:100%}
+.home-lexo{position:relative}.home-lexo .whatslexo-entry{position:static;display:inline-grid;place-items:center;flex:0 0 44px;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;margin:0;padding:0;justify-self:end;border-radius:12px}.rune-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.rune-heading .rune-name{margin:0}.home-lexo .whatslexo-entry .rune-icon{width:20px;height:20px}.whatslexo-heading{display:flex;align-items:center;gap:12px;margin:8px 0}.whatslexo-heading h2{flex:1;margin:0}.whatslexo-heading button{min-width:44px;min-height:44px}.whatslexo{max-width:760px;margin:auto;width:100%}
 
 /* Contextual aid expands below the heading, without taking space from the exercise. */
 .tip-row:has(>.native-lesson-aid>section){flex-wrap:wrap}
