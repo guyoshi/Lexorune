@@ -22,3 +22,5 @@ test("library uses the shared catalogue with all six genres; preview never chang
  assert.match(map,/<RoomExperience kind="library" variant=\{target\} approved=\{done\} preview/);
  assert.match(room,/!preview&&adventureId\?collectionKey/);assert.doesNotMatch(room,/world_approvals|\.rpc\(/);
 });
+
+test("shared help has three levels and memory requires an explicit eligible affirmative action",()=>{const t=read("src/Tip.tsx"),m=read("src/MemoryConsent.tsx");assert.match(t,/note\?"info":"help"/);assert.match(t,/note&&important&&!done\?" tip-blink"/);assert.match(m,/personalisation_consent:allow&&eligible/);assert.match(m,/onClick=\{\(\)=>void finish\(true\)\}/);assert.match(m,/onClick=\{\(\)=>void finish\(false\)\}/);assert.doesNotMatch(m,/type="checkbox"|defaultChecked/);});
