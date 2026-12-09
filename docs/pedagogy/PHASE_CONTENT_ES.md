@@ -1,5 +1,8 @@
 # Espanhol: conteúdo por fase (Pre-A1–B2)
 
+> **Status e autoridade (09/12/2026):** Inventário editorial ES por fase. Consulte somente o mundo/ID em trabalho; confronte `curriculum/planning/es-phase-content-ledger.json`, plano e contrato. Não equiparar forma alocada a item ensinado. Preservar dados únicos desta vista até comprovar equivalência com JSON; não editar ambas as representações independentemente. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/47754c5ded0ec35af0a57fa35e30e5aed4a98bec/docs/pedagogy/PHASE_CONTENT_ES.md).
+
+
 Planejamento editorial. Formas novas são primeiras alocações, não prova de aulas prontas ou domínio. Retomadas são intencionais. Conferir os pré-requisitos, modalidades e tarefas na especificação JSON. Não introduzir todas as formas em uma única sessão; dividir em microaulas.
 
 ## Ilha das Primeiras Palavras — Pre-A1
@@ -1290,7 +1293,6 @@ Planejamento editorial. Formas novas são primeiras alocações, não prova de a
 - Sons: Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal
 - Tarefa: Ler e ouvir fontes inéditas, discutir espontaneamente, escrever argumento e síntese mediada
 - Transferência: Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.
-
 
 
 ## Descobertas opcionais aprovadas (separadas da contagem central)

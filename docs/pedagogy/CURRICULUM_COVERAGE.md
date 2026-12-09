@@ -1,4 +1,7 @@
 # Auditoria transversal — quando cada componente entra
+
+> **Status e autoridade (09/12/2026):** Auditoria editorial de cobertura, não lista exaustiva de conhecimento nem currículo publicado. Usar mapa de cobertura JSON e [plano mestre](MASTER_CURRICULUM.md) para dependências; divergência deve ser reconciliada antes de autorar, nunca alterar IDs ou gates por conveniência. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/47754c5ded0ec35af0a57fa35e30e5aed4a98bec/docs/pedagogy/CURRICULUM_COVERAGE.md).
+
 Versão 2026-12-06.2. Referências por ID de fase para EN/ES; não representa todas as subescalas/descritores oficiais ou prova de nível. Os campos são pontos de ensino/retomada, não necessariamente primeira ocorrência de uma palavra em toda atividade. Plano mestre: [MASTER_CURRICULUM.md](MASTER_CURRICULUM.md). As referências são as mesmas do plano mestre.
 
 | Família de conteúdo/competência | Inglês | Espanhol | Retomada/aplicação |

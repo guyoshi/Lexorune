@@ -1,4 +1,7 @@
 # Lexorune — plano mestre Pre-A1–B2, inglês e espanhol
+
+> **Status e autoridade (09/12/2026):** Plano mestre normativo para planejamento de escopo e sequência, não liberação. A ordem de aula e classificação núcleo/reforço/extra em [contrato de autoria](LESSON_AUTHORING_CONTRACT.md) prevalecem sobre exemplos anteriores; prioridades atuais em [marcos](../management/MILESTONES.md). Não interpretar esta visão como prova de domínio. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/47754c5ded0ec35af0a57fa35e30e5aed4a98bec/docs/pedagogy/MASTER_CURRICULUM.md).
+
 Versão de planejamento 2026-12-06.2. Escopo: 15 mundos existentes, 46 macrocompetências do catálogo universal, 134 fases EN e 136 ES, duas variantes por língua. C1/C2: seis mundos preservados para expansão depois da etapa 16. **Planejamento, não lançamento, nem prova de equivalência CEFR.** Não alterar as 12 fases ativas da Ilha nem seus IDs/rotas/avaliações atuais; lacunas identificadas viram trabalho de autoramento versionado.
 
 ## 1. Documentos e fontes de verdade

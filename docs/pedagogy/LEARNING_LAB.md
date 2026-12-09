@@ -1,4 +1,7 @@
 # Laboratório de aprendizagem (etapa 16) e auditoria de cobertura
+
+> **Status e autoridade (09/12/2026):** Protocolo de validação contínua e etapa 16 (gate G08-1), com diagnósticos datados históricos. A estimativa de 90h e contagens de 05/12 não são volume atual nem promessa de proficiência. Usar [plano mestre](MASTER_CURRICULUM.md), [prontidão](LEVEL_READINESS.md) e [marcos](../management/MILESTONES.md). Simulação não substitui piloto humano. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/47754c5ded0ec35af0a57fa35e30e5aed4a98bec/docs/pedagogy/LEARNING_LAB.md).
+
 ## Diagnóstico do currículo em 2026-12-05
 Fonte interna: curriculum/v1/universal.json e island.blueprint.json. 7 capítulos / 21 mundos / 64 macrocompetências; 12 fases detalhadas apenas na Ilha, 1 jogável. Por capítulo: Pre-A1 1 mundo/4 competências; A1 4/12; A2 4/12; B1 3/9; B2 3/9; C1 3/9; C2 3/9. Até B2 são 15 mundos/46 macrocompetências. Hipótese 12 fases x 30 min x 15 mundos = 90h; não há contagem real das fases futuras. Macrocompetências não são descritores exaustivos nem aulas.
 Cambridge English, horas guiadas acumuladas do zero (inglês, estimativas, não requisito CEFR): A1 90–100, A2 180–200, B1 350–400, B2 500–600, C1 700–800, C2 1000–1200. 500–600h corresponderiam a 1000–1200 sessões de 30 min ou 2000–2400 de 15 min SE todo o tempo fosse estudo guiado equivalente; não fixar quantidade, equivalência ou prazo. Ajustar por idioma, idade, conhecimentos prévios, intensidade e prática real. CEFR é competência demonstrada, não horas.

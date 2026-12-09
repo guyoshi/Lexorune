@@ -1,4 +1,7 @@
 # Percurso inglês (en-GB/en-US) — Pre-A1 a B2
+
+> **Status e autoridade (09/12/2026):** Vista editorial do planejamento EN (en-GB/en-US). Consultar apenas o mundo pertinente. O JSON de planejamento `curriculum/planning/en-prea1-b2.json` registra IDs, dependências e tarefas; comparar com este texto antes de mudar conteúdo. Rotas ativas, banco e recibos têm autoridade sobre o runtime; não autorizar liberação a partir deste plano. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/47754c5ded0ec35af0a57fa35e30e5aed4a98bec/docs/pedagogy/CURRICULUM_EN_PREA1_B2.md).
+
 Plano de construção, não conteúdo liberado. Fase = objetivo, não uma única aula. Núcleo por língua com variantes; ver [plano mestre](MASTER_CURRICULUM.md). L=escuta, R=leitura, S=fala, W=escrita, I=interação, M=mediação. Evidência inédita sem modelo e retenção em cada fase. As âncoras são exemplos iniciais de alta utilidade, não inventário exaustivo nem ranking de frequência.
 
 ## Pre-A1 · Ilha das Primeiras Palavras (island)
