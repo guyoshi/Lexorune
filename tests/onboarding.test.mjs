@@ -19,3 +19,5 @@ test('profile requires a name and a native language',()=>{
 });
 
 test("profile settings never resend read-only database metadata",()=>{const p={...defaultProfile('test'),created_at:'2026-12-05',future_field:123,theme:'dark',interface_locale:'en-GB'};assert.equal(editableProfile(p).theme,'dark');assert.equal(editableProfile(p).interface_locale,'en-GB');assert.ok(!('created_at' in editableProfile(p)));assert.ok(!('user_id' in editableProfile(p)));assert.ok(!('future_field' in editableProfile(p)));assert.deepEqual(preferencePatch({...p,display_name:'name'}),{interface_locale:'en-GB',native_language:'other',theme:'dark',sound_enabled:true});assert.deepEqual(preferencePatch({theme:'dark'}),{theme:'dark'});});
+
+test("new profiles explicitly save light theme, without changing existing choices",()=>{const p=defaultProfile("new");assert.equal(p.theme,"light");assert.equal(editableProfile(p).theme,"light");for(const theme of ["light","dark","auto"]){assert.equal(editableProfile({...p,theme}).theme,theme);assert.deepEqual(preferencePatch({theme}),{theme});}});

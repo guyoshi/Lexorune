@@ -107,3 +107,5 @@ Manter versões compatíveis com os temas claro e escuro, preservando o mesmo am
 ## Referências complementares
 - [GUIDED_DAILY_JOURNEY](GUIDED_DAILY_JOURNEY.md)
 - [GAME_DESIGN](GAME_DESIGN.md)
+
+09/12/2026 — Decisão do Gui: tema claro é o padrão para abertura sem sessão, splash e novos perfis, independentemente do modo do aparelho. Escuro e Automático (seguir sistema) são escolhas em Configurações > Aparência, preservadas em perfis existentes; não sobrescrever preferências gravadas, pois auto legado não distingue escolha explícita de padrão anterior. O cadastro envia tema claro explicitamente na criação de novo perfil; rascunhos não substituem o tema do perfil inicial. Cor da barra do navegador acompanha tema aplicado, apenas Automático acompanha mudanças do sistema. Nenhuma migração de contas existentes nem alteração do esquema; default SQL legado não é usado pelo fluxo de cadastro que envia theme. Testes incluem navegador em modo escuro; publicação e conferência física pendentes. Sem alterar versão.

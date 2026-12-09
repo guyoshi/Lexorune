@@ -23,7 +23,7 @@ export function uiFlag(locale:string){return locale==='en-GB'?'🇬🇧':'🇧�
 export type Profile={user_id:string;interface_locale:'pt-BR'|'en-GB';display_name:string;birth_date?:string|null;origin_country:string;residence_country:string;native_language:string;known_languages:string[];preferred_ai:'chatgpt'|'claude'|'gemini'|'other';theme:'auto'|'light'|'dark';sound_enabled:boolean;onboarding_complete:boolean};
 export type AdventureInput={target_language:string;target_locale:string;instruction_locale:string;goal:string;goal_detail:string;self_reported_level:string;daily_minutes:15|30};
 export type Adventure=AdventureInput&{id:string;user_id:string;created_at:string};
-export function defaultProfile(user_id:string):Profile{return {user_id,interface_locale:'pt-BR',display_name:'',birth_date:null,origin_country:'',residence_country:'',native_language:'other',known_languages:[],preferred_ai:'chatgpt',theme:'auto',sound_enabled:true,onboarding_complete:false};}
+export function defaultProfile(user_id:string):Profile{return {user_id,interface_locale:'pt-BR',display_name:'',birth_date:null,origin_country:'',residence_country:'',native_language:'other',known_languages:[],preferred_ai:'chatgpt',theme:'light',sound_enabled:true,onboarding_complete:false};}
 export function defaultAdventure():AdventureInput{return {target_language:'',target_locale:'',instruction_locale:'',goal:'',goal_detail:'',self_reported_level:'',daily_minutes:15};}
 export function langLabel(code:string){return languages.find(x=>x[0]===code)?.[1]??code;}
 export function targetLabel(code:string){return targets.find(x=>x[0]===code)?.[1]??code;}

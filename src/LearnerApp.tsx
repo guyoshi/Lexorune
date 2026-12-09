@@ -65,7 +65,7 @@ function ProfileWizard({initial,initialTarget,onSave,onCancel}:{initial:Profile;
  const {t,setLocale,locale}=useUi();
  const key='lexorune:profile-draft:'+initial.user_id;
  const [draft,setDraft]=useState(()=>{const d=upgradeFirstProfileDraft(readDraft<FirstProfileDraft>(key,{profile:initial,step:0}),initial);return !validFirstTarget(d.firstTarget)&&validFirstTarget(initialTarget)?{...d,firstTarget:initialTarget}:d;});
- const p={...initial,...draft.profile,user_id:initial.user_id,interface_locale:normaliseUi(draft.profile.interface_locale??initial.interface_locale)};
+ const p={...initial,...draft.profile,user_id:initial.user_id,theme:initial.theme,interface_locale:normaliseUi(draft.profile.interface_locale??initial.interface_locale)};
  const step=Math.max(0,Math.min(5,Number(draft.step)||0));
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  useEffect(()=>{saveDraft(key,{...draft,profile:p,step});},[key,draft]); // draft only, no passwords or tokens
@@ -140,7 +140,14 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied,init
  setProfile(data?{...defaultProfile(userId),...data,interface_locale:chosen,origin_country:data.origin_country??'',residence_country:data.residence_country??'',display_name:data.display_name??'',native_language:data.native_language??'other'}:{...defaultProfile(userId),interface_locale:chosen});
  setAdventures(a.data??[]);onLocaleApplied();
  }catch{if(!cancelled)setError(t("Não conseguimos abrir sua conta."));}finally{if(!cancelled)setLoading(false);}}void load();return()=>{cancelled=true;};},[userId,retry]);
- useEffect(()=>{if(profile){document.documentElement.dataset.theme=profile.theme;}return()=>{delete document.documentElement.dataset.theme;};},[profile?.theme]);
+ useEffect(()=>{
+  const root=document.documentElement,meta=document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const theme=profile?.theme??"light";
+  const media=window.matchMedia("(prefers-color-scheme: dark)");
+  const apply=()=>{root.dataset.theme=theme;const background=getComputedStyle(root).getPropertyValue("--bg").trim();if(background)meta?.setAttribute("content",background);};
+  apply();if(theme==="auto")media.addEventListener("change",apply);
+  return()=>{if(theme==="auto")media.removeEventListener("change",apply);root.dataset.theme="light";meta?.setAttribute("content","#E8F6FF");};
+ },[profile?.theme]);
  useEffect(()=>{if(profile)setSfxEnabled(profile.sound_enabled);},[profile?.sound_enabled]);
  useLearnerOpening(studioAccess==="ordinary"&&!loading&&!error&&!!profile&&view!=="studio"&&view!=="audioadmin"&&(!profile.onboarding_complete||view==="new"||adventures.length===0));
  const onboardingMusicFinished=useRef(false);

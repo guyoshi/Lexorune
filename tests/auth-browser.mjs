@@ -24,9 +24,9 @@ async function network(c,google=false){
 const browser=await chromium.launch({channel:"chrome",headless:true});
 try{
  for(const [name,opts] of [["desktop",{viewport:{width:1366,height:768}}],["mobile",{...devices["Pixel 7"]}],["compact",{viewport:{width:360,height:640},isMobile:true,hasTouch:true}]]){
- const c=await browser.newContext(opts);await network(c,name==="desktop");const p=await c.newPage();await p.goto(origin);
+ const c=await browser.newContext({...opts,colorScheme:"dark"});await network(c,name==="desktop");const p=await c.newPage();await p.goto(origin);
  const start=p.getByRole("button",{name:"Começar agora",exact:true});
- await start.waitFor();assert.equal(await p.locator("form").count(),0);
+ await start.waitFor();assert.equal(await p.locator("form").count(),0);assert.equal(await p.locator("html").getAttribute("data-theme"),"light");assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),"light");assert.equal(await p.locator('meta[name="theme-color"]').getAttribute("content"),"#E8F6FF");
  const b=await start.boundingBox();assert.ok(b&&b.y+b.height<=await p.evaluate(()=>innerHeight),"primary CTA below fold "+name);
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
  await p.screenshot({path:"auth-"+name+".png",fullPage:true});
@@ -40,10 +40,10 @@ try{
 }finally{await browser.close();}
 const dir=await mkdtemp(join(tmpdir(),"lexorune-auth-"));
 try{
- let c=await chromium.launchPersistentContext(dir,{channel:"chrome",headless:true});await network(c);let p=c.pages()[0]??await c.newPage();await p.goto(origin);
+ let c=await chromium.launchPersistentContext(dir,{channel:"chrome",headless:true,colorScheme:"dark"});await network(c);let p=c.pages()[0]??await c.newPage();await p.goto(origin);
  await p.getByRole("button",{name:"Já tenho uma conta",exact:true}).click();
  await p.locator("#email").fill("fixture@example.invalid");await p.locator("#password").fill("fixture-password-only");await p.getByRole("button",{name:"Entrar",exact:true}).click();
- await p.locator(".signed-in").waitFor();
+ await p.locator(".signed-in").waitFor();await p.getByRole("heading",{name:"Como podemos chamar você?"}).waitFor();assert.equal(await p.locator("html").getAttribute("data-theme"),"light");assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),"light");
  await p.waitForFunction(()=>localStorage.getItem("lexorune:auth-session-seen")==="1"&&!!localStorage.getItem("sb-studio-fixture-auth-token"));
  await p.reload();await p.locator(".signed-in").waitFor();await c.close();
  c=await chromium.launchPersistentContext(dir,{channel:"chrome",headless:true});await network(c);p=c.pages()[0]??await c.newPage();await p.goto(origin);await p.locator(".signed-in").waitFor();
