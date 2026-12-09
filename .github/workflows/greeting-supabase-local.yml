@@ -4,6 +4,9 @@ on:
     paths:
       - '.github/workflows/greeting-supabase-local.yml'
       - 'scripts/greeting-full-stack-fixture.mjs'
+      - 'scripts/greeting-pilot-package.mjs'
+      - 'scripts/check-greeting-http.py'
+      - 'supabase/staging/greeting_client_*.sql'
       - 'supabase/staging/greeting_full_stack_*.sql'
   workflow_dispatch:
 permissions:
@@ -49,6 +52,24 @@ jobs:
           set -euo pipefail
           node --experimental-strip-types scripts/greeting-full-stack-fixture.mjs > "$RUNNER_TEMP/greeting-full-stack.sql"
           psql -X -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/greeting-full-stack.sql"
+      - name: Test disabled installation and real local Auth plus HTTP contract
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: '54322'
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: postgres
+          PGOPTIONS: '-c lexorune.disposable_fixture=greeting-http'
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types scripts/greeting-pilot-package.mjs > "$RUNNER_TEMP/greeting-package.sql"
+          test "$(psql -X -At -v ON_ERROR_STOP=1 -c "select count(*) from auth.users")" = 0
+          psql -X -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/greeting-package.sql"
+          psql -X -v ON_ERROR_STOP=1 -c "notify pgrst,'reload schema'"
+          (cd "$RUNNER_TEMP/lexorune-greeting-local" && supabase status -o env) > "$RUNNER_TEMP/greeting-local.env"
+          chmod 600 "$RUNNER_TEMP/greeting-local.env"
+          python3 scripts/check-greeting-http.py "$RUNNER_TEMP/greeting-local.env"
+          rm -f "$RUNNER_TEMP/greeting-local.env"
       - name: Stop disposable stack
         if: always()
         run: |
