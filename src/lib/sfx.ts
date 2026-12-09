@@ -23,7 +23,7 @@ function readMix(){try{return normaliseGameMix(JSON.parse(localStorage.getItem(m
 let mix=readMix();
 export function gameMix(){return {...mix};}
 export function updateGameMix(patch:Partial<GameMix>){mix=normaliseGameMix({...mix,...patch});try{localStorage.setItem(mixKey,JSON.stringify(mix));}catch{}if(!mix.musicEnabled||mix.musicVolume===0)stopTracks();else{if(current)fade(current,target(current),.12);reconcileSoon();}for(const shot of shots)shot.gain.gain.value=volume(shot.name);return gameMix();}
-let enabled=savedPreference(),ctx:AudioContext|null=null,unlocked=false,launchAttempted=false,desired:AudioScene="silent",epoch=0,correctCount=0,scheduled=false;
+let enabled=savedPreference(),ctx:AudioContext|null=null,unlocked=false,launchAttempted=false,launchReady=false,desired:AudioScene="silent",epoch=0,correctCount=0,scheduled=false;
 const cache=new Map<string,Promise<AudioBuffer>>(),played=new Set<string>(),last:Partial<Record<SfxName,number>>={};
 const shots=new Set<{source:AudioBufferSourceNode;gain:GainNode;name:SfxName}>();
 const ducks=new Set<symbol>();
@@ -58,14 +58,14 @@ export function beginSpeechDucking(){const key=Symbol();ducks.add(key);stopShots
 function buffer(c:AudioContext,url:string){let p=cache.get(url);if(!p){p=fetch(url,{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("audio");return r.arrayBuffer();}).then(data=>c.decodeAudioData(data));cache.set(url,p);void p.catch(()=>{if(cache.get(url)===p)cache.delete(url);});}return p;}
 function volume(name:SfxName){return (["tap","nav","select","back"].includes(name) ? .63 : name==="bossLaugh" ? .8 : name==="launch" ? .71 : 1)*mix.effectsVolume/100;}
 async function perform(name:SfxName,token:number):Promise<boolean>{
- const c=ctx;if(!enabled||!unlocked||!visible()||!c||ducks.size||token!==epoch)return false;
- try{if(c.state!=="running")await c.resume();const clip=await buffer(c,SFX[name]);if(!enabled||!visible()||ducks.size||token!==epoch||c.state!=="running")return false;
+ const c=ctx;if(!enabled||!unlocked||!visible()||!c||ducks.size||token!==epoch||(name==="launch"&&!launchReady))return false;
+ try{if(c.state!=="running")await c.resume();const clip=await buffer(c,SFX[name]);if(!enabled||!visible()||ducks.size||token!==epoch||c.state!=="running"||(name==="launch"&&!launchReady))return false;
   if(shots.size>=3){const old=shots.values().next().value;if(old){try{old.source.stop();}catch{}shots.delete(old);}}
   const source=c.createBufferSource(),gain=c.createGain();source.buffer=clip;gain.gain.value=volume(name);source.connect(gain).connect(c.destination);const shot={source,gain,name};shots.add(shot);
   return await new Promise<boolean>(resolve=>{source.onended=()=>{shots.delete(shot);try{source.disconnect();gain.disconnect();}catch{}resolve(token===epoch);};source.start();});
  }catch{return false;}
 }
-export function playSfx(name:SfxName){if(!enabled||!unlocked||!visible()||ducks.size||!ctx)return false;const now=Date.now();if(now-(last[name]??0)<100)return false;last[name]=now;void perform(name,epoch);return true;}
+export function playSfx(name:SfxName){if((name==="launch"&&!launchReady)||!enabled||!unlocked||!visible()||ducks.size||!ctx)return false;const now=Date.now();if(now-(last[name]??0)<100)return false;last[name]=now;void perform(name,epoch);return true;}
 function remember(key:string){if(played.has(key))return false;played.add(key);if(played.size>800){const first=played.values().next().value;if(first)played.delete(first);}return true;}
 export function playSfxOnce(name:SfxName,key:string){if(["complete","reviewComplete","victory","reward","unlock"].includes(name))haptic("complete",name+":"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember(name+":"+key))return false;return playSfx(name);}
 export function playSfxSequence(names:readonly SfxName[],key:string){if(names.some(n=>["victory","bossVictory","reward","reviewComplete","confetti"].includes(n)))haptic("complete","sequence:"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember("sequence:"+key))return false;const token=epoch;void(async()=>{for(const n of names){if(token!==epoch||!await perform(n,token))break;}})();return true;}
@@ -74,17 +74,20 @@ export function buttonSound(label:string,kind:"normal"|"map"|"back"|"tip"|"nav"|
  if(kind==="none")return null;if(kind==="map")return "select";if(kind==="back")return "back";if(kind==="tip")return "tip";if(kind==="nav")return "tap";
  return /^(voltar|retornar|sair|cancelar|back\b|go back\b|leave\b|cancel\b|sign out\b)/i.test(label.trim())?"back":"tap";
 }
+// Opening is authorized only by a painted, loaded ordinary-learner screen.
+function tryOpening(){if(launchAttempted||!launchReady||!enabled||mix.effectsVolume===0||!unlocked||!visible()||ducks.size||ctx?.state!=="running")return false;if(!playSfx("launch"))return false;launchAttempted=true;return true;}
+export function setLearnerOpeningReady(ready:boolean){launchReady=ready;if(ready)tryOpening();}
 // Only a deliberate accepted horizontal gesture may play the swoosh.
-export function playSwipeSfx(){const c=audioContext();if(!c)return false;unlocked=true;launchAttempted=true;void c.resume().then(reconcile).catch(()=>{});return playSfx("nav");}
+export function playSwipeSfx(){const c=audioContext();if(!c)return false;unlocked=true;void c.resume().then(()=>{reconcile();tryOpening();}).catch(()=>{});return playSfx("nav");}
 export function installSfx(){
  if(typeof document==="undefined")return()=>{};
- function unlock(){const c=audioContext();if(!c)return false;unlocked=true;void c.resume().then(reconcile).catch(()=>{});if(enabled){if(!launchAttempted){launchAttempted=true;playSfx("launch");return true;}}return false;}
+ function unlock(){const c=audioContext();if(!c)return false;unlocked=true;void c.resume().then(()=>{reconcile();tryOpening();}).catch(()=>{});return tryOpening();}
  const onClick=(e:Event)=>{if(!e.isTrusted)return;const opening=unlock();const target=e.target instanceof Element?e.target.closest("button"):null;if(!target||target.disabled||opening||!enabled)return;
   const kind=target.dataset.sfx==="none"?"none":target.dataset.sfx==="tip"?"tip":target.matches(".archipelago-node,.atlas-node")?"map":target.matches(".corner-exit,.intro-skip")||target.dataset.sfx==="back"?"back":target.closest(".rune-nav")?"nav":"normal";
   const name=buttonSound(target.getAttribute("aria-label")??target.textContent??"",kind);if(name)playSfx(name);
  };
  const onKey=(e:KeyboardEvent)=>{if(e.isTrusted&&!e.repeat&&(e.key==="Enter"||e.key===" "))unlock();};
- const onVisibility=()=>{if(document.hidden){stopShots();stopTracks();}else reconcileSoon();};
+ const onVisibility=()=>{if(document.hidden){stopShots();stopTracks();}else {reconcileSoon();tryOpening();}};
  const selector='[role="alertdialog"],[data-sfx-popup="true"]',seen=new WeakSet<Element>();
  const observer=new MutationObserver(records=>{for(const record of records)for(const node of Array.from(record.addedNodes)){if(!(node instanceof Element))continue;for(const el of [node,...Array.from(node.querySelectorAll(selector))])if(el.matches(selector)&&!seen.has(el)){seen.add(el);playSfx("popup");}}});
  document.addEventListener("click",onClick,true);document.addEventListener("keydown",onKey,true);document.addEventListener("visibilitychange",onVisibility);
