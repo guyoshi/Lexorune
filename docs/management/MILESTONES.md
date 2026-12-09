@@ -12,8 +12,8 @@ Versão de referência: 0.2.0 (package.json). Os critérios abaixo são decompos
 | 1.0.0 — primeira versão comercial estável | G10-1 critérios RC comprovados e regressão final; G10-2 escopo comercial explícito, autorizações de operação/publicação e requisitos aplicáveis satisfeitos; G10-3 publicação/monitoramento, suporte e comunicação verdadeiros, sem prometer níveis não comprovados | pendente |
 
 ## Próxima entrega / 0.3
-- G03-1: governança, contratos e auditoria de links concluídas; fontes PNG da Ilha e derivados públicos dos cinco mundos reorganizados; equivalência binária conferida; vistas curriculares geradas e núcleo de estudo compartilhado; bancos autorais Ilha/Vila separados; JSONs editoriais consolidados com equivalência integral; simulação documental realizada; CI desta revisão e verificação HTTP real pendentes. Limpeza semântica contínua.
-- G03-2: [contrato](../pedagogy/LESSON_AUTHORING_CONTRACT.md) registra pendência prioritária de 203 unidades base; não expandir/liberar antes da auditoria e integração.
+- G03-1: governança, contratos e auditoria de links concluídas; fontes PNG da Ilha e derivados públicos dos cinco mundos reorganizados; equivalência binária conferida; vistas curriculares geradas e núcleo de estudo compartilhado; bancos autorais Ilha/Vila separados; JSONs editoriais consolidados com equivalência integral; simulação documental realizada e CI 48338220077 aprovado; verificação HTTP real pendente. Limpeza semântica contínua.
+- G03-2: [triagem](../pedagogy/ISLAND_CORE_AUDIT.md) de 203 registros por língua proposta; revisar sentidos, pré-requisitos, integração e avaliação; não expandir/liberar antes de fechar.
 - G03-3: [validação Ilha](../pedagogy/ISLAND_VALIDATION_2026-12-08.md) tem evidências automáticas e SQL; E2E autenticado físico, áudio e multiaparelho real não comprovados.
 - G03-4: [Vila](../game/VILLAGE_CURRICULUM_PROGRESS.md) estágio/preview, desativada; oral/recombinação/revisão e liberação pendentes.
 - G03-5: [prontidão](../releases/COMMERCIAL_READINESS.md), [issues](../KNOWN_ISSUES.md) e estado real a verificar. Floresta/Cidade/Deserto têm arte/planejamento, não aulas liberadas.
@@ -22,8 +22,8 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 | Gate | Status | Evidência | Restante |
 |---|---|---|---|
-| G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Documentação e arte reorganizadas; vistas curriculares e núcleo compartilhado; JSONs consolidados; [ensaio de roteamento](../history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md); CI desta revisão e verificação HTTP real pendentes |
-| G03-2 | pendente | — | Comprovar critérios do gate acima |
+| G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Documentação e arte reorganizadas; vistas curriculares e núcleo compartilhado; JSONs consolidados; [ensaio de roteamento](../history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md); [CI aprovado](https://github.com/guyoshi/Lexorune/actions/runs/48338220077); verificação HTTP real pendente |
+| G03-2 | em andamento | [triagem editorial por ID](../pedagogy/ISLAND_CORE_AUDIT.md) | Validar sentidos/variantes e pré-requisitos, integrar núcleo no percurso e servidor, fechar avaliação Pre-A1 e evidências |
 | G03-3 | pendente | — | Comprovar critérios do gate acima |
 | G03-4 | pendente | — | Comprovar critérios do gate acima |
 | G03-5 | pendente | — | Comprovar critérios do gate acima |

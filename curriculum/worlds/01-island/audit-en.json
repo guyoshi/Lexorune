@@ -1,0 +1,3557 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "variants": [
+    "en-GB",
+    "en-US"
+  ],
+  "baseline": "30e351989165d5826f6b22791dd3e0657318a259",
+  "status": "editorial-provisional-not-runtime",
+  "method": "Cada linha referencia fonte autoral vigente; decisões propostas por sentido/modelo e função comunicativa, não por ranking cego. Sobreposição literal não prova equivalência semântica ou domínio. Perfis e limites de evidência em docs/pedagogy/ISLAND_CORE_AUDIT.md. Sem avaliação humana, revisão de corpus regional item a item, E2E ou alteração de gates.",
+  "counts": {
+    "nucleo-existente": 39,
+    "nucleo-ilha-proposto": 48,
+    "reforco-proposto": 31,
+    "nucleo-posterior-proposto": 81,
+    "extra-genuino-proposto": 4
+  },
+  "entries": [
+    {
+      "source": "core",
+      "id": "hello",
+      "currentPhase": "island.greet",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.greet",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "morning",
+      "currentPhase": "island.greet",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.greet",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.greet"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "bye",
+      "currentPhase": "island.greet",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.greet",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [],
+      "reviewFlags": [
+        "pt-meaning-ate-logo-vs-goodbye-adios"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "thanks",
+      "currentPhase": "island.courtesy",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.courtesy",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.courtesy"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "please",
+      "currentPhase": "island.courtesy",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.courtesy",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "excuse",
+      "currentPhase": "island.courtesy",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.courtesy",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.boss"
+      ],
+      "reviewFlags": [
+        "es-perdon-shared-with-sorry-context"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "sorry",
+      "currentPhase": "island.courtesy",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.courtesy",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [],
+      "reviewFlags": [
+        "es-perdon-shared-with-excuse-context"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "my-name",
+      "currentPhase": "island.name",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.name",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.name",
+        "island.book"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "your-name",
+      "currentPhase": "island.name",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.name",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [],
+      "reviewFlags": [
+        "es-tu-usted-contrast"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "meet",
+      "currentPhase": "island.name",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.name",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "and-you",
+      "currentPhase": "island.name",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.name",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "understand",
+      "currentPhase": "island.repair",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.repair",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "repeat",
+      "currentPhase": "island.repair",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.repair",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "slowly",
+      "currentPhase": "island.repair",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.repair",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.repair"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "meaning",
+      "currentPhase": "island.repair",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.repair",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "how",
+      "currentPhase": "island.state",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.state",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "fine",
+      "currentPhase": "island.state",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.state",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [],
+      "reviewFlags": [
+        "alias-well-vs-fine"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "tired",
+      "currentPhase": "island.state",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.state",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.state"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "not-well",
+      "currentPhase": "island.state",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.state",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "what-this",
+      "currentPhase": "island.identify",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.identify",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "water",
+      "currentPhase": "island.identify",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.identify",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "map",
+      "currentPhase": "island.identify",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.identify",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.identify"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "ticket",
+      "currentPhase": "island.identify",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.identify",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [],
+      "reviewFlags": [
+        "es-billete-boleto"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "have-map",
+      "currentPhase": "island.have",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.have",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.book"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "have-water",
+      "currentPhase": "island.have",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.have",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.have"
+      ],
+      "reviewFlags": [
+        "uk-have-got-us-do-have"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "yes-have",
+      "currentPhase": "island.have",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.have",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [],
+      "reviewFlags": [
+        "uk-us-answer-agreement"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "no-have",
+      "currentPhase": "island.have",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.have",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [],
+      "reviewFlags": [
+        "uk-us-answer-agreement"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "need-water",
+      "currentPhase": "island.need",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.need",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "like-water",
+      "currentPhase": "island.need",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.need",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.need"
+      ],
+      "reviewFlags": [
+        "polite-formula-not-like-enjoy"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "want-map",
+      "currentPhase": "island.need",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.need",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "need-help-question",
+      "currentPhase": "island.need",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.need",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "where-station",
+      "currentPhase": "island.location",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.location",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.location",
+        "island.boss"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "here",
+      "currentPhase": "island.location",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.location",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "there",
+      "currentPhase": "island.location",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.location",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "where-water",
+      "currentPhase": "island.location",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.location",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "can-help",
+      "currentPhase": "island.help",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.help",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.help"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "need-help",
+      "currentPhase": "island.help",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.help",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": []
+    },
+    {
+      "source": "core",
+      "id": "lost",
+      "currentPhase": "island.help",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.help",
+      "rationale": "Manter competência comunicativa central da fase, com prática e transferência já autoradas; revisar naturalidade/variantes e evidência independente.",
+      "profile": "core-guided",
+      "directOral": [
+        "island.help"
+      ]
+    },
+    {
+      "source": "core",
+      "id": "help-thanks",
+      "currentPhase": "island.help",
+      "decision": "nucleo-existente",
+      "recommendedPhase": "island.help",
+      "rationale": "Manter no núcleo como retomada contextual e intensificação de thanks; não contar como sentido totalmente novo.",
+      "profile": "core-guided",
+      "directOral": [],
+      "reviewFlags": [
+        "overlap-thanks-intensified"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "afternoon",
+      "currentPhase": "island.greet",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.greet",
+      "rationale": "Completar cumprimentos e despedidas por momento do dia; ensinar a fórmula inteira e distinguir boa noite ao chegar/sair em EN.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "en-afternoon-vs-evening-spanish-tarde"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "night",
+      "currentPhase": "island.greet",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.greet",
+      "rationale": "Completar cumprimentos e despedidas por momento do dia; ensinar a fórmula inteira e distinguir boa noite ao chegar/sair em EN.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "en-good-night-farewell-not-evening-greeting"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "day",
+      "currentPhase": "island.greet",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.greet",
+      "rationale": "Completar cumprimentos e despedidas por momento do dia; ensinar a fórmula inteira e distinguir boa noite ao chegar/sair em EN.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "model-have-a-good-day-optative-not-possession"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "friend",
+      "currentPhase": "island.greet",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.people",
+      "rationale": "Relações pessoais e concordância; útil cedo, mas não necessário para saudar.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "today",
+      "currentPhase": "island.greet",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.time",
+      "rationale": "Expressões temporais precisam de contraste e agenda; exposição anterior não substitui ensino.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "tomorrow",
+      "currentPhase": "island.greet",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.time",
+      "rationale": "Expressões temporais precisam de contraste e agenda; exposição anterior não substitui ensino.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "favour",
+      "currentPhase": "island.courtesy",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.courtesy",
+      "rationale": "Solicitar ajuda/tempo com cortesia; ensinar blocos naturais, não substantivos ou imperativos soltos.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "en-favour-favor-model-naturalness"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "moment",
+      "currentPhase": "island.courtesy",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.courtesy",
+      "rationale": "Solicitar ajuda/tempo com cortesia; ensinar blocos naturais, não substantivos ou imperativos soltos.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "wait",
+      "currentPhase": "island.courtesy",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.courtesy",
+      "rationale": "Solicitar ajuda/tempo com cortesia; ensinar blocos naturais, não substantivos ou imperativos soltos.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "enter",
+      "currentPhase": "island.courtesy",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.requests",
+      "rationale": "Pedidos de permissão em contexto de serviço; antecipação receptiva de fórmulas pode ocorrer após ensinar.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "pass",
+      "currentPhase": "island.courtesy",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.requests",
+      "rationale": "Pedidos de permissão em contexto de serviço; antecipação receptiva de fórmulas pode ocorrer após ensinar.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "permission",
+      "currentPhase": "island.courtesy",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.requests",
+      "rationale": "Pedidos de permissão em contexto de serviço; antecipação receptiva de fórmulas pode ocorrer após ensinar.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "overlap-con-permiso-alias-not-same-isolated-noun"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "country",
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.identity",
+      "rationale": "Origem e idade pertencem à apresentação ampliada; distinguir perguntas, números e estruturas EN/ES.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "city",
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.identity",
+      "rationale": "Origem e idade pertencem à apresentação ampliada; distinguir perguntas, números e estruturas EN/ES.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "language",
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.alphabet",
+      "rationale": "Dados pessoais, soletração e idioma; preservar alternativa regional sem impor sobrenome no primeiro contato.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "person",
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.description",
+      "rationale": "Descrição e concordância; referência a pessoas com contexto.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "age",
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.identity",
+      "rationale": "Origem e idade pertencem à apresentação ampliada; distinguir perguntas, números e estruturas EN/ES.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "surname",
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.alphabet",
+      "rationale": "Dados pessoais, soletração e idioma; preservar alternativa regional sem impor sobrenome no primeiro contato.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "en-GB-surname-en-US-last-name"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "word",
+      "currentPhase": "island.repair",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.repair",
+      "rationale": "Vocabulário para pedir esclarecimento e seguir instruções; ensinar função e forma antes de usá-la como comando/avaliação.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "sentence",
+      "currentPhase": "island.repair",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.repair",
+      "rationale": "Vocabulário para pedir esclarecimento e seguir instruções; ensinar função e forma antes de usá-la como comando/avaliação.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "question",
+      "currentPhase": "island.repair",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.repair",
+      "rationale": "Vocabulário para pedir esclarecimento e seguir instruções; ensinar função e forma antes de usá-la como comando/avaliação.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "answer",
+      "currentPhase": "island.repair",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.repair",
+      "rationale": "Vocabulário para pedir esclarecimento e seguir instruções; ensinar função e forma antes de usá-la como comando/avaliação.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "speak",
+      "currentPhase": "island.repair",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.repair",
+      "rationale": "Vocabulário para pedir esclarecimento e seguir instruções; ensinar função e forma antes de usá-la como comando/avaliação.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "listen",
+      "currentPhase": "island.repair",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.repair",
+      "rationale": "Vocabulário para pedir esclarecimento e seguir instruções; ensinar função e forma antes de usá-la como comando/avaliação.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "happy",
+      "currentPhase": "island.state",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.state",
+      "rationale": "Expandir estados básicos; distinguir sensação, estado e fórmula por idioma; não exigir conjugação completa de tener antes de ensiná-la.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "sad",
+      "currentPhase": "island.state",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.state",
+      "rationale": "Expandir estados básicos; distinguir sensação, estado e fórmula por idioma; não exigir conjugação completa de tener antes de ensiná-la.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "hungry",
+      "currentPhase": "island.state",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.state",
+      "rationale": "Expandir estados básicos; distinguir sensação, estado e fórmula por idioma; não exigir conjugação completa de tener antes de ensiná-la.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "es-noun-hambre-vs-en-adjective"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "thirsty",
+      "currentPhase": "island.state",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.state",
+      "rationale": "Expandir estados básicos; distinguir sensação, estado e fórmula por idioma; não exigir conjugação completa de tener antes de ensiná-la.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "es-noun-sed-vs-en-adjective"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "cold",
+      "currentPhase": "island.state",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.state",
+      "rationale": "Expandir estados básicos; distinguir sensação, estado e fórmula por idioma; não exigir conjugação completa de tener antes de ensiná-la.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "es-tener-frio-vs-en-be-cold"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "hot",
+      "currentPhase": "island.state",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.state",
+      "rationale": "Expandir estados básicos; distinguir sensação, estado e fórmula por idioma; não exigir conjugação completa de tener antes de ensiná-la.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "es-calor-vs-en-hot"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "phone",
+      "currentPhase": "island.identify",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.identify",
+      "rationale": "Identificação de objetos frequentes e reutilização em posse/leitura/localização.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "bag",
+      "currentPhase": "island.identify",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.identify",
+      "rationale": "Identificação de objetos frequentes e reutilização em posse/leitura/localização.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "book",
+      "currentPhase": "island.identify",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.identify",
+      "rationale": "Identificação de objetos frequentes e reutilização em posse/leitura/localização.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "pen",
+      "currentPhase": "island.identify",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.objects",
+      "rationale": "Objeto e artigo/gênero, com overlay MX; não exige domínio para reconhecer outros objetos.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "es-ES-boligrafo-es-MX-pluma-article"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "key",
+      "currentPhase": "island.identify",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.identify",
+      "rationale": "Identificação de objetos frequentes e reutilização em posse/leitura/localização.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "money",
+      "currentPhase": "island.identify",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.shopping",
+      "rationale": "Função de compra e pagamento, com quantidade/preço; não tratar como sinônimo de moeda/recompensa.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "one",
+      "currentPhase": "island.have",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Números básicos para quantidade, bilhetes e informações; ensinar e testar em blocos pequenos, antes de exigir.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "es-uno-vs-un-in-model"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "two",
+      "currentPhase": "island.have",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Números básicos para quantidade, bilhetes e informações; ensinar e testar em blocos pequenos, antes de exigir.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "three",
+      "currentPhase": "island.have",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Números básicos para quantidade, bilhetes e informações; ensinar e testar em blocos pequenos, antes de exigir.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "four",
+      "currentPhase": "island.have",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Números básicos para quantidade, bilhetes e informações; ensinar e testar em blocos pequenos, antes de exigir.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "five",
+      "currentPhase": "island.have",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Números básicos para quantidade, bilhetes e informações; ensinar e testar em blocos pequenos, antes de exigir.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "six",
+      "currentPhase": "island.have",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Números básicos para quantidade, bilhetes e informações; ensinar e testar em blocos pequenos, antes de exigir.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "seven",
+      "currentPhase": "island.have",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Números básicos para quantidade, bilhetes e informações; ensinar e testar em blocos pequenos, antes de exigir.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "eight",
+      "currentPhase": "island.have",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Números básicos para quantidade, bilhetes e informações; ensinar e testar em blocos pequenos, antes de exigir.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "nine",
+      "currentPhase": "island.have",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Números básicos para quantidade, bilhetes e informações; ensinar e testar em blocos pequenos, antes de exigir.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "ten",
+      "currentPhase": "island.have",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Números básicos para quantidade, bilhetes e informações; ensinar e testar em blocos pequenos, antes de exigir.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "bread",
+      "currentPhase": "island.need",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.need",
+      "rationale": "Pedidos e necessidades concretas; reutilizar padrões ensinados com novas palavras.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "milk",
+      "currentPhase": "island.need",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.menu",
+      "rationale": "Ampliação obrigatória de pedidos/alimentos com contabilidade e variante; não classificar como segredo.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "coffee",
+      "currentPhase": "island.need",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.need",
+      "rationale": "Pedidos e necessidades concretas; reutilizar padrões ensinados com novas palavras.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "fruit",
+      "currentPhase": "island.need",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.menu",
+      "rationale": "Ampliação obrigatória de pedidos/alimentos com contabilidade e variante; não classificar como segredo.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "food",
+      "currentPhase": "island.need",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.need",
+      "rationale": "Pedidos e necessidades concretas; reutilizar padrões ensinados com novas palavras.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "juice",
+      "currentPhase": "island.need",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.menu",
+      "rationale": "Ampliação obrigatória de pedidos/alimentos com contabilidade e variante; não classificar como segredo.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "es-ES-zumo-es-MX-jugo"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "left",
+      "currentPhase": "island.location",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.location",
+      "rationale": "Orientação inicial útil; ensinar preposição/direção e testar situação inédita antes de aprofundar viagens.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "right",
+      "currentPhase": "island.location",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.location",
+      "rationale": "Orientação inicial útil; ensinar preposição/direção e testar situação inédita antes de aprofundar viagens.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "near",
+      "currentPhase": "island.location",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.location",
+      "rationale": "Orientação inicial útil; ensinar preposição/direção e testar situação inédita antes de aprofundar viagens.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "far",
+      "currentPhase": "island.location",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.location",
+      "rationale": "Orientação inicial útil; ensinar preposição/direção e testar situação inédita antes de aprofundar viagens.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "street",
+      "currentPhase": "island.location",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.location",
+      "rationale": "Orientação inicial útil; ensinar preposição/direção e testar situação inédita antes de aprofundar viagens.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "model-where-is-the-street-needs-context"
+      ]
+    },
+    {
+      "source": "supplemental",
+      "id": "hotel",
+      "currentPhase": "island.location",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.location",
+      "rationale": "Orientação inicial útil; ensinar preposição/direção e testar situação inédita antes de aprofundar viagens.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "doctor",
+      "currentPhase": "island.help",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.help",
+      "rationale": "Segurança e pedido de ajuda; ensinar fórmulas completas, destinatário e contexto de urgência.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "police",
+      "currentPhase": "island.help",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.help",
+      "rationale": "Segurança e pedido de ajuda; ensinar fórmulas completas, destinatário e contexto de urgência.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "hospital",
+      "currentPhase": "island.help",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.health",
+      "rationale": "Locais de saúde em contexto; prever fórmula de sobrevivência antecipada se necessária, sem bloquear por vocabulário não ensinado.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "pharmacy",
+      "currentPhase": "island.help",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.health",
+      "rationale": "Locais de saúde em contexto; prever fórmula de sobrevivência antecipada se necessária, sem bloquear por vocabulário não ensinado.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "emergency",
+      "currentPhase": "island.help",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.help",
+      "rationale": "Segurança e pedido de ajuda; ensinar fórmulas completas, destinatário e contexto de urgência.",
+      "profile": "lexical-optional"
+    },
+    {
+      "source": "supplemental",
+      "id": "call",
+      "currentPhase": "island.help",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.help",
+      "rationale": "Segurança e pedido de ajuda; ensinar fórmulas completas, destinatário e contexto de urgência.",
+      "profile": "lexical-optional",
+      "reviewFlags": [
+        "model-call-unspecified-recipient"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-001",
+      "form": "you",
+      "rank": 1,
+      "currentPhase": "island.courtesy",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.courtesy",
+      "rationale": "Já aparecem nos blocos de agradecimento e desculpa; revisar função específica e contraste sujeito/objeto sem inferir paradigma.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "thanks",
+          "meet",
+          "and-you",
+          "repeat",
+          "how",
+          "have-water",
+          "need-help-question",
+          "can-help",
+          "help-thanks"
+        ],
+        "en-US": [
+          "thanks",
+          "meet",
+          "and-you",
+          "repeat",
+          "how",
+          "have-water",
+          "need-help-question",
+          "can-help",
+          "help-thanks"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "thanks"
+        ],
+        "en-US": [
+          "thanks"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "object-model-do-not-infer-subject"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-002",
+      "form": "i",
+      "rank": 2,
+      "currentPhase": "island.courtesy",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.courtesy",
+      "rationale": "Já aparecem nos blocos de agradecimento e desculpa; revisar função específica e contraste sujeito/objeto sem inferir paradigma.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "sorry",
+          "understand",
+          "fine",
+          "tired",
+          "not-well",
+          "have-map",
+          "yes-have",
+          "no-have",
+          "need-water",
+          "like-water",
+          "want-map",
+          "need-help",
+          "lost"
+        ],
+        "en-US": [
+          "sorry",
+          "understand",
+          "fine",
+          "tired",
+          "not-well",
+          "have-map",
+          "yes-have",
+          "no-have",
+          "need-water",
+          "like-water",
+          "want-map",
+          "need-help",
+          "lost"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "sorry"
+        ],
+        "en-US": [
+          "sorry"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-003",
+      "form": "the",
+      "rank": 3,
+      "currentPhase": "island.location",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.location",
+      "rationale": "Localização e artigo específico em modelos ensinados; there existencial é outra construção.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "where-station",
+          "where-water"
+        ],
+        "en-US": [
+          "where-station",
+          "where-water"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "where-station"
+        ],
+        "en-US": [
+          "where-station"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-004",
+      "form": "to",
+      "rank": 4,
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "desert.transport",
+      "rationale": "Destino de deslocamento; ocorrência infinitiva em nice to meet you não cobre este sentido.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "meet"
+        ],
+        "en-US": [
+          "meet"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "meet"
+        ],
+        "en-US": [
+          "meet"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "different-sense-from-core-infinitive"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-005",
+      "form": "a",
+      "rank": 5,
+      "currentPhase": "island.identify",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.identify",
+      "rationale": "Artigo/referente/demonstrativo em identificação já ensinada; manter nova combinação e gênero/contabilidade conforme língua.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "map",
+          "ticket",
+          "have-map",
+          "want-map"
+        ],
+        "en-US": [
+          "map",
+          "ticket",
+          "have-map",
+          "want-map"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "map"
+        ],
+        "en-US": [
+          "map"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-009",
+      "form": "of",
+      "rank": 9,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.menu",
+      "rationale": "Conteúdo/combinação de alimentos e bebidas; ensinar unidade e relação em modelos úteis.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-011",
+      "form": "in",
+      "rank": 11,
+      "currentPhase": "island.location",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.home",
+      "rationale": "Preposições locativas e objetos/casa; não antecipar modelos com table/bag não ensinados.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-013",
+      "form": "we",
+      "rank": 13,
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.identity",
+      "rationale": "Pronomes e concordância do presente; ensinar paradigma em contexto sem sobrecarregar apresentações iniciais.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-016",
+      "form": "he",
+      "rank": 16,
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.identity",
+      "rationale": "Pronomes e concordância do presente; ensinar paradigma em contexto sem sobrecarregar apresentações iniciais.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-017",
+      "form": "for",
+      "rank": 17,
+      "currentPhase": "island.need",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "desert.reservation",
+      "rationale": "Beneficiário/destinatário em contexto de reserva ou serviço; modelo requer ensino específico.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-019",
+      "form": "on",
+      "rank": 19,
+      "currentPhase": "island.location",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.home",
+      "rationale": "Preposições locativas e objetos/casa; não antecipar modelos com table/bag não ensinados.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-023",
+      "form": "was",
+      "rank": 23,
+      "currentPhase": "island.state",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "mountains.pastbe",
+      "rationale": "Estados passados; contato receptivo A1 pode antecipar somente fórmula ensinada, não domínio do passado na Ilha.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-026",
+      "form": "be",
+      "rank": 26,
+      "currentPhase": "island.state",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.ability",
+      "rationale": "Forma base em instrução Be careful; introduzir como bloco e contrastar com forma flexionada; testar no contexto apropriado.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "imperative-model-needs-teaching"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-028",
+      "form": "know",
+      "rank": 28,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.ability",
+      "rationale": "Conhecimento/habilidade com complemento, não sinônimo automático de can.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-030",
+      "form": "with",
+      "rank": 30,
+      "currentPhase": "island.need",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.menu",
+      "rationale": "Conteúdo/combinação de alimentos e bebidas; ensinar unidade e relação em modelos úteis.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-031",
+      "form": "but",
+      "rank": 31,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.profile",
+      "rationale": "Contraste entre proposições; não antecipar avaliação de coordenação.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-032",
+      "form": "all",
+      "rank": 32,
+      "currentPhase": "island.identify",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.description",
+      "rationale": "Descrição e quantificação de pessoas/objetos; ensinar plural e concordância antes.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-033",
+      "form": "so",
+      "rank": 33,
+      "currentPhase": "island.state",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.description",
+      "rationale": "Intensidade de estado; distinguir intensificação de consequência/conector e usos conversacionais.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-034",
+      "form": "just",
+      "rank": 34,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.need",
+      "rationale": "Limitação em pedido simples; não confundir com passado recente.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-037",
+      "form": "they",
+      "rank": 37,
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.identity",
+      "rationale": "Pronomes e concordância do presente; ensinar paradigma em contexto sem sobrecarregar apresentações iniciais.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-039",
+      "form": "get",
+      "rank": 39,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.requests",
+      "rationale": "Obter em pedido de serviço; não inferir outros sentidos de get.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-040",
+      "form": "she",
+      "rank": 40,
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.identity",
+      "rationale": "Pronomes e concordância do presente; ensinar paradigma em contexto sem sobrecarregar apresentações iniciais.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-041",
+      "form": "go",
+      "rank": 41,
+      "currentPhase": "island.location",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.routine",
+      "rationale": "Deslocamento em rotina; modelo go to work exige léxico de rotina.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-042",
+      "form": "if",
+      "rank": 42,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "future.conditions",
+      "rationale": "Condição; não exigir oração condicional em Pre-A1.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "condition-before-prerequisites"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-044",
+      "form": "out",
+      "rank": 44,
+      "currentPhase": "island.location",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "desert.directions",
+      "rationale": "Movimento, orientação e instruções; distinguir partículas e sentidos de phrasal verbs, ensinar exemplos antes.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-045",
+      "form": "about",
+      "rank": 45,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.profile",
+      "rationale": "Assunto e papel profissional; não confundir funções de about/as; validar exemplos com o inventário de profissão e leitura.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-046",
+      "form": "up",
+      "rank": 46,
+      "currentPhase": "island.location",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "desert.directions",
+      "rationale": "Movimento, orientação e instruções; distinguir partículas e sentidos de phrasal verbs, ensinar exemplos antes.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-047",
+      "form": "at",
+      "rank": 47,
+      "currentPhase": "island.location",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.time",
+      "rationale": "Local/horário e perguntas temporais; separar sentido locativo de at dos usos temporais.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-048",
+      "form": "him",
+      "rank": 48,
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.likes",
+      "rationale": "Pronomes objeto e destinatário; não inferir da forma sujeito.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-049",
+      "form": "now",
+      "rank": 49,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.help",
+      "rationale": "Urgência no pedido de ajuda; contraste temporal formal depois.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-050",
+      "form": "oh",
+      "rank": 50,
+      "currentPhase": "island.greet",
+      "decision": "extra-genuino-proposto",
+      "recommendedPhase": "island.greet",
+      "rationale": "Reconhecimento de reações/cumprimentos informais; não exigir produção nem substituir saudações/afirmação neutras; reavaliar utilidade em conversação.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-052",
+      "form": "come",
+      "rank": 52,
+      "currentPhase": "island.location",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "desert.directions",
+      "rationale": "Movimento, orientação e instruções; distinguir partículas e sentidos de phrasal verbs, ensinar exemplos antes.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-054",
+      "form": "her",
+      "rank": 54,
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.people",
+      "rationale": "Posse e relações familiares; her objeto é outro sentido.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-056",
+      "form": "yeah",
+      "rank": 56,
+      "currentPhase": "island.greet",
+      "decision": "extra-genuino-proposto",
+      "recommendedPhase": "island.greet",
+      "rationale": "Reconhecimento de reações/cumprimentos informais; não exigir produção nem substituir saudações/afirmação neutras; reavaliar utilidade em conversação.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-057",
+      "form": "will",
+      "rank": 57,
+      "currentPhase": "island.need",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "future.predictions",
+      "rationale": "Futuro/decisão; não avaliar antes de introduzir a construção.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-058",
+      "form": "got",
+      "rank": 58,
+      "currentPhase": "island.have",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Posse have got: modelo regional UK e alternativas; US não deve exigir essa realização como única correta.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "have-water"
+        ],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "have-water"
+        ],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "regional-production-not-universal"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-060",
+      "form": "think",
+      "rank": 60,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "ocean.opinions",
+      "rationale": "Opinião com estrutura e resposta curta; não inferir conhecimento da expressão por frequência.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-061",
+      "form": "as",
+      "rank": 61,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.profile",
+      "rationale": "Assunto e papel profissional; não confundir funções de about/as; validar exemplos com o inventário de profissão e leitura.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-062",
+      "form": "see",
+      "rank": 62,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.routine",
+      "rationale": "Percepção em ações cotidianas; não presumir de See you como despedida.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-063",
+      "form": "did",
+      "rank": 63,
+      "currentPhase": "island.state",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "mountains.pastquestions",
+      "rationale": "Auxiliar de pergunta passada; requer passado e base verbal.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-065",
+      "form": "who",
+      "rank": 65,
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.questions",
+      "rationale": "Perguntas de pessoa e motivo; who/why exigem contextos e ordem adequados.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-066",
+      "form": "why",
+      "rank": 66,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.questions",
+      "rationale": "Perguntas de pessoa e motivo; who/why exigem contextos e ordem adequados.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-067",
+      "form": "from",
+      "rank": 67,
+      "currentPhase": "island.location",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.identity",
+      "rationale": "Origem pessoal e be; previsto nesta fase.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-068",
+      "form": "let",
+      "rank": 68,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.requests",
+      "rationale": "Instrução e interação de serviço; ensinar verbos e estrutura local, não simplesmente acrescentar ao desafio de esclarecimento.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-069",
+      "form": "his",
+      "rank": 69,
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.people",
+      "rationale": "Posse e relações familiares; her objeto é outro sentido.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-071",
+      "form": "when",
+      "rank": 71,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.time",
+      "rationale": "Local/horário e perguntas temporais; separar sentido locativo de at dos usos temporais.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-072",
+      "form": "going",
+      "rank": 72,
+      "currentPhase": "island.need",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.now",
+      "rationale": "Ação em andamento; não confundir com futuro going to.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-073",
+      "form": "time",
+      "rank": 73,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.time",
+      "rationale": "Local/horário e perguntas temporais; separar sentido locativo de at dos usos temporais.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-074",
+      "form": "an",
+      "rank": 74,
+      "currentPhase": "island.identify",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.objects",
+      "rationale": "Contraste a/an por som, com exemplos previamente ensinados; não inferir a partir de a.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "vowel-sound-not-letter"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-075",
+      "form": "okay",
+      "rank": 75,
+      "currentPhase": "island.greet",
+      "decision": "nucleo-ilha-proposto",
+      "recommendedPhase": "island.courtesy",
+      "rationale": "Aceitação cotidiana para sustentar interação; ensinar como resposta completa.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-076",
+      "form": "back",
+      "rank": 76,
+      "currentPhase": "island.location",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "desert.directions",
+      "rationale": "Movimento, orientação e instruções; distinguir partículas e sentidos de phrasal verbs, ensinar exemplos antes.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-077",
+      "form": "look",
+      "rank": 77,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "desert.directions",
+      "rationale": "Movimento, orientação e instruções; distinguir partículas e sentidos de phrasal verbs, ensinar exemplos antes.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-078",
+      "form": "us",
+      "rank": 78,
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.likes",
+      "rationale": "Pronomes objeto e destinatário; não inferir da forma sujeito.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-079",
+      "form": "would",
+      "rank": 79,
+      "currentPhase": "island.need",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.need",
+      "rationale": "Desejo, necessidade e fórmula I'd like; would completo/alias não equivale a outros usos modais.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "expanded-form-not-literal-in-contracted-model"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-080",
+      "form": "them",
+      "rank": 80,
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.likes",
+      "rationale": "Pronomes objeto e destinatário; não inferir da forma sujeito.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-082",
+      "form": "were",
+      "rank": 82,
+      "currentPhase": "island.state",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "mountains.pastbe",
+      "rationale": "Estados passados; contato receptivo A1 pode antecipar somente fórmula ensinada, não domínio do passado na Ilha.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-083",
+      "form": "take",
+      "rank": 83,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "desert.directions",
+      "rationale": "Movimento, orientação e instruções; distinguir partículas e sentidos de phrasal verbs, ensinar exemplos antes.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-084",
+      "form": "then",
+      "rank": 84,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.schedule",
+      "rationale": "Sequência de ações após ensinar rotina e conectores.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-085",
+      "form": "had",
+      "rank": 85,
+      "currentPhase": "island.state",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "mountains.pastirregular",
+      "rationale": "Posse passada; não confundir have/had.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-086",
+      "form": "or",
+      "rank": 86,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.menu",
+      "rationale": "Oferecer alternativa em pedido; ensinar escolha e não confundir com coordenação and.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-087",
+      "form": "been",
+      "rank": 87,
+      "currentPhase": "island.state",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "mountains.experience",
+      "rationale": "Particípio em present perfect; requer auxiliar e contexto de experiência.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "perfect-before-prerequisites"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-088",
+      "form": "our",
+      "rank": 88,
+      "currentPhase": "island.name",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.people",
+      "rationale": "Posse e relações familiares; her objeto é outro sentido.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-089",
+      "form": "gonna",
+      "rank": 89,
+      "currentPhase": "island.need",
+      "decision": "extra-genuino-proposto",
+      "recommendedPhase": "future.intentions",
+      "rationale": "Redução informal de going to; reconhecer na fala após forma neutra, não exigir escrita. Fluxo atual oferece escrita, em conflito com objetivo editorial.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "editorial-recognition-only-current-writing"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-090",
+      "form": "tell",
+      "rank": 90,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.requests",
+      "rationale": "Instrução e interação de serviço; ensinar verbos e estrutura local, não simplesmente acrescentar ao desafio de esclarecimento.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-091",
+      "form": "really",
+      "rank": 91,
+      "currentPhase": "island.state",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.description",
+      "rationale": "Intensidade de estado; distinguir intensificação de consequência/conector e usos conversacionais.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-092",
+      "form": "man",
+      "rank": 92,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.description",
+      "rationale": "Descrição e quantificação de pessoas/objetos; ensinar plural e concordância antes.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-093",
+      "form": "some",
+      "rank": 93,
+      "currentPhase": "island.have",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.quantity",
+      "rationale": "Quantidade indeterminada; alias de water não comprova contraste some/any.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-094",
+      "form": "say",
+      "rank": 94,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.requests",
+      "rationale": "Instrução e interação de serviço; ensinar verbos e estrutura local, não simplesmente acrescentar ao desafio de esclarecimento.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-095",
+      "form": "hey",
+      "rank": 95,
+      "currentPhase": "island.greet",
+      "decision": "extra-genuino-proposto",
+      "recommendedPhase": "island.greet",
+      "rationale": "Reconhecimento de reações/cumprimentos informais; não exigir produção nem substituir saudações/afirmação neutras; reavaliar utilidade em conversação.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-096",
+      "form": "could",
+      "rank": 96,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.requests",
+      "rationale": "Pedido cortês produtivo; alias existente não é ensino da forma.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-097",
+      "form": "by",
+      "rank": 97,
+      "currentPhase": "island.location",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.places",
+      "rationale": "Proximidade espacial beside; não confundir com by de transporte.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-099",
+      "form": "something",
+      "rank": 99,
+      "currentPhase": "island.identify",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "city.shopping",
+      "rationale": "Referente inespecífico em necessidade/compra; introduzir após objetos e quantidades.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-100",
+      "form": "has",
+      "rank": 100,
+      "currentPhase": "island.have",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.thirdperson",
+      "rationale": "Posse de terceira pessoa; distinguir has/have e perguntas.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-007",
+      "form": "and",
+      "rank": 7,
+      "currentPhase": "island.name",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.name",
+      "rationale": "Modelos de apresentação e pergunta já ensinados; comprovar uso em nova combinação, não tradução isolada.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "and-you"
+        ],
+        "en-US": [
+          "and-you"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "and-you"
+        ],
+        "en-US": [
+          "and-you"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-010",
+      "form": "is",
+      "rank": 10,
+      "currentPhase": "island.name",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.name",
+      "rationale": "Modelos de apresentação e pergunta já ensinados; comprovar uso em nova combinação, não tradução isolada.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "my-name",
+          "where-station",
+          "where-water"
+        ],
+        "en-US": [
+          "my-name",
+          "where-station",
+          "where-water"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "my-name"
+        ],
+        "en-US": [
+          "my-name"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-012",
+      "form": "what",
+      "rank": 12,
+      "currentPhase": "island.name",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.name",
+      "rationale": "Modelos de apresentação e pergunta já ensinados; comprovar uso em nova combinação, não tradução isolada.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "your-name",
+          "meaning",
+          "what-this"
+        ],
+        "en-US": [
+          "your-name",
+          "meaning",
+          "what-this"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "your-name"
+        ],
+        "en-US": [
+          "your-name"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-018",
+      "form": "my",
+      "rank": 18,
+      "currentPhase": "island.name",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.name",
+      "rationale": "Modelos de apresentação e pergunta já ensinados; comprovar uso em nova combinação, não tradução isolada.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "my-name"
+        ],
+        "en-US": [
+          "my-name"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "my-name"
+        ],
+        "en-US": [
+          "my-name"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-021",
+      "form": "your",
+      "rank": 21,
+      "currentPhase": "island.name",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.name",
+      "rationale": "Modelos de apresentação e pergunta já ensinados; comprovar uso em nova combinação, não tradução isolada.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "your-name"
+        ],
+        "en-US": [
+          "your-name"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "your-name"
+        ],
+        "en-US": [
+          "your-name"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-006",
+      "form": "it",
+      "rank": 6,
+      "currentPhase": "island.identify",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.identify",
+      "rationale": "Artigo/referente/demonstrativo em identificação já ensinada; manter nova combinação e gênero/contabilidade conforme língua.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "water",
+          "map",
+          "ticket"
+        ],
+        "en-US": [
+          "water",
+          "map",
+          "ticket"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "water"
+        ],
+        "en-US": [
+          "water"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-015",
+      "form": "this",
+      "rank": 15,
+      "currentPhase": "island.identify",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.identify",
+      "rationale": "Artigo/referente/demonstrativo em identificação já ensinada; manter nova combinação e gênero/contabilidade conforme língua.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "what-this"
+        ],
+        "en-US": [
+          "what-this"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "what-this"
+        ],
+        "en-US": [
+          "what-this"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-051",
+      "form": "one",
+      "rank": 51,
+      "currentPhase": "island.identify",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Sobrepõe número one do banco suplementar; unir função e evidências sem fundir IDs/recibos existentes.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [
+        "one"
+      ],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "supplemental-duplicate"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-008",
+      "form": "that",
+      "rank": 8,
+      "currentPhase": "island.repair",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "village.objects",
+      "rationale": "Demonstrativo distante; that como referência à fala no chunk repeat não comprova contraste this/that.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "repeat",
+          "meaning"
+        ],
+        "en-US": [
+          "repeat",
+          "meaning"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "repeat"
+        ],
+        "en-US": [
+          "repeat"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "different-sense-from-core-reference"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-029",
+      "form": "can",
+      "rank": 29,
+      "currentPhase": "island.repair",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.repair",
+      "rationale": "Pedido com can já ensinado; habilidade como sentido novo em Vila.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "repeat",
+          "can-help"
+        ],
+        "en-US": [
+          "repeat",
+          "can-help"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "repeat"
+        ],
+        "en-US": [
+          "repeat"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-038",
+      "form": "like",
+      "rank": 38,
+      "currentPhase": "island.need",
+      "decision": "nucleo-posterior-proposto",
+      "recommendedPhase": "forest.likes",
+      "rationale": "Gostar de algo, distinto da fórmula de pedido I'd like da Ilha.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "like-water"
+        ],
+        "en-US": [
+          "like-water"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "like-water"
+        ],
+        "en-US": [
+          "like-water"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "different-sense-from-polite-would-like"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-059",
+      "form": "want",
+      "rank": 59,
+      "currentPhase": "island.need",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.need",
+      "rationale": "Desejo, necessidade e fórmula I'd like; would completo/alias não equivale a outros usos modais.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "want-map"
+        ],
+        "en-US": [
+          "want-map"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "want-map"
+        ],
+        "en-US": [
+          "want-map"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-098",
+      "form": "need",
+      "rank": 98,
+      "currentPhase": "island.need",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.need",
+      "rationale": "Desejo, necessidade e fórmula I'd like; would completo/alias não equivale a outros usos modais.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "need-water",
+          "need-help-question",
+          "need-help"
+        ],
+        "en-US": [
+          "need-water",
+          "need-help-question",
+          "need-help"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "need-water"
+        ],
+        "en-US": [
+          "need-water"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-020",
+      "form": "have",
+      "rank": 20,
+      "currentPhase": "island.have",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Posse e respostas curtas ensinadas; contraste UK/US, no/do fora desta função não inferido.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "have-map",
+          "have-water",
+          "yes-have"
+        ],
+        "en-US": [
+          "have-map",
+          "have-water"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "have-map"
+        ],
+        "en-US": [
+          "have-map"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-022",
+      "form": "do",
+      "rank": 22,
+      "currentPhase": "island.have",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Posse e respostas curtas ensinadas; contraste UK/US, no/do fora desta função não inferido.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "need-help-question"
+        ],
+        "en-US": [
+          "have-water",
+          "yes-have",
+          "need-help-question"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": [
+          "have-water"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-024",
+      "form": "no",
+      "rank": 24,
+      "currentPhase": "island.have",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Posse e respostas curtas ensinadas; contraste UK/US, no/do fora desta função não inferido.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "no-have"
+        ],
+        "en-US": [
+          "no-have"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "no-have"
+        ],
+        "en-US": [
+          "no-have"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-070",
+      "form": "yes",
+      "rank": 70,
+      "currentPhase": "island.have",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.have",
+      "rationale": "Posse e respostas curtas ensinadas; contraste UK/US, no/do fora desta função não inferido.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "yes-have"
+        ],
+        "en-US": [
+          "yes-have"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "yes-have"
+        ],
+        "en-US": [
+          "yes-have"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-025",
+      "form": "not",
+      "rank": 25,
+      "currentPhase": "island.state",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.state",
+      "rationale": "Estado, pergunta e negação nos blocos ensinados; well aparece na negação e como alternativa positiva.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "not-well"
+        ],
+        "en-US": [
+          "not-well"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "not-well"
+        ],
+        "en-US": [
+          "not-well"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-027",
+      "form": "are",
+      "rank": 27,
+      "currentPhase": "island.state",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.state",
+      "rationale": "Estado, pergunta e negação nos blocos ensinados; well aparece na negação e como alternativa positiva.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "how"
+        ],
+        "en-US": [
+          "how"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "how"
+        ],
+        "en-US": [
+          "how"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-053",
+      "form": "well",
+      "rank": 53,
+      "currentPhase": "island.state",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.state",
+      "rationale": "Estado, pergunta e negação nos blocos ensinados; well aparece na negação e como alternativa positiva.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "not-well"
+        ],
+        "en-US": [
+          "not-well"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "not-well"
+        ],
+        "en-US": [
+          "not-well"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "negative-core-context"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-055",
+      "form": "how",
+      "rank": 55,
+      "currentPhase": "island.state",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.state",
+      "rationale": "Estado, pergunta e negação nos blocos ensinados; well aparece na negação e como alternativa positiva.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "how"
+        ],
+        "en-US": [
+          "how"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "how"
+        ],
+        "en-US": [
+          "how"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-064",
+      "form": "good",
+      "rank": 64,
+      "currentPhase": "island.greet",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.greet",
+      "rationale": "Adjetivo na fórmula Good morning; não comprova uso livre de good.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "morning"
+        ],
+        "en-US": [
+          "morning"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "morning"
+        ],
+        "en-US": [
+          "morning"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-035",
+      "form": "there",
+      "rank": 35,
+      "currentPhase": "island.location",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.location",
+      "rationale": "Localização e artigo específico em modelos ensinados; there existencial é outra construção.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "there"
+        ],
+        "en-US": [
+          "there"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "there"
+        ],
+        "en-US": [
+          "there"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-036",
+      "form": "here",
+      "rank": 36,
+      "currentPhase": "island.location",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.location",
+      "rationale": "Localização e artigo específico em modelos ensinados; there existencial é outra construção.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "here"
+        ],
+        "en-US": [
+          "here"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "here"
+        ],
+        "en-US": [
+          "here"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-043",
+      "form": "right",
+      "rank": 43,
+      "currentPhase": "island.location",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.location",
+      "rationale": "Direção right já existe no banco suplementar; distinto de correto/direito.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "scaffoldCore": {
+        "en-GB": [],
+        "en-US": []
+      },
+      "literalSupplement": [
+        "right"
+      ],
+      "modelHasForm": true,
+      "reviewFlags": [
+        "supplemental-duplicate"
+      ]
+    },
+    {
+      "source": "priority",
+      "id": "freq-081",
+      "form": "where",
+      "rank": 81,
+      "currentPhase": "island.location",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.location",
+      "rationale": "Localização e artigo específico em modelos ensinados; there existencial é outra construção.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "where-station",
+          "where-water"
+        ],
+        "en-US": [
+          "where-station",
+          "where-water"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "where-station"
+        ],
+        "en-US": [
+          "where-station"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    },
+    {
+      "source": "priority",
+      "id": "freq-014",
+      "form": "me",
+      "rank": 14,
+      "currentPhase": "island.courtesy",
+      "decision": "reforco-proposto",
+      "recommendedPhase": "island.help",
+      "rationale": "Objeto em pedido de ajuda; literal também em excuse, mas testar a função em contexto.",
+      "profile": "priority-optional-cloze",
+      "literalCore": {
+        "en-GB": [
+          "excuse",
+          "can-help"
+        ],
+        "en-US": [
+          "excuse",
+          "can-help"
+        ]
+      },
+      "scaffoldCore": {
+        "en-GB": [
+          "can-help"
+        ],
+        "en-US": [
+          "can-help"
+        ]
+      },
+      "literalSupplement": [],
+      "modelHasForm": true
+    }
+  ]
+}
