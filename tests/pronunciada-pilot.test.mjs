@@ -79,3 +79,13 @@ test("Studio compares same retained blob serially and does not remount on strict
 });
 
 test("voice history is an optional Studio sink, not learner telemetry",()=>{const p=read("src/PronunciationPractice.tsx"),s=read("src/Studio.tsx"),e=read("supabase/functions/studio/index.ts");assert.match(p,/if\(!lab\?\.onTest\|\|!id\)return/);assert.match(s,/onTest:saveTest/);assert.ok(e.indexOf("user.data.user.id!==uid")<e.indexOf('if(b.action==="voice_save")'));assert.match(e,/cleanVoiceResult\(b.result\)/);assert.match(e,/delete\(\).eq\("admin_id",uid\)/);assert.match(e,/b.confirm!==true/);});
+
+test("worker warms before audio and reuses the loaded model",()=>{
+ const c=read("src/lib/local-pronunciation.ts"),w=read("public/pronunciada-worker.js"),p=read("src/PronunciationPractice.tsx");
+ assert.match(c,/active\.postMessage\(\{lang,warmup:true\}\)/);
+ assert.match(c,/if\(warming\)await warming/);
+ assert.match(c,/function dispose\(\)\{warmCancel\?\.\(\);pendingCancel\?\.\(\);release\(\);\}/);
+ assert.match(w,/if\(warmup!==true\)/);
+ assert.match(w,/if\(warmup===true\)\{reply=\{type:"warmed"\};\}else/);
+ assert.match(p,/r.start\(250\).*engine.current\?\.warm\(variant\)/);
+});
