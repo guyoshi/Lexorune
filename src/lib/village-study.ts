@@ -68,8 +68,8 @@ row("v-read","I can read.","Sé leer.","Sei ler.","Ability to read",["Diga que s
 row("v-cook","Can you cook?","¿Sabes cocinar?","Você sabe cozinhar?","Asking about cooking ability",["Pergunte se a pessoa sabe cozinhar.","Ask about the person's cooking ability."],["Para preparar um jantar, pergunte se seu colega sabe cozinhar.","To prepare dinner, ask about your colleague's cooking ability."],["Descubra se um amigo sabe cozinhar.","Ask a friend whether they can cook."]),
 row("v-drive","I can't drive.","No sé conducir.","Não sei dirigir.","Not being able to drive",["Diga que não sabe dirigir.","State you cannot drive."],["Antes de uma viagem, explique que não sabe dirigir.","Before travelling, state you cannot drive."],["Numa ficha, indique que não sabe dirigir.","On a form, state you cannot drive."]),
 row("v-write","She can write.","Sabe escribir.","Ela sabe escrever.","A woman's ability to write",["Diga que ela sabe escrever.","State that she can write."],["Sobre Ana, diga que sabe escrever.","State Ana's ability to write."],["Apresente a habilidade de uma mulher: escrever.","State a woman's ability to write."]),
-row("v-yes-can","Yes, I can.","Sí, sé.","Sim, sei.","A short positive answer about ability",["Responda que sim, sabe fazer.","Give a short positive answer about ability."],["Perguntam se sabe cozinhar; responda afirmativamente.","Someone asks if you can cook; give a short positive answer."],["Perguntam se sabe ler; responda que sim.","Someone asks if you can read; answer yes."]),
-row("v-no-can","No, I can't.","No, no sé.","Não, não sei.","A short negative answer about ability",["Responda que não sabe fazer.","Give a short negative answer about ability."],["Perguntam se sabe dirigir; responda negativamente.","Someone asks if you can drive; give a short negative answer."],["Perguntam se sabe cozinhar; responda que não.","Someone asks if you can cook; answer no."]),
+row("v-yes-can","Yes, I can.","Sí.","Sim, sei.","A short positive answer about ability",["Responda que sim, sabe fazer.","Give a short positive answer about ability."],["Perguntam se sabe cozinhar; responda afirmativamente.","Someone asks if you can cook; give a short positive answer."],["Perguntam se sabe ler; responda que sim.","Someone asks if you can read; answer yes."]),
+row("v-no-can","No, I can't.","No.","Não, não sei.","A short negative answer about ability",["Responda que não sabe fazer.","Give a short negative answer about ability."],["Perguntam se sabe dirigir; responda negativamente.","Someone asks if you can drive; give a short negative answer."],["Perguntam se sabe cozinhar; responda que não.","Someone asks if you can cook; answer no."]),
 row("v-can-help","I can help you.","Puedo ayudarte.","Posso ajudar você.","Offering help",["Diga que pode ajudar a pessoa.","Offer to help the person."],["Um vizinho precisa de ajuda; diga que pode ajudá-lo.","A neighbour needs help; offer to help them."],["Um colega tem dificuldade; diga que pode ajudar.","A colleague is struggling; offer help."])
 ]},
 {id:"village.questions",title:["Perguntas","Questions"],objective:["Formular perguntas com be e do/does.","Form questions with be and do/does."],rows:[
@@ -112,12 +112,11 @@ const alternatives:Partial<Record<string,Partial<Record<"en"|"es",readonly strin
 const enAlphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),esAlphabet="ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("");
 const enNumbers=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
 const esNumbers=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
-const alphabetNamesEn=["ay","bee","cee","dee","ee","ef","gee","aitch","i","jay","kay","el","em","en","o","pee","cue","ar","ess","tee","u","vee","double u","ex","why","zed"];
-const alphabetNamesEs=["a","be","ce","de","e","efe","ge","hache","i","jota","ka","ele","eme","ene","eñe","o","pe","cu","erre","ese","te","u","uve","uve doble","equis","ye","zeta"];
+// Letter names are taught through the sound of the displayed letter, not phonetic
+// respellings that might confuse the learner's ordinary spelling.
 function extraAlphabet(variant:TargetLocale):Row[]{
  const es=variant.startsWith("es"),letters=es?esAlphabet:enAlphabet;
- const names=es?alphabetNamesEs:alphabetNamesEn.map((n,i)=>i===25&&variant==="en-US"?"zee":n);
- const letterRows=letters.map((letter,i):Row=>row("v-letter-"+i,es?letter:names[i],es?names[i]:letter,"Nome da letra "+letter,"Name of the letter "+letter,["Escreva o nome da letra "+letter+".","Write the name of the letter "+letter+"."],["Na soletração, escreva o nome da letra "+letter+".","In spelling, write the name of the letter "+letter+"."],["Recorde o nome da letra "+letter+".","Recall the name of the letter "+letter+"."]));
+ const letterRows=letters.map((letter,i):Row=>row("v-letter-"+i,letter+".",letter+".","Letra "+letter,"Letter "+letter,["Ouça o nome da letra e identifique-a.","Listen to the letter name and identify it."],["Ouça a letra da reserva.","Listen to the letter in the booking."],["Reconheça a letra ouvida.","Recognise the letter you hear."]));
  const numberRows=enNumbers.map((n,i)=>row("v-number-"+i,n,esNumbers[i],"Número "+i,"Number "+i,["Escreva o número "+i+" por extenso.","Write the number "+i+" in words."],["No código da reserva, escreva "+i+" por extenso.","For the booking code, write "+i+" in words."],["Ao preencher um formulário, escreva "+i+" por extenso.","When filling a form, write "+i+" in words."]));
  return [...letterRows,...numberRows];
 }
@@ -140,14 +139,14 @@ export function villageAssessmentPrompt(phaseId:string,chunkId:string,variant:Ta
 }
 export function villageActivities(phase:EarlyPhase,mode:StudyMode):EarlyActivity[]{
  const make=(kind:EarlyActivity["kind"],chunk:CoreChunk,i:number):EarlyActivity=>{
- const choices=kind==="listen"||kind==="choose"?[chunk,...[1,2,3].map(offset=>phase.chunks[(i+offset)%phase.chunks.length])]:[];
+ const batch=phase.chunks.slice(Math.floor(i/4)*4,Math.floor(i/4)*4+4);const choices=kind==="listen"||kind==="choose"?[chunk,...batch.filter(c=>c.id!==chunk.id)]:[];
  const unique=[...new Map(choices.map(c=>[c.id,c])).values()];const pivot=unique.length?i%unique.length:0;
  return {id:phase.id+"."+(mode==="practice"?kind:mode)+"."+chunk.id,kind,chunk,options:[...unique.slice(pivot),...unique.slice(0,pivot)]};
  };
- if(mode==="practice")return [...phase.chunks.flatMap((c,i)=>[make("discover",c,i),make("repeat",c,i)]),...phase.chunks.map((c,i)=>make("listen",c,i)),...phase.chunks.map((c,i)=>make("choose",c,i)),...phase.chunks.map((c,i)=>make("recall",c,i))];
+ if(mode==="practice"){const out:EarlyActivity[]=[];for(let start=0;start<phase.chunks.length;start+=4){const batch=phase.chunks.slice(start,start+4);for(const [i,c] of batch.entries())out.push(make("discover",c,start+i),make("repeat",c,start+i));for(const [i,c] of batch.entries())out.push(make("listen",c,start+i));for(const [i,c] of batch.entries())if(!c.id.startsWith("v-letter-"))out.push(make("choose",c,start+i),make("recall",c,start+i));}return out;}
  // Assess the taught functions without showing the model. Alphabet/number sets retain a
  // representative selection in the checkpoint; all items remain in practice and review.
- const list=phase.id==="village.alphabet"?phase.chunks.filter(c=>!c.id.startsWith("v-letter-")&&!c.id.startsWith("v-number-")||["v-letter-0","v-letter-7","v-letter-13","v-letter-25","v-number-0","v-number-5","v-number-12","v-number-20"].includes(c.id)):phase.chunks;
+ const list=phase.id==="village.alphabet"?phase.chunks.filter(c=>!c.id.startsWith("v-letter-")&&!c.id.startsWith("v-number-")||["v-number-0","v-number-5","v-number-12","v-number-20"].includes(c.id)):phase.chunks;
  const ordered=mode==="transfer"?[...list].reverse():[...list.slice(1),list[0]];
  return ordered.map((c,i)=>make("recall",c,i));
 }
