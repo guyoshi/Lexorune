@@ -14,3 +14,6 @@ Priorizar histórias originais, fatos históricos/culturais com fontes primária
 
 ## Implementação presente
 LibraryRoom.tsx + library-room.css, catálogo vazio tipado, navegação por seis gêneros, estados vazios honestos e interface PT/EN. Integrado exclusivamente à prévia VillagePreview no Studio. Não existem livros, recomendações adaptativas reais, leitor, áudio, persistência de acervo, FSRS da biblioteca ou gate de produção. Nenhuma migração, nova dependência ou custo. Próximos passos: concluir integração real da Vila; aprovar política editorial e gêneros; autorar primeiro texto com auditoria de cobertura e direitos; implementar leitor, acesso real e revisão, testar com alunos.
+
+
+09/12/2026 — Princípios editoriais e seis gêneros aprovados por Gui. Manter catálogo vazio até novo pedido de autoramento. A aprovação não libera Mundo 2, ainda em prévia.
