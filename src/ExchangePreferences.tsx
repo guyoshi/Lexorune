@@ -1,3 +1,4 @@
+import {readAccountMemory,mergeAccountMemory} from "./lib/account-memory";
 import {GithubConnection} from "./GithubConnection";
 import {RuneIcon} from "./RuneIcon";
 import {Tip} from "./Tip";
@@ -8,10 +9,16 @@ import {supabase} from "./lib/supabase";
 import {DriveConnection} from "./DriveConnection";
 import {defaultPreferences,transports,normaliseGithubRepository} from "./lib/ai-exchange";
 import type {Preferences,Transport} from "./lib/ai-exchange";
-const fields="transport,interest,interest_detail,share_interest,github_repository,memory_questions_enabled,interest_question_state,interest_prompt_run_id,personal_memory,personalisation_consent,specific_question_asked";
+const fields="transport,github_repository";
 export const transportNames={manual:"📋 Manual / JSON",mcp:"🔌 MCP",drive:"☁ Google Drive",github:"⌘ GitHub"};
 export function transportReason(t:Transport,en:boolean){return t==="manual"?(en?"Copy/paste or JSON file.":"Copiar/colar ou arquivo JSON."):t==="mcp"?(en?"Not connected: server OAuth and client write access required.":"Não conectado: falta OAuth do servidor e acesso de escrita no cliente."):t==="drive"?(en?"Private document exchange; check connection status.":"Intercâmbio por documentos privados; verifique a conexão."):(en?"Private repository exchange; check connection status.":"Intercâmbio por repositório privado; verifique a conexão.");}
-export function useExchangePreferences(adventure:Adventure){const [prefs,setPrefs]=useState<Preferences>(defaultPreferences),[ready,setReady]=useState(false),[error,setError]=useState(false);useEffect(()=>{let alive=true;setReady(false);setError(false);setPrefs(defaultPreferences);const client=supabase;if(!client){setError(true);return;}void(async()=>{const r=await client.from("ai_exchange_preferences").select(fields).eq("adventure_id",adventure.id).maybeSingle();if(!alive)return;if(r.error){setError(true);return;}const stored=r.data as Preferences|null;setPrefs(stored?stored.personalisation_consent?stored:{...stored,interest:null,interest_detail:null,share_interest:false,memory_questions_enabled:false,personal_memory:{}}:defaultPreferences);setReady(true);})();return()=>{alive=false;};},[adventure.id]);return {prefs,setPrefs,ready,error};}
+export function useExchangePreferences(adventure:Adventure){
+ const [prefs,setPrefs]=useState<Preferences>(defaultPreferences),[ready,setReady]=useState(false),[error,setError]=useState(false),[memoryError,setMemoryError]=useState(false),[revision,setRevision]=useState<number|null>(null);
+ useEffect(()=>{let alive=true;setReady(false);setError(false);setMemoryError(false);setRevision(null);setPrefs(defaultPreferences);const client=supabase;if(!client){setError(true);return;}
+ void(async()=>{try{const [r,m]=await Promise.all([client.from("ai_exchange_preferences").select(fields).eq("adventure_id",adventure.id).maybeSingle(),readAccountMemory(adventure.user_id).then(data=>({data,failed:false}),()=>({data:null,failed:true}))]);if(!alive)return;if(r.error){setError(true);return;}setPrefs(mergeAccountMemory((r.data as Pick<Preferences,"transport"|"github_repository">|null)??defaultPreferences,m.data));setRevision(m.data?.revision??null);setMemoryError(m.failed);setReady(true);}catch{if(alive)setError(true);}})();
+ return()=>{alive=false;};},[adventure.id,adventure.user_id]);
+ return {prefs,setPrefs,ready,error,memoryError,revision,setRevision};
+}
 export function ExchangePreferences({adventure,onExit}:{adventure:Adventure;onExit:()=>void}){
  const {locale}=useUi(),en=locale==="en-GB",l=(pt:string,enText:string)=>en?enText:pt;
  const {prefs,setPrefs,ready,error}=useExchangePreferences(adventure),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),[repository,setRepository]=useState<string|null>(null);

@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+test("global account memory isolates ownership and consent, no legacy shadow writes",()=>{
+ const sql=read("supabase/pending/global-personal-memory.sql");
+ assert.ok(sql.includes("references public.profiles(user_id) on delete cascade"));
+ assert.ok(sql.includes("enable row level security"));
+ assert.ok(sql.includes("18 years"));
+ assert.ok(sql.includes("global_memory_only"));
+ assert.ok(sql.includes("review legacy optional memory"));
+ const m=read("src/lib/account-memory.ts");
+ assert.ok(m.includes('eq("revision",revision)'));
+ assert.ok(m.includes("share_interest:false"));
+ const ui=read("src/LearningMemory.tsx");
+ assert.ok(ui.includes("saveAccountMemory(adventure.user_id"));
+ assert.ok(ui.includes('eq("user_id",adventure.user_id)'));
+ const c=read("src/MemoryConsent.tsx");
+ assert.ok(c.includes("if(memory){done.current();return;"));
+ assert.ok(c.includes("todos os idiomas da sua conta"));
+});
