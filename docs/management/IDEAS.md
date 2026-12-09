@@ -70,4 +70,8 @@ Não esgota ideias históricas; conferir status e fonte antes de implementar.
 | I-049 | 09/12/2026 | Laboratório dos Sons: discriminar palavras e sons parecidos, prosódia e inteligibilidade; Gui aprovou | aprovada (conceito) | [catálogo](../game/MINIGAMES_CATALOG.md); ficha, áudio validado e autorização futura |
 | I-050 | 09/12/2026 | Fechar catálogo de dez jogos, expansões do ponto 5 e cobertura dos quatro eixos de Nation/CEFR (ponto 6), auditoria de lacunas como referência | aprovada (planejamento documentado) | G04-2 / [auditoria](../game/MINIGAMES_CATALOG.md), sem implementação nem gate cumprido; iniciar apenas por novo pedido |
 
+| I-051 | 09/12/2026 | IA nativa automática como padrão, sem seleção de IA ou transporte externo no caminho principal; preservar fallback | aprovada (implementação parcial) | [ADR-0018](../decisions/0018-native-ai-default-and-commercial-cost-gate.md), preparação automática e chat Studio, demais superfícies pendentes |
+| I-052 | 09/12/2026 | Não regenerar áudio existente por troca de modelo Fish | aprovada (regra já existente no curso) | [Fish](../technical/FISH_AUDIO.md), cache dinâmico futuro |
+| I-053 | 09/12/2026 | Desenvolvimento owner-only sem cotas de conversa; Studio mede consumo e gate obrigatório comercial antes de 1.0 | aprovada (parcialmente implementada) | [piloto](../technical/NATIVE_AI_PILOT.md), [gate G09/G10](../releases/COMMERCIAL_READINESS.md) |
+
 Entradas agrupam catálogos históricos; se uma mecânica for discutida individualmente, atribuir ID próprio e vincular ao grupo. Não presumir que todas são ideias do criador nem que foram aprovadas.

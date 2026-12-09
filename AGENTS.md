@@ -13,3 +13,5 @@ Leia primeiro [Constituição](docs/01_PROJECT_CHARTER.md) e [roteador de docume
 9. Mantenha documentação ativa sem instruções ou estados superados. Preserve decisões únicas, evidências, licenças e histórico conciso de mudanças; versões antigas ficam no Git e só são consultadas para investigação específica. Não carregar textos históricos por padrão, não reescrever histórico Git. Se uma regra antiga não foi reconciliada, verificar sua fonte e preservar a decisão útil antes de remover.
 
 Perguntas pessoais e utilização do contexto: seguir [consentimento](docs/game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md) e [chat/memória](docs/technical/LEXO_CHAT_AND_MEMORY.md); decisão aprovada, sem liberação automática de mundos ou serviços.
+
+Antes de definir preços ou avançar para 1.0, cumprir [gate comercial obrigatório de IA](docs/releases/COMMERCIAL_READINESS.md): inventário integral, custos medidos/projetados e limites Free/Pago aprovados pelo criador. Atualize inventário a cada novo uso. Owner-only sem cotas de volume não é plano público. [ADR-0018](docs/decisions/0018-native-ai-default-and-commercial-cost-gate.md).
