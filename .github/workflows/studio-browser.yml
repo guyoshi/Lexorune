@@ -7,6 +7,12 @@ on:
       - '.github/workflows/studio-browser.yml'
       - 'src/Studio.tsx'
       - 'src/MemoryConsent.tsx'
+      - 'src/lib/back-history.ts'
+      - 'src/lib/use-back-history.tsx'
+      - 'src/ConfirmExit.tsx'
+      - 'src/IslandStudy.tsx'
+      - 'src/LessonReview.tsx'
+      - 'src/AdventureView.tsx'
       - 'src/memory-consent.css'
       - 'src/GreetingRevision*.tsx'
       - 'src/StudioGreetingRevision.tsx'
@@ -121,6 +127,42 @@ jobs:
               await p.getByRole('heading',{name:'Consent fixture complete'}).waitFor();
               assert.equal(consentWrites.length,3);
               await c.unroute('https://studio-fixture.supabase.co/rest/v1/learner_personal_memory**');
+              // Use the browser's real same-document history, not a click on the UI Back control.
+              await p.goto(origin+'/tests/studio-preview.html?back-sentinel=1');
+              await p.getByRole('heading',{name:'Antes do aplicativo'}).waitFor();
+              await p.goto(origin+'/tests/studio-preview.html?back=1');
+              const depth=async n=>p.waitForFunction(d=>history.state?.lexoruneBackV1?.depth===d,n);
+              const nativeBack=async()=>p.evaluate(()=>history.back());
+              await p.getByRole('heading',{name:'Início teste'}).waitFor();await depth(0);
+              await p.getByRole('button',{name:'Abrir cadastro teste'}).click();await depth(1);
+              for(let n=2;n<=3;n++){await p.getByRole('button',{name:'Avançar teste'}).click();await depth(n);}
+              await nativeBack();await p.getByRole('heading',{name:'Cadastro teste 2'}).waitFor();await depth(2);
+              await nativeBack();await p.getByRole('heading',{name:'Cadastro teste 1'}).waitFor();await depth(1);
+              await nativeBack();await p.getByRole('heading',{name:'Início teste'}).waitFor();await depth(0);
+              await p.getByRole('button',{name:'Abrir configurações teste'}).click();await depth(1);
+              await p.getByRole('button',{name:'Aparência',exact:true}).click();await depth(2);
+              await nativeBack();await p.locator('.settings[data-mobile-open="false"]').waitFor();await depth(1);
+              await nativeBack();await p.getByRole('heading',{name:'Início teste'}).waitFor();await depth(0);
+              await p.getByRole('button',{name:'Abrir mapa teste'}).click();await depth(1);
+              await p.getByRole('button',{name:'library',exact:true}).click();await depth(2);
+              const backLibrary=p.getByRole('dialog',{name:'Biblioteca'});
+              await backLibrary.getByRole('button',{name:/Test story/}).click();await depth(3);
+              await backLibrary.getByRole('button',{name:'Hello',exact:true}).click();await depth(4);
+              await nativeBack();await backLibrary.locator('.room-glossary').waitFor({state:'detached'});await depth(3);
+              await nativeBack();await backLibrary.getByRole('button',{name:/Test story/}).waitFor();await depth(2);
+              await nativeBack();await backLibrary.waitFor({state:'detached'});await depth(1);
+              await p.getByRole('button',{name:'Abrir aula teste'}).click();await depth(3);
+              await p.getByLabel('Resposta teste').fill('keep this draft');
+              await nativeBack();await p.getByRole('alertdialog').waitFor();await depth(3);
+              await p.getByRole('button',{name:'Continuar aula',exact:true}).click();
+              assert.equal(await p.getByLabel('Resposta teste').inputValue(),'keep this draft');
+              await nativeBack();await p.getByRole('alertdialog').waitFor();await depth(3);
+              await p.getByRole('alertdialog').getByRole('button',{name:'Sair',exact:true}).click();
+              await p.getByRole('heading',{name:'Mapa de teste'}).waitFor();await depth(1);
+              await nativeBack();await p.getByRole('heading',{name:'Início teste'}).waitFor();await depth(0);
+              await nativeBack();await p.getByRole('heading',{name:'Antes do aplicativo'}).waitFor();
+              console.log(name,'real history Back: wizard, settings, glossary, room, protected lesson draft and normal root exit passed');
+
               console.log(name,'optional consent: explicit yes/no, existing choice, age protection and layout passed');
               await c.route('**/pronunciada/v2/targets/en.json',r=>r.fulfill({json:{'Good morning!':{words:[{}]}}}));
               await p.goto(origin+'/tests/studio-preview.html');

@@ -30,7 +30,7 @@ export class BackHistory{
  attach(id:string){
   if(this.attached)return;
   this.attached=true;this.pending=null;
-  const old=readBackMark(this.port.state());
+  const stored=readBackMark(this.port.state()),old=stored?.id===id?stored:null;
   this.id=old?.id??id;this.depth=old?.depth??0;
   if(!old)this.port.replace({id:this.id,depth:0});
   this.request();

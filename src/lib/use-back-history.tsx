@@ -4,6 +4,8 @@ import {BackHistory,backMarker,screenPath} from "./back-history";
 import type {BackMark} from "./back-history";
 
 export const BackHistoryContext=createContext<BackHistory|null>(null);
+// Reuse only within this document (e.g. remount); never replay old account state after reload.
+let documentBackId:string|undefined;
 function stateWith(mark:BackMark){
  const current=window.history.state;
  return {...(current&&typeof current==="object"?current:{}),[backMarker]:mark};
@@ -27,7 +29,7 @@ export function useScreenHistory<T extends string>(initial:()=>T,root:T,transien
  useLayoutEffect(()=>{
   const pop=(e:PopStateEvent)=>history.pop(e.state);
   window.addEventListener("popstate",pop);
-  history.attach(crypto.randomUUID());
+  history.attach(documentBackId??=crypto.randomUUID());
   return()=>{window.removeEventListener("popstate",pop);history.detach();};
  },[history]);
  const navigate=useCallback<Dispatch<SetStateAction<T>>>(action=>{

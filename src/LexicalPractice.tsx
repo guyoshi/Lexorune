@@ -1,3 +1,4 @@
+import {useBackLayer} from "./lib/use-back-history";
 import {useEffect,useRef,useState} from "react";
 import type {Adventure} from "./lib/onboarding";
 import type {LexicalSet} from "./lib/island-lexical";
@@ -36,6 +37,7 @@ export function LexicalPractice({adventure,set,onExit}:{adventure:Adventure;set:
    if(modality==="recognition"){if(grade==="correct"){setWrong(false);setMode("write");}else{setWrong(true);setMode("learn");}}else{setFeedback(grade);setMode("feedback");}
   }catch{setError(true);}finally{lock.current=false;setBusy(false);}
  }
+ useBackLayer(1,()=>{if(busy||lock.current)return false;onExit();return true;},55);
  if(!entry)return <button onClick={onExit}>{l("Voltar","Back")}</button>;
  const pool=entries.filter(x=>x.id!==entry.id&&x.meaning[n]!==entry.meaning[n]&&!x.aliases.some(a=>entry.aliases.includes(a)));const choices=stableChoices([entry,...pool.slice(0,2)],entry.id);
  return <section className="practice lexical-practice"><button className="corner-exit secondary" aria-label={l("Voltar à fase","Back to stage")} onClick={onExit}><RuneIcon name="exit"/></button><span className="eyebrow">{l("Vocabulário extra","Extra vocabulary")}</span><h2 id="heading">{set.title[n]}</h2>
