@@ -7,7 +7,7 @@ export const SFX={
  note:file("answer-correct-alt"),incorrect:file("answer-incorrect"),complete:file("activity-complete"),
  victory:file("stage-victory"),confetti:file("celebration-confetti"),applause:file("celebration-applause"),reward:file("skill-reward"),
  reviewComplete:file("review-complete"),dailyGoal:file("daily-goal"),bossVictory:file("major-victory-welcome"),portal:file("world-portal"),
- welcome:file("major-victory-welcome"),tip:file("tip-important"),bossLaugh:file("boss-laugh"),popup:file("popup-notification"),launch:file("app-opening")
+ welcome:file("major-victory-welcome"),tip:file("tip-important"),help:file("tip-help"),bossLaugh:file("boss-laugh"),popup:file("popup-notification"),launch:file("app-opening")
 } as const;
 export type SfxName=keyof typeof SFX;
 export type AudioScene="silent"|"world"|"archipelago";
@@ -73,8 +73,8 @@ export function playSfxOnce(name:SfxName,key:string){if(["complete","reviewCompl
 export function playSfxSequence(names:readonly SfxName[],key:string){if(names.some(n=>["victory","bossVictory","reward","reviewComplete","confetti"].includes(n)))haptic("complete","sequence:"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember("sequence:"+key))return false;const token=epoch;void(async()=>{for(const n of names){if(token!==epoch||!await perform(n,token))break;}})();return true;}
 export function feedbackSound(result:"correct"|"incorrect"|"note",kind:"recognition"|"production"="recognition"):SfxName{return result==="correct"?(kind==="production"?"correctAlt":"correct"):result;}
 export function playFeedback(result:"correct"|"incorrect"|"note",key:string,kind:"recognition"|"production"="recognition"){haptic(result,"feedback:"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember("feedback:"+key))return false;return playSfx(feedbackSound(result,kind));}
-export function buttonSound(label:string,kind:"normal"|"map"|"back"|"tip"|"nav"|"none"="normal"):SfxName|null{
- if(kind==="none")return null;if(kind==="map")return "select";if(kind==="back")return "back";if(kind==="tip")return "tip";if(kind==="nav")return "tap";
+export function buttonSound(label:string,kind:"normal"|"map"|"back"|"tip"|"help"|"nav"|"none"="normal"):SfxName|null{
+ if(kind==="none")return null;if(kind==="map")return "select";if(kind==="back")return "back";if(kind==="tip")return "tip";if(kind==="help")return "help";if(kind==="nav")return "tap";
  return /^(voltar|retornar|sair|cancelar|back\b|go back\b|leave\b|cancel\b|sign out\b)/i.test(label.trim())?"back":"tap";
 }
 // Opening is authorized only by a painted, loaded ordinary-learner screen.
@@ -86,7 +86,7 @@ export function installSfx(){
  if(typeof document==="undefined")return()=>{};
  function unlock(){const c=audioContext();if(!c)return false;unlocked=true;void c.resume().then(()=>{reconcile();tryOpening();}).catch(()=>{});return tryOpening();}
  const onClick=(e:Event)=>{if(!e.isTrusted)return;const opening=unlock();const target=e.target instanceof Element?e.target.closest("button"):null;if(!target||target.disabled||opening||!enabled)return;
-  const kind=target.dataset.sfx==="none"?"none":target.dataset.sfx==="tip"?"tip":target.matches(".archipelago-node,.atlas-node")?"map":target.matches(".corner-exit,.intro-skip")||target.dataset.sfx==="back"?"back":target.closest(".rune-nav")?"nav":"normal";
+  const kind=target.dataset.sfx==="none"?"none":target.dataset.sfx==="tip"?"tip":target.dataset.sfx==="help"?"help":target.matches(".archipelago-node,.atlas-node")?"map":target.matches(".corner-exit,.intro-skip")||target.dataset.sfx==="back"?"back":target.closest(".rune-nav")?"nav":"normal";
   const name=buttonSound(target.getAttribute("aria-label")??target.textContent??"",kind);if(name)playSfx(name);
  };
  const onKey=(e:KeyboardEvent)=>{if(e.isTrusted&&!e.repeat&&(e.key==="Enter"||e.key===" "))unlock();};

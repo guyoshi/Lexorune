@@ -1,4 +1,7 @@
 # Changelog
+## 09/12/2026 — efeito sonoro de ajuda
+09/12/2026 — Gui escolheu o último efeito de liecio-menu-button-pack-190040-unused-03-05.mp3 para ?. Arquivo fornecido de 1,758 s analisado por RMS e isolado entre 1,415 e 1,520 s (grupo final, ataque ~1,43 s, cauda até ~1,50 s), recodificado MP3 64 kbps, 1253 bytes, git blob 9a729fbad03be3d525bf2d76c42ed16d675e0521 conferido com bytes locais. `Tip` de ajuda usa data-sfx=help para abrir/fechar em desktop/mobile, delegação única do motor, sem som de clique duplicado; nota ! mantém regra anterior; mute, volume e ducking preservados. Outros sons e pack original intactos. Licença de origem ainda não verificada. CI/publicação e teste auditivo no jogo pendentes. Versão 0.2.0 mantida.
+
 ## 09/12/2026 — bandeiras da interface e replay administrativo
 09/12/2026 — Gui aprovou bandeiras também em Configurações > Aparência > Interface: SVG BR/GB locais (mesma fonte MIT de public/flags), mantendo seleção, nomes acessíveis e tooltip em desktop/mobile. Removido Rever abertura (teste) das configurações de aluno; disponível exclusivamente no Studio > Validação > Abertura do jogo, após snapshot autorizado e nova verificação de acesso ao clicar. Usa Intro existente, retorna ao Studio, restaura cena sonora, não marca introSeen, não altera progresso nem exige perfil de aluno; abertura automática original preservada. Testes estruturais adicionados; CI/publicação e validação física pendentes. Sem banco, dependências ou versão nova (0.2.0).
 

@@ -147,6 +147,15 @@
       "endSeconds": null,
       "sha": "576d0617702a14c5459bd38a932c72935aaa5597",
       "bytes": 31178
+    },
+    {
+      "source": "assets/sounds/liecio-menu-button-pack-190040-unused-03-05.mp3",
+      "file": "public/audio/sfx/tip-help.mp3",
+      "startSeconds": 1.415,
+      "endSeconds": 1.52,
+      "sha": "9a729fbad03be3d525bf2d76c42ed16d675e0521",
+      "bytes": 1253,
+      "provenance": "User uploaded remaining pack; last audible group only, cropped from supplied file; MP3 64 kbps. Licence verification pending."
     }
   ],
   "licence": "User-supplied assets; preserve original creator/source filenames. Licence verification pending; no new purchases.",
