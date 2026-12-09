@@ -1,3 +1,4 @@
+import {detailDialogues} from "./memory-dialogues.ts";
 import {islandImmersionLines,immersionEntries} from "./lexo-immersion.ts";
 import {moreGeneral,moreInterests} from "./lexo-variety.ts";
 import {discoveriesFor,discoveryText} from "./lexo-discoveries.ts";
@@ -378,7 +379,7 @@ const holidays:Record<string,readonly Pair[]>={
  ]
 };
 export type PractisedPhrase={id:string;phrase:string;practisedAt?:string};
-export type LexoContext={dueCount?:number;worldId?:string;locale:string;country:string;birthDate?:string|null;interest?:string|null;practised:readonly PractisedPhrase[];completed:number;target?:string;immersionIds?:readonly string[]};
+export type LexoContext={dueCount?:number;worldId?:string;locale:string;country:string;birthDate?:string|null;interest?:string|null;interestDetail?:string|null;practised:readonly PractisedPhrase[];completed:number;target?:string;immersionIds?:readonly string[]};
 const lang=(locale:string)=>locale==="en-GB"?1:0;
 const day=(now:Date)=>[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
 export function occasion(ctx:LexoContext,now:Date){const md=day(now).slice(5);const birthday=ctx.birthDate?.slice(5);if(birthday===md||birthday==="02-29"&&md==="02-28"&&new Date(now.getFullYear(),1,29).getMonth()!==1)return "birthday";return holidays[ctx.country+":"+md]?ctx.country+":"+md:calendarOccasion(ctx.country,now)??(holidays[md]?md:null);}
@@ -423,6 +424,7 @@ export function linePool(ctx:LexoContext,now:Date,imported:readonly LexoLine[]=[
  const pool=retained(lines("general","",generalPairs,ctx.locale),activeGeneral);
  for(const entry of discoveriesFor(ctx.target??"",ctx.completed))pool.push({id:"discovery:"+entry.id,category:"discovery",binding:entry.id,text:discoveryText(entry,ctx.locale),phrase:entry.phrase,region:entry.region});
  if(ctx.interest&&Object.hasOwn(interests,ctx.interest))pool.push(...interestLines(ctx.interest,ctx.locale));
+ if(ctx.interest&&ctx.interestDetail&&Object.hasOwn(detailDialogues,ctx.interestDetail)){const key=ctx.interestDetail;pool.push({id:"interest:detail:"+key,category:"interest",binding:ctx.interest,text:detailDialogues[key][lang(ctx.locale)]});}
  for(const item of ctx.practised.slice(0,20))pool.push(...lines("practice",item.id,practice,ctx.locale).map(x=>({...x,text:x.text.replace("{phrase}",()=>item.phrase),phrase:item.phrase})));
  pool.push(...contextualLines(ctx.practised.slice(0,20),ctx.locale));
  if((ctx.dueCount??0)>0)pool.push(...lines("practice","review-due",duePairs,ctx.locale));
@@ -524,6 +526,7 @@ export function lexoEditorialCatalogue():EditorialLine[]{
  const out:EditorialLine[]=[];
  const add=(category:EditorialCategory,binding:string,values:readonly Pair[],prefix:string=category)=>values.forEach(([pt,en],i)=>out.push({id:prefix+":"+binding+":"+i,category,binding,pt,en}));
  generalPairs.forEach(([pt,en],i)=>{if(!activeGeneral.has(i))return;const mood=generalMood({id:"general::"+i,category:"general",binding:"",text:pt});out.push({id:"general::"+i,category:mood==="humour"?"humour":mood==="rest"?"rest":"encouragement",binding:"",pt,en});});
+ for(const [key,value] of Object.entries(detailDialogues))out.push({id:"interest:detail:"+key,category:"interest",binding:key,pt:value[0],en:value[1]});
  for(const [key,value] of Object.entries(interests))[...value,...(moreInterests[key]??[])].forEach(([pt,en],i)=>{if(activeInterest.has(i))out.push({id:"interest:"+key+":"+i,category:"interest",binding:key,pt,en});});
  add("practice","{item_id}",practice);for(const [id,[pt,en]] of Object.entries(contextualPairs))out.push({id:"practice:"+id+":context-0",category:"practice",binding:id,pt,en});add("practice","review-due",duePairs);add("birthday","birthday",birthdays);
  for(const key of new Set([...Object.keys(holidays),...Object.keys(fixedOccasions),...Object.keys(movingOccasions)])){
