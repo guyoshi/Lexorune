@@ -13,10 +13,10 @@ export async function synchroniseGreeting(a:JourneyScope,ctx:LexoContext,now:Dat
    const remote=doc?parseLineState(doc.payload.state):null,local=readLineState(scope,ctx.locale),fallback=readLineState(scope+":fallback",ctx.locale);const newest=remote&&local?(remote.slot.slice(0,10)>=local.slot.slice(0,10)?remote:local):remote??local;const state=newest||fallback?{...(newest??{slot:"",id:"",recent:[]}),visits:recentLineVisits(now,[...(remote?.visits??[]),...(local?.visits??[]),...(fallback?.visits??[])]),recent:[...new Set([...(remote?.recent??[]),...(local?.recent??[]),...(fallback?.recent??[])])].slice(-30),recentText:[...new Set([...(remote?.recentText??[]),...(local?.recentText??[]),...(fallback?.recentText??[])])].slice(-30)}:null;
    const lines=doc?imported(doc.payload.lines):readImportedLines(scope,ctx.locale);
    const allowed=lines.filter(x=>x.category!=="interest"||shareInterest);
-   let choices:LexoLine[]=[],fallback=selectLine(ctx,now,scope,state,allowed,owner?(c,d)=>{choices=[d,...c.filter(x=>x.id!==d.id)].slice(0,8);return undefined;}:undefined);
+   let choices:LexoLine[]=[],localPick=selectLine(ctx,now,scope,state,allowed,owner?(c,d)=>{choices=[d,...c.filter(x=>x.id!==d.id)].slice(0,8);return undefined;}:undefined);
    const eligible=choices.filter(x=>["general","interest","practice","discovery"].includes(x.category)&&x.text.length<=220).map(({id,category,text})=>({id,category,text}));
-   const selected=owner&&eligible.length>1?await chooseCompanion(a.id,"daily_greeting",fallback.state.slot+":"+ctx.locale+":"+ctx.worldId,eligible):undefined;
-   const picked=selected?selectLine(ctx,now,scope,state,allowed,()=>selected):fallback;
+   const selected=owner&&eligible.length>1?await chooseCompanion(a.id,"daily_greeting",localPick.state.slot+":"+ctx.locale+":"+ctx.worldId,eligible):undefined;
+   const picked=selected?selectLine(ctx,now,scope,state,allowed,()=>selected):localPick;
    if(!doc||JSON.stringify(remote)!==JSON.stringify(picked.state)){
     const rev=await writeSyncDocument(a,kind,doc?.revision??0,{state:picked.state,lines});if(rev===null)return null;
    }
