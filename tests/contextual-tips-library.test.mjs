@@ -7,7 +7,7 @@ test("grammar recap requires practice or approval; orientation alone may precede
  const s=read("src/IslandStudy.tsx");
  assert.match(s,/\(phase\.chunks\.length===0\|\|practiced\|\|approval\)&&<Tip/);
  assert.doesNotMatch(s,/important seenKey=\{phaseId\}/);
- assert.match(s,/study&&a\.kind==="discover"&&\(\(\)=>\{const note=discoveryLanguageNote/);
+ assert.match(s,/const discoveryNote=a\.kind==="discover"\?discoveryLanguageNote/);assert.match(s,/notes=\{a\.kind==="discover"&&\(discoveryNote\|\|bridge\|\|scaffold\.length>0\)/);assert.match(read("src/LessonPrompt.tsx"),/notes&&<Tip kind="info"/);
  assert.match(s,/<Tip kind=\{phase\.chunks\.length===0\?"help":"note"\} label=\{phase\.chunks\.length===0\?l\("Orientação da fase","Stage guidance"\):l\("Resumo gramatical","Grammar recap"\)\}/);assert.doesNotMatch(s,/<summary>\{l\("Resumo gramatical","Grammar recap"\)\}/);
 });
 test("greeting notes do not reveal later expressions; variants and support language respected",()=>{
