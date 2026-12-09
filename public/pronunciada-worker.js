@@ -11,11 +11,14 @@ async function asset(path,format){
 async function digest(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");}
 self.onmessage=async e=>{
  if(busy)return;busy=true;
- const {lang,phrase,samples,smokeTarget,labStrictness}=e.data||{};
+ const {lang,phrase,samples,smokeTarget,labStrictness,warmup}=e.data||{};
  let failure="recording",reply;
  try{
-  if(!["en","es"].includes(lang)||typeof phrase!=="string"||!phrase.trim()||phrase.length>160||!(samples instanceof Float32Array)||samples.length<3200||samples.length>208000||samples.some(x=>!Number.isFinite(x)||Math.abs(x)>1.01))throw Error("invalid recording");
-  if(Math.sqrt(samples.reduce((s,x)=>s+x*x,0)/samples.length)<0.004)throw Error("quiet recording");
+  if(!["en","es"].includes(lang))throw Error("invalid language");
+  if(warmup!==true){
+   if(typeof phrase!=="string"||!phrase.trim()||phrase.length>160||!(samples instanceof Float32Array)||samples.length<3200||samples.length>208000||samples.some(x=>!Number.isFinite(x)||Math.abs(x)>1.01))throw Error("invalid recording");
+   if(Math.sqrt(samples.reduce((s,x)=>s+x*x,0)/samples.length)<0.004)throw Error("quiet recording");
+  }
   failure="assets";
   if(scorer&&loadedLang!==lang)throw Error("language changed");
   if(!scorer){
@@ -41,6 +44,7 @@ self.onmessage=async e=>{
   if(scorer.language!==lang)throw Error("wrong language model");
   loadedLang=lang;
   }
+  if(warmup===true){reply={type:"warmed"};}else{
   failure="reference";
   const target=smokeTarget===true?await asset("samples/"+lang+".target.json","json"):Object.hasOwn(targets,phrase)?targets[phrase]:null;
   if(!target||!Array.isArray(target.words)||!target.words.length)throw Error("reference unavailable");
@@ -49,6 +53,7 @@ self.onmessage=async e=>{
   const result=typeof labStrictness==='number'&&Number.isFinite(labStrictness)&&labStrictness>=0&&labStrictness<=1?scorer.score(samples,16000,target,labStrictness):scorer.score(samples,16000,target,0.3);
   if(result?.error)throw Error("scoring unavailable");
   reply={type:"result",result};
+  }
  }catch(err){
   const message=err instanceof Error?err.message:"unavailable";
   const code=message==="reference unavailable"?"reference":message==="quiet recording"?"quiet":failure;
