@@ -39,3 +39,20 @@ test("fixture generator preserves SQL dollar quoting and rollback boundary",()=>
  assert.ok(sql.includes("create trigger grade_island_receipt"));
  assert.ok(sql.includes("experiment failed to roll back"));
 });
+
+import {candidateEngineSQL} from "../scripts/greeting-candidate-engine.mjs";
+test("candidate engine preserves legacy entry points and scopes evidence to the persisted revision",()=>{
+ const sql=candidateEngineSQL();
+ assert.ok(sql.includes("new.content_revision:='legacy-'||v_version"));
+ assert.ok(sql.includes("revision practice required"));
+ assert.ok(sql.includes("revision retention not due"));
+ assert.ok(sql.includes("legacy retention not due"));
+ assert.ok(sql.includes("granted_route_access"));
+ assert.ok(sql.includes("and k.content_revision=v_run.content_revision"));
+ assert.ok(sql.includes("on conflict do nothing returning true into v_granted"));
+ assert.ok(sql.includes("SECURITY DEFINER"));
+ assert.throws(()=>candidateEngineSQL("unrecognised source"),/missing legacy engine/);
+ const fixture=buildGreetingFixture();
+ assert.ok(fixture.includes("candidate unlock counted as legacy transfer"));
+ assert.ok(fixture.includes("legacy run failed with candidate engine installed"));
+});
