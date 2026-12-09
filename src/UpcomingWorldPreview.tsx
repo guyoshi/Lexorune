@@ -1,11 +1,13 @@
 import {useEffect,useRef,useState} from "react";
+import {RoomExperience} from "./RoomExperience";
+import type {RoomKind} from "./lib/collections/model";
 import {useUi} from "./lib/i18n";
 import {upcomingWorlds,upcomingRoute,upcomingTrails,forestPortal,readPreviewFocus,savePreviewFocus,previewPortalCrossing} from "./lib/upcoming-world-maps";
 import type {UpcomingWorld,MapLocale} from "./lib/upcoming-world-maps";
 import "./upcoming-world-preview.css";
 export function UpcomingWorldPreview(){
  const {locale}=useUi(),en=locale==="en-GB",l=(pt:string,gb:string)=>en?gb:pt;
- const [world,setWorld]=useState<UpcomingWorld>("forest"),[variant,setVariant]=useState<MapLocale>("en-GB"),[index,setIndex]=useState(()=>readPreviewFocus("forest","en-GB")),[showExtras,setShowExtras]=useState(false),[extra,setExtra]=useState<string|null>(null);
+ const [world,setWorld]=useState<UpcomingWorld>("forest"),[variant,setVariant]=useState<MapLocale>("en-GB"),[index,setIndex]=useState(()=>readPreviewFocus("forest","en-GB")),[showExtras,setShowExtras]=useState(false),[extra,setExtra]=useState<string|null>(null),[room,setRoom]=useState<RoomKind|null>(null);
  const [missing,setMissing]=useState(false),[transition,setTransition]=useState(false),[retry,setRetry]=useState(0);
  const scroll=useRef<HTMLDivElement>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),entered=useRef(false);
  useEffect(()=>()=>{if(timer.current!==null)clearTimeout(timer.current);},[]);
@@ -25,8 +27,9 @@ export function UpcomingWorldPreview(){
  {route.map((p,i)=><button type="button" className="upcoming-node" key={p.id} style={{left:p.xy[0]+"%",top:p.xy[1]+"%"}} aria-pressed={i===index} aria-label={p.order+". "+l(...p.name)} title={l(...p.name)} disabled={transition||missing} onClick={()=>selectPhase(i)}>{p.order}</button>)}
  {showExtras&&config.extras.map(p=><button type="button" key={p.id} className="upcoming-node upcoming-extra" aria-label={l(...p.name)} aria-pressed={extra===p.id} style={{left:p.xy[0]+"%",top:p.xy[1]+"%"}} disabled={transition||missing} onClick={()=>setExtra(p.id)}>{p.kind==="cinema"?"▶":p.kind==="games"?"♟":p.kind==="postcard"?"▣":"✦"}</button>)}
  </div></div>{transition&&<div className="upcoming-fade" aria-hidden="true"/>}</div>
- <div aria-live="polite">{selectedExtra?<><h3>{l(...selectedExtra.name)}</h3><p>{l("Reserva opcional, sem conteúdo.","Optional slot, no content.")} · {selectedExtra.anchor}{selectedExtra.proposedAnchor&&" · "+l("âncora proposta","proposed anchor")}</p></>:<><h3>{current.order}/{route.length} · {l(...current.name)}</h3><small>{current.id}</small><p>{l("Aula ainda não criada.","Lesson not authored yet.")}</p>{current.id==="desert.a1check"&&<p className="hint">{l("Travessia final A1 — avaliação futura, não certificação.","Final A1 crossing — future assessment, not certification.")}</p>}</>}</div>
+ <div aria-live="polite">{selectedExtra?<><h3>{l(...selectedExtra.name)}</h3><p>{l("Reserva opcional, sem conteúdo.","Optional slot, no content.")} · {selectedExtra.anchor}{selectedExtra.proposedAnchor&&" · "+l("âncora proposta","proposed anchor")}</p>{(selectedExtra.kind==="cinema"||selectedExtra.kind==="games")&&<button type="button" className="secondary" onClick={()=>setRoom(selectedExtra.kind as RoomKind)}>{l("Entrar (prévia)","Enter (preview)")}</button>}</>:<><h3>{current.order}/{route.length} · {l(...current.name)}</h3><small>{current.id}</small><p>{l("Aula ainda não criada.","Lesson not authored yet.")}</p>{current.id==="desert.a1check"&&<p className="hint">{l("Travessia final A1 — avaliação futura, não certificação.","Final A1 crossing — future assessment, not certification.")}</p>}</>}</div>
  <div className="upcoming-controls"><button type="button" className="secondary" disabled={index===0||transition||missing} onClick={()=>selectPhase(index-1)}>{l("Anterior","Previous")}</button><button type="button" disabled={index===route.length-1||transition||missing} onClick={()=>selectPhase(index+1)}>{l("Próxima fase","Next stage")}</button></div>
  {world==="forest"&&<p className="hint">{l("Passagem entre níveis: transição visual em teste no Studio, sem mecânica de jogo ativa.","Connection between levels: visual transition in Studio testing, no active game mechanic.")}</p>}
+ {room&&<RoomExperience kind={room} variant={variant} approved={route.slice(0,index+1).map(p=>p.id)} preview onExit={()=>setRoom(null)}/>}
  </section>;
 }
