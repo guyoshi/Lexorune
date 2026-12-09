@@ -23,7 +23,7 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 | Gate | Status | Evidência | Restante |
 |---|---|---|---|
 | G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Documentação e arte reorganizadas; vistas curriculares e núcleo compartilhado; JSONs consolidados; [ensaio de roteamento](../history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md); [CI aprovado](https://github.com/guyoshi/Lexorune/actions/runs/48338220077); verificação HTTP real pendente |
-| G03-2 | em andamento | [triagem, revisão 01 e candidato de Cumprimentos](../pedagogy/ISLAND_CORE_AUDIT.md), 18310895 (09/12/2026): 7/6 blocos EN/ES em staging, testes autorados | Compatibilidade de revisão por fase/run, regressão SQL, cliente e evidências; completar oral/criação/revisão, courtesy/repair e demais unidades; avaliação Pre-A1 e piloto humano |
+| G03-2 | em andamento | [triagem, revisão 01 e contrato de retomada](../pedagogy/ISLAND_CORE_AUDIT.md), 95a8daf9 e 1a2da807 (09/12/2026): resolvedor/compilador e protótipo SQL fora das migrations | Importação de chaves, teste SQL descartável, start/grade e evidência por revisão, cliente, oral/criação/revisão; courtesy/repair e demais unidades, Pre-A1 e piloto humano |
 | G03-3 | pendente | — | Comprovar critérios do gate acima |
 | G03-4 | pendente | Três fundos autorais de Biblioteca/Cinema/Jogos conectados ao manifesto (09/12/2026); arte apenas | Conteúdo, integração real da Vila, som, piloto, gates e E2E; a arte não conclui o marco |
 | G03-5 | pendente | — | Comprovar critérios do gate acima |
