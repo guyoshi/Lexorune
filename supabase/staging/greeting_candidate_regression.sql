@@ -10,12 +10,15 @@ insert into lexorune_private.greeting_candidate_enrollment select id from public
 insert into public.locale_phase_approvals(adventure_id,user_id,phase_id,target_locale,route_version,transfer_at,retained_at)
 values('d3000000-0000-4000-8000-000000000001','d4000000-0000-4000-8000-000000000001','island.greet','en-GB','0.1.0',now()-interval '4 days',now()-interval '3 days');
 create temporary table candidate_prior_approval as select * from public.locale_phase_approvals where adventure_id='d3000000-0000-4000-8000-000000000001';
+do $
+begin
+ if has_table_privilege('authenticated','lexorune_private.phase_revision_evidence','SELECT') or has_table_privilege('authenticated','lexorune_private.greeting_candidate_enrollment','INSERT') then raise exception 'private revision data exposed';end if;
+end $;
 -- Enrollment alone is not activation: candidate remains disabled.
 set local role authenticated;
 do $$
 begin
  perform set_config('request.jwt.claim.sub','d4000000-0000-4000-8000-000000000001',true);
- if has_table_privilege('authenticated','lexorune_private.phase_revision_evidence','SELECT') or has_table_privilege('authenticated','lexorune_private.greeting_candidate_enrollment','INSERT') then raise exception 'private revision data exposed';end if;
  begin
   insert into public.island_study_runs(adventure_id,phase_id,mode) values('d3000000-0000-4000-8000-000000000001','island.greet','transfer');
   raise exception 'disabled candidate bypassed legacy practice';
