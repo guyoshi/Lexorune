@@ -27,9 +27,9 @@ Deno.serve(async req=>{
  // A human must verify a dedicated free-only organisation first. No billing upgrade or automatic enable.
  const enabled=Deno.env.get("LEXORUNE_AI_PILOT_ENABLED")==="true"&&Deno.env.get("LEXORUNE_AI_FREE_ACCOUNT_CONFIRMED")==="true"&&!!key;
  if(b.action==="status"){
-  const [summary,recent]=await Promise.all([admin.rpc("lexorune_ai_pilot_summary"),admin.from("lexorune_ai_pilot_usage").select("purpose,created_at,reserved_tokens,input_tokens,output_tokens,status,elapsed_ms").order("created_at",{ascending:false}).limit(10)]);
-  if(summary.error||recent.error||!summary.data)return reply({error:"ledger_unavailable"},503);
-  return reply({enabled,keyConfigured:!!key,fishKeyConfigured:!!Deno.env.get("FISH_AUDIO_API_KEY")?.trim(),model:pilotModel,ownerDevelopment:true,limits:{completion:pilotMaxCompletion},...summary.data,recent:recent.data??[]});
+  const [summary,recent,history]=await Promise.all([admin.rpc("lexorune_ai_pilot_summary"),admin.from("lexorune_ai_pilot_usage").select("purpose,created_at,reserved_tokens,input_tokens,output_tokens,status,elapsed_ms").order("created_at",{ascending:false}).limit(10),admin.rpc("lexorune_ai_cost_history")]);
+  if(summary.error||recent.error||history.error||!summary.data||!history.data)return reply({error:"ledger_unavailable"},503);
+  return reply({enabled,keyConfigured:!!key,fishKeyConfigured:!!Deno.env.get("FISH_AUDIO_API_KEY")?.trim(),model:pilotModel,ownerDevelopment:true,limits:{completion:pilotMaxCompletion},...summary.data,costHistory:history.data,recent:recent.data??[]});
  }
  if(!uuid(b.requestId)||!["test","prepare_world"].includes(b.action))return reply({error:"invalid"},400);
  if(!enabled)return reply({error:"disabled"},503);
