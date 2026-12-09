@@ -119,8 +119,12 @@ Deno.serve(async req=>{
   const allowMemory=consent&&m.data?.interest===null&&m.data?.interest_question_state==="unasked";
   course={variant:input.variant,ui,goal:["travel","work","everyday","study","culture","other"].includes(a.data.goal)?a.data.goal:"other",declaredLevel:["beginner","some","intermediate","advanced","unsure"].includes(a.data.self_reported_level)?a.data.self_reported_level:"unsure",approvedPhases:ids.slice(0,8),reviewedExamples:examples,interest,allowMemory};
   memoryRevision=allowMemory?Number(m.data?.revision):null;chatInput=input;purpose="chat";messages=contextualLexoMessages(input,course);
+  // Trim optional context before refusing a long prompt; never trim learner intent silently.
+  while(pilotReservation(messages)>3500&&course.reviewedExamples.length){course.reviewedExamples.pop();messages=contextualLexoMessages(input,course);}
+  if(pilotReservation(messages)>3500&&input.history){delete input.history;messages=contextualLexoMessages(input,course);}
+  while(pilotReservation(messages)>3500&&course.approvedPhases.length){course.approvedPhases.pop();messages=contextualLexoMessages(input,course);}
  }else{
-  const input=parsePilotInput(b);if(!input)return reply({error:"invalid"},400);messages=pilotMessages(input);purpose=input.purpose;
+  const input=parsePilotInput(b);if(!input)return reply({error:"invalid"},400);const blocked=lexoGuard(input.message);if(blocked)return reply({result:localLexoRedirect(input.ui,blocked),usage:{inputTokens:0,outputTokens:0,reserved:0,elapsed:0},speechRequestId:null,local:true});if(input.history&&(lexoGuard(input.history.learner)||lexoGuard(input.history.lexo)))delete input.history;messages=pilotMessages(input);purpose=input.purpose;
  }
  const reserved=pilotReservation(messages);
  if(reserved>3500)return reply({error:"size"},400);
@@ -134,6 +138,7 @@ Deno.serve(async req=>{
   if(response.ok){const data=await response.json();inputTokens=safeCount(data.usage?.prompt_tokens);outputTokens=safeCount(data.usage?.completion_tokens);result=worldOptions?parseWorldPackReply(data.choices?.[0]?.message?.content,worldOptions):companionOptions?parseCompanionReply(data.choices?.[0]?.message?.content,companionOptions):course&&chatInput?parseContextualLexoReply(data.choices?.[0]?.message?.content,chatInput,course):parsePilotReply(data.choices?.[0]?.message?.content);if(result&&inputTokens!==null&&outputTokens!==null)status="ok";}
  }catch{/* No retry; uncertain provider usage remains reserved. */}
  const elapsed=Math.min(120000,Date.now()-start);
+ if(status==="ok"&&b.action==="test"&&result&&"feedback" in result&&typeof result.feedback==="string"&&lexoGuard([result.feedback,result.next].filter(Boolean).join(" ")))result=localLexoRedirect(b.ui,"redirect");
  const spoken=status==="ok"&&b.action==="test"&&result&&"feedback" in result&&typeof result.feedback==="string"?chatSpeechText([result.feedback,result.next].filter(Boolean).join("\n")):null;
  const reply_audio_hash=spoken?await chatReplyHash(b.variant,spoken):null;
  const settled=await admin.from("lexorune_ai_pilot_usage").update({status,input_tokens:inputTokens,output_tokens:outputTokens,elapsed_ms:elapsed,reply_audio_hash}).eq("request_id",b.requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();

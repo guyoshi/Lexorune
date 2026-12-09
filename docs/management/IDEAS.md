@@ -21,8 +21,8 @@ Implementada nestas entradas significa contrato/registro gravado, não aplicaç�
 | I-010 | 08/12/2026 | Studio focado em observação real, QA e calibração, não editor duplicado | implementada (parcial) | 0.3/0.8 / [Studio](../technical/STUDIO_IMPLEMENTATION.md) |
 | I-011 | 08/12/2026 | Pronúncia local automática na repetição elegível, sem nota/gate | implementada (piloto) | 0.3 / [Pronunciada](../technical/PRONUNCIADA_PILOT.md) |
 | I-012 | 09/12/2026 | Biblioteca global seis gêneros, livros só após novo pedido | aprovada (prévia) | 0.3 / [biblioteca](../game/LIBRARY_EDITORIAL_DESIGN.md) |
-| I-013 | 09/12/2026 | Memória global consentida e perguntas naturais nos mundos; extração automática de fatos das conversas solicitada para backlog | implementada (parcial); extração pendente; proposta de memória seletiva sem chamada adicional aguarda aprovação | 0.3/0.8 / [consentimento](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md), [memória/chat](../technical/LEXO_CHAT_AND_MEMORY.md) |
-| I-014 | 09/12/2026 | IA nativa pedagógica, esclarecimento de dúvidas em aulas (backlog confirmado), aplicação espontânea, voz futura | aprovada (piloto interno; dúvidas em aula pendentes; proposta contextual ? aguarda aprovação) | 0.6/0.8 / [piloto](../technical/NATIVE_AI_PILOT.md) |
+| I-013 | 09/12/2026 | Memória global consentida e perguntas naturais nos mundos; extração automática de fatos das conversas solicitada para backlog | implementada (parcial); extração inicial de categoria explícita de interesse no WhatsLexo; campos adicionais e recuperação seletiva pendentes | 0.3/0.8 / [consentimento](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md), [memória/chat](../technical/LEXO_CHAT_AND_MEMORY.md) |
+| I-014 | 09/12/2026 | IA nativa pedagógica, esclarecimento de dúvidas em aulas (backlog confirmado), aplicação espontânea, voz futura | aprovada (piloto interno; dúvidas em aula pendentes; motor contextual e filtros iniciais no WhatsLexo) | 0.6/0.8 / [piloto](../technical/NATIVE_AI_PILOT.md) |
 | I-015 | 09/12/2026 | Chegada cinematográfica atlas e mapa local | implementada (Ilha) | 0.3 / [chegada](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md) |
 | I-016 | 09/12/2026 | Evento mudança de plataforma/aviso de partida Deserto | ideia | 0.4 / [arte](../game/DESERT_MAP_ART.md), decisão futura |
 | I-017 | 07/12/2026 | Segredos ambientais sem anúncio, ajuda contextual | aprovada (parcial) | 0.3/0.4 / [espaços](../game/WORLD_OPTIONAL_SPACES.md) |
@@ -75,3 +75,5 @@ Não esgota ideias históricas; conferir status e fonte antes de implementar.
 | I-053 | 09/12/2026 | Desenvolvimento owner-only sem cotas de conversa; Studio mede consumo e gate obrigatório comercial antes de 1.0 | aprovada (parcialmente implementada) | [piloto](../technical/NATIVE_AI_PILOT.md), [gate G09/G10](../releases/COMMERCIAL_READINESS.md) |
 
 Entradas agrupam catálogos históricos; se uma mecânica for discutida individualmente, atribuir ID próprio e vincular ao grupo. Não presumir que todas são ideias do criador nem que foram aprovadas.
+
+| I-054 | 09/12/2026 | WhatsLexo: nome oficial, entrada junto ao Lexo em Aventura; conversa focada em idiomas, respostas curtas e filtros antiabuso | aprovada (piloto parcial do proprietário) | [contrato chat](../technical/LEXO_CHAT_AND_MEMORY.md) |
