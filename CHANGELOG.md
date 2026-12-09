@@ -1,4 +1,7 @@
 # Changelog
+## 09/12/2026 — fundos dos três espaços opcionais
+- Três artes WebP autorais integradas ao manifesto de Biblioteca, Cinema e Salão de Jogos. Cinema mantém tela vazia para vídeo e cortina animada separada; salas preservam fallback. Sem livros, filmes, jogos, áudio novo ou liberação de mundo. [Contrato](docs/game/OPTIONAL_ROOM_EXPERIENCE.md).
+
 ## 09/12/2026 — espaços opcionais, leitor e cinema
 - Estrutura compartilhada de coleção progressiva, Biblioteca, Cinema e Salão de Jogos, transições, prévia Studio, narração editorial e manifestos de mídia. Sem conteúdo real ou liberação de mundo. [Contrato](docs/game/OPTIONAL_ROOM_EXPERIENCE.md).
 

@@ -25,3 +25,15 @@ test("room transitions cover the mounted map, restore audio, respect reduced mot
  const room=read("src/RoomExperience.tsx"),css=read("src/room-experience.css"),learner=read("src/VillageLearnerMap.tsx"),preview=read("src/UpcomingWorldPreview.tsx"),studio=read("src/Studio.tsx");assert.match(room,/el.showModal\(\)/);assert.match(room,/enter-close/);assert.match(room,/exit-open/);assert.match(room,/prefers-reduced-motion/);assert.match(room,/setAudioScene\(originalScene.current\)/);assert.match(css,/room-cinema .room-transition-left/);assert.match(learner,/library&&eligible&&<DeferredScreen>/);assert.match(learner,/village.profile.*approved/);assert.match(preview,/<RoomExperience kind=\{room\}.*preview/);assert.match(studio,/section==="spaces"&&<StudioSpaces/);
  assert.doesNotMatch(read("src/AdventureView.tsx"),/UpcomingWorldPreview/);assert.match(read("src/RoomCollection.tsx"),/createCourseAudioPlayer/);assert.match(read("src/RoomCollection.tsx"),/preload="metadata"/);assert.match(read("src/RoomCollection.tsx"),/!preview&&adventureId/);assert.doesNotMatch(read("src/RoomCollection.tsx"),/functions.invoke|world_approvals/);
 });
+
+
+test("each optional room loads a committed WebP in its first world",()=>{
+ const paths={library:"/worlds/02-village/locations/library.webp",games:"/worlds/03-forest/locations/game-hall.webp",cinema:"/worlds/04-city/locations/cinema.webp"};
+ for(const [kind,path] of Object.entries(paths)){
+  assert.equal(roomPresentation[kind].background,path);
+  const image=readFileSync(new URL("../public"+path,import.meta.url));
+  assert.ok(image.length>100_000);
+  assert.equal(image.toString("ascii",0,4),"RIFF");
+  assert.equal(image.toString("ascii",8,12),"WEBP");
+ }
+});
