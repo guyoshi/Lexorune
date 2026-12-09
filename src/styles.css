@@ -608,3 +608,66 @@ button.hold-record{touch-action:none;user-select:none;-webkit-user-select:none;-
  :root[data-keyboard-open] .lesson-fit:has(.lesson-primary){padding-bottom:12px}
  :root[data-keyboard-open] .lesson-fit .lesson-primary:not(:disabled):active{transform:none}
 }
+
+/* Lesson design system, intentionally scoped: worlds and conversational bubbles keep their identity. */
+.lesson-fit{--lesson-bg:#f5f2e9;--lesson-card:#fffdfa;--lesson-ink:#29333d;--lesson-muted:#59646d;--lesson-edge:#d6d3c9;--lesson-accent:#357965;--lesson-progress:#46947d;--lesson-gold:#f6ca75;--surface:var(--lesson-card);--bg:var(--lesson-bg);--ink:var(--lesson-ink);--muted:var(--lesson-muted);--soft:var(--lesson-bg);--field:var(--lesson-card);--border:var(--lesson-edge);--line:var(--lesson-edge);--accent:var(--lesson-accent);color:var(--lesson-ink);display:flex;flex-direction:column;gap:12px;min-width:0;width:100%;text-align:left}
+:root[data-theme=dark] .lesson-fit{--lesson-bg:#17212b;--lesson-card:#263541;--lesson-ink:#f5f0e5;--lesson-muted:#b8c5cf;--lesson-edge:#465965;--lesson-accent:#83cbb6;--lesson-progress:#83cbb6}
+@media(prefers-color-scheme:dark){:root[data-theme=auto] .lesson-fit{--lesson-bg:#17212b;--lesson-card:#263541;--lesson-ink:#f5f0e5;--lesson-muted:#b8c5cf;--lesson-edge:#465965;--lesson-accent:#83cbb6;--lesson-progress:#83cbb6}}
+.phase-scene:has(.lesson-fit){background:var(--bg);background-image:none}
+.phase-scene-card:has(.lesson-fit){padding:0!important;max-width:680px;background:transparent;border:0;box-shadow:none}
+.lesson-fit{background:var(--lesson-bg);border-radius:20px;padding:20px;box-shadow:none}
+.lesson-fit .phase-checklist{margin:0;gap:5px}
+.lesson-fit .phase-checklist .is-current{background:transparent;color:var(--lesson-muted);border:0;font-size:.78rem;padding:0}
+.lesson-fit .page-heading{margin:0;gap:6px;min-height:44px}
+.lesson-fit .page-heading h2{font-size:clamp(1.25rem,4.7vw,1.65rem);color:var(--lesson-ink)}
+.lesson-fit>progress{display:block;width:100%;height:8px!important;margin:0;appearance:none;border:0;border-radius:20px;background:var(--lesson-edge);overflow:hidden;accent-color:var(--lesson-progress)}
+.lesson-fit>progress::-webkit-progress-bar{background:var(--lesson-edge);border-radius:20px}
+.lesson-fit>progress::-webkit-progress-value{background:var(--lesson-progress);border-radius:20px}
+.lesson-fit>progress::-moz-progress-bar{background:var(--lesson-progress)}
+.lesson-fit .lesson-prompt{width:100%;min-width:0;margin:0;display:grid;gap:10px;background:transparent;border:0}
+.lesson-fit .lesson-mentor{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--lesson-muted)}
+.lesson-fit .lesson-mentor img{width:36px;height:36px;object-fit:contain}
+.lesson-fit .lesson-mentor strong{color:var(--lesson-ink)}
+.lesson-fit .lesson-prompt-body{display:grid;gap:7px;min-width:0}
+.lesson-fit .lesson-prompt-body>p{margin:0!important;line-height:1.45;text-align:left}
+.lesson-fit .lesson-prompt-body>p:has(strong){font-size:.92rem}
+.lesson-fit .lesson-expression{width:100%;border:1px solid var(--lesson-edge);background:var(--lesson-card);border-radius:16px;padding:14px;display:grid;gap:8px;min-width:0}
+.lesson-fit .lesson-expression-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;color:var(--lesson-muted)}
+.lesson-fit .lesson-expression .phrase{color:var(--lesson-ink);background:transparent;border:0;box-shadow:none;font-size:clamp(1.65rem,6.6vw,2.4rem);line-height:1.25;overflow-wrap:anywhere;padding:10px 0 2px;margin:0;text-align:center}
+.lesson-fit .lesson-translation{font-size:1rem;text-align:center;color:var(--lesson-muted);margin:0!important}
+.lesson-fit .lesson-expression-audio{display:flex;justify-content:center;margin-top:3px}
+.lesson-fit button.compact-listen{background:var(--lesson-card);color:var(--lesson-accent);width:48px;min-width:48px;max-width:48px;height:48px;min-height:48px;border:1px solid var(--lesson-edge);border-radius:50%;box-shadow:none;padding:0;margin:0 auto}
+.lesson-fit .tip-button{min-width:36px;width:36px;height:36px;min-height:36px;border:1px solid var(--lesson-edge);color:var(--lesson-accent);background:var(--lesson-card);box-shadow:none;margin:0}
+.lesson-fit .tip-box{background:var(--lesson-card);color:var(--lesson-ink);border-color:var(--lesson-edge);max-width:min(280px,76vw);text-align:left}
+.lesson-fit .chunk-pattern{background:var(--lesson-card);border:1px solid var(--lesson-edge);border-radius:12px;padding:10px;color:var(--lesson-ink)}
+.lesson-fit .choices{display:grid;gap:8px;width:100%;margin:0}
+.lesson-fit .choices .choice{background:var(--lesson-card);color:var(--lesson-ink);border:1px solid var(--lesson-edge);box-shadow:none;border-radius:12px;min-height:48px;padding:10px 14px;text-align:left;font-family:inherit}
+.lesson-fit .choices .choice.selected,.lesson-fit .choices .choice[aria-pressed=true]{border:2px solid var(--lesson-accent);background:color-mix(in srgb,var(--lesson-card) 86%,var(--lesson-accent))}
+.lesson-fit .choices .choice.feedback-correct,.lesson-fit .adaptive-feedback.correct{background:#dceee2;color:#255c3c;border-color:#65aa86}
+.lesson-fit .choices .choice.feedback-incorrect,.lesson-fit .adaptive-feedback.incorrect{background:#f9e3df;color:#8c3229;border-color:#cc796d}
+.lesson-fit .adaptive-feedback.note{background:#fff1d2;color:#684711;border-color:#c49c50}
+.lesson-fit .adaptive-feedback{border:1px solid;border-radius:12px;padding:12px;box-shadow:none;text-align:left}
+.lesson-fit .adaptive-feedback p,.lesson-fit .adaptive-feedback strong{color:inherit}
+:root[data-theme=dark] .lesson-fit .choices .choice.feedback-correct,:root[data-theme=dark] .lesson-fit .adaptive-feedback.correct{background:#204437;color:#bcebd0;border-color:#65aa86}
+:root[data-theme=dark] .lesson-fit .choices .choice.feedback-incorrect,:root[data-theme=dark] .lesson-fit .adaptive-feedback.incorrect{background:#492b2b;color:#ffd2c9;border-color:#ce897d}
+:root[data-theme=dark] .lesson-fit .adaptive-feedback.note{background:#45331c;color:#ffe3a3;border-color:#d6ad61}
+@media(prefers-color-scheme:dark){:root[data-theme=auto] .lesson-fit .choices .choice.feedback-correct,:root[data-theme=auto] .lesson-fit .adaptive-feedback.correct{background:#204437;color:#bcebd0;border-color:#65aa86}:root[data-theme=auto] .lesson-fit .choices .choice.feedback-incorrect,:root[data-theme=auto] .lesson-fit .adaptive-feedback.incorrect{background:#492b2b;color:#ffd2c9;border-color:#ce897d}:root[data-theme=auto] .lesson-fit .adaptive-feedback.note{background:#45331c;color:#ffe3a3;border-color:#d6ad61}}
+.lesson-fit input,.lesson-fit textarea{background:var(--lesson-card);color:var(--lesson-ink);border-color:var(--lesson-edge)}
+.lesson-fit .lesson-primary{background:var(--lesson-gold);color:#29333d;border:1px solid #d5ab60;border-radius:14px;box-shadow:none;font-family:inherit;font-weight:700;min-height:48px}
+.lesson-fit .lesson-primary:disabled{opacity:.55}
+.lesson-fit button:focus-visible,.lesson-fit input:focus-visible{outline:2px solid var(--lesson-accent);outline-offset:3px}
+@media(max-width:999px){
+ .phase-scene:has(.lesson-fit){padding:0;align-items:stretch}
+ .phase-scene-card:has(.lesson-fit){max-width:none;border-radius:0}
+ .lesson-fit{min-height:100dvh;border-radius:0;padding:12px max(16px,env(safe-area-inset-right)) 20px max(16px,env(safe-area-inset-left));gap:10px}
+ .lesson-fit:has(.lesson-primary){padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ .lesson-fit .lesson-primary{bottom:calc(12px + env(safe-area-inset-bottom));width:min(calc(100% - 32px),592px);box-shadow:0 0 0 10px var(--lesson-bg)}
+ .lesson-fit .lesson-expression{padding:10px 14px}
+ .lesson-fit .lesson-mentor img{width:32px;height:32px}
+ .lesson-fit .lesson-expression .phrase{padding:5px 0 0}
+ .lesson-fit .phase-checklist li:not(.is-current){display:none}
+ .lesson-fit[data-feedback=true] .choices .choice:not([aria-pressed=true]):not(.feedback-correct){display:none}
+ :root[data-keyboard-open] .lesson-fit{min-height:var(--visual-height,100dvh)}
+ :root[data-keyboard-open] .lesson-fit:has(.lesson-primary){padding-bottom:12px}
+}
+@media(max-width:999px) and (max-height:650px){.lesson-fit{gap:7px}.lesson-fit .lesson-expression{gap:4px;padding:8px 12px}.lesson-fit .lesson-prompt{gap:5px}.lesson-fit .lesson-mentor img{width:28px;height:28px}}
