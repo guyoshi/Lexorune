@@ -29,18 +29,20 @@ import {announcementTemplate,parseAnnouncement} from "./lib/release-announcement
 import {buildId,devices,variants,statuses,studioTests,validationFor,countPassed} from "./lib/studio";
 import type {Device,Variant,TestStatus,Snapshot,Validation} from "./lib/studio";
 type Section="overview"|"validation"|"voice"|"lessons"|"review"|"curriculum"|"media"|"releases"|"ai"|"lexo"|"spaces";
-const modules:readonly {id:Section;icon:string;pt:string;en:string}[]=[
- {id:"overview",icon:"home",pt:"Visão geral",en:"Overview"},
- {id:"validation",icon:"check",pt:"Validação",en:"Validation"},
- {id:"voice",icon:"mic",pt:"Voz",en:"Voice"},
- {id:"lessons",icon:"book",pt:"Aulas",en:"Lessons"},
- {id:"spaces",icon:"map",pt:"Espaços opcionais",en:"Optional spaces"},
- {id:"lexo",icon:"chat",pt:"Falas do Lexo",en:"Lexo dialogue"},
- {id:"ai",icon:"plug",pt:"IA e personalização",en:"AI and personalisation"},
- {id:"review",icon:"brain",pt:"Revisão",en:"Review"},
- {id:"curriculum",icon:"map",pt:"Currículo",en:"Curriculum"},
- {id:"media",icon:"sound",pt:"Áudio e mídia",en:"Audio and media"},
- {id:"releases",icon:"chat",pt:"Novidades",en:"Announcements"}
+type ModuleGroup="management"|"learning"|"content"|"technology";
+const moduleGroups:readonly {id:ModuleGroup;pt:string;en:string}[]=[{id:"management",pt:"Gestão",en:"Management"},{id:"learning",pt:"Aprendizagem",en:"Learning"},{id:"content",pt:"Conteúdo",en:"Content"},{id:"technology",pt:"Tecnologia",en:"Technology"}];
+const modules:readonly {id:Section;icon:string;pt:string;en:string;group:ModuleGroup}[]=[
+ {id:"overview",group:"management",icon:"home",pt:"Visão geral",en:"Overview"},
+ {id:"validation",group:"management",icon:"check",pt:"Validação",en:"Validation"},
+ {id:"voice",group:"learning",icon:"mic",pt:"Voz",en:"Voice"},
+ {id:"lessons",group:"learning",icon:"book",pt:"Aulas",en:"Lessons"},
+ {id:"spaces",group:"content",icon:"map",pt:"Espaços opcionais",en:"Optional spaces"},
+ {id:"lexo",group:"content",icon:"chat",pt:"Falas do Lexo",en:"Lexo dialogue"},
+ {id:"ai",group:"technology",icon:"plug",pt:"IA e personalização",en:"AI and personalisation"},
+ {id:"review",group:"learning",icon:"brain",pt:"Revisão",en:"Review"},
+ {id:"curriculum",group:"learning",icon:"map",pt:"Currículo",en:"Curriculum"},
+ {id:"media",group:"content",icon:"sound",pt:"Áudio e mídia",en:"Audio and media"},
+ {id:"releases",group:"management",icon:"chat",pt:"Novidades",en:"Announcements"}
 ];
 export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<void>}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
@@ -49,8 +51,9 @@ export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<
  async function openReplay(){if(!snapshot||replayBusy)return;setReplayBusy(true);setReplayError(false);try{if(await checkStudioAccess()==="allowed")setReplay(true);else setReplayError(true);}catch{setReplayError(true);}finally{setReplayBusy(false);}}
  useEffect(()=>{if(!replay)return;setAudioScene("world");return()=>setAudioScene("silent");},[replay]);
  const update=(v:Validation)=>setSnapshot(s=>s?{...s,validations:[v,...s.validations.filter(x=>!(x.build_id===v.build_id&&x.test_key===v.test_key&&x.device===v.device&&x.variant===v.variant))]}:s);
- return <section className="studio"><header className="studio-header"><div><h2 id="heading">Lexorune Studio</h2><small>v{appVersion} · {buildId.slice(0,12)}</small></div><div className="studio-header-actions"><button className="secondary icon-action" onClick={onExit}><RuneIcon name="map"/>{l("Jogo","Game")}</button>{onLogout&&<button className="secondary icon-action" onClick={()=>void onLogout()}><RuneIcon name="exit"/>{l("Sair","Sign out")}</button>}</div></header>
- {!snapshot?<div role="status" className="notice">{error?<>{l("Acesso não autorizado ou painel indisponível.","Access denied or Studio unavailable.")}<button className="secondary" onClick={()=>setReload(n=>n+1)}>{l("Tentar novamente","Retry")}</button></>:l("Verificando acesso e dados…","Checking access and data…")}</div>:<div className="studio-layout"><nav className="studio-nav" aria-label="Studio">{modules.map(m=><button type="button" key={m.id} className={"secondary studio-tab "+(section===m.id?"selected":"")} aria-current={section===m.id?"page":undefined} onClick={()=>setSection(m.id)}><RuneIcon name={m.icon}/>{l(m.pt,m.en)}</button>)}</nav><div className="studio-content">
+ const activeModule=modules.find(m=>m.id===section)!;
+ return <section className="studio"><header className="studio-header"><div><h2 id="heading">Lexorune Studio</h2><small>v{appVersion} · {buildId.slice(0,12)}</small></div><div className="studio-header-actions"><button className="secondary icon-action" aria-label={l("Jogo","Game")} title={l("Voltar ao jogo","Back to game")} onClick={onExit}><RuneIcon name="map"/><span>{l("Jogo","Game")}</span></button>{onLogout&&<button className="secondary icon-action" aria-label={l("Sair","Sign out")} title={l("Sair","Sign out")} onClick={()=>void onLogout()}><RuneIcon name="exit"/><span>{l("Sair","Sign out")}</span></button>}</div></header>
+ {!snapshot?<div role="status" className="notice">{error?<>{l("Acesso não autorizado ou painel indisponível.","Access denied or Studio unavailable.")}<button className="secondary" onClick={()=>setReload(n=>n+1)}>{l("Tentar novamente","Retry")}</button></>:l("Verificando acesso e dados…","Checking access and data…")}</div>:<div className="studio-layout"><div className="studio-mobile-navigation"><div className="studio-section-picker"><RuneIcon name={activeModule.icon}/><select aria-label={l("Seção do Studio","Studio section")} value={section} onChange={e=>{setSection(e.currentTarget.value as Section);window.scrollTo({top:0});}}>{moduleGroups.map(g=><optgroup key={g.id} label={l(g.pt,g.en)}>{modules.filter(m=>m.group===g.id).map(m=><option key={m.id} value={m.id}>{l(m.pt,m.en)}</option>)}</optgroup>)}</select></div></div><nav className="studio-nav" aria-label="Studio">{modules.map(m=><button type="button" key={m.id} className={"secondary studio-tab "+(section===m.id?"selected":"")} aria-current={section===m.id?"page":undefined} onClick={()=>setSection(m.id)}><RuneIcon name={m.icon}/>{l(m.pt,m.en)}</button>)}</nav><div className="studio-content">
  {section==="overview"&&<Overview snapshot={snapshot} onRefresh={()=>setReload(n=>n+1)} onValidate={()=>setSection("validation")}/>}
  {section==="validation"&&<><div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div><ValidationPanel rows={snapshot.validations} onSave={update}/></>}
  {section==="voice"&&<VoiceLab/>}

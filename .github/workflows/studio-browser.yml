@@ -90,7 +90,35 @@ jobs:
               await p.screenshot({path:'studio-'+name+'.png',fullPage:true});
               const fit=async()=>{const d=await p.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.w+2,JSON.stringify(d));};
               await fit();
-              await p.getByRole('button',{name:'Validação',exact:true}).click();
+              const sectionPicker=p.getByRole('combobox',{name:'Seção do Studio'});
+              const studioNav=p.locator('.studio-nav');
+              const goSection=async(id,label)=>{
+                if(name==='mobile'){await sectionPicker.selectOption(id);assert.equal(await sectionPicker.inputValue(),id);}
+                else await studioNav.getByRole('button',{name:label,exact:true}).click();
+              };
+              if(name==='mobile'){
+                assert.ok(await sectionPicker.isVisible());
+                assert.equal(await studioNav.isVisible(),false);
+                assert.equal(await sectionPicker.locator('option').count(),11);
+                assert.equal(await sectionPicker.locator('optgroup').count(),4);
+                const oldViewport=p.viewportSize();
+                await p.setViewportSize({width:360,height:640});
+                await fit();
+                assert.ok(await sectionPicker.isVisible());
+                const top=await p.getByRole('heading',{name:'Saúde do produto'}).boundingBox();
+                assert.ok(top&&top.y<200,'mobile navigation must leave content visible near the top');
+                await goSection('curriculum','Currículo');
+                await p.getByRole('heading',{name:'Cobertura do primeiro mundo'}).waitFor();
+                await goSection('overview','Visão geral');
+                await p.getByRole('heading',{name:'Saúde do produto'}).waitFor();
+                await p.screenshot({path:'studio-mobile-360-navigation.png'});
+                if(oldViewport)await p.setViewportSize(oldViewport);
+              }else{
+                assert.ok(await studioNav.isVisible());
+                assert.equal(await sectionPicker.isVisible(),false);
+                assert.equal(await studioNav.getByRole('button').count(),11);
+              }
+              await goSection('validation','Validação');
               await p.getByLabel('Resultado manual').selectOption('passed');
               await p.getByLabel('Observações (sem dados pessoais)').fill('Synthetic validation only');
               await p.getByRole('button',{name:'Salvar resultado'}).click();
@@ -98,12 +126,12 @@ jobs:
               await p.getByLabel('Variante',{exact:true}).selectOption('en-GB');
               await p.getByText('0/16 aprovados neste build e filtro').waitFor();
               await fit();
-              await p.getByRole('button',{name:'Voz',exact:true}).click();
+              await goSection('voice','Voz');
               await p.getByRole('heading',{name:'Laboratório de voz'}).waitFor();
               await p.getByLabel('Modelo de referência').selectOption('Good morning!');
               await p.getByRole('button',{name:'Restaurar parâmetros'}).click();
               await fit();
-              await p.getByRole('button',{name:'Aulas',exact:true}).click();
+              await goSection('lessons','Aulas');
               await p.getByLabel('Modo',{exact:true}).selectOption('retention');
               await fit();
               const revised=p.locator('.studio-card').filter({has:p.getByRole('heading',{name:'Nova aula de Cumprimentos',exact:true})});
@@ -176,7 +204,7 @@ jobs:
               await fit();
               await revised.getByRole('button',{name:'Voltar',exact:true}).click();
               console.log(name,'complete revised greeting journey: discovery, resume, oral, creation, transfer and simulated delayed review; no learner writes');
-              await p.getByRole('button',{name:'Espaços opcionais',exact:true}).click();
+              await goSection('spaces','Espaços opcionais');
               for(const title of ['Biblioteca','Cinema','Salão de jogos']){
                 await p.locator('.studio-card').filter({has:p.getByRole('heading',{name:title,exact:true})}).getByRole('button',{name:'Entrar (prévia)'}).click();
                 const room=p.getByRole('dialog',{name:title});
@@ -187,10 +215,10 @@ jobs:
                 await room.waitFor({state:'detached'});
               }
               await fit();
-              await p.getByRole('button',{name:'Revisão',exact:true}).click();
+              await goSection('review','Revisão');
               await p.getByLabel('Dias simulados').selectOption('30');
               await fit();
-              await p.getByRole('button',{name:'IA e personalização',exact:true}).click();
+              await goSection('ai','IA e personalização');
               await p.getByRole('heading',{name:'Laboratório de IA e personalização'}).waitFor();
               await p.getByLabel('Interesse',{exact:true}).selectOption('travel');
               await p.getByRole('button',{name:'Carregar exemplo local (não é resposta de IA)'}).click();
@@ -206,14 +234,14 @@ jobs:
               await fit();
               assert.deepEqual(errors,[]);
               console.log(name,'manual AI lab with local examples and invalid JSON passed; no actual AI response requested');
-              await p.getByRole('button',{name:'Novidades',exact:true}).click();
+              await goSection('releases','Novidades');
               await p.getByRole('heading',{name:'Uma nova aventura te espera!'}).waitFor();
               await p.getByLabel('JSON do anúncio').fill('bad json');
               await p.getByRole('alert').waitFor();
               await fit();
               assert.deepEqual(errors,[]);
               console.log(name,'synthetic component UI, validation scope and release preview passed');
-              await p.getByRole('button',{name:'IA e personalização',exact:true}).click();
+              await goSection('ai','IA e personalização');
               await p.getByRole('heading',{name:'Laboratório de IA e personalização'}).waitFor();
               await p.getByLabel('Interesse',{exact:true}).selectOption('travel');
               await p.getByLabel('Detalhe fictício (opcional)').fill('camping e cidades');
