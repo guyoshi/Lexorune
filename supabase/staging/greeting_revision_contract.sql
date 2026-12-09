@@ -54,6 +54,8 @@ revoke all on function lexorune_private.stage_legacy_run_pin() from public,anon,
 create trigger zz_stage_legacy_run_pin before insert on public.island_study_runs
 for each row execute function lexorune_private.stage_legacy_run_pin();
 
+-- IMPORT_CANDIDATE_GREETING_KEYS
+
 -- Synthetic regression of structural invariants, not a proof of candidate grading.
 do $$
 begin
@@ -62,7 +64,10 @@ begin
  if exists(select 1 from public.island_study_runs where content_revision<>'legacy-'||route_version) then raise exception 'historical run repinned';end if;
  if has_column_privilege('authenticated','public.island_study_runs','content_revision','INSERT') or has_column_privilege('authenticated','public.island_study_runs','content_revision','UPDATE') then raise exception 'client may forge revision';end if;
  if has_table_privilege('authenticated','lexorune_private.phase_revision_keys','SELECT') or has_table_privilege('anon','lexorune_private.phase_revision_keys','SELECT') then raise exception 'key bank exposed';end if;
- insert into lexorune_private.phase_revision_keys values('en-GB','island.greet','0.1.0','greet-core-candidate-1','practice',0,'fixture.discover.hello','hello','discover','["continue","skip"]');
+ if (select count(*) from lexorune_private.phase_revision_keys)<>182 then raise exception 'candidate import incomplete';end if;
+ if exists(select 1 from (select target_locale,mode,count(*) as n,min(ordinal) as first,max(ordinal) as last from lexorune_private.phase_revision_keys group by target_locale,mode) s where first<>0 or last<>n-1 or n<>case when target_locale like 'en-%' then case when mode='practice' then 35 else 7 end else case when mode='practice' then 30 else 6 end end) then raise exception 'wrong candidate bank size or order';end if;
+ if (select count(distinct (target_locale,mode)) from lexorune_private.phase_revision_keys)<>12 then raise exception 'missing variant or mode';end if;
+ if exists(select 1 from lexorune_private.phase_revision_keys c join lexorune_private.locale_activity_keys l using(target_locale,phase_id,route_version,mode,step_id)) then raise exception 'candidate reuses historical step identity';end if;
  begin
   insert into lexorune_private.phase_revision_keys values('en-GB','island.greet','0.1.0','missing-revision','practice',0,'fixture.discover.hello','hello','discover','["continue"]');
   raise exception 'missing revision accepted';
