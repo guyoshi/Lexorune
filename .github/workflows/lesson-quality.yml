@@ -1,0 +1,41 @@
+name: Lesson quality SQL pilot
+on:
+  push:
+    paths:
+      - '.github/workflows/lesson-quality.yml'
+      - 'supabase/staging/lesson_quality_*.sql'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: fixture
+          POSTGRES_DB: quality_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d quality_fixture"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: '5432'
+      PGUSER: postgres
+      PGPASSWORD: fixture
+      PGDATABASE: quality_fixture
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate staged SQL only on disposable fixture
+        run: |
+          set -euo pipefail
+          test "$PGDATABASE" = quality_fixture
+          psql -X -v ON_ERROR_STOP=1 -f supabase/staging/lesson_quality_fixture.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/staging/lesson_quality_pilot.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/staging/lesson_quality_regression.sql
