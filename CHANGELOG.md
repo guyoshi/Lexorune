@@ -544,3 +544,7 @@ Ao autorar, revisar ou ampliar QUALQUER mundo, avaliar oportunidades naturais de
 ## 09/12/2026 — Recursos públicos dos cinco mundos
 - [Migração](https://github.com/guyoshi/Lexorune/commit/862d2f9dd94947937fb3dd8c9a056d1135e7afc6): 30 caminhos antigos para 29 imagens únicas, blobs preservados; 88.102 bytes redundantes retirados da árvore. Pastas numeradas por mundo; nenhum mapa ou cenário foi redesenhado.
 - 12 aplicações orais reutilizam o catálogo visual da Ilha, preservando a associação original de cada missão (inclusive quando difere do fundo da fase). Caminhos novos e 30 redirecionamentos HTTP 302 testados estruturalmente; publicação e navegador não comprovados. Sem alteração de currículo, progressão, SQL, dependências ou versão.
+
+## 09/12/2026 — Vistas curriculares sob demanda
+- Comparação integral, em ordem e ignorando apenas linhas em branco, dos corpos de quatro documentos EN/ES contra os JSONs da base c157e6b772c6: 134 fases EN, 136 ES, 15 mundos por idioma e 36 descobertas opcionais por língua. Incluídos focos adicionais e retomadas. Todos os corpos coincidiram. Mantidas orientações editoriais; substituída frase de status antigo dos extras por consulta ao catálogo.
+- Quatro vistas manuais (283456 caracteres) substituídas por índices (4824 caracteres) e um gerador de consulta por mundo. JSONs, IDs, exemplos, modalidades, rotas, gabaritos e dados de alunos inalterados. Testes do gerador adicionados; CI a conferir.
