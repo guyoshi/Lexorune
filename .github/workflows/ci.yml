@@ -24,7 +24,7 @@ jobs:
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_studio_fixture
         if: ${{ success() || failure() }}
       - name: One-time comparable pre-optimisation build
-        if: github.event_name == 'push' && github.event.before == 'e7a08427713c3cacd0837dc227ff90f3da74a0b4'
+        if: ${{ (success() || failure()) && github.event_name == 'push' && (github.event.before == 'e7a08427713c3cacd0837dc227ff90f3da74a0b4' || github.event.before == '46441802e3d709700e24796d06137da882dae6a9') }}
         env:
           VITE_SUPABASE_URL: https://studio-fixture.supabase.co
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_studio_fixture
