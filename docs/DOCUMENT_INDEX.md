@@ -136,3 +136,4 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [decisions/0017-active-documentation-cleanup.md](decisions/0017-active-documentation-cleanup.md)
 
 - [technical/RESEARCH_REFERENCES.md](technical/RESEARCH_REFERENCES.md)
+- [history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md](history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md)

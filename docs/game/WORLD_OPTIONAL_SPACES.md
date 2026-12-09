@@ -8,7 +8,7 @@ Arte do mapa base + camada separada de props (SVG/WebP transparente local) com c
 ## Biblioteca, cinema, jogos
 | Mundo | Espaço | Requisito | Conteúdo inicial |
 |---|---|---|---|
-| 2 Vila | Biblioteca | village.profile aprovada | 1 história graduada original, áudio e palavras tocáveis |
+| 2 Vila | Biblioteca | village.profile aprovada | Acervo vazio; primeiro livro graduado original, áudio e palavras tocáveis somente após novo pedido do criador |
 | 3 Floresta | Pavilhão de jogos | forest.likes aprovada e itens ensinados | 1 jogo de memória semântica, após aprovação individual |
 | 4 Cidade | Cinema | city.menu aprovada e itens ensinados | 1 diálogo licenciado sobre pedido cotidiano |
 | 5 Deserto | expansão jogos | desert.transport aprovada | palavras cruzadas, após aprovação individual e pré-requisitos ortográficos |

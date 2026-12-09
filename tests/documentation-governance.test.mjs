@@ -40,3 +40,12 @@ test("milestone gates have unique rows and promotion requires cumulative evidenc
  const ideaIds=[...read("docs/management/IDEAS.md").matchAll(/^\| (I-\d+) \|/gm)].map(x=>x[1]);
  assert.equal(new Set(ideaIds).size,ideaIds.length);
 });
+
+// The previous files no longer exist. Catch both literal paths and computed suffixes in active consumers.
+test("active code does not consume removed curriculum projections",()=>{
+ const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[relative(root,resolve(dir,e.name)).split(sep).join("/")]);
+ for(const dir of ["src","scripts","tests"]){for(const p of walk(resolve(root,dir))){if(!/\.(?:mjs|js|ts|tsx|py)$/.test(p)||["tests/documentation-governance.test.mjs","tests/curriculum-data.test.mjs"].includes(p))continue;
+ const s=read(p).replaceAll("expression-extras-prea1-b2","");
+ assert.doesNotMatch(s,/(?:["']-phase-content-ledger|["']-prea1-b2|(?:en|es)-(?:phase-content-ledger|prea1-b2)\.json)/,p+" must use curriculum-data.mjs");
+ }}
+});
