@@ -1,5 +1,8 @@
 # Lexoland — mapa geral (incremento visual de 06/12/2026)
 
+> **Status e autoridade (09/12/2026):** Direção cartográfica aprovada, com relatório histórico de implementação. A navegação nunca substitui gates de servidor. Regras atuais de chegada em [entrada](WORLD_ARRIVAL_AND_MEMORY_CONSENT.md) e visuais em [design](DESIGN_SYSTEM.md); validar imagens/câmera no runtime. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/f2bd178555ff1830591d7f344fa527b24b4c4b7c/docs/game/LEXOLAND_ATLAS.md).
+
+
 Direção aprovada pelo criador: Lexoland é um continente com regiões distintas. A jornada Pre-A1 começa em um arquipélago separado da costa; sua ilha de chegada é a maior do arquipélago. Os outros 14 mundos A1–B2 são regiões do continente e duas ilhas costeiras no mundo `debate`. Os seis mundos C1/C2 continuam apenas no catálogo futuro. O mapa não concede acesso: a autorização das fases permanece no servidor.
 
 ## Arte e navegação

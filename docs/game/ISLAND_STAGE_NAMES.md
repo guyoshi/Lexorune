@@ -1,5 +1,8 @@
 # Arquipélago das Primeiras Palavras — nomes das fases
 
+> **Status e autoridade (09/12/2026):** Referência cartográfica e nomes editoriais da Ilha. IDs e localização efetiva no runtime (phase-scenes.ts e mapa) são autoridade técnica; idioma da interface não é o idioma-alvo. Não criar fase a partir de lugar decorativo. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/f2bd178555ff1830591d7f344fa527b24b4c4b7c/docs/game/ISLAND_STAGE_NAMES.md).
+
+
 07/12/2026. Nomes narrativos definidos para as 12 fases existentes; a Praça das Boas-vindas já era oficial e foi preservada. O nome identifica o lugar da missão, não substitui sua competência. A fonte canônica consumida pelo app é `src/lib/phase-scenes.ts` (`phasePlaces`/`phasePlace`). PT-BR/EN-GB seguem o idioma da interface, independentemente do idioma estudado. As fases bloqueadas continuam sem revelar o nome no mapa. As artes de fundo existentes não mudam; nenhuma nova imagem foi criada.
 
 | Ordem atual | ID estável | Português | English (UK) | Objetivo pedagógico (inalterado) |

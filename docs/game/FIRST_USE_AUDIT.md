@@ -1,4 +1,7 @@
 # Percurso do novato — auditoria 07/12/2026
+
+> **Status e autoridade (09/12/2026):** Auditoria estática histórica de 07/12; não prova experiência de novato atual. Fluxo e layout atuais em [jornada](GUIDED_DAILY_JOURNEY.md), [design](DESIGN_SYSTEM.md) e [chegada](WORLD_ARRIVAL_AND_MEMORY_CONSENT.md). Verificar com usuário novo real. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/f2bd178555ff1830591d7f344fa527b24b4c4b7c/docs/game/FIRST_USE_AUDIT.md).
+
 Auditoria estática dos componentes e fluxos reais, não uma sessão autenticada de teste com usuário. Logo fora do escopo.
 | Tela | Diagnóstico | Ação |
 |---|---|---|

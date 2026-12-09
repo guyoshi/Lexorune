@@ -1,4 +1,7 @@
 # Game audio — 2026-12-07
+
+> **Status e autoridade (09/12/2026):** Referência de mapeamento e rastreabilidade do áudio, com incrementos históricos. Priorizar escolhas mais recentes, respeitar mute/volume, não disparar som duplicado, acessibilidade e licenças. Conferir catálogo, implementação e origem antes de distribuir. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/f2bd178555ff1830591d7f344fa527b24b4c4b7c/docs/game/SOUND_SYSTEM.md).
+
 Creator-selected files, organised in public/audio/sfx, music and ambience. Original filenames, source blob IDs and cut provenance: SOUND_ASSETS.json. Selected whole files moved bit-identically; unselected files stay in assets/sounds; unused menu effects 3–5 and first message alert kept there as separate clips. Originals recoverable from the source commit. FFmpeg decoded all cut files; waveform 50 ms RMS checked, not subjectively auditioned. Menu cut 1 0–0.30s, menu cut 2 0.30–0.75s, message cut 2 2.25s–end. No replacement sounds, paid services or cloud billing. Creator supplied source assets; licences have not been independently checked for public commercial distribution.
 ## Event mapping
 - tap: soft click; nav: actual screen/scope change; select: map node; back: return/exit/cancel; tip: open important !; popup: new alertdialog or data-sfx-popup="true"; launch: first allowed interaction (autoplay restrictions, existing logo/header).

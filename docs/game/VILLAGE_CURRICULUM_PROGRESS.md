@@ -1,6 +1,9 @@
 # Mundo 2 — aulas e progressão: incremento 09/12/2026
 
-Pedido do criador: completar aulas e avaliações e integrar a passagem real Ilha → Vila, sem criar livros. Estado: banco de atividades autorado e motor frontend ligado; preparação SQL do servidor não aplicada. Não anunciar mundo completo/ativado.
+> **Status e autoridade (09/12/2026):** Relatório de implementação incremental, não conclusão pedagógica. O trecho inicial antecede aplicação das migrações 20261209110955, 20261209111142 e 20261209111458, registrada ao final. Seed 38 rotas privadas e RLS aplicada conforme evidência; mundo desativado, zero rotas released. Não executar migrações históricas outra vez. Ver [marcos](../management/MILESTONES.md) G03-4. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/f2bd178555ff1830591d7f344fa527b24b4c4b7c/docs/game/VILLAGE_CURRICULUM_PROGRESS.md).
+
+
+Pedido do criador: completar aulas e avaliações e integrar a passagem real Ilha → Vila, sem criar livros. Estado no início do incremento: banco de atividades autorado e motor frontend ligado; preparação SQL ainda não aplicada naquele momento. As migrações posteriores estão registradas ao final; a Vila permanece desativada. Não anunciar mundo completo/ativado.
 
 ## Evidência do incremento
 - src/lib/village-study.ts: 77 modelos de comunicação distribuídos pelos 11 IDs da união dos currículos. Rota EN 9 fases (63 modelos + 26 letras + 21 números); ES 10 fases (71 modelos + 27 letras + 21 números), quatro variantes. Apresentação, repetição, reconhecimento, escolha e escrita em blocos pequenos; letras praticadas por escuta/reconhecimento, não por grafia de aproximações fonéticas. Desafios escritos sem modelo com enunciados diferentes e retenção em outro contexto; os alvos de resposta ainda são os modelos ensinados, não certificam transferência composicional geral. A seleção de letras/números e tarefas não comprova cobertura curricular integral.

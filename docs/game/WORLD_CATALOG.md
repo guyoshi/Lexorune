@@ -1,4 +1,7 @@
 # Mundos (conceitos a mapear por nível)
+
+> **Status e autoridade (09/12/2026):** Conceitos históricos de mundos; fonte de escopo/ordem é [plano mestre](../pedagogy/MASTER_CURRICULUM.md) e curriculum/v1/universal.json. Não criar mundo extra por lista temática. B1/B2 estão planejados no escopo inicial; C1/C2 e demais biomas são expansão. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/f2bd178555ff1830591d7f344fa527b24b4c4b7c/docs/game/WORLD_CATALOG.md).
+
 Arquipélago das Primeiras Palavras (sobrevivência); Vila das Conexões (pessoas); Floresta da Rotina (ações/horários); Cidade das Possibilidades (serviços); Deserto dos Exploradores (viagem); Montanhas do Tempo (passado); Portal do Amanhã (planos); Oceano das Conversas (opiniões); Reino da Independência (autonomia). Futuro: pré-história, vulcões, tundra, cidade futurista, estação espacial, etc. World Core universal; World Skin cultural por variante, sem clichês, com arte, narrativa, NPCs, áudio e quantidade de fases adaptada. Mapeamento preciso a capítulos a validar por currículo.
 
-Mapa estruturado em curriculum/v1/universal.json: 21 mundos planejados, objetivos e dependências. Os nove mundos iniciais preservados (Ilha Pre-A1, Vila/Floresta/Cidade/Deserto A1, Montanhas/Portal/Oceano/Reino A2); novos mundos B1–C2 são propostas revisáveis. Skins culturais e arte pendentes do gate visual.
+Mapa estruturado em curriculum/v1/universal.json: 21 mundos planejados, objetivos e dependências. Os nove mundos iniciais preservados (Ilha Pre-A1, Vila/Floresta/Cidade/Deserto A1, Montanhas/Portal/Oceano/Reino A2); B1/B2 integram o plano mestre inicial; C1/C2 permanecem expansão futura. Skins culturais e arte pendentes do gate visual.
