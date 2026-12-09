@@ -1,3 +1,4 @@
+import {resolveFishModel} from "./model-policy.ts";
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {catalogue} from "./catalog.ts";
 import {audioLocales,courseAudioBucket,sha256} from "../../../src/lib/audio-key.ts";
@@ -5,9 +6,7 @@ const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
 const cache=catalogue();
 function config(){
  let voices:Record<string,string>={};try{const v=JSON.parse(Deno.env.get("FISH_AUDIO_VOICES_JSON")??"{}");if(v&&typeof v==="object"&&!Array.isArray(v))voices=Object.fromEntries(audioLocales.filter(l=>typeof v[l]==="string"&&/^[a-zA-Z0-9_-]{1,128}$/.test(v[l])).map(l=>[l,v[l]]));}catch{}
- const model=Deno.env.get("FISH_AUDIO_MODEL")??"";
- const modelValid=["s3-pro","s2.1-pro","s2-pro","drama-3"].includes(model);
- const pricePerMillion=model==="drama-3"?50:15; // conservative list-price estimate; never depend on promotions
+ const {model,modelValid,pricePerMillion}=resolveFishModel(Deno.env.get("FISH_AUDIO_MODEL")??"");
  const maxBytes=Number(Deno.env.get("FISH_AUDIO_MAX_TOTAL_BYTES")??"0");
  return {voices,model,modelValid,pricePerMillion,maxBytes,budgetValid:Number.isSafeInteger(maxBytes)&&maxBytes>0&&maxBytes<=10000000,keyPresent:!!Deno.env.get("FISH_AUDIO_API_KEY"),enabled:Deno.env.get("FISH_AUDIO_GENERATION_ENABLED")==="true",approved:Deno.env.get("FISH_AUDIO_APPROVED_CATALOG")??""};
 }
