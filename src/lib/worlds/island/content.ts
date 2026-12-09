@@ -65,7 +65,7 @@ export const earlyPhases:readonly EarlyPhase[]=[
 
 export const variantOverrides:Partial<Record<TargetLocale,Record<string,string>>>={"en-GB":{"have-water":"Have you got water?","yes-have":"Yes, I have.","no-have":"No, I haven't."},"es-MX":{"ticket":"Es un boleto."}};
 // Separate contextual assessment prompts (no translation or model on the assessment screen).
-const assessment:Record<string,readonly [string,string,string,string]>={
+export const assessment:Record<string,readonly [string,string,string,string]>={
  "where-station":["Você chega de viagem e procura a estação. Pergunte onde fica.","You arrive on a trip and need the station. Ask where it is.","Você precisa pegar um trem. Pergunte a localização da estação.","You need to catch a train. Ask where the station is."],
  "here":["A pessoa procura a mochila que está ao seu lado. Indique que está aqui.","Someone is looking for a bag beside you. Say it is here.","O mapa está junto de você. Indique que está aqui.","The map is next to you. Indicate it is here."],
  "there":["A estação está do outro lado da rua. Indique que é ali.","The station is across the street. Say it is there.","Aponte um objeto longe de você. Diga que está ali.","Point to an object far from you. Say it is there."],
