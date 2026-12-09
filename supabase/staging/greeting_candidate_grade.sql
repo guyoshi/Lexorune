@@ -18,9 +18,9 @@
    v_pass:=v_run.mode<>'practice' and v_correct=v_run.total;
    update public.island_study_runs set cursor=v_run.total,correct=v_correct,completed_at=now(),passed=v_pass where id=v_run.id;
    if v_pass and v_run.mode='transfer' then
-    insert into lexorune_private.phase_revision_evidence(adventure_id,user_id,phase_id,target_locale,route_version,content_revision,transfer_run_id,transfer_at) values(v_run.adventure_id,v_run.user_id,v_run.phase_id,v_run.target_locale,v_run.route_version,v_run.content_revision,v_run.id,now()) on conflict do nothing;
     -- The route approval is access only; never overwrite an old approval or its retention.
-    insert into public.locale_phase_approvals(adventure_id,user_id,phase_id,target_locale,route_version) values(v_run.adventure_id,v_run.user_id,v_run.phase_id,v_run.target_locale,v_run.route_version) on conflict do nothing;
+    insert into public.locale_phase_approvals(adventure_id,user_id,phase_id,target_locale,route_version) values(v_run.adventure_id,v_run.user_id,v_run.phase_id,v_run.target_locale,v_run.route_version) on conflict do nothing returning true into v_granted;
+    insert into lexorune_private.phase_revision_evidence(adventure_id,user_id,phase_id,target_locale,route_version,content_revision,transfer_run_id,transfer_at,granted_route_access) values(v_run.adventure_id,v_run.user_id,v_run.phase_id,v_run.target_locale,v_run.route_version,v_run.content_revision,v_run.id,now(),coalesce(v_granted,false)) on conflict do nothing;
    elsif v_pass and v_run.mode='retention' then
     update lexorune_private.phase_revision_evidence set retained_at=now(),retention_run_id=v_run.id
      where adventure_id=v_run.adventure_id and user_id=v_run.user_id and phase_id=v_run.phase_id and target_locale=v_run.target_locale and route_version=v_run.route_version and content_revision=v_run.content_revision and retained_at is null and transfer_at<=now()-interval '24 hours';
