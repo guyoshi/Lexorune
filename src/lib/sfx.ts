@@ -23,7 +23,7 @@ function readMix(){try{return normaliseGameMix(JSON.parse(localStorage.getItem(m
 let mix=readMix();
 export function gameMix(){return {...mix};}
 export function updateGameMix(patch:Partial<GameMix>){mix=normaliseGameMix({...mix,...patch});try{localStorage.setItem(mixKey,JSON.stringify(mix));}catch{}if(!mix.musicEnabled||mix.musicVolume===0)stopTracks();else{if(current)fade(current,target(current),.12);reconcileSoon();}for(const shot of shots)shot.gain.gain.value=volume(shot.name);return gameMix();}
-let enabled=savedPreference(),ctx:AudioContext|null=null,unlocked=false,launchAttempted=false,launchReady=false,desired:AudioScene="silent",epoch=0,correctCount=0,scheduled=false;
+let enabled=savedPreference(),ctx:AudioContext|null=null,unlocked=false,launchAttempted=false,launchReady=false,desired:AudioScene="silent",epoch=0,scheduled=false;
 const cache=new Map<string,Promise<AudioBuffer>>(),played=new Set<string>(),last:Partial<Record<SfxName,number>>={};
 const shots=new Set<{source:AudioBufferSourceNode;gain:GainNode;name:SfxName}>();
 const ducks=new Set<symbol>();
@@ -71,7 +71,8 @@ export function playSfx(name:SfxName){if((name==="launch"&&!launchReady)||!enabl
 function remember(key:string){if(played.has(key))return false;played.add(key);if(played.size>800){const first=played.values().next().value;if(first)played.delete(first);}return true;}
 export function playSfxOnce(name:SfxName,key:string){if(["complete","reviewComplete","victory","reward","unlock"].includes(name))haptic("complete",name+":"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember(name+":"+key))return false;return playSfx(name);}
 export function playSfxSequence(names:readonly SfxName[],key:string){if(names.some(n=>["victory","bossVictory","reward","reviewComplete","confetti"].includes(n)))haptic("complete","sequence:"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember("sequence:"+key))return false;const token=epoch;void(async()=>{for(const n of names){if(token!==epoch||!await perform(n,token))break;}})();return true;}
-export function playFeedback(result:"correct"|"incorrect"|"note",key:string){haptic(result,"feedback:"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember("feedback:"+key))return false;return playSfx(result==="correct"?(correctCount++%2===0?"correct":"correctAlt"):result);}
+export function feedbackSound(result:"correct"|"incorrect"|"note",kind:"recognition"|"production"="recognition"):SfxName{return result==="correct"?(kind==="production"?"correctAlt":"correct"):result;}
+export function playFeedback(result:"correct"|"incorrect"|"note",key:string,kind:"recognition"|"production"="recognition"){haptic(result,"feedback:"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember("feedback:"+key))return false;return playSfx(feedbackSound(result,kind));}
 export function buttonSound(label:string,kind:"normal"|"map"|"back"|"tip"|"nav"|"none"="normal"):SfxName|null{
  if(kind==="none")return null;if(kind==="map")return "select";if(kind==="back")return "back";if(kind==="tip")return "tip";if(kind==="nav")return "tap";
  return /^(voltar|retornar|sair|cancelar|back\b|go back\b|leave\b|cancel\b|sign out\b)/i.test(label.trim())?"back":"tap";
