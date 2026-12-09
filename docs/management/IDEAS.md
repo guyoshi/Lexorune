@@ -47,4 +47,6 @@ Não esgota ideias históricas; conferir status e fonte antes de implementar.
 
 | I-031 | 09/12/2026 | Otimizar desempenho real sem desfazer refatorações recentes nem mudar pedagogia (pedido Gui) | implementada (parcial) | 0.3 / [auditoria](../technical/PERFORMANCE_AUDIT.md), medir tráfego e dispositivos antes de novas mudanças |
 
+| I-032 | 09/12/2026 | Base de criação de jogos inspirada na Nintendo e nos oito pilares pedagógicos; pedido Gui para documentar seções 1 e 2 | implementada (contrato) | G04-2 / [base de design](../game/MINIGAME_DESIGN_FOUNDATION.md); aprovação individual e testes de jogos futuros |
+
 Entradas agrupam catálogos históricos; se uma mecânica for discutida individualmente, atribuir ID próprio e vincular ao grupo. Não presumir que todas são ideias do criador nem que foram aprovadas.

@@ -26,4 +26,5 @@ Inspirada na filosofia de exploração de Zelda: Breath of the Wild, sem copiar 
 ## Conhecer o aventureiro em cada mundo — decisão do criador, 09/12/2026
 
 ## Referências complementares
+- [Base obrigatória de criação dos jogos](MINIGAME_DESIGN_FOUNDATION.md)
 - [WORLD_ARRIVAL_AND_MEMORY_CONSENT](WORLD_ARRIVAL_AND_MEMORY_CONSENT.md)

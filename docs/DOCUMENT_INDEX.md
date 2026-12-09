@@ -50,6 +50,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [game/LEXOLAND_ATLAS.md](game/LEXOLAND_ATLAS.md)
 - [game/LIBRARY_EDITORIAL_DESIGN.md](game/LIBRARY_EDITORIAL_DESIGN.md)
 - [game/MINIGAMES_CATALOG.md](game/MINIGAMES_CATALOG.md)
+- [game/MINIGAME_DESIGN_FOUNDATION.md](game/MINIGAME_DESIGN_FOUNDATION.md)
 - [game/NPC_CATALOG.md](game/NPC_CATALOG.md)
 - [game/REWARDS_ECONOMY.md](game/REWARDS_ECONOMY.md)
 - [game/SOUND_ASSETS.json](game/SOUND_ASSETS.json)
