@@ -72,6 +72,7 @@ Estados: aprovado (não implementado), proposto, planejado, em desenvolvimento, 
 
 | UX-018 | Dois mapas com caminhos e revelação progressiva; substituir grade | mapa inicial implementado, CI aprovado; browser, transição real e OR pendentes | 9/10.1 |
 | UX-020 | Lexoland continental e arquipélago inicial, atlas com rotas, medalhões e câmera | implementado em branch; testes de dados/câmera locais; build/CI e browser pendentes | 9/10.1 |
+| UX-021 | Mapa local continental da Vila, rota EN/ES, cenas de fase e biblioteca global | código visual implementado; teste de rota local; CI/browser pendentes; Vila não ativada | Mundo 2 |
 | AI-008 | Memória conversacional opcional e compilação em conteúdo pedagógico por nível | planejado | 10.5 |
 
 | AI-009 | Árvores de subperguntas pedagógicas e intercâmbio FLP por sessão completa | planejado, ADR-0010 | 10.5 |
