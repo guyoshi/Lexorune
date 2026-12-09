@@ -2,6 +2,7 @@ import {StudioNativeAi} from "./StudioNativeAi";
 import {Intro} from "./Intro";
 import {setAudioScene} from "./lib/sfx";
 import {VillagePreview} from "./VillagePreview";
+import {UpcomingWorldPreview} from "./UpcomingWorldPreview";
 import {useEffect,useRef,useState} from "react";
 import {StudioVoiceHistory} from "./StudioVoiceHistory";
 import type {VoiceTest} from "./lib/studio-voice-types";
@@ -55,7 +56,7 @@ export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<
  {section==="overview"&&<Overview snapshot={snapshot} onRefresh={()=>setReload(n=>n+1)} onValidate={()=>setSection("validation")}/>}
  {section==="validation"&&<><div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div><ValidationPanel rows={snapshot.validations} onSave={update}/></>}
  {section==="voice"&&<VoiceLab/>}
- {section==="lessons"&&<><EarlyIslandLab embedded/><VillagePreview/></>}
+ {section==="lessons"&&<><EarlyIslandLab embedded/><VillagePreview/><UpcomingWorldPreview/></>}
  {section==="lexo"&&<StudioLexoCatalogue/>}
  {section==="ai"&&<><StudioNativeAi/><StudioAiLab/></>}
  {section==="review"&&<ReviewLab/>}
