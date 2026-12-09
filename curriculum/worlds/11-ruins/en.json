@@ -1,0 +1,649 @@
+{
+  "shared": {
+    "id": "ruins",
+    "name": "Ruínas das Memórias",
+    "level": "B1",
+    "previousWorld": "crossroads",
+    "culture": "histórias e monumentos de fontes verificadas; pluralidade regional",
+    "worldCheckpoint": "narrativa inédita + resumo"
+  },
+  "plan": {
+    "theme": "narrativa, experiência, história",
+    "phonology": "ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo",
+    "spiralReviewWorlds": [
+      "mountains",
+      "crossroads"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 9
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "ruins.timeline",
+        "order": 1,
+        "title": "Narrar eventos com linha temporal",
+        "grammar": "past simple/continuous/perfect; by the time",
+        "lexicalDomains": "biografia, memória, história, acontecimentos",
+        "task": "Reconstruir cronologia a partir de relato e datas",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s2"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "by the time",
+          "previously",
+          "beforehand",
+          "had left",
+          "had finished",
+          "sequence",
+          "timeline",
+          "incident",
+          "witness",
+          "biography"
+        ],
+        "reviewForms": [
+          {
+            "text": "earlier",
+            "firstPhase": "future.alternatives"
+          },
+          {
+            "text": "afterwards",
+            "firstPhase": "mountains.sequence"
+          },
+          {
+            "text": "eventually",
+            "firstPhase": "mountains.sequence"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.habits",
+        "order": 2,
+        "title": "Hábitos passados e mudanças",
+        "grammar": "used to; would habitual; be/get used to intro",
+        "lexicalDomains": "infância, costumes, mudanças sociais",
+        "task": "Comparar hábitos antes e agora e explicar mudança",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.timeline"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "used to",
+          "would often",
+          "be used to",
+          "get used to",
+          "custom",
+          "tradition",
+          "generation",
+          "no longer",
+          "nowadays"
+        ],
+        "reviewForms": [
+          {
+            "text": "habit",
+            "firstPhase": "kingdom.advice"
+          },
+          {
+            "text": "childhood",
+            "firstPhase": "mountains.pastbe"
+          },
+          {
+            "text": "change",
+            "firstPhase": "city.quantity"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.experience",
+        "order": 3,
+        "title": "Experiências e duração",
+        "grammar": "present perfect simple/continuous; for/since; past simple",
+        "lexicalDomains": "experiência, carreira, aprendizagem, projetos",
+        "task": "Entrevista sobre trajetória e resumo em terceira pessoa",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.habits"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "career",
+          "achievement",
+          "training",
+          "skill",
+          "progress",
+          "for years",
+          "since then",
+          "lately",
+          "have been working"
+        ],
+        "reviewForms": [
+          {
+            "text": "recently",
+            "firstPhase": "kingdom.presentperfect"
+          },
+          {
+            "text": "so far",
+            "firstPhase": "mountains.experience"
+          },
+          {
+            "text": "experience",
+            "firstPhase": "mountains.experience"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.reported",
+        "order": 4,
+        "title": "Relatar o que ouviu",
+        "grammar": "reported statements/questions; backshift and exceptions",
+        "lexicalDomains": "relatos, entrevistas, citações, notícias",
+        "task": "Transmitir declarações sem alterar sentido",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "ruins.s2",
+          "ruins.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.experience"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "report"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "claim",
+          "mention",
+          "promise",
+          "admit",
+          "deny",
+          "according to",
+          "the following day",
+          "the previous week",
+          "source"
+        ],
+        "reviewForms": [
+          {
+            "text": "report",
+            "firstPhase": "crossroads.instructions"
+          },
+          {
+            "text": "explain",
+            "firstPhase": "ocean.conversation"
+          },
+          {
+            "text": "ask",
+            "firstPhase": "city.menu"
+          },
+          {
+            "text": "tell",
+            "firstPhase": "mountains.pastirregular"
+          },
+          {
+            "text": "say",
+            "firstPhase": "mountains.pastirregular"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.relative",
+        "order": 5,
+        "title": "Detalhar pessoas e acontecimentos",
+        "grammar": "defining/non-defining relatives intro; who/which/that/where",
+        "lexicalDomains": "pessoas, lugares, eventos históricos",
+        "task": "Descrever personagem e localizar evento em fonte",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.reported"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "whom",
+          "relative",
+          "description",
+          "person",
+          "landmark"
+        ],
+        "reviewForms": [
+          {
+            "text": "who",
+            "firstPhase": "village.questions"
+          },
+          {
+            "text": "whose",
+            "firstPhase": "village.objects"
+          },
+          {
+            "text": "which",
+            "firstPhase": "village.questions"
+          },
+          {
+            "text": "that",
+            "firstPhase": "village.objects"
+          },
+          {
+            "text": "where",
+            "firstPhase": "island.location"
+          },
+          {
+            "text": "event",
+            "firstPhase": "mountains.pastirregular"
+          },
+          {
+            "text": "place",
+            "firstPhase": "future.arrangements"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.emotions",
+        "order": 6,
+        "title": "Sentimentos, reações e razões",
+        "grammar": "adjectives -ed/-ing; verb patterns; intensifiers",
+        "lexicalDomains": "sentimentos, conflitos, cultura, literatura",
+        "task": "Explicar reação e responder com empatia",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "ruins.s1"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.relative"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "relieved",
+          "embarrassed",
+          "worried",
+          "proud",
+          "grateful",
+          "frustrated",
+          "jealous",
+          "anxious",
+          "delighted",
+          "regret",
+          "fear"
+        ],
+        "reviewForms": [
+          {
+            "text": "disappointed",
+            "firstPhase": "ocean.opinions"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.stories",
+        "order": 7,
+        "title": "Histórias, livros e inferência",
+        "grammar": "narrative linkers; pronoun reference; infer from context",
+        "lexicalDomains": "narrativas, folclore, biografias, museus",
+        "task": "Resumir história inédita, inferir motivação e justificar por texto",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.emotions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "legend",
+          "myth",
+          "folktale",
+          "setting",
+          "narrator",
+          "conflict",
+          "climax",
+          "resolution",
+          "turning point",
+          "infer",
+          "heritage"
+        ],
+        "reviewForms": [
+          {
+            "text": "character",
+            "firstPhase": "ocean.media"
+          },
+          {
+            "text": "plot",
+            "firstPhase": "ocean.media"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.timecontrast",
+        "order": 8,
+        "title": "Aspecto e tempo narrativo",
+        "grammar": "past perfect vs past simple; present perfect vs past; time clauses",
+        "lexicalDomains": "histórias e relatos pessoais",
+        "task": "Recontar episódio usando relações temporais corretas",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.stories"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "by then",
+          "until then",
+          "once",
+          "ever since",
+          "had already",
+          "have just",
+          "was about to"
+        ],
+        "reviewForms": [
+          {
+            "text": "used to",
+            "firstPhase": "ruins.habits"
+          },
+          {
+            "text": "before",
+            "firstPhase": "forest.frequency"
+          },
+          {
+            "text": "after",
+            "firstPhase": "forest.frequency"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.narration",
+        "order": 9,
+        "title": "Projeto de memória",
+        "grammar": "narrative tenses, speech, connectors",
+        "lexicalDomains": "histórias e fatos culturais verificados",
+        "task": "Entrevistar, resumir e escrever narrativa conectada inédita",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s2",
+          "ruins.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.timecontrast"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: ritmo narrativo, referência prosódica, weak forms, palavras de conteúdo"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "biography",
+            "firstPhase": "ruins.timeline"
+          },
+          {
+            "text": "memory",
+            "firstPhase": "mountains.pastbe"
+          },
+          {
+            "text": "source",
+            "firstPhase": "ruins.reported"
+          },
+          {
+            "text": "timeline",
+            "firstPhase": "ruins.timeline"
+          },
+          {
+            "text": "report",
+            "firstPhase": "crossroads.instructions"
+          },
+          {
+            "text": "turning point",
+            "firstPhase": "ruins.stories"
+          },
+          {
+            "text": "consequence",
+            "firstPhase": "crossroads.consequences"
+          },
+          {
+            "text": "ending",
+            "firstPhase": "mountains.sequence"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

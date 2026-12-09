@@ -1,0 +1,617 @@
+{
+  "shared": {
+    "id": "harbour",
+    "name": "Porto dos Encontros",
+    "level": "B1",
+    "previousWorld": "ruins",
+    "culture": "comunidades, normas de registro profissional, mídia com fontes",
+    "worldCheckpoint": "travessia B1 multimodal"
+  },
+  "plan": {
+    "theme": "opinião, registro, cooperação, trabalho",
+    "phonology": "entoação de acordo/desacordo, contraste, turn-taking, sotaques variados",
+    "spiralReviewWorlds": [
+      "ruins",
+      "ocean",
+      "kingdom"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 9
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "harbour.opinions",
+        "order": 1,
+        "title": "Opiniões com razões e exemplos",
+        "grammar": "I believe/in my view; because, although, however",
+        "lexicalDomains": "atualidade, trabalho, hobbies, comunidade",
+        "task": "Sustentar opinião com duas razões e exemplo",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "harbour.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: entoação de acordo/desacordo, contraste, turn-taking, sotaques variados"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "believe",
+            "agree"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "in my view",
+          "as far as I know",
+          "I believe",
+          "I would say",
+          "point of view",
+          "perspective",
+          "however",
+          "although",
+          "on the whole",
+          "example",
+          "support",
+          "believe"
+        ],
+        "reviewForms": [
+          {
+            "text": "reason",
+            "firstPhase": "future.purpose"
+          },
+          {
+            "text": "agree",
+            "firstPhase": "ocean.opinions"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "harbour.agreement",
+        "order": 2,
+        "title": "Concordar, discordar e negociar turnos",
+        "grammar": "agree/disagree; so/neither; discourse markers",
+        "lexicalDomains": "opiniões, respeito, negociação, comunicação",
+        "task": "Participar de conversa e reagir a contraexemplo",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "harbour.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "harbour.opinions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: entoação de acordo/desacordo, contraste, turn-taking, sotaques variados"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "I agree",
+          "I disagree",
+          "fair point",
+          "exactly",
+          "not necessarily",
+          "I see your point",
+          "so do I",
+          "neither do I",
+          "partly",
+          "compromise",
+          "respect"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "harbour.register",
+        "order": 3,
+        "title": "Registro, cortesia e e-mails",
+        "grammar": "formal/informal register; indirect questions; would/could",
+        "lexicalDomains": "e-mail, emprego, estudo, reclamações",
+        "task": "Reescrever mensagem informal como pedido profissional",
+        "modalities": [
+          "reading",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "harbour.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "harbour.agreement"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "formal",
+          "informal",
+          "colleague",
+          "manager",
+          "customer",
+          "applicant",
+          "recipient",
+          "salutation",
+          "I would appreciate",
+          "looking forward to",
+          "formal request"
+        ],
+        "reviewForms": [
+          {
+            "text": "enquiry",
+            "firstPhase": "crossroads.requests"
+          },
+          {
+            "text": "request",
+            "firstPhase": "kingdom.messages"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "harbour.workstudy",
+        "order": 4,
+        "title": "Trabalho, estudo e objetivos",
+        "grammar": "present perfect experience; relative clauses; verb patterns",
+        "lexicalDomains": "entrevista, habilidades, formação, trabalho",
+        "task": "Entrevista simulada, perfil profissional e perguntas espontâneas",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "harbour.s1",
+          "harbour.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "harbour.register"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: entoação de acordo/desacordo, contraste, turn-taking, sotaques variados"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "CV",
+          "résumé",
+          "qualification",
+          "degree",
+          "course",
+          "internship",
+          "strength",
+          "weakness",
+          "interview",
+          "vacancy",
+          "salary",
+          "teamwork"
+        ],
+        "reviewForms": [
+          {
+            "text": "experience",
+            "firstPhase": "mountains.experience"
+          },
+          {
+            "text": "responsibility",
+            "firstPhase": "crossroads.advice"
+          },
+          {
+            "text": "achievement",
+            "firstPhase": "ruins.experience"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "harbour.media",
+        "order": 5,
+        "title": "Notícias, explicações e factos",
+        "grammar": "passive; reported speech; main idea/detail",
+        "lexicalDomains": "notícias, ambiente, sociedade, tecnologia",
+        "task": "Comparar dois relatos simples e transmitir fatos sem distorcer",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "harbour.s1"
+        ],
+        "prerequisiteGroups": [
+          [
+            "harbour.workstudy"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: entoação de acordo/desacordo, contraste, turn-taking, sotaques variados"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "survey",
+          "research",
+          "fact",
+          "evidence",
+          "reporter",
+          "main idea",
+          "reliable",
+          "summary"
+        ],
+        "reviewForms": [
+          {
+            "text": "headline",
+            "firstPhase": "ocean.media"
+          },
+          {
+            "text": "report",
+            "firstPhase": "crossroads.instructions"
+          },
+          {
+            "text": "claim",
+            "firstPhase": "ruins.reported"
+          },
+          {
+            "text": "detail",
+            "firstPhase": "crossroads.requests"
+          },
+          {
+            "text": "opinion",
+            "firstPhase": "ocean.opinions"
+          },
+          {
+            "text": "source",
+            "firstPhase": "ruins.reported"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "harbour.digital",
+        "order": 6,
+        "title": "Interação online e cooperação",
+        "grammar": "suggestions; first conditional; discourse repair",
+        "lexicalDomains": "fóruns, agenda coletiva, projetos",
+        "task": "Negociar plano em chat de grupo e resumir decisões",
+        "modalities": [
+          "reading",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "harbour.s2",
+          "harbour.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "harbour.media"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "thread",
+          "forum",
+          "post",
+          "comment",
+          "update",
+          "meeting link",
+          "assign",
+          "share",
+          "collaborate",
+          "agree on",
+          "proposal"
+        ],
+        "reviewForms": [
+          {
+            "text": "reply",
+            "firstPhase": "kingdom.messages"
+          },
+          {
+            "text": "deadline",
+            "firstPhase": "future.obligations"
+          },
+          {
+            "text": "clarify",
+            "firstPhase": "crossroads.requests"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "harbour.collocations",
+        "order": 7,
+        "title": "Ampliação lexical e formação de palavras",
+        "grammar": "word families; prefixes/suffixes; make/do/take/get; collocations",
+        "lexicalDomains": "trabalho, estudo, comunidade, mídia",
+        "task": "Reformular lacunas de vocabulário usando palavras conhecidas",
+        "modalities": [
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "harbour.s1",
+          "harbour.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "harbour.digital"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: entoação de acordo/desacordo, contraste, turn-taking, sotaques variados"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "make a decision",
+          "do research",
+          "take responsibility",
+          "get permission",
+          "meet a deadline",
+          "give advice",
+          "keep in touch",
+          "unreliable",
+          "misunderstand",
+          "employment",
+          "development"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "harbour.questionsnatural",
+        "title": "Perguntas naturais e confirmação",
+        "grammar": "subject/object questions, question tags, echo questions, so/neither; discourse stress",
+        "lexicalDomains": "entrevistas, conversa telefônica, discussão",
+        "task": "Confirmar informações, esclarecer dúvida e sustentar conversa sem roteiro",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "harbour.s1",
+          "harbour.s2"
+        ],
+        "transfer": "Tarefa inédita sem modelo, variar contexto, dados e interlocutor.",
+        "retention": "Recuperação em 1/7/30 dias (hipótese), modalidades separadas.",
+        "order": 8,
+        "prerequisiteGroups": [
+          [
+            "harbour.collocations"
+          ]
+        ],
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: entoação de acordo/desacordo, contraste, turn-taking, sotaques variados"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "who called",
+          "who did you call",
+          "isn't it",
+          "don't you",
+          "so have I",
+          "neither can I",
+          "you did what",
+          "could you clarify",
+          "what do you mean"
+        ],
+        "reviewForms": [
+          {
+            "text": "really",
+            "firstPhase": "ocean.conversation"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "harbour.b1check",
+        "order": 9,
+        "title": "Travessia B1: autonomia cotidiana",
+        "grammar": "past/present/future, conditions, reports, opinions",
+        "lexicalDomains": "todos os temas B1",
+        "task": "Resolver imprevisto, interpretar notícia, participar de conversa sustentada e enviar e-mail e resumo",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "harbour.s1",
+          "harbour.s2",
+          "harbour.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "harbour.questionsnatural"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: entoação de acordo/desacordo, contraste, turn-taking, sotaques variados"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "interview",
+            "firstPhase": "harbour.workstudy"
+          },
+          {
+            "text": "problem",
+            "firstPhase": "kingdom.problem"
+          },
+          {
+            "text": "opinion",
+            "firstPhase": "ocean.opinions"
+          },
+          {
+            "text": "source",
+            "firstPhase": "ruins.reported"
+          },
+          {
+            "text": "proposal",
+            "firstPhase": "harbour.digital"
+          },
+          {
+            "text": "formal request",
+            "firstPhase": "harbour.register"
+          },
+          {
+            "text": "follow up",
+            "firstPhase": "crossroads.requests"
+          },
+          {
+            "text": "summary",
+            "firstPhase": "harbour.media"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

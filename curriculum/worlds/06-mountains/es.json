@@ -1,0 +1,622 @@
+{
+  "shared": {
+    "id": "mountains",
+    "name": "Montanhas do Tempo",
+    "level": "A2",
+    "previousWorld": "desert",
+    "culture": "memórias de viagens e paisagens reais verificadas; sem estereótipos",
+    "worldCheckpoint": "relato oral, escrito e compreensão de evento"
+  },
+  "plan": {
+    "theme": "passado, experiências, narrativas",
+    "phonology": "acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação",
+    "spiralReviewWorlds": [
+      "desert",
+      "forest"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 9
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "mountains.pastbe",
+        "order": 1,
+        "title": "Estados e acontecimentos passados",
+        "grammar": "era/estaba/había como introdução; ayer/antes",
+        "lexicalDomains": "tempo, lugares, infância, clima",
+        "task": "Descrever como era um lugar e o que aconteceu",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "mountains.s1",
+          "mountains.s2"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "ayer",
+          "la semana pasada",
+          "el año pasado",
+          "hace",
+          "era",
+          "estaba",
+          "había",
+          "nacer",
+          "infancia",
+          "pueblo",
+          "en aquella época",
+          "recuerdo"
+        ],
+        "reviewForms": [
+          {
+            "text": "antes",
+            "firstPhase": "forest.frequency"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "mountains.pastregular",
+        "order": 2,
+        "title": "Ações concluídas",
+        "grammar": "pretérito indefinido regular; ayer/hace",
+        "lexicalDomains": "viajar, visitar, comprar, estudar, morar",
+        "task": "Contar três ações de um passeio",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "mountains.s1",
+          "mountains.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "mountains.pastbe"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "visité",
+          "viajé",
+          "trabajé",
+          "estudié",
+          "jugué",
+          "me quedé",
+          "caminé",
+          "vi",
+          "llamé",
+          "llegué",
+          "terminé",
+          "empecé",
+          "abrí",
+          "cerré"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "mountains.pastirregular",
+        "order": 3,
+        "title": "Verbos frequentes no passado",
+        "grammar": "indefinido irregular: fui, tuve, hice, pude, dije, vine; preguntas",
+        "lexicalDomains": "eventos, deslocamento, compras, experiências",
+        "task": "Entrevistar sobre fim de semana e relatar respostas",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "mountains.s1",
+          "mountains.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "mountains.pastregular"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "pensar",
+            "conocer",
+            "contar",
+            "decir",
+            "pasar",
+            "ocurrir"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "fui",
+          "tuve",
+          "hice",
+          "pude",
+          "dije",
+          "vine",
+          "comí",
+          "bebí",
+          "compré",
+          "encontré",
+          "conocí",
+          "conté",
+          "pensé",
+          "pasó",
+          "ocurrió",
+          "estuve",
+          "puse",
+          "supe",
+          "acontecimiento",
+          "pensar",
+          "conocer",
+          "contar",
+          "decir",
+          "ocurrir"
+        ],
+        "reviewForms": [
+          {
+            "text": "pasar",
+            "firstPhase": "desert.directions"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "mountains.pastquestions",
+        "order": 4,
+        "title": "Perguntas e negativas do passado",
+        "grammar": "indefinido interrogativo/negativo; cuándo/dónde/qué",
+        "lexicalDomains": "datas, histórias, trabalho, viagens",
+        "task": "Descobrir detalhes omitidos de uma história",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "reading"
+        ],
+        "macroSkills": [
+          "mountains.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "mountains.pastirregular"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "qué pasó",
+          "adónde fuiste",
+          "cuándo llegaste",
+          "a quién conociste",
+          "cuánto tiempo",
+          "no fui",
+          "anoche",
+          "el día anterior"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "mountains.experience",
+        "order": 5,
+        "title": "Experiências e passado recente",
+        "grammar": "pretérito perfecto compuesto com haber; participios; indefinido conforme região",
+        "lexicalDomains": "experiências de vida, eventos recentes, destinos",
+        "task": "Perguntar experiências e distinguir quando aconteceram",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "mountains.s1",
+          "mountains.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "mountains.pastquestions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "visitar",
+            "recordar"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "alguna vez",
+          "ya",
+          "todavía no",
+          "he estado",
+          "he ido",
+          "he visto",
+          "he hecho",
+          "he visitado",
+          "hasta ahora",
+          "acabo de",
+          "experiencia",
+          "visitar",
+          "recordar"
+        ],
+        "reviewForms": [
+          {
+            "text": "nunca",
+            "firstPhase": "forest.frequency"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "mountains.background",
+        "order": 6,
+        "title": "Contexto e ação em andamento",
+        "grammar": "imperfecto habitual/descriptivo vs indefinido; mientras/cuando",
+        "lexicalDomains": "infância, acidente fictício, clima, acontecimentos",
+        "task": "Recontar evento com pano de fundo",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "mountains.s1",
+          "mountains.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "mountains.experience"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "mientras",
+          "cuando",
+          "iba",
+          "esperaba",
+          "llovía",
+          "de repente",
+          "accidente",
+          "notar",
+          "en aquel momento",
+          "durante",
+          "solía",
+          "sorpresa"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "mountains.sequence",
+        "order": 7,
+        "title": "Narrar e ordenar eventos",
+        "grammar": "primero/luego/al final; porque/por eso",
+        "lexicalDomains": "marcadores, tempo, sentimentos básicos",
+        "task": "Ordenar relato ouvido e escrever relato próprio",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "mountains.s2",
+          "mountains.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "mountains.background"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "cambiar"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "más tarde",
+          "finalmente",
+          "porque",
+          "así que",
+          "por suerte",
+          "por desgracia",
+          "al principio",
+          "historia",
+          "principio",
+          "final",
+          "cambiar"
+        ],
+        "reviewForms": [
+          {
+            "text": "primero",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "al final",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "luego",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "después",
+            "firstPhase": "forest.routine"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "mountains.preterites",
+        "order": 8,
+        "title": "Escolher pretéritos de forma funcional",
+        "grammar": "indefinido/perfecto/imperfecto; contrastes regionais e marcadores; participios irregulares",
+        "lexicalDomains": "biografia, experiências e contexto",
+        "task": "Recontar a mesma viagem como experiência, fato datado e hábito",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "mountains.s1",
+          "mountains.s2",
+          "mountains.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "mountains.sequence"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "he escrito",
+          "he vuelto",
+          "he abierto",
+          "he puesto",
+          "he dicho",
+          "hecho",
+          "visto",
+          "esta semana",
+          "cuando era"
+        ],
+        "reviewForms": [
+          {
+            "text": "ayer",
+            "firstPhase": "mountains.pastbe"
+          },
+          {
+            "text": "solía",
+            "firstPhase": "mountains.background"
+          },
+          {
+            "text": "hoy",
+            "firstPhase": "forest.routine"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "mountains.story",
+        "order": 9,
+        "title": "Relato curto, diário e história",
+        "grammar": "pretéritos + conectores",
+        "lexicalDomains": "viagem, memórias, emoções, diário",
+        "task": "Ouvir narrativa, ler outra, escrever e contar episódio novo",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "mountains.s1",
+          "mountains.s2",
+          "mountains.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "mountains.preterites"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em pretéritos, d aproximante receptiva, contraste de finais e segmentação"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "viaje",
+            "firstPhase": "desert.spelling"
+          },
+          {
+            "text": "recuerdo",
+            "firstPhase": "mountains.pastbe"
+          },
+          {
+            "text": "diario",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "acontecimiento",
+            "firstPhase": "mountains.pastirregular"
+          },
+          {
+            "text": "sorpresa",
+            "firstPhase": "mountains.background"
+          },
+          {
+            "text": "experiencia",
+            "firstPhase": "mountains.experience"
+          },
+          {
+            "text": "historia",
+            "firstPhase": "mountains.sequence"
+          },
+          {
+            "text": "principio",
+            "firstPhase": "mountains.sequence"
+          },
+          {
+            "text": "final",
+            "firstPhase": "mountains.sequence"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

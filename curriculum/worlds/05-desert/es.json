@@ -1,0 +1,653 @@
+{
+  "shared": {
+    "id": "desert",
+    "name": "Deserto dos Exploradores",
+    "level": "A1",
+    "previousWorld": "city",
+    "culture": "transportes e sinais de regiões; mapas originais, etiquetas de serviço",
+    "worldCheckpoint": "travessia A1 multimodal"
+  },
+  "plan": {
+    "theme": "transporte, orientação, hotel, regras",
+    "phonology": "acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete",
+    "spiralReviewWorlds": [
+      "city",
+      "forest",
+      "island"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 8
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "desert.directions",
+        "order": 1,
+        "title": "Dar e seguir direções",
+        "grammar": "imperativo tú/usted; siga/gire; hasta/por; negativos como fórmula",
+        "lexicalDomains": "direções, cruzamentos, distância, pontos de referência",
+        "task": "Seguir instruções novas e orientar pessoa no mapa",
+        "modalities": [
+          "listening",
+          "speaking",
+          "reading",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "desert.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "girar",
+            "caminar"
+          ],
+          "words": [
+            "camino",
+            "recto",
+            "siguiente"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "sigue recto",
+          "gira a la izquierda",
+          "gire a la derecha",
+          "cruzar",
+          "semáforo",
+          "cruce",
+          "rotonda",
+          "puente",
+          "por",
+          "pasar",
+          "al otro lado",
+          "en la esquina",
+          "direcciones",
+          "girar",
+          "camino",
+          "recto",
+          "siguiente"
+        ],
+        "reviewForms": [
+          {
+            "text": "seguir",
+            "firstPhase": "forest.thirdperson"
+          },
+          {
+            "text": "al final",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "caminar",
+            "firstPhase": "forest.now"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "desert.transport",
+        "order": 2,
+        "title": "Meios de transporte e bilhetes",
+        "grammar": "ir en/a pie; de/a; salir/llegar; cuándo/cuál",
+        "lexicalDomains": "trem, ônibus, avião, metrô, bilhete, plataforma",
+        "task": "Ouvir anúncio e selecionar itinerário adequado",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "desert.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "desert.directions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "viajar",
+            "llegar",
+            "esperar"
+          ],
+          "words": [
+            "autobús",
+            "tren",
+            "billete",
+            "aeropuerto"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "autobús",
+          "camión",
+          "tren",
+          "avión",
+          "metro",
+          "tranvía",
+          "taxi",
+          "aeropuerto",
+          "andén",
+          "parada",
+          "llegada",
+          "billete de ida y vuelta",
+          "boleto de ida",
+          "tarifa",
+          "retraso",
+          "a pie",
+          "en autobús",
+          "viajar",
+          "llegar"
+        ],
+        "reviewForms": [
+          {
+            "text": "salida",
+            "firstPhase": "city.places"
+          },
+          {
+            "text": "esperar",
+            "firstPhase": "forest.now"
+          },
+          {
+            "text": "billete",
+            "firstPhase": "island.identify"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "desert.reservation",
+        "order": 3,
+        "title": "Reservas, datas e disponibilidade",
+        "grammar": "quería/quisiera fórmulas; hay/tener; para/desde/hasta",
+        "lexicalDomains": "hotel, quarto, datas, ocupação, preço",
+        "task": "Reservar quarto com restrições de horário e preço",
+        "modalities": [
+          "listening",
+          "speaking",
+          "reading",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "desert.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "desert.transport"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "reservar"
+          ],
+          "words": [
+            "hotel",
+            "fecha"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "hotel",
+          "hostal",
+          "reserva",
+          "reservar",
+          "individual",
+          "doble",
+          "disponible",
+          "incluido",
+          "desde",
+          "hasta",
+          "pasaporte",
+          "por noche",
+          "fecha"
+        ],
+        "reviewForms": [
+          {
+            "text": "habitación",
+            "firstPhase": "village.home"
+          },
+          {
+            "text": "noche",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "salida",
+            "firstPhase": "city.places"
+          },
+          {
+            "text": "entrada",
+            "firstPhase": "city.places"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "desert.rules",
+        "order": 4,
+        "title": "Regras, avisos e segurança",
+        "grammar": "hay que/tener que; no se puede; imperativo negativo formulaico",
+        "lexicalDomains": "regras, sinais, documentos, bagagem, segurança",
+        "task": "Explicar regra de transporte e o que fazer",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "mediation"
+        ],
+        "macroSkills": [
+          "desert.s1",
+          "desert.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "desert.reservation"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": [
+            "prohibido",
+            "parada"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "hay que",
+          "no se puede",
+          "permitido",
+          "prohibido",
+          "mantenga la izquierda",
+          "no fumar",
+          "billete obligatorio",
+          "cinturón",
+          "identificación",
+          "documento",
+          "equipaje",
+          "señal",
+          "seguridad"
+        ],
+        "reviewForms": [
+          {
+            "text": "parada",
+            "firstPhase": "desert.transport"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "desert.messages",
+        "order": 5,
+        "title": "Mensagens de chegada e saída",
+        "grammar": "ir a + infinitivo introdutório; estar; fechas",
+        "lexicalDomains": "check-in, encontro, endereço, atrasos",
+        "task": "Enviar mensagem curta informando chegada e ponto de encontro",
+        "modalities": [
+          "reading",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "desert.s2",
+          "desert.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "desert.rules"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "temprano",
+          "en la estación",
+          "fuera",
+          "dentro",
+          "mensaje",
+          "llamar"
+        ],
+        "reviewForms": [
+          {
+            "text": "tarde",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "quedar",
+            "firstPhase": "city.shopping"
+          },
+          {
+            "text": "salir",
+            "firstPhase": "forest.thirdperson"
+          },
+          {
+            "text": "hasta luego",
+            "firstPhase": "island.greet"
+          },
+          {
+            "text": "esperar",
+            "firstPhase": "forest.now"
+          },
+          {
+            "text": "dirección",
+            "firstPhase": "village.home"
+          },
+          {
+            "text": "llegar",
+            "firstPhase": "desert.transport"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+        "authoringFocus": "Contato inicial com fórmulas muito frequentes de passado em mensagem de viagem; sistematização A2."
+      }
+    },
+    {
+      "shared": {
+        "id": "desert.emergency",
+        "order": 6,
+        "title": "Pedir ajuda em viagem",
+        "grammar": "necesitar; estar perdido; poder; llamar",
+        "lexicalDomains": "perdido, telefone, ajuda, polícia, assistência",
+        "task": "Simular objeto perdido e entender encaminhamento",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "desert.s1",
+          "desert.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "desert.messages"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "llamar",
+            "perder"
+          ],
+          "words": [
+            "perdido",
+            "policía"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "perdido",
+          "desaparecido",
+          "policía",
+          "ambulancia",
+          "emergencia",
+          "peligro",
+          "seguro",
+          "no encuentro",
+          "objetos perdidos",
+          "más cercano",
+          "perder"
+        ],
+        "reviewForms": [
+          {
+            "text": "ayuda",
+            "firstPhase": "island.need"
+          },
+          {
+            "text": "llamar",
+            "firstPhase": "desert.messages"
+          },
+          {
+            "text": "cartera",
+            "firstPhase": "village.objects"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "desert.spelling",
+        "order": 7,
+        "title": "Acentuação, sons e avisos",
+        "grammar": "regras básicas de acento, h muda, b/v, g/j, r/rr; ¿? ¡!",
+        "lexicalDomains": "nomes, destinos, números, sinais",
+        "task": "Ouvir destino, escrevê-lo e confirmar por soletração",
+        "modalities": [
+          "listening",
+          "speaking",
+          "reading",
+          "writing"
+        ],
+        "macroSkills": [
+          "desert.s1",
+          "desert.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "desert.emergency"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "viaje",
+          "gente",
+          "carro",
+          "canción",
+          "árbol",
+          "cómo",
+          "cuándo"
+        ],
+        "reviewForms": [
+          {
+            "text": "hola",
+            "firstPhase": "island.greet"
+          },
+          {
+            "text": "hora",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "banco",
+            "firstPhase": "city.requests"
+          },
+          {
+            "text": "vivir",
+            "firstPhase": "village.identity"
+          },
+          {
+            "text": "jueves",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "caro",
+            "firstPhase": "city.quantity"
+          },
+          {
+            "text": "estación",
+            "firstPhase": "island.location"
+          },
+          {
+            "text": "teléfono",
+            "firstPhase": "village.alphabet"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "desert.a1check",
+        "order": 8,
+        "title": "Travessia A1: viagem cotidiana",
+        "grammar": "síntese presente, concordância, hay/estar, pedidos e instruções",
+        "lexicalDomains": "todos os temas A1",
+        "task": "Resolver roteiro com bilhete, reserva, orientação, apresentação e recado novos",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "desert.s1",
+          "desert.s2",
+          "desert.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "desert.spelling"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acentuação, r/rr, grupos fônicos, melodias interrogativas, variantes de bilhete"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "reserva",
+            "firstPhase": "desert.reservation"
+          },
+          {
+            "text": "recibo",
+            "firstPhase": "city.shopping"
+          },
+          {
+            "text": "andén",
+            "firstPhase": "desert.transport"
+          },
+          {
+            "text": "direcciones",
+            "firstPhase": "desert.directions"
+          },
+          {
+            "text": "familia",
+            "firstPhase": "village.people"
+          },
+          {
+            "text": "cita",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "precio",
+            "firstPhase": "city.quantity"
+          },
+          {
+            "text": "ayuda",
+            "firstPhase": "island.need"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

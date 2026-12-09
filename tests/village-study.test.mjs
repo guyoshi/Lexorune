@@ -1,3 +1,4 @@
+import {loadCurriculum} from "../scripts/curriculum-data.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -6,7 +7,7 @@ import {gradeActivity,target} from "../src/lib/early-island.ts";
 import {comprehensionCue,normalCue} from "../src/lib/learning-cues.ts";
 for(const locale of ["en-GB","en-US","es-ES","es-MX"]){
  test("Village curriculum matches official route and has taught assessment targets: "+locale,()=>{
- const planned=JSON.parse(readFileSync(new URL("../curriculum/planning/"+locale.slice(0,2)+"-prea1-b2.json",import.meta.url),"utf8")).worlds.find(x=>x.id==="village");
+ const planned=loadCurriculum(locale.slice(0,2),"village").plan.worlds.find(x=>x.id==="village");
  const phases=villageStudyPhases(locale);assert.deepEqual(phases.map(p=>p.id),planned.phases.map(p=>p.id));
  const all=new Set();
  for(const p of phases){

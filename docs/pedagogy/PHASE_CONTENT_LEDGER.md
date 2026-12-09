@@ -1,6 +1,6 @@
 # Inventário de conteúdo por fase — auditoria 2026-12-07
 
-> **Status e autoridade (09/12/2026):** Índice e método do inventário editorial; formas, famílias e sentidos não são medidas intercambiáveis. Para criar mundo, gere a vista do mundo a partir dos JSONs EN/ES, [contrato](LESSON_AUTHORING_CONTRACT.md) e [frequência](FREQUENCY_AND_REGISTER.md). Status de 07/12 é histórico. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/47754c5ded0ec35af0a57fa35e30e5aed4a98bec/docs/pedagogy/PHASE_CONTENT_LEDGER.md).
+> **Status e autoridade (09/12/2026):** Índice e método do inventário editorial; formas, famílias e sentidos não são medidas intercambiáveis. Para criar mundo, gere a vista a partir do arquivo por mundo/idioma, [contrato](LESSON_AUTHORING_CONTRACT.md) e [frequência](FREQUENCY_AND_REGISTER.md). Status de 07/12 é histórico. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/47754c5ded0ec35af0a57fa35e30e5aed4a98bec/docs/pedagogy/PHASE_CONTENT_LEDGER.md).
 
 
 Planejamento, não publicação. Mantém as 12 fases ativas da Ilha e o grafo de desbloqueio. As formas escritas incluem flexões, chunks e variantes: **não são contagens de famílias/lemmas**. Os 4.000 alvos receptivos internos B2 permanecem um orçamento, não preenchimento comprovado. A frequência, os sentidos, as licenças de fontes e a cobertura de fala natural devem ser auditados antes de autorar cada mundo.
@@ -10,7 +10,7 @@ Planejamento, não publicação. Mantém as 12 fases ativas da Ilha e o grafo de
 
 ## Consulta por mundo
 
-Executar `node scripts/curriculum-view.mjs en ledger island` (ou `es`, `plan`, outro ID; `all` apenas para auditoria integral). Fontes JSON permanecem inalteradas; a saída não é persistida. Não editar Markdown duplicado.
+Executar `node scripts/curriculum-view.mjs en ledger island` (ou `es`, `plan`, outro ID; `all` apenas para auditoria integral). Fonte única em [catálogo de mundos](../../curriculum/worlds/catalog.json) e worlds/<NN-slug>/<idioma>.json. A saída não é persistida; não editar Markdown duplicado. Campos comuns em shared, primeiras alocações e retomadas em ledger, âncoras específicas em plan. As contagens globais estão no catálogo.
 
 ## Resultado e limites
 

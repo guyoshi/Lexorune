@@ -1,0 +1,661 @@
+{
+  "shared": {
+    "id": "crossroads",
+    "name": "Vale dos Caminhos",
+    "level": "B1",
+    "previousWorld": "kingdom",
+    "culture": "diferenças de registro em atendimento; não exigir sotaque nativo",
+    "worldCheckpoint": "resolver problema e transmitir instrução"
+  },
+  "plan": {
+    "theme": "imprevistos, conselhos, mediação",
+    "phonology": "terminações de subjuntivo, pausas de reparo, entoação de hipótese",
+    "spiralReviewWorlds": [
+      "kingdom",
+      "future"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 10
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "crossroads.consequences",
+        "order": 1,
+        "title": "Problemas, causas e consequências",
+        "grammar": "porque/como/ya que; así que/por eso",
+        "lexicalDomains": "imprevistos, serviços, trabalho, segurança",
+        "task": "Explicar causa e impacto de imprevisto não ensaiado",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "crossroads.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "causa",
+          "consecuencia",
+          "resultado",
+          "por lo tanto",
+          "como resultado",
+          "debido a",
+          "a causa de",
+          "ya que",
+          "imprevisto",
+          "impacto",
+          "dar lugar a"
+        ],
+        "reviewForms": [
+          {
+            "text": "retraso",
+            "firstPhase": "desert.transport"
+          },
+          {
+            "text": "problema",
+            "firstPhase": "kingdom.problem"
+          },
+          {
+            "text": "razón",
+            "firstPhase": "ocean.opinions"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.solutions",
+        "order": 2,
+        "title": "Propor e negociar soluções",
+        "grammar": "si + indicativo; futuro; podría/debería; a menos que como fórmula receptiva",
+        "lexicalDomains": "alternativas, orçamento, prioridades",
+        "task": "Negociar duas soluções com restrições",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "crossroads.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.consequences"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "resolver",
+            "sugerir"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "resolver",
+          "solución",
+          "sugerir",
+          "prioridad",
+          "presupuesto",
+          "riesgo",
+          "beneficio",
+          "a menos que",
+          "prevenir",
+          "hacer frente a",
+          "funcionar",
+          "negociar"
+        ],
+        "reviewForms": [
+          {
+            "text": "alternativa",
+            "firstPhase": "future.alternatives"
+          },
+          {
+            "text": "opción",
+            "firstPhase": "future.alternatives"
+          },
+          {
+            "text": "de lo contrario",
+            "firstPhase": "future.conditions"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.hypothesis",
+        "order": 3,
+        "title": "Hipóteses e situações imaginadas",
+        "grammar": "condicional simple; si + imperfecto de subjuntivo (introdução gradual)",
+        "lexicalDomains": "hipóteses, escolhas, consequências",
+        "task": "Explicar o que faria diante de problema novo",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "crossroads.s1",
+          "crossroads.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.solutions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "imaginar",
+          "suponer",
+          "hipotético",
+          "oportunidad",
+          "posibilidad",
+          "podría",
+          "si fuera",
+          "en tu lugar",
+          "ojalá",
+          "supuesto"
+        ],
+        "reviewForms": [
+          {
+            "text": "elección",
+            "firstPhase": "ocean.preferences"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+        "authoringFocus": "Ensinar localmente as formas necessárias do imperfeito do subjuntivo antes de exigir hipóteses; sistematizar no percurso posterior. Não exigir conteúdo ainda não visto."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.requests",
+        "order": 4,
+        "title": "Solicitar ajuda e esclarecer",
+        "grammar": "interrogativas indirectas; condicional de cortesía; fórmulas",
+        "lexicalDomains": "informações, reclamações, atendimento",
+        "task": "Conseguir informação faltante com perguntas de esclarecimento",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "crossroads.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.hypothesis"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "podría decirme",
+          "sabe si",
+          "quería saber",
+          "le importaría",
+          "consulta",
+          "información",
+          "reclamación",
+          "aclarar",
+          "detalle",
+          "permiso",
+          "dar seguimiento",
+          "seguimiento"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.advice",
+        "order": 5,
+        "title": "Conselhos, recomendações e necessidade",
+        "grammar": "aconsejar/recomendar/querer que + presente subjuntivo; infinitivo quando mesmo sujeito",
+        "lexicalDomains": "saúde, estudo, trabalho, conflitos",
+        "task": "Dar recomendação adequada a duas pessoas fictícias",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "crossroads.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.requests"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "aconsejar",
+          "considerar",
+          "animar",
+          "advertir",
+          "responsabilidad",
+          "opcional",
+          "necesario",
+          "conviene que"
+        ],
+        "reviewForms": [
+          {
+            "text": "recomendar",
+            "firstPhase": "ocean.media"
+          },
+          {
+            "text": "sugerir",
+            "firstPhase": "crossroads.solutions"
+          },
+          {
+            "text": "evitar",
+            "firstPhase": "kingdom.advice"
+          },
+          {
+            "text": "requisito",
+            "firstPhase": "future.obligations"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.instructions",
+        "order": 6,
+        "title": "Transmitir instruções",
+        "grammar": "decir/pedir que + subjuntivo; infinitivo; pronombres",
+        "lexicalDomains": "avisos, instruções, procedimentos",
+        "task": "Ouvir instrução e transmiti-la fielmente a outra pessoa",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "crossroads.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.advice"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "decir que",
+          "pedir que",
+          "instruir",
+          "procedimiento",
+          "manual",
+          "paso a paso",
+          "asegurarse de",
+          "comprobar",
+          "informar"
+        ],
+        "reviewForms": [
+          {
+            "text": "recordar",
+            "firstPhase": "mountains.experience"
+          },
+          {
+            "text": "advertir",
+            "firstPhase": "crossroads.advice"
+          },
+          {
+            "text": "seguir",
+            "firstPhase": "forest.thirdperson"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.process",
+        "order": 7,
+        "title": "Explicar processo e regras",
+        "grammar": "pasiva refleja e impersonal con se; concordância; pasiva perifrástica receptiva",
+        "lexicalDomains": "serviços, procedimentos, trabalho",
+        "task": "Ler instruções e reexplicar procedimento",
+        "modalities": [
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "crossroads.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.instructions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "proceso",
+          "etapa",
+          "fabricar",
+          "entregar",
+          "recoger",
+          "clasificar",
+          "montar",
+          "etiquetar",
+          "embalar",
+          "enviar",
+          "recibir",
+          "inspeccionar",
+          "estar hecho de"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.subjunctive",
+        "order": 8,
+        "title": "Subjuntivo: desejos, pedidos e necessidade",
+        "grammar": "presente subjuntivo regular/irregular; que + cambio de sujeto; contraste infinitivo/indicativo",
+        "lexicalDomains": "esperar, pedir, recomendar, necesitar",
+        "task": "Pedir ações e expressar desejos em contextos distintos",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "crossroads.s2",
+          "crossroads.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.process"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "espero que",
+          "quiero que",
+          "necesito que",
+          "recomiendo que",
+          "sea",
+          "esté",
+          "tenga",
+          "vaya",
+          "haga",
+          "pueda",
+          "sepa",
+          "venga"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.se",
+        "title": "Valores frequentes de se e agentes",
+        "grammar": "reflexivo/recíproco, impersonal, pasiva refleja, se lo; concordancia e posição",
+        "lexicalDomains": "avisos, processos, relações, serviços",
+        "task": "Distinguir quem atua em instruções e transmitir aviso com se",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "crossroads.s1",
+          "crossroads.s3"
+        ],
+        "transfer": "Tarefa inédita sem modelo, variar contexto, dados e interlocutor.",
+        "retention": "Recuperação em 1/7/30 dias (hipótese), modalidades separadas.",
+        "order": 9,
+        "prerequisiteGroups": [
+          [
+            "crossroads.subjunctive"
+          ]
+        ],
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "se venden",
+          "se busca",
+          "se habla",
+          "se necesitan",
+          "se saludan",
+          "se conocen",
+          "se lo entrego",
+          "se me olvidó",
+          "se vive bien"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.resolve",
+        "order": 10,
+        "title": "Missão de imprevisto e mediação",
+        "grammar": "causas, condiciones, subjuntivo, se",
+        "lexicalDomains": "deslocamentos, serviços, trabalho",
+        "task": "Resolver imprevisto em conversa e escrever síntese para outra pessoa",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "crossroads.s1",
+          "crossroads.s2",
+          "crossroads.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.se"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: terminações de subjuntivo, pausas de reparo, entoação de hipótese"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "negociar",
+            "firstPhase": "crossroads.solutions"
+          },
+          {
+            "text": "solución",
+            "firstPhase": "crossroads.solutions"
+          },
+          {
+            "text": "consecuencia",
+            "firstPhase": "crossroads.consequences"
+          },
+          {
+            "text": "alternativa",
+            "firstPhase": "future.alternatives"
+          },
+          {
+            "text": "reclamación",
+            "firstPhase": "crossroads.requests"
+          },
+          {
+            "text": "instrucción",
+            "firstPhase": "kingdom.instructions"
+          },
+          {
+            "text": "confirmar",
+            "firstPhase": "future.arrangements"
+          },
+          {
+            "text": "dar seguimiento",
+            "firstPhase": "crossroads.requests"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

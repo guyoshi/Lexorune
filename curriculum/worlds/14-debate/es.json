@@ -1,0 +1,561 @@
+{
+  "shared": {
+    "id": "debate",
+    "name": "Ilhas do Debate",
+    "level": "B2",
+    "previousWorld": "workshop",
+    "culture": "debates com pontos de vista diversos e fontes, sem doutrinação",
+    "worldCheckpoint": "debate espontâneo e mediação"
+  },
+  "plan": {
+    "theme": "argumentos, registro, contrapontos",
+    "phonology": "prosódia argumentativa, atenuação, contraste e sotaques de regiões",
+    "spiralReviewWorlds": [
+      "harbour",
+      "workshop",
+      "ocean"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 8
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "debate.positions",
+        "order": 1,
+        "title": "Comparar perspectivas",
+        "grammar": "aunque/a pesar de que; mientras que; sin embargo; indicativo/subjuntivo",
+        "lexicalDomains": "sociedade, ambiente, cultura, educação",
+        "task": "Comparar duas posições e explicitar pontos de acordo",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "debate.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "mientras que",
+          "a pesar de",
+          "no obstante",
+          "por el contrario",
+          "postura",
+          "contraste",
+          "concesión"
+        ],
+        "reviewForms": [
+          {
+            "text": "aunque",
+            "firstPhase": "harbour.opinions"
+          },
+          {
+            "text": "sin embargo",
+            "firstPhase": "harbour.opinions"
+          },
+          {
+            "text": "por otro lado",
+            "firstPhase": "harbour.connectors"
+          },
+          {
+            "text": "perspectiva",
+            "firstPhase": "harbour.opinions"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "debate.argument",
+        "order": 2,
+        "title": "Argumentação e contra-argumento",
+        "grammar": "afirmar/argumentar; conectores causales, consecutivos, concesivos",
+        "lexicalDomains": "opinião, evidência, impacto, responsabilidade",
+        "task": "Sustentar argumento e responder a objeções novas",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "debate.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "debate.positions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "argumentar"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "argumento",
+          "contraargumento",
+          "premisa",
+          "conclusión",
+          "razonamiento",
+          "objeción",
+          "refutación",
+          "respaldar",
+          "cuestionar",
+          "implicación",
+          "argumentar"
+        ],
+        "reviewForms": [
+          {
+            "text": "afirmación",
+            "firstPhase": "harbour.media"
+          },
+          {
+            "text": "prueba",
+            "firstPhase": "harbour.media"
+          },
+          {
+            "text": "ejemplo",
+            "firstPhase": "harbour.opinions"
+          },
+          {
+            "text": "justificar",
+            "firstPhase": "workshop.priorities"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "debate.viewpoint",
+        "order": 3,
+        "title": "Perspectiva, intenção e inferência",
+        "grammar": "verbos de opinión; modalizadores; no parece que + subjuntivo",
+        "lexicalDomains": "mídia, publicidade, viés, perspectiva",
+        "task": "Identificar ponto de vista e distinguir fato de opinião",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "debate.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "debate.argument"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "sesgo",
+          "enfoque",
+          "credibilidad",
+          "engañoso",
+          "alegar",
+          "reconocer",
+          "aparentemente",
+          "discutiblemente"
+        ],
+        "reviewForms": [
+          {
+            "text": "perspectiva",
+            "firstPhase": "harbour.opinions"
+          },
+          {
+            "text": "fuente",
+            "firstPhase": "ruins.reported"
+          },
+          {
+            "text": "fiable",
+            "firstPhase": "harbour.media"
+          },
+          {
+            "text": "afirmar",
+            "firstPhase": "ruins.reported"
+          },
+          {
+            "text": "sugerir",
+            "firstPhase": "crossroads.solutions"
+          },
+          {
+            "text": "al parecer",
+            "firstPhase": "workshop.deduction"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "debate.register",
+        "order": 4,
+        "title": "Ajustar registro e tom",
+        "grammar": "registro formal/informal; cortesía, atenuación, ironía receptiva",
+        "lexicalDomains": "debate, reunião, fórum, e-mail",
+        "task": "Reformular afirmação para públicos diferentes",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "debate.s1",
+          "debate.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "debate.viewpoint"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "tono",
+          "registro",
+          "cortesía",
+          "directo",
+          "indirecto",
+          "diplomático",
+          "asertivo",
+          "tentativo",
+          "ofensivo",
+          "respetuoso",
+          "reformular"
+        ],
+        "reviewForms": [
+          {
+            "text": "formal",
+            "firstPhase": "harbour.register"
+          },
+          {
+            "text": "informal",
+            "firstPhase": "harbour.register"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "debate.conversation",
+        "order": 5,
+        "title": "Debate espontâneo e cooperação",
+        "grammar": "marcadores conversacionales; reformulación; negociación de significado",
+        "lexicalDomains": "temas de interesse e sociais variados",
+        "task": "Participar de debate sem roteiro, convidar outro e resumir consenso",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "debate.s2",
+          "debate.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "debate.register"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "puedo añadir",
+          "permíteme aclarar",
+          "lo que quiero decir",
+          "dicho de otro modo",
+          "como has mencionado",
+          "podrías desarrollar",
+          "entiendo tu argumento",
+          "interrumpir",
+          "turno",
+          "aclaración"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "debate.language",
+        "order": 6,
+        "title": "Léxico abstrato e colocação",
+        "grammar": "locuciones, colocaciones, derivación, régimen preposicional",
+        "lexicalDomains": "sociedade, economia cotidiana, ambiente, mídia",
+        "task": "Parafrasear texto sem perder significado e justificar escolhas",
+        "modalities": [
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "debate.s1",
+          "debate.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "debate.conversation"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "plantear",
+          "sacar a colación",
+          "señalar",
+          "descartar",
+          "llevar a cabo",
+          "proponer",
+          "sacar una conclusión",
+          "concienciar",
+          "generalizado",
+          "desigualdad",
+          "desinformación",
+          "sostenible"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "debate.mode",
+        "order": 7,
+        "title": "Escolha de modo em argumentação",
+        "grammar": "indicativo/subjuntivo en relativas, temporales, concesivas, negación y duda; sino/pero",
+        "lexicalDomains": "certeza, dúvida, contraste, opinião",
+        "task": "Sustentar tese distinguindo fatos, hipóteses e objeções",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "debate.s1",
+          "debate.s2",
+          "debate.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "debate.language"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "aunque sea",
+          "aunque es",
+          "no es que",
+          "no parece que",
+          "busco a alguien que",
+          "el que sabe",
+          "cuando llegues",
+          "cuando llegas",
+          "sino",
+          "por mucho que"
+        ],
+        "reviewForms": [
+          {
+            "text": "pero",
+            "firstPhase": "village.description"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "debate.debatecheck",
+        "order": 8,
+        "title": "Debate e mediação",
+        "grammar": "modalización, subjuntivo, conectores, registro",
+        "lexicalDomains": "temas sociais e cotidianos, fontes divergentes",
+        "task": "Analisar fontes, debater posição contrária e mediar acordo por escrito",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "debate.s1",
+          "debate.s2",
+          "debate.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "debate.mode"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia argumentativa, atenuação, contraste e sotaques de regiões"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "postura",
+            "firstPhase": "debate.positions"
+          },
+          {
+            "text": "contraargumento",
+            "firstPhase": "debate.argument"
+          },
+          {
+            "text": "prueba",
+            "firstPhase": "harbour.media"
+          },
+          {
+            "text": "concesión",
+            "firstPhase": "debate.positions"
+          },
+          {
+            "text": "objeción",
+            "firstPhase": "debate.argument"
+          },
+          {
+            "text": "reformular",
+            "firstPhase": "debate.register"
+          },
+          {
+            "text": "acuerdo",
+            "firstPhase": "harbour.agreement"
+          },
+          {
+            "text": "síntesis",
+            "firstPhase": "harbour.media"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

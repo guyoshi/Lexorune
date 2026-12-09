@@ -1,10 +1,6 @@
-import {readFileSync} from "node:fs";
-import {fileURLToPath,pathToFileURL} from "node:url";
-const read=name=>JSON.parse(readFileSync(new URL("../curriculum/planning/"+name,import.meta.url),"utf8"));
-export function loadCurriculum(lang){
- if(!["en","es"].includes(lang))throw Error("Unknown language: "+lang);
- return {plan:read(lang+"-prea1-b2.json"),ledger:read(lang+"-phase-content-ledger.json"),extras:read("expression-extras-prea1-b2.json")};
-}
+import {pathToFileURL} from "node:url";
+import {loadCurriculum} from "./curriculum-data.mjs";
+export {loadCurriculum} from "./curriculum-data.mjs";
 export function renderView(plan,ledger,extras,kind,worldId="all"){
  const lang=plan.language;
  if(!["plan","ledger"].includes(kind))throw Error("Unknown view: "+kind);
@@ -32,7 +28,7 @@ export function renderView(plan,ledger,extras,kind,worldId="all"){
 }
 export function curriculumView(lang,kind,worldId){
  if(!worldId)throw Error("Specify a world ID or all explicitly.");
- const {plan,ledger,extras}=loadCurriculum(lang);
+ const {plan,ledger,extras}=loadCurriculum(lang,worldId);
  return "# "+(kind==="ledger"?"Inventário":"Plano")+" editorial · "+lang.toUpperCase()+"\n\nPlanejamento, não publicação, domínio ou certificação.\n\n"+renderView(plan,ledger,extras,kind,worldId);
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){

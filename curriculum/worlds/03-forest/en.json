@@ -1,0 +1,724 @@
+{
+  "shared": {
+    "id": "forest",
+    "name": "Floresta da Rotina",
+    "level": "A1",
+    "previousWorld": "village",
+    "culture": "rotinas variadas, parques como Yellowstone e outros; sem generalizar costumes",
+    "worldCheckpoint": "agenda e rotina com mudança inesperada"
+  },
+  "plan": {
+    "theme": "rotinas, tempo, preferências, clima",
+    "phonology": "-s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty",
+    "spiralReviewWorlds": [
+      "village",
+      "island"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 9
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "forest.routine",
+        "order": 1,
+        "title": "Rotina e ações diárias",
+        "grammar": "present simple I/you/we/they; do/don't",
+        "lexicalDomains": "acordar, comer, dormir, trabalhar, estudar, sair, voltar",
+        "task": "Descrever dia próprio ou fictício em sequência",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "forest.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "do",
+            "go",
+            "eat",
+            "drink",
+            "sleep",
+            "get",
+            "wake",
+            "study",
+            "start",
+            "finish"
+          ],
+          "words": [
+            "day",
+            "night",
+            "work",
+            "school",
+            "time",
+            "today"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "wake up",
+          "get up",
+          "have breakfast",
+          "go to work",
+          "study",
+          "eat",
+          "drink",
+          "start",
+          "finish",
+          "go home",
+          "take a shower",
+          "go to bed",
+          "sleep",
+          "afternoon",
+          "evening",
+          "night",
+          "daily",
+          "break",
+          "lunch",
+          "then",
+          "after that",
+          "finally",
+          "do",
+          "go",
+          "get",
+          "wake",
+          "day",
+          "school",
+          "time",
+          "today"
+        ],
+        "reviewForms": [
+          {
+            "text": "morning",
+            "firstPhase": "island.greet"
+          },
+          {
+            "text": "work",
+            "firstPhase": "village.ability"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "forest.thirdperson",
+        "order": 2,
+        "title": "Rotina de outras pessoas",
+        "grammar": "third person -s; does/doesn't; verb base",
+        "lexicalDomains": "go, do, make, take, get / ir, hacer, tener, venir, salir",
+        "task": "Comparar rotina de duas personagens e perguntar horários",
+        "modalities": [
+          "listening",
+          "reading",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "forest.s1"
+        ],
+        "prerequisiteGroups": [
+          [
+            "forest.routine"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "make",
+            "take",
+            "give",
+            "bring",
+            "leave",
+            "use",
+            "keep"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "make",
+          "take",
+          "give",
+          "bring",
+          "leave",
+          "keep",
+          "wash",
+          "brush",
+          "watch",
+          "catch",
+          "she works",
+          "he goes"
+        ],
+        "reviewForms": [
+          {
+            "text": "use",
+            "firstPhase": "village.ability"
+          },
+          {
+            "text": "do",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "go",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "get",
+            "firstPhase": "forest.routine"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "forest.time",
+        "order": 3,
+        "title": "Horas, datas e números",
+        "grammar": "cardinals 21–1000; ordinals; at/on/in; it is",
+        "lexicalDomains": "dias, meses, estações, calendários, horários",
+        "task": "Ouvir horários e marcar três compromissos corretos",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "forest.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "forest.thirdperson"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": [
+            "Monday",
+            "week",
+            "month",
+            "year",
+            "hour",
+            "minute",
+            "now",
+            "tomorrow"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December",
+          "week",
+          "month",
+          "year",
+          "hour",
+          "minute",
+          "half past",
+          "quarter to",
+          "hundred",
+          "thousand",
+          "first",
+          "second",
+          "third",
+          "fourth",
+          "timetable",
+          "schedule",
+          "appointment",
+          "meeting",
+          "now",
+          "tomorrow"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+        "authoringFocus": "Ensinar composição de cardinais (0–1000), horas e datas; não listar cada número como unidade lexical."
+      }
+    },
+    {
+      "shared": {
+        "id": "forest.frequency",
+        "order": 4,
+        "title": "Frequência e organização",
+        "grammar": "always/often/usually/sometimes/never; how often; before/after",
+        "lexicalDomains": "rotina, exercício, transporte, trabalho",
+        "task": "Entrevistar colega e relatar hábitos com frequência",
+        "modalities": [
+          "speaking",
+          "interaction",
+          "writing",
+          "listening"
+        ],
+        "macroSkills": [
+          "forest.s1",
+          "forest.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "forest.time"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": [
+            "always",
+            "never",
+            "often",
+            "sometimes",
+            "before",
+            "after"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "always",
+          "usually",
+          "often",
+          "sometimes",
+          "rarely",
+          "never",
+          "every day",
+          "once a week",
+          "twice a month",
+          "how often",
+          "before",
+          "after",
+          "weekend"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "forest.likes",
+        "order": 5,
+        "title": "Gostos, interesses e lazer",
+        "grammar": "like/love/hate + noun/-ing; prefer; object pronouns",
+        "lexicalDomains": "lazer, música, esportes, leitura, natureza",
+        "task": "Encontrar interesse comum e sugerir atividade simples",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "forest.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "forest.frequency"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "like",
+            "enjoy",
+            "prefer",
+            "play",
+            "listen",
+            "watch"
+          ],
+          "words": [
+            "music",
+            "game",
+            "sport",
+            "film",
+            "food"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "like",
+          "hate",
+          "enjoy",
+          "prefer",
+          "play",
+          "listen to",
+          "music",
+          "football",
+          "basketball",
+          "film",
+          "movie",
+          "game",
+          "reading",
+          "hiking",
+          "dancing",
+          "hobby",
+          "favourite",
+          "free time",
+          "listen",
+          "sport",
+          "food"
+        ],
+        "reviewForms": [
+          {
+            "text": "watch",
+            "firstPhase": "forest.thirdperson"
+          },
+          {
+            "text": "love",
+            "firstPhase": "village.people"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "forest.now",
+        "order": 6,
+        "title": "O que está acontecendo",
+        "grammar": "present continuous; now; simple vs continuous introdutório",
+        "lexicalDomains": "ações em curso, clima, roupas, parque",
+        "task": "Comparar imagem de agora e rotina de personagem",
+        "modalities": [
+          "listening",
+          "speaking",
+          "reading",
+          "writing"
+        ],
+        "macroSkills": [
+          "forest.s1"
+        ],
+        "prerequisiteGroups": [
+          [
+            "forest.likes"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "wear",
+            "look",
+            "sit",
+            "stand"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "right now",
+          "at the moment",
+          "wear",
+          "look at",
+          "sit",
+          "stand",
+          "run",
+          "walk",
+          "talk",
+          "wait",
+          "carry",
+          "smile",
+          "what are you doing",
+          "look"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "forest.weather",
+        "order": 7,
+        "title": "Clima, estações e roupas",
+        "grammar": "it is/it's raining; adjectives; wear",
+        "lexicalDomains": "clima, natureza, roupas, estação",
+        "task": "Interpretar previsão curta e escolher roupa e atividade",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "forest.s2",
+          "forest.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "forest.now"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "rain"
+          ],
+          "words": [
+            "hot",
+            "cold",
+            "rain",
+            "sun"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "sunny",
+          "rainy",
+          "cloudy",
+          "windy",
+          "snowy",
+          "hot",
+          "cold",
+          "warm",
+          "cool",
+          "weather",
+          "spring",
+          "summer",
+          "autumn",
+          "fall",
+          "winter",
+          "umbrella",
+          "raincoat",
+          "rain",
+          "sun"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "forest.pronunciation",
+        "order": 8,
+        "title": "Terminações do presente e compreensão rápida",
+        "grammar": "-s /s z ɪz/; contrações; weak forms do/does",
+        "lexicalDomains": "verbos e horários já vistos",
+        "task": "Distinguir por áudio pessoa e ação; repetir de modo inteligível",
+        "modalities": [
+          "listening",
+          "speaking"
+        ],
+        "macroSkills": [
+          "forest.s1",
+          "forest.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "forest.weather"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "works",
+          "lives",
+          "watches",
+          "does",
+          "goes",
+          "don't",
+          "doesn't",
+          "it's",
+          "I'm",
+          "you're",
+          "we're"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "forest.schedule",
+        "order": 9,
+        "title": "Agenda e leitura de avisos",
+        "grammar": "sequence first/then; questions; simple linkers",
+        "lexicalDomains": "agenda, folhetos, parque, jornada de trabalho",
+        "task": "Ler agenda, ouvir mudança de horário e transmiti-la a colega",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "forest.s1",
+          "forest.s2",
+          "forest.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "forest.pronunciation"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações e números -teen/-ty"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "timetable",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "schedule",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "appointment",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "break",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "lunch",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "meeting",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "free time",
+            "firstPhase": "forest.likes"
+          },
+          {
+            "text": "first",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "then",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "after that",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "finally",
+            "firstPhase": "forest.routine"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

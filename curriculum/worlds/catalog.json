@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "worlds": [
+    {
+      "id": "island",
+      "folder": "01-island"
+    },
+    {
+      "id": "village",
+      "folder": "02-village"
+    },
+    {
+      "id": "forest",
+      "folder": "03-forest"
+    },
+    {
+      "id": "city",
+      "folder": "04-city"
+    },
+    {
+      "id": "desert",
+      "folder": "05-desert"
+    },
+    {
+      "id": "mountains",
+      "folder": "06-mountains"
+    },
+    {
+      "id": "future",
+      "folder": "07-future"
+    },
+    {
+      "id": "ocean",
+      "folder": "08-ocean"
+    },
+    {
+      "id": "kingdom",
+      "folder": "09-kingdom"
+    },
+    {
+      "id": "crossroads",
+      "folder": "10-crossroads"
+    },
+    {
+      "id": "ruins",
+      "folder": "11-ruins"
+    },
+    {
+      "id": "harbour",
+      "folder": "12-harbour"
+    },
+    {
+      "id": "workshop",
+      "folder": "13-workshop"
+    },
+    {
+      "id": "debate",
+      "folder": "14-debate"
+    },
+    {
+      "id": "observatory",
+      "folder": "15-observatory"
+    }
+  ],
+  "languages": {
+    "en": {
+      "shared": {
+        "language": "en",
+        "locales": [
+          "en-GB",
+          "en-US"
+        ]
+      },
+      "plan": {
+        "schemaVersion": "1.0",
+        "planVersion": "2026-12-06.2",
+        "scope": "Pre-A1–B2; planning only, not a release",
+        "prerequisites": "world previousWorld plus mandatory phase prerequisite groups; groups AND, alternatives OR; preserve active Island manifest; new phases provisional"
+      },
+      "ledger": {
+        "version": "2026-12-07.2",
+        "status": "editorial-planning-only",
+        "notes": [
+          "Alocação por forma, não frequência de corpus, nem inventário de sentidos completo.",
+          "Formas já ensinadas podem reaparecer em funções novas; primeiros registros são editoriais, não alteram grafo.",
+          "Ilha preservada: exemplos/aliases são auditoria, não novo conteúdo jogável.",
+          "Todos os itens explícitos de checkpoint foram realocados para ensino anterior ou verificados como retomadas; testes de ordem não comprovam que conteúdo foi autorado."
+        ],
+        "counts": {
+          "phases": 134,
+          "distinctForms": 1466,
+          "reviewOccurrences": 384,
+          "checkpointNewForms": 0
+        }
+      }
+    },
+    "es": {
+      "shared": {
+        "language": "es",
+        "locales": [
+          "es-ES",
+          "es-MX"
+        ]
+      },
+      "plan": {
+        "schemaVersion": "1.0",
+        "planVersion": "2026-12-06.2",
+        "scope": "Pre-A1–B2; planning only, not a release",
+        "prerequisites": "world previousWorld plus mandatory phase prerequisite groups; groups AND, alternatives OR; preserve active Island manifest; new phases provisional"
+      },
+      "ledger": {
+        "version": "2026-12-07.2",
+        "status": "editorial-planning-only",
+        "notes": [
+          "Alocação por forma, não frequência de corpus, nem inventário de sentidos completo.",
+          "Formas já ensinadas podem reaparecer em funções novas; primeiros registros são editoriais, não alteram grafo.",
+          "Ilha preservada: exemplos/aliases são auditoria, não novo conteúdo jogável.",
+          "Todos os itens explícitos de checkpoint foram realocados para ensino anterior ou verificados como retomadas; testes de ordem não comprovam que conteúdo foi autorado."
+        ],
+        "counts": {
+          "phases": 136,
+          "distinctForms": 1471,
+          "reviewOccurrences": 399,
+          "checkpointNewForms": 0
+        }
+      }
+    }
+  }
+}

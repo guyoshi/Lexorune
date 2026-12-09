@@ -1,0 +1,727 @@
+{
+  "shared": {
+    "id": "city",
+    "name": "Cidade das Possibilidades",
+    "level": "A1",
+    "previousWorld": "forest",
+    "culture": "Londres/Nova York/Madrid/Cidade do México, moedas, menus, preços fictícios",
+    "worldCheckpoint": "comprar, pedir e localizar serviço"
+  },
+  "plan": {
+    "theme": "compras, alimentação, serviços",
+    "phonology": "/ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos",
+    "spiralReviewWorlds": [
+      "forest",
+      "village"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 9
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "city.menu",
+        "order": 1,
+        "title": "Comida, bebida e pedidos",
+        "grammar": "would like; can I have; count/noncount nouns",
+        "lexicalDomains": "alimentos, bebidas, refeições, cardápio",
+        "task": "Pedir refeição atendendo a uma restrição fictícia",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "city.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "order",
+            "buy",
+            "pay",
+            "cost",
+            "ask",
+            "try"
+          ],
+          "words": [
+            "bread",
+            "coffee",
+            "milk",
+            "tea",
+            "rice",
+            "meal"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "menu",
+          "bread",
+          "coffee",
+          "milk",
+          "tea",
+          "rice",
+          "chicken",
+          "fish",
+          "meat",
+          "vegetable",
+          "fruit",
+          "egg",
+          "cheese",
+          "soup",
+          "salad",
+          "sandwich",
+          "breakfast",
+          "dinner",
+          "order",
+          "eat in",
+          "takeaway",
+          "bill",
+          "per person",
+          "buy",
+          "pay",
+          "cost",
+          "ask",
+          "try",
+          "meal"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "city.quantity",
+        "order": 2,
+        "title": "Quantidade e preços",
+        "grammar": "some/any; much/many; how much/how many; a lot of",
+        "lexicalDomains": "preços, moeda, números, embalagens, pesos",
+        "task": "Comprar itens com orçamento em cardápio novo",
+        "modalities": [
+          "listening",
+          "speaking",
+          "reading",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "city.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "city.menu"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "spend"
+          ],
+          "words": [
+            "money",
+            "price",
+            "more",
+            "less",
+            "much",
+            "many",
+            "some"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "price",
+          "money",
+          "cash",
+          "change",
+          "euro",
+          "dollar",
+          "pound",
+          "cent",
+          "cheap",
+          "expensive",
+          "kilo",
+          "gram",
+          "litre",
+          "bottle",
+          "cup",
+          "packet",
+          "piece",
+          "how much",
+          "some",
+          "any",
+          "total",
+          "subtotal",
+          "tax",
+          "spend",
+          "more",
+          "less",
+          "much",
+          "many"
+        ],
+        "reviewForms": [
+          {
+            "text": "how many",
+            "firstPhase": "village.questions"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "city.shopping",
+        "order": 3,
+        "title": "Roupas, cores e escolha",
+        "grammar": "this/these; one/ones; adjectives; size",
+        "lexicalDomains": "roupas, tamanho, cores, pagamento",
+        "task": "Pedir tamanho e cor; entender total e troco",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "reading"
+        ],
+        "macroSkills": [
+          "city.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "city.quantity"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": [
+            "clothes",
+            "size",
+            "colour",
+            "card"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "size",
+          "colour",
+          "color",
+          "clothes",
+          "trousers",
+          "pants",
+          "dress",
+          "jumper",
+          "sweater",
+          "skirt",
+          "jacket",
+          "try on",
+          "fit",
+          "too big",
+          "too small",
+          "card",
+          "receipt",
+          "discount",
+          "cash only",
+          "offer"
+        ],
+        "reviewForms": [
+          {
+            "text": "pay",
+            "firstPhase": "city.menu"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+        "authoringFocus": "Contato inicial com comparações úteis (cheaper, bigger, smaller) antes da sistematização A2."
+      }
+    },
+    {
+      "shared": {
+        "id": "city.requests",
+        "order": 4,
+        "title": "Pedidos, permissão e serviços",
+        "grammar": "can/could (fórmula); imperatives; please",
+        "lexicalDomains": "lojas, farmácia, correio, banco, serviços",
+        "task": "Solicitar serviço e compreender instrução curta",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "city.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "city.shopping"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "open",
+            "close"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "open",
+          "close",
+          "opening hours",
+          "ask for",
+          "post office",
+          "pharmacy",
+          "bank",
+          "shop",
+          "service",
+          "queue",
+          "line",
+          "could I have",
+          "closed"
+        ],
+        "reviewForms": [
+          {
+            "text": "excuse me",
+            "firstPhase": "island.courtesy"
+          },
+          {
+            "text": "buy",
+            "firstPhase": "city.menu"
+          },
+          {
+            "text": "cost",
+            "firstPhase": "city.menu"
+          },
+          {
+            "text": "try",
+            "firstPhase": "city.menu"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "city.places",
+        "order": 5,
+        "title": "Localizar serviços",
+        "grammar": "there is/are; prepositions; where/how far",
+        "lexicalDomains": "ruas, praça, banheiro, farmácia, mercado",
+        "task": "Localizar serviço em mapa urbano e explicar a outra pessoa",
+        "modalities": [
+          "reading",
+          "listening",
+          "speaking",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "city.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "city.requests"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": [
+            "shop",
+            "bank",
+            "toilet",
+            "left",
+            "right"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "square",
+          "market",
+          "toilet",
+          "restroom",
+          "supermarket",
+          "park",
+          "library",
+          "museum",
+          "hospital",
+          "corner",
+          "opposite",
+          "between",
+          "far",
+          "left",
+          "right",
+          "behind",
+          "in front of",
+          "entrance",
+          "exit"
+        ],
+        "reviewForms": [
+          {
+            "text": "near",
+            "firstPhase": "village.home"
+          },
+          {
+            "text": "school",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "shop",
+            "firstPhase": "city.requests"
+          },
+          {
+            "text": "bank",
+            "firstPhase": "city.requests"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "city.health",
+        "order": 6,
+        "title": "Necessidades imediatas e saúde",
+        "grammar": "have a headache; feel; need; simple advice chunks",
+        "lexicalDomains": "corpo, sintomas simples, farmácia, urgência",
+        "task": "Descrever sintoma fictício e entender instrução básica",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "reading"
+        ],
+        "macroSkills": [
+          "city.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "city.places"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "feel",
+            "hurt"
+          ],
+          "words": [
+            "body",
+            "pain",
+            "doctor"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "head",
+          "arm",
+          "leg",
+          "hand",
+          "foot",
+          "back",
+          "stomach",
+          "tooth",
+          "headache",
+          "fever",
+          "cough",
+          "hurt",
+          "feel",
+          "pain",
+          "medicine",
+          "doctor",
+          "nurse",
+          "allergy",
+          "body"
+        ],
+        "reviewForms": [
+          {
+            "text": "cold",
+            "firstPhase": "forest.weather"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "city.articles",
+        "order": 7,
+        "title": "Artigos e contabilidade na prática",
+        "grammar": "a/an/the vs zero; some/any; singular/plural; uncountable",
+        "lexicalDomains": "food, money, advice, furniture",
+        "task": "Corrigir pedido em diálogo e produzir outro sem modelo",
+        "modalities": [
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "city.s1",
+          "city.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "city.health"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "furniture",
+          "advice",
+          "information",
+          "luggage",
+          "homework",
+          "news",
+          "an apple",
+          "a chair",
+          "the bill",
+          "some rice"
+        ],
+        "reviewForms": [
+          {
+            "text": "water",
+            "firstPhase": "island.identify"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "city.quantitycontrast",
+        "title": "Contáveis, incontáveis e pequenas quantidades",
+        "grammar": "few/a few, little/a little, a bit of; enough; articles/zero article with places and meals",
+        "lexicalDomains": "medidas, dinheiro, compras, alimentação",
+        "task": "Explicar se há quantidade suficiente e fazer pedido para grupo",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "city.s1",
+          "city.s2"
+        ],
+        "transfer": "Tarefa inédita sem modelo, variar contexto, dados e interlocutor.",
+        "retention": "Recuperação em 1/7/30 dias (hipótese), modalidades separadas.",
+        "order": 8,
+        "prerequisiteGroups": [
+          [
+            "city.articles"
+          ]
+        ],
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "a few",
+          "few",
+          "a little",
+          "little",
+          "a bit of",
+          "enough",
+          "too much",
+          "too many",
+          "at home",
+          "at school",
+          "have lunch"
+        ],
+        "reviewForms": [
+          {
+            "text": "go to bed",
+            "firstPhase": "forest.routine"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "city.receipt",
+        "order": 9,
+        "title": "Recibos, anúncios e mensagens",
+        "grammar": "numbers; short instructions; can/can't; spelling",
+        "lexicalDomains": "recibos, cartazes, horário comercial, mensagens",
+        "task": "Ler recibo, resolver divergência simples e comunicar total",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "city.s1",
+          "city.s2",
+          "city.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "city.quantitycontrast"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: /ʃ/–/tʃ/, /v/–/b/, plural, números, entoação de pedidos"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "receipt",
+            "firstPhase": "city.shopping"
+          },
+          {
+            "text": "total",
+            "firstPhase": "city.quantity"
+          },
+          {
+            "text": "subtotal",
+            "firstPhase": "city.quantity"
+          },
+          {
+            "text": "tax",
+            "firstPhase": "city.quantity"
+          },
+          {
+            "text": "discount",
+            "firstPhase": "city.shopping"
+          },
+          {
+            "text": "change",
+            "firstPhase": "city.quantity"
+          },
+          {
+            "text": "cash only",
+            "firstPhase": "city.shopping"
+          },
+          {
+            "text": "closed",
+            "firstPhase": "city.requests"
+          },
+          {
+            "text": "open",
+            "firstPhase": "city.requests"
+          },
+          {
+            "text": "entrance",
+            "firstPhase": "city.places"
+          },
+          {
+            "text": "exit",
+            "firstPhase": "city.places"
+          },
+          {
+            "text": "offer",
+            "firstPhase": "city.shopping"
+          },
+          {
+            "text": "per person",
+            "firstPhase": "city.menu"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

@@ -1,0 +1,577 @@
+{
+  "shared": {
+    "id": "kingdom",
+    "name": "Reino da Independência",
+    "level": "A2",
+    "previousWorld": "ocean",
+    "culture": "comunicação digital e serviços de regiões; saúde apenas comunicação não diagnóstico",
+    "worldCheckpoint": "travessia A2 multimodal"
+  },
+  "plan": {
+    "theme": "serviços, saúde, mensagens, autonomia básica",
+    "phonology": "consoantes finais, modais reduzidos, fala telefônica, distinção de números",
+    "spiralReviewWorlds": [
+      "ocean",
+      "desert",
+      "mountains"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 8
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "kingdom.problem",
+        "order": 1,
+        "title": "Explicar problemas cotidianos",
+        "grammar": "past/present; something/anything/nothing; too/enough",
+        "lexicalDomains": "objetos quebrados, atrasos, problemas de serviço",
+        "task": "Descrever problema e resultado desejado ao atendente",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "kingdom.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "break",
+            "fix",
+            "return"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "broken",
+          "damaged",
+          "wrong",
+          "refund",
+          "exchange",
+          "repair",
+          "fix",
+          "return",
+          "complaint",
+          "problem",
+          "something",
+          "anything",
+          "nothing"
+        ],
+        "reviewForms": [
+          {
+            "text": "missing",
+            "firstPhase": "desert.emergency"
+          },
+          {
+            "text": "late",
+            "firstPhase": "desert.messages"
+          },
+          {
+            "text": "break",
+            "firstPhase": "forest.routine"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "kingdom.advice",
+        "order": 2,
+        "title": "Saúde, conselhos e obrigação",
+        "grammar": "should/shouldn't; must/have to; because",
+        "lexicalDomains": "saúde, hábitos, segurança, farmácia",
+        "task": "Compreender conselhos simples e explicar próximos passos fictícios",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "kingdom.s1"
+        ],
+        "prerequisiteGroups": [
+          [
+            "kingdom.problem"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "should"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "should",
+          "shouldn't",
+          "rest",
+          "exercise",
+          "drink water",
+          "avoid",
+          "take medicine",
+          "safety",
+          "healthy",
+          "habit"
+        ],
+        "reviewForms": [
+          {
+            "text": "appointment",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "advice",
+            "firstPhase": "city.articles"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "kingdom.change",
+        "order": 3,
+        "title": "Alterar reservas e compras",
+        "grammar": "could/would; polite indirect request formulas; time",
+        "lexicalDomains": "reserva, recibo, troca, reembolso, atraso",
+        "task": "Solicitar alteração de reserva e confirmar condições",
+        "modalities": [
+          "listening",
+          "speaking",
+          "reading",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "kingdom.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "kingdom.advice"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "replace",
+          "policy",
+          "fee",
+          "charged",
+          "mistake",
+          "would it be possible"
+        ],
+        "reviewForms": [
+          {
+            "text": "cancel",
+            "firstPhase": "future.conditions"
+          },
+          {
+            "text": "exchange",
+            "firstPhase": "kingdom.problem"
+          },
+          {
+            "text": "refund",
+            "firstPhase": "kingdom.problem"
+          },
+          {
+            "text": "receipt",
+            "firstPhase": "city.shopping"
+          },
+          {
+            "text": "reservation",
+            "firstPhase": "desert.reservation"
+          },
+          {
+            "text": "available",
+            "firstPhase": "desert.reservation"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "kingdom.instructions",
+        "order": 4,
+        "title": "Instruções práticas e serviços",
+        "grammar": "imperatives; sequence; phrasal verbs basic; prepositions",
+        "lexicalDomains": "instruções, tecnologia, eletrodomésticos, trabalho",
+        "task": "Seguir manual curto e explicar procedimento a colega",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "kingdom.s1"
+        ],
+        "prerequisiteGroups": [
+          [
+            "kingdom.change"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "switch on",
+          "switch off",
+          "plug in",
+          "turn up",
+          "turn down",
+          "press",
+          "hold",
+          "release",
+          "install",
+          "connect",
+          "disconnect",
+          "step",
+          "button",
+          "instruction",
+          "warning",
+          "instructions"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "kingdom.messages",
+        "order": 5,
+        "title": "Mensagem, email e reclamação curta",
+        "grammar": "opening/closing; past and future; because/so",
+        "lexicalDomains": "e-mail, chat, formulário, pedido",
+        "task": "Escrever reclamação curta clara e responder à solicitação",
+        "modalities": [
+          "reading",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "kingdom.s2",
+          "kingdom.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "kingdom.instructions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "dear",
+          "best regards",
+          "kind regards",
+          "regarding",
+          "request",
+          "attachment",
+          "reply",
+          "subject",
+          "thank you for"
+        ],
+        "reviewForms": [
+          {
+            "text": "hello",
+            "firstPhase": "island.greet"
+          },
+          {
+            "text": "confirm",
+            "firstPhase": "future.arrangements"
+          },
+          {
+            "text": "message",
+            "firstPhase": "desert.messages"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "kingdom.presentperfect",
+        "order": 6,
+        "title": "Experiência, resultado e duração",
+        "grammar": "present perfect with for/since; just/yet; contrast past",
+        "lexicalDomains": "serviços, problemas ainda atuais, duração",
+        "task": "Explicar quando problema começou e se foi resolvido",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "kingdom.s1",
+          "kingdom.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "kingdom.messages"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "since",
+          "for",
+          "still",
+          "recently",
+          "for two days",
+          "since Monday",
+          "have been waiting",
+          "hasn't arrived"
+        ],
+        "reviewForms": [
+          {
+            "text": "just",
+            "firstPhase": "mountains.experience"
+          },
+          {
+            "text": "yet",
+            "firstPhase": "mountains.experience"
+          },
+          {
+            "text": "already",
+            "firstPhase": "mountains.experience"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "kingdom.community",
+        "order": 7,
+        "title": "Vida digital, comunidade e estudo",
+        "grammar": "indefinite pronouns; instructions; polite questions",
+        "lexicalDomains": "internet, emprego, estudo, bairro, serviços públicos",
+        "task": "Interpretar aviso online e ajudar alguém a responder",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "kingdom.s1",
+          "kingdom.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "kingdom.presentperfect"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "community",
+          "neighbour",
+          "internet",
+          "password",
+          "account",
+          "application",
+          "job centre",
+          "public service",
+          "someone",
+          "anyone",
+          "everyone",
+          "no one"
+        ],
+        "reviewForms": [
+          {
+            "text": "neighbourhood",
+            "firstPhase": "village.home"
+          },
+          {
+            "text": "library",
+            "firstPhase": "city.places"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "kingdom.a2check",
+        "order": 8,
+        "title": "Travessia A2: vida cotidiana",
+        "grammar": "past, future, comparisons, obligation, messages",
+        "lexicalDomains": "todos os domínios A2",
+        "task": "Resolver mudança de plano, problema de serviço, relato e mensagem para terceiro",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "kingdom.s1",
+          "kingdom.s2",
+          "kingdom.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "kingdom.community"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: consoantes finais, modais reduzidos, fala telefônica, distinção de números"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "complaint",
+            "firstPhase": "kingdom.problem"
+          },
+          {
+            "text": "refund",
+            "firstPhase": "kingdom.problem"
+          },
+          {
+            "text": "instructions",
+            "firstPhase": "kingdom.instructions"
+          },
+          {
+            "text": "appointment",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "past experience",
+            "firstPhase": "mountains.experience"
+          },
+          {
+            "text": "plan",
+            "firstPhase": "future.intentions"
+          },
+          {
+            "text": "recommendation",
+            "firstPhase": "ocean.media"
+          },
+          {
+            "text": "message",
+            "firstPhase": "desert.messages"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

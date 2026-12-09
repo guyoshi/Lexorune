@@ -1,10 +1,11 @@
+import {loadCurriculum} from "../scripts/curriculum-data.mjs";
 import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";
 const read=p=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url),"utf8"));
 const universal=read("curriculum/v1/universal.json"),island=read("curriculum/v1/island-locale-routes.json"),coverage=read("curriculum/planning/coverage-map.json");
 const levels=["Pre-A1","A1","A2","B1","B2"],modalities=["listening","reading","speaking","writing","interaction","mediation"];
 const expected={en:[12,35,34,27,26],es:[12,36,34,28,26]};
 for(const lang of ["en","es"])test("curriculum planning is traceable, acyclic, modality-aware and preserves active Island "+lang,()=>{
- const plan=read("curriculum/planning/"+lang+"-prea1-b2.json"),lex=read("curriculum/planning/"+lang+"-lexical-anchors.json");
+ const plan=loadCurriculum(lang).plan,lex=read("curriculum/planning/"+lang+"-lexical-anchors.json");
  assert.deepEqual(plan.worlds.map(w=>w.id),universal.worlds.slice(0,15).map(w=>w.id));
  assert.deepEqual(levels.map(l=>plan.worlds.filter(w=>w.level===l).reduce((n,w)=>n+w.phases.length,0)),expected[lang]);
  const seen=new Set(),mapped=new Set(),anchors=new Map();

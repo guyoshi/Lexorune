@@ -1,3 +1,4 @@
+import {loadCurriculum} from "../scripts/curriculum-data.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -5,7 +6,7 @@ import {upcomingRoute,upcomingWorlds,upcomingTrails,forestPortal,readPreviewFocu
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("all previews use exact planned phase IDs and order for all four locales",()=>{
  for(const locale of ["en-GB","en-US","es-ES","es-MX"]){
- const plan=JSON.parse(read("curriculum/planning/"+locale.slice(0,2)+"-prea1-b2.json"));
+ const plan=loadCurriculum(locale.slice(0,2)).plan;
  for(const world of ["forest","city","desert"]){
  const route=upcomingRoute(world,locale),expected=plan.worlds.find(w=>w.id===world).phases;
  assert.deepEqual(route.map(p=>p.id),expected.map(p=>p.id));assert.equal(route.length,world==="desert"?8:9);

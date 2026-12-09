@@ -1,0 +1,679 @@
+{
+  "shared": {
+    "id": "observatory",
+    "name": "Observatório das Ideias",
+    "level": "B2",
+    "previousWorld": "debate",
+    "culture": "artigos, conferências, fontes e gráficos verificados em temas variados",
+    "worldCheckpoint": "travessia B2 multimodal"
+  },
+  "plan": {
+    "theme": "síntese, dados, comunicação estruturada",
+    "phonology": "prosódia de exposição, grupos fônicos, acento e ortografia de texto formal",
+    "spiralReviewWorlds": [
+      "debate",
+      "workshop",
+      "ruins",
+      "harbour"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 9
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "observatory.sources",
+        "order": 1,
+        "title": "Ler e ouvir materiais complexos",
+        "grammar": "oraciones complejas; referencia; nominalización; inferencia",
+        "lexicalDomains": "artigos, palestras, relatórios, ciência, cultura",
+        "task": "Identificar tese, estrutura e detalhes em artigo e palestra novos",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "observatory.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "conferencia",
+          "método",
+          "hallazgos",
+          "limitación",
+          "referencia",
+          "contexto",
+          "inferencia",
+          "fuente primaria",
+          "fuente secundaria"
+        ],
+        "reviewForms": [
+          {
+            "text": "artículo",
+            "firstPhase": "ocean.media"
+          },
+          {
+            "text": "informe",
+            "firstPhase": "harbour.media"
+          },
+          {
+            "text": "suposición",
+            "firstPhase": "workshop.deduction"
+          },
+          {
+            "text": "implicación",
+            "firstPhase": "debate.argument"
+          },
+          {
+            "text": "resumen",
+            "firstPhase": "harbour.media"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "observatory.summary",
+        "order": 2,
+        "title": "Resumir e sintetizar fontes",
+        "grammar": "estilo indirecto; reformulación; atribución; tiempos",
+        "lexicalDomains": "síntese, fontes, citações, estudos",
+        "task": "Combinar duas fontes sem inventar informação e resumir para terceiro",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "observatory.s1"
+        ],
+        "prerequisiteGroups": [
+          [
+            "observatory.sources"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "resumir"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "resumir",
+          "parafrasear",
+          "atribuir",
+          "citar",
+          "hallazgo principal",
+          "idea clave",
+          "distinguir",
+          "omitir",
+          "interpretación"
+        ],
+        "reviewForms": [
+          {
+            "text": "según",
+            "firstPhase": "ruins.reported"
+          },
+          {
+            "text": "cita",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "síntesis",
+            "firstPhase": "harbour.media"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "observatory.data",
+        "order": 3,
+        "title": "Apresentar dados com cautela",
+        "grammar": "cuantificadores; aproximación; comparativos; parece que; subjuntivo",
+        "lexicalDomains": "dados, gráficos, porcentagens, tendências",
+        "task": "Explicar gráfico e limitações oralmente e por escrito",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "observatory.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "observatory.summary"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "datos",
+          "porcentaje",
+          "proporción",
+          "ratio",
+          "promedio",
+          "mediana",
+          "aumentar",
+          "disminuir",
+          "mantenerse estable",
+          "fluctuar",
+          "aproximadamente",
+          "alrededor de",
+          "significativo",
+          "tendencia",
+          "correlación",
+          "muestra"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "observatory.essay",
+        "order": 4,
+        "title": "Texto argumentativo estruturado",
+        "grammar": "párrafos; conectores; subordinación; cohesión y puntuación",
+        "lexicalDomains": "ensaio, relatório, resenha, carta formal",
+        "task": "Escrever texto estruturado com argumentos, exemplos e conclusão",
+        "modalities": [
+          "reading",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "observatory.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "observatory.data"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "tesis",
+          "introducción",
+          "párrafo",
+          "oración temática",
+          "cohesión",
+          "transición",
+          "borrador",
+          "revisar"
+        ],
+        "reviewForms": [
+          {
+            "text": "argumento",
+            "firstPhase": "debate.argument"
+          },
+          {
+            "text": "contraargumento",
+            "firstPhase": "debate.argument"
+          },
+          {
+            "text": "conclusión",
+            "firstPhase": "debate.argument"
+          },
+          {
+            "text": "recomendación",
+            "firstPhase": "ocean.media"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "observatory.presentation",
+        "order": 5,
+        "title": "Apresentações e perguntas",
+        "grammar": "organizadores discursivos; énfasis; preguntas indirectas; reformulación",
+        "lexicalDomains": "palestra, projeto, resultados, perguntas",
+        "task": "Apresentar tema e responder perguntas espontâneas",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "observatory.s1",
+          "observatory.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "observatory.essay"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "esquema",
+          "panorama",
+          "orientar",
+          "ilustrar",
+          "destacar",
+          "demostrar",
+          "ampliar",
+          "pasar a",
+          "en resumen",
+          "pregunta",
+          "público",
+          "diapositiva",
+          "visual",
+          "presentación"
+        ],
+        "reviewForms": [
+          {
+            "text": "orden del día",
+            "firstPhase": "workshop.planning"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "observatory.register",
+        "order": 6,
+        "title": "Revisar texto e adequar público",
+        "grammar": "registro; precisión; colocaciones; corrección ortográfica",
+        "lexicalDomains": "relatório, comunicação profissional, explicação acessível",
+        "task": "Editar texto para público distinto sem perder sentido",
+        "modalities": [
+          "reading",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "observatory.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "observatory.presentation"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "precisión",
+          "claridad",
+          "conciso",
+          "ambiguo",
+          "jerga",
+          "lenguaje claro",
+          "propósito",
+          "corregir",
+          "adaptar",
+          "accesible"
+        ],
+        "reviewForms": [
+          {
+            "text": "público",
+            "firstPhase": "observatory.presentation"
+          },
+          {
+            "text": "tono",
+            "firstPhase": "debate.register"
+          },
+          {
+            "text": "revisar",
+            "firstPhase": "observatory.essay"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "observatory.complexity",
+        "order": 7,
+        "title": "Síntese de tempos, modos e estruturas",
+        "grammar": "subordinadas sustantivas, relativas y adverbiales; concordancia temporal; se; pronombres; por/para",
+        "lexicalDomains": "conceitos, estudos, sociedade",
+        "task": "Explicar conceito complexo e revisar escolhas de modo e coesão",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "observatory.s1",
+          "observatory.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "observatory.register"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "hasta qué punto",
+          "habiendo considerado",
+          "dado que",
+          "con respecto a",
+          "a la luz de",
+          "en contraposición a",
+          "por consiguiente"
+        ],
+        "reviewForms": [
+          {
+            "text": "a pesar de",
+            "firstPhase": "debate.positions"
+          },
+          {
+            "text": "no obstante",
+            "firstPhase": "debate.positions"
+          },
+          {
+            "text": "sin embargo",
+            "firstPhase": "harbour.opinions"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "observatory.orthography",
+        "title": "Ortografia, coerência e revisão avançada",
+        "grammar": "tildes diacríticas, interrogativos/exclamativos indirectos, puntuación de incisos, concordancia, dequeísmo/queísmo",
+        "lexicalDomains": "relatórios, ensaios, sínteses",
+        "task": "Revisar texto próprio e explicar escolhas de pontuação e registro",
+        "modalities": [
+          "reading",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "observatory.s1",
+          "observatory.s3"
+        ],
+        "transfer": "Tarefa inédita sem modelo, variar contexto, dados e interlocutor.",
+        "retention": "Recuperação em 1/7/30 dias (hipótese), modalidades separadas.",
+        "order": 8,
+        "prerequisiteGroups": [
+          [
+            "observatory.complexity"
+          ]
+        ],
+        "phonologyFocus": "Ortografia, segmentação e reconhecimento de formas escritas do léxico da fase; retomar fonologia em revisão."
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "mí",
+          "dé",
+          "sé",
+          "se",
+          "qué",
+          "por qué",
+          "porqué",
+          "por que",
+          "de que",
+          "de qué"
+        ],
+        "reviewForms": [
+          {
+            "text": "el",
+            "firstPhase": "village.agreement"
+          },
+          {
+            "text": "tú",
+            "firstPhase": "village.identity"
+          },
+          {
+            "text": "tu",
+            "firstPhase": "island.name"
+          },
+          {
+            "text": "mi",
+            "firstPhase": "island.name"
+          },
+          {
+            "text": "sí",
+            "firstPhase": "island.have"
+          },
+          {
+            "text": "si",
+            "firstPhase": "future.conditions"
+          },
+          {
+            "text": "de",
+            "firstPhase": "village.identity"
+          },
+          {
+            "text": "que",
+            "firstPhase": "ocean.compare"
+          },
+          {
+            "text": "cómo",
+            "firstPhase": "desert.spelling"
+          },
+          {
+            "text": "como",
+            "firstPhase": "village.presentforms"
+          },
+          {
+            "text": "porque",
+            "firstPhase": "mountains.sequence"
+          },
+          {
+            "text": "él",
+            "firstPhase": "village.identity"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "observatory.b2check",
+        "order": 9,
+        "title": "Travessia B2: comunicação independente",
+        "grammar": "repertório A0–B2, precisão e fluidez funcional",
+        "lexicalDomains": "temas cotidianos, profissionais, abstratos e novos",
+        "task": "Ler e ouvir fontes inéditas, discutir espontaneamente, escrever argumento e síntese mediada",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "observatory.s1",
+          "observatory.s2",
+          "observatory.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "observatory.orthography"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: prosódia de exposição, grupos fônicos, acento e ortografia de texto formal"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "prueba",
+            "firstPhase": "harbour.media"
+          },
+          {
+            "text": "propuesta",
+            "firstPhase": "harbour.digital"
+          },
+          {
+            "text": "argumento",
+            "firstPhase": "debate.argument"
+          },
+          {
+            "text": "datos",
+            "firstPhase": "observatory.data"
+          },
+          {
+            "text": "resumen",
+            "firstPhase": "harbour.media"
+          },
+          {
+            "text": "registro",
+            "firstPhase": "debate.register"
+          },
+          {
+            "text": "presentación",
+            "firstPhase": "observatory.presentation"
+          },
+          {
+            "text": "aclaración",
+            "firstPhase": "debate.conversation"
+          },
+          {
+            "text": "fuente",
+            "firstPhase": "ruins.reported"
+          },
+          {
+            "text": "negociación",
+            "firstPhase": "workshop.priorities"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

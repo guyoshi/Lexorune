@@ -1,0 +1,635 @@
+{
+  "shared": {
+    "id": "ruins",
+    "name": "Ruínas das Memórias",
+    "level": "B1",
+    "previousWorld": "crossroads",
+    "culture": "histórias e monumentos de fontes verificadas; pluralidade regional",
+    "worldCheckpoint": "narrativa inédita + resumo"
+  },
+  "plan": {
+    "theme": "narrativa, experiência, história",
+    "phonology": "contraste acentual pretéritos, grupos fônicos, entoação narrativa",
+    "spiralReviewWorlds": [
+      "mountains",
+      "crossroads"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 9
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "ruins.timeline",
+        "order": 1,
+        "title": "Narrar eventos com linha temporal",
+        "grammar": "indefinido/imperfecto/pluscuamperfecto; cuando",
+        "lexicalDomains": "biografia, memória, história, acontecimentos",
+        "task": "Reconstruir cronologia a partir de relato e datas",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s2"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "para cuando",
+          "previamente",
+          "de antemano",
+          "había salido",
+          "había terminado",
+          "secuencia",
+          "cronología",
+          "incidente",
+          "testigo",
+          "biografía",
+          "memoria"
+        ],
+        "reviewForms": [
+          {
+            "text": "antes",
+            "firstPhase": "forest.frequency"
+          },
+          {
+            "text": "después",
+            "firstPhase": "forest.routine"
+          },
+          {
+            "text": "finalmente",
+            "firstPhase": "mountains.sequence"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.habits",
+        "order": 2,
+        "title": "Hábitos passados e mudanças",
+        "grammar": "soler + infinitivo; imperfecto habitual; dejar de/empezar a",
+        "lexicalDomains": "infância, costumes, mudanças sociais",
+        "task": "Comparar hábitos antes e agora e explicar mudança",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.timeline"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "soler",
+          "acostumbrarse",
+          "costumbre",
+          "tradición",
+          "generación",
+          "ya no",
+          "hoy en día",
+          "dejar de",
+          "empezar a"
+        ],
+        "reviewForms": [
+          {
+            "text": "solía",
+            "firstPhase": "mountains.background"
+          },
+          {
+            "text": "infancia",
+            "firstPhase": "mountains.pastbe"
+          },
+          {
+            "text": "cambio",
+            "firstPhase": "city.quantity"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.experience",
+        "order": 3,
+        "title": "Experiências e duração",
+        "grammar": "perfecto/indefinido; llevar + gerundio; desde hace; seguir",
+        "lexicalDomains": "experiência, carreira, aprendizagem, projetos",
+        "task": "Entrevista sobre trajetória e resumo em terceira pessoa",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.habits"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "carrera",
+          "logro",
+          "formación",
+          "habilidad",
+          "progreso",
+          "durante años",
+          "desde entonces",
+          "últimamente",
+          "llevar trabajando",
+          "seguir aprendiendo"
+        ],
+        "reviewForms": [
+          {
+            "text": "hasta ahora",
+            "firstPhase": "mountains.experience"
+          },
+          {
+            "text": "experiencia",
+            "firstPhase": "mountains.experience"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.reported",
+        "order": 4,
+        "title": "Relatar o que ouviu",
+        "grammar": "estilo indirecto; cambios de persona, tiempo y deixis; concordância temporal introdutória",
+        "lexicalDomains": "relatos, entrevistas, citações, notícias",
+        "task": "Transmitir declarações sem alterar sentido",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "ruins.s2",
+          "ruins.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.experience"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "informar"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "afirmar",
+          "mencionar",
+          "prometer",
+          "admitir",
+          "negar",
+          "según",
+          "al día siguiente",
+          "la semana anterior",
+          "fuente"
+        ],
+        "reviewForms": [
+          {
+            "text": "informar",
+            "firstPhase": "crossroads.instructions"
+          },
+          {
+            "text": "preguntar",
+            "firstPhase": "city.menu"
+          },
+          {
+            "text": "explicar",
+            "firstPhase": "ocean.conversation"
+          },
+          {
+            "text": "contar",
+            "firstPhase": "mountains.pastirregular"
+          },
+          {
+            "text": "decir",
+            "firstPhase": "mountains.pastirregular"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.relative",
+        "order": 5,
+        "title": "Detalhar pessoas e acontecimentos",
+        "grammar": "que/quien/donde; el que; relativas explicativas/especificativas",
+        "lexicalDomains": "pessoas, lugares, eventos históricos",
+        "task": "Descrever personagem e localizar evento em fonte",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.reported"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "quien",
+          "cuyo",
+          "donde",
+          "el que",
+          "la que",
+          "relativo",
+          "descripción",
+          "persona",
+          "monumento"
+        ],
+        "reviewForms": [
+          {
+            "text": "que",
+            "firstPhase": "ocean.compare"
+          },
+          {
+            "text": "acontecimiento",
+            "firstPhase": "mountains.pastirregular"
+          },
+          {
+            "text": "lugar",
+            "firstPhase": "future.arrangements"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.emotions",
+        "order": 6,
+        "title": "Sentimentos, reações e razões",
+        "grammar": "alegrarse de/temer que; subjuntivo emoção; por/para revisão",
+        "lexicalDomains": "sentimentos, conflitos, cultura, literatura",
+        "task": "Explicar reação e responder com empatia",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "ruins.s1"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.relative"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "aliviado",
+          "avergonzado",
+          "preocupado",
+          "orgulloso",
+          "agradecido",
+          "frustrado",
+          "celoso",
+          "ansioso",
+          "encantado",
+          "arrepentirse",
+          "temer"
+        ],
+        "reviewForms": [
+          {
+            "text": "decepcionado",
+            "firstPhase": "ocean.opinions"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.stories",
+        "order": 7,
+        "title": "Histórias, livros e inferência",
+        "grammar": "conectores temporales; referencia pronominal; marcadores",
+        "lexicalDomains": "narrativas, folclore, biografias, museus",
+        "task": "Resumir história inédita, inferir motivação e justificar por texto",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.emotions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "leyenda",
+          "mito",
+          "cuento popular",
+          "escenario",
+          "narrador",
+          "conflicto",
+          "clímax",
+          "desenlace",
+          "punto de inflexión",
+          "inferir",
+          "patrimonio",
+          "relato"
+        ],
+        "reviewForms": [
+          {
+            "text": "personaje",
+            "firstPhase": "ocean.media"
+          },
+          {
+            "text": "trama",
+            "firstPhase": "ocean.media"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.pastcontrast",
+        "order": 8,
+        "title": "Contraste narrativo e perífrases",
+        "grammar": "imperfecto/indefinido/pluscuamperfecto; acabar de, volver a, ponerse a",
+        "lexicalDomains": "memórias, eventos, hábitos",
+        "task": "Explicar contexto, evento e anterioridade sem modelo",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.stories"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "acabar de",
+          "volver a",
+          "ponerse a",
+          "había sido",
+          "había hecho",
+          "hasta entonces"
+        ],
+        "reviewForms": [
+          {
+            "text": "dejar de",
+            "firstPhase": "ruins.habits"
+          },
+          {
+            "text": "seguir",
+            "firstPhase": "forest.thirdperson"
+          },
+          {
+            "text": "desde entonces",
+            "firstPhase": "ruins.experience"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ruins.narration",
+        "order": 9,
+        "title": "Projeto de memória",
+        "grammar": "pretéritos, indirecto, relativas",
+        "lexicalDomains": "histórias e fatos culturais verificados",
+        "task": "Entrevistar, resumir e escrever narrativa conectada inédita",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "ruins.s1",
+          "ruins.s2",
+          "ruins.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ruins.pastcontrast"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: contraste acentual pretéritos, grupos fônicos, entoação narrativa"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "biografía",
+            "firstPhase": "ruins.timeline"
+          },
+          {
+            "text": "memoria",
+            "firstPhase": "ruins.timeline"
+          },
+          {
+            "text": "fuente",
+            "firstPhase": "ruins.reported"
+          },
+          {
+            "text": "cronología",
+            "firstPhase": "ruins.timeline"
+          },
+          {
+            "text": "relato",
+            "firstPhase": "ruins.stories"
+          },
+          {
+            "text": "punto de inflexión",
+            "firstPhase": "ruins.stories"
+          },
+          {
+            "text": "consecuencia",
+            "firstPhase": "crossroads.consequences"
+          },
+          {
+            "text": "desenlace",
+            "firstPhase": "ruins.stories"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

@@ -1,0 +1,673 @@
+{
+  "shared": {
+    "id": "workshop",
+    "name": "Cidade das Invenções",
+    "level": "B2",
+    "previousWorld": "harbour",
+    "culture": "inovação, trabalho, ciência e tecnologia em contextos reais",
+    "worldCheckpoint": "proposta, negociação e explicação técnica"
+  },
+  "plan": {
+    "theme": "processos, propostas, negociação",
+    "phonology": "grupos fônicos em subordinadas, entoação de cautela, acento léxico",
+    "spiralReviewWorlds": [
+      "crossroads",
+      "harbour"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 9
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "workshop.proposal",
+        "order": 1,
+        "title": "Propostas, objetivos e viabilidade",
+        "grammar": "condicional; para que + subjuntivo; finalidad; perífrasis",
+        "lexicalDomains": "projetos, recursos, custos, prazos, riscos",
+        "task": "Propor solução com benefícios, riscos e alternativas",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "workshop.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "objetivo",
+          "recurso",
+          "coste",
+          "costo",
+          "estimación",
+          "viabilidad",
+          "restricción",
+          "alcance",
+          "contrapartida",
+          "implementar"
+        ],
+        "reviewForms": [
+          {
+            "text": "presupuesto",
+            "firstPhase": "crossroads.solutions"
+          },
+          {
+            "text": "plazo",
+            "firstPhase": "future.obligations"
+          },
+          {
+            "text": "resultado",
+            "firstPhase": "crossroads.consequences"
+          },
+          {
+            "text": "beneficio",
+            "firstPhase": "crossroads.solutions"
+          },
+          {
+            "text": "asignar",
+            "firstPhase": "harbour.digital"
+          },
+          {
+            "text": "propuesta",
+            "firstPhase": "harbour.digital"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "workshop.priorities",
+        "order": 2,
+        "title": "Negociar prioridades e recursos",
+        "grammar": "no solo...sino también; concesivas; comparativos complejos",
+        "lexicalDomains": "equipe, prazos, prioridades, orçamento",
+        "task": "Chegar a acordo a partir de restrições conflitantes",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "workshop.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "workshop.proposal"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "criterio",
+          "urgente",
+          "esencial",
+          "parte interesada",
+          "eficiente",
+          "eficaz",
+          "rentable",
+          "justificar",
+          "ceder",
+          "decisión",
+          "negociación"
+        ],
+        "reviewForms": [
+          {
+            "text": "prioridad",
+            "firstPhase": "crossroads.solutions"
+          },
+          {
+            "text": "opcional",
+            "firstPhase": "crossroads.advice"
+          },
+          {
+            "text": "restricción",
+            "firstPhase": "workshop.proposal"
+          },
+          {
+            "text": "contrapartida",
+            "firstPhase": "workshop.proposal"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "workshop.process",
+        "order": 3,
+        "title": "Processos, instruções e passiva",
+        "grammar": "pasiva refleja/perifrástica; se impersonal; causativas hacer/dejar",
+        "lexicalDomains": "tecnologia, processos, produção, segurança",
+        "task": "Explicar e documentar processo técnico acessível",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "workshop.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "workshop.priorities"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "producir"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "componente",
+          "montaje",
+          "control de calidad",
+          "mantenimiento",
+          "producir",
+          "automatizar",
+          "supervisar",
+          "fallo",
+          "norma",
+          "procesar"
+        ],
+        "reviewForms": [
+          {
+            "text": "entrada",
+            "firstPhase": "city.places"
+          },
+          {
+            "text": "salida",
+            "firstPhase": "city.places"
+          },
+          {
+            "text": "fabricar",
+            "firstPhase": "crossroads.process"
+          },
+          {
+            "text": "inspeccionar",
+            "firstPhase": "crossroads.process"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "workshop.deduction",
+        "order": 4,
+        "title": "Dedução e probabilidade",
+        "grammar": "deber de; futuro/condicional de probabilidad; quizá + modo",
+        "lexicalDomains": "evidências, hipóteses, problemas, falhas",
+        "task": "Comparar explicações plausíveis para falha e indicar certeza",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "workshop.s1",
+          "workshop.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "workshop.process"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "indicio",
+          "suposición",
+          "deducción",
+          "probabilidad",
+          "certeza",
+          "incierto",
+          "debe de",
+          "habrá sido",
+          "habría sido",
+          "al parecer",
+          "parecer"
+        ],
+        "reviewForms": [
+          {
+            "text": "prueba",
+            "firstPhase": "harbour.media"
+          },
+          {
+            "text": "inferir",
+            "firstPhase": "ruins.stories"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "workshop.planning",
+        "order": 5,
+        "title": "Projetos, previsão e acompanhamento",
+        "grammar": "futuro perfecto; estar/llevar/seguir + gerundio; marcadores",
+        "lexicalDomains": "planejamento, resultados, cronogramas",
+        "task": "Apresentar previsão de progresso e negociar prazo",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "workshop.s1",
+          "workshop.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "workshop.deduction"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "hito",
+          "cronograma",
+          "entregable",
+          "previsión",
+          "contingencia",
+          "capacidad",
+          "según lo previsto",
+          "con retraso",
+          "para finales de",
+          "finalización",
+          "orden del día",
+          "acta",
+          "tarea",
+          "revisión"
+        ],
+        "reviewForms": [
+          {
+            "text": "plazo",
+            "firstPhase": "future.obligations"
+          },
+          {
+            "text": "progreso",
+            "firstPhase": "ruins.experience"
+          },
+          {
+            "text": "recurso",
+            "firstPhase": "workshop.proposal"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "workshop.hypothetical",
+        "order": 6,
+        "title": "Condições complexas e arrependimento",
+        "grammar": "si + pluscuamperfecto subjuntivo + condicional compuesto; ojalá",
+        "lexicalDomains": "causas, impacto, alternativas, contrafactuais",
+        "task": "Analisar decisão passada e alternativa hipotética",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "workshop.s1",
+          "workshop.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "workshop.planning"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "lamentar",
+          "contrafactual",
+          "habría",
+          "hubiera",
+          "evitable",
+          "de haber"
+        ],
+        "reviewForms": [
+          {
+            "text": "ojalá",
+            "firstPhase": "crossroads.hypothesis"
+          },
+          {
+            "text": "de lo contrario",
+            "firstPhase": "future.conditions"
+          },
+          {
+            "text": "siempre que",
+            "firstPhase": "harbour.subordinate"
+          },
+          {
+            "text": "a menos que",
+            "firstPhase": "crossroads.solutions"
+          },
+          {
+            "text": "consecuencia",
+            "firstPhase": "crossroads.consequences"
+          },
+          {
+            "text": "alternativa",
+            "firstPhase": "future.alternatives"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "workshop.complexrules",
+        "order": 7,
+        "title": "Regras, instruções e precisão",
+        "grammar": "relativas con indicativo/subjuntivo; participio/gerundio; preposiciones regidas",
+        "lexicalDomains": "procedimentos, definições, regulamentos",
+        "task": "Explicar instrução complexa em linguagem clara",
+        "modalities": [
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "workshop.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "workshop.hypothetical"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "reglamento",
+          "cumplimiento",
+          "excepción",
+          "condición",
+          "especificación",
+          "obligatorio",
+          "apto",
+          "exención",
+          "cláusula"
+        ],
+        "reviewForms": [
+          {
+            "text": "procedimiento",
+            "firstPhase": "crossroads.instructions"
+          },
+          {
+            "text": "política",
+            "firstPhase": "kingdom.change"
+          },
+          {
+            "text": "requisito",
+            "firstPhase": "future.obligations"
+          },
+          {
+            "text": "prohibido",
+            "firstPhase": "desert.rules"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "workshop.subjunctivepast",
+        "order": 8,
+        "title": "Subjuntivo e concordância temporal",
+        "grammar": "imperfecto, perfecto, pluscuamperfecto subjuntivo; secuencia temporal",
+        "lexicalDomains": "pedidos, decisões, hipóteses, resultados",
+        "task": "Transmitir exigência passada e avaliar resultado",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "workshop.s1",
+          "workshop.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "workshop.complexrules"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [
+          "esperaba que",
+          "hubiera hecho",
+          "haya terminado",
+          "fuera posible",
+          "pidió que viniera",
+          "ojalá hubiera",
+          "no creía que",
+          "había pedido que",
+          "me alegra que hayas"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "workshop.team",
+        "order": 9,
+        "title": "Projeto colaborativo",
+        "grammar": "condiciones, subjuntivo, pasivas, cohesión",
+        "lexicalDomains": "trabalho, ciência, tecnologia, recursos",
+        "task": "Negociar projeto, explicar processo e entregar síntese e plano",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "workshop.s1",
+          "workshop.s2",
+          "workshop.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "workshop.subjunctivepast"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: grupos fônicos em subordinadas, entoação de cautela, acento léxico"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B2",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "orden del día",
+            "firstPhase": "workshop.planning"
+          },
+          {
+            "text": "propuesta",
+            "firstPhase": "harbour.digital"
+          },
+          {
+            "text": "decisión",
+            "firstPhase": "workshop.priorities"
+          },
+          {
+            "text": "acta",
+            "firstPhase": "workshop.planning"
+          },
+          {
+            "text": "responsabilidad",
+            "firstPhase": "crossroads.advice"
+          },
+          {
+            "text": "hito",
+            "firstPhase": "workshop.planning"
+          },
+          {
+            "text": "contrapartida",
+            "firstPhase": "workshop.proposal"
+          },
+          {
+            "text": "acuerdo",
+            "firstPhase": "harbour.agreement"
+          },
+          {
+            "text": "tarea",
+            "firstPhase": "workshop.planning"
+          },
+          {
+            "text": "revisión",
+            "firstPhase": "workshop.planning"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

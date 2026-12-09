@@ -1,0 +1,568 @@
+{
+  "shared": {
+    "id": "future",
+    "name": "Portal do Amanhã",
+    "level": "A2",
+    "previousWorld": "mountains",
+    "culture": "horários, calendário e convenções de convites em diferentes lugares",
+    "worldCheckpoint": "negociar compromisso e mudança"
+  },
+  "plan": {
+    "theme": "planos, convites, previsões",
+    "phonology": "perífrases encadeadas, acento futuro, pausas e tom de propostas",
+    "spiralReviewWorlds": [
+      "mountains",
+      "forest"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 8
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "future.intentions",
+        "order": 1,
+        "title": "Planos e intenções",
+        "grammar": "ir a + infinitivo; pensar/querer + infinitivo",
+        "lexicalDomains": "metas, viagens, estudo, trabalho",
+        "task": "Apresentar plano e perguntar o plano de outra pessoa",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "future.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "planear",
+            "decidir"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "planear",
+          "decidir",
+          "tener intención",
+          "ir a",
+          "el próximo año",
+          "meta",
+          "aprender",
+          "mudarse",
+          "ahorrar",
+          "solicitar",
+          "preparar",
+          "plan"
+        ],
+        "reviewForms": [
+          {
+            "text": "querer",
+            "firstPhase": "island.need"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "future.arrangements",
+        "order": 2,
+        "title": "Compromissos e agendas",
+        "grammar": "presente con valor futuro; quedar; fechas y horas",
+        "lexicalDomains": "agenda, eventos, consulta, encontro",
+        "task": "Combinar compromisso por troca de mensagens",
+        "modalities": [
+          "listening",
+          "reading",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "future.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "future.intentions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "calendario",
+          "compromiso",
+          "dentista",
+          "vuelo",
+          "ocupado",
+          "libre",
+          "esta tarde",
+          "el próximo viernes",
+          "confirmar",
+          "reprogramar",
+          "lugar"
+        ],
+        "reviewForms": [
+          {
+            "text": "reserva",
+            "firstPhase": "desert.reservation"
+          },
+          {
+            "text": "disponible",
+            "firstPhase": "desert.reservation"
+          },
+          {
+            "text": "cita",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "fecha",
+            "firstPhase": "desert.reservation"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "future.predictions",
+        "order": 3,
+        "title": "Previsões e decisões",
+        "grammar": "futuro simple introdutório; probablemente; ir a",
+        "lexicalDomains": "clima, transporte, planos, previsões",
+        "task": "Explicar previsão e decidir uma alternativa",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "future.s1"
+        ],
+        "prerequisiteGroups": [
+          [
+            "future.arrangements"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "futuro",
+          "probablemente",
+          "quizá",
+          "tal vez",
+          "pronóstico",
+          "predicción",
+          "probable",
+          "pronto",
+          "dentro de unos días"
+        ],
+        "reviewForms": [
+          {
+            "text": "esperar",
+            "firstPhase": "forest.now"
+          },
+          {
+            "text": "mañana",
+            "firstPhase": "forest.routine"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "future.invitations",
+        "order": 4,
+        "title": "Convites e propostas",
+        "grammar": "¿te apetece/quieres?; vamos a; ¿qué tal si?; aceptar/rechazar",
+        "lexicalDomains": "lazer, eventos, comida, horários",
+        "task": "Convidar, aceitar ou recusar com razão simples",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "future.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "future.predictions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "invitar",
+            "participar"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "invitar",
+          "participar",
+          "fiesta",
+          "concierto",
+          "picnic",
+          "te apetece",
+          "quieres",
+          "vamos a",
+          "qué tal si",
+          "aceptar",
+          "rechazar",
+          "me encantaría",
+          "lo siento no puedo",
+          "invitación",
+          "confirmar asistencia"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "future.alternatives",
+        "order": 5,
+        "title": "Negociar datas e preferências",
+        "grammar": "podríamos como fórmula; poder; preferir; o/u",
+        "lexicalDomains": "agenda, disponibilidade, mudanças",
+        "task": "Negociar encontro com duas agendas diferentes",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "future.s2",
+          "future.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "future.invitations"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "en vez de",
+          "alternativa",
+          "opción",
+          "o bien",
+          "otro día",
+          "cambiar de planes",
+          "podríamos",
+          "y si",
+          "más temprano"
+        ],
+        "reviewForms": [
+          {
+            "text": "disponible",
+            "firstPhase": "desert.reservation"
+          },
+          {
+            "text": "más tarde",
+            "firstPhase": "mountains.sequence"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "future.obligations",
+        "order": 6,
+        "title": "Planos, obrigações e preparativos",
+        "grammar": "tener que/hay que/deber/necesitar",
+        "lexicalDomains": "preparativos, documentos, tarefas",
+        "task": "Montar lista de preparação e distinguir obrigatório de opcional",
+        "modalities": [
+          "reading",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "future.s1",
+          "future.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "future.alternatives"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "tener que",
+          "deber",
+          "requisito",
+          "plazo",
+          "hacer la maleta",
+          "olvidar"
+        ],
+        "reviewForms": [
+          {
+            "text": "hay que",
+            "firstPhase": "desert.rules"
+          },
+          {
+            "text": "necesitar",
+            "firstPhase": "island.need"
+          },
+          {
+            "text": "documento",
+            "firstPhase": "desert.rules"
+          },
+          {
+            "text": "traer",
+            "firstPhase": "forest.thirdperson"
+          },
+          {
+            "text": "preparar",
+            "firstPhase": "future.intentions"
+          },
+          {
+            "text": "recordar",
+            "firstPhase": "mountains.experience"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "future.conditions",
+        "order": 7,
+        "title": "Condições previsíveis",
+        "grammar": "si + presente + presente/futuro; cuando + presente habitual",
+        "lexicalDomains": "alternativas, clima, transporte",
+        "task": "Planejar evento com alternativa caso chova",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "future.s1",
+          "future.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "future.obligations"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "si",
+          "si no",
+          "de lo contrario",
+          "cancelar",
+          "depender de",
+          "posible",
+          "en caso de"
+        ],
+        "reviewForms": [
+          {
+            "text": "cuando",
+            "firstPhase": "mountains.background"
+          },
+          {
+            "text": "llover",
+            "firstPhase": "forest.weather"
+          },
+          {
+            "text": "perder",
+            "firstPhase": "desert.emergency"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "future.invitation",
+        "order": 8,
+        "title": "Projeto de encontro",
+        "grammar": "presente, ir a, futuro, registro cordial",
+        "lexicalDomains": "eventos, calendário, transporte, convites",
+        "task": "Organizar encontro a partir de mensagens e comunicar plano final",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "future.s1",
+          "future.s2",
+          "future.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "future.conditions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: perífrases encadeadas, acento futuro, pausas e tom de propostas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "invitación",
+            "firstPhase": "future.invitations"
+          },
+          {
+            "text": "hora",
+            "firstPhase": "forest.time"
+          },
+          {
+            "text": "lugar",
+            "firstPhase": "future.arrangements"
+          },
+          {
+            "text": "fecha",
+            "firstPhase": "desert.reservation"
+          },
+          {
+            "text": "confirmar",
+            "firstPhase": "future.arrangements"
+          },
+          {
+            "text": "aceptar",
+            "firstPhase": "future.invitations"
+          },
+          {
+            "text": "rechazar",
+            "firstPhase": "future.invitations"
+          },
+          {
+            "text": "alternativa",
+            "firstPhase": "future.alternatives"
+          },
+          {
+            "text": "confirmar asistencia",
+            "firstPhase": "future.invitations"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

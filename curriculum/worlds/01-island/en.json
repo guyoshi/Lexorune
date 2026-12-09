@@ -1,0 +1,761 @@
+{
+  "shared": {
+    "id": "island",
+    "name": "Ilha das Primeiras Palavras",
+    "level": "Pre-A1",
+    "previousWorld": null,
+    "culture": "saudações e cortesia contextual; exemplos de ambos os países",
+    "worldCheckpoint": "primeiro contato, não uma certificação"
+  },
+  "plan": {
+    "theme": "primeiras necessidades e linguagem da aula",
+    "phonology": "Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações",
+    "spiralReviewWorlds": []
+  },
+  "ledger": {
+    "phaseCount": 12
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "island.greet",
+        "order": 1,
+        "title": "Cumprimentar e despedir-se",
+        "grammar": "greetings as chunks; be formulaic",
+        "lexicalDomains": "saudações, despedidas, momentos do dia",
+        "task": "Saudar um NPC e encerrar o encontro.",
+        "modalities": [
+          "listening",
+          "speaking",
+          "reading"
+        ],
+        "macroSkills": [
+          "island.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Escolher cumprimento conforme momento e despedir-se sem modelo.",
+        "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
+        "phonologyFocus": "Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações"
+      },
+      "plan": {
+        "status": "written-core-implemented-oral-and-coverage-pending",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": [
+            "hello",
+            "goodbye",
+            "morning"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "Pre-A1",
+        "newForms": [
+          "hello",
+          "good morning",
+          "goodbye",
+          "hi",
+          "bye",
+          "morning"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "existing-core",
+        "status": "active-core-preserved; ledger is audit only",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "island.courtesy",
+        "order": 2,
+        "title": "Agradecer e pedir licença",
+        "grammar": "please/thanks; excuse me",
+        "lexicalDomains": "cortesia, pedidos de licença",
+        "task": "Solicitar passagem e agradecer.",
+        "modalities": [
+          "listening",
+          "speaking",
+          "reading"
+        ],
+        "macroSkills": [
+          "island.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "island.greet"
+          ]
+        ],
+        "transfer": "Responder adequadamente em encontro novo.",
+        "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
+        "phonologyFocus": "Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações"
+      },
+      "plan": {
+        "status": "written-core-implemented-oral-and-coverage-pending",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": [
+            "please",
+            "thanks",
+            "sorry"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "Pre-A1",
+        "newForms": [
+          "thank you",
+          "please",
+          "excuse me",
+          "I'm sorry",
+          "thanks",
+          "sorry"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "existing-core",
+        "status": "active-core-preserved; ledger is audit only",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "island.name",
+        "order": 3,
+        "title": "Dizer e perguntar o nome",
+        "grammar": "my/your; be; what's",
+        "lexicalDomains": "nomes, apresentação",
+        "task": "Apresentar-se a personagem ligada ao objetivo escolhido.",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "island.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.courtesy"
+          ]
+        ],
+        "transfer": "Dizer o próprio nome ou personagem fictício e perguntar o nome de outro.",
+        "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
+        "phonologyFocus": "Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações"
+      },
+      "plan": {
+        "status": "written-core-implemented-oral-and-coverage-pending",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": [
+            "name",
+            "my",
+            "your"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "Pre-A1",
+        "newForms": [
+          "my name is",
+          "what's your name",
+          "nice to meet you",
+          "and you",
+          "I'm Ana",
+          "name",
+          "my",
+          "your"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "existing-core",
+        "status": "active-core-preserved; ledger is audit only",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "island.repair",
+        "order": 4,
+        "title": "Pedir repetição e dizer que não entendeu",
+        "grammar": "do not understand; can + base",
+        "lexicalDomains": "repetição, significado, ritmo",
+        "task": "Ouvir NPC e pedir repetição em vez de desistir.",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "island.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "island.name"
+          ]
+        ],
+        "transfer": "Selecionar e produzir reparo comunicativo sem tradução à vista.",
+        "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
+        "phonologyFocus": "Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações"
+      },
+      "plan": {
+        "status": "written-core-implemented-oral-and-coverage-pending",
+        "lexicalAnchors": {
+          "verbs": [
+            "understand"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "Pre-A1",
+        "newForms": [
+          "I don't understand",
+          "can you repeat that",
+          "more slowly",
+          "what does that mean",
+          "understand"
+        ],
+        "reviewForms": [
+          {
+            "text": "please",
+            "firstPhase": "island.courtesy"
+          }
+        ],
+        "grammarPolicy": "existing-core",
+        "status": "active-core-preserved; ledger is audit only",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "island.state",
+        "order": 5,
+        "title": "Dizer como está",
+        "grammar": "be + adjectives; how",
+        "lexicalDomains": "estados, bem/cansado",
+        "task": "Trocar duas perguntas e respostas.",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "island.s4"
+        ],
+        "prerequisiteGroups": [
+          [
+            "island.name"
+          ],
+          [
+            "island.repair"
+          ]
+        ],
+        "transfer": "Responder com estado adequado em outro contexto.",
+        "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
+        "phonologyFocus": "Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações"
+      },
+      "plan": {
+        "status": "written-core-implemented-oral-and-coverage-pending",
+        "lexicalAnchors": {
+          "verbs": [
+            "be"
+          ],
+          "words": [
+            "fine",
+            "tired"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "Pre-A1",
+        "newForms": [
+          "how are you",
+          "I'm fine",
+          "I'm tired",
+          "I'm not well",
+          "well",
+          "tired",
+          "be",
+          "fine"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "existing-core",
+        "status": "active-core-preserved; ledger is audit only",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "island.identify",
+        "order": 6,
+        "title": "Identificar algo",
+        "grammar": "this/it; a/an; what",
+        "lexicalDomains": "objetos, água, mapa, bilhete",
+        "task": "Perguntar o que é um objeto desconhecido.",
+        "modalities": [
+          "listening",
+          "speaking",
+          "reading"
+        ],
+        "macroSkills": [
+          "island.s4"
+        ],
+        "prerequisiteGroups": [
+          [
+            "island.courtesy"
+          ]
+        ],
+        "transfer": "Identificar objeto e formular pergunta sem lista.",
+        "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
+        "phonologyFocus": "Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações"
+      },
+      "plan": {
+        "status": "written-core-implemented-oral-and-coverage-pending",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": [
+            "water",
+            "map",
+            "this"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "Pre-A1",
+        "newForms": [
+          "what's this",
+          "it's water",
+          "it's a map",
+          "it's a ticket",
+          "water",
+          "map",
+          "ticket",
+          "this"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "existing-core",
+        "status": "active-core-preserved; ledger is audit only",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "island.have",
+        "order": 7,
+        "title": "Dizer o que tem e perguntar",
+        "grammar": "have/have got; do; short answers",
+        "lexicalDomains": "posse, objetos, água",
+        "task": "Checar itens de viagem com NPC.",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "island.s4"
+        ],
+        "prerequisiteGroups": [
+          [
+            "island.identify"
+          ]
+        ],
+        "transfer": "Trocar substantivo conhecido e responder.",
+        "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
+        "phonologyFocus": "Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações"
+      },
+      "plan": {
+        "status": "written-core-implemented-oral-and-coverage-pending",
+        "lexicalAnchors": {
+          "verbs": [
+            "have"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "Pre-A1",
+        "newForms": [
+          "I have a map",
+          "do you have water",
+          "have you got water",
+          "yes I do",
+          "no I don't",
+          "have"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "existing-core",
+        "status": "active-core-preserved; ledger is audit only",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "island.need",
+        "order": 8,
+        "title": "Expressar necessidade e vontade",
+        "grammar": "need/want; would like formula",
+        "lexicalDomains": "pedidos, necessidades",
+        "task": "Pedir algo com cortesia.",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "island.s4"
+        ],
+        "prerequisiteGroups": [
+          [
+            "island.have"
+          ],
+          [
+            "island.courtesy"
+          ]
+        ],
+        "transfer": "Fazer pedido novo usando item conhecido.",
+        "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
+        "phonologyFocus": "Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações"
+      },
+      "plan": {
+        "status": "written-core-implemented-oral-and-coverage-pending",
+        "lexicalAnchors": {
+          "verbs": [
+            "need",
+            "want"
+          ],
+          "words": [
+            "need",
+            "help"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "Pre-A1",
+        "newForms": [
+          "I need water",
+          "I'd like water please",
+          "I want a map",
+          "do you need help",
+          "need",
+          "want",
+          "help"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "existing-core",
+        "status": "active-core-preserved; ledger is audit only",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "island.location",
+        "order": 9,
+        "title": "Perguntar onde fica algo",
+        "grammar": "where + be; here/there",
+        "lexicalDomains": "lugares, estação, localização",
+        "task": "Localizar ponto em mapa simples.",
+        "modalities": [
+          "listening",
+          "speaking",
+          "reading"
+        ],
+        "macroSkills": [
+          "island.s4"
+        ],
+        "prerequisiteGroups": [
+          [
+            "island.identify"
+          ],
+          [
+            "island.need"
+          ]
+        ],
+        "transfer": "Compreender resposta breve e perguntar por lugar conhecido.",
+        "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
+        "phonologyFocus": "Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações"
+      },
+      "plan": {
+        "status": "written-core-implemented-oral-and-coverage-pending",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": [
+            "where",
+            "here",
+            "there",
+            "station"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "Pre-A1",
+        "newForms": [
+          "where is the station",
+          "here",
+          "there",
+          "where is the water",
+          "station",
+          "where"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "existing-core",
+        "status": "active-core-preserved; ledger is audit only",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "island.help",
+        "order": 10,
+        "title": "Pedir ajuda",
+        "grammar": "can + base; object me",
+        "lexicalDomains": "ajuda e reparo",
+        "task": "Pedir ajuda em situação nova.",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "island.s3",
+          "island.s4"
+        ],
+        "prerequisiteGroups": [
+          [
+            "island.repair"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ]
+        ],
+        "transfer": "Solicitar assistência e reagir à resposta.",
+        "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
+        "phonologyFocus": "Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações"
+      },
+      "plan": {
+        "status": "written-core-implemented-oral-and-coverage-pending",
+        "lexicalAnchors": {
+          "verbs": [
+            "help",
+            "can"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "Pre-A1",
+        "newForms": [
+          "can you help me",
+          "I need help",
+          "I'm lost",
+          "thank you very much",
+          "lost",
+          "can"
+        ],
+        "reviewForms": [
+          {
+            "text": "help",
+            "firstPhase": "island.need"
+          }
+        ],
+        "grammarPolicy": "existing-core",
+        "status": "active-core-preserved; ledger is audit only",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "island.book",
+        "order": 11,
+        "title": "Ler uma história curta",
+        "grammar": "be/have/need; reading comprehension",
+        "lexicalDomains": "bilhete, necessidades e localização",
+        "task": "Ler o bilhete de uma viajante; identificar nome, item e necessidade.",
+        "modalities": [
+          "reading",
+          "listening",
+          "writing"
+        ],
+        "macroSkills": [
+          "island.s2",
+          "island.s4"
+        ],
+        "prerequisiteGroups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.name"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ]
+        ],
+        "transfer": "Responder a perguntas sobre bilhete novo sem consultar tradução.",
+        "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
+        "phonologyFocus": "Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações"
+      },
+      "plan": {
+        "status": "written-core-implemented-oral-and-coverage-pending",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "Pre-A1",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "hello",
+            "firstPhase": "island.greet"
+          },
+          {
+            "text": "my name is",
+            "firstPhase": "island.name"
+          },
+          {
+            "text": "map",
+            "firstPhase": "island.identify"
+          },
+          {
+            "text": "water",
+            "firstPhase": "island.identify"
+          },
+          {
+            "text": "station",
+            "firstPhase": "island.location"
+          },
+          {
+            "text": "I need water",
+            "firstPhase": "island.need"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "active-core-preserved; ledger is audit only",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    },
+    {
+      "shared": {
+        "id": "island.boss",
+        "order": 12,
+        "title": "Encontro com o Guardião do Porto",
+        "grammar": "revisão dos blocos anteriores",
+        "lexicalDomains": "primeiras interações",
+        "task": "Apresentar-se, solicitar item ou ajuda, compreender resposta e interpretar bilhete.",
+        "modalities": [
+          "listening",
+          "speaking",
+          "reading",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "island.s1",
+          "island.s2",
+          "island.s3",
+          "island.s4"
+        ],
+        "prerequisiteGroups": [
+          [
+            "island.greet"
+          ],
+          [
+            "island.courtesy"
+          ],
+          [
+            "island.name"
+          ],
+          [
+            "island.repair"
+          ],
+          [
+            "island.state"
+          ],
+          [
+            "island.identify"
+          ],
+          [
+            "island.have"
+          ],
+          [
+            "island.need"
+          ],
+          [
+            "island.location"
+          ],
+          [
+            "island.help"
+          ],
+          [
+            "island.book"
+          ]
+        ],
+        "transfer": "Cenário novo, sem frases modelo; avaliar tarefas separadas e registrar necessidades de reforço.",
+        "retention": "Nova tarefa sem modelo em 1/7/30 dias (protocolo proposto; produção oral não inferida da escrita).",
+        "phonologyFocus": "Plano da Ilha: Sons iniciais, ritmo de fórmulas, /h/, /ɪ/–/iː/, /θ/–/ð/ quando ocorram; contrações"
+      },
+      "plan": {
+        "status": "written-core-implemented-oral-and-coverage-pending",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "Pre-A1",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "hello",
+            "firstPhase": "island.greet"
+          },
+          {
+            "text": "my name is",
+            "firstPhase": "island.name"
+          },
+          {
+            "text": "I need water",
+            "firstPhase": "island.need"
+          },
+          {
+            "text": "where is the station",
+            "firstPhase": "island.location"
+          },
+          {
+            "text": "can you repeat that",
+            "firstPhase": "island.repair"
+          },
+          {
+            "text": "can you help me",
+            "firstPhase": "island.help"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "active-core-preserved; ledger is audit only",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

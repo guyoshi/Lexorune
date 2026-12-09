@@ -1,0 +1,759 @@
+{
+  "shared": {
+    "id": "village",
+    "name": "Vila das Conexões",
+    "level": "A1",
+    "previousWorld": "island",
+    "culture": "perfis fictícios e formas de tratamento; nomes e moradias de UK/US/ES/MX",
+    "worldCheckpoint": "ficha + apresentação + localizar objeto"
+  },
+  "plan": {
+    "theme": "identidade, família, objetos, casa",
+    "phonology": "alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade",
+    "spiralReviewWorlds": [
+      "island"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 9
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "village.identity",
+        "order": 1,
+        "title": "Identidade, origem e idade",
+        "grammar": "subject pronouns; be afirmativa, negativa e interrogativa; from; age com be",
+        "lexicalDomains": "países, nacionalidades, línguas, idade, profissões",
+        "task": "Entrevistar um novo morador e preencher ficha fictícia",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "village.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "live",
+            "speak",
+            "come"
+          ],
+          "words": [
+            "I",
+            "you",
+            "he",
+            "she",
+            "we",
+            "they",
+            "country",
+            "language",
+            "age",
+            "job"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "first name",
+          "last name",
+          "country",
+          "nationality",
+          "language",
+          "Brazil",
+          "Portugal",
+          "English",
+          "Spanish",
+          "years old",
+          "student",
+          "teacher",
+          "engineer",
+          "worker",
+          "from",
+          "live",
+          "speak",
+          "I am from",
+          "where are you from",
+          "occupation",
+          "welcome",
+          "come",
+          "I",
+          "you",
+          "he",
+          "she",
+          "we",
+          "they",
+          "age",
+          "job"
+        ],
+        "reviewForms": [
+          {
+            "text": "be",
+            "firstPhase": "island.state"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "village.alphabet",
+        "order": 2,
+        "title": "Alfabeto e dados de contato",
+        "grammar": "spelling; this is; possessive adjectives",
+        "lexicalDomains": "nomes, email fictício, telefone, números 0–20",
+        "task": "Confirmar por áudio uma reserva com nome soletrado e número",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "village.s1"
+        ],
+        "prerequisiteGroups": [
+          [
+            "village.identity"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "letter",
+          "spell",
+          "alphabet",
+          "capital letter",
+          "number",
+          "zero",
+          "one",
+          "two",
+          "three",
+          "four",
+          "five",
+          "six",
+          "seven",
+          "eight",
+          "nine",
+          "ten",
+          "eleven",
+          "twelve",
+          "thirteen",
+          "fourteen",
+          "fifteen",
+          "sixteen",
+          "seventeen",
+          "eighteen",
+          "nineteen",
+          "twenty",
+          "email address",
+          "phone number",
+          "double",
+          "at sign",
+          "postcode",
+          "form",
+          "signature",
+          "contact"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula.",
+        "authoringFocus": "Ensinar nomes de todas as letras e soletração, sem exigir todas numa sessão."
+      }
+    },
+    {
+      "shared": {
+        "id": "village.people",
+        "order": 3,
+        "title": "Família e relações",
+        "grammar": "have/have got; possessive 's; my/your/his/her/our/their",
+        "lexicalDomains": "família, amigos, animais domésticos, relações",
+        "task": "Apresentar duas pessoas de uma árvore familiar fictícia",
+        "modalities": [
+          "reading",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "village.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "village.alphabet"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "love"
+          ],
+          "words": [
+            "family",
+            "mother",
+            "father",
+            "friend",
+            "child",
+            "brother",
+            "sister"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "family",
+          "mother",
+          "father",
+          "parent",
+          "brother",
+          "sister",
+          "child",
+          "son",
+          "daughter",
+          "partner",
+          "wife",
+          "husband",
+          "grandmother",
+          "grandfather",
+          "friend",
+          "dog",
+          "cat",
+          "his",
+          "her",
+          "our",
+          "their",
+          "and",
+          "love"
+        ],
+        "reviewForms": [
+          {
+            "text": "my",
+            "firstPhase": "island.name"
+          },
+          {
+            "text": "your",
+            "firstPhase": "island.name"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "village.description",
+        "order": 4,
+        "title": "Descrever pessoas",
+        "grammar": "adjective order básico; be/have; plural regular e irregular frequente",
+        "lexicalDomains": "aparência neutra, personalidade, cores, tamanhos",
+        "task": "Identificar personagem por descrição oral e descrevê-lo",
+        "modalities": [
+          "listening",
+          "speaking",
+          "reading",
+          "writing"
+        ],
+        "macroSkills": [
+          "village.s2",
+          "village.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "village.people"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": [
+            "good",
+            "bad",
+            "big",
+            "small",
+            "old",
+            "young"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "big",
+          "small",
+          "tall",
+          "short",
+          "young",
+          "old",
+          "kind",
+          "friendly",
+          "quiet",
+          "funny",
+          "happy",
+          "black",
+          "white",
+          "red",
+          "blue",
+          "green",
+          "long",
+          "brown",
+          "good",
+          "bad",
+          "but"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "village.objects",
+        "order": 5,
+        "title": "Objetos, demonstrativos e posse",
+        "grammar": "a/an/the, zero article básico; this/that/these/those; mine/yours",
+        "lexicalDomains": "casa, escola, mochila, roupas",
+        "task": "Encontrar objeto em desenho e perguntar de quem é",
+        "modalities": [
+          "listening",
+          "reading",
+          "interaction",
+          "speaking"
+        ],
+        "macroSkills": [
+          "village.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "village.description"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "see",
+            "find"
+          ],
+          "words": [
+            "book",
+            "phone",
+            "bag",
+            "red",
+            "blue",
+            "one"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "that",
+          "these",
+          "those",
+          "book",
+          "pen",
+          "pencil",
+          "notebook",
+          "bag",
+          "phone",
+          "key",
+          "wallet",
+          "shirt",
+          "coat",
+          "shoes",
+          "glasses",
+          "mine",
+          "yours",
+          "whose",
+          "see",
+          "find"
+        ],
+        "reviewForms": [
+          {
+            "text": "this",
+            "firstPhase": "island.identify"
+          },
+          {
+            "text": "red",
+            "firstPhase": "village.description"
+          },
+          {
+            "text": "blue",
+            "firstPhase": "village.description"
+          },
+          {
+            "text": "one",
+            "firstPhase": "village.alphabet"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "village.home",
+        "order": 6,
+        "title": "Casa, bairro e localização",
+        "grammar": "there is/are; in/on/under/next to; some/any introdutório",
+        "lexicalDomains": "cômodos, mobiliário, endereço, vizinhança",
+        "task": "Descrever planta e localizar itens sem modelo",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "village.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "village.objects"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "stay"
+          ],
+          "words": [
+            "home",
+            "house",
+            "room",
+            "door",
+            "street",
+            "city",
+            "in",
+            "on",
+            "under",
+            "near"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "house",
+          "flat",
+          "apartment",
+          "room",
+          "kitchen",
+          "bathroom",
+          "bedroom",
+          "living room",
+          "bed",
+          "table",
+          "chair",
+          "window",
+          "door",
+          "floor",
+          "street",
+          "neighbourhood",
+          "in",
+          "on",
+          "under",
+          "next to",
+          "there is",
+          "there are",
+          "address",
+          "stay",
+          "home",
+          "city",
+          "near"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "village.ability",
+        "order": 7,
+        "title": "O que sei fazer",
+        "grammar": "can/can't; verb base; short answers",
+        "lexicalDomains": "ler, escrever, cozinhar, dirigir, falar, trabalhar",
+        "task": "Perguntar o que um colega consegue fazer e combinar ajuda",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "village.s1",
+          "village.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "village.home"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "read",
+            "write",
+            "cook",
+            "drive",
+            "work",
+            "know"
+          ],
+          "words": [
+            "yes",
+            "no",
+            "can"
+          ]
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "read",
+          "write",
+          "cook",
+          "drive",
+          "swim",
+          "sing",
+          "dance",
+          "draw",
+          "work",
+          "know",
+          "use",
+          "ride a bike",
+          "can't",
+          "very well",
+          "yes",
+          "no"
+        ],
+        "reviewForms": [
+          {
+            "text": "well",
+            "firstPhase": "island.state"
+          },
+          {
+            "text": "can",
+            "firstPhase": "island.help"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "village.questions",
+        "order": 8,
+        "title": "Perguntas sem traduzir a ordem do português",
+        "grammar": "be vs do/does; what/where/who/which/how; subject-verb order",
+        "lexicalDomains": "perguntas pessoais, trabalho, objetos",
+        "task": "Corrigir e formular perguntas numa entrevista inédita",
+        "modalities": [
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "village.s1",
+          "village.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "village.ability"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [
+          "who",
+          "what",
+          "when",
+          "which",
+          "how",
+          "how old",
+          "how many",
+          "do you",
+          "does she",
+          "are you",
+          "is he",
+          "answer",
+          "question"
+        ],
+        "reviewForms": [
+          {
+            "text": "where",
+            "firstPhase": "island.location"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "village.profile",
+        "order": 9,
+        "title": "Perfil, formulário e mensagem breve",
+        "grammar": "and/but; capitalization; punctuation; short sentences",
+        "lexicalDomains": "dados de ficha, apresentação, boas-vindas",
+        "task": "Ler perfil novo, apresentar pessoa a outra e escrever mensagem",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "village.s1",
+          "village.s2",
+          "village.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "village.questions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: alfabeto, /h/, /ɪ/–/iː/, /θ/–/ð/, plural /s z ɪz/, tonicidade"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A1",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "first name",
+            "firstPhase": "village.identity"
+          },
+          {
+            "text": "last name",
+            "firstPhase": "village.identity"
+          },
+          {
+            "text": "address",
+            "firstPhase": "village.home"
+          },
+          {
+            "text": "occupation",
+            "firstPhase": "village.identity"
+          },
+          {
+            "text": "postcode",
+            "firstPhase": "village.alphabet"
+          },
+          {
+            "text": "form",
+            "firstPhase": "village.alphabet"
+          },
+          {
+            "text": "signature",
+            "firstPhase": "village.alphabet"
+          },
+          {
+            "text": "welcome",
+            "firstPhase": "village.identity"
+          },
+          {
+            "text": "contact",
+            "firstPhase": "village.alphabet"
+          },
+          {
+            "text": "and",
+            "firstPhase": "village.people"
+          },
+          {
+            "text": "but",
+            "firstPhase": "village.description"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

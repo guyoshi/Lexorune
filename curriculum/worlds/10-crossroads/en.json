@@ -1,0 +1,617 @@
+{
+  "shared": {
+    "id": "crossroads",
+    "name": "Vale dos Caminhos",
+    "level": "B1",
+    "previousWorld": "kingdom",
+    "culture": "diferenças de registro em atendimento; não exigir sotaque nativo",
+    "worldCheckpoint": "resolver problema e transmitir instrução"
+  },
+  "plan": {
+    "theme": "imprevistos, conselhos, mediação",
+    "phonology": "reduções, contrastive stress, clareza de modais, perguntas indiretas",
+    "spiralReviewWorlds": [
+      "kingdom",
+      "future"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 9
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "crossroads.consequences",
+        "order": 1,
+        "title": "Problemas, causas e consequências",
+        "grammar": "because/since/as, so/therefore; clauses of reason/result",
+        "lexicalDomains": "imprevistos, serviços, trabalho, segurança",
+        "task": "Explicar causa e impacto de imprevisto não ensaiado",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "crossroads.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "cause",
+          "consequence",
+          "result",
+          "therefore",
+          "as a result",
+          "due to",
+          "because of",
+          "unexpected",
+          "issue",
+          "impact",
+          "lead to"
+        ],
+        "reviewForms": [
+          {
+            "text": "reason",
+            "firstPhase": "future.purpose"
+          },
+          {
+            "text": "since",
+            "firstPhase": "kingdom.presentperfect"
+          },
+          {
+            "text": "delay",
+            "firstPhase": "desert.transport"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.solutions",
+        "order": 2,
+        "title": "Propor e negociar soluções",
+        "grammar": "first conditional; unless; modals could/might/should",
+        "lexicalDomains": "alternativas, orçamento, prioridades",
+        "task": "Negociar duas soluções com restrições",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "crossroads.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.consequences"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "solve",
+            "suggest"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "solve",
+          "solution",
+          "suggest",
+          "priority",
+          "budget",
+          "risk",
+          "benefit",
+          "prevent",
+          "deal with",
+          "work out",
+          "negotiate"
+        ],
+        "reviewForms": [
+          {
+            "text": "alternative",
+            "firstPhase": "future.alternatives"
+          },
+          {
+            "text": "option",
+            "firstPhase": "future.alternatives"
+          },
+          {
+            "text": "unless",
+            "firstPhase": "future.conditions"
+          },
+          {
+            "text": "otherwise",
+            "firstPhase": "future.conditions"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.hypothesis",
+        "order": 3,
+        "title": "Hipóteses e situações imaginadas",
+        "grammar": "second conditional; would/could; wish intro",
+        "lexicalDomains": "hipóteses, escolhas, consequências",
+        "task": "Explicar o que faria diante de problema novo",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "crossroads.s1",
+          "crossroads.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.solutions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "imagine",
+          "suppose",
+          "hypothetical",
+          "opportunity",
+          "chance",
+          "would",
+          "could",
+          "if I were",
+          "in your place",
+          "wish",
+          "possibility"
+        ],
+        "reviewForms": [
+          {
+            "text": "choice",
+            "firstPhase": "ocean.preferences"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.requests",
+        "order": 4,
+        "title": "Solicitar ajuda e esclarecer",
+        "grammar": "indirect questions; could you tell me; question tags básicos",
+        "lexicalDomains": "informações, reclamações, atendimento",
+        "task": "Conseguir informação faltante com perguntas de esclarecimento",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "crossroads.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.hypothesis"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "could you tell me",
+          "do you know whether",
+          "I was wondering",
+          "would you mind",
+          "enquiry",
+          "information desk",
+          "clarify",
+          "detail",
+          "permission",
+          "follow up"
+        ],
+        "reviewForms": [
+          {
+            "text": "complaint",
+            "firstPhase": "kingdom.problem"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.advice",
+        "order": 5,
+        "title": "Conselhos, recomendações e necessidade",
+        "grammar": "should/ought to; had better; have to vs must",
+        "lexicalDomains": "saúde, estudo, trabalho, conflitos",
+        "task": "Dar recomendação adequada a duas pessoas fictícias",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "crossroads.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.requests"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "ought to",
+          "had better",
+          "consider",
+          "encourage",
+          "warn",
+          "responsibility",
+          "optional",
+          "necessary"
+        ],
+        "reviewForms": [
+          {
+            "text": "recommend",
+            "firstPhase": "ocean.media"
+          },
+          {
+            "text": "suggest",
+            "firstPhase": "crossroads.solutions"
+          },
+          {
+            "text": "avoid",
+            "firstPhase": "kingdom.advice"
+          },
+          {
+            "text": "requirement",
+            "firstPhase": "future.obligations"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.instructions",
+        "order": 6,
+        "title": "Transmitir instruções",
+        "grammar": "reported commands/requests; tell/ask + object + to",
+        "lexicalDomains": "avisos, instruções, procedimentos",
+        "task": "Ouvir instrução e transmiti-la fielmente a outra pessoa",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "crossroads.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.advice"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "tell someone to",
+          "ask someone to",
+          "remind",
+          "instruct",
+          "procedure",
+          "manual",
+          "step by step",
+          "make sure",
+          "check",
+          "report"
+        ],
+        "reviewForms": [
+          {
+            "text": "warn",
+            "firstPhase": "crossroads.advice"
+          },
+          {
+            "text": "follow",
+            "firstPhase": "desert.directions"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.process",
+        "order": 7,
+        "title": "Explicar processo e regras",
+        "grammar": "passive present/past introductory; sequencing",
+        "lexicalDomains": "serviços, procedimentos, trabalho",
+        "task": "Ler instruções e reexplicar procedimento",
+        "modalities": [
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "crossroads.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.instructions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "process",
+          "stage",
+          "manufacture",
+          "deliver",
+          "collect",
+          "sort",
+          "assemble",
+          "label",
+          "ship",
+          "receive",
+          "inspect",
+          "be made of"
+        ],
+        "reviewForms": [
+          {
+            "text": "pack",
+            "firstPhase": "future.obligations"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.phrasals",
+        "order": 8,
+        "title": "Verbos frasais em imprevistos",
+        "grammar": "separable/inseparable; object pronoun position; get/take/put/look",
+        "lexicalDomains": "look for, find out, pick up, put off, run out",
+        "task": "Resolver situação usando chunks e explicar sinônimo",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "crossroads.s1",
+          "crossroads.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.process"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [
+          "look for",
+          "look after",
+          "find out",
+          "pick up",
+          "put off",
+          "run out of",
+          "get along with",
+          "take off",
+          "set up",
+          "carry on",
+          "give up"
+        ],
+        "reviewForms": [
+          {
+            "text": "turn down",
+            "firstPhase": "kingdom.instructions"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "crossroads.resolve",
+        "order": 9,
+        "title": "Missão de imprevisto e mediação",
+        "grammar": "condition, reasons, modals, reported requests",
+        "lexicalDomains": "deslocamentos, serviços, trabalho",
+        "task": "Resolver imprevisto em conversa e escrever síntese para outra pessoa",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "crossroads.s1",
+          "crossroads.s2",
+          "crossroads.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "crossroads.phrasals"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: reduções, contrastive stress, clareza de modais, perguntas indiretas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "B1",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "negotiate",
+            "firstPhase": "crossroads.solutions"
+          },
+          {
+            "text": "solution",
+            "firstPhase": "crossroads.solutions"
+          },
+          {
+            "text": "consequence",
+            "firstPhase": "crossroads.consequences"
+          },
+          {
+            "text": "alternative",
+            "firstPhase": "future.alternatives"
+          },
+          {
+            "text": "complaint",
+            "firstPhase": "kingdom.problem"
+          },
+          {
+            "text": "instruction",
+            "firstPhase": "kingdom.instructions"
+          },
+          {
+            "text": "confirm",
+            "firstPhase": "future.arrangements"
+          },
+          {
+            "text": "follow up",
+            "firstPhase": "crossroads.requests"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

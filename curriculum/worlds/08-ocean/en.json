@@ -1,0 +1,546 @@
+{
+  "shared": {
+    "id": "ocean",
+    "name": "Oceano das Conversas",
+    "level": "A2",
+    "previousWorld": "future",
+    "culture": "livros, filmes, esportes e atividades regionais com exemplos plurais",
+    "worldCheckpoint": "conversa espontânea e recomendação"
+  },
+  "plan": {
+    "theme": "comparações, lazer, conversa",
+    "phonology": "stress de comparação, connected speech, entoação de reação, palavras fortes/fracas",
+    "spiralReviewWorlds": [
+      "future",
+      "city",
+      "village"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 8
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "ocean.compare",
+        "order": 1,
+        "title": "Comparar opções",
+        "grammar": "comparative -er/more; irregular better/worse; than",
+        "lexicalDomains": "viagens, produtos, lazer, paisagens",
+        "task": "Comparar duas opções com critérios",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "ocean.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "better",
+          "worse",
+          "cheaper",
+          "more expensive",
+          "faster",
+          "slower",
+          "closer",
+          "farther",
+          "more comfortable",
+          "than",
+          "distance",
+          "quality",
+          "similar",
+          "comparison"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.superlative",
+        "order": 2,
+        "title": "Escolher a melhor opção",
+        "grammar": "superlative -est/most; the; as...as",
+        "lexicalDomains": "avaliações, preço, qualidade, distância",
+        "task": "Escolher opção e justificar com comparação",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "ocean.s1",
+          "ocean.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.compare"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "the best",
+          "the worst",
+          "the cheapest",
+          "the most expensive",
+          "the nearest",
+          "the farthest",
+          "as fast as",
+          "not as good as",
+          "top",
+          "rating"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.preferences",
+        "order": 3,
+        "title": "Preferências e justificativas",
+        "grammar": "prefer/would rather fórmula; because/so; too/enough",
+        "lexicalDomains": "interesses, atividades, serviços",
+        "task": "Negociar programa que satisfaça dois interesses",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "ocean.s1",
+          "ocean.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.superlative"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "choose"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "would rather",
+          "choose",
+          "choice",
+          "too",
+          "comfortable",
+          "convenient",
+          "relaxing",
+          "exciting",
+          "crowded",
+          "peaceful",
+          "preference"
+        ],
+        "reviewForms": [
+          {
+            "text": "prefer",
+            "firstPhase": "forest.likes"
+          },
+          {
+            "text": "enough",
+            "firstPhase": "city.quantitycontrast"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.conversation",
+        "order": 4,
+        "title": "Manter conversa e escutar",
+        "grammar": "follow-up questions; really?; short responses; discourse markers",
+        "lexicalDomains": "família, cultura, trabalho, lazer, experiências",
+        "task": "Conversa de vários turnos com perguntas espontâneas",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "ocean.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.preferences"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "mean",
+            "explain"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "really",
+          "actually",
+          "oh I see",
+          "what about you",
+          "how come",
+          "tell me more",
+          "that's interesting",
+          "mean",
+          "explain",
+          "by the way"
+        ],
+        "reviewForms": [
+          {
+            "text": "right",
+            "firstPhase": "city.places"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.opinions",
+        "order": 5,
+        "title": "Opiniões simples e emoções",
+        "grammar": "I think; feel; agree; adjectives -ed/-ing",
+        "lexicalDomains": "sentimentos, filmes, livros, opiniões",
+        "task": "Explicar preferência cultural e reagir à opinião diferente",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "ocean.s2",
+          "ocean.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.conversation"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "I think",
+          "I feel",
+          "agree",
+          "disagree",
+          "boring",
+          "bored",
+          "interesting",
+          "interested",
+          "excited",
+          "surprised",
+          "surprising",
+          "disappointed",
+          "opinion"
+        ],
+        "reviewForms": [
+          {
+            "text": "exciting",
+            "firstPhase": "ocean.preferences"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.media",
+        "order": 6,
+        "title": "Ler e ouvir informações de lazer",
+        "grammar": "relative clauses who/which/that introdutórias; linkers",
+        "lexicalDomains": "resenhas, eventos, notícias curtas, cultura",
+        "task": "Ler duas resenhas, recomendar uma e transmitir informação relevante",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "ocean.s1",
+          "ocean.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.opinions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "review",
+          "article",
+          "headline",
+          "author",
+          "character",
+          "festival",
+          "recommend",
+          "plot",
+          "recommendation"
+        ],
+        "reviewForms": [
+          {
+            "text": "news",
+            "firstPhase": "city.articles"
+          },
+          {
+            "text": "who",
+            "firstPhase": "village.questions"
+          },
+          {
+            "text": "which",
+            "firstPhase": "village.questions"
+          },
+          {
+            "text": "that",
+            "firstPhase": "village.objects"
+          },
+          {
+            "text": "event",
+            "firstPhase": "mountains.pastirregular"
+          },
+          {
+            "text": "story",
+            "firstPhase": "mountains.sequence"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.verbpatterns",
+        "order": 7,
+        "title": "Padrões de verbos de uso frequente",
+        "grammar": "want/need/decide to; enjoy/finish -ing; like both",
+        "lexicalDomains": "lazer, objetivos, hábitos",
+        "task": "Explicar escolhas e planos com verbos diferentes",
+        "modalities": [
+          "speaking",
+          "writing",
+          "interaction"
+        ],
+        "macroSkills": [
+          "ocean.s1",
+          "ocean.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.media"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "decide to",
+          "hope to",
+          "enjoy doing",
+          "finish doing",
+          "avoid doing",
+          "like doing",
+          "learn to",
+          "remember to"
+        ],
+        "reviewForms": [
+          {
+            "text": "want to",
+            "firstPhase": "future.intentions"
+          },
+          {
+            "text": "need to",
+            "firstPhase": "future.obligations"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.discussion",
+        "order": 8,
+        "title": "Conversa e recomendação",
+        "grammar": "comparisons, preferences, follow-up, connectors",
+        "lexicalDomains": "lazer, cultura, consumo",
+        "task": "Conversa nova seguida de recomendação escrita para terceiro",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "ocean.s1",
+          "ocean.s2",
+          "ocean.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.verbpatterns"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: stress de comparação, connected speech, entoação de reação, palavras fortes/fracas"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "opinion",
+            "firstPhase": "ocean.opinions"
+          },
+          {
+            "text": "preference",
+            "firstPhase": "ocean.preferences"
+          },
+          {
+            "text": "recommendation",
+            "firstPhase": "ocean.media"
+          },
+          {
+            "text": "reason",
+            "firstPhase": "future.purpose"
+          },
+          {
+            "text": "comparison",
+            "firstPhase": "ocean.compare"
+          },
+          {
+            "text": "agree",
+            "firstPhase": "ocean.opinions"
+          },
+          {
+            "text": "disagree",
+            "firstPhase": "ocean.opinions"
+          },
+          {
+            "text": "review",
+            "firstPhase": "ocean.media"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}

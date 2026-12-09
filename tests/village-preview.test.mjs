@@ -1,3 +1,4 @@
+import {loadCurriculum} from "../scripts/curriculum-data.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -5,7 +6,7 @@ import {villageRoute,villageExamples,villageEligible,villageLibrary,villageSpace
 const variants=["en-GB","en-US","es-ES","es-MX"];
 for(const locale of variants)test("World 2 preview matches official route: "+locale,()=>{
  const lang=locale.slice(0,2);
- const official=JSON.parse(readFileSync(new URL("../curriculum/planning/"+lang+"-prea1-b2.json",import.meta.url),"utf8")).worlds.find(x=>x.id==="village");
+ const official=loadCurriculum(lang,"village").plan.worlds.find(x=>x.id==="village");
  const route=villageRoute(locale);
  assert.deepEqual(route.map(x=>x.id),official.phases.map(x=>x.id));
  assert.equal(route.length,lang==="en"?9:10);

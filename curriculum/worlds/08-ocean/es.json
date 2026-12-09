@@ -1,0 +1,525 @@
+{
+  "shared": {
+    "id": "ocean",
+    "name": "Oceano das Conversas",
+    "level": "A2",
+    "previousWorld": "future",
+    "culture": "livros, filmes, esportes e atividades regionais com exemplos plurais",
+    "worldCheckpoint": "conversa espontânea e recomendação"
+  },
+  "plan": {
+    "theme": "comparações, lazer, conversa",
+    "phonology": "acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional",
+    "spiralReviewWorlds": [
+      "future",
+      "city",
+      "village"
+    ]
+  },
+  "ledger": {
+    "phaseCount": 8
+  },
+  "phases": [
+    {
+      "shared": {
+        "id": "ocean.compare",
+        "order": 1,
+        "title": "Comparar opções",
+        "grammar": "más/menos ... que; mejor/peor; tan ... como",
+        "lexicalDomains": "viagens, produtos, lazer, paisagens",
+        "task": "Comparar duas opções com critérios",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "ocean.s1"
+        ],
+        "prerequisiteGroups": [],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "mejor",
+          "peor",
+          "más barato",
+          "más caro",
+          "más rápido",
+          "más lento",
+          "más cerca",
+          "más lejos",
+          "más cómodo",
+          "que",
+          "distancia",
+          "calidad",
+          "similar",
+          "comparación"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.superlative",
+        "order": 2,
+        "title": "Escolher a melhor opção",
+        "grammar": "el/la más; tan/tanto como; superlativo absoluto introdutório",
+        "lexicalDomains": "avaliações, preço, qualidade, distância",
+        "task": "Escolher opção e justificar com comparação",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "ocean.s1",
+          "ocean.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.compare"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "el mejor",
+          "el peor",
+          "el más barato",
+          "el más caro",
+          "el más cercano",
+          "el más lejano",
+          "tan rápido como",
+          "no tan bueno como",
+          "óptimo",
+          "valoración"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.preferences",
+        "order": 3,
+        "title": "Preferências e justificativas",
+        "grammar": "preferir; gustar más; demasiado/suficiente; porque",
+        "lexicalDomains": "interesses, atividades, serviços",
+        "task": "Negociar programa que satisfaça dois interesses",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "ocean.s1",
+          "ocean.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.superlative"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "elegir"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "gustar más",
+          "elegir",
+          "elección",
+          "demasiado",
+          "suficiente",
+          "cómodo",
+          "práctico",
+          "relajante",
+          "emocionante",
+          "lleno",
+          "preferencia"
+        ],
+        "reviewForms": [
+          {
+            "text": "preferir",
+            "firstPhase": "forest.likes"
+          },
+          {
+            "text": "tranquilo",
+            "firstPhase": "village.description"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.conversation",
+        "order": 4,
+        "title": "Manter conversa e escutar",
+        "grammar": "¿en serio?; pues; entonces; ¿y tú?; preguntas de seguimiento",
+        "lexicalDomains": "família, cultura, trabalho, lazer, experiências",
+        "task": "Conversa de vários turnos com perguntas espontâneas",
+        "modalities": [
+          "listening",
+          "speaking",
+          "interaction"
+        ],
+        "macroSkills": [
+          "ocean.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.preferences"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [
+            "significar",
+            "explicar"
+          ],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "en serio",
+          "de hecho",
+          "claro",
+          "ya veo",
+          "cómo es que",
+          "cuéntame más",
+          "qué interesante",
+          "significar",
+          "explicar",
+          "por cierto"
+        ],
+        "reviewForms": [
+          {
+            "text": "y tú",
+            "firstPhase": "island.name"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.opinions",
+        "order": 5,
+        "title": "Opiniões simples e emoções",
+        "grammar": "creer/opinar + indicativo; me parece; estar/sentirse",
+        "lexicalDomains": "sentimentos, filmes, livros, opiniões",
+        "task": "Explicar preferência cultural e reagir à opinião diferente",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "interaction",
+          "writing"
+        ],
+        "macroSkills": [
+          "ocean.s2",
+          "ocean.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.conversation"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "creo que",
+          "me parece",
+          "estar de acuerdo",
+          "discrepar",
+          "aburrido",
+          "interesante",
+          "interesado",
+          "emocionado",
+          "sorprendido",
+          "sorprendente",
+          "decepcionado",
+          "opinión",
+          "razón"
+        ],
+        "reviewForms": [
+          {
+            "text": "emocionante",
+            "firstPhase": "ocean.preferences"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.media",
+        "order": 6,
+        "title": "Ler e ouvir informações de lazer",
+        "grammar": "relativas con que; conectores y/pero/aunque básico",
+        "lexicalDomains": "resenhas, eventos, notícias curtas, cultura",
+        "task": "Ler duas resenhas, recomendar uma e transmitir informação relevante",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "mediation"
+        ],
+        "macroSkills": [
+          "ocean.s1",
+          "ocean.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.opinions"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "reseña",
+          "artículo",
+          "titular",
+          "noticia",
+          "autor",
+          "personaje",
+          "evento",
+          "festival",
+          "recomendar",
+          "trama",
+          "recomendación"
+        ],
+        "reviewForms": [
+          {
+            "text": "que",
+            "firstPhase": "ocean.compare"
+          },
+          {
+            "text": "historia",
+            "firstPhase": "mountains.sequence"
+          }
+        ],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.gustar",
+        "order": 7,
+        "title": "Pronomes indiretos e verbos de experiência",
+        "grammar": "gustar/encantar/molestar/interesar; a mí me; le/les; también/tampoco",
+        "lexicalDomains": "gostos, emoções, preferências",
+        "task": "Relatar gostos de três pessoas sem confundir sujeito",
+        "modalities": [
+          "listening",
+          "speaking",
+          "writing"
+        ],
+        "macroSkills": [
+          "ocean.s1",
+          "ocean.s2"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.media"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [
+          "me gusta",
+          "me gustan",
+          "te encanta",
+          "le interesa",
+          "nos molesta",
+          "les apetece",
+          "a mí me",
+          "a ella le",
+          "también",
+          "tampoco"
+        ],
+        "reviewForms": [],
+        "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
+        "status": "planned-not-playable",
+        "worldCheckpoint": false,
+        "authoringRule": "Selecionar itens novos em lotes curtos por sessão, ensinar sentido/forma/uso, ouvir e recuperar, combinar com itens de retomada e avaliar transferência. Formas flexionadas, chunks e variantes não são lemas adicionais. Não introduzir todas em uma única aula."
+      }
+    },
+    {
+      "shared": {
+        "id": "ocean.discussion",
+        "order": 8,
+        "title": "Conversa e recomendação",
+        "grammar": "comparaciones, gustos, conectores, turnos",
+        "lexicalDomains": "lazer, cultura, consumo",
+        "task": "Conversa nova seguida de recomendação escrita para terceiro",
+        "modalities": [
+          "listening",
+          "reading",
+          "speaking",
+          "writing",
+          "interaction",
+          "mediation"
+        ],
+        "macroSkills": [
+          "ocean.s1",
+          "ocean.s2",
+          "ocean.s3"
+        ],
+        "prerequisiteGroups": [
+          [
+            "ocean.gustar"
+          ]
+        ],
+        "transfer": "Executar a tarefa descrita com estímulos inéditos, sem modelo; variar interlocutor, dados e contexto.",
+        "retention": "Recuperação por modalidade em sessões posteriores (1/7/30 dias como hipótese); variar exemplos e interlocutor.",
+        "phonologyFocus": "Aplicar a trilha fonológica do mundo ao léxico da fase: acento em comparações, marcadores de turno, entoação afetiva, yeísmo regional"
+      },
+      "plan": {
+        "status": "planned",
+        "lexicalAnchors": {
+          "verbs": [],
+          "words": []
+        }
+      },
+      "ledger": {
+        "level": "A2",
+        "newForms": [],
+        "reviewForms": [
+          {
+            "text": "opinión",
+            "firstPhase": "ocean.opinions"
+          },
+          {
+            "text": "preferencia",
+            "firstPhase": "ocean.preferences"
+          },
+          {
+            "text": "recomendación",
+            "firstPhase": "ocean.media"
+          },
+          {
+            "text": "razón",
+            "firstPhase": "ocean.opinions"
+          },
+          {
+            "text": "comparación",
+            "firstPhase": "ocean.compare"
+          },
+          {
+            "text": "estar de acuerdo",
+            "firstPhase": "ocean.opinions"
+          },
+          {
+            "text": "discrepar",
+            "firstPhase": "ocean.opinions"
+          },
+          {
+            "text": "reseña",
+            "firstPhase": "ocean.media"
+          }
+        ],
+        "grammarPolicy": "integration-only",
+        "status": "planned-not-playable",
+        "worldCheckpoint": true,
+        "authoringRule": "Não introduzir conteúdo obrigatório novo na avaliação. Confirmar que todas as formas foram ensinadas e avaliadas em fases anteriores."
+      }
+    }
+  ]
+}
