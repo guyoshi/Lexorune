@@ -27,5 +27,5 @@ test("feedback distinguishes clear suggestion, uncertainty and no suggestion wit
  assert.match(s,/Muito bem!/);
  assert.match(s,/Não encontrei nenhum ajuste claro/);
  assert.match(s,/não uma confirmação de pronúncia correta/);
- assert.match(s,/pronunciation-credits/);
+ assert.doesNotMatch(s,/pronunciation-credits|Créditos do avaliador/);assert.match(read("src/SettingsView.tsx"),/settings-credits/);assert.match(read("src/SettingsView.tsx"),/pronunciada\/v2\/licenses\/README\.txt/);
 });
