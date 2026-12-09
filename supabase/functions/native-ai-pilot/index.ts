@@ -1,5 +1,5 @@
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
-import {parsePilotInput,pilotMessages,pilotReservation,parsePilotReply,pilotModel,pilotMaxCompletion,worldPackMessages,parseWorldPackReply,parseCompanionChoices,companionMessages,parseCompanionReply,chatFreeEnds,chatSpeechText,chatReplyHash,chatAudioKey,lexoGuard,localLexoRedirect,contextualLexoMessages,parseContextualLexoReply,safeguardModel,moderationMessages,moderationAllows,asrModel,asrFileExtension,cleanTranscript,mergeMemoryFacts,relevantMemoryFacts} from "./protocol.ts";
+import {parsePilotInput,pilotMessages,pilotReservation,parsePilotReply,pilotModel,pilotMaxCompletion,worldPackMessages,parseWorldPackReply,parseCompanionChoices,companionMessages,parseCompanionReply,chatFreeEnds,chatSpeechText,chatReplyHash,chatAudioKey,lexoGuard,localLexoRedirect,contextualLexoMessages,parseContextualLexoReply,safeguardModel,moderationMessages,moderationAllows,asrModel,asrFileExtension,cleanTranscript,mergeMemoryFacts,relevantMemoryFacts,explicitInterestDetail,explicitForget} from "./protocol.ts";
 import type {WorldChoice,CompanionChoice,ContextualCourse,PilotInput} from "./protocol.ts";
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
 const uid="8952017f-b1a7-4bd0-91f2-c6bd83e7299c"; // Same confirmed creator as Studio.
@@ -90,7 +90,7 @@ Deno.serve(async req=>{
  }
  if(!uuid(b.requestId)||!["test","prepare_world","companion_choice","whatslexo","lesson_help","oral_feedback","phrase_feedback"].includes(b.action))return reply({error:"invalid"},400);
  if(!enabled)return reply({error:"disabled"},503);
- let purpose:string,messages:{role:string;content:string}[],worldOptions:WorldChoice[]|null=null,companionOptions:CompanionChoice[]|null=null,course:ContextualCourse|null=null,chatInput:PilotInput|null=null,memoryRevision:number|null=null,memorySnapshot:unknown=null;
+ let purpose:string,messages:{role:string;content:string}[],worldOptions:WorldChoice[]|null=null,companionOptions:CompanionChoice[]|null=null,course:ContextualCourse|null=null,chatInput:PilotInput|null=null,memoryRevision:number|null=null,memorySnapshot:unknown=null,memoryInterestSnapshot:unknown=null,memoryDetailSnapshot:unknown=null;
  if(b.action==="prepare_world"){
   // Resolve the request and all choices from the owner's authenticated server data.
   const request=await admin.from("world_pack_requests").select("id,adventure_id,world_id,target_locale,curriculum_version").eq("id",b.requestId).eq("user_id",uid).maybeSingle();
@@ -124,7 +124,7 @@ Deno.serve(async req=>{
   companionOptions=choices;purpose=b.purpose;messages=companionMessages(choices,{purpose,variant:a.data.target_locale,ui:p.data?.interface_locale==="en-GB"?"en-GB":"pt-BR",goal,level,interest});
  }else if(["whatslexo","lesson_help","oral_feedback","phrase_feedback"].includes(b.action)){
   if(b.confirm!==true||!uuid(b.adventureId))return reply({error:"invalid"},400);
-  const [a,p,m]=await Promise.all([admin.from("adventures").select("target_locale,goal,self_reported_level").eq("id",b.adventureId).eq("user_id",uid).maybeSingle(),admin.from("profiles").select("interface_locale,birth_date").eq("user_id",uid).maybeSingle(),admin.from("learner_personal_memory").select("personalisation_consent,interest,interest_question_state,revision,personal_memory").eq("user_id",uid).maybeSingle()]);
+  const [a,p,m]=await Promise.all([admin.from("adventures").select("target_locale,goal,self_reported_level").eq("id",b.adventureId).eq("user_id",uid).maybeSingle(),admin.from("profiles").select("interface_locale,birth_date").eq("user_id",uid).maybeSingle(),admin.from("learner_personal_memory").select("personalisation_consent,interest,interest_question_state,revision,personal_memory,interest_detail").eq("user_id",uid).maybeSingle()]);
   if(a.error||p.error||m.error||!a.data||!p.data)return reply({error:"invalid"},400);
   const ui=p.data.interface_locale==="en-GB"?"en-GB":"pt-BR";
   let message=b.message,activity:ContextualCourse["activity"];
@@ -168,15 +168,16 @@ Deno.serve(async req=>{
   const consent=m.data?.personalisation_consent===true&&typeof p.data.birth_date==="string"&&p.data.birth_date<=today.toISOString().slice(0,10)&&b.useMemory===true;
   const interest=consent&&["games","films","travel","nature","food","sport","reading"].includes(m.data?.interest)?m.data?.interest:undefined;
   const allowMemory=consent,allowInterest=consent&&m.data?.interest===null&&m.data?.interest_question_state==="unasked";
+  if(consent){const forget=explicitForget(input.message,m.data?.personal_memory,m.data?.interest);if(forget){let changed=false;if(forget.changed){const patch={personal_memory:forget.memory,...(forget.clearInterest?{interest:null,interest_detail:null,interest_question_state:"skipped",specific_question_asked:false}:{})};const saved=await admin.from("learner_personal_memory").update(patch).eq("user_id",uid).eq("revision",m.data?.revision).eq("personalisation_consent",true).select("revision").maybeSingle();if(saved.error||!saved.data)return reply({error:"memory_conflict"},409);changed=true;}return reply({result:{feedback:changed?(ui==="en-GB"?"I will not keep that in memory.":"Não vou mais guardar essa informação."):(ui==="en-GB"?"I do not have that fact saved.":"Não encontrei esse fato na memória."),outcome:"explain",next:"",newExpression:null},usage:{inputTokens:0,outputTokens:0,reserved:0,elapsed:0},speechRequestId:null,local:true});}}
   course={variant:input.variant,ui,goal:["travel","work","everyday","study","culture","other"].includes(a.data.goal)?a.data.goal:"other",declaredLevel:["beginner","some","intermediate","advanced","unsure"].includes(a.data.self_reported_level)?a.data.self_reported_level:"unsure",approvedPhases:ids.slice(0,8),reviewedExamples:examples,interest,allowMemory,allowInterest,facts:consent?relevantMemoryFacts(m.data?.personal_memory,input.message,a.data.goal):[],activity};
-  memoryRevision=allowMemory?Number(m.data?.revision):null;memorySnapshot=m.data?.personal_memory;chatInput=input;purpose=b.action==="whatslexo"?"chat":b.action;messages=contextualLexoMessages(input,course);
+  memoryRevision=allowMemory?Number(m.data?.revision):null;memorySnapshot=m.data?.personal_memory;memoryInterestSnapshot=m.data?.interest;memoryDetailSnapshot=m.data?.interest_detail;chatInput=input;purpose=b.action==="whatslexo"?"chat":b.action;messages=contextualLexoMessages(input,course);
   // Trim optional context before refusing a long prompt; never trim learner intent silently.
   while(pilotReservation(messages)>3500&&course.facts?.length){course.facts.pop();messages=contextualLexoMessages(input,course);}
   while(pilotReservation(messages)>3500&&course.reviewedExamples.length){course.reviewedExamples.pop();messages=contextualLexoMessages(input,course);}
   if(pilotReservation(messages)>3500&&input.history){delete input.history;messages=contextualLexoMessages(input,course);}
   while(pilotReservation(messages)>3500&&course.approvedPhases.length){course.approvedPhases.pop();messages=contextualLexoMessages(input,course);}
  }else{
-  const input=parsePilotInput(b);if(!input)return reply({error:"invalid"},400);const blocked=lexoGuard(input.message);if(blocked)return reply({result:localLexoRedirect(input.ui,blocked),usage:{inputTokens:0,outputTokens:0,reserved:0,elapsed:0},speechRequestId:null,local:true});if(input.history&&(lexoGuard(input.history.learner)||lexoGuard(input.history.lexo)))delete input.history;messages=pilotMessages(input);purpose=input.purpose;
+  const input=parsePilotInput(b);if(!input)return reply({error:"invalid"},400);const blocked=lexoGuard(input.message);if(blocked)return reply({result:localLexoRedirect(input.ui,blocked),usage:{inputTokens:0,outputTokens:0,reserved:0,elapsed:0},speechRequestId:null,local:true});if(input.history&&(lexoGuard(input.history.learner)||lexoGuard(input.history.lexo)))delete input.history;messages=pilotMessages(input);purpose=input.purpose;chatInput=input;
  }
  const reserved=pilotReservation(messages);
  if(reserved>3500)return reply({error:"size"},400);
@@ -187,28 +188,29 @@ Deno.serve(async req=>{
  // The parent reservation stays in flight until both independent checks finish.
  async function moderate(text:string,stage:"input"|"output"){
   const checkId=crypto.randomUUID(),messages=moderationMessages(text,stage),reserved=pilotReservation(messages);
-  if(reserved>3500)return false;
+  if(reserved>3500)return "unavailable";
   const row=await admin.from("lexorune_ai_pilot_usage").insert({request_id:checkId,user_id:uid,purpose:"moderation_"+stage,model:safeguardModel,reserved_tokens:reserved,input_usd_per_million:0.075,output_usd_per_million:0.30});
-  if(row.error)return false;
+  if(row.error)return "unavailable";
   const started=Date.now();let allowed=false,measured=false,inp:number|null=null,out:number|null=null;
   try{const response=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:safeguardModel,messages,max_completion_tokens:256,reasoning_effort:"low",response_format:{type:"json_object"},temperature:0}),signal:AbortSignal.timeout(12000)});
    if(response.ok){const data=await response.json();inp=safeCount(data.usage?.prompt_tokens);out=safeCount(data.usage?.completion_tokens);measured=inp!==null&&out!==null;allowed=measured&&moderationAllows(data.choices?.[0]?.message?.content);}
   }catch{}
   const saved=await admin.from("lexorune_ai_pilot_usage").update({status:measured?"ok":"failed",input_tokens:inp,output_tokens:out,elapsed_ms:Math.min(120000,Date.now()-started)}).eq("request_id",checkId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
-  return !saved.error&&!!saved.data&&allowed;
+  return saved.error||!saved.data||!measured?"unavailable":allowed?"allow":"block";
  }
  const moderateChat=!!chatInput;
- if(moderateChat&&!await moderate([chatInput?.history?.learner,chatInput?.message].filter(Boolean).join("\n"),"input")){
+ const inputModeration=moderateChat?await moderate([chatInput?.history?.learner,chatInput?.message].filter(Boolean).join("\n"),"input"):"allow";
+ if(inputModeration!=="allow"){
   const stopped=await admin.from("lexorune_ai_pilot_usage").update({status:"failed",input_tokens:0,output_tokens:0,elapsed_ms:Math.min(120000,Date.now()-start)}).eq("request_id",b.requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
   if(stopped.error||!stopped.data)return reply({error:"ledger_unavailable"},503);
-  return reply({result:localLexoRedirect(course?.ui??"pt-BR","redirect"),speechRequestId:null,local:true,usage:{inputTokens:0,outputTokens:0,reserved,elapsed:Date.now()-start}});
+  return reply({result:inputModeration==="unavailable"?{feedback:(chatInput?.ui==="en-GB"?"Lexo is temporarily unavailable. Try again later.":"Lexo está temporariamente indisponível. Tente novamente mais tarde."),outcome:"uncertain",next:"",newExpression:null}:localLexoRedirect(chatInput?.ui??"pt-BR","redirect"),speechRequestId:null,local:true,usage:{inputTokens:0,outputTokens:0,reserved,elapsed:Date.now()-start}});
  }
  let inputTokens:number|null=null,outputTokens:number|null=null,status="failed",result=null;
  try{
   const response=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:pilotModel,messages,max_completion_tokens:pilotMaxCompletion,reasoning_effort:"low",response_format:{type:"json_object"},temperature:0.2}),signal:AbortSignal.timeout(25000)});
   if(response.ok){const data=await response.json();inputTokens=safeCount(data.usage?.prompt_tokens);outputTokens=safeCount(data.usage?.completion_tokens);result=worldOptions?parseWorldPackReply(data.choices?.[0]?.message?.content,worldOptions):companionOptions?parseCompanionReply(data.choices?.[0]?.message?.content,companionOptions):course&&chatInput?parseContextualLexoReply(data.choices?.[0]?.message?.content,chatInput,course):parsePilotReply(data.choices?.[0]?.message?.content);if(result&&inputTokens!==null&&outputTokens!==null)status="ok";}
  }catch{/* No retry; uncertain provider usage remains reserved. */}
- if(status==="ok"&&moderateChat&&result&&"feedback" in result&&typeof result.feedback==="string"&&!await moderate([result.feedback,result.next,"memoryFacts" in result?JSON.stringify(result.memoryFacts):""].filter(Boolean).join(" "),"output"))result={...localLexoRedirect(course?.ui??"pt-BR","redirect"),memoryInterest:null,memoryFacts:[]};
+ if(status==="ok"&&moderateChat&&result&&"feedback" in result&&typeof result.feedback==="string"){const decision=await moderate([result.feedback,result.next,"memoryFacts" in result?JSON.stringify(result.memoryFacts):""].filter(Boolean).join(" "),"output");if(decision!=="allow")result={...localLexoRedirect(chatInput?.ui??"pt-BR","redirect"),memoryInterest:null,memoryFacts:[]};}
  const elapsed=Math.min(120000,Date.now()-start);
  if(status==="ok"&&b.action==="test"&&result&&"feedback" in result&&typeof result.feedback==="string"&&lexoGuard([result.feedback,result.next].filter(Boolean).join(" ")))result=localLexoRedirect(b.ui,"redirect");
  const spoken=status==="ok"&&(b.action==="test"||b.action==="whatslexo"&&realVoiceEnabled)&&result&&"feedback" in result&&typeof result.feedback==="string"?chatSpeechText([result.feedback,result.next].filter(Boolean).join("\n")):null;
@@ -220,6 +222,7 @@ Deno.serve(async req=>{
  if(course?.allowMemory&&memoryRevision!==null&&result&&"memoryInterest" in result){
   const patch:Record<string,unknown>={};
   if(course.allowInterest&&typeof result.memoryInterest==="string"){patch.interest=result.memoryInterest;patch.interest_question_state="answered";}
+  const detail=chatInput?explicitInterestDetail(chatInput.message):null;if(detail&&result.outcome==="explain"&&memoryDetailSnapshot===null&&(patch.interest===detail.interest||memoryInterestSnapshot===detail.interest))patch.interest_detail=detail.detail;
   if("memoryFacts" in result&&Array.isArray(result.memoryFacts)&&result.memoryFacts.length){const next=mergeMemoryFacts(memorySnapshot,result.memoryFacts);if(JSON.stringify(next)!==JSON.stringify(memorySnapshot??{}))patch.personal_memory=next;}
   if(Object.keys(patch).length)await admin.from("learner_personal_memory").update(patch).eq("user_id",uid).eq("revision",memoryRevision).eq("personalisation_consent",true);
  }

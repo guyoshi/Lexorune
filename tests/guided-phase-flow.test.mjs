@@ -34,7 +34,7 @@ test("all twelve Island stages have authored oral and creation material in four 
 });
 test("only one real-life step is mounted; report and AI do not clutter completion",()=>{
  const s=read("src/IslandStudy.tsx"),room=read("src/StageFlow.tsx"),voice=read("src/PronunciationPractice.tsx");
- assert.equal((s.match(/<OralApplication\b/g)??[]).length,1);assert.match(s,/<OralApplication guided/);
+ assert.equal((s.match(/<OralApplication\b/g)??[]).length,1);assert.match(s,/<OralApplication owner=\{owner\} guided/);
  assert.match(s,/onComplete=\{hasExercises=>\{if\(hasExercises\)finishGuided\("create"\)/);
  const end=s.slice(s.indexOf("if(run.completed_at&&!feedback){"),s.indexOf("if(run.completed_at&&!feedback){")+4300);
  assert.match(end,/<StageCelebration/);assert.match(end,/<\/StageCelebration>\{!village&&passed&&run.mode==="transfer"&&firstApproval&&practiceId&&<LearningMemory/);assert.doesNotMatch(end,/run\.correct|spent<60|<OralApplication|setExchangeRun/);

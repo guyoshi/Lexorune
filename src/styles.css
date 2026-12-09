@@ -539,3 +539,9 @@ progress{height:14px;border:2px solid var(--line)}
 
 /* WhatsLexo is optional, next to the companion, not a new navigation tab. */
 .home-lexo{position:relative}.whatslexo-entry{position:absolute;right:8px;top:8px;display:grid;place-items:center;min-width:44px;min-height:44px;padding:8px;z-index:2}.whatslexo-heading{display:flex;align-items:center;gap:12px;margin:8px 0}.whatslexo-heading h2{flex:1;margin:0}.whatslexo-heading button{min-width:44px;min-height:44px}.whatslexo{max-width:760px;margin:auto;width:100%}
+
+/* Contextual aid expands below the heading, without taking space from the exercise. */
+.tip-row:has(>.native-lesson-aid>section){flex-wrap:wrap}
+.native-lesson-aid:has(>section){flex:1 0 100%;min-width:0;width:100%}
+.native-lesson-aid>section{margin:8px 0}.native-lesson-aid>section small{display:block}
+.native-lesson-aid .tip-row button{width:auto;min-width:44px}
