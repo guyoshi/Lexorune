@@ -3,7 +3,7 @@ import {useUi} from "./lib/i18n";
 // Toda saída no meio de uma aula passa por esta confirmação. Uso: const exit=useConfirmExit(onExit); onClick={exit.ask} ... {exit.dialog}
 export function useConfirmExit(onExit:()=>void){
  const [open,setOpen]=useState(false);
- return {ask:()=>setOpen(true),dialog:open?<ConfirmExit onStay={()=>setOpen(false)} onLeave={()=>{setOpen(false);onExit();}}/>:null};
+ return {open,ask:()=>setOpen(true),dismiss:()=>setOpen(false),dialog:open?<ConfirmExit onStay={()=>setOpen(false)} onLeave={()=>{setOpen(false);onExit();}}/>:null};
 }
 function ConfirmExit({onStay,onLeave}:{onStay:()=>void;onLeave:()=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;

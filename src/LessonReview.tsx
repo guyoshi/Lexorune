@@ -1,3 +1,4 @@
+import {useBackLayer} from "./lib/use-back-history";
 import {useLearnerName} from "./LearnerVoice";
 import {addressLearner,nameOnExercise} from "./lib/learner-voice";
 import {writingFeedback} from "./lib/writing-feedback";
@@ -46,6 +47,7 @@ export function LessonReview({adventure,minutes,onDone,onExit,only,quick=false,a
  }catch{if(alive)setError(true);}})();return()=>{alive=false;player.current.stop();if(!only&&persist.current.loaded){saveDraft({queue:persist.current.queue.slice(persist.current.index),remainingMs:Math.max(0,deadline.current-Date.now()),graded:gradedCount.current,quick:draftQuick.current});persist.current.loaded=false;}};},[adventure.id,variant,minutes,retry,only,quick,automatic]);
  useEffect(()=>{const save=()=>{if(!only&&persist.current.loaded)saveDraft({queue:persist.current.queue.slice(persist.current.index),remainingMs:Math.max(0,deadline.current-Date.now()),graded:gradedCount.current,quick:draftQuick.current});};window.addEventListener("pagehide",save);return()=>window.removeEventListener("pagehide",save);},[adventure.id,variant,only]);
  const current=queue?.[index],chunk=current?catalogue.get(current.item_id):undefined;
+ useBackLayer(current?1:0,()=>{if(!busy){if(exit.open)exit.dismiss();else exit.ask();}return false;},60);
  eligible.current=!!current&&!busy&&!result;
  useEffect(()=>{const active=()=>eligible.current&&!document.hidden&&document.hasFocus();const tick=()=>clock.current.sample(performance.now(),active());const touch=()=>clock.current.interact(performance.now(),active());const timer=setInterval(tick,250);window.addEventListener("pointerdown",touch);window.addEventListener("keydown",touch);window.addEventListener("focus",touch);window.addEventListener("blur",tick);document.addEventListener("visibilitychange",tick);return()=>{clearInterval(timer);window.removeEventListener("pointerdown",touch);window.removeEventListener("keydown",touch);window.removeEventListener("focus",touch);window.removeEventListener("blur",tick);document.removeEventListener("visibilitychange",tick);};},[]);
  useActiveStudy(adventure,!!current&&!busy);

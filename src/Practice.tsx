@@ -1,3 +1,4 @@
+import {useBackLayer} from "./lib/use-back-history";
 import {writingFeedback} from "./lib/writing-feedback";
 import {playFeedback,playSfxOnce} from "./lib/sfx";
 import {useEffect,useRef,useState} from "react";
@@ -71,6 +72,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
   }catch{if(mounted.current)setError(t("Não conseguimos salvar. Tente novamente ou recarregue o progresso."));}finally{if(mounted.current)setBusy(false);}
  }
  const leave=()=>{speech.current.stop();onExit();},exit=useConfirmExit(leave);
+ useBackLayer(!loading&&!loadFailed&&step?1:0,()=>{if(!busy){if(exit.open)exit.dismiss();else exit.ask();}return false;},50);
  const wasActive=useRef(false);useEffect(()=>{if(loading||loadFailed)return;if(step){wasActive.current=true;}else if(wasActive.current){wasActive.current=false;playSfxOnce("complete","legacy:"+adventure.id+":"+revision);}},[loading,loadFailed,step,revision,adventure.id]);
  if(loading)return <h2 id="heading" role="status">{t("Carregando prática…")}</h2>;
  if(loadFailed)return <><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button><button className="secondary" onClick={leave}>{t("Voltar")}</button></>;
