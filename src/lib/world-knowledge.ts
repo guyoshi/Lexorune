@@ -22,3 +22,16 @@ export function knowledgeStatus(items:readonly KnowledgeItem[],known:readonly st
 }
 // Exact observed recognition of a deliberately presented core/lexical unit admits it to independent review, never to phase gates.
 export function catalogueAdmission(known:Set<string>,attempts:readonly Pick<LessonEvent,"item_id"|"modality"|"result">[],eligible:ReadonlySet<string>){for(const row of attempts)if(eligible.has(row.item_id)&&row.modality==="recognition"&&row.result==="correct")known.add(row.item_id);}
+
+export function collectionRows(items:readonly KnowledgeItem[],known:readonly string[],filter:string,query:string,reinforce:ReadonlySet<string>=new Set()){
+ const discovered=new Set(known),q=query.trim().toLocaleLowerCase();
+ return items.flatMap<{slot:number;item:KnowledgeItem|null}>((item,index)=>{
+  if(!discovered.has(item.id))return !q&&(filter==="all"||filter==="unobserved")?[{slot:index,item:null}]:[];
+  if(filter==="unobserved"||filter==="reinforce"&&!reinforce.has(item.id))return [];
+  if(q&&![item.phrase,item.meaning,item.title].some(t=>t.toLocaleLowerCase().includes(q)))return [];
+  return [{slot:index,item}];
+ });
+}
+export function collectionSeenKey(adventure:string,variant:string,world:string){return ["lexorune","knowledge-seen-v1",adventure,variant,world].join(":");}
+export function readCollectionSeen(key:string):string[]{try{const raw=JSON.parse(localStorage.getItem(key)??"[]");return Array.isArray(raw)?raw.filter(x=>typeof x==="string").slice(0,10000):[];}catch{return [];}}
+export function saveCollectionSeen(key:string,ids:readonly string[]){try{localStorage.setItem(key,JSON.stringify([...new Set(ids)].slice(0,10000)));}catch{/* local state remains usable */}}

@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {worldKnowledge,knowledgeStatus,catalogueAdmission,coreKnowledgeIds} from "../src/lib/world-knowledge.ts";
+import {worldKnowledge,knowledgeStatus,catalogueAdmission,coreKnowledgeIds,collectionRows,collectionSeenKey} from "../src/lib/world-knowledge.ts";
 import {planLessonReview} from "../src/lib/review.ts";
 import {extraCatalogue} from "../src/lib/expression-extras.ts";
 import {readFileSync} from "node:fs";
@@ -38,3 +38,5 @@ test("catalogue practice writes independent review receipts, not gates or progre
 });
 
 test("world catalogue has explicit map return, Escape and one active overlay",()=>{const p=readFileSync(new URL("../src/WorldKnowledge.tsx",import.meta.url),"utf8"),a=readFileSync(new URL("../src/AdventureView.tsx",import.meta.url),"utf8");assert.match(p,/knowledge-back" onClick=\{close\}/);assert.match(p,/knowledge-return" onClick=\{close\}/);assert.match(p,/event.key!=="Escape"/);assert.match(p,/const close=\(\)=>\{player.current.stop\(\);onExit\(\);\}/);assert.equal((a.match(/if\(knowledgeWorld\)return <WorldKnowledge/g)??[]).length,1);assert.match(a,/onExit=\{\(\)=>\{setKnowledgeWorld\(null\);journey.retry\(\);\}\}/);});
+
+test("undiscovered collection slots cannot leak through search or practice; markers scoped per adventure and locale",()=>{const items=worldKnowledge("island","es-ES","en-GB"),known=["hello"],rows=collectionRows(items,known,"all","");assert.equal(rows.length,items.length);assert.equal(rows.filter(x=>x.item).length,1);assert.equal(rows.find(x=>x.item)?.item.id,"hello");assert.equal(collectionRows(items,known,"all","gracias").length,0);assert.ok(collectionRows(items,known,"unobserved","").every(x=>x.item===null));assert.equal(collectionRows(items,known,"known","").length,1);assert.notEqual(collectionSeenKey("a","es-ES","island"),collectionSeenKey("a","es-MX","island"));const ui=readFileSync(new URL("../src/WorldKnowledge.tsx",import.meta.url),"utf8");assert.match(ui,/item=\{selected\} items=\{revealed\}/);assert.match(ui,/knowledge-locked/);assert.match(ui,/knowledge-new-dot/);});

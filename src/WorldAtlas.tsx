@@ -5,6 +5,7 @@ import {RoundAction} from "./RoundAction";
 import {firstJourney} from "./lib/journey-map";
 import {cameraPosition,lexolandSize,worldLandmarks,worldRoutes} from "./lib/lexoland-map";
 import {RuneIcon} from "./RuneIcon";
+import {Tip} from "./Tip";
 import {useUi} from "./lib/i18n";
 
 export const glyphs:Record<string,string>={
@@ -45,7 +46,7 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info}:{selec
     })}
    </div>
   </div>
-  <div className="map-overlay"><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/></div>
+  <div className="map-help" data-no-page-swipe><Tip label={en?"Map help":"Ajuda do mapa"}>{en?"Drag to explore and pinch to zoom. Select a world to see its details.":"Arraste para explorar e use dois dedos para ampliar. Selecione um mundo para ver seus detalhes."}</Tip></div><div className="map-overlay"><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/></div>
   </div>
   {info&&<div className="map-info">{info}</div>}
  </section>;
