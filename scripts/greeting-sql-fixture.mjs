@@ -4,6 +4,7 @@
 import {readFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
 import {legacySeedRows,experimentSQL} from "./greeting-revision-sql.mjs";
+import {candidateEngineSQL} from "./greeting-candidate-engine.mjs";
 const migration=name=>readFileSync(new URL("../supabase/migrations/"+name,import.meta.url),"utf8");
 const fixture=name=>readFileSync(new URL("../supabase/staging/"+name,import.meta.url),"utf8");
 function slice(source,from,to){
@@ -39,7 +40,7 @@ export function buildGreetingFixture(){
  "create trigger start_island_run before insert on public.island_study_runs for each row execute function lexorune_private.start_island_run();",
  "create trigger grade_island_receipt before insert on public.island_study_receipts for each row execute function lexorune_private.grade_island_receipt();",
  fixture("greeting_fixture_before.sql"),
- experimentSQL().replace(/rollback;\s*$/,()=>fixture("greeting_fixture_after.sql")+"\nrollback;\n"),
+ experimentSQL().replace(/rollback;\s*$/,()=>[fixture("greeting_fixture_after.sql"),candidateEngineSQL(),fixture("greeting_candidate_regression.sql"),"rollback;\n"].join("\n")),
  "do $$ begin if to_regclass('lexorune_private.phase_revision_keys') is not null or exists(select 1 from information_schema.columns where table_schema='public' and table_name='island_study_runs' and column_name='content_revision') then raise exception 'experiment failed to roll back'; end if; end $$;"
  ].join("\n");
 }
