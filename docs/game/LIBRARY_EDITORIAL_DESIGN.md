@@ -1,9 +1,6 @@
 # Biblioteca de Lexoland — estrutura e política editorial (09/12/2026)
 
-> **Status e autoridade (09/12/2026):** Política editorial e seis gêneros aprovados em 09/12. Biblioteca global por aventura, desde Vila após village.profile e pack válido. Prévia sem acervo real; livros somente quando o criador pedir. A aprovação editorial não autoriza liberação do Mundo 2 nem autoramento por conta própria. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/f2bd178555ff1830591d7f344fa527b24b4c4b7c/docs/game/LIBRARY_EDITORIAL_DESIGN.md).
-
-
-A biblioteca é uma coleção opcional por aventura, encontrada na Vila depois da aprovação de village.profile e pack válido. A versão atual é uma prévia no Studio > Aulas, não está ativada para alunos reais. O mapa da Vila conserva a construção física e o caminho de descoberta. A sala de leitura é arte vetorial original, responsiva, com estantes vazias, janela, mesa, plantas, poltrona e Lexo. Não criar livros sem novo pedido do criador.
+Política editorial e seis gêneros aprovados em 09/12/2026. A biblioteca é uma coleção opcional por aventura, encontrada na Vila depois da aprovação de village.profile e pack válido. A versão atual é uma prévia no Studio > Aulas, não está ativada para alunos reais. O mapa da Vila conserva a construção física e o caminho de descoberta. A sala de leitura é arte vetorial original, responsiva, com estantes vazias, janela, mesa, plantas, poltrona e Lexo. Não criar livros sem novo pedido do criador.
 
 ## Organização
 - Uma sugestão de leitura adequada ao repertório, até duas alternativas imediatas quando houver conteúdo; demais opções atrás de Explorar gêneros, sem aba nova na home.
@@ -17,6 +14,3 @@ Priorizar histórias originais, fatos históricos/culturais com fontes primária
 
 ## Implementação presente
 LibraryRoom.tsx + library-room.css, catálogo vazio tipado, navegação por seis gêneros, estados vazios honestos e interface PT/EN. Integrado exclusivamente à prévia VillagePreview no Studio. Não existem livros, recomendações adaptativas reais, leitor, áudio, persistência de acervo, FSRS da biblioteca ou gate de produção. Nenhuma migração, nova dependência ou custo. Próximos passos: concluir integração real da Vila; mediante novo pedido do criador, autorar primeiro texto com auditoria de cobertura e direitos; implementar leitor, acesso real e revisão, testar com alunos.
-
-
-09/12/2026 — Princípios editoriais e seis gêneros aprovados por Gui. Manter catálogo vazio até novo pedido de autoramento. A aprovação não libera Mundo 2, ainda em prévia.

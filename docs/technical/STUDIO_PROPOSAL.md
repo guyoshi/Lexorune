@@ -1,6 +1,5 @@
-# Proposta — Lexorune Studio e backlog de validação (08/12/2026)
-
-Estado: planejamento solicitado pelo criador, NÃO aprovado para implementação. Nome provisório. Versão oficial 0.1.1 intacta. Nenhuma senha, conta, role, banco, fluxo de aluno ou configuração de produção alterada.
+# Studio — backlog de validação e critérios de evolução
+Status: direção aprovada em 08/12, primeira etapa implementada. Este documento contém critérios e possibilidades futuras, não estado do runtime. [Implementação](STUDIO_IMPLEMENTATION.md) e [Studio IA/Lexo](STUDIO_AI_AND_LEXO.md) descrevem evidências. Priorizar observabilidade, validação real, calibração e métricas; não duplicar editor da IA. Cada módulo deve ter escopo e teste antes de implementação.
 
 ## Arquitetura proposta
 - Conta existente, entrada administrativa visível apenas após autorização real do servidor; validar o UUID proprietário, nunca email literal/flag local ou rota escondida como autorização. Hoje AudioAdminEntry usa o action plan da função course-audio, que confere token e LEXORUNE_AUDIO_ADMIN_ID no servidor. Reutilizar AudioAdmin e MediaAdmin sob autorização própria do Studio, manter autorização em todas operações de escrita; não devolver service role ao cliente. Recuperação de senha pelo fluxo já existente (App.tsx, resetPasswordForEmail), sem expor senha; verificar conta/UUID antes de qualquer procedimento administrativo de recuperação.
@@ -17,7 +16,7 @@ Estado: planejamento solicitado pelo criador, NÃO aprovado para implementação
 6. Currículo: inventário e cobertura por língua/variante/mundo, distinção receptivo/produtivo, famílias/lemas/formas/chunks, mapa de pré-requisitos, etapas não autoradas, auditoria de gabaritos/erros, prévia de extras e conteúdo; 100 prioritárias autoradas não equivalem a 100/60 unidades validadas nem Pre-A1 certificado. Alterações por versionamento de conteúdo e validação.
 7. Experiência/QA: fluxos login/recuperação, onboarding, objetivo diário, revisão + aula, mapa, tema, ícones, safe area, teclado, acessibilidade, PWA instalação/atualização, perda de rede, dois dispositivos, sessão/isolamento; evidência manual com notas de bug, build, aparelho e resultado. Integrações: verificação sem divulgar dados/segredos.
 8. Conteúdo e mídia: gerenciar catálogo e prévia de arte, áudio, links/fontes/licenças, status de publicação, variantes, detectar mídia indisponível, manter fallback. Sem editar produção diretamente no MVP.
-9. Publicações: manter main, publicação web automática por commit, sem novo updater forçado ou numeração a cada patch. Número oficial só após aprovação. Futuro popup de novidades somente em releases significativas selecionadas, texto PT/EN, dismissível/uma vez por usuário e release, sem interromper atividade, prévia admin, histórico; patch normal silencioso. Não implementar nesta entrega.
+9. Publicações: manter main, publicação web automática por commit, sem novo updater forçado ou numeração a cada patch. Número oficial avança por marcos comprovados conforme VERSION_POLICY.md. Futuro popup de novidades somente em releases significativas selecionadas, texto PT/EN, dismissível/uma vez por usuário e release, sem interromper atividade, prévia admin, histórico; patch normal silencioso. Não implementar nesta entrega.
 10. Operação pós-1.0: painel agregado de saúde/erros, suporte/feedback, privacidade/segurança, monitoramento, histórico de alterações; papéis e acesso auditável, minimizar dados. Não exibir dados sensíveis de alunos.
 
 ## Fases propostas
@@ -35,6 +34,6 @@ D — editor controlado, configuração de produção com confirmação/auditori
 - Minigames: análise e aprovação individual antes de implementação. Biblioteca a partir do Mundo 2, espaços culturais/cinema/jogos progressivos conforme pré-requisitos, restante dos postais, conteúdo adulto sob regras e aprovação. Não antecipar conteúdo planejado.
 - Futuro: lembretes push, integrações IA/Drive/GitHub automáticas conforme autorização, curso EN/ES até B2 antes de expansão de idiomas, apps nativos, analytics/privacidade e laboratório final. Ver roadmap, evitar transformar escopo futuro em gate da alpha.
 
-Fontes: AudioAdmin.tsx, MediaAdmin.tsx, App.tsx, supabase/functions/course-audio/index.ts, docs/releases/VERSION_POLICY.md, COMMERCIAL_READINESS.md, docs/pedagogy/PLACEMENT_WITHOUT_GAPS.md, REVIEW_ENGINE.md, LEVEL_READINESS.md, docs/technical/PRONUNCIADA_PILOT.md, MOBILE_READINESS.md, 05_ROADMAP.md, 06_HANDOFF.md. Proposta, não implementação.
+Fontes: AudioAdmin.tsx, MediaAdmin.tsx, App.tsx, supabase/functions/course-audio/index.ts, docs/releases/VERSION_POLICY.md, COMMERCIAL_READINESS.md, docs/pedagogy/PLACEMENT_WITHOUT_GAPS.md, REVIEW_ENGINE.md, LEVEL_READINESS.md, docs/technical/PRONUNCIADA_PILOT.md, MOBILE_READINESS.md, 05_ROADMAP.md, 06_HANDOFF.md. Backlog de validação, não evidência de entrega.
 
 08/12/2026 — Proposta aprovada com refinamento: priorizar o que exige observação/teste humano e dados reais; IA produz código e anúncios, Studio é preview e diagnóstico. Primeira etapa construída, não confundir proposta original com estado atual. Ver STUDIO_IMPLEMENTATION.md.

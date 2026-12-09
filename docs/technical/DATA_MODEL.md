@@ -1,9 +1,14 @@
-# Modelo de dados
-Implementado: public.profiles (user_id PK/FK auth.users, nome, origem/residência, língua materna, idiomas conhecidos, interface_locale, IA, tema, som, onboarding_complete). public.adventures (UUID, user_id default auth.uid(), alvo en/es fixo, locale variante, instrução independente, objetivo e detalhe, nível autoavaliado, 15/30 min). Unique user_id,target_language; variantes e duração validadas; RLS por proprietário e grants de coluna impedem trocar dono/alvo/nível declarado. Sem acesso anônimo. Sem papel administrativo nesta fase. Migrações reais em supabase/migrations.
-Futuro: curriculum_versions, skills, prerequisites, worlds, lessons, activities, items; personalisation_packs; sessions/checkpoints; attempts/evidence; review_state; skill_status; import_requests/receipts; rewards ledger; calendar_preferences; analytics_events. Progresso calculado no servidor, sem áudio/transcrição armazenados por padrão.
-
-20261205181306 practice_checkpoints: PK adventure_id/phase_id, FK composto (adventure_id,user_id), RLS proprietário, grants limitados, snapshot limitado a 24 KB, revisão/versionamento. Rascunho cliente não confiável; não usado para autorização, domínio ou desbloqueio. Atualização com filtro otimista de revisão para clientes cooperativos, não garantia contra alteração intencional pelo dono. Etapas 7/8 devem criar evidência autoritativa separada.
-
-ADR-0006: profiles.interface_locale é fonte única de explicações; adventures.instruction_locale mantida por compatibilidade, não fonte de verdade. Migração remove restrição de idioma diferente. lexorune_private.flp_requests (id, adventure_id, owner, kind, revision, context, status, report, created_at), FK composto, único open por tipo, deny-all direto. RPCs flp_start/flp_import. Contexto e revisão verificados; sem privilégios de progressão.
-
-20261205182921 review_cards: FK composto aventura/proprietário, PK aventura/item/modalidade, JSON de cartão FSRS versionado, due_at, reviewed_at, resultado, contador de acertos separados por >=24h, revisão otimista. RLS e grants por proprietário. Agendamento no cliente; estado manipulável pelo próprio aluno, não usado para desbloqueios/domínio/pagamentos. Nenhuma resposta livre armazenada.
+# Modelo de dados e autoridade
+Status: mapa técnico; fonte exata é supabase/migrations, funções e testes SQL no HEAD. Não duplicar DDL neste documento nem reaplicar migração já executada. Consultar banco real antes de afirmar implantação.
+| Domínio | Contrato |
+|---|---|
+| Conta e aventuras | profiles por auth.uid(); aventuras independentes por alvo, variante e versão; locale global de interface/explicações; instruction_locale legado para compatibilidade, não preferência independente |
+| Currículo e progressão | mundos/fases/rotas por locale e versão; chaves privadas de atividades; recibos e gates no servidor; mundo desativado não aparece em rotas released; não usar enabled legado de fase como única autoridade |
+| Checkpoint | rascunho cliente limitado, revisão otimista; não concede domínio ou desbloqueio |
+| Pack e intercâmbio | solicitações escopadas, revisão/identidade verificadas, packs padrão e IA pelo mesmo validador; relatórios externos auxiliares |
+| Revisão | cartões FSRS por aventura/item/modalidade, tentativas, grafia curada, deduplicação; separar agendamento, evidência de retenção e domínio |
+| Jornada | sincronização privada e tempo ativo, deduplicação entre dispositivos; não assumir teste físico concluído |
+| Memória | pessoal global por conta, pedagógica por aventura, consentimento e revogação, sem exportação automática; [consentimento](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md) |
+| Studio e IA | autorização UUID no servidor, tabelas privadas, métricas agregadas e quotas/ledger atômicos; não guardar áudio privado ou segredos |
+| Áudio | catálogo/licença e orçamento server-side, nenhuma geração automática paga |
+Regras transversais: RLS por proprietário, FK e grants mínimos, compatibilidade de IDs/recibos e migrações aplicadas imutáveis. Reset não equivale a exclusão de conta; verificar retenção e direitos. Alterações exigem migração nova, testes de isolamento/concorrência/rollback e validação de regressão. Ver [segurança](SECURITY.md) e [testes](TESTING.md).

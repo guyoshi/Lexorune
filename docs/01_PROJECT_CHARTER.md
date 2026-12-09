@@ -46,3 +46,5 @@ Hierarquia: aprendizagem real > qualidade pedagógica > simplicidade e autonomia
 - [Governança](standards/DOCUMENTATION_STANDARD.md) rege autoridade e conflitos; decisão que altera Constituição requer aprovação consciente e emenda/ADR. Histórico integral desta edição permanece no Git: [texto anterior](https://github.com/guyoshi/Lexorune/blob/87353828ba35b5be3042069df171ff32ed5768cd/docs/01_PROJECT_CHARTER.md).
 
 Esclarecimento de decisões já aprovadas: o pack completo e validado pré-mundo é obrigatório como contrato, não como dependência de serviço externo. Preparação padrão sem IA e personalização opcional usam o mesmo validador, conforme [personalização sem IA](technical/PERSONALISATION_WITHOUT_AI.md) e ADR-0014. Nunca bloquear a aprendizagem por indisponibilidade de fornecedor.
+
+Regra de documentação ativa aprovada em 09/12/2026: eliminar instruções e estados obsoletos após consolidar decisões úteis; conservar histórico de mudanças, evidências, licenças e rastreabilidade, sem manter cópias desnecessárias na árvore ativa. [Padrão documental](standards/DOCUMENTATION_STANDARD.md). Não reescrever histórico Git por essa limpeza.

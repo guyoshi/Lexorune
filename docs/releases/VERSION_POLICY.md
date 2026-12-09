@@ -5,4 +5,4 @@ Decisão explícita do criador: a versão avança quando os marcos objetivos for
 - 0.Y.0 marco funcional; 0.Y.Z correção/refinamento quando pacote verificável de correções justificar release; não aumentar por cada commit. Após 1.0, SemVer. API, currículo, banco e SW podem ter versões independentes.
 - Versão de código, publicação web, release GitHub, lojas e lançamento comercial são fatos separados. Manter fluxo main aprovado e patches silenciosos; não acionar cobrança, publicação externa, tags/lojas ou ampliar escopo por mudança de versão. 1.0 exige gates comerciais, escopo explícito e autorizações de operação, não aprovação separada do número.
 - Anúncios significativos: src/release-announcements.json, copy PT/EN factual, opção silenciosa, uma vez por conta/versão, home, nunca aula. Não anunciar funcionalidade não publicada.
-Histórico: [política anterior](https://github.com/guyoshi/Lexorune/blob/87353828ba35b5be3042069df171ff32ed5768cd/docs/releases/VERSION_POLICY.md); [prontidão comercial](COMMERCIAL_READINESS.md) é auditoria histórica, não regra de versão.
+[Prontidão comercial](COMMERCIAL_READINESS.md) define critérios de operação e publicação, não a numeração.

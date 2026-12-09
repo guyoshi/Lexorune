@@ -1,22 +1,12 @@
-# Prontidão comercial — 07/12/2026
-
-> **Nota de governança vigente (09/12/2026):** este arquivo contém registros acumulados e etapas históricas, ainda não integralmente consolidados. Para regras e tarefas atuais, use [roteador](../00_START_HERE.md), [marcos](../management/MILESTONES.md) e [política de versões](VERSION_POLICY.md). A versão avança por gates comprovados; instruções antigas de aprovação do número e estados antigos não prevalecem. Consulte somente a seção relevante; preserve as evidências históricas. Não acrescentar cópias de novas decisões nestes logs; atualizar fonte normativa, gate e registro de ideias.
-
-Avaliação estática baseada no estado do repo, MOBILE_READINESS, LEVEL_READINESS, ISLAND_COMPLETION, FIRST_USE_AUDIT, EXPRESSION_EXTRAS e CI da base ec530289. Não auditoria externa, não previsão de prazo.
-
-| Área | Estado / gate |
+# Prontidão comercial — critérios vigentes
+Status: checklist, não auditoria concluída. A versão oficial é a de package.json e avança conforme [política](VERSION_POLICY.md) e [marcos](../management/MILESTONES.md). Estado real em [CURRENT_STATE](../04_CURRENT_STATE.md). Não repetir status de versões antigas.
+| Área | Evidência exigida antes de oferecer comercialmente |
 |---|---|
-| Web/PWA | Implementada; teste físico, instalação, atualização, acessibilidade e temas pendentes |
-| Conta/progresso | Backend/regressões existentes; verificar segurança, recuperação, expiração, exclusão de conta (reset não equivale a exclusão de login), privacidade/RGPD |
-| Primeiro mundo | 12 fases + 2 extras piloto; validar usuários novos, retenção, qualidade e cobertura lexical |
-| Currículo | 1/15 mundos; 12/134 EN, 12/136 ES (~9% por contagem, não esforço); 2/36 extras. Restante precisa autoramento e validação para oferta B2 |
-| Áudio | TTS fallback, biblioteca Fish vazia na última consulta; validar voz regional, mic, áudio e permissões |
-| Sincronização | Verificar multiaparelho, offline/online, jornada diária; extras locais |
-| IA | Padrão sem IA funcional; integrações externas pendentes, opcionais; não vender como prontas |
-| Nativo | PWA existente; Capacitor é proposta, sem APK/AAB/IPA; testar Android real, iOS conforme escopo, links, voltar, teclado, permissões |
-| Operação | Definir suporte, termos, privacidade, licenças de arte/áudio, marca, custo e distribuição; validar exigências atuais das lojas antes de submeter |
-
-Recomendação: manter 0.1.1 agora; 0.2.0 para alpha da Ilha validada, com caminho opcional testado. Beta limitada quando jornada inicial e curso anunciado estiverem completos, testados por pessoas e sem bloqueios críticos. 0.9.0 candidata após qualidade, segurança e distribuição verificadas. 1.0.0 apenas escopo comercial explícito, estável e aprovado. Pode lançar edição inicial de escopo limitado antes do B2, se transparente e aprovado; não prometer B2 incompleto. Não usar porcentagem subjetiva como medida de conclusão.
-
-
-08/12/2026 — Auditoria alpha da Ilha a pedido do criador. Revisão estática do banco e percurso nas quatro variantes, 303 atividades-base por variante (205 práticas, 49 transferências, 49 retenções), 43 combinações por variante (172), duas descobertas (24 IDs de expressão nas quatro variantes). Corrigidos: exemplos de substituição no runtime limitados aos chunks apresentados ou fases aprovadas; padrão have you got UK e boleto MX; balões em inglês-alvo/interface EN usam pistas semânticas em vez de resposta literal; alternativas de revisão deduplicadas por forma/família semântica, pula sem avaliar se insuficientes; leitura Livro remove estados físicos não exigidos pelo grafo e mantém perguntas/respostas, variante MX; atividade opcional usa alternativas contextualizadas, nova tentativa com explicação, ordem embaralhada, fala facultativa com montagem apenas ao abrir; blocos disponíveis na fase retomada, IA explicitamente opcional, ordem do modelo distinguida de julgamento gramatical. Nenhum ID, gate, recibo, número de versão oficial ou esquema de dados modificado. Regressão real Supabase `adaptive_all_routes_regression.sql` executada em transação rollback: quatro rotas completas, 172 combinações, retornou verificação de sucesso. CI da primeira correção 54d841e (48037342646) testes/build/audit com sucesso; testes abrangentes novos a conferir. A leitura de `supabase.com/changelog.md` não estava acessível, sem migração nesta entrega. Fontes: Nation (2007), https://doi.org/10.2167/illt039.0; CEFR Companion Volume https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search; recuperação espaçada https://doi.org/10.1177/13621688211053525. Não confundir teste de código/SQL com uso humano. Ainda pendente: E2E autenticado real em desktop/mobile, microfone e voz regional, fluxo 24h real/multiaparelho, inventário de 100 unidades receptivas/60 produtivas de LEVEL_READINESS, publicação. 0.2.0 proposta como alpha após validação, não promoção automática nem Pre-A1 certificado. 0.1.1 permanece até aprovação explícita.
+| Curso | Escopo anunciado integralmente autorado, revisado e validado por língua/variante; transferência e retenção humana; não prometer B2 incompleto ou certificação |
+| Experiência | E2E autenticado, mobile/desktop, acessibilidade, instalação PWA, atualização, tema, mic e áudio, recuperação após falha |
+| Dados | RLS, privacidade/RGPD, idade, segurança, exportação/exclusão, isolamento, sincronização real e backup |
+| IA | Alternativa padrão sem IA, consentimento, limites, custo e qualidade; não vender piloto/admin-only como produto |
+| Áudio e mídia | Direitos/licenças, vozes regionais, atribuição, fallback, custo e acessibilidade |
+| Distribuição | Web estável; apps nativos somente se aprovados e testados; requisitos de lojas revalidados |
+| Operação | Marca/domínio, termos, suporte, monitoramento, custos e distribuição; autorizações específicas de operação e publicação |
+G09/G10 são critérios cumulativos, não calendário. Não ativar pagamentos ou lançar comercialmente só porque código/CI está pronto.
