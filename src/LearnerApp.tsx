@@ -156,7 +156,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied,init
  useLearnerOpening(studioAccess==="ordinary"&&!loading&&!error&&!!profile&&view!=="studio"&&view!=="audioadmin"&&(!profile.onboarding_complete||view==="new"||adventures.length===0));
  const [onboardingFade,setOnboardingFade]=useState(false);
  const firstJourneyMusic=!!profile&&!loading&&!error&&(studioAccess==="ordinary"||studioAccess==="allowed"||studioAccess==="unavailable"&&allowLearnerFallback)&&view!=="studio"&&view!=="audioadmin"&&!introSeen(userId)&&(adventures.length===0||adventures.length===1&&view==="memory-consent");
- useEffect(()=>{if(firstJourneyMusic){if(!onboardingFade)setAudioScene("onboarding");return;}if(view!=="map")setAudioScene(view==="intro"?"world":view==="study"||view==="practice"||view==="quick"||view==="daily-review"||view==="daily-extra"?"archipelago":"silent");},[view,firstJourneyMusic,onboardingFade]);
+ useEffect(()=>{if(firstJourneyMusic){if(!onboardingFade)setAudioScene("onboarding");return;}if(view!=="map")setAudioScene(view==="intro"?"world":"silent");},[view,firstJourneyMusic,onboardingFade]);
  useEffect(()=>{
   if(!onboardingFade)return;
   if(view!=="memory-consent"){setOnboardingFade(false);return;}
