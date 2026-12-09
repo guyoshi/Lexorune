@@ -444,7 +444,7 @@ export function recentPracticeIds(items:readonly PractisedPhrase[],now:Date){
  const dayNumber=(d:Date)=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000,today=dayNumber(now);
  return new Set(items.filter(x=>{if(!x.practisedAt)return false;const at=new Date(x.practisedAt);if(!Number.isFinite(at.getTime())||at>now)return false;const age=today-dayNumber(at);return age===2||age===3;}).map(x=>x.id));
 }
-export function selectLine(ctx:LexoContext,now:Date,scope:string,state:LineState|null,imported:readonly LexoLine[]=[]){
+export function selectLine(ctx:LexoContext,now:Date,scope:string,state:LineState|null,imported:readonly LexoLine[]=[],pick?:(candidates:readonly LexoLine[],fallback:LexoLine)=>string|undefined){
  const special=occasion(ctx,now),slot=day(now)+":"+(special??ctx.completed),pool=linePool(ctx,now,imported);
  const visits=recentLineVisits(now,state?.visits??[]);const visit=(line:LexoLine)=>recentLineVisits(now,[...visits,{day:day(now),id:line.id,text:textKey(line),category:line.category}]);
  const existing=state?.slot===slot?pool.find(x=>x.id===state.id):undefined;const seenIds=new Set([...(state?.recent??[]),...visits.map(v=>v.id)]),seenTexts=new Set([...(state?.recentText??[]),...visits.map(v=>v.text)]);const hasFreshContext=pool.some(x=>x.category!=="general"&&!seenIds.has(x.id)&&!seenTexts.has(textKey(x)));if(existing&&(special||now.getDay()===0||existing.category!=="general"||!hasFreshContext))return {line:existing,state:{...state!,lastPhrase:phraseKey(existing),recentText:[...new Set([...(state?.recentText??[]),textKey(existing)])].slice(-30),visits:visit(existing)}};
@@ -473,7 +473,9 @@ export function selectLine(ctx:LexoContext,now:Date,scope:string,state:LineState
   return [recentAi,...(now.getDay()===2||now.getDay()===4?[recentImmersion,recentSpecific]:[recentSpecific,recentImmersion]),recent,ai,...(now.getDay()===2||now.getDay()===4?[immersive,specific]:[specific,immersive]),review,learning,discover,interest,general];
  };
  const candidates=buckets(available).find(x=>x.length)??pool;
- const line=candidates[hash(slot+scope+preferred)%candidates.length];
+ const fallback=candidates[hash(slot+scope+preferred)%candidates.length];
+ const selected=!special&&pick?pick(candidates,fallback):undefined;
+ const line=candidates.find(x=>x.id===selected)??fallback;
  return {line,state:{slot,id:line.id,lastPhrase:phraseKey(line),recent:[...history.filter(x=>x!==line.id),line.id].slice(-30),recentText:[...textHistory.filter(x=>x!==textKey(line)),textKey(line)].slice(-30),visits:visit(line)}};
 }
 const storeKey=(scope:string,locale:string)=>"lexorune:lexo-lines:v1:"+scope+":"+locale;

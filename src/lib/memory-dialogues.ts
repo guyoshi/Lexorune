@@ -44,3 +44,12 @@ export const transportDialogues:Readonly<Record<string,Pair>>={
  boat:["Você prefere viajar de barco. Uma conversa no cais parece perfeita para outra aventura.","You prefer travelling by boat. A conversation at the harbour sounds perfect for another adventure."],
  walk:["Você prefere viajar a pé. Podemos imaginar uma caminhada e praticar como pedir direções.","You prefer travelling on foot. We could imagine a walk and practise asking for directions."]
 };
+
+export const memoryQuestionStyles=["direct","curious","gentle"] as const;
+export type MemoryQuestionStyle=typeof memoryQuestionStyles[number];
+export function styledMemoryQuestion(key:string,ui:string,target:string,style:MemoryQuestionStyle="direct"){
+ const q=memoryQuestion(key,ui,target);if(style==="direct")return q;
+ const prefix=style==="curious"?["Uma curiosidade: ","I'm curious: ","Tengo curiosidad: "]:["Se quiser contar: ","If you'd like to share: ","Si te apetece contarlo: "];
+ const support=prefix[ui==="en-GB"?1:0]+q.support,targetText=prefix[target.startsWith("es")?2:1]+q.target;
+ return {support,target:targetText,distinct:support.toLocaleLowerCase()!==targetText.toLocaleLowerCase()};
+}

@@ -1,4 +1,6 @@
-import {memoryOption,memoryQuestion,memoryPresentation} from "./lib/memory-dialogues";
+import {memoryOption,styledMemoryQuestion,memoryQuestionStyles,memoryPresentation} from "./lib/memory-dialogues";
+import type {MemoryQuestionStyle} from "./lib/memory-dialogues";
+import {chooseCompanion} from "./lib/native-companion";
 import {Tip} from "./Tip";
 import "./memory-dialogues.css";
 import {saveAccountMemory} from "./lib/account-memory";
@@ -17,15 +19,22 @@ import {LexoPhraseExchange} from "./LexoPhraseExchange";
 const interestLabels:Record<string,[string,string]>={games:["Jogos","Games"],films:["Filmes","Films"],travel:["Viagens","Travel"],nature:["Natureza","Nature"],food:["Gastronomia","Food"],sport:["Esporte","Sport"],reading:["Leitura","Reading"],fantasy:["Fantasia","Fantasy"],adventure:["Aventura","Adventure"],strategy:["Estratégia","Strategy"],cities:["Cidades","Cities"],parks:["Parques","Parks"],local_food:["Comida local","Local food"],team_sport:["Esportes coletivos","Team sports"],stories:["Histórias","Stories"]};
 
 
-export function LearningMemory({adventure,runId,onExit,eligible=true}:{adventure:Adventure;runId?:string;onExit?:()=>void;eligible?:boolean}){
+export function LearningMemory({adventure,runId,onExit,eligible=true,owner=false}:{owner?:boolean;adventure:Adventure;runId?:string;onExit?:()=>void;eligible?:boolean}){
  const {locale}=useUi(),en=locale==="en-GB",l=(pt:string,enText:string)=>en?enText:pt;
- const {prefs,setPrefs,ready,error,memoryError,revision,setRevision}=useExchangePreferences(adventure),[count,setCount]=useState<number|null>(null),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),[dismissed,setDismissed]=useState(false),[question,setQuestion]=useState<"interest"|"detail"|"specific"|null>(null),[specific,setSpecific]=useState("");
+ const {prefs,setPrefs,ready,error,memoryError,revision,setRevision}=useExchangePreferences(adventure),[count,setCount]=useState<number|null>(null),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),[dismissed,setDismissed]=useState(false),[question,setQuestion]=useState<"interest"|"detail"|"specific"|null>(null),[specific,setSpecific]=useState(""),[style,setStyle]=useState<MemoryQuestionStyle>("direct");
  useEffect(()=>{let alive=true;setCount(null);setDismissed(false);setQuestion(null);if(!runId||!supabase)return;void(async()=>{const r=await supabase!.from("island_study_runs").select("adventure_id,phase_id").eq("user_id",adventure.user_id).eq("route_version","0.1.0").eq("mode","practice").not("completed_at","is",null);if(alive&&!r.error)setCount(new Set((r.data??[]).map(x=>x.adventure_id+":"+x.phase_id)).size);})();return()=>{alive=false;};},[adventure.id,adventure.target_locale,runId]);
- useEffect(()=>{if(runId&&ready&&count!==null)setQuestion(nextMemoryQuestion(prefs,count,runId));},[runId,ready,count]);
+ useEffect(()=>{let alive=true;if(!runId||!ready||count===null||error||memoryError)return;
+ const q=nextMemoryQuestion(prefs,count,runId);if(!q){setQuestion(null);return;}
+ const key=q==="specific"?prefs.interest??"travel":q==="interest"?"interest":prefs.interest==="travel"?"travelDetail":"detail";
+ if(!owner){setStyle("direct");setQuestion(q);return;}
+ const choices=memoryQuestionStyles.map(id=>({id,category:"question",text:styledMemoryQuestion(key,locale,adventure.target_locale,id).support}));
+ void chooseCompanion(adventure.id,"memory_question",runId+":"+key+":"+locale,choices).then(id=>{if(alive){setStyle(memoryQuestionStyles.includes(id as MemoryQuestionStyle)?id as MemoryQuestionStyle:"direct");setQuestion(q);}});
+ return()=>{alive=false;};
+ },[runId,ready,count,owner,locale,error,memoryError,adventure.id,adventure.target_locale,prefs.personalisation_consent,prefs.memory_questions_enabled]);
  const label=(k:string)=>interestLabels[k]?.[en?1:0]??k;
  const mode=memoryPresentation(); // No verified advanced comprehension signal is available in the current route.
  const targetLocale=adventure.target_locale;
- const questionText=(key:string)=>{const q=memoryQuestion(key,locale,targetLocale);return mode==="target"?<><span lang={targetLocale}>{q.target}</span>{q.distinct&&<Tip>{q.support}</Tip>}</>:<><span>{q.support}</span>{q.distinct&&<small className="memory-target" lang={targetLocale}>{q.target}</small>}</>;};
+ const questionText=(key:string)=>{const q=styledMemoryQuestion(key,locale,targetLocale,style);return mode==="target"?<><span lang={targetLocale}>{q.target}</span>{q.distinct&&<Tip>{q.support}</Tip>}</>:<><span>{q.support}</span>{q.distinct&&<small className="memory-target" lang={targetLocale}>{q.target}</small>}</>;};
  const optionText=(key:string)=>{const o=memoryOption(key,locale,targetLocale);return mode==="target"?<span lang={targetLocale}>{o.target}</span>:<><span>{o.support}</span>{o.distinct&&<small className="memory-target" lang={targetLocale}>{o.target}</small>}</>;};
  async function save(p:Preferences,finish=false){if(!supabase||busy||!ready||memoryError)return;setBusy(true);setNotice("");try{const nextRevision=await saveAccountMemory(adventure.user_id,p,revision);setRevision(nextRevision);setPrefs({...p,share_interest:false});if(finish)setDismissed(true);else setNotice(l("Memória atualizada.","Memory updated."));}catch{setNotice(l("Não foi possível salvar. Reabra a memória e tente novamente.","Could not save. Reopen memory and try again."));}finally{setBusy(false);}}
  if(runId){if(!ready||error||memoryError||dismissed||!question||!prefs.personalisation_consent)return null;
