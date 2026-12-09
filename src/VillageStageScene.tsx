@@ -31,4 +31,3 @@ export function VillageStageScene({phaseId,compact=false}:{phaseId:string;compac
  {s.motif==="hall"&&<g transform="translate(164 100)"><path d="M-38 50v-63h76v63Z" fill="#e7c399"/><path d="M-48-13 0-48 48-13Z" fill={s.accent}/><path d="M-12 50V9h24v41" fill="#8e6654"/></g>}
  </svg></div>;
 }
-

@@ -42,4 +42,3 @@ export function VillageLandscape(){return <svg viewBox="0 0 1600 760" className=
  {/* Dormant side roads reserve space without exposing an unapproved stage. */}
  <path d="M402 530q-24 95-95 145M865 484q40 123 126 171M1305 444q92 131 166 171" fill="none" stroke="#dfc89f" strokeWidth="12" strokeLinecap="round" strokeDasharray="5 8" opacity=".7"/>
  </svg>}
-
