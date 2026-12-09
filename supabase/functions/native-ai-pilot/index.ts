@@ -22,7 +22,7 @@ Deno.serve(async req=>{
  if(Number(req.headers.get("content-length")??0)>4096)return reply({error:"size"},413);
  const body=await req.text();if(body.length>4096)return reply({error:"size"},413);
  const b=JSON.parse(body);
- const key=Deno.env.get("GROQ_API_KEY")?.trim();
+ const key=Deno.env.get("LEXORUNE_GROQ_API_KEY")?.trim();
  // A human must verify a dedicated free-only organisation first. No billing upgrade or automatic enable.
  const enabled=Deno.env.get("LEXORUNE_AI_PILOT_ENABLED")==="true"&&Deno.env.get("LEXORUNE_AI_FREE_ACCOUNT_CONFIRMED")==="true"&&!!key;
  if(b.action==="status"){
@@ -30,7 +30,7 @@ Deno.serve(async req=>{
   const r=await admin.from("lexorune_ai_pilot_usage").select("purpose,created_at,reserved_tokens,input_tokens,output_tokens,status,elapsed_ms").gte("created_at",month).order("created_at",{ascending:false}).limit(1000);
   if(r.error)return reply({error:"ledger_unavailable"},503);
   const rows=r.data??[],today=now.toISOString().slice(0,10),daily=rows.filter(x=>x.created_at.slice(0,10)===today);
-  return reply({enabled,keyConfigured:!!key,model:pilotModel,limits:{userDay:12,globalDay:30,tokensDay:20000,tokensMinute:6500,completion:pilotMaxCompletion},dailyCalls:daily.length,dayReserved:daily.reduce((n,x)=>n+Math.max(x.reserved_tokens,(x.input_tokens??0)+(x.output_tokens??0)),0),monthCalls:rows.length,monthInput:rows.reduce((n,x)=>n+(x.input_tokens??0),0),monthOutput:rows.reduce((n,x)=>n+(x.output_tokens??0),0),unknownUsage:rows.filter(x=>x.input_tokens===null||x.output_tokens===null).length,recent:rows.slice(0,10)});
+  return reply({enabled,keyConfigured:!!key,model:pilotModel,limits:{userDay:12,globalDay:30,tokensDay:20000,tokensMinute:6500,tokensMonth:200000,completion:pilotMaxCompletion},dailyCalls:daily.length,dayReserved:daily.reduce((n,x)=>n+Math.max(x.reserved_tokens,(x.input_tokens??0)+(x.output_tokens??0)),0),monthCalls:rows.length,monthReserved:rows.reduce((n,x)=>n+Math.max(x.reserved_tokens,(x.input_tokens??0)+(x.output_tokens??0)),0),monthInput:rows.reduce((n,x)=>n+(x.input_tokens??0),0),monthOutput:rows.reduce((n,x)=>n+(x.output_tokens??0),0),unknownUsage:rows.filter(x=>x.input_tokens===null||x.output_tokens===null).length,recent:rows.slice(0,10)});
  }
  if(b.action!=="test"||!uuid(b.requestId))return reply({error:"invalid"},400);
  const input=parsePilotInput(b);if(!input)return reply({error:"invalid"},400);
