@@ -1,5 +1,8 @@
 # Auditoria do mundo 1 — 08/12/2026
 
+> **Status e autoridade (09/12/2026):** Auditoria histórica de 08/12; descreve objetivos e verificações daquela base. Não substituir a pendência de auditoria das 203 unidades base do [contrato atual](LESSON_AUTHORING_CONTRACT.md), nem comprovar proficiência ou publicação. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/2dcf301f079c81b26e675582af92bad8ef31292f/docs/pedagogy/ISLAND_ALPHA_AUDIT.md).
+
+
 | Fase | Objetivo | Revisão |
 |---|---|---|
 | Cumprimentos | cumprimentar e despedir | reconhecer sentido, falar, recordar em situação distinta |

@@ -1,4 +1,7 @@
 # Pesquisa inicial e validação
+
+> **Status e autoridade (09/12/2026):** Referências e pesquisa histórica. Revalidar atualidade, população, método, licenças e limites quando usar em nova tarefa; seguir [benchmark](../standards/BENCHMARK_STANDARD.md). Não transformar hipóteses ou resultados de terceiros em evidência do Lexorune. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/2dcf301f079c81b26e675582af92bad8ef31292f/docs/pedagogy/RESEARCH.md).
+
 - Paul Nation, Learning Vocabulary in Another Language: https://www.cambridge.org/core/books/learning-vocabulary-in-another-language/25C481C771758930E8EBBE811231FEB7/listing — quatro eixos, equilíbrio, leitura extensiva.
 - Conselho da Europa CEFR: https://www.coe.int/en/web/common-european-framework-reference-languages — descritores de competência, não calendário universal.
 - Duolingo leitura/escuta: https://doi.org/10.1111/flan.12600 — estudo de níveis iniciais, não prova C2 nem fala/escrita.

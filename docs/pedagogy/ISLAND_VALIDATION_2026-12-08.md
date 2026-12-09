@@ -1,5 +1,8 @@
 # Validação da Ilha — 08/12/2026
 
+> **Status e autoridade (09/12/2026):** Evidência datada de SQL, atividades e inventário suplementar de 08/12; o número da versão citado é histórico. O [contrato atual](LESSON_AUTHORING_CONTRACT.md) exige verificar e integrar as 203 unidades base (não necessariamente formas distintas). Não usar estes testes como prova de aprendizagem humana. [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/2dcf301f079c81b26e675582af92bad8ef31292f/docs/pedagogy/ISLAND_VALIDATION_2026-12-08.md).
+
+
 Escopo: execução solicitada pelo criador; main, versão oficial 0.1.1 mantida. A expansão é complementar, não altera os gates das 12 fases, nem comprova Pre-A1.
 
 | Item | Resultado comprovado |

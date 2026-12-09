@@ -1,5 +1,8 @@
 # Arquipélago: fechamento funcional do núcleo inicial — 07/12/2026
 
+> **Status e autoridade (09/12/2026):** Relatório histórico de fechamento funcional do núcleo inicial em 07/12; não significa fechamento pedagógico, oralidade validada ou mundo completo. Estado posterior em [validação](ISLAND_VALIDATION_2026-12-08.md) e [contrato](LESSON_AUTHORING_CONTRACT.md). [Versão anterior integral](https://github.com/guyoshi/Lexorune/blob/2dcf301f079c81b26e675582af92bad8ef31292f/docs/pedagogy/ISLAND_COMPLETION.md).
+
+
 O criador pediu disponibilizar o primeiro mundo inteiro em EN/ES e corrigir as fontes de fala do Lexo. Todo trabalho em main, sem PR. A versão atual já tinha 12 fases, 39 chunks nas dez fases regulares, 195 atividades ordinárias de prática, 10 especiais de prática, 49 de transferência e 49 de retenção por variante (303 atividades-base por variante). IDs, conteúdo-base, evidência anterior, grafo e critérios de desbloqueio preservados. Acrescentadas 28 combinações autorais por variante (112 novas, 43 por variante / 172 ao todo). Todos os 12 destinos agora oferecem prática suplementar após a prática principal.
 
 ## Conteúdo suplementar por fase

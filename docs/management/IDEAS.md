@@ -32,3 +32,15 @@ Implementada nestas entradas significa contrato/registro gravado, não aplicaç�
 | I-021 | 05/12/2026 | Avaliar OAuth e Web Push | ideia | marco a confirmar / [roadmap histórico](https://github.com/guyoshi/Lexorune/blob/d48e76dd50d2dc99c7f1d374a215f50303db2c23/docs/05_ROADMAP.md) |
 | I-022 | 09/12/2026 | Localizar perguntas pessoais e utilizar preferências registradas no diálogo do Lexo | implementada | [d48e76d](https://github.com/guyoshi/Lexorune/commit/d48e76dd50d2dc99c7f1d374a215f50303db2c23), validação real pendente |
 Não esgota ideias históricas; conferir status e fonte antes de implementar.
+
+## Ideias recuperadas de pedagogia/game (catálogos de propostas, não novas autorizações)
+| ID | Data | Ideia / origem | Status | Marco / dependências |
+|---|---|---|---|---|
+| I-023 | anterior a 09/12/2026 | Catálogo de 15 minigames (Memória Encantada, Ponte das Palavras, Caverna dos Ecos, Corrida dos Exploradores, Mercado Maluco, Oficina de Frases, Labirinto dos Sinônimos, Dragão dos Sons, Pergaminho Perdido, Portal dos Diálogos, Jardim dos Caracteres, Melodia Misteriosa, Torre dos Números, Detetive Linguístico, Alquimia das Palavras) | ideia | [catálogo](../game/MINIGAMES_CATALOG.md); aprovação individual antes de implementação |
+| I-024 | anterior a 09/12/2026 | Eventos: mercador de expressões, porta misteriosa, músico viajante, corrida, mercado noturno, garrafa com mensagem, ponte interrompida, pista futura, caverna de ecos, festival cultural | ideia | [eventos](../game/EVENTS_CATALOG.md); verificar objetivo e aprovação de mecânica |
+| I-025 | 05/12/2026 | Episódios narrativos com poção, transformação, resgate e objetos confundidos | ideia | [companheiro](../game/COMPANION_PROPOSAL.md); não interromper ensino |
+| I-026 | anterior a 09/12/2026 | Loja cosmética opcional e recompensas sem grind | ideia | [economia](../game/REWARDS_ECONOMY.md); sem custo/mecânica nova não autorizada |
+| I-027 | anterior a 09/12/2026 | Widget com próximo destino e revisão, ícones comemorativos, lembretes opt-in e experimentos de bem-estar/retensão | ideia | [pesquisa de concorrente](../pedagogy/DUOLINGO_TEARDOWN_REVIEW.md); não confundir com I-020/I-021 já registrados |
+| I-028 | 09/12/2026 | Pergunta natural sobre meio de transporte no Deserto e falas contextualizadas | aprovada (prévia de catálogo) | [Deserto](../game/DESERT_MAP_ART.md); após desert.transport autorizado, persistência/eligibilidade e consentimento |
+| I-029 | anterior a 09/12/2026 | NPCs de apoio: bibliotecário, exploradora, mensageiro, guardião, comerciante, criatura misteriosa e músico | ideia | [NPCs](../game/NPC_CATALOG.md); não confundir funções conceituais com NPCs existentes |
+Entradas agrupam catálogos históricos; se uma mecânica for discutida individualmente, atribuir ID próprio e vincular ao grupo. Não presumir que todas são ideias do criador nem que foram aprovadas.
