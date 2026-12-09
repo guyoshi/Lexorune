@@ -1,4 +1,7 @@
 # Changelog
+## 09/12/2026 — arte da Vila em arquivo independente
+A paisagem da Vila das Conexões agora é `public/worlds/vila-das-conexoes.svg` (1600×760) carregada como imagem por `VillageLandscape`, em Studio e mapa do aluno. Mercado, casas, jardim e detalhes da biblioteca receberam acabamentos visuais autorais. A geometria do rio, da estrada, das casas principais e da biblioteca (1453,102) conserva as posições; SVG de rota, botões de fases e segredo da biblioteca continuam em camadas separadas e usam as coordenadas existentes. Biblioteca permanece opcional e condicionada; Vila real ainda desativada. Teste estrutural incluído; CI e inspeção visual em navegador a conferir. Versão 0.2.0 mantida. Próxima unidade: conferir composição nas larguras desktop e mobile e seguir a auditoria curricular antes da ativação da Vila.
+
 ## 09/12/2026 — cabeçalho desktop unificado
 09/12/2026 — Gui aprovou o topo desktop do Map como padrão das quatro telas principais (Adventure, Map, Backpack, Settings). Regra compartilhada no breakpoint desktop existente >=1000 px para shell com rune-nav: logo/versão/menu, fundo transparente sobre degradê, divisor fino com cor do tema, mesmas margens e padding do Map; cabeçalho rola naturalmente como no Map. Removida exceção exclusiva do mapa; conteúdo da seção, cabeçalho interno do mapa, mobile, aula e Studio preservados. Sem mudança de versão. Teste estrutural atualizado; CI/publicação e conferência visual pendentes.
 
