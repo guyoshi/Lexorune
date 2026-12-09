@@ -129,7 +129,7 @@ jobs:
               assert.ok(await p.getByText('Com IA:',{exact:false}).count()>=7);
               await p.getByLabel('Resultado da IA').fill('[{"template_id":"invalid"}]');
               await p.getByRole('button',{name:'Validar e visualizar'}).click();
-              await p.getByRole('alert').waitFor();
+              await p.getByRole('alert').filter({hasText:'Resposta inválida para esta'}).waitFor();
               await p.getByRole('button',{name:'Personalizar aulas',exact:true}).click();
               await p.getByRole('button',{name:'Carregar exemplo local (não é resposta de IA)'}).click();
               const raw=p.getByLabel('Resultado da IA'),valid=JSON.parse(await raw.inputValue());valid.slots['island.greet'].context='culture';
@@ -140,6 +140,7 @@ jobs:
               await fit();
               console.log(name,'AI lab accepted valid manual replies, rejected invalid IDs and preserved lesson answer');
               const receipts=[];
+              const observed=['hello','morning','bye'].map((item_id,i)=>({id:'synthetic-observed-'+i,item_id,modality:'recognition',result:'correct',created_at:'2026-12-01T10:00:00Z'}));
               await c.route('https://studio-fixture.supabase.co/rest/v1/**',async route=>{
                 const u=new URL(route.request().url()),headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
                 if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
@@ -147,13 +148,18 @@ jobs:
                   if(route.request().method()==='POST'){
                     const body=route.request().postDataJSON();assert.equal(body.item_id,'hello');const v={...body,created_at:new Date().toISOString()};receipts.push(v);return route.fulfill({status:201,headers,json:v});
                   }
-                  return route.fulfill({status:200,headers,json:receipts});
+                  return route.fulfill({status:200,headers,json:[...observed,...receipts]});
                 }
                 return route.fulfill({status:200,headers,json:[]});
               });
               await p.goto(origin+'/tests/studio-preview.html?knowledge=1');
-              await p.getByRole('heading',{name:'Conhecimentos'}).waitFor();
+              await p.getByRole('heading',{name:'Meu conhecimento'}).waitFor();
+              await p.locator('.knowledge-locked').first().waitFor();
+              await p.getByRole('searchbox',{name:'Buscar conhecimento'}).fill('Gracias');
+              await p.getByText('Nenhuma expressão encontrada.').waitFor();
+              assert.equal(await p.locator('.knowledge-phrase').count(),0);
               await p.getByRole('searchbox',{name:'Buscar conhecimento'}).fill('¡Hola!');
+              await p.locator('.knowledge-phrase .knowledge-new-dot').waitFor();
               await p.locator('.knowledge-phrase').filter({hasText:'¡Hola!'}).first().click();
               assert.equal(receipts.length,0);
               await p.getByRole('button',{name:'Aprender esta expressão'}).click();
@@ -167,6 +173,8 @@ jobs:
               assert.equal(receipts[1].result,'incorrect');
               await p.getByRole('button',{name:'Concluir',exact:true}).click();
               await p.locator('.knowledge-phrase').filter({hasText:'¡Hola!'}).filter({hasText:'Reforçar'}).waitFor();
+              assert.equal(await p.locator('.knowledge-phrase .knowledge-new-dot').count(),0);
+              await p.getByRole('button',{name:'Voltar ao mapa',exact:true}).first().waitFor();
               await fit();
               assert.deepEqual(errors,[]);
               console.log(name,'world knowledge consultation writes nothing; selective learning and error receipts passed with synthetic history');
