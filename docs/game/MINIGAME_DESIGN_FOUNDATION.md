@@ -39,7 +39,7 @@ Total oral: 75%. Classificar pela ação de aprendizagem real; clique com áudio
 
 ## 3. Processo obrigatório para cada jogo
 1. Ler esta base, catálogo, contratos curriculares e de revisão, regras de espaços e versão vigentes; confirmar HEAD e conteúdo realmente ensinado por idioma/variante.
-2. Identificar habilidade, conteúdo elegível, público/nível, ação linguística central e motivo pelo qual é divertida. Explicitar quais pilares atende diretamente e como respeita os demais; não exigir que cada jogo treine todas as modalidades.
+2. Identificar habilidade, conteúdo elegível, público/nível, ação linguística central e motivo pelo qual é divertida. Explicitar quais pilares atende diretamente, quais eixos de Nation e lacunas da [auditoria de cobertura aprovada](MINIGAMES_CATALOG.md) atende, e como respeita os demais; não exigir que cada jogo treine todas as modalidades.
 3. Propor um ciclo curto: estímulo contextual → recuperação/compreensão → ação/resposta → feedback → conclusão/repetição opcional. Demonstrar progressão de dificuldade e diversidade sem inventar unidades ou avaliar antes de ensinar.
 4. Definir seleção de itens e registro de evidência por modalidade, ajuda, falhas técnicas, abandono, privacidade e orçamento. Reutilizar o motor existente; quando não houver avaliação válida, registrar somente prática ou descoberta, não domínio. Não criar recibos de aprovação curricular por vitória, clique ou reconhecimento.
 5. Apresentar ficha e obter aprovação individual conforme AGENTS; prototipar a mecânica antes de grandes investimentos em arte, áudio e integrações. Sem competição obrigatória; qualquer recurso social depende de proposta própria, proteção de menores, consentimento e moderação. Sem gravação ou publicação não consentida.
@@ -71,3 +71,6 @@ Fundamentação de aprendizagem: consultar [pesquisa pedagógica](../pedagogy/RE
 - Comunidade assíncrona e categorias foram aprovadas em conceito no [catálogo](MINIGAMES_CATALOG.md); aprovação de ficha própria, moderação e privacidade antes de ativação. Nenhuma implementação autorizada por esta documentação.
 
 - Novidades opcionais nos jogos são permitidas quando explicitamente ensinadas antes da recuperação (ex.: novos adjetivos na Corrente da Memória). Priorizar repertório conhecido, não tornar jogos requisito para aprender conteúdo essencial, nem pontuar exposição como domínio. Ver refinamento I-041 no [catálogo](MINIGAMES_CATALOG.md).
+
+## 6. Seleção final e cobertura — decisão de 09/12/2026
+O criador encerrou a rodada de planejamento com dez conceitos e expansões pedagógicas aprovados. A fonte canônica é o [catálogo e auditoria de cobertura](MINIGAMES_CATALOG.md), incluindo os quatro eixos de Nation e lacunas de interação, mediação, fonologia, produção e gramática. Consultar essa auditoria antes de propor, criar ou revisar jogos; preferir expansão de mecânica existente a duplicação. Cobertura conceitual não é evidência de eficácia nem substitui currículo completo. Nenhum desenvolvimento autorizado nesta etapa; fichas individuais e validação continuam obrigatórias.

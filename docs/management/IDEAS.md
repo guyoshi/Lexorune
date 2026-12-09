@@ -66,4 +66,8 @@ Não esgota ideias históricas; conferir status e fonte antes de implementar.
 
 | I-047 | 09/12/2026 | Medalhas e recordes pessoais opcionais do salão | ideia | [economia](../game/REWARDS_ECONOMY.md); pensar no futuro, sem implementação |
 
+| I-048 | 09/12/2026 | Mercador Misterioso: descrever objeto sem dizer seu nome, improvisar e reformular; Gui aprovou | aprovada (conceito) | [catálogo](../game/MINIGAMES_CATALOG.md); ficha, avaliação semântica e autorização futura |
+| I-049 | 09/12/2026 | Laboratório dos Sons: discriminar palavras e sons parecidos, prosódia e inteligibilidade; Gui aprovou | aprovada (conceito) | [catálogo](../game/MINIGAMES_CATALOG.md); ficha, áudio validado e autorização futura |
+| I-050 | 09/12/2026 | Fechar catálogo de dez jogos, expansões do ponto 5 e cobertura dos quatro eixos de Nation/CEFR (ponto 6), auditoria de lacunas como referência | aprovada (planejamento documentado) | G04-2 / [auditoria](../game/MINIGAMES_CATALOG.md), sem implementação nem gate cumprido; iniciar apenas por novo pedido |
+
 Entradas agrupam catálogos históricos; se uma mecânica for discutida individualmente, atribuir ID próprio e vincular ao grupo. Não presumir que todas são ideias do criador nem que foram aprovadas.
