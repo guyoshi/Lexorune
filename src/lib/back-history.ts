@@ -26,7 +26,10 @@ export class BackHistory{
  private scheduled=false;
  private attached=false;
  private layers=new Map<symbol,Layer>();
- constructor(private port:HistoryPort,private screenDepth:()=>number,private screenBack:()=>boolean){}
+ private port:HistoryPort;
+ private screenDepth:()=>number;
+ private screenBack:()=>boolean;
+ constructor(port:HistoryPort,screenDepth:()=>number,screenBack:()=>boolean){this.port=port;this.screenDepth=screenDepth;this.screenBack=screenBack;}
  attach(id:string){
   if(this.attached)return;
   this.attached=true;this.pending=null;

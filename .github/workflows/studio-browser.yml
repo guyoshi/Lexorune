@@ -386,7 +386,12 @@ jobs:
               await p.getByRole('heading',{name:'Lexorune Studio',exact:true}).waitFor();
               await p.getByRole('heading',{name:'Saúde do produto'}).waitFor();
               await p.getByRole('button',{name:'Jogo',exact:true}).click();
-              await p.getByText('Como podemos chamar você?',{exact:false}).first().waitFor();
+              await p.getByText('Como podemos chamar você?',{exact:false}).first().waitFor();await depth(0);
+              await p.getByLabel('Seu nome',{exact:true}).fill('Tester');
+              await p.getByRole('button',{name:'Continuar',exact:true}).click();
+              await p.getByText('De onde você vem?',{exact:false}).first().waitFor();await depth(1);
+              await nativeBack();await p.getByLabel('Seu nome',{exact:true}).waitFor();await depth(0);
+              assert.equal(await p.getByLabel('Seu nome',{exact:true}).inputValue(),'Tester');
               await p.goto(origin+'/tests/studio-preview.html?settings=1');
               if(name==='mobile')await p.getByRole('button',{name:'Aparência',exact:true}).click();
               const dark=p.getByRole('button',{name:'Escuro',exact:true});
