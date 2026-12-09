@@ -23,7 +23,7 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 | Gate | Status | Evidência | Restante |
 |---|---|---|---|
 | G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Documentação e arte reorganizadas; vistas curriculares e núcleo compartilhado; JSONs consolidados; [ensaio de roteamento](../history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md); [CI aprovado](https://github.com/guyoshi/Lexorune/actions/runs/48338220077); verificação HTTP real pendente |
-| G03-2 | em andamento | [triagem editorial por ID](../pedagogy/ISLAND_CORE_AUDIT.md) | Validar sentidos/variantes e pré-requisitos, integrar núcleo no percurso e servidor, fechar avaliação Pre-A1 e evidências |
+| G03-2 | em andamento | [triagem e revisão aprofundada 01](../pedagogy/ISLAND_CORE_AUDIT.md), commit d136f9d (09/12/2026), greet/courtesy/repair: 24/25 candidatos EN/ES, matriz e benchmarking documental | Inspecionar rotas e recibos; integração versionada começando por greet; validar restante dos sentidos/variantes, frequência, pré-requisitos e avaliação Pre-A1, CI e evidências humanas |
 | G03-3 | pendente | — | Comprovar critérios do gate acima |
 | G03-4 | pendente | — | Comprovar critérios do gate acima |
 | G03-5 | pendente | — | Comprovar critérios do gate acima |
