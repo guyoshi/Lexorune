@@ -37,3 +37,11 @@ test("Discovery content is locale-specific and sourced; books remain empty",asyn
  assert.notEqual(villageExpressions("village.extra.01","en-GB")[2].text,villageExpressions("village.extra.01","en-US")[2].text);
  assert.notEqual(villageExpressions("village.extra.01","es-ES")[2].text,villageExpressions("village.extra.01","es-MX")[2].text);
 });
+
+test("Village shares a wider internal map in Studio and learner view without changing availability",()=>{
+ const css=readFileSync(new URL("../src/village-preview.css",import.meta.url),"utf8"),src=readFileSync(new URL("../src/VillageLearnerMap.tsx",import.meta.url),"utf8");
+ assert.match(css,/\.village-map\{[^}]*width:max\(100%,1150px\)/);
+ assert.match(src,/if\(!unlocked\)return/);
+ assert.match(src,/eligible&&<button/);
+ assert.match(src,/visible.map\(p=>/);
+});

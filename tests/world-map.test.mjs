@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";
-import {worldMap,worldLandmarks,worldPoint,visualEdges,focusBox,focusZoom,fitZoom,cameraScroll,zoomStep} from "../src/lib/world-map.ts";
+import {worldMap,worldLandmarks,worldPoint,visualEdges,focusBox,focusZoom,defaultLocalMapZoom,LOCAL_MAP_FOCUS_FACTOR,fitZoom,cameraScroll,zoomStep} from "../src/lib/world-map.ts";
 import {revealedChart} from "../src/lib/archipelago.ts";
 const data=JSON.parse(readFileSync(new URL("../curriculum/v1/island-locale-routes.json",import.meta.url),"utf8"));
 function route(locale,approved=[]){return data.routes[locale].map(p=>({id:p.phase_id,order:p.display_order,groups:p.requirement_groups,state:approved.includes(p.phase_id)?"approved":p.requirement_groups.every(g=>g.some(id=>approved.includes(id)))?"available":"locked"}));}
@@ -24,4 +24,29 @@ test("câmera enquadra a fase atual e os vizinhos e respeita os limites",()=>{
  const m=cameraScroll({x:9999,y:9999},1,390,520);assert.equal(m.left,worldMap.width-390);assert.equal(m.top,worldMap.height-520);
  assert.ok(fitZoom(390,520)<z||z===worldMap.focusMin);
  assert.ok(zoomStep(1,1,390,520)>1&&zoomStep(1,-1,390,520)<1&&zoomStep(10,1,390,520)<=worldMap.maxZoom);
+});
+
+test("default local focus is wider than before and keeps the selected route visible on representative viewports",()=>{
+ assert.equal(LOCAL_MAP_FOCUS_FACTOR,.76);
+ for(const [w,h] of [[360,420],[390,520],[768,560],[1135,800],[1600,900]]){
+  const former=focusZoom({x0:0,y0:0,x1:700,y1:520},w,h),z=defaultLocalMapZoom(w,h);
+  assert.ok(Math.abs(z-Math.max(fitZoom(w,h),former*.76))<1e-9);
+  assert.ok(z>=fitZoom(w,h));
+  for(const locale of Object.keys(data.routes)){
+   const r=route(locale),v=revealedChart(r),current=v[0],b=focusBox(current,v,visualEdges(r,v)),center={x:(b.x0+b.x1)/2,y:(b.y0+b.y1)/2},s=cameraScroll(center,z,w,h),point=worldPoint(current);
+   // Flex auto margins centre the map on axes smaller than the viewport.
+   const x=point.x*z-s.left+Math.max(0,(w-worldMap.width*z)/2),y=point.y*z-s.top+Math.max(0,(h-worldMap.height*z)/2);
+   assert.ok(x>=0&&x<=w&&y>=0&&y<=h,locale+" "+w+"x"+h);
+  }
+ }
+});
+test("local landscape remains clear while progression and secret markers stay gated",()=>{
+ const src=readFileSync(new URL("../src/ArchipelagoMap.tsx",import.meta.url),"utf8"),css=readFileSync(new URL("../src/styles.css",import.meta.url),"utf8");
+ assert.match(src,/mode.kind==="all"\?fitZoom\(size.w,size.h\):defaultLocalMapZoom\(size.w,size.h\)/);
+ assert.doesNotMatch(src,/world-fog|fogId|feGaussianBlur/);
+ assert.doesNotMatch(css,/\.world-fog\b/);
+ assert.match(src,/visible.map\(p=>/);
+ assert.match(src,/disabled=\{!open\|\|opening\}/);
+ assert.match(src,/revealedExtras.includes\(s.id\)\|\|visitedExtras.includes\(s.id\)/);
+ assert.match(src,/L\("Luz cintilante","Shimmering light"\)/);
 });

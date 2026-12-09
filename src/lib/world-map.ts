@@ -33,6 +33,13 @@ export function focusZoom(box:WorldBox,vw:number,vh:number){
  const fit=Math.min(vw/Math.max(1,box.x1-box.x0),vh/Math.max(1,box.y1-box.y0));
  return clamp(fit,Math.max(worldMap.focusMin,fitZoom(vw,vh)),worldMap.focusMax);
 }
+// Local map camera only. 76% of the former focus scale gives a wider view
+// without changing the full-world fit mode or atlas. Keep a minimum visual scale
+// and never zoom out beyond the whole-map fit when a large viewport can show it.
+export const LOCAL_MAP_FOCUS_FACTOR=.76;
+export function defaultLocalMapZoom(vw:number,vh:number){
+ return Math.max(fitZoom(vw,vh),focusZoom({x0:0,y0:0,x1:700,y1:520},vw,vh)*LOCAL_MAP_FOCUS_FACTOR);
+}
 export function cameraScroll(c:WorldPoint,zoom:number,vw:number,vh:number){
  return {left:clamp(c.x*zoom-vw/2,0,Math.max(0,worldMap.width*zoom-vw)),top:clamp(c.y*zoom-vh/2,0,Math.max(0,worldMap.height*zoom-vh))};
 }
