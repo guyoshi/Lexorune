@@ -58,7 +58,7 @@ begin
    v_answer:=k.answers->>0;
    execute 'set local role authenticated';
    insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),r,k.ordinal,k.step_id,v_answer) returning result into v_result;
-   if v_result<>case when k.kind in ('discover','repeat') then 'ungraded' else 'correct' end then raise exception 'candidate practice grade mismatch';end if;
+   if v_result<>(case when k.kind in ('discover','repeat') then 'ungraded' else 'correct' end) then raise exception 'candidate practice grade mismatch';end if;
    if k.ordinal=0 then
     begin
      insert into public.island_study_receipts(id,run_id,ordinal,step_id,answer) values(gen_random_uuid(),r,k.ordinal,k.step_id,v_answer);
