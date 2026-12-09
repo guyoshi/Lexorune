@@ -1,3 +1,4 @@
+import {StudioNativeAi} from "./StudioNativeAi";
 import {VillagePreview} from "./VillagePreview";
 import {useEffect,useRef,useState} from "react";
 import {StudioVoiceHistory} from "./StudioVoiceHistory";
@@ -52,7 +53,7 @@ export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<
  {section==="voice"&&<VoiceLab/>}
  {section==="lessons"&&<><EarlyIslandLab embedded/><VillagePreview/></>}
  {section==="lexo"&&<StudioLexoCatalogue/>}
- {section==="ai"&&<StudioAiLab/>}
+ {section==="ai"&&<><StudioNativeAi/><StudioAiLab/></>}
  {section==="review"&&<ReviewLab/>}
  {section==="curriculum"&&<Curriculum/>}
  {section==="media"&&<AudioAdmin onExit={()=>setSection("overview")}/>}
