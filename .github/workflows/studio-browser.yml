@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/studio-browser.yml'
       - 'src/Studio.tsx'
+      - 'src/MemoryConsent.tsx'
+      - 'src/memory-consent.css'
       - 'src/GreetingRevision*.tsx'
       - 'src/StudioGreetingRevision.tsx'
       - 'src/lib/study/revision-player.ts'
@@ -83,6 +85,43 @@ jobs:
                 if(b.action==='save'){const {action,...v}=b;return route.fulfill({status:200,headers,json:{admin:true,validation:{...v,updated_at:'2026-01-07T12:01:00Z'}}});}
                 return route.fulfill({status:403,headers,json:{admin:false}});
               });
+              // Both choices must save their actual value; no implicit opt-in.
+              const consentWrites=[];
+              let existingMemory=false;
+              await c.route('https://studio-fixture.supabase.co/rest/v1/learner_personal_memory**',async route=>{
+                const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
+                if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+                if(route.request().method()==='GET')return route.fulfill({status:200,headers,json:existingMemory?[{revision:1,personalisation_consent:false}]:[]});
+                consentWrites.push(route.request().postDataJSON());
+                return route.fulfill({status:201,headers,json:{revision:1}});
+              });
+              for(const allow of [false,true]){
+                await p.goto(origin+'/tests/studio-preview.html?consent=1');
+                await p.getByRole('heading',{name:'Vamos nos conhecer melhor?',exact:true}).waitFor();
+                await p.getByText('Adoro viajar!',{exact:true}).waitFor();
+                await p.getByText('Não são notificações, lembretes ou gravações de voz. Seu progresso nas aulas é salvo com ou sem memória pessoal.',{exact:true}).waitFor();
+                const yes=p.getByRole('button',{name:'Permitir personalização com memória',exact:true}),no=p.getByRole('button',{name:'Continuar sem memória pessoal',exact:true});
+                assert.ok(await yes.isEnabled()&&await no.isEnabled());
+                assert.equal(consentWrites.length,allow?1:0);
+                assert.equal(await yes.getAttribute('class'),await no.getAttribute('class'));
+                const d=await p.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+                assert.ok(d.s<=d.w+2,JSON.stringify(d));
+                if(!allow)await p.screenshot({path:'studio-'+name+'-memory-consent.png',fullPage:true});
+                await (allow?yes:no).click();
+                await p.getByRole('heading',{name:'Consent fixture complete'}).waitFor();
+                assert.equal(consentWrites.at(-1).personalisation_consent,allow);
+                assert.equal(consentWrites.at(-1).memory_questions_enabled,allow);
+              }
+              await p.goto(origin+'/tests/studio-preview.html?consent=1&minor=1');
+              await p.getByRole('button',{name:'Começar aventura',exact:true}).click();
+              await p.getByRole('heading',{name:'Consent fixture complete'}).waitFor();
+              assert.equal(consentWrites.at(-1).personalisation_consent,false);
+              existingMemory=true;
+              await p.goto(origin+'/tests/studio-preview.html?consent=1');
+              await p.getByRole('heading',{name:'Consent fixture complete'}).waitFor();
+              assert.equal(consentWrites.length,3);
+              await c.unroute('https://studio-fixture.supabase.co/rest/v1/learner_personal_memory**');
+              console.log(name,'optional consent: explicit yes/no, existing choice, age protection and layout passed');
               await c.route('**/pronunciada/v2/targets/en.json',r=>r.fulfill({json:{'Good morning!':{words:[{}]}}}));
               await p.goto(origin+'/tests/studio-preview.html');
               await p.getByRole('heading',{name:'Saúde do produto'}).waitFor();

@@ -29,3 +29,13 @@ test("opening ends at first-stage local map; cinematic world entry stays behind 
  const file=readFileSync(new URL("../public/audio/sfx/world-discovery.mp3",import.meta.url));
  assert.equal(createHash("sha1").update("blob "+file.length+"\0").update(file).digest("hex"),"a5d7004e06019de58ad964ea64a9775e3155758c");
 });
+
+test("onboarding explains personalisation concretely and preserves a free choice",()=>{
+ const c=read("src/MemoryConsent.tsx"),css=read("src/memory-consent.css");
+ for(const term of ["Vamos nos conhecer melhor?","Adoro viajar!","Em outro dia","Não são notificações, lembretes ou gravações de voz","Seu progresso nas aulas é salvo com ou sem memória pessoal","Permitir personalização com memória","Continuar sem memória pessoal","todos os idiomas da sua conta","Configurações → Memória"])assert.ok(c.includes(term),term);
+ assert.match(c,/personalisation_consent:allow&&eligible,memory_questions_enabled:allow&&eligible/);
+ assert.match(c,/className="secondary" disabled=\{busy\} onClick=\{\(\)=>void finish\(true\)\}/);
+ assert.match(c,/className="secondary" disabled=\{busy\} onClick=\{\(\)=>void finish\(false\)\}/);
+ assert.match(css,/@media\(max-width:650px\)/);
+ assert.doesNotMatch(c,/defaultChecked|autoFocus/);
+});
