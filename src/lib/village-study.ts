@@ -127,7 +127,7 @@ export function villageStudyPhases(variant:TargetLocale):EarlyPhase[]{
  const chunks=rows.map(r=>{
  const [id,en,sp,pt,meaningEn,taskPt,taskEn]=r,model=overrides[variant]?.[id]??(es?sp:en);
  const aliases=[model,...(alternatives[id]?.[es?"es":"en"]??[])];
- return {id,en:es?en:model,es:es?model:sp,meaning:b(pt,meaningEn),context:b(taskPt,taskEn),aliasesEn:es?[en]:aliases,aliasesEs:es?aliases:[sp]} satisfies CoreChunk;
+ return {id,en:es?en:model,es:es?model:sp,note:meaningEn,meaning:b(pt,meaningEn),context:b(taskPt,taskEn),aliasesEn:es?[en]:aliases,aliasesEs:es?aliases:[sp]} satisfies CoreChunk;
  });
  return {id:p.id,title:b(...p.title),objective:b(...p.objective),chunks};
  });
