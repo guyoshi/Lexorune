@@ -57,20 +57,49 @@ export async function decodePronunciation(blob:Blob):Promise<Float32Array>{
 export function createPronunciationEngine(){
  let worker:Worker|null=null,language="",idle:ReturnType<typeof setTimeout>|null=null;
  let pendingCancel:(()=>void)|null=null;
+ let warming:Promise<boolean>|null=null,warmCancel:(()=>void)|null=null;
  function release(){if(idle!==null)clearTimeout(idle);idle=null;worker?.terminate();worker=null;language="";}
- function dispose(){pendingCancel?.();release();}
+ function dispose(){warmCancel?.();pendingCancel?.();release();}
+ // Start the public model/runtime while the learner is recording. Never send audio in warmup.
+ function warm(variant:string):Promise<boolean>{
+  if(!localPronunciationSupported()||!["en-GB","en-US","es-ES","es-MX"].includes(variant)||pendingCancel)return Promise.resolve(false);
+  const lang=variant.slice(0,2);
+  if(warming&&language===lang)return warming;
+  if(warming)warmCancel?.();
+  if(worker&&language!==lang)release();
+  if(worker){if(idle!==null)clearTimeout(idle);idle=setTimeout(release,60000);return Promise.resolve(true);}
+  try{worker=new Worker("/pronunciada-worker.js?engine=3");language=lang;}catch{return Promise.resolve(false);}
+  const active=worker;
+  const task=new Promise<boolean>(resolve=>{
+   let finished=false;
+   const timer=setTimeout(()=>finish(false),180000);
+   function finish(ok:boolean){
+    if(finished)return;finished=true;clearTimeout(timer);active.onmessage=null;active.onerror=null;active.onmessageerror=null;warmCancel=null;warming=null;
+    if(ok)idle=setTimeout(release,60000);else release();
+    resolve(ok);
+   }
+   warmCancel=()=>finish(false);
+   active.onmessage=e=>{if(e.data?.type==="warmed")finish(true);else if(e.data?.type!=="stage")finish(false);};
+   active.onerror=()=>finish(false);active.onmessageerror=()=>finish(false);
+   try{active.postMessage({lang,warmup:true});}catch{finish(false);}
+  });
+  // A synchronous postMessage failure may already have released the worker.
+  if(worker===active)warming=task;
+  return task;
+ }
  async function assess(blob:Blob,phrase:string,variant:string,signal:AbortSignal,onStatus:(s:LocalPronunciationStatus,progress?:number)=>void,labStrictness?:number):Promise<LocalPronunciationResult>{
   if(!localPronunciationSupported()||!["en-GB","en-US","es-ES","es-MX"].includes(variant)||!phrase.trim()||phrase.length>160)throw Error("unavailable");
   if(signal.aborted)throw Error("cancelled");
   onStatus("loading");
   let samples:Float32Array;
   try{samples=await decodePronunciation(blob);}catch{throw Error("recording");}
+  if(warming)await warming;
   if(signal.aborted){samples.fill(0);throw Error("cancelled");}
   pendingCancel?.();
   const lang=variant.slice(0,2);
   if(worker&&language!==lang)release();
   if(idle!==null)clearTimeout(idle);idle=null;
-  try{if(!worker){worker=new Worker("/pronunciada-worker.js?engine=2");language=lang;}}catch{samples.fill(0);throw Error("runtime");}
+  try{if(!worker){worker=new Worker("/pronunciada-worker.js?engine=3");language=lang;}}catch{samples.fill(0);throw Error("runtime");}
   const active=worker;
   return new Promise((resolve,reject)=>{
    let finished=false;
@@ -96,5 +125,5 @@ export function createPronunciationEngine(){
    try{active.postMessage({lang,phrase,samples,labStrictness},[samples.buffer]);}catch{if(samples.byteLength)samples.fill(0);finish(Error("runtime"));}
   });
  }
- return {assess,dispose};
+ return {assess,warm,dispose};
 }
