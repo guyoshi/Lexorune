@@ -20,12 +20,81 @@
 @media(max-width:500px){.room-hero{aspect-ratio:16/9}.room-header h1{text-align:left}.room-item img,.room-item-symbol{flex-basis:48px;width:48px;height:64px}.room-reader-tools>button{padding:8px}}
 @media(prefers-reduced-motion:reduce){.room-transition-left,.room-transition-right{animation:none!important}.room-transition{display:none}}
 
-/* Distinct transitions: book spreads hinge at the spine; arcade panels sweep vertically. */
-.room-library .room-transition-left{transform-origin:right center}.room-library .room-transition-right{transform-origin:left center}
-.room-library.enter-close .room-transition-left,.room-library.exit-close .room-transition-left{animation-name:book-left-close}.room-library.enter-close .room-transition-right,.room-library.exit-close .room-transition-right{animation-name:book-right-close}.room-library.enter-open .room-transition-left,.room-library.exit-open .room-transition-left{animation-name:book-left-open}.room-library.enter-open .room-transition-right,.room-library.exit-open .room-transition-right{animation-name:book-right-open}
-@keyframes book-left-close{from{transform:perspective(1400px) rotateY(-100deg)}to{transform:perspective(1400px) rotateY(0)}}@keyframes book-right-close{from{transform:perspective(1400px) rotateY(100deg)}to{transform:perspective(1400px) rotateY(0)}}@keyframes book-left-open{from{transform:perspective(1400px) rotateY(0)}to{transform:perspective(1400px) rotateY(-100deg)}}@keyframes book-right-open{from{transform:perspective(1400px) rotateY(0)}to{transform:perspective(1400px) rotateY(100deg)}}
-.room-games .room-transition-left,.room-games .room-transition-right{background:repeating-linear-gradient(45deg,#28204a 0 15%,#7548ba 16% 19%,#54c3c4 20% 22%,#33245b 23% 38%);border:4px solid #f6d88b;box-shadow:inset 0 0 36px #f4a8e888}
-.room-games.enter-close .room-transition-left,.room-games.exit-close .room-transition-left{animation-name:arcade-top-close}.room-games.enter-close .room-transition-right,.room-games.exit-close .room-transition-right{animation-name:arcade-bottom-close}.room-games.enter-open .room-transition-left,.room-games.exit-open .room-transition-left{animation-name:arcade-top-open}.room-games.enter-open .room-transition-right,.room-games.exit-open .room-transition-right{animation-name:arcade-bottom-open}
-@keyframes arcade-top-close{from{transform:translateY(-105%)}to{transform:translateY(0)}}@keyframes arcade-bottom-close{from{transform:translateY(105%)}to{transform:translateY(0)}}@keyframes arcade-top-open{from{transform:translateY(0)}to{transform:translateY(-105%)}}@keyframes arcade-bottom-open{from{transform:translateY(0)}to{transform:translateY(105%)}}
+/* Three room entrances use the same close/scene-swap/open timing (360 + 360 ms).
+   The arcade doors are full-width, half-height shutters: together they cover the map. */
+.room-cinema .room-transition-left,.room-cinema .room-transition-right{
+ background:repeating-linear-gradient(90deg,#4e102b 0%,#831e3b 8%,#bb4052 14%,#7b1734 19%,#3f0d26 25%);
+ border-bottom:clamp(7px,1vw,12px) solid #d6aa69;
+ box-shadow:inset 0 0 38px #1f071a99,0 0 28px #1b071b77
+}
+.room-cinema .room-transition-left{border-right:4px solid #e3b777;border-bottom-right-radius:18px}
+.room-cinema .room-transition-right{border-left:4px solid #e3b777;border-bottom-left-radius:18px}
+.room-cinema .room-transition::before{
+ content:"";position:absolute;top:0;left:0;right:0;height:clamp(18px,5vh,48px);z-index:2;
+ background:radial-gradient(ellipse at 50% 0,#e6b974 0 20%,transparent 23%) 0 0/90px 100% repeat-x,linear-gradient(#571028,#9d2a41 75%,#c68859);
+ border-bottom:3px solid #d6aa69;box-shadow:0 6px 12px #16071666;
+ animation:room-valance-close .36s ease-in-out both
+}
+.room-cinema.enter-open .room-transition::before,.room-cinema.exit-open .room-transition::before{animation-name:room-valance-open}
+@keyframes room-valance-close{from{transform:translateY(-110%)}to{transform:translateY(0)}}
+@keyframes room-valance-open{from{transform:translateY(0)}to{transform:translateY(-110%)}}
+
+.room-library .room-transition{perspective:1400px}
+.room-library .room-transition-left,.room-library .room-transition-right{
+ backface-visibility:hidden;
+ background:repeating-linear-gradient(0deg,#f3e5c7 0 24px,#ecdbb7 25px 26px);
+ border:3px solid #a47750;box-shadow:inset 0 0 42px #956b424d,0 0 20px #4c34254d
+}
+.room-library .room-transition-left{transform-origin:right center;border-radius:0 18px 18px 0}
+.room-library .room-transition-right{transform-origin:left center;border-radius:18px 0 0 18px}
+.room-library .room-transition-left::after,.room-library .room-transition-right::after{
+ content:"";position:absolute;top:0;bottom:0;width:clamp(10px,2vw,24px);
+ background:linear-gradient(90deg,#8a5c3e44,#fff8e766 44%,#9e754344);
+ box-shadow:0 0 12px #71513855
+}
+.room-library .room-transition-left::after{right:0;border-radius:0 14px 14px 0}
+.room-library .room-transition-right::after{left:0;border-radius:14px 0 0 14px}
+.room-library.enter-close .room-transition-left,.room-library.exit-close .room-transition-left{animation-name:book-left-close}
+.room-library.enter-close .room-transition-right,.room-library.exit-close .room-transition-right{animation-name:book-right-close}
+.room-library.enter-open .room-transition-left,.room-library.exit-open .room-transition-left{animation-name:book-left-open}
+.room-library.enter-open .room-transition-right,.room-library.exit-open .room-transition-right{animation-name:book-right-open}
+@keyframes book-left-close{from{transform:rotateY(-100deg)}to{transform:rotateY(0)}}
+@keyframes book-right-close{from{transform:rotateY(100deg)}to{transform:rotateY(0)}}
+@keyframes book-left-open{from{transform:rotateY(0)}to{transform:rotateY(-100deg)}}
+@keyframes book-right-open{from{transform:rotateY(0)}to{transform:rotateY(100deg)}}
+
+.room-games .room-transition{flex-direction:column}
+.room-games .room-transition-left,.room-games .room-transition-right{
+ width:100%;height:50%;flex:none;
+ background:repeating-linear-gradient(45deg,#28204a 0 15%,#7548ba 16% 19%,#54c3c4 20% 22%,#33245b 23% 38%);
+ border:4px solid #ddbd77;box-shadow:inset 0 0 36px #f4a8e888,0 0 20px #2c144baa;
+ position:relative
+}
+.room-games .room-transition-left{border-radius:0 0 18px 18px;border-bottom:6px solid #f3cb83}
+.room-games .room-transition-right{border-radius:18px 18px 0 0;border-top:6px solid #f3cb83}
+.room-games .room-transition-left::after,.room-games .room-transition-right::after{
+ content:"";position:absolute;inset:18% 7%;border-radius:18px;
+ border:clamp(4px,1vw,10px) solid #f6c982;
+ box-shadow:0 0 18px #65dcca,0 0 32px #ef85c7,inset 0 0 20px #96e5e0;
+ background:repeating-linear-gradient(90deg,transparent 0 17%,#fff5b344 18% 19%,transparent 20% 38%)
+}
+.room-games.enter-close .room-transition-left,.room-games.exit-close .room-transition-left{animation-name:arcade-top-close}
+.room-games.enter-close .room-transition-right,.room-games.exit-close .room-transition-right{animation-name:arcade-bottom-close}
+.room-games.enter-open .room-transition-left,.room-games.exit-open .room-transition-left{animation-name:arcade-top-open}
+.room-games.enter-open .room-transition-right,.room-games.exit-open .room-transition-right{animation-name:arcade-bottom-open}
+@keyframes arcade-top-close{from{transform:translateY(-105%)}to{transform:translateY(0)}}
+@keyframes arcade-bottom-close{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes arcade-top-open{from{transform:translateY(0)}to{transform:translateY(-105%)}}
+@keyframes arcade-bottom-open{from{transform:translateY(0)}to{transform:translateY(105%)}}
+/* One gentle glow as the arcade opens; no blinking or strobe. */
+.room-games.enter-open .room-transition::after,.room-games.exit-open .room-transition::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 22% 30%,#66d9dd66,transparent 44%),radial-gradient(ellipse at 80% 70%,#f385c766,transparent 45%);
+ animation:room-arcade-glow .36s ease-out both
+}
+@keyframes room-arcade-glow{0%{opacity:0}45%{opacity:.55}100%{opacity:0}}
 .room-interior.has-room-art{isolation:isolate;position:relative}.room-background{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-1}.has-room-art .room-hero{background:transparent;border:0;max-height:42vh}.has-room-art .room-header{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:16px;padding:8px 12px}.room-reader-tools{flex-wrap:wrap}.room-reader-tools small{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.room-experience .room-transition{display:none!important}.room-experience .room-transition-left,.room-experience .room-transition-right{animation:none!important}}
+
+/* Fetch the room image while the entrance closes, without painting it over the map. */
+.room-preload{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
