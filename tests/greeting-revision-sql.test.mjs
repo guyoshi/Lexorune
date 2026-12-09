@@ -100,3 +100,16 @@ test("receipt API is write-once and scoped recovery never takes an answer",()=>{
   assert.doesNotMatch(sql,/create function public\.lexorune_get_greeting_receipt_v1\([^\n]*p_answer/);
  }
 });
+
+import {buildGreetingPilotPackage} from "../scripts/greeting-pilot-package.mjs";
+test("reviewable install package is disabled by default and has no fixture enrollment",()=>{
+ const sql=buildGreetingPilotPackage();
+ assert.equal(sql.match(/^begin;$/gm)?.length,1);
+ assert.equal(sql.match(/^commit;$/gm)?.length,1);
+ assert.doesNotMatch(sql,/^rollback;$/m);
+ assert.doesNotMatch(sql,/d[1-7]000000-0000-4000-8000/);
+ assert.doesNotMatch(sql,/update lexorune_private\.phase_content_revisions set enabled=true/i);
+ assert.ok(sql.includes("candidate unexpectedly active"));
+ assert.ok(sql.includes("lexorune_greeting_history_v1"));
+ assert.ok(sql.includes("lexorune_submit_greeting_v1"));
+});

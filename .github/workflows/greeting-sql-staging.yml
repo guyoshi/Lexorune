@@ -4,6 +4,8 @@ on:
     paths:
       - '.github/workflows/greeting-sql-staging.yml'
       - 'scripts/greeting*sql*.mjs'
+      - 'scripts/greeting-pilot-package.mjs'
+      - 'scripts/check-greeting-concurrency.sh'
       - 'supabase/staging/greeting*.sql'
       - 'supabase/migrations/**'
       - 'src/lib/study/greeting-revision.ts'
@@ -56,3 +58,13 @@ jobs:
           test "$(psql -X -At -v ON_ERROR_STOP=1 -c "select count(*) from public.island_study_runs where cursor=1 and total=15")" = 1
           test "$(psql -X -At -v ON_ERROR_STOP=1 -c "select count(*) from public.locale_phase_approvals")" = 1
           test "$(psql -X -At -v ON_ERROR_STOP=1 -c "select count(*) from public.island_study_receipts")" = 1
+
+      - name: Install disabled package and test simultaneous independent connections
+        env:
+          PGPASSWORD: local_fixture_only
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGDATABASE: lexorune_greeting_fixture
+          PGOPTIONS: '-c lexorune.disposable_fixture=greeting-concurrency'
+        run: bash scripts/check-greeting-concurrency.sh
