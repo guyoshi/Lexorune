@@ -3,7 +3,7 @@ import {useEffect,useRef,useState} from "react";
 import {supabase} from "./lib/supabase";
 import {useUi} from "./lib/i18n";
 import {courseAudioBucket} from "./lib/audio-key";
-type Row={key:string;locale:string;text:string;bytes:number;state:string;generatedModel:string|null;configurationChanged:boolean;bookIds?:string[]};
+type Row={key:string;locale:string;text:string;bytes:number;state:string;generatedModel:string|null;configurationChanged:boolean;bookIds?:string[];course?:boolean};
 type Plan={admin:true;enabled:boolean;keyConfigured:boolean;model:string;pricePerMillion:number|null;digest:string;maxBytes:number;usedBytes:number;voices:{locale:string;configured:boolean}[];rows:Row[]};
 export function AudioAdmin({onExit}:{onExit:()=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
@@ -12,7 +12,7 @@ export function AudioAdmin({onExit}:{onExit:()=>void}){
  async function load(){if(!supabase)return;const r=await supabase.functions.invoke("course-audio",{body:{action:"plan"}});if(!alive.current)return;if(r.error||!r.data?.admin){setError(true);setPlan(null);}else{setPlan(r.data as Plan);setError(false);}}
  useEffect(()=>{alive.current=true;void load().catch(()=>{if(alive.current)setError(true);});return()=>{alive.current=false;running.current=false;};},[]);
  const books=[...new Set(plan?.rows.flatMap(r=>r.bookIds??[])??[])].sort();
- const visible=plan?.rows.filter(r=>(filter==="all"||r.locale===filter)&&(bookFilter==="all"||bookFilter==="course"&&!r.bookIds?.length||r.bookIds?.includes(bookFilter)))??[];
+ const visible=plan?.rows.filter(r=>(filter==="all"||r.locale===filter)&&(bookFilter==="all"||bookFilter==="course"&&r.course!==false||r.bookIds?.includes(bookFilter)))??[];
  const candidates=visible.filter(r=>r.state==="missing"),missing=selected?candidates.filter(r=>r.key===selected):candidates,bytes=missing.reduce((s,r)=>s+r.bytes,0);
  async function listen(row:Row){if(!supabase||row.state!=="ready")return;setPreview(null);try{const result=await supabase.storage.from(courseAudioBucket).createSignedUrl(row.key,300);if(result.error||!result.data?.signedUrl)throw Error();if(alive.current)setPreview({key:row.key,url:result.data.signedUrl});}catch{if(alive.current)setError(true);}}
  async function generate(){if(!supabase||!plan?.enabled||!confirmed||running.current||!missing.length||bytes>plan.maxBytes-plan.usedBytes)return;running.current=true;setBusy(true);setConfirmed(false);setError(false);let count=0;try{for(const r of missing){if(!running.current||!alive.current)break;const result=await supabase.functions.invoke("course-audio",{body:{action:"generate",key:r.key,confirm:true}});if(result.error||!["ready","existing"].includes(result.data?.status))throw Error();count++;if(alive.current)setNotice(count+"/"+missing.length);} }catch{if(alive.current)setError(true);}finally{running.current=false;if(alive.current){setBusy(false);setSelected("");void load().catch(()=>setError(true));}}}

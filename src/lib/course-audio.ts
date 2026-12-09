@@ -6,8 +6,8 @@ import type {AudioState} from "./speech";
 // Approved assets first, device speech only as a fallback. No generation from learner clicks.
 // The shared Web Audio context is unlocked only by a real gesture; a slow download must
 // not lose the activation needed by a newly created HTMLAudioElement.
-export function createCourseAudioPlayer(){
- const speech=createSpeechPlayer();let token=0,player:HTMLAudioElement|null=null,source:AudioBufferSourceNode|null=null,url:string|null=null,timer:ReturnType<typeof setTimeout>|null=null,release:(()=>void)|null=null;
+export function createCourseAudioPlayer({playbackTimeoutMs=30000,speechTimeoutMs=12000}:{playbackTimeoutMs?:number;speechTimeoutMs?:number}={}){
+ const speech=createSpeechPlayer(speechTimeoutMs);let token=0,player:HTMLAudioElement|null=null,source:AudioBufferSourceNode|null=null,url:string|null=null,timer:ReturnType<typeof setTimeout>|null=null,release:(()=>void)|null=null;
  function unduck(){release?.();release=null;}
  function clear(){if(timer!==null){clearTimeout(timer);timer=null;}if(source){source.onended=null;try{source.stop();}catch{}source.disconnect();source=null;}if(player){player.onended=null;player.onerror=null;player.pause();player.removeAttribute("src");player=null;}if(url){URL.revokeObjectURL(url);url=null;}}
  function stop(){token++;clear();speech.stop();unduck();}
@@ -25,9 +25,9 @@ export function createCourseAudioPlayer(){
    if(context){try{
     const decoded=await context.decodeAudioData(await clip.arrayBuffer());
     if(!active())return;
-    if(context.state==="running"){clear();source=context.createBufferSource();source.buffer=decoded;source.connect(context.destination);source.onended=finish;timer=setTimeout(fallback,30000);source.start();return;}
+    if(context.state==="running"){clear();source=context.createBufferSource();source.buffer=decoded;source.connect(context.destination);source.onended=finish;timer=setTimeout(fallback,playbackTimeoutMs);source.start();return;}
    }catch{if(!active())return;clear();}}
-   if(!active())return;clear();url=URL.createObjectURL(clip);player=new Audio(url);player.onended=finish;player.onerror=fallback;timer=setTimeout(fallback,30000);await player.play();
+   if(!active())return;clear();url=URL.createObjectURL(clip);player=new Audio(url);player.onended=finish;player.onerror=fallback;timer=setTimeout(fallback,playbackTimeoutMs);await player.play();
   }catch{fallback();}})();
  }
  return {play,stop};
