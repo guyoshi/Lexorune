@@ -1,3 +1,6 @@
+import {roomPresentation} from "./collections/presentation.ts";
+import type {RoomEffect} from "./collections/presentation.ts";
+import type {RoomKind} from "./collections/model.ts";
 import {haptic} from "./haptics.ts";
 // Creator-selected game audio. Course pronunciation is independent.
 const file=(name:string)=>"/audio/sfx/"+name+".mp3";
@@ -10,8 +13,8 @@ export const SFX={
  welcome:file("major-victory-welcome"),tip:file("tip-important"),help:file("tip-help"),bossLaugh:file("boss-laugh"),popup:file("popup-notification"),launch:file("app-opening")
 } as const;
 export type SfxName=keyof typeof SFX;
-export type AudioScene="silent"|"world"|"archipelago";
-export const sceneTracks={silent:null,world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055}} as const;
+export type AudioScene="silent"|"world"|"archipelago"|"library"|"cinema"|"games";
+export const sceneTracks={silent:null,world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},library:roomPresentation.library.music,cinema:null,games:roomPresentation.games.music} as const;
 export const CROSSFADE_SECONDS=1.2;
 const preferenceKey="lexorune:sound-enabled";
 function savedPreference(){try{return typeof localStorage==="undefined"||localStorage.getItem(preferenceKey)!=="0";}catch{return true;}}
@@ -37,36 +40,38 @@ export function coursePlaybackContext():AudioContext|null{return unlocked&&visib
 function stopShots(){epoch++;for(const x of shots){try{x.source.stop();x.source.disconnect();x.gain.disconnect();}catch{}}shots.clear();}
 function dispose(t:Track){if(t.timer!==null)clearTimeout(t.timer);t.timer=null;t.audio.pause();t.audio.removeAttribute("src");t.audio.load();try{t.source.disconnect();t.gain.disconnect();}catch{}retiring.delete(t);}
 function stopTracks(){if(pending){const p=pending;pending=null;dispose(p);}if(current){dispose(current);current=null;}for(const t of [...retiring])dispose(t);}
-function target(t:Track){return ducks.size||!mix.musicEnabled?0:sceneTracks[t.scene].volume*(mix.musicVolume/16);}
+function target(t:Track){return ducks.size||!mix.musicEnabled?0:(sceneTracks[t.scene]?.volume??0)*(mix.musicVolume/16);}
 function fade(t:Track,to:number,seconds=CROSSFADE_SECONDS){if(!ctx)return;const now=ctx.currentTime,p=t.gain.gain;p.cancelScheduledValues(now);p.setValueAtTime(p.value,now);p.linearRampToValueAtTime(to,now+seconds);}
 function retire(t:Track){retiring.add(t);fade(t,0);t.timer=setTimeout(()=>dispose(t),CROSSFADE_SECONDS*1000+80);}
 function reconcile(){
  if(!mix.musicEnabled||mix.musicVolume===0||!visible()){stopTracks();return;}
  if(!unlocked||!ctx||ctx.state!=="running")return;
  if(pending&&pending.scene!==desired){const p=pending;pending=null;dispose(p);}
- if(desired==="silent"){if(current){const old=current;current=null;retire(old);}return;}
+ if(!sceneTracks[desired]){if(current){const old=current;current=null;retire(old);}return;}
  if(current?.scene===desired){return;}
  if(pending?.scene===desired)return;
- const c=ctx,scene=desired,spec=sceneTracks[scene];
+ const c=ctx,scene=desired,spec=sceneTracks[scene];if(!spec||scene==="silent")return;
  try{const audio=new Audio(spec.url);audio.preload="none";audio.loop=true;const source=c.createMediaElementSource(audio),gain=c.createGain();gain.gain.value=0;source.connect(gain).connect(c.destination);const t:Track={scene,audio,source,gain,timer:null};pending=t;
   void audio.play().then(()=>{if(pending!==t||!mix.musicEnabled||mix.musicVolume===0||!visible()||desired!==scene){dispose(t);return;}pending=null;const previous=current;current=t;if(previous)retire(previous);fade(t,target(t));}).catch(()=>{if(pending===t)pending=null;dispose(t);});
  }catch{/* Audio must never prevent study. */}
 }
 function reconcileSoon(){if(scheduled)return;scheduled=true;queueMicrotask(()=>{scheduled=false;reconcile();});}
+export function getAudioScene(){return desired;}
 export function setAudioScene(scene:AudioScene){if(desired===scene)return;desired=scene;reconcileSoon();}
 export function setSfxEnabled(value:boolean){enabled=value;try{localStorage.setItem(preferenceKey,value?"1":"0");}catch{}if(!value)stopShots();}
 export function sfxEnabled(){return enabled;}
 export function beginSpeechDucking(){const key=Symbol();ducks.add(key);stopShots();if(current)fade(current,0,.08);if(pending)fade(pending,0,.08);for(const t of retiring)fade(t,0,.08);return()=>{ducks.delete(key);if(!ducks.size&&current&&mix.musicEnabled&&visible())fade(current,target(current),.25);};}
 function buffer(c:AudioContext,url:string){let p=cache.get(url);if(!p){p=fetch(url,{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("audio");return r.arrayBuffer();}).then(data=>c.decodeAudioData(data));cache.set(url,p);void p.catch(()=>{if(cache.get(url)===p)cache.delete(url);});}return p;}
 function volume(name:SfxName){return (["tap","nav","select","back"].includes(name) ? .63 : name==="bossLaugh" ? .8 : name==="launch" ? .71 : 1)*mix.effectsVolume/100;}
-async function perform(name:SfxName,token:number):Promise<boolean>{
+async function perform(name:SfxName,token:number,url:string=SFX[name]):Promise<boolean>{
  const c=ctx;if(!enabled||!unlocked||!visible()||!c||ducks.size||token!==epoch||(name==="launch"&&!launchReady))return false;
- try{if(c.state!=="running")await c.resume();const clip=await buffer(c,SFX[name]);if(!enabled||!visible()||ducks.size||token!==epoch||c.state!=="running"||(name==="launch"&&!launchReady))return false;
+ try{if(c.state!=="running")await c.resume();const clip=await buffer(c,url);if(!enabled||!visible()||ducks.size||token!==epoch||c.state!=="running"||(name==="launch"&&!launchReady))return false;
   if(shots.size>=3){const old=shots.values().next().value;if(old){try{old.source.stop();}catch{}shots.delete(old);}}
   const source=c.createBufferSource(),gain=c.createGain();source.buffer=clip;gain.gain.value=volume(name);source.connect(gain).connect(c.destination);const shot={source,gain,name};shots.add(shot);
   return await new Promise<boolean>(resolve=>{source.onended=()=>{shots.delete(shot);try{source.disconnect();gain.disconnect();}catch{}resolve(token===epoch);};source.start();});
  }catch{return false;}
 }
+export function playRoomEffect(kind:RoomKind,effect:RoomEffect){const path=roomPresentation[kind].effects[effect];if(!path||!enabled||!unlocked||!visible()||ducks.size||!ctx)return false;void perform("nav",epoch,path);return true;}
 export function playSfx(name:SfxName){if((name==="launch"&&!launchReady)||!enabled||!unlocked||!visible()||ducks.size||!ctx)return false;const now=Date.now();if(now-(last[name]??0)<100)return false;last[name]=now;void perform(name,epoch);return true;}
 function remember(key:string){if(played.has(key))return false;played.add(key);if(played.size>800){const first=played.values().next().value;if(first)played.delete(first);}return true;}
 export function playSfxOnce(name:SfxName,key:string){if(["complete","reviewComplete","victory","reward","unlock"].includes(name))haptic("complete",name+":"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember(name+":"+key))return false;return playSfx(name);}
