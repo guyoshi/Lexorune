@@ -10,14 +10,16 @@ const now=Math.floor(Date.now()/1000),user={id:"e030b2b2-7ac0-4b1f-8ca0-55f34e25
 const enc=x=>Buffer.from(JSON.stringify(x)).toString("base64url");
 const session={access_token:enc({alg:"HS256",typ:"JWT"})+"."+enc({sub:user.id,exp:now+3600,role:"authenticated"})+".fixture",refresh_token:"fixture-only",token_type:"bearer",expires_in:3600,expires_at:now+3600,user};
 async function network(c,google=false){
+ let savedProfile=null;
  await c.route(api+"/**",async route=>{
  const req=route.request(),path=new URL(req.url()).pathname,headers={"access-control-allow-origin":origin,"access-control-allow-headers":"*","access-control-allow-methods":"GET,POST,PATCH,OPTIONS,DELETE","content-type":"application/json"};
  if(req.method()==="OPTIONS")return route.fulfill({status:204,headers});
  if(path==="/auth/v1/settings")return route.fulfill({headers,json:{external:{google}}});
  if(path==="/auth/v1/token")return route.fulfill({headers,json:session});
+ if(path==="/auth/v1/signup"){const data=req.postDataJSON()?.data??{};return route.fulfill({headers,json:{...session,user:{...user,user_metadata:data}}});}
  if(path==="/auth/v1/user")return route.fulfill({headers,json:user});
  if(path==="/functions/v1/studio")return route.fulfill({headers,json:{admin:false}});
- if(path==="/rest/v1/profiles")return route.fulfill({headers,body:"null"});
+ if(path==="/rest/v1/profiles"){if(req.method()==="POST"||req.method()==="PATCH"){savedProfile={...savedProfile,...req.postDataJSON()};return route.fulfill({headers,json:savedProfile});}return route.fulfill({headers,json:savedProfile});}
  return route.fulfill({headers,json:[]});
  });
 }
@@ -37,6 +39,22 @@ try{
  await p.getByRole("heading",{name:"Entrar",exact:true}).waitFor();
  await c.close();
  }
+ const c=await browser.newContext({...devices["Pixel 7"],locale:"pt-BR"});await network(c);const p=await c.newPage();await p.goto(origin);
+ await p.getByRole("button",{name:"Começar agora",exact:true}).click();
+ await p.getByRole("button",{name:/English.*Reino Unido/}).click();
+ await p.locator("#email").fill("fixture@example.invalid");await p.locator("#password").fill("fixture-password-only");
+ const passwordInputs=p.locator('input[type="password"]');if(await passwordInputs.count()>1)await passwordInputs.nth(1).fill("fixture-password-only");
+ await p.getByRole("button",{name:"Criar conta",exact:true}).click();
+ await p.getByRole("heading",{name:"Como podemos chamar você?"}).waitFor();
+ await p.getByRole("textbox",{name:"Seu nome"}).fill("Teste");await p.getByRole("button",{name:"Continuar",exact:true}).click();
+ await p.locator("#origin").selectOption("BR");await p.getByRole("button",{name:"Continuar",exact:true}).click();
+ await p.getByRole("heading",{name:"Conhece outros idiomas? (opcional)"}).waitFor();
+ await p.getByRole("button",{name:"Pular",exact:true}).click();
+ await p.getByRole("heading",{name:"O que você já sabe?"}).waitFor();
+ assert.equal(await p.getByRole("heading",{name:"Qual idioma quer aprender?"}).count(),0);
+ assert.equal(await p.locator("#adventure-ui-language").count(),0);
+ assert.equal(await p.evaluate(id=>localStorage.getItem("lexorune:first-target:"+id),user.id),"en-GB");
+ await c.close();
 }finally{await browser.close();}
 const dir=await mkdtemp(join(tmpdir(),"lexorune-auth-"));
 try{

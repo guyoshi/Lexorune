@@ -25,7 +25,7 @@ test("both maps retain pinch and overview without +/- buttons or overlay heading
 });
 test("Gemini can be selected, persisted and opened in manual handoff",()=>{
  assert.equal(editableProfile({...defaultProfile("test"),preferred_ai:"gemini"}).preferred_ai,"gemini");
- assert.match(read("src/LearnerApp.tsx"),/\['gemini','Gemini'\]/);
+ assert.doesNotMatch(read("src/LearnerApp.tsx"),/Qual IA prefere usar\?/);
  assert.match(read("src/ProfileEditor.tsx"),/\["gemini","Gemini"\]/);
  assert.match(read("src/AiHandoff.tsx"),/preferredAi==="gemini"\?"https:\/\/gemini\.google\.com\/app"/);
  assert.match(read("supabase/migrations/20261208104342_allow_gemini_preferred_ai.sql"),/'chatgpt','claude','gemini','other'/);
