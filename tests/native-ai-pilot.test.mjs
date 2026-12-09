@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import {parsePilotInput,pilotMessages,pilotReservation,parsePilotReply,pilotMaxCompletion} from "../supabase/functions/native-ai-pilot/protocol.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("synthetic native AI requests are constrained, independent of real learner history",()=>{
- const a=parsePilotInput({purpose:"real_life",variant:"es-ES",ui:"pt-BR",message:"¡Buenas!",history:"private",model:"other"});assert.ok(a);assert.deepEqual(Object.keys(a),["purpose","variant","ui","message"]);
+ const a=parsePilotInput({purpose:"real_life",variant:"es-ES",ui:"pt-BR",message:"¡Buenas!",model:"other"});assert.ok(a);assert.deepEqual(Object.keys(a),["purpose","variant","ui","message"]);
  const messages=pilotMessages(a);assert.equal(messages[1].content,"¡Buenas!");assert.match(messages[0].content,/Accept valid expressions not yet taught/);assert.match(messages[0].content,/do not mark them mastered/);assert.ok(pilotReservation(messages)<=3500);
  assert.equal(parsePilotInput({...a,message:"x".repeat(401)}),null);assert.equal(parsePilotInput({...a,purpose:"unknown"}),null);
  assert.equal(pilotMaxCompletion,512);
@@ -21,3 +21,5 @@ test("disabled-by-default pilot, real admin authentication, reservation before o
  assert.match(s,/if\(reservation.data!=="reserved"\)return/);assert.match(sql,/pg_advisory_xact_lock/);assert.match(sql,/month_limit/);assert.match(sql,/revoke all on function.*from public,anon,authenticated/);assert.doesNotMatch(s,/locale_phase_approvals|world_approvals|island_study_receipts/);
  assert.match(studio,/<StudioNativeAi\/><StudioAiLab\/>/);
 });
+
+test("bounded previous chat turn and invalid history rejected",()=>{const base={purpose:"question",variant:"en-GB",ui:"en-GB",message:"Why?"};assert.equal(parsePilotInput({...base,history:"private"}),null);assert.equal(parsePilotInput({...base,history:{learner:"x".repeat(241),lexo:"hi"}}),null);const x=parsePilotInput({...base,history:{learner:"Hi",lexo:"Hello"}});assert.equal(pilotMessages(x).length,4);assert.ok(pilotReservation(pilotMessages(x))<=3500);});
