@@ -1,3 +1,4 @@
+import {BackButton} from "./PageHeader";
 import {BackHistoryContext,useScreenHistory,useBackLayer} from "./lib/use-back-history";
 import {adultMemoryEligible} from "./lib/personal-memory";
 import {MemoryConsent} from "./MemoryConsent";
@@ -63,7 +64,7 @@ function Choices({items,value,onChange}:{items:readonly Pair[];value:string;onCh
 function Wizard({step,total,title,lexo,lexoKey,face,children,canNext,busy,lastLabel,onNext,onBack,notice}:{step:number;total:number;title:string;lexo?:string;lexoKey?:string;face?:string;children:ReactNode;canNext:boolean;busy:boolean;lastLabel:string;onNext:()=>void;onBack:()=>void;notice:string}){
  const {t}=useUi();
  useBackLayer(step,()=>{if(busy)return false;onBack();return true;},30);
- return <div className="wizard"><div className="progress-label"><span>{t("Passo")} {step+1} {t("de")} {total}</span><progress max={total} value={step+1}/></div>{lexo&&<RuneCompanion key={lexoKey} face={face} say={lexo} type={{key:lexoKey,speed:30}}/>}<h2 id="heading" className={lexo?"wizard-accessible-heading":undefined}>{title}</h2><div className="step-body">{children}</div>{notice&&<p role="alert" className="notice">{notice}</p>}<button className="wizard-next" disabled={!canNext||busy} onClick={onNext}>{busy?t("Salvando…"):step===total-1?lastLabel:t("Continuar")}</button>{step>0&&<button className="secondary" disabled={busy} onClick={onBack}>{t("Voltar")}</button>}</div>;
+ return <div className="wizard"><div className="wizard-progress-heading">{step>0&&<BackButton disabled={busy} onBack={onBack}/>}<div className="progress-label"><span>{t("Passo")} {step+1} {t("de")} {total}</span><progress max={total} value={step+1}/></div></div>{lexo&&<RuneCompanion key={lexoKey} face={face} say={lexo} type={{key:lexoKey,speed:30}}/>}<h2 id="heading" className={lexo?"wizard-accessible-heading":undefined}>{title}</h2><div className="step-body">{children}</div>{notice&&<p role="alert" className="notice">{notice}</p>}<button className="wizard-next" disabled={!canNext||busy} onClick={onNext}>{busy?t("Salvando…"):step===total-1?lastLabel:t("Continuar")}</button></div>;
 }
 function ProfileWizard({initial,initialTarget,onSave,onCancel}:{initial:Profile;initialTarget?:string;onSave:(p:Profile,firstTarget:string)=>Promise<void>;onCancel?:()=>void}){
  const {t,locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
