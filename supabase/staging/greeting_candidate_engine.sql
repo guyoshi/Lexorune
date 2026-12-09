@@ -7,7 +7,7 @@ alter table lexorune_private.greeting_candidate_enrollment enable row level secu
 revoke all on lexorune_private.greeting_candidate_enrollment from public,anon,authenticated;
 create table lexorune_private.phase_revision_evidence(
  adventure_id uuid not null,user_id uuid not null,phase_id text not null,target_locale text not null,route_version text not null,content_revision text not null,
- transfer_run_id uuid not null,transfer_at timestamptz not null,
+ transfer_run_id uuid not null,transfer_at timestamptz not null,granted_route_access boolean not null,
  retention_run_id uuid,retained_at timestamptz,
  primary key(adventure_id,phase_id,target_locale,route_version,content_revision),
  foreign key(adventure_id,user_id) references public.adventures(id,user_id) on delete cascade,
