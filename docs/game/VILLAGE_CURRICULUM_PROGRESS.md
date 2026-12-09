@@ -16,3 +16,5 @@ Pedido do criador: completar aulas e avaliações e integrar a passagem real Ilh
 4. Testar navegador autenticado, deploy, arte e desempenho. Segredos persistentes e áudio de modelos aprovados da Vila pendentes. Nenhum livro criado. Versão 0.2.0 mantida.
 
 09/12/2026 — Atlas continental ampliado e cenários visuais da Vila integrados à prévia e ao componente de mapa da jornada. Percursos EN/ES seguem as rotas já autoradas, sem gerar fases novas nem alterar avaliação. Biblioteca usa um único interior/catálogo padrão e símbolo de livro depois de descoberta; acervo permanece vazio. O trabalho visual não fecha as pendências curriculares e SQL acima.
+
+09/12/2026 — Verificação: commit 79a9fce34ee8ef4fd0dd5dc2cd4e13c2ac92d2fe, GitHub Actions 48281398680 concluído com sucesso: 283/283 testes, TypeScript/Vite build e audit de produção sem vulnerabilidades reportadas. O commit anterior falhou em um teste por codificação de texto português no transporte; corrigido e reexecutado. Navegador autenticado, mobile, Supabase e publicação ainda não verificados.
