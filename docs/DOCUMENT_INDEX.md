@@ -1,5 +1,5 @@
 # Inventário de documentos e recursos
-Base Git a69c2bae7ace8a438f566c2fb8b9320c085482f8; inventário de caminhos, não auditoria individual. Cada domínio deve ser consolidado conforme [padrão](standards/DOCUMENTATION_STANDARD.md). O roteador é [comece aqui](00_START_HERE.md). Status de cada documento legado deve ser conferido pelo conteúdo/ADR; nomes não comprovam vigência. Atualizar índice com cada adição/movimentação/remoção de docs.
+Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não auditoria individual. Cada domínio deve ser consolidado conforme [padrão](standards/DOCUMENTATION_STANDARD.md). [Comece aqui](00_START_HERE.md). Atualizar índice com cada adição/movimentação/remoção.
 
 - [00_START_HERE.md](00_START_HERE.md)
 - [01_PROJECT_CHARTER.md](01_PROJECT_CHARTER.md)
@@ -60,6 +60,7 @@ Base Git a69c2bae7ace8a438f566c2fb8b9320c085482f8; inventário de caminhos, não
 - [game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md](game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md)
 - [game/WORLD_CATALOG.md](game/WORLD_CATALOG.md)
 - [game/WORLD_OPTIONAL_SPACES.md](game/WORLD_OPTIONAL_SPACES.md)
+- [history/DEVELOPMENT_RECORDS_2026-12-09.md](history/DEVELOPMENT_RECORDS_2026-12-09.md)
 - [management/IDEAS.md](management/IDEAS.md)
 - [management/MILESTONES.md](management/MILESTONES.md)
 - [pedagogy/ADAPTIVE_SYNC_PILOT.md](pedagogy/ADAPTIVE_SYNC_PILOT.md)

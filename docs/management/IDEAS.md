@@ -14,3 +14,21 @@ Status: vigente. Toda ideia nova do Gui entra aqui no momento em que for apresen
 Inventário inicial parcial; recuperar ideias históricas de ADRs, handoff, roadmap e propostas durante auditoria, sem inventar status. Para ideias novas, adicionar origem, critérios, decisão, dependências e evidência/link conforme evolui.
 
 Implementada nestas entradas significa contrato/registro gravado, não aplicação em todos os mundos nem promoção de versão. Ver [commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8).
+
+## Ideias recuperadas dos documentos centrais
+| ID | Data | Ideia / origem | Status | Marco / dependências |
+|---|---|---|---|---|
+| I-010 | 08/12/2026 | Studio focado em observação real, QA e calibração, não editor duplicado | implementada (parcial) | 0.3/0.8 / [Studio](../technical/STUDIO_IMPLEMENTATION.md) |
+| I-011 | 08/12/2026 | Pronúncia local automática na repetição elegível, sem nota/gate | implementada (piloto) | 0.3 / [Pronunciada](../technical/PRONUNCIADA_PILOT.md) |
+| I-012 | 09/12/2026 | Biblioteca global seis gêneros, livros só após novo pedido | aprovada (prévia) | 0.3 / [biblioteca](../game/LIBRARY_EDITORIAL_DESIGN.md) |
+| I-013 | 09/12/2026 | Memória global consentida e perguntas naturais nos mundos | implementada (parcial) | 0.3/0.8 / [consentimento](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md) |
+| I-014 | 09/12/2026 | IA nativa pedagógica, dúvidas, aplicação espontânea, voz futura | aprovada (piloto interno) | 0.6/0.8 / [piloto](../technical/NATIVE_AI_PILOT.md) |
+| I-015 | 09/12/2026 | Chegada cinematográfica atlas e mapa local | implementada (Ilha) | 0.3 / [chegada](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md) |
+| I-016 | 09/12/2026 | Evento mudança de plataforma/aviso de partida Deserto | ideia | 0.4 / [arte](../game/DESERT_MAP_ART.md), decisão futura |
+| I-017 | 07/12/2026 | Segredos ambientais sem anúncio, ajuda contextual | aprovada (parcial) | 0.3/0.4 / [espaços](../game/WORLD_OPTIONAL_SPACES.md) |
+| I-018 | 08/12/2026 | Lexo progressivamente no alvo, adaptação de humor, catálogo | implementada (piloto) | 0.3–0.7 / [progressão](../pedagogy/LEXO_LANGUAGE_PROGRESSION.md) |
+| I-019 | 05/12/2026 | Intercâmbio manual, Drive, GitHub, MCP comparáveis e privados | aprovada (parcial) | 0.6/0.8 / [ADR 0014](../decisions/0014-provider-independent-ai-and-zero-cost-pilot.md) |
+| I-020 | 05/12/2026 | ICS e prompt de lembrete | aprovada | marco a confirmar / [roadmap histórico](https://github.com/guyoshi/Lexorune/blob/d48e76dd50d2dc99c7f1d374a215f50303db2c23/docs/05_ROADMAP.md) |
+| I-021 | 05/12/2026 | Avaliar OAuth e Web Push | ideia | marco a confirmar / [roadmap histórico](https://github.com/guyoshi/Lexorune/blob/d48e76dd50d2dc99c7f1d374a215f50303db2c23/docs/05_ROADMAP.md) |
+| I-022 | 09/12/2026 | Localizar perguntas pessoais e utilizar preferências registradas no diálogo do Lexo | implementada | [d48e76d](https://github.com/guyoshi/Lexorune/commit/d48e76dd50d2dc99c7f1d374a215f50303db2c23), validação real pendente |
+Não esgota ideias históricas; conferir status e fonte antes de implementar.

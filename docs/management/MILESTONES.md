@@ -12,7 +12,7 @@ Versão de referência: 0.2.0 (package.json). Os critérios abaixo são decompos
 | 1.0.0 — primeira versão comercial estável | G10-1 critérios RC comprovados e regressão final; G10-2 escopo comercial explícito, autorizações de operação/publicação e requisitos aplicáveis satisfeitos; G10-3 publicação/monitoramento, suporte e comunicação verdadeiros, sem prometer níveis não comprovados | pendente |
 
 ## Próxima entrega / 0.3
-- G03-1: reorganização documental iniciada; falta auditoria individual e migração de código/conteúdo/assets, teste e CI.
+- G03-1: governança e CI comprovados no incremento anterior; documentos centrais consolidados nesta unidade, auditoria especializada, migração de código/conteúdo/assets e simulação ainda pendentes.
 - G03-2: [contrato](../pedagogy/LESSON_AUTHORING_CONTRACT.md) registra pendência prioritária de 203 unidades base; não expandir/liberar antes da auditoria e integração.
 - G03-3: [validação Ilha](../pedagogy/ISLAND_VALIDATION_2026-12-08.md) tem evidências automáticas e SQL; E2E autenticado físico, áudio e multiaparelho real não comprovados.
 - G03-4: [Vila](../game/VILLAGE_CURRICULUM_PROGRESS.md) estágio/preview, desativada; oral/recombinação/revisão e liberação pendentes.
@@ -22,7 +22,7 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 | Gate | Status | Evidência | Restante |
 |---|---|---|---|
-| G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Auditoria, migração, verificação CI e simulação de agente |
+| G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Consolidação central feita; auditoria especializada, migração, CI desta unidade e simulação de agente |
 | G03-2 | pendente | — | Comprovar critérios do gate acima |
 | G03-3 | pendente | — | Comprovar critérios do gate acima |
 | G03-4 | pendente | — | Comprovar critérios do gate acima |

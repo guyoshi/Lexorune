@@ -13,3 +13,6 @@ Ao concluir trabalho, atualizar gate ou ideia afetada, estado atual conciso, cha
 
 ## Verificações automatizadas
 O teste tests/documentation-governance.test.mjs verifica links dos documentos de entrada/padrão, inventário de docs, IDs/estados de gates e bloqueia versão 0.3+ sem gates cumulativos comprovados no registro. O teste verifica presença/estrutura das evidências, não sua verdade; revisar evidências manualmente. Ao adicionar, mover ou remover docs, atualizar DOCUMENT_INDEX no mesmo commit. Não tornar todo histórico fonte de regra nem exigir links históricos funcionais antes de sua migração individual.
+
+## Documentos centrais após consolidação
+03_REQUIREMENTS_MATRIX mantém IDs históricos; 04_CURRENT_STATE resume fatos; 05_ROADMAP aponta para marcos; 06_HANDOFF contém próxima unidade; 07_RESUME_PLAN somente procedimento; KNOWN_ISSUES reúne bloqueios transversais. Históricos integrais: [índice congelado](../history/DEVELOPMENT_RECORDS_2026-12-09.md). Não acumular logs duplicados; registrar entrega uma vez em CHANGELOG ou relatório de domínio e ligar evidência ao gate.
