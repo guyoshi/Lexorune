@@ -13,8 +13,8 @@ export const SFX={
  welcome:file("major-victory-welcome"),tip:file("tip-important"),help:file("tip-help"),bossLaugh:file("boss-laugh"),popup:file("popup-notification"),launch:file("app-opening")
 } as const;
 export type SfxName=keyof typeof SFX;
-export type AudioScene="silent"|"world"|"archipelago"|"library"|"cinema"|"games";
-export const sceneTracks={silent:null,world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},library:roomPresentation.library.music,cinema:null,games:roomPresentation.games.music} as const;
+export type AudioScene="silent"|"onboarding"|"world"|"archipelago"|"library"|"cinema"|"games";
+export const sceneTracks={silent:null,onboarding:{url:"/audio/music/onboarding.mp3",volume:.12},world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},library:roomPresentation.library.music,cinema:null,games:roomPresentation.games.music} as const;
 export const CROSSFADE_SECONDS=1.2;
 const preferenceKey="lexorune:sound-enabled";
 function savedPreference(){try{return typeof localStorage==="undefined"||localStorage.getItem(preferenceKey)!=="0";}catch{return true;}}
@@ -42,7 +42,7 @@ function dispose(t:Track){if(t.timer!==null)clearTimeout(t.timer);t.timer=null;t
 function stopTracks(){if(pending){const p=pending;pending=null;dispose(p);}if(current){dispose(current);current=null;}for(const t of [...retiring])dispose(t);}
 function target(t:Track){return ducks.size||!mix.musicEnabled?0:(sceneTracks[t.scene]?.volume??0)*(mix.musicVolume/16);}
 function fade(t:Track,to:number,seconds=CROSSFADE_SECONDS){if(!ctx)return;const now=ctx.currentTime,p=t.gain.gain;p.cancelScheduledValues(now);p.setValueAtTime(p.value,now);p.linearRampToValueAtTime(to,now+seconds);}
-function retire(t:Track){retiring.add(t);fade(t,0);t.timer=setTimeout(()=>dispose(t),CROSSFADE_SECONDS*1000+80);}
+function retire(t:Track,seconds=CROSSFADE_SECONDS){if(seconds<=0){dispose(t);return;}retiring.add(t);fade(t,0,seconds);t.timer=setTimeout(()=>dispose(t),seconds*1000+80);}
 function reconcile(){
  if(!mix.musicEnabled||mix.musicVolume===0||!visible()){stopTracks();return;}
  if(!unlocked||!ctx||ctx.state!=="running")return;
@@ -57,6 +57,8 @@ function reconcile(){
 }
 function reconcileSoon(){if(scheduled)return;scheduled=true;queueMicrotask(()=>{scheduled=false;reconcile();});}
 export function getAudioScene(){return desired;}
+// The first journey white-out is 450 ms; cancel any in-flight playback as well.
+export function finishOnboardingMusic(seconds=.45){if(desired!=="onboarding")return;desired="silent";if(pending?.scene==="onboarding"){const p=pending;pending=null;dispose(p);}if(current?.scene==="onboarding"){const old=current;current=null;retire(old,seconds);}reconcileSoon();}
 export function setAudioScene(scene:AudioScene){if(desired===scene)return;desired=scene;reconcileSoon();}
 export function setSfxEnabled(value:boolean){enabled=value;try{localStorage.setItem(preferenceKey,value?"1":"0");}catch{}if(!value)stopShots();}
 export function sfxEnabled(){return enabled;}
