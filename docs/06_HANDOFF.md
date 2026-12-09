@@ -13,3 +13,5 @@ Consultar [auditoria](technical/PERFORMANCE_AUDIT.md), preservar mudanças, medi
 
 
 Artes das salas opcionais (09/12/2026): três WebP em `public/worlds/{02-village,03-forest,04-city}/locations`, manifesto conectado; conteúdo e sons seguem ausentes, mundo do aluno não foi liberado. Conferir CI e renderização responsiva no Studio. Ver [contrato](game/OPTIONAL_ROOM_EXPERIENCE.md).
+
+09/12/2026 — Redesign aprovado das aulas (`LessonPrompt`/`LessonExpression`, paletas exclusivas) e Central de Qualidade no Studio com backend/SQL preparado em staging, gate de coleta OFF. [Design](game/DESIGN_SYSTEM.md) e [contrato qualidade/privacidade](pedagogy/LESSON_QUALITY.md). Próximo: confirmar CI final, browser claro/escuro e dispositivo; validar schema real em ambiente descartável, consentimento/expurgo/reset e revisão de privacidade antes de instalação e ativação. Versão e gates curriculares mantidos. Sem coleta real ou deploy do backend nesta entrega.
