@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const read=p=>readFileSync(resolve(root,p),"utf8");
 const inventory="docs/DOCUMENT_INDEX.md";
-const routed=["AGENTS.md","docs/00_START_HERE.md","docs/01_PROJECT_CHARTER.md","docs/releases/VERSION_POLICY.md","docs/standards/DOCUMENTATION_STANDARD.md","docs/standards/CONTENT_ARCHITECTURE.md","docs/standards/WORLD_CREATION_STANDARD.md","docs/standards/BENCHMARK_STANDARD.md","docs/management/MILESTONES.md","docs/management/IDEAS.md",inventory];
+const routed=["AGENTS.md","docs/00_START_HERE.md","docs/01_PROJECT_CHARTER.md","docs/releases/VERSION_POLICY.md","docs/standards/DOCUMENTATION_STANDARD.md","docs/standards/CONTENT_ARCHITECTURE.md","docs/standards/WORLD_CREATION_STANDARD.md","docs/standards/BENCHMARK_STANDARD.md","docs/standards/PEDAGOGY_GAME_ROUTING.md","docs/management/MILESTONES.md","docs/management/IDEAS.md",inventory];
 test("governance entry points and local links resolve",()=>{
  for(const file of routed){
   for(const [,target] of read(file).matchAll(/\[[^\]\n]+\]\(([^)\n]+)\)/g)){
