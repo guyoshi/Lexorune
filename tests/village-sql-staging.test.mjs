@@ -16,3 +16,12 @@ test("staged Village migration matches authored source and remains closed",()=>{
  assert.match(ddl,/when r\.world_id='village'/);
  assert.match(ddl,/if new\.world_id='village'/);
 });
+
+test("authenticated reads hide staged phases and routes without using legacy phase enabled",()=>{
+ const sql=readFileSync(new URL("../supabase/migrations/20261209111458_hide_disabled_village_curriculum_from_authenticated.sql",import.meta.url),"utf8");
+ assert.match(sql,/ALTER POLICY "curriculum read phases"/);
+ assert.match(sql,/ALTER POLICY "read locale curriculum"/);
+ assert.match(sql,/USING \(released AND EXISTS/);
+ assert.match(sql,/w\.enabled AND w\.curriculum_version/);
+ assert.doesNotMatch(sql,/USING \(enabled AND/);
+});
