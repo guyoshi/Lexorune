@@ -1,0 +1,13 @@
+import {useEffect,useState} from "react";
+import {useUi} from "./lib/i18n";
+import {supabase} from "./lib/supabase";
+type Status={available:boolean;eligible:boolean;consented:boolean};
+function parseStatus(v:unknown):Status{if(!v||typeof v!=="object")throw Error("quality status");const x=v as Partial<Status>;if(typeof x.available!=="boolean"||typeof x.eligible!=="boolean"||typeof x.consented!=="boolean")throw Error("quality status");return x as Status;}
+export function LessonQualityConsent(){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
+ const [status,setStatus]=useState<Status|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false);
+ useEffect(()=>{let alive=true;if(supabase)void supabase.rpc("lexorune_quality_consent_v1",{p_enabled:null}).then(r=>{if(alive&&!r.error)try{setStatus(parseStatus(r.data));}catch{/* optional unavailable */}}).catch(()=>{});return()=>{alive=false;};},[]);
+ async function change(enabled:boolean){if(!supabase||busy)return;setBusy(true);setError(false);try{const r=await supabase.rpc("lexorune_quality_consent_v1",{p_enabled:enabled});if(r.error)throw r.error;setStatus(parseStatus(r.data));}catch{setError(true);}finally{setBusy(false);}}
+ if(!status||(!status.consented&&(!status.available||!status.eligible)))return null;
+ return <section className="notice quality-consent"><h3>{l("Ajudar a melhorar as aulas","Help improve lessons")}</h3><p>{l("Opcional. No piloto, o Lexorune pode guardar por até 90 dias amostras de respostas curtas de cumprimentos e despedidas, para investigar erros de correção. Não inclui conversas, gravações ou memória pessoal. O Studio mostra apenas grupos de pelo menos cinco participantes. Sua aprendizagem não depende disso.","Optional. In the pilot, Lexorune may keep samples of short greeting and farewell answers for up to 90 days to investigate grading errors. This excludes chats, recordings and personal memory. Studio only shows groups of at least five participants. Your learning does not depend on this.")}</p><p>{status.consented?l("Participação ativa.","Participation enabled."):l("Você não participa.","You are not participating.")}</p>{status.consented?<button className="secondary" disabled={busy} onClick={()=>void change(false)}>{l("Retirar autorização e apagar amostras","Withdraw permission and delete samples")}</button>:<button className="secondary" disabled={busy} onClick={()=>void change(true)}>{l("Autorizar participação opcional","Allow optional participation")}</button>}{error&&<p role="alert">{l("Não conseguimos atualizar. Tente novamente.","Could not update. Please try again.")}</p>}</section>;
+}
