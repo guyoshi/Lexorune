@@ -1,3 +1,4 @@
+import {StudioLessonQuality} from "./StudioLessonQuality";
 import {StudioGreetingRevision} from "./StudioGreetingRevision";
 import {StudioNativeAi} from "./StudioNativeAi";
 import {StudioSpaces} from "./StudioSpaces";
@@ -28,7 +29,7 @@ import {AnnouncementCard} from "./ReleaseNotice";
 import {announcementTemplate,parseAnnouncement} from "./lib/release-announcements";
 import {buildId,devices,variants,statuses,studioTests,validationFor,countPassed} from "./lib/studio";
 import type {Device,Variant,TestStatus,Snapshot,Validation} from "./lib/studio";
-type Section="overview"|"validation"|"voice"|"lessons"|"review"|"curriculum"|"media"|"releases"|"ai"|"lexo"|"spaces";
+type Section="overview"|"validation"|"voice"|"lessons"|"review"|"curriculum"|"media"|"releases"|"ai"|"lexo"|"spaces"|"quality";
 type ModuleGroup="management"|"learning"|"content"|"technology";
 const moduleGroups:readonly {id:ModuleGroup;pt:string;en:string}[]=[{id:"management",pt:"Gestão",en:"Management"},{id:"learning",pt:"Aprendizagem",en:"Learning"},{id:"content",pt:"Conteúdo",en:"Content"},{id:"technology",pt:"Tecnologia",en:"Technology"}];
 const modules:readonly {id:Section;icon:string;pt:string;en:string;group:ModuleGroup}[]=[
@@ -36,6 +37,7 @@ const modules:readonly {id:Section;icon:string;pt:string;en:string;group:ModuleG
  {id:"validation",group:"management",icon:"check",pt:"Validação",en:"Validation"},
  {id:"voice",group:"learning",icon:"mic",pt:"Voz",en:"Voice"},
  {id:"lessons",group:"learning",icon:"book",pt:"Aulas",en:"Lessons"},
+ {id:"quality",group:"learning",icon:"check",pt:"Qualidade das aulas",en:"Lesson quality"},
  {id:"spaces",group:"content",icon:"map",pt:"Espaços opcionais",en:"Optional spaces"},
  {id:"lexo",group:"content",icon:"chat",pt:"Falas do Lexo",en:"Lexo dialogue"},
  {id:"ai",group:"technology",icon:"plug",pt:"IA e personalização",en:"AI and personalisation"},
@@ -57,6 +59,7 @@ export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<
  {section==="overview"&&<Overview snapshot={snapshot} onRefresh={()=>setReload(n=>n+1)} onValidate={()=>setSection("validation")}/>}
  {section==="validation"&&<><div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div><ValidationPanel rows={snapshot.validations} onSave={update}/></>}
  {section==="voice"&&<VoiceLab/>}
+ {section==="quality"&&<StudioLessonQuality/>}
  {section==="lessons"&&<><StudioGreetingRevision/><EarlyIslandLab embedded/><VillagePreview/><UpcomingWorldPreview/></>}
  {section==="spaces"&&<StudioSpaces onAudio={()=>setSection("media")}/>}
  {section==="lexo"&&<StudioLexoCatalogue/>}
