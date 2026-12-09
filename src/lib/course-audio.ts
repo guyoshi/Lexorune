@@ -1,20 +1,34 @@
-import {beginSpeechDucking} from "./sfx.ts";
+import {beginSpeechDucking,coursePlaybackContext} from "./sfx.ts";
 import {supabase} from "./supabase";
 import {courseAudioBucket,courseAudioKey} from "./audio-key";
 import {createSpeechPlayer} from "./speech";
 import type {AudioState} from "./speech";
-// Existing approved assets first, device speech only as a fallback. No generation from learner clicks.
+// Approved assets first, device speech only as a fallback. No generation from learner clicks.
+// The shared Web Audio context is unlocked only by a real gesture; a slow download must
+// not lose the activation needed by a newly created HTMLAudioElement.
 export function createCourseAudioPlayer(){
- const speech=createSpeechPlayer();let token=0,player:HTMLAudioElement|null=null,url:string|null=null,timer:ReturnType<typeof setTimeout>|null=null,release:(()=>void)|null=null;
+ const speech=createSpeechPlayer();let token=0,player:HTMLAudioElement|null=null,source:AudioBufferSourceNode|null=null,url:string|null=null,timer:ReturnType<typeof setTimeout>|null=null,release:(()=>void)|null=null;
  function unduck(){release?.();release=null;}
- function clear(){if(timer!==null){clearTimeout(timer);timer=null;}if(player){player.onended=null;player.onerror=null;player.pause();player.removeAttribute("src");player=null;}if(url){URL.revokeObjectURL(url);url=null;}}
+ function clear(){if(timer!==null){clearTimeout(timer);timer=null;}if(source){source.onended=null;try{source.stop();}catch{}source.disconnect();source=null;}if(player){player.onended=null;player.onerror=null;player.pause();player.removeAttribute("src");player=null;}if(url){URL.revokeObjectURL(url);url=null;}}
  function stop(){token++;clear();speech.stop();unduck();}
  function play(text:string,locale:string,notify:(state:AudioState)=>void){
   stop();release=beginSpeechDucking();const current=token;let fallbackStarted=false;
-  const fallback=()=>{if(current!==token||fallbackStarted)return;fallbackStarted=true;clear();speech.play(text,locale,state=>{if(current===token){if(state!=="playing")unduck();notify(state);}});};
+  const active=()=>current===token&&!fallbackStarted&&!document.hidden;
+  const fallback=()=>{if(current!==token||fallbackStarted)return;fallbackStarted=true;clear();if(document.hidden){unduck();notify("fallback");return;}speech.play(text,locale,state=>{if(current===token){if(state!=="playing")unduck();notify(state);}});};
+  const finish=()=>{if(active()){clear();unduck();notify("played");}};
   if(!supabase||typeof Audio==="undefined"){fallback();return;}
-  const client=supabase;notify("playing");timer=setTimeout(fallback,3000);
-  void(async()=>{try{const key=await courseAudioKey(locale,text);const result=await client.storage.from(courseAudioBucket).download(key);if(current!==token||fallbackStarted)return;if(result.error||!result.data){fallback();return;}clear();url=URL.createObjectURL(result.data);player=new Audio(url);player.onended=()=>{if(current===token&&!fallbackStarted){clear();unduck();notify("played");}};player.onerror=fallback;timer=setTimeout(fallback,30000);await player.play();}catch{fallback();}})();
+  const client=supabase;notify("playing");timer=setTimeout(fallback,8000);
+  void(async()=>{try{
+   const key=await courseAudioKey(locale,text);const result=await client.storage.from(courseAudioBucket).download(key);
+   if(!active())return;if(result.error||!result.data){fallback();return;}
+   const clip=result.data,context=coursePlaybackContext();
+   if(context){try{
+    const decoded=await context.decodeAudioData(await clip.arrayBuffer());
+    if(!active())return;
+    if(context.state==="running"){clear();source=context.createBufferSource();source.buffer=decoded;source.connect(context.destination);source.onended=finish;timer=setTimeout(fallback,30000);source.start();return;}
+   }catch{if(!active())return;clear();}}
+   if(!active())return;clear();url=URL.createObjectURL(clip);player=new Audio(url);player.onended=finish;player.onerror=fallback;timer=setTimeout(fallback,30000);await player.play();
+  }catch{fallback();}})();
  }
  return {play,stop};
 }
