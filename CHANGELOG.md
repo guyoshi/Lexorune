@@ -1,4 +1,7 @@
 # Changelog
+## 09/12/2026 — imagens dos mapas 3 e 4
+09/12/2026 — Assets dos mundos 3/4 integrados na pasta `public/worlds`, ao lado do mapa da Ilha e da Vila: `forest-map.webp` (nova arte de floresta densa, mágica, copas largas, céu fechado e folha do postal no mesmo local) e `city-map.webp` (arte aprovada). Posições, rotas, fases, extras e configuração em código permanecem intactos. Floresta 1672×941, Cidade 1671×941; os marcadores percentuais continuam nas mesmas posições. Prévia Studio agora encontra as imagens pelos caminhos existentes; teste de presença e formato acrescentado. Portal segue proposta, sem mecânica aprovada, mundos 3/4 não liberados. CI e teste visual de dispositivos a verificar; versão 0.2.0 mantida.
+
 ## 09/12/2026 — arte da Vila em arquivo independente
 A paisagem da Vila das Conexões agora é `public/worlds/vila-das-conexoes.svg` (1600×760) carregada como imagem por `VillageLandscape`, em Studio e mapa do aluno. Mercado, casas, jardim e detalhes da biblioteca receberam acabamentos visuais autorais. A geometria do rio, da estrada, das casas principais e da biblioteca (1453,102) conserva as posições; SVG de rota, botões de fases e segredo da biblioteca continuam em camadas separadas e usam as coordenadas existentes. Biblioteca permanece opcional e condicionada; Vila real ainda desativada. Teste estrutural incluído; CI e inspeção visual em navegador a conferir. Versão 0.2.0 mantida. Próxima unidade: conferir composição nas larguras desktop e mobile e seguir a auditoria curricular antes da ativação da Vila.
 

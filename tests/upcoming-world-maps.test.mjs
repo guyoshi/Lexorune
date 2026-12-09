@@ -28,3 +28,16 @@ test("optional spaces match editorial facilities; Studio preview is not a learne
  assert.doesNotMatch(read("src/AdventureView.tsx"),/UpcomingWorldPreview/);
  assert.doesNotMatch(read("src/UpcomingWorldPreview.tsx"),/supabase|onStudy|rpc\(/);
 });
+
+
+test("forest and city paintings are committed alongside island and village maps",()=>{
+ for(const world of ["forest","city"]){
+  const path="public"+upcomingWorlds[world].src;
+  const bytes=readFileSync(new URL("../"+path,import.meta.url));
+  assert.ok(bytes.length>100_000,path+" has actual image bytes");
+  assert.equal(bytes.toString("ascii",0,4),"RIFF");
+  assert.equal(bytes.toString("ascii",8,12),"WEBP");
+ }
+ assert.ok(readFileSync(new URL("../public/worlds/arquipelago-primeiras-palavras.webp",import.meta.url)).length>100_000);
+ assert.match(read("src/VillageLandscape.tsx"),/\/worlds\/vila-das-conexoes\.svg/);
+});
