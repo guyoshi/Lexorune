@@ -1,4 +1,7 @@
 # Changelog
+## 10/12/2026 — Lexovila: noite mais realista
+- Noite com equilíbrio de cores azulado (multiply), luz da lua (screen), vinheta escura nas bordas e brilho quente nas janelas das casas (também no entardecer, mais suave). No modo de desempenho usa mistura simples.
+
 ## 10/12/2026 — Modo de desempenho
 - Nova opção em Configurações (Auto/Ligado/Desligado) e `src/lib/performance.ts`; no modo leve: sem animações/transições, desfoque, mistura de camadas, chuva e confete; todo uso de `prefers-reduced-motion` passou a `reducedMotion()`; moradores da Lexovila andam a menos quadros por segundo; Mercado Encantado recebe `lite=1`.
 - Documentado em `docs/technical/PERFORMANCE_MODE.md`.

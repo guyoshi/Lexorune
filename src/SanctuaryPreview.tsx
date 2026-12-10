@@ -66,7 +66,10 @@ export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,
     {arrived&&scenes.length>0&&<button className="sanctuary-meeting" aria-label={l("Encontro entre moradores","Resident encounter")} onClick={()=>openScene(scenes[0].id)} style={{left:meetingAnchor(layout).x,top:meetingAnchor(layout).y-70,zIndex:3000}}><RuneIcon name="chat"/></button>}
    </div>}
    {rain&&<div className="sanctuary-rain" aria-hidden="true">{drops.map(d=><i key={d.k} style={{left:d.x+"%",animationDelay:d.d+"s",animationDuration:d.s+"s"}}/>)}</div>}
+   {ambient==="night"&&<div className="sanctuary-moon" aria-hidden="true"/>}
    <div className="sanctuary-ambient" aria-hidden="true" style={{backgroundColor:ambientTint[ambient]}}/>
+   {ambient==="night"&&<div className="sanctuary-vignette" aria-hidden="true"/>}
+   {(ambient==="night"||ambient==="evening")&&world&&<div className="sanctuary-glows" aria-hidden="true" style={{...style,backgroundImage:"none",opacity:ambient==="night"?1:.55}}>{world.objects.filter(o=>o.kind==="house").map(o=>{const at=layout!.atlas.buildings,r=at.drawWidth*(o.scale??1)*.62;return <i key={o.id} style={{left:o.x-r,top:o.y-at.drawHeight*(o.scale??1)*.42-r,width:r*2,height:r*2}}/>;})}</div>}
   </div>
   <button ref={back} inert={exit||menu!=="none"||welcome} className="sanctuary-back" aria-label={l("Voltar","Back")} onClick={()=>setExit(true)}><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
   {!layout&&!failed&&<div className="sanctuary-loading" role="status">{l("Abrindo a vila…","Opening the village…")}</div>}
