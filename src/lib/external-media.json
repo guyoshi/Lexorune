@@ -32,5 +32,73 @@
       "Vegetables on display at a market"
     ],
     "fallback": "market"
+  },
+  {
+    "id": "greeting-morning-cc0",
+    "sceneId": "greeting-morning",
+    "title": "Morning Sunrise 1",
+    "author": "Fancibaer",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Morning_Sunrise_1.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Morning_Sunrise_1.jpg/1011px-Morning_Sunrise_1.jpg",
+    "licenseReviewedOn": "2026-12-10",
+    "status": "pilot",
+    "alt": [
+      "Sol nascendo no horizonte",
+      "Sun rising on the horizon"
+    ],
+    "fallback": "greeting-morning"
+  },
+  {
+    "id": "greeting-afternoon-cc0",
+    "sceneId": "greeting-afternoon",
+    "title": "Sunflower field in late afternoon sun with cloudy sky in Munich, Germany",
+    "author": "Pittigrilli",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Sunflower_field_in_late_afternoon_sun_with_cloudy_sky_in_Munich%2C_Germany.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Sunflower_field_in_late_afternoon_sun_with_cloudy_sky_in_Munich%2C_Germany.jpg/1024px-Sunflower_field_in_late_afternoon_sun_with_cloudy_sky_in_Munich%2C_Germany.jpg",
+    "licenseReviewedOn": "2026-12-10",
+    "status": "pilot",
+    "alt": [
+      "Campo de girassóis à tarde",
+      "Sunflower field in the afternoon"
+    ],
+    "fallback": "greeting-afternoon"
+  },
+  {
+    "id": "greeting-evening-cc0",
+    "sceneId": "greeting-evening",
+    "title": "Sun at sunset",
+    "author": "Álvaro de la Paz Franco",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Sun_at_sunset.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Sun_at_sunset.jpg/1024px-Sun_at_sunset.jpg",
+    "licenseReviewedOn": "2026-12-10",
+    "status": "pilot",
+    "alt": [
+      "Sol se pondo ao anoitecer",
+      "Sun setting in the evening"
+    ],
+    "fallback": "greeting-evening"
+  },
+  {
+    "id": "greeting-night-cc0",
+    "sceneId": "greeting-night",
+    "title": "Full moon on night sky",
+    "author": "Crefollet",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Full_moon_on_night_sky.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Full_moon_on_night_sky.jpg/1280px-Full_moon_on_night_sky.jpg",
+    "licenseReviewedOn": "2026-12-10",
+    "status": "pilot",
+    "alt": [
+      "Lua cheia no céu noturno",
+      "Full moon in the night sky"
+    ],
+    "fallback": "greeting-night"
   }
 ]
