@@ -175,7 +175,7 @@ test("deployed market frame has an exact same-origin exception without weakening
  const root="/collections/games/mercado-encantado";
  for(const path of [root,root+"/",root+"/index.html"]){const h=effective(path);assert.equal(h.has("x-frame-options"),false);assert.equal(h.get("content-security-policy"),"frame-ancestors 'self'");assert.equal(h.get("x-content-type-options"),"nosniff");}
  for(const path of ["/","/index.html","/studio","/settings",root+"/art/floor.svg","/collections/games/another/index.html"]){assert.equal(effective(path).get("x-frame-options"),"DENY");}
- const frame=read("src/MercadoEncantado.tsx");assert.match(frame,/sandbox="allow-scripts"/);assert.match(frame,/event\.source!==frame\.current\?\.contentWindow\|\|event\.origin!=="null"/);
+ const frame=read("src/MercadoEncantado.tsx");assert.match(frame,/sandbox="allow-scripts"/);assert.match(frame,/event\.source!==frame\.current\?\.contentWindow\|\|!\["null",window\.location\.origin\]\.includes\(event\.origin\)/);
 });
 
 import {groupCinema} from "../src/lib/collections/cinema-categories.ts";
