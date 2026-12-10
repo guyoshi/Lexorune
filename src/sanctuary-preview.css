@@ -1,11 +1,12 @@
 /* Functional sandbox; visual assets belong to Work, not this stylesheet. */
-.sanctuary-shell{position:fixed;inset:0;z-index:10000;background:#197f97;overflow:hidden;isolation:isolate;color:#28333a;height:100dvh}
+.sanctuary-shell{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;max-width:none;max-height:none;z-index:10000;background:#197f97;overflow:hidden;isolation:isolate;color:#28333a;height:100dvh}
 .sanctuary-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline-offset:-4px}
 .sanctuary-viewport:active{cursor:grabbing}
 .sanctuary-world{position:absolute;left:0;top:0;transform-origin:0 0;background-size:100% 100%;background-repeat:no-repeat;image-rendering:pixelated}
 .sanctuary-travel{transition:transform 1.8s ease-in-out}
 .sanctuary-object,.sanctuary-resident{position:absolute;background-repeat:no-repeat;image-rendering:pixelated}
 .sanctuary-object{pointer-events:none}
+.sanctuary-shell::backdrop{background:#197f97}
 .sanctuary-shell button.sanctuary-resident{min-height:0;min-width:0;padding:0;border:0;border-radius:0;background-color:transparent;box-shadow:none}
 .sanctuary-bang{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font:bold 23px system-ui;color:#fff4af;text-shadow:1px 2px 2px #402813}
 .sanctuary-back,.sanctuary-accessible button{min-width:44px;min-height:44px;display:grid;place-items:center;background:var(--panel,#fffdf3);color:var(--text,#28333a);border-radius:12px;padding:8px}

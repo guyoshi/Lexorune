@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {parseLayout,assetPath,canStand,clampCamera,cameraZoom,spriteStyle} from "../src/lib/sanctuary/layout.ts";
+import {parseLayout,assetPath,canStand,clampCamera,cameraZoom,spriteStyle,patrolRoute,patrolPosition} from "../src/lib/sanctuary/layout.ts";
 import {sanctuaryAccess,sanctuaryLearnerEnabled,sanctuaryName,eligibleSanctuaryLayers} from "../src/lib/sanctuary/access.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const raw=JSON.parse(read("public/lexovila/map/layout.json"));
@@ -10,3 +10,5 @@ test("camera clamps to map even on wide screens; sprite uses atlas dimensions",(
 test("real access remains locked even after alleged rescue; owner preview explicit only",()=>{assert.equal(sanctuaryLearnerEnabled,false);assert.equal(sanctuaryAccess({ownerStudio:true,mode:"learner",verifiedFirstRescue:true}),"locked");assert.equal(sanctuaryAccess({ownerStudio:false,mode:"studio-preview",verifiedFirstRescue:true}),"locked");assert.equal(sanctuaryAccess({ownerStudio:true,mode:"studio-preview",verifiedFirstRescue:false}),"preview");assert.equal(sanctuaryName("es-MX"),"Lexovilla");assert.equal(sanctuaryName("en-GB"),"Lexoville");});
 test("no missing audio requests: empty layer catalogue and approved base prerequisite",()=>{assert.deepEqual(eligibleSanctuaryLayers(15),[]);const layers=[{id:"base",minimum:1,url:"/audio/music/lexovila/base.webm",reviewed:true},{id:"harmony",minimum:4,url:"/audio/music/lexovila/harmony.webm",reviewed:true},{id:"full",minimum:12,url:"/audio/music/lexovila/full.webm",reviewed:false}];assert.equal(eligibleSanctuaryLayers(1,layers).length,1);assert.equal(eligibleSanctuaryLayers(15,layers).length,2);assert.deepEqual(eligibleSanctuaryLayers(15,layers.slice(1)),[]);});
 test("Studio mounts lazily and unmounts other content; sandbox has no personal writes",()=>{const studio=read("src/Studio.tsx"),screen=read("src/SanctuaryPreview.tsx");assert.ok(studio.includes('lazy(()=>import("./SanctuaryPreview")'));assert.ok(studio.indexOf("if(snapshot&&sanctuary")<studio.indexOf('return <section className="studio">'));assert.doesNotMatch(screen,/supabase|localStorage|sessionStorage|functions\.invoke/);assert.match(screen,/c\.abort\(\)/);assert.match(screen,/observer\.disconnect\(\)/);assert.match(screen,/clearTimeout\(introTimer\.current\)/);assert.match(screen,/commitDialogue\(cat/);assert.match(screen,/setAudioScene\(previous\)/);});
+
+test("ambient resident path remains collision-free throughout its patrol",()=>{const layout=parseLayout(raw),route=patrolRoute(layout);assert.ok(route.length>1);for(let t=0;t<45;t+=.1){const p=patrolPosition(route,t);assert.ok(canStand(layout,p),JSON.stringify(p));assert.ok(p.frame>=0&&p.frame<12);}assert.equal(patrolPosition([layout.spawn],0).moving,false);});

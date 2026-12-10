@@ -40,3 +40,18 @@ export function clampCamera(center:Point,map:{width:number;height:number},viewpo
 }
 export function cameraZoom(map:{width:number;height:number},viewport:{width:number;height:number}){return Math.max(.85,Math.min(1.6,Math.max(viewport.width/map.width,viewport.height/map.height)));}
 export function spriteStyle(a:Atlas,variant:number,src:string){return {width:a.drawWidth,height:a.drawHeight,backgroundImage:'url("'+src+'")',backgroundSize:(a.columns*a.drawWidth)+"px "+(a.rows*a.drawHeight)+"px",backgroundPosition:(-(variant%a.columns)*a.drawWidth)+"px "+(-Math.floor(variant/a.columns)*a.drawHeight)+"px"};}
+// Candidate ambient walking circuit; use collision geometry, never sprite bounding boxes.
+export function patrolRoute(l:VillageLayout):Point[]{
+ const a=l.spawn,points=[a,{x:a.x+42,y:a.y},{x:a.x+42,y:a.y+48},{x:a.x,y:a.y+48},a];
+ const safe=(p:Point,q:Point)=>{const count=Math.ceil(Math.hypot(q.x-p.x,q.y-p.y)/4);for(let i=0;i<=count;i++){const t=count?i/count:0;if(!canStand(l,{x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t}))return false;}return true;};
+ return points.every((p,i)=>!i||safe(points[i-1],p))?points:[a];
+}
+export function patrolPosition(route:readonly Point[],seconds:number):Point&{frame:number;moving:boolean}{
+ const start=route[0]??{x:0,y:0};
+ if(route.length<2)return {...start,frame:0,moving:false};
+ const distances=route.slice(1).map((p,i)=>Math.hypot(p.x-route[i].x,p.y-route[i].y)),total=distances.reduce((a,b)=>a+b,0);
+ if(!total)return {...start,frame:0,moving:false};
+ let distance=(Math.max(0,seconds)*28)%total;
+ for(let i=0;i<distances.length;i++){const len=distances[i];if(distance<=len&&len){const a=route[i],b=route[i+1],t=distance/len,dx=b.x-a.x,dy=b.y-a.y,row=Math.abs(dx)>Math.abs(dy)?(dx>0?3:2):(dy>0?0:1);return {x:a.x+dx*t,y:a.y+dy*t,frame:row*3+1+Math.floor(seconds*5)%2,moving:true};}distance-=len;}
+ return {...start,frame:0,moving:false};
+}
