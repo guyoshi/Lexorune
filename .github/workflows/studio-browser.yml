@@ -228,6 +228,7 @@ jobs:
               await revised.getByRole('button',{name:'Não posso gravar agora',exact:true}).click();
               await revised.locator('[data-kind="discover"]').waitFor();
               await revised.getByRole('button',{name:'Voltar',exact:true}).click();
+              await revised.getByRole('alertdialog').getByRole('button',{name:'Sair',exact:true}).click();
               await revised.getByRole('button',{name:'Experimentar nova aula'}).click();
               await revised.getByRole('button',{name:'Continuar de onde parei'}).click();
               await revised.locator('[data-kind="discover"]').waitFor();
@@ -258,7 +259,7 @@ jobs:
                     await revised.getByRole('button',{name:'Continuar',exact:true}).click();
                   }
                 }
-                await revised.getByRole('button',{name:'Continuar',exact:true}).click();
+                await revised.getByRole('button',{name:mode==='practice'?'Vamos praticar':'Continuar',exact:true}).click();
               };
               await runBank('practice',2);
               await revised.getByRole('heading',{name:'Na vida real',exact:true}).waitFor();

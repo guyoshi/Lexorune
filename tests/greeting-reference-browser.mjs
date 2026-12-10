@@ -42,7 +42,7 @@ try{
     await click("Apagar gravação","Delete recording");await p.waitForFunction(()=>document.querySelector(".lesson-primary").disabled);
    }
    await click("Não posso gravar agora","I can't record right now");
-   if(i===1){await click("Voltar","Back");await click("Experimentar nova aula","Try new lesson");await click("Continuar de onde parei","Resume");}
+   if(i===1){await click("Voltar","Back");await card.getByRole("alertdialog").waitFor();await click("Continuar aula","Keep going");await card.locator('progress[value="2"]').waitFor();await click("Voltar","Back");await click("Sair","Leave");await click("Experimentar nova aula","Try new lesson");await click("Continuar de onde parei","Resume");}
   }else{
    if(a.kind==="listen"){await click("Não posso ouvir agora","I can't listen now");await card.locator(".choices").getByRole("button",{name:greetingCueLabel(greetingMeaningCue(a.chunk.id,variant),ui),exact:true}).click();}
    else if(a.kind==="choose")await card.locator(".choices").getByRole("button",{name:target(a.chunk,variant),exact:true}).click();
@@ -50,18 +50,18 @@ try{
    await click("Verificar","Check");await card.locator(".adaptive-feedback").waitFor();await click("Continuar","Continue");
   }
  }
- await click("Continuar","Continue");await card.getByRole("heading",{name:l("Na vida real","Real life"),exact:true}).waitFor();
+ await click("Vamos praticar","Let’s practise");await card.getByRole("heading",{name:l("Na vida real","Real life"),exact:true}).waitFor();
  assert.equal(await card.getByRole("button",{name:l("Já tentei","I've tried")}).isEnabled(),false);
  await click("Não posso gravar agora","I can't record right now");await card.getByRole("heading",{name:l("Crie frases","Make phrases"),exact:true}).waitFor();
- await click("Voltar","Back");await click("Experimentar nova aula","Try new lesson");await card.getByRole("heading",{name:l("Crie frases","Make phrases"),exact:true}).waitFor();
- for(const id of ["morning","greet-day"]){const a=practice.find(x=>x.chunk.id===id);await card.getByLabel(l("Sua resposta","Your answer"),{exact:true}).fill(target(a.chunk,variant));await click("Verificar","Check");await click("Continuar","Continue");}
+ await click("Voltar","Back");await click("Sair","Leave");await click("Experimentar nova aula","Try new lesson");await card.getByRole("heading",{name:l("Crie frases","Make phrases"),exact:true}).waitFor();
+ for(const id of ["morning","greet-day"]){const a=practice.find(x=>x.chunk.id===id);await card.getByLabel(l("Sua resposta","Your answer"),{exact:true}).fill(target(a.chunk,variant));await click("Verificar","Check");await click("Continuar","Continue");if(id==="morning"){await click("Voltar","Back");await click("Sair","Leave");await click("Experimentar nova aula","Try new lesson");await card.getByText("2/2",{exact:true}).waitFor();}}
  await click("Fazer desafio","Take challenge");
  for(const mode of ["transfer","retention"]){
   if(mode==="retention"){assert.equal(await card.getByRole("button",{name:l("Revisão de 24h","24-hour review"),exact:true}).count(),0);await click("Simular 24h (apenas teste)","Simulate 24h (test only)");await click("Revisão de 24h","24-hour review");}
   for(const [i,a] of contextualGreetingActivities(variant,mode).entries()){await card.locator('progress[value="'+i+'"]').waitFor();assert.equal(await card.locator(".phrase").count(),0);if(a.kind==="repeat"){assert.equal(await card.getByRole("button",{name:l("Concluir fala","Finish speaking")}).isEnabled(),false);await click("Não posso gravar agora","I can't record right now");}else if(a.kind==="listen"){await click("Não posso ouvir agora","I can't listen now");await card.locator(".choices").getByRole("button",{name:greetingCueLabel(greetingMeaningCue(a.chunk.id,variant),ui),exact:true}).click();await click("Continuar","Continue");}else if(a.kind==="choose"){await card.locator(".greeting-reading-text").waitFor();await card.locator(".choices").getByRole("button",{name:greetingCueLabel(greetingMeaningCue(a.chunk.id,variant),ui),exact:true}).click();await click("Continuar","Continue");}else{await card.getByLabel(l("Sua resposta","Your answer"),{exact:true}).fill(target(a.chunk,variant));await click("Continuar","Continue");}}
   await click("Continuar","Continue");await card.getByRole("heading",{name:l("Prévia concluída","Preview complete"),exact:true}).waitFor();await click("Continuar","Continue");
  }
- assert.equal(await card.locator(".phase-checklist .is-done").count(),5);
+ assert.equal(await card.locator(".phase-checklist .is-done").count(),5);await card.getByText(l("Refazer etapas","Repeat stages"),{exact:true}).click();await card.locator(".phase-replay-options").getByRole("button",{name:l("Na vida real","Real life"),exact:true}).click();await card.getByRole("heading",{name:l("Na vida real","Real life"),exact:true}).waitFor();await click("Não posso gravar agora","I can't record right now");await card.locator(".phase-checklist .is-done").nth(4).waitFor();assert.equal(await card.locator(".phase-checklist .is-done").count(),5);
  assert.deepEqual(errors,[]);await p.screenshot({path:"reference-"+variant+"-complete.png"});
  console.log(variant,theme,ui,"full compact journey, media fallback, resume, oral gate and simulated retention passed");
  await c.close();
