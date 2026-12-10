@@ -1,0 +1,13 @@
+import {useEffect,useState} from "react";
+import {useUi} from "./lib/i18n";
+import {invokeStudio} from "./lib/studio-access";
+type Report={id:string;category:string;message:string;phase:string|null;variant:string|null;created_at:string};
+export function StudioProductFeedback(){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
+ const [rows,setRows]=useState<Report[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState(false),[offset,setOffset]=useState(0);
+ async function load(n:number){setBusy(true);setError(false);try{const r=await invokeStudio({action:"product_feedback_list",offset:n});if(r.error||r.data?.admin!==true||!Array.isArray(r.data.rows))throw Error();setRows(r.data.rows);setOffset(n);}catch{setError(true);setRows([]);}finally{setBusy(false);}}
+ useEffect(()=>{void load(0);},[]);
+ async function remove(id:string){if(busy||!window.confirm(l("Apagar este feedback?","Delete this feedback?")))return;setBusy(true);try{const r=await invokeStudio({action:"product_feedback_delete",id,confirm:true});if(r.error||r.data?.deleted!==true)throw Error();await load(offset);}catch{setError(true);}finally{setBusy(false);}}
+ const names:Record<string,string>={bug:l("Problema técnico","Technical issue"),exercise:l("Exercício","Exercise"),grading:l("Correção","Grading"),suggestion:l("Sugestão","Suggestion")};
+ return <section className="studio-card"><h3>{l("Feedback dos alunos","Learner feedback")}</h3><button className="secondary" disabled={busy} onClick={()=>void load(0)}>{l("Atualizar","Refresh")}</button>{error?<p role="status">{l("Serviço indisponível ou ainda não instalado.","Service unavailable or not installed yet.")}</p>:busy?<p role="status">{l("Carregando…","Loading…")}</p>:!rows.length?<p>{l("Nenhum feedback recebido.","No feedback received.")}</p>:rows.map(r=><article className="quality-sample" key={r.id}><strong>{names[r.category]??r.category}</strong><small>{[r.phase,r.variant,new Date(r.created_at).toLocaleDateString(locale)].filter(Boolean).join(" · ")}</small><p style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{r.message}</p><button className="product-feedback-link" disabled={busy} onClick={()=>void remove(r.id)}>{l("Apagar","Delete")}</button></article>)}<div className="optional-pair"><button className="secondary" disabled={busy||offset===0} onClick={()=>void load(Math.max(0,offset-20))}>{l("Anterior","Previous")}</button><button className="secondary" disabled={busy||rows.length<20} onClick={()=>void load(offset+20)}>{l("Próxima","Next")}</button></div></section>;
+}
