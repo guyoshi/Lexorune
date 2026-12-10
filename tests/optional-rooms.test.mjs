@@ -123,7 +123,7 @@ test("recorded audiobook contract uses distinct regional paths and exact speaker
  assert.match(read("src/RoomExperience.tsx"),/setAudioScene\(reading\?"silent":scene\)/);assert.match(read("src/room-experience.css"),/room-interior:has\(\.room-reading\)/);
 });
 test("recorded player reports completion, cancellation and missing media without device voice",async()=>{
- const fake=()=>({preload:"",onended:null,onerror:null,play:()=>Promise.resolve(),pause(){},removeAttribute(){},load(){}});let a;const p=createRecordedBookPlayer(()=>a=fake(),1000),states=[];p.play("/one.mp3",s=>states.push(s));a.onended();assert.deepEqual(states,["playing","played"]);p.play("/two.mp3",s=>states.push(s));const late=a.onended;p.stop();late();assert.equal(states.at(-1),"playing");p.play("/missing.mp3",s=>states.push(s));a.onerror();assert.equal(states.at(-1),"fallback");
+ const fake=()=>({preload:"",onended:null,onerror:null,play:()=>Promise.resolve(),pause(){},removeAttribute(){},load(){}});let a;const p=createRecordedBookPlayer(()=>a=fake(),1000,0),states=[];p.play("/one.mp3",s=>states.push(s));a.onended();assert.deepEqual(states,["playing","played"]);p.play("/two.mp3",s=>states.push(s));const late=a.onended;p.stop();late();assert.equal(states.at(-1),"playing");p.play("/missing.mp3",s=>states.push(s));a.onerror();assert.equal(states.at(-1),"fallback");
 });
 
 

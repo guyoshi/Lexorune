@@ -5,7 +5,7 @@ export function bookAudioCue(book:Book,page:number,segment:number){
  return book.recordedAudioRoot+"/"+book.locale+"/p"+String(page+1).padStart(2,"0")+"-"+String.fromCharCode(97+segment)+".webm"; // Opus em WebM (Safari 17.4+, Chrome, Firefox)
 }
 export function bookAudioManifest(book:Book){return book.pages.flatMap((page,p)=>page.map((segment,i)=>({path:bookAudioCue(book,p,i),locale:book.locale,page:p+1,speaker:segment.speaker??"narrator",text:segment.text}))).filter(x=>!!x.path);}
-export function createRecordedBookPlayer(makeAudio:(path:string)=>HTMLAudioElement=path=>new Audio(path),timeoutMs=90000){
+export function createRecordedBookPlayer(makeAudio:(path:string)=>HTMLAudioElement=path=>new Audio(path),timeoutMs=90000,retries=2,retryDelayMs=400){
  // One reusable element: lets the next cue start from the previous "ended" event even with the screen off.
  let el:HTMLAudioElement|null=null,current:{audio:HTMLAudioElement;timer:ReturnType<typeof setTimeout>}|null=null;
  function detach(){const old=current;current=null;if(!old)return null;clearTimeout(old.timer);old.audio.onended=null;old.audio.onerror=null;return old.audio;}
@@ -14,11 +14,21 @@ export function createRecordedBookPlayer(makeAudio:(path:string)=>HTMLAudioEleme
   detach();
   try{
    if(!el)el=makeAudio(path);else{el.src=path;}
-   const audio=el;audio.preload="auto";
-   const finish=(state:"played"|"fallback")=>{if(current?.audio!==audio)return;detach();notify(state);};
-   current={audio,timer:setTimeout(()=>finish("fallback"),timeoutMs)};
-   audio.onended=()=>finish("played");audio.onerror=()=>finish("fallback");notify("playing");
-   void audio.play().catch(()=>finish("fallback"));
+   const audio=el;audio.preload="auto";let attempt=0;
+   const entry:{audio:HTMLAudioElement;timer:ReturnType<typeof setTimeout>}={audio,timer:setTimeout(()=>finish("fallback"),timeoutMs)};current=entry;
+   const finish=(state:"played"|"fallback")=>{if(current!==entry)return;detach();notify(state);};
+   // A failed load/play is retried silently a few times before the learner sees a fallback.
+   const fail=()=>{
+    if(current!==entry)return;
+    if(attempt>=retries){finish("fallback");return;}
+    attempt++;clearTimeout(entry.timer);entry.timer=setTimeout(()=>{
+     if(current!==entry)return;
+     entry.timer=setTimeout(()=>finish("fallback"),timeoutMs);
+     try{audio.load();void audio.play().catch(fail);}catch{finish("fallback");}
+    },retryDelayMs*attempt);
+   };
+   audio.onended=()=>finish("played");audio.onerror=fail;notify("playing");
+   void audio.play().catch(fail);
   }catch{stop();notify("fallback");}
  }
  return {play,stop};

@@ -13,12 +13,25 @@ export type AudioState="idle"|"playing"|"played"|"fallback";
 // Keep the utterance alive and ignore late callbacks after cancel, timeout or navigation.
 export function createSpeechPlayer(timeoutMs=12000){
  let active:{utterance:SpeechSynthesisUtterance;engine:SpeechSynthesis;timer:ReturnType<typeof setTimeout>;release:()=>void}|null=null;
+ let seq=0;
  function stop(){
-  const previous=active;active=null;
+  seq++;const previous=active;active=null;
   if(previous){clearTimeout(previous.timer);previous.release();previous.utterance.onend=null;previous.utterance.onerror=null;try{previous.engine.cancel();}catch{}}
  }
  function play(text:string,locale:string,notify:(state:AudioState)=>void){
-  stop();
+  stop();const mine=seq;
+  // Browsers often return no voices on the first call; wait briefly for them instead of failing.
+  try{
+   const e=typeof window!=="undefined"&&"speechSynthesis" in window?window.speechSynthesis:null;
+   if(e&&e.getVoices().length===0&&typeof e.addEventListener==="function"){
+    notify("playing");let done=false;
+    const go=()=>{if(done)return;done=true;e.removeEventListener("voiceschanged",go);if(seq===mine)start(text,locale,notify);};
+    e.addEventListener("voiceschanged",go);setTimeout(go,1500);return;
+   }
+  }catch{}
+  start(text,locale,notify);
+ }
+ function start(text:string,locale:string,notify:(state:AudioState)=>void){
   if(typeof window==="undefined"||!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){notify("fallback");return;}
   try{
    const engine=window.speechSynthesis,selected=findVoice(engine.getVoices(),locale);

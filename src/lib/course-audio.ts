@@ -6,6 +6,15 @@ import type {AudioState} from "./speech";
 // Approved assets first, device speech only as a fallback. No generation from learner clicks.
 // The shared Web Audio context is unlocked only by a real gesture; a slow download must
 // not lose the activation needed by a newly created HTMLAudioElement.
+async function downloadWithRetry(fetchOnce:()=>Promise<{data:Blob|null;error:unknown}>,keepGoing:()=>boolean,attempts=3,delayMs=400){
+ for(let i=0;i<attempts;i++){
+  try{const r=await fetchOnce();if(!r.error&&r.data)return r.data;}catch{}
+  if(!keepGoing()||i===attempts-1)break;
+  await new Promise(resolve=>setTimeout(resolve,delayMs*(i+1)));
+  if(!keepGoing())break;
+ }
+ return null;
+}
 export function createCourseAudioPlayer({playbackTimeoutMs=30000,speechTimeoutMs=12000}:{playbackTimeoutMs?:number;speechTimeoutMs?:number}={}){
  const speech=createSpeechPlayer(speechTimeoutMs);let token=0,player:HTMLAudioElement|null=null,source:AudioBufferSourceNode|null=null,url:string|null=null,timer:ReturnType<typeof setTimeout>|null=null,release:(()=>void)|null=null;
  function unduck(){release?.();release=null;}
@@ -17,11 +26,11 @@ export function createCourseAudioPlayer({playbackTimeoutMs=30000,speechTimeoutMs
   const fallback=()=>{if(current!==token||fallbackStarted)return;fallbackStarted=true;clear();if(document.hidden){unduck();notify("fallback");return;}speech.play(text,locale,state=>{if(current===token){if(state!=="playing")unduck();notify(state);}});};
   const finish=()=>{if(active()){clear();unduck();notify("played");}};
   if(!supabase||typeof Audio==="undefined"){fallback();return;}
-  const client=supabase;notify("playing");timer=setTimeout(fallback,8000);
+  const client=supabase;notify("playing");timer=setTimeout(fallback,15000);
   void(async()=>{try{
-   const key=await courseAudioKey(locale,text);const result=await client.storage.from(courseAudioBucket).download(key);
-   if(!active())return;if(result.error||!result.data){fallback();return;}
-   const clip=result.data,context=coursePlaybackContext();
+   const key=await courseAudioKey(locale,text);const clip=await downloadWithRetry(()=>client.storage.from(courseAudioBucket).download(key),active);
+   if(!active())return;if(!clip){fallback();return;}
+   const context=coursePlaybackContext();
    if(context){try{
     const decoded=await context.decodeAudioData(await clip.arrayBuffer());
     if(!active())return;

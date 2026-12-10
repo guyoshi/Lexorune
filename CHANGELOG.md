@@ -1,4 +1,9 @@
 # Changelog
+## 10/12/2026 — Áudio: novas tentativas silenciosas
+- Áudio do curso: download do Supabase tenta até 3 vezes (com espera crescente) antes de cair na voz do aparelho.
+- Audiolivro: falha de carga/reprodução tenta mais 2 vezes antes de avisar.
+- Voz do aparelho: se o navegador ainda não listou as vozes, espera até 1,5 s em vez de falhar.
+
 ## 10/12/2026 — Mercado Encantado nos 4 idiomas-alvo
 - Mercado Encantado agora existe em en-GB, en-US, es-ES e es-MX (pedidos, estações, avisos, dicas e fala), com variações regionais (cupboard/pantry, chopping/cutting board, Thank you/Thanks; armario/nevera/cocina e alacena/refrigerador/estufa; "Ponme"/"Me da").
 - Interface em inglês traduz também o apoio quando o alvo é espanhol. Estúdio lista os 4 idiomas para o jogo.
