@@ -1,3 +1,4 @@
+import {VideoHealthAdmin} from "./VideoHealthAdmin";
 import {useState} from "react";
 import {useUi} from "./lib/i18n";
 import {earlyPhases} from "./lib/early-island";
@@ -15,7 +16,7 @@ export function NativeExamplesAdmin(){
  function addDraft(){if(!chosen)return;const draft=createEditorialDraft(chosen,url,notes);if(!draft||drafts.length>=editorialDraftLimit){setError(true);return;}setDrafts(old=>old.some(x=>x.variant===draft.variant&&x.phase===draft.phase&&x.chunk===draft.chunk&&x.revision===draft.revision&&x.sourceUrl===draft.sourceUrl)?old:[...old,draft]);setUrl("");setNotes("");setError(false);}
  async function restore(file:File){setImportStatus("idle");if(file.size>2000000){setImportStatus("invalid");return;}try{const incoming=importEditorialDrafts(await file.text());if(!incoming){setImportStatus("invalid");return;}const merged=new Map(drafts.map(d=>[editorialDraftKey(d),d]));for(const d of incoming)if(!merged.has(editorialDraftKey(d)))merged.set(editorialDraftKey(d),d);if(merged.size>editorialDraftLimit){setImportStatus("invalid");return;}setDrafts([...merged.values()]);setImportStatus("success");}catch{setImportStatus("invalid");}}
  function exportQueue(){const data={schema:"lexorune-native-editorial-v1",status:"research-only",queue,drafts};const link=document.createElement("a");const blobUrl=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));link.href=blobUrl;link.download="lexorune-vozes-do-mundo-revisao.json";link.click();setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);}
- return <section className="studio-card"><h3>{l("Vozes do Mundo","Voices of the World")}</h3>
+ return <section className="studio-card"><h3>{l("Vozes do Mundo","Voices of the World")}</h3><VideoHealthAdmin/>
  <p className="hint">{l("Aula-modelo: Cumprimentos. Pesquise e catalogue uma vez; reaproveite exemplos revisados em outras aulas. Sem chamadas automáticas a serviços externos.","Reference lesson: Greetings. Research and catalogue once; reuse reviewed examples in other lessons. No automatic external service calls.")}</p>
  <p><strong>{ready}/{queue.length}</strong> {l("expressões/variantes com vídeo aprovado na aula candidata","candidate lesson expression/variety pairs with approved video")}</p>
  <p className="hint">{l("YouGlish: autorização comercial e mobile pendente. Filmot: pesquisa externa; termos e custos da API ainda a verificar. Acervos abertos exigem revisão do material individual.","YouGlish: commercial and mobile permission pending. Filmot: external research; API terms and costs still to verify. Open collections require individual media review.")}</p>
