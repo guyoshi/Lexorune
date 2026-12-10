@@ -1,4 +1,8 @@
 # Changelog
+## 10/12/2026 — Mercado Encantado: aviso de queimar e resumo legível
+- Estação com item pronto: a partir de 50% do tempo a barra fica laranja e mais grossa, a estação treme com contorno laranja, aparece 🔥 e toca um aviso; a partir de 75% fica vermelha e treme mais rápido.
+- Resumo: "Ações praticadas" em fichas (🔪 chop, 🍳 fry, 🧊 chill) com dica separada, em vez de uma frase corrida.
+
 ## 10/12/2026 — Caça ao Som: um toque por rodada; Mercado em inglês
 - Caça ao Som: errar encerra a rodada (mostra e fala o objeto certo e passa à próxima); não dá mais para tentar outro item.
 - Mercado Encantado: título "Enchanted Market" nos idiomas ingleses e interface traduzida quando o app está em inglês (`ui=en`).

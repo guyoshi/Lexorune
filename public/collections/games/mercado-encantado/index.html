@@ -36,6 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 .station:nth-child(1){--art:url('art/board.svg')}.station:nth-child(2){--art:url('art/stove.svg')}.station:nth-child(3){--art:url('art/table.svg')}
 .sitem{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 3px 0 #0003);line-height:1}.sitem .bd{position:absolute;right:-10px;bottom:-4px;font-size:16px}
 .slabel{background:var(--cream);border:2px solid var(--ink);border-radius:10px;padding:2px 7px;font-weight:800;font-size:12.5px;line-height:1.15;text-align:center}.slabel small{display:block;font-weight:500;font-size:10px;opacity:.75}
+.station.warn .sbar{height:12px}.station.warn{animation:warnshake .5s infinite;box-shadow:0 0 0 3px #ef7d3c,0 0 16px #ef7d3c}.station.danger{animation:warnshake .22s infinite;box-shadow:0 0 0 3px #e5483a,0 0 22px #e5483a}.station.warn .sitem::after{content:'🔥';position:absolute;right:-10px;top:-10px;font-size:1.3rem}@keyframes warnshake{25%{transform:translateX(-2px) rotate(-1deg)}75%{transform:translateX(2px) rotate(1deg)}}
 .sbar{width:84%;height:8px;border-radius:5px;background:#0003;overflow:hidden}.sbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .12s linear}
 .station.ok{animation:pulseok 1s infinite}.station.ok .art{filter:drop-shadow(0 0 10px #8cff9c)}
 .station.take .art{filter:drop-shadow(0 0 12px #fff27a)}.station.take{animation:bob .8s infinite}
@@ -89,6 +90,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 @keyframes rin{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
 @media(max-height:700px){.clients{min-height:150px}.station{height:124px}.sitem{font-size:28px;top:12px}.crate .ic{font-size:24px}.handbar{min-height:52px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#market-confetti{display:none}}
+.market-stats+p,#review{display:grid;gap:6px;justify-items:center}#review .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#review em{font-style:normal;font-weight:800;background:#fff1c4;border:2px solid #d9a441;border-radius:99px;padding:3px 12px}#review small{opacity:.8}
 </style>
 </head>
 <body><main class="app" id="app">
@@ -132,7 +134,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   const sfx = {
     pick:()=>tones([[560,.06]]), put:()=>tones([[420,.07],[500,.07]]), chop:()=>{noise(.05,1800,.14);setTimeout(()=>noise(.05,1500,.12),110)},
     sizzle:()=>noise(.35,3200,.07), ready:()=>tones([[880,.1],[1175,.18]]), burnt:()=>tones([[196,.25],[147,.3]],'triangle',.18),
-    good:()=>tones([[660,.08],[880,.12]]), bad:()=>tones([[330,.1],[262,.16]]), serve:()=>tones([[523,.08],[659,.08],[784,.08],[1047,.22]]), left:()=>tones([[392,.12],[311,.12],[262,.24]],'triangle'),
+    good:()=>tones([[660,.08],[880,.12]]), bad:()=>tones([[330,.1],[262,.16]]), serve:()=>tones([[523,.08],[659,.08],[784,.08],[1047,.22]]), left:()=>tones([[392,.12],[311,.12],[262,.24]],'triangle'), warn:()=>tones([[880,.07],[660,.07],[880,.07],[660,.07]],'square',.12),
     tick:()=>{ if(!fxLevel) return; try{ const a=new Audio('/audio/sfx/cd-tick.mp3'); a.volume=Math.min(1,fxLevel*1.6); a.play().catch(()=>{}) }catch{} }
   };
   /* ---- data ---- */
@@ -191,7 +193,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     }
     for(const [id,s] of Object.entries(state.st)){ if(!s) continue; const def=STATIONS[id];
       if(s.status==='working'){ s.t+=dt; if(s.t>=def.time){ s.status='ready'; s.t=0; sfx.ready(); toast(`${ITEMS[def.makes].en} is ready!`,'Pronto! Toque para pegar.','good') } }
-      else if(s.status==='ready' && def.burn){ s.t+=dt; if(s.t>=def.burn){ s.status='burnt'; sfx.burnt(); toast('Burnt! Toque para descartar.','Queimou!','bad') } } }
+      else if(s.status==='ready' && def.burn){ s.t+=dt; if(!s.warned&&s.t>=def.burn*.5){ s.warned=true; sfx.warn(); toast('Careful! It is about to burn!','','bad') } if(s.t>=def.burn){ s.status='burnt'; sfx.burnt(); toast('Burnt! Toque para descartar.','Queimou!','bad') } } }
     renderAll(false);
     if(state.finished===3) end();
   }
@@ -200,8 +202,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     $('result').textContent=state.success+'/3'; $('served').textContent=state.success; $('missed').textContent=state.missed;
     $('market-result-title').textContent=state.success===3?'Mercado concluído!':'Rodada concluída!'; $('market-confetti').replaceChildren();
     if(state.success>0){ for(let i=0;i<24;i++){ const bit=document.createElement('i'); bit.style.left=(i*37%100)+'%'; bit.style.animationDelay=(i%7)*.09+'s'; bit.style.background=['#e2af4c','#8269c1','#55b6a2','#e97c79'][i%4]; $('market-confetti').append(bit) } }
-    const done=[state.seen.has('chop')&&'to chop',state.seen.has('fry')&&'to fry',state.seen.has('fridge')&&'to chill (put it on ice)'].filter(Boolean);
-    $('review').textContent=done.length?`Ações praticadas: ${done.join(' · ')}. Tente de novo: o que demora mais, comece primeiro!`:'Leia cada pedido e prepare os itens enquanto outros cozinham.';
+    const done=[state.seen.has('chop')&&'🔪 chop',state.seen.has('fry')&&'🍳 fry',state.seen.has('fridge')&&'🧊 chill'].filter(Boolean);
+    $('review').innerHTML=done.length?`<b>Ações praticadas</b><span class="chips">${done.map(d=>`<em>${d}</em>`).join('')}</span><small>Dica: comece pelo que demora mais!</small>`:'Leia cada pedido e prepare os itens enquanto outros cozinham.';
     const run=generation; $('count-label').textContent='Fim!'; $('count').classList.remove('hidden');
     countdownTimer=setTimeout(()=>{ if(run!==generation) return; $('count').classList.add('hidden'); $('summary').classList.remove('hidden'); signal('results'); $('again').focus() },1100)
   }
@@ -280,8 +282,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     for(const [id,def] of Object.entries(STATIONS)){ const el=$(id),s=state.st[id]; const item=s?(s.status==='working'?s.item:s.status==='ready'?def.makes:null):null;
       el.querySelector('.sitem').innerHTML=s?(s.status==='burnt'?'<span class="ic">💨</span>':icon(item)):'';
       el.querySelector('.sbar i').style.width=s?(s.status==='working'?(s.t/def.time*100):s.status==='ready'&&def.burn?(100-s.t/def.burn*100):100)+'%':'0%';
-      el.querySelector('.sbar i').style.background=s?.status==='ready'&&def.burn&&s.t>def.burn*.55?'#ef7d3c':s?.status==='burnt'?'#e5645a':s?.status==='ready'?'#52b788':'#f4cf79';
-      el.classList.toggle('working',s?.status==='working'); el.classList.toggle('take',(s?.status==='ready'&&!h)||(s?.status==='burnt'&&!h)); el.classList.toggle('burnt',s?.status==='burnt');
+      el.querySelector('.sbar i').style.background=s?.status==='ready'&&def.burn&&s.t>def.burn*.75?'#e5483a':s?.status==='ready'&&def.burn&&s.t>def.burn*.5?'#ef7d3c':s?.status==='burnt'?'#e5645a':s?.status==='ready'?'#52b788':'#f4cf79';
+      el.classList.toggle('working',s?.status==='working'); el.classList.toggle('take',(s?.status==='ready'&&!h)||(s?.status==='burnt'&&!h)); el.classList.toggle('burnt',s?.status==='burnt'); el.classList.toggle('warn',!!(s?.status==='ready'&&def.burn&&s.t>def.burn*.5)); el.classList.toggle('danger',!!(s?.status==='ready'&&def.burn&&s.t>def.burn*.75));
       el.classList.toggle('ok',!!h&&!s&&h===def.accepts); el.classList.toggle('dim',!!h&&(!!s||h!==def.accepts)&&!(s?.status==='ready')) }
     /* storages, table, sheet */
     const needBase=(()=>{const live=state.clients.find(c=>c.visible&&!c.finished);return live?remaining(live).map(n=>ITEMS[n].base||n):[]})();
@@ -315,7 +317,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 (()=>{ if(new URLSearchParams(location.search).get('ui')!=='en') return;
   document.documentElement.lang='en';
   const D={'Mercado Encantado — Lexorune':'Enchanted Market — Lexorune','Mercado Encantado':'Enchanted Market','Mãos livres':'Hands free','Abra o armário ou a geladeira':'Open the cupboard or the fridge','Devolver':'Put back','Pausa':'Paused','Continuar':'Resume','↻ Recomeçar':'↻ Restart','♫ Música ligada':'♫ Music on','♫ Música desligada':'♫ Music off','⏱ Tempo: ligado':'⏱ Timer: on','⏱ Tempo: desligado (sem pressa)':'⏱ Timer: off (no rush)','Voltar ao salão':'Back to game hall','Rodada concluída!':'Round complete!','Mercado concluído!':'Market complete!','Clientes atendidos':'Customers served','Pedidos perdidos':'Orders missed','Jogar novamente':'Play again','INICIAR':'START','Como jogar':'How to play','Fechar':'Close','Armário':'Cupboard',
-   'Foi embora. Faça os itens demorados primeiro!':'Do the slow items first!','Mãos ocupadas. Deixe o item na mesa primeiro.':'Put the item on the table first.','Use a mesa para liberar as mãos.':'Use the table to free your hands.','Ainda cozinhando. Faça outra coisa enquanto espera!':'Still cooking. Prepare something else while you wait!','Abra o armário ou a geladeira para pegar um ingrediente.':'Open the cupboard or the fridge to take an ingredient.','Ocupado. Espere ou use outra estação.':'Wait or use another station.','Não pediu isso.':'That was not ordered.','Coloque na estação que brilha.':'Put it on the glowing station.','Quem pediu isso? Ou devolva.':'Who ordered this? Or put it back.','Cliente satisfeito!':'Happy customer!','Leia cada pedido e prepare os itens enquanto outros cozinham.':'Read each order and prepare items while others cook.','Queimou!':'Burnt!','Toque para descartar.':'Tap to throw away.','Descartado. Pegue outro ingrediente.':'Thrown away. Take another ingredient.','Acabou!':'All gone!','Pegue o que o cliente pediu.':'Take what the customer ordered.'};
+   'Foi embora. Faça os itens demorados primeiro!':'Do the slow items first!','Ações praticadas':'Actions practised','Dica: comece pelo que demora mais!':'Tip: start with what takes longest!','Mãos ocupadas. Deixe o item na mesa primeiro.':'Put the item on the table first.','Use a mesa para liberar as mãos.':'Use the table to free your hands.','Ainda cozinhando. Faça outra coisa enquanto espera!':'Still cooking. Prepare something else while you wait!','Abra o armário ou a geladeira para pegar um ingrediente.':'Open the cupboard or the fridge to take an ingredient.','Ocupado. Espere ou use outra estação.':'Wait or use another station.','Não pediu isso.':'That was not ordered.','Coloque na estação que brilha.':'Put it on the glowing station.','Quem pediu isso? Ou devolva.':'Who ordered this? Or put it back.','Cliente satisfeito!':'Happy customer!','Ações praticadas':'Actions practised','Dica: comece pelo que demora mais!':'Tip: start with what takes longest!','Leia cada pedido e prepare os itens enquanto outros cozinham.':'Read each order and prepare items while others cook.','Queimou!':'Burnt!','Toque para descartar.':'Tap to throw away.','Descartado. Pegue outro ingrediente.':'Thrown away. Take another ingredient.','Acabou!':'All gone!','Pegue o que o cliente pediu.':'Take what the customer ordered.'};
   const INTRO={p:'<strong>Lexo:</strong> Three customers arrived! Read what each one asks for in English, prepare everything and serve.',ol:'<li>Ingredients are stored: tap the <b>cupboard</b> or the <b>fridge</b> to open it and take one. Your hand holds only one item — use the <b>table</b> to free your hands.</li><li>Tap a station to place an item: <b>Chop</b> cuts carrots, <b>Fry</b> fries eggs, <b>Chill</b> chills milk. They work on their own — prepare something else meanwhile!</li><li>When it glows, tap the station to take the item. The egg burns if you forget it!</li><li>Tap the customer who ordered that item. A customer with ✓ on everything leaves happy.</li>'};
   const fix=s=>{ const t=s.trim(); if(!t) return s; if(D[t]) return s.replace(t,D[t]);
     let m=t.match(/^Ações praticadas: (.*)\. Tente de novo: o que demora mais, comece primeiro!$/); if(m) return 'Actions practised: '+m[1]+'. Try again: start with what takes longest!';
