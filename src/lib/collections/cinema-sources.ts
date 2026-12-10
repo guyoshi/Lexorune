@@ -2,10 +2,11 @@
 // A phase marks thematic readiness, NOT mastery of the complete external video.
 import type {CollectionLocale,Pair} from "./model.ts";
 import type {CinemaCategory} from "./cinema-categories.ts";
-export type ExternalSource={category:CinemaCategory;id:string;title:string;locale:CollectionLocale;source:string;credit:string;phase:string;phaseNumber:number;requiredPhases:readonly string[];label:Pair;selection:Pair;newLanguage:readonly string[];provider:"voa"|"bc"|"videoele"|"youtube";status:"external-link";reviewedOn:string};
+export type ExternalSource={thumbnail?:string;category:CinemaCategory;id:string;title:string;locale:CollectionLocale;source:string;credit:string;phase:string;phaseNumber:number;requiredPhases:readonly string[];label:Pair;selection:Pair;newLanguage:readonly string[];provider:"voa"|"bc"|"videoele"|"youtube";status:"external-link";reviewedOn:string};
 export const cinemaSources:readonly ExternalSource[]=[
   {
     "id": "voa-welcome",
+    "thumbnail": "https://gdb.voanews.com/5f00c78a-0f84-41e6-949d-bd808bcadf50_tv_w250_r1.jpg",
     "category": "introductions",
     "title": "Welcome!",
     "locale": "en-US",
@@ -37,6 +38,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "voa-what-is-it",
+    "thumbnail": "https://gdb.voanews.com/c829a13b-9764-4b89-ad70-1edbdc3d8013_tv_w250_r1.jpg",
     "category": "objects",
     "title": "What Is It?",
     "locale": "en-US",
@@ -73,6 +75,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "bc-meeting",
+    "thumbnail": "https://i.ytimg.com/vi/HooNbcbgi9U/mqdefault.jpg",
     "category": "introductions",
     "title": "Meeting new people",
     "locale": "en-GB",
@@ -106,6 +109,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "bc-understanding",
+    "thumbnail": "https://i.ytimg.com/vi/K5GJt-CRiFk/mqdefault.jpg",
     "category": "communication",
     "title": "Checking understanding",
     "locale": "en-GB",
@@ -139,6 +143,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "videoele-nombre",
+    "thumbnail": "https://i.ytimg.com/vi/weR8swjYNRs/mqdefault.jpg",
     "category": "introductions",
     "title": "¿Cómo se llama?",
     "locale": "es-ES",
@@ -169,6 +174,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "videoele-preguntas",
+    "thumbnail": "https://i.ytimg.com/vi/a676ebBvtCs/mqdefault.jpg",
     "category": "objects",
     "title": "¿Qué, dónde, cómo?",
     "locale": "es-ES",
@@ -203,6 +209,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "sp-introductions",
+    "thumbnail": "https://i.ytimg.com/vi/Dji9oiC8c3k/mqdefault.jpg",
     "category": "introductions",
     "title": "Spanish Introductions and Greetings",
     "locale": "es-MX",
@@ -235,6 +242,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "sp-buena-gente",
+    "thumbnail": "https://i.ytimg.com/vi/LtCorVH5ukU/mqdefault.jpg",
     "category": "daily-life",
     "title": "Buena Gente · T1 E1",
     "locale": "es-MX",

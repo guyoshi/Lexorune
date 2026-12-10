@@ -276,3 +276,31 @@
 .reader-finish-panel .reader-finish-pair .reader-finish-link{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;min-height:74px;padding:9px 5px;border:1px solid #c8ae87;border-radius:12px;background:#fff2da;color:#674829;font-size:clamp(.78rem,2.4vw,.95rem);font-weight:600;line-height:1.25;text-decoration:none;text-align:center;overflow-wrap:anywhere}
 .reader-finish-pair .reader-finish-link svg{width:24px;height:24px;flex-shrink:0}
 @media(prefers-reduced-motion:reduce){.book-opening-cover{display:none;animation:none}}
+
+/* Screens and arcade cabinets use landscape artwork; never letterbox into a portrait poster. */
+.shelf-cinema .room-shelf-rail,.shelf-games .room-shelf-rail{--shelf-gap:14px;grid-auto-columns:minmax(0,calc((100% - 28px)/3));padding:10px 8px;scroll-padding-inline:8px;align-items:stretch}
+.shelf-cinema.shelf-single .room-shelf-rail,.shelf-games.shelf-single .room-shelf-rail{grid-auto-columns:min(100%,480px);justify-content:center;overflow-x:hidden}
+.shelf-cinema .room-shelf-rail>.room-item,.shelf-games .room-shelf-rail>.room-item{min-height:0;padding:9px!important;gap:8px;border-radius:12px}
+.room-screen-art{position:relative;display:grid;place-items:center;isolation:isolate;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#231b30;color:#f5d399;flex:none}
+.shelf-cinema .room-screen-art img,.shelf-games .room-screen-art img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:0;background:transparent}
+.screen-art-fallback{display:grid;place-items:center;gap:8px;padding:12px;text-align:center;width:100%;height:100%;background:radial-gradient(ellipse,#61486c,#251c30);color:#f5d399}.screen-art-fallback svg{width:32px;height:32px}.screen-art-fallback small{color:#f4dfc3;font-size:.78rem}
+.screen-art-play{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#241c31cc;color:#fff4d5;border:1px solid #fff4d5aa}.screen-art-play svg{width:18px;height:18px}
+.game-hunt-art>svg{width:100%;height:100%;display:block}
+.game-market-art{background:#d9a372 url("/collections/games/mercado-encantado/art/floor.svg") center/cover no-repeat}
+.market-tile-cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:95%;align-items:center}
+.market-tile-cast i{display:block;aspect-ratio:1;border:2px solid #75506d;border-radius:12px;background:#fff2d6 url("/collections/games/mercado-encantado/art/animals-sheet.png") no-repeat;background-size:200% 200%;box-shadow:0 3px 4px #38274555}
+.market-tile-horse{background-position:left top!important}.market-tile-sheep{background-position:right top!important}.market-tile-goose{background-position:left bottom!important}.market-tile-capybara{background-position:right bottom!important}
+.shelf-cinema .room-item-copy,.shelf-games .room-item-copy{gap:4px}.shelf-cinema .room-item-copy small,.shelf-games .room-item-copy small{line-height:1.35;font-size:.8rem}
+.cinema-external-indicator{justify-content:flex-start;font-size:.72rem}
+@media(max-width:600px){
+ .shelf-cinema .room-shelf-rail,.shelf-games .room-shelf-rail{grid-auto-columns:100%;padding:8px;gap:12px}
+ .shelf-cinema.shelf-single .room-shelf-rail,.shelf-games.shelf-single .room-shelf-rail{grid-auto-columns:100%}
+ .room-cinema .room-interior:has(.room-showcase) .room-hero,.room-games .room-interior:has(.room-showcase) .room-hero{max-height:12dvh;min-height:40px}
+ .room-shelf-rail>.room-item{min-height:0}
+ .shelf-library .room-shelf-rail{grid-auto-columns:minmax(0,min(74%,220px))}
+ .shelf-library.shelf-single .room-shelf-rail,.shelf-library .room-shelf-rail:has(>.room-item:only-child){grid-auto-columns:min(74%,220px)}
+}
+/* Last override also fixes the competing generic library card padding. */
+.shelf-library .room-shelf-rail>.shelf-book{padding:0!important;align-self:end;box-shadow:none;background:transparent;border:0;gap:0;min-height:0}
+.shelf-library .shelf-book-front{width:100%;aspect-ratio:auto;min-height:0;padding:14px 10px 12px 14px;justify-content:center;gap:8px}
+.shelf-library .shelf-book .shelf-book-front img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
