@@ -780,3 +780,13 @@ html,body{overscroll-behavior-y:none}
 .lexo-transition-character img{display:block;width:clamp(104px,25vw,148px);height:auto;object-fit:contain;animation:mobile-splash-bob 1s ease-in-out infinite alternate}
 .lexo-transition-character p{font-weight:700;font-size:clamp(1rem,3.8vw,1.25rem);line-height:1.45;margin:0}
 @media(prefers-reduced-motion:reduce){.lexo-transition-overlay{transition:none}.lexo-transition-character img{animation:none}}
+
+/* Onboarding dialogue: keep progress anchored and fade only the question. */
+.wizard-question{display:flex;flex-direction:column;min-width:0;gap:inherit;flex:1}
+.wizard-question[data-transition=entering]{animation:wizard-question-in .24s ease-out both}
+.wizard-question[data-transition=leaving]{animation:wizard-question-out .16s ease-in both;pointer-events:none}
+.wizard-question h2:focus{outline:none}
+@keyframes wizard-question-in{from{opacity:0}to{opacity:1}}
+@keyframes wizard-question-out{from{opacity:1}to{opacity:0}}
+@media(min-width:850px){.wizard-question[data-transition=entering]{animation-duration:.20s}}
+@media(prefers-reduced-motion:reduce){.wizard-question[data-transition]{animation:none!important}}

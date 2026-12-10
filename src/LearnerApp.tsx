@@ -15,7 +15,7 @@ import {claimDailyCelebration} from "./lib/journey-sync";
 import {dailyGoalReached,changeDaily} from "./lib/daily-journey";
 import {setSfxEnabled,setAudioScene,finishOnboardingMusic,ONBOARDING_FADE_MS} from "./lib/sfx";
 import {usePageSwipe} from "./lib/use-page-swipe";
-import {lazy,useEffect,useRef,useState} from "react";
+import {lazy,useEffect,useLayoutEffect,useRef,useState} from "react";
 import type {ReactNode,CSSProperties} from "react";
 import {supabase} from "./lib/supabase";
 import {Practice} from "./Practice";
@@ -64,8 +64,23 @@ function Choices({items,value,onChange}:{items:readonly Pair[];value:string;onCh
 }
 function Wizard({step,total,title,lexo,lexoKey,face,children,canNext,busy,lastLabel,onNext,onBack,notice}:{step:number;total:number;title:string;lexo?:string;lexoKey?:string;face?:string;children:ReactNode;canNext:boolean;busy:boolean;lastLabel:string;onNext:()=>void;onBack:()=>void;notice:string}){
  const {t}=useUi();
- useBackLayer(step,()=>{if(busy)return false;onBack();return true;},30);
- return <div className="wizard"><div className="wizard-progress-heading">{step>0&&<BackButton disabled={busy} onBack={onBack}/>}<div className="progress-label"><span>{t("Passo")} {step+1} {t("de")} {total}</span><progress max={total} value={step+1}/></div></div>{lexo&&<RuneCompanion key={lexoKey} face={face} say={lexo} type={{key:lexoKey,speed:30}}/>}<h2 id="heading" className={lexo?"wizard-accessible-heading":undefined}>{title}</h2><div className="step-body">{children}</div>{notice&&<p role="alert" className="notice">{notice}</p>}<button className="wizard-next" disabled={!canNext||busy} onClick={onNext}>{busy?t("Salvando…"):step===total-1?lastLabel:t("Continuar")}</button></div>;
+ const [leaving,setLeaving]=useState(false);
+ const locked=useRef(false),timer=useRef<ReturnType<typeof setTimeout>|null>(null),heading=useRef<HTMLHeadingElement>(null),previous=useRef(step);
+ // Only a deliberate change of step triggers a transition.
+ useEffect(()=>()=>{if(timer.current!==null)clearTimeout(timer.current);locked.current=false;},[]);
+ useLayoutEffect(()=>{if(previous.current!==step){previous.current=step;heading.current?.focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"});}},[step]);
+ function navigate(action:()=>void,animate=true){
+  if(busy||locked.current)return false;
+  if(!animate||window.matchMedia("(prefers-reduced-motion: reduce)").matches){action();return true;}
+  locked.current=true;setLeaving(true);
+  timer.current=setTimeout(()=>{timer.current=null;setLeaving(false);locked.current=false;action();},160);
+  return false;
+ }
+ // Native Back restores its current entry until the delayed step actually commits.
+ useBackLayer(step,()=>step>0?navigate(onBack):false,30);
+ return <div className="wizard"><div className="wizard-progress-heading">{step>0&&<BackButton disabled={busy||leaving} onBack={()=>navigate(onBack)}/>}<div className="progress-label"><span>{t("Passo")} {step+1} {t("de")} {total}</span><progress max={total} value={step+1}/></div></div>
+ <div key={lexoKey??step} className="wizard-question" data-transition={leaving?"leaving":"entering"} inert={leaving}>
+ {lexo&&<RuneCompanion key={lexoKey} face={face} say={lexo} type={{key:lexoKey,speed:30}}/>}<h2 ref={heading} tabIndex={-1} id="heading" className={lexo?"wizard-accessible-heading":undefined}>{title}</h2><div className="step-body">{children}</div>{notice&&<p role="alert" className="notice">{notice}</p>}<button className="wizard-next" disabled={!canNext||busy||leaving} onClick={()=>{if(canNext)navigate(onNext,step<total-1);}}>{busy?t("Salvando…"):step===total-1?lastLabel:t("Continuar")}</button></div></div>;
 }
 function ProfileWizard({initial,initialTarget,onSave,onCancel}:{initial:Profile;initialTarget?:string;onSave:(p:Profile,firstTarget:string)=>Promise<void>;onCancel?:()=>void}){
  const {t,locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
