@@ -23,7 +23,7 @@ const blocked=(x,y)=>{
 };
 
 test('Lexovila assets are modular WebP resources with coherent atlas cells',()=>{
- for(const path of Object.values(map.assets)){
+ for(const path of Object.values(map.assets).filter(path=>path.endsWith('.webp'))){
   const target=new URL(path,new URL('map/layout.json',root));
   const bytes=readFileSync(target);
   assert.equal(bytes.toString('ascii',0,4),'RIFF');
@@ -33,6 +33,24 @@ test('Lexovila assets are modular WebP resources with coherent atlas cells',()=>
  assert.equal(map.atlas.rabbit.columns*map.atlas.rabbit.cellWidth,1086);
  assert.equal(map.atlas.rabbit.rows*map.atlas.rabbit.cellHeight,1448);
  assert.equal(map.atlas.buildings.columns*map.atlas.buildings.cellWidth,map.size.width);
+});
+
+test('all 15 residents have distinct directional sprites and homes; side benches and mirrored trees remain separate objects',()=>{
+ assert.equal(map.residents.length,15);
+ const homes=map.objects.filter(o=>o.kind==='house');
+ assert.equal(homes.length,16);
+ assert.deepEqual(new Set(homes.map(o=>o.resident)).size,16);
+ for(const r of map.residents){
+  assert.equal(homes.filter(h=>h.id===r.home&&h.resident===r.id).length,1,r.id);
+  if(r.id==='rabbit'){assert.ok(r.sprite.endsWith('rabbit.webp'));continue;}
+  const svg=readFileSync(new URL(r.sprite,new URL('map/layout.json',root)),'utf8');
+  assert.match(svg,/width="192" height="256"/);
+  assert.equal((svg.match(/<g transform="translate\(/g)||[]).length,12,r.id);
+  assert.ok(svg.length<25_000,r.id);
+ }
+ assert.equal(map.objects.filter(o=>o.sideBench).length,2);
+ assert.ok(map.objects.some(o=>o.id.startsWith('tree-')&&o.mirror));
+ assert.match(readFileSync(new URL(map.assets.benchSide,new URL('map/layout.json',root)),'utf8'),/^<svg/);
 });
 
 test('island spawn and object anchors are valid; houses have independent footprints',()=>{
@@ -51,3 +69,4 @@ test('island spawn and object anchors are valid; houses have independent footpri
   assert.ok(Math.hypot(houses[i].x-houses[j].x,houses[i].y-houses[j].y)>=115,
    houses[i].id+' overlaps '+houses[j].id);
 });
+

@@ -6,6 +6,7 @@
 .sanctuary-travel{transition:transform 1.8s ease-in-out}
 .sanctuary-object,.sanctuary-resident{position:absolute;background-repeat:no-repeat;image-rendering:pixelated}
 .sanctuary-object{pointer-events:none}
+.sanctuary-house-accent{position:absolute;left:45%;bottom:8%;width:11%;height:7%;border:2px solid #412b42;border-radius:3px;box-shadow:0 2px 0 #f6e5bb;opacity:.95}
 .sanctuary-shell::backdrop{background:#197f97}
 .sanctuary-shell button.sanctuary-resident{min-height:0;min-width:0;padding:0;border:0;border-radius:0;background-color:transparent;box-shadow:none}
 .sanctuary-bang{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font:bold 23px system-ui;color:#fff4af;text-shadow:1px 2px 2px #402813}
@@ -23,3 +24,4 @@
 @media(prefers-reduced-motion:reduce){.sanctuary-travel{transition:none}}
 /* Ambient light changes only the map, never interface contrast or interaction eligibility. */
 .sanctuary-ambient{position:absolute;inset:0;pointer-events:none;transition:background-color .6s ease;mix-blend-mode:multiply}.sanctuary-shell button.sanctuary-guest-marker{border:2px dashed #fff8cc;border-radius:50%;background:#405b72;color:white;font-weight:700;box-shadow:0 2px 6px #0005}.sanctuary-meeting{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;display:grid;place-items:center;padding:6px;border-radius:50%;background:#fff5cb;color:#28333a}.sanctuary-spoken-line{white-space:pre-line}.sanctuary-relationship{font-size:.9em}.sanctuary-viewport .sanctuary-ambient{z-index:4000}@media(prefers-reduced-motion:reduce){.sanctuary-ambient{transition:none}}
+

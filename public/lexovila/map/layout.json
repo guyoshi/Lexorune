@@ -10,7 +10,8 @@
     "ground": "./ground.webp",
     "buildings": "./buildings.webp",
     "nature": "./nature.webp",
-    "rabbit": "../npc/rabbit.webp"
+    "rabbit": "../npc/rabbit.webp",
+    "benchSide": "./bench-side.svg"
   },
   "atlas": {
     "buildings": {
@@ -34,6 +35,14 @@
       "rows": 4,
       "cellWidth": 362,
       "cellHeight": 362,
+      "drawWidth": 56,
+      "drawHeight": 56
+    },
+    "resident": {
+      "columns": 3,
+      "rows": 4,
+      "cellWidth": 64,
+      "cellHeight": 64,
       "drawWidth": 56,
       "drawHeight": 56
     }
@@ -175,7 +184,10 @@
       "door": {
         "x": 180,
         "y": 323
-      }
+      },
+      "resident": "rabbit",
+      "mirror": false,
+      "accent": "#e5a078"
     },
     {
       "id": "home-02",
@@ -193,7 +205,10 @@
       "door": {
         "x": 326,
         "y": 345
-      }
+      },
+      "resident": "dog",
+      "mirror": true,
+      "accent": "#94aacd"
     },
     {
       "id": "home-03",
@@ -211,7 +226,10 @@
       "door": {
         "x": 522,
         "y": 193
-      }
+      },
+      "resident": "squirrel",
+      "mirror": false,
+      "accent": "#8dc3bb"
     },
     {
       "id": "home-04",
@@ -229,7 +247,10 @@
       "door": {
         "x": 850,
         "y": 243
-      }
+      },
+      "resident": "cat",
+      "mirror": false,
+      "accent": "#e3c36f"
     },
     {
       "id": "home-05",
@@ -247,7 +268,10 @@
       "door": {
         "x": 1140,
         "y": 198
-      }
+      },
+      "resident": "camel",
+      "mirror": true,
+      "accent": "#b99ac9"
     },
     {
       "id": "home-06",
@@ -265,7 +289,10 @@
       "door": {
         "x": 1340,
         "y": 333
-      }
+      },
+      "resident": "goat",
+      "mirror": false,
+      "accent": "#e5a078"
     },
     {
       "id": "home-07",
@@ -283,7 +310,10 @@
       "door": {
         "x": 1055,
         "y": 363
-      }
+      },
+      "resident": "butterfly",
+      "mirror": false,
+      "accent": "#94aacd"
     },
     {
       "id": "home-08",
@@ -301,7 +331,10 @@
       "door": {
         "x": 196,
         "y": 653
-      }
+      },
+      "resident": "otter",
+      "mirror": true,
+      "accent": "#8dc3bb"
     },
     {
       "id": "home-09",
@@ -319,7 +352,10 @@
       "door": {
         "x": 415,
         "y": 628
-      }
+      },
+      "resident": "beaver",
+      "mirror": false,
+      "accent": "#e3c36f"
     },
     {
       "id": "home-10",
@@ -337,7 +373,10 @@
       "door": {
         "x": 905,
         "y": 588
-      }
+      },
+      "resident": "wolf",
+      "mirror": false,
+      "accent": "#b99ac9"
     },
     {
       "id": "home-11",
@@ -355,7 +394,10 @@
       "door": {
         "x": 1155,
         "y": 668
-      }
+      },
+      "resident": "elephant",
+      "mirror": true,
+      "accent": "#e5a078"
     },
     {
       "id": "home-12",
@@ -373,7 +415,10 @@
       "door": {
         "x": 1270,
         "y": 813
-      }
+      },
+      "resident": "parrot",
+      "mirror": false,
+      "accent": "#94aacd"
     },
     {
       "id": "home-13",
@@ -391,7 +436,10 @@
       "door": {
         "x": 970,
         "y": 823
-      }
+      },
+      "resident": "octopus",
+      "mirror": false,
+      "accent": "#8dc3bb"
     },
     {
       "id": "home-14",
@@ -409,7 +457,10 @@
       "door": {
         "x": 725,
         "y": 808
-      }
+      },
+      "resident": "raven",
+      "mirror": true,
+      "accent": "#e3c36f"
     },
     {
       "id": "home-15",
@@ -427,7 +478,10 @@
       "door": {
         "x": 455,
         "y": 848
-      }
+      },
+      "resident": "owl",
+      "mirror": false,
+      "accent": "#b99ac9"
     },
     {
       "id": "home-16",
@@ -445,7 +499,10 @@
       "door": {
         "x": 740,
         "y": 338
-      }
+      },
+      "resident": "lexo",
+      "mirror": false,
+      "accent": "#e5a078"
     },
     {
       "id": "tree-1",
@@ -484,7 +541,8 @@
         "dx": 0,
         "dy": -10,
         "r": 16
-      }
+      },
+      "mirror": true
     },
     {
       "id": "tree-4",
@@ -523,7 +581,8 @@
         "dx": 0,
         "dy": -10,
         "r": 16
-      }
+      },
+      "mirror": true
     },
     {
       "id": "tree-7",
@@ -562,7 +621,8 @@
         "dx": 0,
         "dy": -10,
         "r": 16
-      }
+      },
+      "mirror": true
     },
     {
       "id": "tree-10",
@@ -601,7 +661,8 @@
         "dx": 0,
         "dy": -10,
         "r": 16
-      }
+      },
+      "mirror": true
     },
     {
       "id": "tree-13",
@@ -640,7 +701,8 @@
         "dx": 0,
         "dy": -10,
         "r": 16
-      }
+      },
+      "mirror": true
     },
     {
       "id": "tree-16",
@@ -679,7 +741,8 @@
         "dx": 0,
         "dy": -10,
         "r": 16
-      }
+      },
+      "mirror": true
     },
     {
       "id": "tree-19",
@@ -718,7 +781,8 @@
         "dx": 0,
         "dy": -10,
         "r": 16
-      }
+      },
+      "mirror": true
     },
     {
       "id": "tree-22",
@@ -757,7 +821,8 @@
         "dx": 0,
         "dy": -10,
         "r": 16
-      }
+      },
+      "mirror": true
     },
     {
       "id": "tree-25",
@@ -796,7 +861,8 @@
         "dx": 0,
         "dy": -10,
         "r": 16
-      }
+      },
+      "mirror": true
     },
     {
       "id": "tree-28",
@@ -1069,11 +1135,13 @@
       "y": 465,
       "footprint": {
         "type": "rect",
-        "dx": -24,
-        "dy": -12,
-        "w": 48,
-        "h": 16
-      }
+        "dx": -9,
+        "dy": -52,
+        "w": 18,
+        "h": 46
+      },
+      "sideBench": true,
+      "mirror": false
     },
     {
       "id": "bench-2",
@@ -1111,17 +1179,96 @@
       "y": 230,
       "footprint": {
         "type": "rect",
-        "dx": -24,
-        "dy": -12,
-        "w": 48,
-        "h": 16
-      }
+        "dx": -9,
+        "dy": -52,
+        "w": 18,
+        "h": 46
+      },
+      "sideBench": true,
+      "mirror": true
     }
   ],
   "notes": {
     "collision": "Obstacle footprints and shoreline are geometry; visual sprite boxes are not collision boxes.",
     "depth": "Sort object and NPC by foot y, allowing the NPC to walk behind canopy and rooftops.",
-    "homes": "16 visual homes/communal building are neutral placeholders. Assign inhabitants only after editorial approval.",
+    "homes": "15 assigned animal homes plus the Lexo community house. Architecture remains six base variants with mirrored facades and individual accents; real rescue visibility is controlled by the server, not this public art manifest.",
     "gates": "Visual sandbox only. No lesson or rescue state is read or written."
-  }
+  },
+  "residents": [
+    {
+      "id": "rabbit",
+      "home": "home-01",
+      "sprite": "../npc/rabbit.webp"
+    },
+    {
+      "id": "dog",
+      "home": "home-02",
+      "sprite": "../npc/dog.svg"
+    },
+    {
+      "id": "squirrel",
+      "home": "home-03",
+      "sprite": "../npc/squirrel.svg"
+    },
+    {
+      "id": "cat",
+      "home": "home-04",
+      "sprite": "../npc/cat.svg"
+    },
+    {
+      "id": "camel",
+      "home": "home-05",
+      "sprite": "../npc/camel.svg"
+    },
+    {
+      "id": "goat",
+      "home": "home-06",
+      "sprite": "../npc/goat.svg"
+    },
+    {
+      "id": "butterfly",
+      "home": "home-07",
+      "sprite": "../npc/butterfly.svg"
+    },
+    {
+      "id": "otter",
+      "home": "home-08",
+      "sprite": "../npc/otter.svg"
+    },
+    {
+      "id": "beaver",
+      "home": "home-09",
+      "sprite": "../npc/beaver.svg"
+    },
+    {
+      "id": "wolf",
+      "home": "home-10",
+      "sprite": "../npc/wolf.svg"
+    },
+    {
+      "id": "elephant",
+      "home": "home-11",
+      "sprite": "../npc/elephant.svg"
+    },
+    {
+      "id": "parrot",
+      "home": "home-12",
+      "sprite": "../npc/parrot.svg"
+    },
+    {
+      "id": "octopus",
+      "home": "home-13",
+      "sprite": "../npc/octopus.svg"
+    },
+    {
+      "id": "raven",
+      "home": "home-14",
+      "sprite": "../npc/raven.svg"
+    },
+    {
+      "id": "owl",
+      "home": "home-15",
+      "sprite": "../npc/owl.svg"
+    }
+  ]
 }
