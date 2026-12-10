@@ -4,7 +4,7 @@ import {readFileSync,existsSync} from "node:fs";
 import {collectionCatalogue} from "../src/lib/collections/catalogue.ts";
 import {lostTravellerBooks} from "../src/lib/collections/lost-traveller.ts";
 import {roomPresentation} from "../src/lib/collections/presentation.ts";
-import {validCollectionItem,eligibleCollection,collectionKey,parseCollectionProgress,updateCollectionProgress,narrationRows} from "../src/lib/collections/model.ts";
+import {validCollectionItem,eligibleCollection,itemKey,collectionKey,parseCollectionProgress,updateCollectionProgress,narrationRows} from "../src/lib/collections/model.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 // Synthetic fixture only, not a published book or a learner unlock.
 const book={kind:"library",id:"fixture-book",version:1,locale:"en-GB",title:"Fixture",description:["Teste","Test"],minutes:1,requiredPhases:["village.profile","village.home"],rights:{kind:"original",credit:"Synthetic test",reviewedOn:"2026-12-09"},genre:"adventure",pages:[[{text:"Hello!",glossary:[{term:"Hello",meaning:["Olá","Hello"]}]}],[{text:"Thank you."}]],narration:"approved-course-audio"};
