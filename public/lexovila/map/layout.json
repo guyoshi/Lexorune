@@ -1,0 +1,1127 @@
+{
+  "version": 1,
+  "coordinateSystem": "source-pixels",
+  "size": {
+    "width": 1536,
+    "height": 1024
+  },
+  "renderScale": 2,
+  "assets": {
+    "ground": "./ground.webp",
+    "buildings": "./buildings.webp",
+    "nature": "./nature.webp",
+    "rabbit": "../npc/rabbit.webp"
+  },
+  "atlas": {
+    "buildings": {
+      "columns": 3,
+      "rows": 2,
+      "cellWidth": 512,
+      "cellHeight": 512,
+      "drawWidth": 132,
+      "drawHeight": 132
+    },
+    "nature": {
+      "columns": 3,
+      "rows": 2,
+      "cellWidth": 512,
+      "cellHeight": 512,
+      "drawWidth": 128,
+      "drawHeight": 128
+    },
+    "rabbit": {
+      "columns": 3,
+      "rows": 4,
+      "cellWidth": 362,
+      "cellHeight": 362,
+      "drawWidth": 56,
+      "drawHeight": 56
+    }
+  },
+  "walkablePolygon": [
+    [
+      340,
+      42
+    ],
+    [
+      490,
+      37
+    ],
+    [
+      640,
+      40
+    ],
+    [
+      770,
+      119
+    ],
+    [
+      965,
+      103
+    ],
+    [
+      1115,
+      45
+    ],
+    [
+      1370,
+      42
+    ],
+    [
+      1450,
+      113
+    ],
+    [
+      1443,
+      330
+    ],
+    [
+      1388,
+      412
+    ],
+    [
+      1480,
+      550
+    ],
+    [
+      1472,
+      790
+    ],
+    [
+      1400,
+      933
+    ],
+    [
+      1260,
+      971
+    ],
+    [
+      1080,
+      931
+    ],
+    [
+      950,
+      955
+    ],
+    [
+      830,
+      969
+    ],
+    [
+      700,
+      965
+    ],
+    [
+      520,
+      986
+    ],
+    [
+      390,
+      954
+    ],
+    [
+      235,
+      953
+    ],
+    [
+      80,
+      815
+    ],
+    [
+      55,
+      610
+    ],
+    [
+      90,
+      465
+    ],
+    [
+      110,
+      223
+    ],
+    [
+      215,
+      155
+    ]
+  ],
+  "waterHoles": [
+    {
+      "type": "ellipse",
+      "x": 1363,
+      "y": 528,
+      "rx": 101,
+      "ry": 84
+    }
+  ],
+  "spawn": {
+    "x": 720,
+    "y": 620,
+    "direction": "down"
+  },
+  "objects": [
+    {
+      "id": "home-01",
+      "kind": "house",
+      "variant": 0,
+      "x": 180,
+      "y": 320,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 180,
+        "y": 323
+      }
+    },
+    {
+      "id": "home-02",
+      "kind": "house",
+      "variant": 1,
+      "x": 326,
+      "y": 342,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 326,
+        "y": 345
+      }
+    },
+    {
+      "id": "home-03",
+      "kind": "house",
+      "variant": 2,
+      "x": 522,
+      "y": 190,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 522,
+        "y": 193
+      }
+    },
+    {
+      "id": "home-04",
+      "kind": "house",
+      "variant": 3,
+      "x": 850,
+      "y": 240,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 850,
+        "y": 243
+      }
+    },
+    {
+      "id": "home-05",
+      "kind": "house",
+      "variant": 4,
+      "x": 1140,
+      "y": 195,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 1140,
+        "y": 198
+      }
+    },
+    {
+      "id": "home-06",
+      "kind": "house",
+      "variant": 0,
+      "x": 1340,
+      "y": 330,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 1340,
+        "y": 333
+      }
+    },
+    {
+      "id": "home-07",
+      "kind": "house",
+      "variant": 1,
+      "x": 1055,
+      "y": 360,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 1055,
+        "y": 363
+      }
+    },
+    {
+      "id": "home-08",
+      "kind": "house",
+      "variant": 2,
+      "x": 196,
+      "y": 650,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 196,
+        "y": 653
+      }
+    },
+    {
+      "id": "home-09",
+      "kind": "house",
+      "variant": 3,
+      "x": 415,
+      "y": 625,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 415,
+        "y": 628
+      }
+    },
+    {
+      "id": "home-10",
+      "kind": "house",
+      "variant": 4,
+      "x": 905,
+      "y": 585,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 905,
+        "y": 588
+      }
+    },
+    {
+      "id": "home-11",
+      "kind": "house",
+      "variant": 0,
+      "x": 1155,
+      "y": 665,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 1155,
+        "y": 668
+      }
+    },
+    {
+      "id": "home-12",
+      "kind": "house",
+      "variant": 1,
+      "x": 1270,
+      "y": 810,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 1270,
+        "y": 813
+      }
+    },
+    {
+      "id": "home-13",
+      "kind": "house",
+      "variant": 2,
+      "x": 970,
+      "y": 820,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 970,
+        "y": 823
+      }
+    },
+    {
+      "id": "home-14",
+      "kind": "house",
+      "variant": 3,
+      "x": 725,
+      "y": 805,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 725,
+        "y": 808
+      }
+    },
+    {
+      "id": "home-15",
+      "kind": "house",
+      "variant": 4,
+      "x": 455,
+      "y": 845,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 455,
+        "y": 848
+      }
+    },
+    {
+      "id": "home-16",
+      "kind": "house",
+      "variant": 5,
+      "x": 740,
+      "y": 335,
+      "footprint": {
+        "type": "rect",
+        "dx": -44,
+        "dy": -30,
+        "w": 88,
+        "h": 30
+      },
+      "door": {
+        "x": 740,
+        "y": 338
+      }
+    },
+    {
+      "id": "tree-1",
+      "kind": "nature",
+      "variant": 0,
+      "x": 205,
+      "y": 225,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-2",
+      "kind": "nature",
+      "variant": 1,
+      "x": 235,
+      "y": 165,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-3",
+      "kind": "nature",
+      "variant": 0,
+      "x": 325,
+      "y": 170,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-4",
+      "kind": "nature",
+      "variant": 0,
+      "x": 105,
+      "y": 380,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-5",
+      "kind": "nature",
+      "variant": 1,
+      "x": 355,
+      "y": 265,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-6",
+      "kind": "nature",
+      "variant": 0,
+      "x": 690,
+      "y": 165,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-7",
+      "kind": "nature",
+      "variant": 1,
+      "x": 955,
+      "y": 160,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-8",
+      "kind": "nature",
+      "variant": 0,
+      "x": 1035,
+      "y": 120,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-9",
+      "kind": "nature",
+      "variant": 2,
+      "x": 1380,
+      "y": 225,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-10",
+      "kind": "nature",
+      "variant": 0,
+      "x": 1380,
+      "y": 420,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-11",
+      "kind": "nature",
+      "variant": 1,
+      "x": 1020,
+      "y": 470,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-12",
+      "kind": "nature",
+      "variant": 0,
+      "x": 120,
+      "y": 520,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-13",
+      "kind": "nature",
+      "variant": 1,
+      "x": 315,
+      "y": 530,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-14",
+      "kind": "nature",
+      "variant": 0,
+      "x": 590,
+      "y": 400,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-15",
+      "kind": "nature",
+      "variant": 1,
+      "x": 820,
+      "y": 390,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-16",
+      "kind": "nature",
+      "variant": 0,
+      "x": 600,
+      "y": 620,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-17",
+      "kind": "nature",
+      "variant": 1,
+      "x": 125,
+      "y": 770,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-18",
+      "kind": "nature",
+      "variant": 0,
+      "x": 300,
+      "y": 745,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-19",
+      "kind": "nature",
+      "variant": 2,
+      "x": 555,
+      "y": 755,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-20",
+      "kind": "nature",
+      "variant": 2,
+      "x": 655,
+      "y": 930,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-21",
+      "kind": "nature",
+      "variant": 2,
+      "x": 790,
+      "y": 920,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-22",
+      "kind": "nature",
+      "variant": 0,
+      "x": 900,
+      "y": 665,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-23",
+      "kind": "nature",
+      "variant": 1,
+      "x": 1120,
+      "y": 875,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-24",
+      "kind": "nature",
+      "variant": 2,
+      "x": 1390,
+      "y": 780,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-25",
+      "kind": "nature",
+      "variant": 0,
+      "x": 1200,
+      "y": 540,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-26",
+      "kind": "nature",
+      "variant": 0,
+      "x": 1020,
+      "y": 900,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-27",
+      "kind": "nature",
+      "variant": 2,
+      "x": 75,
+      "y": 640,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "tree-28",
+      "kind": "nature",
+      "variant": 1,
+      "x": 1220,
+      "y": 395,
+      "footprint": {
+        "type": "circle",
+        "dx": 0,
+        "dy": -10,
+        "r": 16
+      }
+    },
+    {
+      "id": "flowers-1",
+      "kind": "nature",
+      "variant": 4,
+      "x": 400,
+      "y": 400,
+      "footprint": null
+    },
+    {
+      "id": "flowers-2",
+      "kind": "nature",
+      "variant": 4,
+      "x": 810,
+      "y": 430,
+      "footprint": null
+    },
+    {
+      "id": "flowers-3",
+      "kind": "nature",
+      "variant": 4,
+      "x": 790,
+      "y": 620,
+      "footprint": null
+    },
+    {
+      "id": "flowers-4",
+      "kind": "nature",
+      "variant": 4,
+      "x": 250,
+      "y": 430,
+      "footprint": null
+    },
+    {
+      "id": "flowers-5",
+      "kind": "nature",
+      "variant": 4,
+      "x": 550,
+      "y": 520,
+      "footprint": null
+    },
+    {
+      "id": "flowers-6",
+      "kind": "nature",
+      "variant": 4,
+      "x": 1200,
+      "y": 480,
+      "footprint": null
+    },
+    {
+      "id": "flowers-7",
+      "kind": "nature",
+      "variant": 4,
+      "x": 1090,
+      "y": 740,
+      "footprint": null
+    },
+    {
+      "id": "flowers-8",
+      "kind": "nature",
+      "variant": 4,
+      "x": 330,
+      "y": 870,
+      "footprint": null
+    },
+    {
+      "id": "flowers-9",
+      "kind": "nature",
+      "variant": 4,
+      "x": 770,
+      "y": 870,
+      "footprint": null
+    },
+    {
+      "id": "flowers-10",
+      "kind": "nature",
+      "variant": 4,
+      "x": 1310,
+      "y": 890,
+      "footprint": null
+    },
+    {
+      "id": "flowers-11",
+      "kind": "nature",
+      "variant": 4,
+      "x": 610,
+      "y": 275,
+      "footprint": null
+    },
+    {
+      "id": "flowers-12",
+      "kind": "nature",
+      "variant": 4,
+      "x": 975,
+      "y": 260,
+      "footprint": null
+    },
+    {
+      "id": "fence-1",
+      "kind": "nature",
+      "variant": 3,
+      "x": 460,
+      "y": 250,
+      "footprint": {
+        "type": "rect",
+        "dx": -34,
+        "dy": -14,
+        "w": 68,
+        "h": 16
+      }
+    },
+    {
+      "id": "fence-2",
+      "kind": "nature",
+      "variant": 3,
+      "x": 510,
+      "y": 250,
+      "footprint": {
+        "type": "rect",
+        "dx": -34,
+        "dy": -14,
+        "w": 68,
+        "h": 16
+      }
+    },
+    {
+      "id": "fence-3",
+      "kind": "nature",
+      "variant": 3,
+      "x": 565,
+      "y": 250,
+      "footprint": {
+        "type": "rect",
+        "dx": -34,
+        "dy": -14,
+        "w": 68,
+        "h": 16
+      }
+    },
+    {
+      "id": "fence-4",
+      "kind": "nature",
+      "variant": 3,
+      "x": 1070,
+      "y": 220,
+      "footprint": {
+        "type": "rect",
+        "dx": -34,
+        "dy": -14,
+        "w": 68,
+        "h": 16
+      }
+    },
+    {
+      "id": "fence-5",
+      "kind": "nature",
+      "variant": 3,
+      "x": 1120,
+      "y": 220,
+      "footprint": {
+        "type": "rect",
+        "dx": -34,
+        "dy": -14,
+        "w": 68,
+        "h": 16
+      }
+    },
+    {
+      "id": "fence-6",
+      "kind": "nature",
+      "variant": 3,
+      "x": 1170,
+      "y": 220,
+      "footprint": {
+        "type": "rect",
+        "dx": -34,
+        "dy": -14,
+        "w": 68,
+        "h": 16
+      }
+    },
+    {
+      "id": "fence-7",
+      "kind": "nature",
+      "variant": 3,
+      "x": 1100,
+      "y": 690,
+      "footprint": {
+        "type": "rect",
+        "dx": -34,
+        "dy": -14,
+        "w": 68,
+        "h": 16
+      }
+    },
+    {
+      "id": "fence-8",
+      "kind": "nature",
+      "variant": 3,
+      "x": 1150,
+      "y": 690,
+      "footprint": {
+        "type": "rect",
+        "dx": -34,
+        "dy": -14,
+        "w": 68,
+        "h": 16
+      }
+    },
+    {
+      "id": "fence-9",
+      "kind": "nature",
+      "variant": 3,
+      "x": 1200,
+      "y": 690,
+      "footprint": {
+        "type": "rect",
+        "dx": -34,
+        "dy": -14,
+        "w": 68,
+        "h": 16
+      }
+    },
+    {
+      "id": "fence-10",
+      "kind": "nature",
+      "variant": 3,
+      "x": 290,
+      "y": 680,
+      "footprint": {
+        "type": "rect",
+        "dx": -34,
+        "dy": -14,
+        "w": 68,
+        "h": 16
+      }
+    },
+    {
+      "id": "fence-11",
+      "kind": "nature",
+      "variant": 3,
+      "x": 340,
+      "y": 680,
+      "footprint": {
+        "type": "rect",
+        "dx": -34,
+        "dy": -14,
+        "w": 68,
+        "h": 16
+      }
+    },
+    {
+      "id": "bench-1",
+      "kind": "nature",
+      "variant": 5,
+      "x": 145,
+      "y": 465,
+      "footprint": {
+        "type": "rect",
+        "dx": -24,
+        "dy": -12,
+        "w": 48,
+        "h": 16
+      }
+    },
+    {
+      "id": "bench-2",
+      "kind": "nature",
+      "variant": 5,
+      "x": 760,
+      "y": 590,
+      "footprint": {
+        "type": "rect",
+        "dx": -24,
+        "dy": -12,
+        "w": 48,
+        "h": 16
+      }
+    },
+    {
+      "id": "bench-3",
+      "kind": "nature",
+      "variant": 5,
+      "x": 1010,
+      "y": 710,
+      "footprint": {
+        "type": "rect",
+        "dx": -24,
+        "dy": -12,
+        "w": 48,
+        "h": 16
+      }
+    },
+    {
+      "id": "bench-4",
+      "kind": "nature",
+      "variant": 5,
+      "x": 1250,
+      "y": 230,
+      "footprint": {
+        "type": "rect",
+        "dx": -24,
+        "dy": -12,
+        "w": 48,
+        "h": 16
+      }
+    }
+  ],
+  "notes": {
+    "collision": "Obstacle footprints and shoreline are geometry; visual sprite boxes are not collision boxes.",
+    "depth": "Sort object and NPC by foot y, allowing the NPC to walk behind canopy and rooftops.",
+    "homes": "16 visual homes/communal building are neutral placeholders. Assign inhabitants only after editorial approval.",
+    "gates": "Visual sandbox only. No lesson or rescue state is read or written."
+  }
+}

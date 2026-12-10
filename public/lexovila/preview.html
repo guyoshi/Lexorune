@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lexovila · prévia de arte e colisão</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#197f97;font:14px system-ui,sans-serif}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;image-rendering:pixelated}
+.hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;background:#fffcf1ec;color:#29333d;border:2px solid #47334f;border-radius:12px;padding:8px 12px;max-width:min(390px,calc(100vw - 24px));box-shadow:0 3px 0 #47334f}
+.hud strong{display:block}.hud small{display:block}.hud button,.pad button{border:2px solid #47334f;background:#fff2ce;color:#29333d;border-radius:8px;min-width:44px;min-height:44px;font:inherit;cursor:pointer}
+.hud button:focus-visible,.pad button:focus-visible{outline:3px solid #12588e;outline-offset:2px}
+.pad{display:none;position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:15px;grid-template-columns:repeat(3,48px);gap:3px}.pad button:nth-child(1){grid-column:2}.pad button:nth-child(2){grid-column:1;grid-row:2}.pad button:nth-child(3){grid-column:2;grid-row:2}.pad button:nth-child(4){grid-column:3;grid-row:2}
+@media (pointer:coarse){.pad{display:grid}.hud small{display:none}}
+@media (prefers-reduced-motion:reduce){.hud{box-shadow:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="Prévia da Lexovila: ilha com casas, árvores, jardins, caminhos e o coelho Oliver. Use as setas ou os botões para percorrer."></canvas>
+<div class="hud"><strong>Lexovila · prévia de arte</strong><small>Setas/WASD movem Oliver. Casas, árvores e cercas têm colisões. Nenhum progresso é salvo.</small><button id="zoomOut" aria-label="Diminuir zoom">−</button> <button id="zoomIn" aria-label="Aumentar zoom">+</button></div>
+<div class="pad" aria-label="Controles de movimento"><button data-dir="up" aria-label="Andar para cima">↑</button><button data-dir="left" aria-label="Andar para a esquerda">←</button><button data-dir="down" aria-label="Andar para baixo">↓</button><button data-dir="right" aria-label="Andar para a direita">→</button></div>
+<script type="module">
+const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d',{alpha:false});
+ctx.imageSmoothingEnabled=false;
+const layout=await fetch('./layout.json').then(r=>{if(!r.ok)throw Error('Mapa indisponível');return r.json()});
+const loaded=await Promise.all(Object.entries(layout.assets).map(async([key,path])=>{const img=new Image();img.src=new URL(path,new URL('./map/layout.json',location.href)).href;await img.decode();return [key,img]}));
+const art=Object.fromEntries(loaded),keys=new Set(),hero={...layout.spawn},motion={frame:0,walk:false},camera={zoom:1.55};
+const colliders=layout.objects.filter(o=>o.footprint),W=layout.size.width,H=layout.size.height;
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.imageSmoothingEnabled=false}
+addEventListener('resize',resize);resize();
+const dirs={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
+addEventListener('keydown',e=>{if(dirs[e.key]){e.preventDefault();keys.add(dirs[e.key])}});
+addEventListener('keyup',e=>{if(dirs[e.key])keys.delete(dirs[e.key])});
+addEventListener('blur',()=>keys.clear());
+for(const b of document.querySelectorAll('[data-dir]')){
+  const dir=b.dataset.dir;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(dir)});
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,()=>keys.delete(dir));
+}
+document.querySelector('#zoomOut').onclick=()=>camera.zoom=Math.max(.65,camera.zoom-.2);
+document.querySelector('#zoomIn').onclick=()=>camera.zoom=Math.min(2.4,camera.zoom+.2);
+function insidePolygon(x,y,points){let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside}
+function canStand(x,y){
+  const r=11;
+  for(const [dx,dy] of [[-r,0],[r,0],[0,-r],[0,r]])if(!insidePolygon(x+dx,y+dy,layout.walkablePolygon))return false;
+  if(layout.waterHoles.some(h=>((x-h.x)/(h.rx+r))**2+((y-h.y)/(h.ry+r))**2<1))return false;
+  return !colliders.some(o=>{const f=o.footprint;if(f.type==='circle')return Math.hypot(x-o.x-f.dx,y-o.y-f.dy)<f.r+r;
+    return x+r>o.x+f.dx&&x-r<o.x+f.dx+f.w&&y+r>o.y+f.dy&&y-r<o.y+f.dy+f.h});
+}
+function sprite(o){
+  const sheet=o.kind==='house'?art.buildings:art.nature,atlas=layout.atlas[o.kind==='house'?'buildings':'nature'];
+  const col=o.variant%atlas.columns,row=Math.floor(o.variant/atlas.columns);
+  ctx.drawImage(sheet,col*atlas.cellWidth,row*atlas.cellHeight,atlas.cellWidth,atlas.cellHeight,o.x-atlas.drawWidth/2,o.y-atlas.drawHeight,atlas.drawWidth,atlas.drawHeight);
+}
+function rabbit(){
+  const atlas=layout.atlas.rabbit,row={down:0,up:1,left:2,right:3}[hero.direction],col=motion.walk?1+Math.floor(motion.frame*5)%2:0;
+  ctx.drawImage(art.rabbit,col*atlas.cellWidth,row*atlas.cellHeight,atlas.cellWidth,atlas.cellHeight,hero.x-atlas.drawWidth/2,hero.y-atlas.drawHeight,atlas.drawWidth,atlas.drawHeight);
+}
+let last=performance.now();
+function render(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  let vx=(keys.has('right')?1:0)-(keys.has('left')?1:0),vy=(keys.has('down')?1:0)-(keys.has('up')?1:0);
+  motion.walk=!!(vx||vy);if(motion.walk){const length=Math.hypot(vx,vy);vx/=length;vy/=length;hero.direction=Math.abs(vx)>Math.abs(vy)?(vx>0?'right':'left'):(vy>0?'down':'up');motion.frame+=dt;
+    const dx=vx*150*dt,dy=vy*150*dt;if(canStand(hero.x+dx,hero.y))hero.x+=dx;if(canStand(hero.x,hero.y+dy))hero.y+=dy}
+  const dpr=canvas.width/innerWidth,zoom=camera.zoom,viewW=innerWidth/zoom,viewH=innerHeight/zoom;
+  const ox=Math.max(0,Math.min(W-viewW,hero.x-viewW/2)),oy=Math.max(0,Math.min(H-viewH,hero.y-viewH/2));
+  ctx.setTransform(dpr*zoom,0,0,dpr*zoom,-ox*dpr*zoom,-oy*dpr*zoom);
+  ctx.fillStyle='#22c5cc';ctx.fillRect(ox,oy,viewW,viewH);ctx.drawImage(art.ground,0,0,W,H);
+  for(const o of [...layout.objects,{kind:'rabbit',x:hero.x,y:hero.y}].sort((a,b)=>a.y-b.y))o.kind==='rabbit'?rabbit():sprite(o);
+  requestAnimationFrame(render)
+}
+requestAnimationFrame(render);
+</script>
+</body></html>
