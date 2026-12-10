@@ -3,7 +3,8 @@ Status: vigente, pedido do criador em 10/12/2026. Vale para todo curta animado, 
 
 ## Regras fixas
 - Tudo original: arte, personagens, cenário e efeitos feitos para o Lexorune. Sem personagens, música, imagens ou vozes de terceiros nem clones de pessoas reais. Música só se for sintetizada por código, como os efeitos.
-- Vídeo 2D, 16:9, 1280×720, 30 fps, sem texto gravado na imagem. Legendas sempre em WebVTT à parte (alvo + apoio PT-BR).
+- Vídeo 2D, 16:9, 1280×720, 30 fps, sem texto gravado na imagem. Legendas sempre em WebVTT à parte, uma por idioma.
+- **Novo idioma (alvo ou de interface) = tudo junto:** texto da fala em cada curta e livro existentes, legenda, vozes do elenco para o locale, MP4 do curta, áudio do livro, catálogo e custos. Nenhum idioma entra pela metade.
 - Vozes: elenco fixo em `assets/voices/voice-cast.json` (papéis man-1..3, woman-1..3, boy/girl-child, boy/girl-teen, old-man/woman e Rune). Distinguir personagens do mesmo papel com tom ±1 semitom. Vozes marcadas "provisório" (en-GB, es-ES) e papéis sem voz: escolher com o criador antes de gerar.
 - Custo: gerar pelo conector Fish Audio (`text_to_speech`, modelo s3-pro, `language` = locale). Créditos do pacote primeiro; o saldo de API entra sozinho depois. Antes de gerar, estimar com [FISH_AUDIO_COSTS](../management/FISH_AUDIO_COSTS.md); depois, lançar uma linha por lote lá. Nunca pedir nem gravar a chave de API.
 - Reaproveitar: mesma voz + mesmo texto = copiar o arquivo, não gerar de novo (ex.: fala do livro igual à do curta; en-GB = en-US enquanto provisório).
@@ -21,6 +22,12 @@ Status: vigente, pedido do criador em 10/12/2026. Vale para todo curta animado, 
 9. **Capa**: `poster.webp` 1280×720 sem título gravado, no mesmo diretório.
 10. **Catálogo**: `src/lib/collections/<slug>.ts` (modelo: `glass-of-water.ts`) e incluir em `catalogue.ts`.
 11. **Validar**: `npx tsc --noEmit`, `npm test`, abrir o Cinema no navegador em cada idioma e conferir vídeo, legenda e duração.
+
+## Legendas e transcrição
+- Fonte única: as falas de `film-data.js`, com uma chave por idioma (`en`, `es`, `pt`, …). O `build-data.mjs` gera uma VTT por chave e falha se faltar texto em alguma fala.
+- A transcrição do player é montada da própria legenda do idioma alvo (fala + personagem). Não escrever transcrição à parte.
+- No catálogo: `captions` = legenda do idioma alvo e `supportCaptions` = `{pt: …, en: …}`, uma por idioma de interface.
+- Player do Cinema: legenda própria sobre o vídeo, em duas linhas: idioma alvo (grande) e tradução no idioma da interface (menor). Botões grandes **Legenda** e **Tradução**, ligados por padrão; a escolha fica salva no aparelho. A sala escurece, o vídeo fica no centro e "Coleção" fica discreto no topo. Em tela cheia nativa do iPhone, a legenda alvo vem da trilha VTT.
 
 ## Compressão (obrigatória)
 - Vídeo: H.264 `libx264 -preset slow -tune animation -crf 28 -pix_fmt yuv420p`, GOP de 2 s. Áudio: AAC 64 kbps mono. `-movflags +faststart`. O `export.py` já aplica.

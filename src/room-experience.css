@@ -179,3 +179,26 @@
 .reader-finish-panel .reader-finish-link{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:transparent;color:#674829;border:0;box-shadow:none;margin:0;padding:6px;text-decoration:underline;text-underline-offset:3px;font-weight:600}.reader-finish-link svg,.reader-finish-primary svg{width:20px;height:20px}.reader-finish-panel .reader-finish-quiz{font-size:.85rem;font-weight:400;color:#6b594b}
 .reader-finish-panel .room-quiz button{color:var(--ink)}.reader-finish-panel .room-quiz p{color:#392d25}
 @media(max-width:360px){.reader-finish-panel{padding:14px;gap:16px}.reader-rating-grid{gap:5px}.reader-finish-heading img{width:66px}}
+/* Cinema screening: room art stays as a dimmed backdrop, film centred, discreet chrome. */
+.room-interior:has(.room-screening){isolation:isolate;position:relative;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));justify-content:flex-start;gap:0}
+.room-interior:has(.room-screening)>.room-header,.room-interior:has(.room-screening)>.room-hero{display:none}
+.room-interior:has(.room-screening)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(20,10,24,.62),rgba(6,3,9,.93));animation:film-dim .5s ease-out both}
+@keyframes film-dim{from{opacity:0}to{opacity:1}}
+.room-content.room-screening{width:min(100%,1180px);margin:auto;padding:0;background:transparent;border:0;box-shadow:none;color:#f6eee6}
+.room-screening .room-film{gap:10px;justify-items:center}
+.film-topbar{width:100%;display:flex;align-items:center;gap:10px;opacity:.72;transition:opacity .2s}.film-topbar:hover,.film-topbar:focus-within{opacity:1}
+.film-topbar h2{flex:1;margin:0;text-align:center;font-size:clamp(.95rem,2.2vw,1.2rem);font-weight:600;padding-inline-end:90px}
+.room-film .film-back{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;min-height:40px!important;margin:0!important;padding:6px 10px!important;background:transparent!important;color:inherit!important;border:0!important;box-shadow:none!important;font-size:.95rem}.film-back svg{width:18px;height:18px}
+.film-stage{position:relative;width:min(100%,calc((100dvh - 190px)*16/9));min-width:min(100%,280px)}
+.room-film .film-stage video{display:block;width:100%;max-height:none;aspect-ratio:16/9;background:#000;border-radius:14px;box-shadow:0 0 0 1px #ffffff1a,0 28px 80px #000d,0 0 140px #f6ba7226}
+.film-captions{position:absolute;left:4%;right:4%;bottom:clamp(58px,14%,78px);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;text-align:center}
+.film-captions p{margin:0;display:inline-block;max-width:100%;padding:.12em .55em;border-radius:6px;background:rgba(0,0,0,.74);color:#fff;font-size:clamp(1rem,2.7vw,1.65rem);font-weight:600;line-height:1.3;text-shadow:0 1px 2px #000}
+.film-captions .film-caption-help{font-size:clamp(.8rem,1.9vw,1.1rem);font-weight:500;color:#ffe2a8}
+.film-stage:fullscreen{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000}.film-stage:fullscreen video{max-height:100vh;border-radius:0;box-shadow:none}.film-stage:fullscreen .film-captions{bottom:9%}
+.film-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.room-film .film-toggle{display:inline-flex!important;align-items:center;gap:8px;width:auto!important;min-height:44px!important;margin:0!important;padding:8px 16px!important;border-radius:999px!important;background:#ffffff14!important;color:#f6eee6!important;border:1px solid #ffffff33!important;box-shadow:none!important;font-weight:600}
+.room-film .film-toggle[aria-pressed=true]{background:#f1c67b!important;color:#241626!important;border-color:#f1c67b!important}.room-film .film-toggle:disabled{opacity:.45}.film-toggle svg{width:20px;height:20px}.room-film .film-icon-only{padding:8px 12px!important}
+.film-transcript{width:min(100%,760px);max-height:32vh;overflow:auto;padding:12px 16px;border-radius:12px;background:#ffffff10;border:1px solid #ffffff22}.film-transcript p{margin:0 0 6px;color:#f6eee6}
+.film-credit{opacity:.55;font-size:.8rem}.film-error{text-align:center}
+@media(prefers-reduced-motion:reduce){.room-interior:has(.room-screening)::after{animation:none}}
+@media(max-width:500px){.film-topbar h2{padding-inline-end:0}.room-film .film-toggle{padding:8px 12px!important}}

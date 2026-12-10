@@ -16,6 +16,8 @@ import {collectionCatalogue} from "./lib/collections/catalogue";
 import {collectionKey,eligibleCollection,itemKey,libraryGenres,parseCollectionProgress,updateCollectionProgress} from "./lib/collections/model";
 import type {Book,Film,Game,CollectionItem,CollectionProgress,ItemProgress,RoomKind,Segment,Genre,Gloss,Difficulty} from "./lib/collections/model";
 import {Tip} from "./Tip";
+import {parseVtt,cueAt} from "./lib/collections/vtt";
+import type {Cue} from "./lib/collections/vtt";
 type L=(pt:string,en:string)=>string;
 type Save=(patch:Partial<ItemProgress>)=>void;
 const emptyProgress:ItemProgress={seen:false,position:0,completed:false};
@@ -38,7 +40,7 @@ export function RoomCollection({kind,variant,adventureId,approved,preview,active
  const filtered=browse?sorted.filter(x=>!genre||x.kind!=="library"||x.genre===genre):sorted;
  const items=filtered.slice(0,browse?limit:3);
  const empty=kind==="library"?l("As primeiras histórias ainda estão sendo preparadas.","The first stories are still being prepared."):kind==="cinema"?l("As primeiras sessões ainda estão sendo preparadas.","The first screenings are still being prepared."):l("Os brinquedos estão chegando. Os jogos serão abertos aqui quando estiverem prontos.","The attractions are on their way. Games will open here when ready.");
- if(available){return <div className={"room-content"+(available.kind==="library"?" room-reading":"")}>{available.kind!=="library"&&<button className="secondary room-inline" type="button" onClick={()=>setSelected(null)}><RuneIcon name="back"/>{l("Voltar à coleção","Back to collection")}</button>}{available.kind==="library"?<BookReader key={itemKey(available)} book={available} initial={status(available)} save={patch=>save(available,patch)} active={active} onClose={()=>setSelected(null)} onReviewPhase={onReviewPhase} onReadingChange={onReadingChange}/>:available.kind==="cinema"?<FilmPlayer key={itemKey(available)} film={available} initial={status(available)} save={patch=>save(available,patch)} active={active}/>:<GameSlot key={itemKey(available)} item={available} active={active} onFinish={()=>save(available,{completed:true})}/>}</div>;}
+ if(available){return <div className={"room-content"+(available.kind==="library"?" room-reading":available.kind==="cinema"?" room-screening":"")}>{available.kind==="games"&&<button className="secondary room-inline" type="button" onClick={()=>setSelected(null)}><RuneIcon name="back"/>{l("Voltar à coleção","Back to collection")}</button>}{available.kind==="library"?<BookReader key={itemKey(available)} book={available} initial={status(available)} save={patch=>save(available,patch)} active={active} onClose={()=>setSelected(null)} onReviewPhase={onReviewPhase} onReadingChange={onReadingChange}/>:available.kind==="cinema"?<FilmPlayer key={itemKey(available)} film={available} initial={status(available)} save={patch=>save(available,patch)} active={active} onClose={()=>setSelected(null)}/>:<GameSlot key={itemKey(available)} item={available} active={active} onFinish={()=>save(available,{completed:true})}/>}</div>;}
  return <div className="room-content">
  <div className="room-section-heading"><h2>{browse?l("Coleção","Collection"):kind==="library"?l("Sua próxima leitura","Your next read"):kind==="cinema"?l("Próxima sessão","Next screening"):l("Escolha um jogo","Choose a game")}</h2><Tip>{l("Só aparecem conteúdos adequados às fases já aprovadas. Ler, ouvir ou assistir é opcional e não comprova domínio.","Only material matched to approved stages appears. Reading, listening or watching is optional and does not prove mastery.")}</Tip></div>
  {browse&&kind==="library"&&<div className="room-genres"><button className="secondary" type="button" aria-pressed={!genre} onClick={()=>{setGenre(null);setLimit(12);}}>{l("Todos","All")}</button>{libraryGenres.map(g=><button type="button" key={g.id} className="secondary" aria-pressed={genre===g.id} onClick={()=>{setGenre(g.id);setLimit(12);}}><span aria-hidden="true" style={{color:g.color}}>{g.symbol}</span> {l(g.pt,g.en)}</button>)}</div>}
@@ -92,18 +94,46 @@ function BookReader({book,initial,save,active,onClose,onReviewPhase,onReadingCha
  <div className="reader-footer"><button type="button" className="reader-icon" aria-label={l("Página anterior","Previous page")} disabled={page===0} data-sfx="none" onClick={()=>turning.request(-1)}><RuneIcon name="chevronback"/></button><small aria-live="polite">{page+1}/{book.pages.length}</small>{page+1<book.pages.length?<button type="button" className="reader-icon reader-next" aria-label={l("Próxima página","Next page")} data-sfx="none" onClick={()=>turning.request(1)}><RuneIcon name="chevronback"/></button>:<button type="button" className="reader-icon" aria-label={l("Concluir leitura","Finish reading")} data-sfx="none" onClick={finish}><RuneIcon name="check"/></button>}</div>
  </article>;
 }
-function FilmPlayer({film,initial,save,active}:{film:Film;initial:ItemProgress;save:Save;active:boolean}){
+const captionKey="lexorune.cinema.captions";
+function readCaptionPrefs(){try{const v=JSON.parse(localStorage.getItem(captionKey)??"null");return {on:v?.on!==false,translate:v?.translate!==false};}catch{return {on:true,translate:true};}}
+function useCues(src:string|undefined){
+ const [cues,setCues]=useState<readonly Cue[]>([]);
+ useEffect(()=>{setCues([]);if(!src)return;let live=true;fetch(src).then(r=>r.ok?r.text():"").then(t=>{if(live)setCues(parseVtt(t));}).catch(()=>{});return()=>{live=false;};},[src]);
+ return cues;
+}
+function FilmPlayer({film,initial,save,active,onClose}:{film:Film;initial:ItemProgress;save:Save;active:boolean;onClose:()=>void}){
  const {locale}=useUi(),l:L=(pt,en)=>locale==="en-GB"?en:pt;
- const video=useRef<HTMLVideoElement>(null),release=useRef<(()=>void)|null>(null),last=useRef(initial.position);
- const [error,setError]=useState(false),[retry,setRetry]=useState(0),[finished,setFinished]=useState(initial.completed);
+ const stage=useRef<HTMLDivElement>(null),video=useRef<HTMLVideoElement>(null),track=useRef<HTMLTrackElement>(null),release=useRef<(()=>void)|null>(null),last=useRef(initial.position),nativeFs=useRef(false);
+ const [error,setError]=useState(false),[retry,setRetry]=useState(0),[finished,setFinished]=useState(initial.completed),[now,setNow]=useState(0),[prefs,setPrefs]=useState(readCaptionPrefs),[transcriptOpen,setTranscriptOpen]=useState(false);
+ const uiLang=locale==="en-GB"?"en":"pt",filmLang=film.locale.slice(0,2),supportSrc=uiLang!==filmLang?film.supportCaptions?.[uiLang]:undefined;
+ const cues=useCues(film.captions),support=useCues(supportSrc),cue=cueAt(cues,now),help=cue?support.find(c=>c.start<cue.end&&c.end>cue.start)??null:null;
+ function setPref(patch:Partial<{on:boolean;translate:boolean}>){setPrefs(p=>{const n={...p,...patch};try{localStorage.setItem(captionKey,JSON.stringify(n));}catch{/* optional */}return n;});}
  function unduck(){release.current?.();release.current=null;}
  function remember(){const v=video.current;if(v&&Number.isFinite(v.currentTime)){last.current=v.currentTime;save({position:v.currentTime});}}
+ function nativeCaptions(show:boolean){nativeFs.current=show;const t=track.current?.track;if(t)t.mode=show&&prefs.on?"showing":"hidden";}
+ function fullscreen(){const el=stage.current;if(!el)return;if(document.fullscreenElement){void document.exitFullscreen();return;}if(el.requestFullscreen)void el.requestFullscreen().catch(()=>{});else (video.current as (HTMLVideoElement&{webkitEnterFullscreen?:()=>void})|null)?.webkitEnterFullscreen?.();}
  useEffect(()=>{const hidden=()=>{if(document.hidden)video.current?.pause();};document.addEventListener("visibilitychange",hidden);return()=>{document.removeEventListener("visibilitychange",hidden);unduck();};},[]);
  useEffect(()=>{if(!active)video.current?.pause();},[active]);
- return <article className="room-film"><h2 lang={film.locale}>{film.title}</h2><video key={retry} ref={video} controls playsInline preload="metadata" poster={film.cover} src={film.video} onLoadedMetadata={()=>{const v=video.current;if(v&&Number.isFinite(v.duration)&&last.current<v.duration-1)v.currentTime=last.current;}} onPlay={()=>{if(!active){video.current?.pause();return;}unduck();release.current=beginSpeechDucking();}} onPause={()=>{unduck();remember();}} onTimeUpdate={()=>{const v=video.current;if(v&&Math.abs(v.currentTime-last.current)>=5)remember();}} onEnded={()=>{unduck();remember();setFinished(true);save({completed:true});}} onError={()=>{unduck();setError(true);}}><track kind="captions" label={film.locale} srcLang={film.locale} src={film.captions}/></video>
- {error&&<div role="alert"><p>{l("Não foi possível carregar o vídeo.","Could not load the video.")}</p><button type="button" className="secondary" onClick={()=>{setError(false);setRetry(n=>n+1);}}>{l("Tentar novamente","Retry")}</button></div>}
- <div className="room-reader-tools"><button type="button" className="secondary" onClick={()=>{if(video.current)video.current.currentTime=0;remember();}}>{l("Rever do início","Replay from start")}</button><small>{finished?l("Sessão concluída","Screening finished"):null}</small></div>
- <details><summary>{l("Transcrição","Transcript")}</summary>{film.transcript.map((line,i)=><p lang={film.locale} key={i}>{line}</p>)}</details><small>{film.rights.credit}</small></article>;
+ useEffect(()=>{nativeCaptions(nativeFs.current);const v=video.current;if(!v)return;const on=()=>nativeCaptions(true),off=()=>nativeCaptions(false);v.addEventListener("webkitbeginfullscreen",on);v.addEventListener("webkitendfullscreen",off);return()=>{v.removeEventListener("webkitbeginfullscreen",on);v.removeEventListener("webkitendfullscreen",off);};});
+ useEffect(()=>{let raf=0;const tick=()=>{const v=video.current;if(v)setNow(v.currentTime);if(v&&!v.paused)raf=requestAnimationFrame(tick);};const v=video.current;const start=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);};v?.addEventListener("play",start);v?.addEventListener("seeked",start);v?.addEventListener("loadeddata",start);return()=>{cancelAnimationFrame(raf);v?.removeEventListener("play",start);v?.removeEventListener("seeked",start);v?.removeEventListener("loadeddata",start);};},[retry]);
+ const lines=cues.length?cues.map(c=>(c.speaker?c.speaker+": ":"")+c.text):film.transcript;
+ return <article className="room-film">
+ <div className="film-topbar"><button type="button" className="film-back" onClick={onClose}><RuneIcon name="back"/>{l("Coleção","Collection")}</button><h2 lang={film.locale}>{film.title}</h2></div>
+ <div className="film-stage" ref={stage}>
+  <video key={retry} ref={video} controls controlsList="nofullscreen nodownload" playsInline preload="metadata" poster={film.cover} src={film.video} onLoadedMetadata={()=>{const v=video.current;if(v&&Number.isFinite(v.duration)&&last.current<v.duration-1)v.currentTime=last.current;}} onPlay={()=>{if(!active){video.current?.pause();return;}unduck();release.current=beginSpeechDucking();}} onPause={()=>{unduck();remember();}} onTimeUpdate={()=>{const v=video.current;if(!v)return;setNow(v.currentTime);if(Math.abs(v.currentTime-last.current)>=5)remember();}} onEnded={()=>{unduck();remember();setFinished(true);save({completed:true});}} onError={()=>{unduck();setError(true);}}><track ref={track} kind="captions" label={film.locale} srcLang={film.locale} src={film.captions}/></video>
+  {prefs.on&&cue&&<div className="film-captions" aria-live="off"><p lang={film.locale}>{cue.text}</p>{prefs.translate&&help&&<p className="film-caption-help" lang={uiLang==="en"?"en-GB":"pt-BR"}>{help.text}</p>}</div>}
+ </div>
+ {error&&<div role="alert" className="film-error"><p>{l("Não foi possível carregar o vídeo.","Could not load the video.")}</p><button type="button" className="secondary" onClick={()=>{setError(false);setRetry(n=>n+1);}}>{l("Tentar novamente","Retry")}</button></div>}
+ <div className="film-controls">
+  <button type="button" className="film-toggle" aria-pressed={prefs.on} onClick={()=>setPref({on:!prefs.on})}><RuneIcon name="captions"/>{l("Legenda","Subtitles")}</button>
+  {supportSrc&&<button type="button" className="film-toggle" aria-pressed={prefs.on&&prefs.translate} disabled={!prefs.on} onClick={()=>setPref({translate:!prefs.translate})}><RuneIcon name="globe"/>{l("Tradução","Translation")}</button>}
+  <button type="button" className="film-toggle" aria-pressed={transcriptOpen} aria-expanded={transcriptOpen} onClick={()=>setTranscriptOpen(o=>!o)}><RuneIcon name="list"/>{l("Transcrição","Transcript")}</button>
+  <button type="button" className="film-toggle" onClick={()=>{if(video.current)video.current.currentTime=0;remember();}}><RuneIcon name="repeat"/>{l("Do início","Restart")}</button>
+  <button type="button" className="film-toggle film-icon-only" aria-label={l("Tela cheia","Full screen")} onClick={fullscreen}><RuneIcon name="expand"/></button>
+ </div>
+ {transcriptOpen&&<div className="film-transcript">{lines.map((line,i)=><p lang={film.locale} key={i}>{line}</p>)}</div>}
+ <small className="film-credit">{finished?l("Sessão concluída","Screening finished")+" · ":null}{film.rights.credit}</small>
+ </article>;
 }
 
 function GameSlot({item,active,onFinish}:{item:Game;active:boolean;onFinish:()=>void}){const {locale}=useUi(),Engine=gameEngines[item.engine],lifecycle=useRef(createGameSoundLifecycle(event=>playRoomEffect("games",event)));if(!Engine)return <p role="status">{locale==="en-GB"?"Game unavailable.":"Jogo indisponível."}</p>;return <Suspense fallback={<p role="status">{locale==="en-GB"?"Opening game…":"Abrindo jogo…"}</p>}><Engine item={item} active={active} onFinish={onFinish} onAbort={()=>{lifecycle.current=createGameSoundLifecycle(event=>playRoomEffect("games",event));}} onStart={()=>{if(active)lifecycle.current("start");}} onEnd={()=>{if(active)lifecycle.current("end");}} onResults={()=>{if(active)lifecycle.current("results");}}/></Suspense>;}

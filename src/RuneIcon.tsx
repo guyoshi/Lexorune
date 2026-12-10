@@ -1,6 +1,7 @@
 // Small original line icons, no font or external dependency.
 const paths:Record<string,string>={
  dice:"M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M7 7h.01 M17 7h.01 M12 12h.01 M7 17h.01 M17 17h.01", cinema:"M3 9h18v12H3z M3 9l-1-5 18-3 1 5z M7 3l3 5 M13 2l3 5",
+ captions:"M3 5h18v14H3z M10.5 10.3a2 2 0 1 0 0 3.4 M16.5 10.3a2 2 0 1 0 0 3.4",
  send:"M22 2 9 15 M22 2l-7 20-6-7-7-6z",back:"M19 12H5 M11 6l-6 6 6 6",chevronback:"M15 5l-7 7 7 7",
  mic:"M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 10v2a7 7 0 0 0 14 0v-2 M12 19v3 M8 22h8",stop:"M6 6h12v12H6z",
  music:"M9 18V5l12-3v13 M9 18a3 3 0 1 1-3-3h3 M21 15a3 3 0 1 1-3-3h3",

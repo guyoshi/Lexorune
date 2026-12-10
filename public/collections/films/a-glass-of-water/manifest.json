@@ -19,6 +19,11 @@
     "poster": "poster.webp",
     "subtitles": [
       {
+        "srclang": "id",
+        "kind": "subtitles",
+        "file": "a-glass-of-water.id.vtt"
+      },
+      {
         "srclang": "en",
         "kind": "subtitles",
         "file": "a-glass-of-water.en.vtt"

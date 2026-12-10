@@ -8,10 +8,13 @@ const out = path.resolve(process.argv[2] || path.join(root, "../../../public/col
 const langs = Object.keys(F.videos || { en: 1, es: 1 });
 fs.mkdirSync(out, { recursive: true });
 const ts = s => { s = Math.max(0, s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = (s % 60).toFixed(3).padStart(6, "0"); return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${x}`; };
-const tracks = { en: ["en", "Target English (en-GB/en-US)"], es: ["es", "Target Spanish (es-ES/es-MX)"], "pt-BR": ["pt", "Apoio em português"] };
+// Uma legenda por idioma presente nas falas (chaves de 2 letras: en, es, pt, ...). Novo idioma = nova chave em cada fala.
+const fileCode = k => k === "pt" ? "pt-BR" : k;
+const tracks = Object.fromEntries(Object.keys(F.lines[0]).filter(k => /^[a-z]{2}$/.test(k)).map(k => [fileCode(k), [k, `Lexoland subtitles (${k})`]]));
+for (const L of F.lines) for (const [, [k]] of Object.entries(tracks)) if (!L[k]?.trim()) { console.error(`Falta texto "${k}" em ${L.id}`); process.exit(1); }
 for (const [code, [key, label]] of Object.entries(tracks)) {
   let v = `WEBVTT - ${F.title[code] || F.title.en} — ${label}\n\nNOTE Lexoland Film 001 v${F.version}. Tempos: maior duração real entre as vozes de cada fala.\n\n`;
-  for (const L of F.lines) v += `${L.id}\n${ts(L.start - 0.05)} --> ${ts(L.end + 0.45)} line:85%\n<v ${F.speakers[L.speaker].name[code === "pt-BR" ? "pt-BR" : code]}>${L[key]}\n\n`;
+  for (const L of F.lines) v += `${L.id}\n${ts(L.start - 0.05)} --> ${ts(L.end + 0.45)} line:85%\n<v ${(F.speakers[L.speaker].name[code] || F.speakers[L.speaker].name.en)}>${L[key]}\n\n`;
   fs.writeFileSync(path.join(out, `${slug}.${code}.vtt`), v);
 }
 // cue sheet para o Fish Audio (uma linha por fala e locale)
