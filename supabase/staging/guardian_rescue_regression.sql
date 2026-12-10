@@ -1,6 +1,9 @@
 -- After greeting disposable fixture setup. No production data. Rollback all changes.
 begin;
 \ir guardian_rescue_preview.sql
+-- The shared disposable greeting fixture seeds only island.greet; add a synthetic boss route here.
+insert into public.curriculum_locale_phases(target_locale,phase_id,world_id,route_version,display_order,released,requirement_groups,phrase_options)
+select v,'island.boss','island','0.1.0',12,true,'[]'::jsonb,'["fixture"]'::jsonb from unnest(array['en-GB','en-US','es-ES','es-MX']) v;
 -- Synthetic approved learner. This is a fixture, not evidence of real competency.
 insert into public.locale_phase_approvals(adventure_id,user_id,phase_id,target_locale,route_version)
 values('d1000000-0000-4000-8000-000000000001','d2000000-0000-4000-8000-000000000001','island.boss','en-GB','0.1.0');
