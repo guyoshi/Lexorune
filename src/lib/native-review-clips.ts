@@ -1,3 +1,4 @@
+import {transcriptContainsExpression} from "./native-examples.ts";
 import type {NativeExampleKey} from "./native-examples.ts";
 // Explicit Studio-only review candidates. Not part of approvedNativeClips.
 // These bounds are taken from the published original-language timed text, not an AV review.
@@ -5,5 +6,5 @@ const spanish={id:"review-wikitongues-azariah-hola",lang:"es",region:"Honduras",
 export const referenceReviewClips=Object.freeze([spanish]);
 export function referenceReviewClip(key:NativeExampleKey){
  if(key.phase!=="island.greet"||key.chunk!=="hello")return undefined;
- return key.variant.startsWith("es")&&key.phrase==="¡Hola!"?spanish:undefined;
+ return key.variant.startsWith("es")&&key.phrase==="¡Hola!"&&transcriptContainsExpression(key.phrase,spanish.transcript)?spanish:undefined;
 }
