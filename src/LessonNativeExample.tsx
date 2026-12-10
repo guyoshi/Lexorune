@@ -13,7 +13,7 @@ export function LessonNativeExample({example,onOpen}:{example:NativeExampleKey;o
  const timer=useRef<ReturnType<typeof setTimeout>|null>(null),video=useRef<HTMLVideoElement>(null);
  function clear(){if(timer.current!==null){clearTimeout(timer.current);timer.current=null;}}
  function fail(){clear();video.current?.pause();setOpen(false);setFailed(true);}
- function arm(){clear();timer.current=setTimeout(fail,10000);}
+ function arm(){if(timer.current===null)timer.current=setTimeout(fail,10000);}
  function close(){clear();video.current?.pause();setOpen(false);}
  useEffect(()=>()=>{if(timer.current!==null)clearTimeout(timer.current);},[]);
  useBackLayer(open?1:0,()=>{close();return true;},70);
