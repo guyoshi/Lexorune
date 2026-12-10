@@ -18,6 +18,8 @@ on:
       - 'src/StudioGreetingRevision.tsx'
       - 'src/lib/study/revision-player.ts'
       - 'src/lib/worlds/island/greet-next.ts'
+      - 'src/lib/worlds/island/greeting-context.ts'
+      - 'src/GreetingContext.tsx'
       - 'src/StudioSpaces.tsx'
       - 'src/Room*.tsx'
       - 'src/MercadoEncantado.tsx'
@@ -231,9 +233,8 @@ jobs:
               await revised.locator('[data-kind="discover"]').waitFor();
               assert.equal(await revised.locator('progress').getAttribute('value'),'2');
               const targetLocale=name==='mobile'?'es-MX':'en-GB';
-              const {compactGreetingActivities:greetingActivities}=await import('./src/lib/worlds/island/greet-next.ts');
+              const {contextualGreetingActivities:greetingActivities,greetingMeaningCue,greetingCueLabel}=await import('./src/lib/worlds/island/greeting-context.ts');
               const {target}=await import('./src/lib/early-island.ts');
-              const {comprehensionCue}=await import('./src/lib/learning-cues.ts');
               const runBank=async(mode,from=0)=>{
                 const bank=greetingActivities(targetLocale,mode);
                 for(let i=from;i<bank.length;i++){
@@ -241,12 +242,12 @@ jobs:
                   await revised.locator('progress[value="'+i+'"]').waitFor();
                   await revised.locator('[data-kind="'+a.kind+'"]').waitFor();
                   if(a.kind==='discover'){await revised.getByRole('button',{name:'Continuar',exact:true}).click();continue;}
-                  if(a.kind==='repeat'){assert.equal(await revised.getByRole('button',{name:'Já pratiquei'}).isEnabled(),false);await revised.getByRole('button',{name:'Não posso gravar agora',exact:true}).click();continue;}
+                  if(a.kind==='repeat'){assert.equal(await revised.getByRole('button',{name:mode==='practice'?'Já pratiquei':'Concluir fala'}).isEnabled(),false);await revised.getByRole('button',{name:'Não posso gravar agora',exact:true}).click();continue;}
                   if(a.kind==='listen'){
                     await revised.getByRole('button',{name:'Não posso ouvir agora'}).click();
-                    await revised.locator('.choices').getByRole('button',{name:comprehensionCue(a.chunk,targetLocale,'pt-BR'),exact:true}).click();
+                    await revised.locator('.choices').getByRole('button',{name:greetingCueLabel(greetingMeaningCue(a.chunk.id,targetLocale),'pt-BR'),exact:true}).click();
                   }else if(a.kind==='choose'){
-                    await revised.locator('.choices').getByRole('button',{name:target(a.chunk,targetLocale),exact:true}).click();
+                    await revised.locator('.choices').getByRole('button',{name:mode==='practice'?target(a.chunk,targetLocale):greetingCueLabel(greetingMeaningCue(a.chunk.id,targetLocale),'pt-BR'),exact:true}).click();
                   }else{
                     if(mode!=='practice')assert.equal(await revised.locator('.phrase').count(),0);
                     await revised.getByLabel('Sua resposta',{exact:true}).fill(target(a.chunk,targetLocale));
@@ -274,13 +275,13 @@ jobs:
               await revised.getByRole('heading',{name:'Aula concluída!'}).waitFor();
               await revised.getByRole('button',{name:'Fazer desafio',exact:true}).click();
               await runBank('transfer');
-              await revised.getByRole('heading',{name:'Parabéns!'}).waitFor();
+              await revised.getByRole('heading',{name:'Prévia concluída'}).waitFor();
               await revised.getByRole('button',{name:'Continuar',exact:true}).click();
               assert.equal(await revised.getByRole('button',{name:'Revisão de 24h',exact:true}).count(),0);
               await revised.getByRole('button',{name:'Simular 24h (apenas teste)'}).click();
               await revised.getByRole('button',{name:'Revisão de 24h',exact:true}).click();
               await runBank('retention');
-              await revised.getByRole('heading',{name:'Parabéns!'}).waitFor();
+              await revised.getByRole('heading',{name:'Prévia concluída'}).waitFor();
               await revised.getByRole('button',{name:'Continuar',exact:true}).click();
               assert.equal(await revised.locator('.phase-checklist .is-done').count(),5);
               await p.screenshot({path:'studio-'+name+'-greeting-complete.png',fullPage:true});
