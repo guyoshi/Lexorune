@@ -10,7 +10,7 @@ test("editorial export can be restored without promoting candidates",()=>{
  assert.deepEqual(importEditorialDrafts(wrap([draft,draft])),[draft]);
  assert.equal(importEditorialDrafts(wrap([draft]))[0].approved,false);
  assert.equal(greetingMediaQueue().length,26);
- assert.equal(greetingMediaQueue().filter(x=>x.priority==="first").length,8);
+ assert.equal(greetingMediaQueue().filter(x=>x.priority==="first").length,16);
 });
 test("invalid or tampered drafts fail atomically",()=>{
  for(const bad of [{...draft,approved:true},{...draft,status:"approved"},{...draft,phrase:"not the authored phrase"},{...draft,sourceUrl:"javascript:alert(1)"},{...draft,sourceUrl:"https://person:password@example.org/"},{...draft,revision:"unknown"},{...draft,variant:"unknown"}])assert.equal(importEditorialDrafts(wrap([draft,bad])),null);

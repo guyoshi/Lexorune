@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import {referenceReviewClip} from "../src/lib/native-review-clips.ts";
 import {approvedNativeClips,nativeClipFor} from "../src/lib/native-examples.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
-test("review clips are separate from approved course media, only at the introductory greeting",()=>{
+test("review clips are separate from approved course media, only at explicitly matched introductory greetings",()=>{
  for(const [variant,phrase,region] of [["es-MX","¡Hola!","Honduras"],["es-ES","¡Hola!","Honduras"]]){
  const key={phase:"island.greet",chunk:"hello",variant,phrase};const c=referenceReviewClip(key);
  assert.equal(c.region,region);assert.ok(c.end-c.start>1&&c.end-c.start<=12);
@@ -31,3 +31,5 @@ test("video review is limited to preview, user-initiated and dismissible",()=>{
  assert.doesNotMatch(inline,/autoPlay|iframe|invokeNativeAi/);
  assert.doesNotMatch(c,/Load video|Play excerpt|Test video/);
 });
+
+test("morning and afternoon candidates use actual published caption bounds without promotion",()=>{for(const variant of ["en-GB","en-US"])for(const [chunk,phrase,start,end] of [["morning","Good morning!",149.504,151.586],["greet-afternoon","Good afternoon!",375.541,377.076]]){const key={phase:"island.greet",chunk,variant,phrase},clip=referenceReviewClip(key);assert.ok(clip);assert.equal(clip.start,start);assert.equal(clip.end,end);assert.match(clip.region,/rights pending/);assert.equal(nativeClipFor(key),undefined);assert.equal(referenceReviewClip({...key,variant:"es-MX"}),undefined);assert.equal(referenceReviewClip({...key,phrase:"Good night!"}),undefined);}});

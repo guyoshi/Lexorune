@@ -7,9 +7,14 @@ const voaRights="https://learningenglish.voanews.com/p/6861.html";
 const texasRights="https://coerll.utexas.edu/coerll/oer/spanish-proficiency-exercises/";
 export function sourceLeads(row:ResearchQuery):SourceLead[]{
  const leads:SourceLead[]=[
+  {id:"commons-timedtext",title:"Wikimedia Commons · TimedText",url:"https://commons.wikimedia.org/w/index.php?"+new URLSearchParams({search:'"' + row.query + '"',title:"Special:Search",profile:"advanced",ns102:"1"}).toString(),rightsUrl:"https://commons.wikimedia.org/wiki/Commons:Timed_Text/en",status:"research",notePt:"Pesquisar a expressão exata nas legendas, não apenas no título. Confirmar idioma original, trecho, sotaque e licença da mídia.",noteEn:"Search exact spoken phrases in captions, not just titles. Verify original language, segment, accent and media rights."},
   {id:"filmot",title:"Filmot",url:"https://filmot.com/",rightsUrl:"https://apiv1.filmot.com/terms",status:"research",notePt:"Pesquisar a expressão nas legendas. API e direitos de cada vídeo ainda a verificar.",noteEn:"Search captions for the expression. API and individual video rights still need review."},
   {id:"youglish",title:"YouGlish",url:row.url,rightsUrl:"https://youglish.com/api/doc/js-api",status:"research",notePt:"Pesquisa editorial externa; integração comercial/mobile aguarda autorização.",noteEn:"External editorial research; commercial/mobile integration awaits permission."}
  ];
+ if(row.variant.startsWith("en")&&row.phase==="island.greet"){
+  if(row.chunk==="morning")leads.unshift({id:"commons-life-morning",title:"Life with Father (1947) · 02:29.504",url:"https://commons.wikimedia.org/wiki/TimedText:Life_with_Father_(1947)_by_Michael_Curtiz.webm.en.srt",rightsUrl:"https://commons.wikimedia.org/wiki/File:Life_with_Father_(1947)_by_Michael_Curtiz.webm",status:"research",notePt:"Duas pessoas trocam Good morning. Domínio público nos EUA; confirmar território e reprodução.",noteEn:"Two people exchange Good morning. US public domain; verify territory and playback."});
+  if(row.chunk==="greet-afternoon")leads.unshift({id:"commons-star-afternoon",title:"A Star Is Born (1937) · 11:28.207",url:"https://commons.wikimedia.org/wiki/TimedText:A_Star_Is_Born_(1937).webm.en.srt",rightsUrl:"https://commons.wikimedia.org/wiki/File:A_Star_Is_Born_(1937).webm",status:"research",notePt:"Legenda contém Good afternoon. Direitos da restauração/território e trecho precisam de revisão.",noteEn:"Caption contains Good afternoon. Review restoration/territory rights and playback."});
+ }
  if(row.variant==="en-US"){
   if(row.phase==="island.greet"&&row.chunk==="hello")leads.unshift({id:"voa-welcome",title:"VOA · Lesson 1: Welcome!",url:"https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",rightsUrl:voaRights,status:"research",notePt:"Diálogo contém Hi; verificar se o trecho e a variante alternativa servem ao objetivo.",noteEn:"Dialogue contains Hi; check whether the segment and alternative form fit the objective."});
   if(row.phase==="island.greet"&&row.chunk==="bye")leads.unshift({id:"voa-bye",title:"VOA · Lesson 2: Hello, I'm Anna!",url:"https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html",rightsUrl:voaRights,status:"research",notePt:"Transcrição contém Bye; localizar trecho, confirmar áudio, imagem e direitos.",noteEn:"Transcript includes Bye; locate the segment and verify audio, picture and rights."});
@@ -20,7 +25,7 @@ export function sourceLeads(row:ResearchQuery):SourceLead[]{
  return leads;
 }
 export function greetingMediaQueue(){
- return nativeVariants.flatMap(variant=>researchQueries(variant,"island.greet","candidate").map(row=>({...row,priority:row.chunk==="hello"||row.chunk==="bye"?"first":"later",leads:sourceLeads(row)})));
+ return nativeVariants.flatMap(variant=>researchQueries(variant,"island.greet","candidate").map(row=>({...row,priority:["hello","bye","morning","greet-afternoon"].includes(row.chunk)?"first":"later",leads:sourceLeads(row)})));
 }
 export type EditorialDraft={phase:string;chunk:string;variant:ResearchQuery["variant"];phrase:string;revision:string;sourceUrl:string;notes:string;status:"pending-review";approved:false};
 export function createEditorialDraft(row:ResearchQuery,sourceUrl:string,notes:string):EditorialDraft|null{

@@ -40,7 +40,7 @@ test("reference lesson editorial queue covers all four varieties without publish
  const {greetingMediaQueue,createEditorialDraft,sourceLeads}=await import("../src/lib/native-media-research.ts");
  const queue=greetingMediaQueue();
  assert.equal(queue.length,26);
- assert.equal(queue.filter(q=>q.priority==="first").length,8);
+ assert.equal(queue.filter(q=>q.priority==="first").length,16);
  assert.equal(new Set(queue.map(q=>q.variant+":"+q.chunk)).size,26);
  assert.ok(queue.every(q=>q.leads.every(s=>s.status==="research"&&new URL(s.url).protocol==="https:")));
  const hello=queue.find(q=>q.variant==="en-US"&&q.chunk==="hello");
