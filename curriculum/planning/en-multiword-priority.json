@@ -2951,5 +2951,47 @@
       "coverage": "planned-unverified",
       "frequencyEvidence": "individual-check-pending"
     }
-  ]
+  ],
+  "editorialRules": {
+    "priority": "Core = first editorial audit; utility/reference expansion = planned coverage, not optional gameplay or proof of mastery. Never equate rank with instructional order.",
+    "sense": "Check the chosen meaning against sense-frequency data and the English Vocabulary Profile; add other important senses with stable IDs. Do not copy published definitions/examples.",
+    "region": "Compare GB/US spoken corpora and dictionaries before authoring; avoid absolute regional dichotomies. Accept legitimate variants.",
+    "coverage": "Audit existing core/supplemental/extra items first. Reconcile IDs, first teaching, practice, transfer and delayed retrieval by modality. If already taught, link to existing item; otherwise schedule authoring. No runtime or server authority.",
+    "revision": "All levels/phase placements are proposed, not CEFR claims."
+  },
+  "regionalReview": [
+    {
+      "forms": [
+        "fill in",
+        "fill out"
+      ],
+      "note": "Compare register and regional preference for forms; both legitimate."
+    },
+    {
+      "forms": [
+        "get along with",
+        "get on with"
+      ],
+      "note": "Teach the relevant common alternative, including get on with in British usage; get on with has a different construction from get on (board). Verify data before creating a new sense row."
+    },
+    {
+      "forms": [
+        "figure out",
+        "work out"
+      ],
+      "note": "Compare regional preference and meanings; overlap does not make all senses interchangeable."
+    },
+    {
+      "forms": [
+        "come over",
+        "come around"
+      ],
+      "note": "Check natural visits and other senses; round/around variants as appropriate."
+    }
+  ],
+  "formulaResearch": {
+    "reference": "https://www.norbertschmitt.co.uk/vocabulary-resources",
+    "target": "PHRASE List (Martinez & Schmitt, 505 frequent non-transparent expressions, particularly receptive); compare against contemporary conversational corpus and needs. The 30 initial conversation formulas are independent utility proposals, not the top 30 from that list.",
+    "status": "source-identified-individual-audit-pending"
+  }
 }
