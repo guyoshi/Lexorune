@@ -1,3 +1,4 @@
+import {localTravelReply} from "./travel-canon.ts";
 import {localCanonReply} from "./canon.ts";
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {parsePilotInput,pilotMessages,pilotReservation,parsePilotReply,pilotModel,pilotMaxCompletion,worldPackMessages,parseWorldPackReply,parseCompanionChoices,companionMessages,parseCompanionReply,chatFreeEnds,chatSpeechText,chatReplyHash,chatAudioKey,lexoGuard,localLexoRedirect,contextualLexoMessages,parseContextualLexoReply,safeguardModel,moderationMessages,moderationAllows,asrModel,asrFileExtension,cleanTranscript,mergeMemoryFacts,relevantMemoryFacts,explicitInterestDetail,explicitForget} from "./protocol.ts";
@@ -165,7 +166,7 @@ Deno.serve(async req=>{
   if(blocked)return reply({result:localLexoRedirect(ui,blocked),usage:{inputTokens:0,outputTokens:0,reserved:0,elapsed:0},speechRequestId:null,local:true});
   if(input.history&&(lexoGuard(input.history.learner)||lexoGuard(input.history.lexo)))delete input.history;
   // Fixed authorial replies for exact safe biography questions; no model, tokens, private memory or moderation calls.
-  if(b.action==="whatslexo"){const fixed=localCanonReply(input);if(fixed)return reply({result:fixed,usage:{inputTokens:0,outputTokens:0,reserved:0,elapsed:0},speechRequestId:null,local:true,source:"canon"});}
+  if(b.action==="whatslexo"){const fixed=localTravelReply(input)??localCanonReply(input);if(fixed)return reply({result:fixed,usage:{inputTokens:0,outputTokens:0,reserved:0,elapsed:0},speechRequestId:null,local:true,source:"canon"});}
   const [approved,options]=await Promise.all([
    learnerDb.from("locale_phase_approvals").select("phase_id,transfer_at,retained_at").eq("adventure_id",b.adventureId).eq("target_locale",a.data.target_locale).eq("route_version","0.1.0").not("transfer_at","is",null).order("transfer_at",{ascending:false}).limit(12),
    learnerDb.from("curriculum_locale_phases").select("phase_id,phrase_options").eq("target_locale",a.data.target_locale).eq("route_version","0.1.0").eq("world_id","island").order("display_order").limit(30)
