@@ -62,7 +62,7 @@ import type {TeachingSlot} from "./lib/locale-route";
 type Run={id:string;phase_id:string;mode:StudyMode;cursor:number;total:number;correct:number;completed_at:string|null;passed:boolean|null;target_locale:string;route_version:string;activity_policy:"fixed-v1"|"adaptive-v1";activity_order:number[]|null};
 type Approval={transfer_at:string;retained_at:string|null};
 const fields="id,phase_id,mode,cursor,total,correct,completed_at,passed,target_locale,route_version,activity_policy,activity_order";
-function LegacyIslandStudy({owner=false,adventure,phaseId,preferredAi,knownLanguages=[],onExit,onAdvance,onFinish,onReviewPhase,minutes=adventure.daily_minutes}:{owner?:boolean;adventure:Adventure;phaseId:string;preferredAi:Profile["preferred_ai"];knownLanguages?:readonly string[];onExit:()=>void;onAdvance?:()=>void;onFinish?:(approvedNow:boolean)=>void;onReviewPhase?:(id:string)=>void;minutes?:LessonMinutes}){
+function LegacyIslandStudy({owner=false,adventure,phaseId,preferredAi,knownLanguages=[],onExit,onAdvance,onFinish,onReviewPhase,onFirstLesson,minutes=adventure.daily_minutes}:{owner?:boolean;adventure:Adventure;phaseId:string;preferredAi:Profile["preferred_ai"];knownLanguages?:readonly string[];onExit:()=>void;onAdvance?:()=>void;onFinish?:(approvedNow:boolean)=>void;onReviewPhase?:(id:string)=>void;onFirstLesson?:()=>void;minutes?:LessonMinutes}){
  const learner=useLearnerName();
  const {locale,t}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale,exit=useConfirmExit(onExit);
  const village=phaseId.startsWith("village."),world=village?"village":"island";
@@ -118,6 +118,8 @@ function LegacyIslandStudy({owner=false,adventure,phaseId,preferredAi,knownLangu
  function guidedAction(){if(guided==="oral")setOralOpen(true);else if(guided==="create")setBlockOpen(true);else if(guided==="challenge")void start("transfer");else if(guided==="retention")void start("retention");else if(guided==="map")onExit();else void start("practice");}
  const guidedLabel=guided==="oral"?l("Na vida real","Real life"):guided==="create"?l("Crie frases","Make phrases"):guided==="challenge"?l("Fazer desafio e avançar","Take challenge and progress"):guided==="retention"?l("Revisão de 24h","24-hour review"):guided==="map"?l("Continuar no mapa","Continue on the map"):l("Iniciar missão","Start mission");
  const practiceFinished=!!(run?.completed_at&&run.mode==="practice"&&!feedback&&!approval);
+ const firstLessonId=practiceFinished&&phaseId==="island.greet"&&runs.filter(r=>r.mode==="practice"&&r.completed_at).length===1?run?.id:null;
+ useEffect(()=>{if(firstLessonId&&!busy)onFirstLesson?.();},[firstLessonId,busy,onFirstLesson]);
  useEffect(()=>{if(!run?.completed_at||feedback)return;const k="run:"+run.id;if(firstApproval){playSfxSequence([phaseId==="island.boss"?"bossVictory":"victory","confetti"],k);return;}if(run.mode==="retention"&&run.passed){playSfxSequence(approval?.retained_at?["reviewComplete"]:["reward","applause"],k);return;}if(run.mode==="practice"&&!waitingForGuide&&["challenge","map","retention"].includes(guided))playSfxOnce("complete",k);},[run?.id,run?.completed_at,run?.mode,run?.passed,feedback,firstApproval,phaseId,approval?.retained_at,waitingForGuide,guided]);
 
  useActiveStudy(adventure,!!run&&!run.completed_at&&!pendingReview&&!helpOpen&&!busy&&!feedback);
@@ -179,5 +181,5 @@ function LegacyIslandStudy({owner=false,adventure,phaseId,preferredAi,knownLangu
 
 export function IslandStudy(props:Parameters<typeof LegacyIslandStudy>[0]){
  const fallback=<LegacyIslandStudy {...props}/>;
- return props.phaseId==="island.greet"?<GreetingRevisionGate adventure={props.adventure} minutes={props.minutes??props.adventure.daily_minutes} onExit={props.onExit} onFinish={props.onFinish} fallback={fallback}/>:fallback;
+ return props.phaseId==="island.greet"?<GreetingRevisionGate adventure={props.adventure} minutes={props.minutes??props.adventure.daily_minutes} onExit={props.onExit} onFinish={props.onFinish} onFirstLesson={props.onFirstLesson} fallback={fallback}/>:fallback;
 }

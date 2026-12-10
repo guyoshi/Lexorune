@@ -15,11 +15,11 @@ import {readDaily} from "./lib/daily-journey";
 import {useActiveStudy} from "./lib/use-daily-journey";
 import {useUi} from "./lib/i18n";
 
-export function GreetingRevisionGate({adventure,minutes,onExit,onFinish,fallback}:{adventure:Adventure;minutes:LessonMinutes;onExit:()=>void;onFinish?:(passed:boolean)=>void;fallback:ReactNode}){
+export function GreetingRevisionGate({adventure,minutes,onExit,onFinish,onFirstLesson,fallback}:{adventure:Adventure;minutes:LessonMinutes;onExit:()=>void;onFinish?:(passed:boolean)=>void;onFirstLesson?:()=>void;fallback:ReactNode}){
  if(!greetingReleaseEnabled)return <>{fallback}</>;
- return <Pilot key={adventure.id+":"+adventure.target_locale} adventure={adventure} minutes={minutes} onExit={onExit} onFinish={onFinish} fallback={fallback}/>;
+ return <Pilot key={adventure.id+":"+adventure.target_locale} adventure={adventure} minutes={minutes} onExit={onExit} onFinish={onFinish} onFirstLesson={onFirstLesson} fallback={fallback}/>;
 }
-function Pilot({adventure,minutes,onExit,onFinish,fallback}:{adventure:Adventure;minutes:LessonMinutes;onExit:()=>void;onFinish?:(passed:boolean)=>void;fallback:ReactNode}){
+function Pilot({adventure,minutes,onExit,onFinish,onFirstLesson,fallback}:{adventure:Adventure;minutes:LessonMinutes;onExit:()=>void;onFinish?:(passed:boolean)=>void;onFirstLesson?:()=>void;fallback:ReactNode}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
  const transport=useMemo(()=>supabase?createRevisionTransport((name,args)=>supabase!.rpc(name,args),adventure.id,variant):null,[adventure.id,variant]);
  const [selected,setSelected]=useState<"loading"|"legacy"|"candidate"|"error">("loading"),[retry,setRetry]=useState(0),[reviewDone,setReviewDone]=useState(false),[active,setActive]=useState(false),[passed,setPassed]=useState(false);
@@ -29,5 +29,5 @@ function Pilot({adventure,minutes,onExit,onFinish,fallback}:{adventure:Adventure
  if(selected==="error"||!transport)return <section className="practice"><p role="alert">{l("Não conseguimos carregar a aula. Seu progresso está salvo.","We could not load the lesson. Your progress is saved.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Retry")}</button><button className="secondary" onClick={onExit}>{l("Voltar","Back")}</button></section>;
  if(selected==="loading")return <p role="status">{l("Preparando a aula…","Preparing the lesson…")}</p>;
  if(!reviewDone&&readDaily(adventure).review==="pending")return <LessonReview automatic adventure={adventure} minutes={minutes} onDone={()=>setReviewDone(true)} onExit={onExit}/>;
- return <GreetingRevisionFlow transport={transport} variant={variant} adventureId={adventure.id} onActive={setActive} onPass={()=>setPassed(true)} onExit={()=>onFinish?onFinish(passed):onExit()}/>;
+ return <GreetingRevisionFlow transport={transport} variant={variant} adventureId={adventure.id} onActive={setActive} onFirstLesson={onFirstLesson} onPass={()=>setPassed(true)} onExit={()=>onFinish?onFinish(passed):onExit()}/>;
 }

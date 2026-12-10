@@ -814,3 +814,23 @@ html[data-perf="lite"] .sanctuary-rain,html[data-perf="lite"] .hunt-confetti,htm
 .phase-replay-options{width:100%;max-width:420px;align-self:center;text-align:center;margin:2px auto}.phase-replay-options summary{font-size:.85rem;color:var(--lesson-muted);cursor:pointer;padding:9px 4px;min-height:44px;display:list-item;list-style-position:inside}.phase-replay-options[open]{border-radius:12px;border:1px solid var(--lesson-edge);padding:0 6px 6px}.phase-replay-options button{display:block;width:100%;min-height:44px;margin:2px 0}
 
 .studio-preview-variant{display:inline-flex;align-items:center;gap:6px;margin:0 8px;font-weight:700}.studio-preview-variant select{width:auto;min-height:40px;margin:0}
+
+/* Daily journey: two task rows on Home and shared review status on the map. */
+.home-daily-plan .home-review-area{display:grid;grid-template-columns:1fr;gap:6px}
+.daily-objective{display:flex;align-items:center;text-align:left;gap:9px;min-height:44px;width:100%;margin:0}
+.daily-objective-label{flex:1;min-width:0;text-align:left;font-weight:650}
+.daily-objective-label>small:first-child{display:inline;font-size:.8rem;margin-right:3px}
+.daily-objective-label .daily-objective-status{display:block;color:var(--muted);font-size:.77rem;font-weight:400}
+.daily-objective-dot{flex:0 0 25px;width:25px;height:25px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;opacity:.72}
+.daily-objective-dot .rune-icon{width:15px;height:15px}
+.daily-objective[data-status=done]{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.daily-objective[data-status=none],.daily-objective[data-status=loading],.daily-objective[data-status=skipped]{opacity:.85}
+.home-daily-plan[data-guide=true]{outline:2px solid var(--lesson-accent,#D7A53E);outline-offset:2px}
+.daily-first-guide .rune-dialogue{margin:0}
+.map-heading .map-daily-review{flex:0 0 auto;width:auto;min-width:44px;min-height:44px;padding:4px 7px;gap:4px;position:relative}
+.map-heading .map-daily-review .daily-objective-label{font-size:.74rem;line-height:1.15;max-width:70px;text-align:center}
+.map-heading .map-daily-review>.rune-icon{width:20px;height:20px}
+.map-heading .map-daily-review .daily-objective-dot{display:none}
+.map-heading .map-daily-review .review-done-check{position:absolute;top:-3px;right:-3px;width:19px;height:19px;background:var(--good-bg)}
+.map-heading .map-daily-review .review-done-check .rune-icon{width:14px;height:14px}
+@media(max-width:999px){.map-screen .map-heading{gap:6px}.map-heading .map-daily-review{flex-direction:column;justify-content:center;min-width:48px;min-height:44px;padding:3px 4px;gap:1px}.map-heading .map-daily-review .daily-objective-label{font-size:.65rem;max-width:65px}.map-heading .target-display .target-text{display:none}.map-heading .knowledge-open{flex-shrink:0}.map-heading .map-daily-review .review-done-check{top:0;right:0}.adventure-dashboard .home-daily-plan .home-review-area{display:grid;grid-template-columns:1fr}}

@@ -39,3 +39,8 @@ export function clearReviewDraft(a:JourneyScope){const k=reviewKey(a);reviewDraf
 
 // Keep completed daily review visible even when the due queue reaches zero. Skipping is not completion.
 export function dailyReviewDisplay(review:DailyState["review"],dueCount:number):"done"|"recommended"|"hidden"{return review==="done"?"done":review==="pending"&&dueCount>0?"recommended":"hidden";}
+
+export function dailyLessonDone(completedAt:string|null|undefined,now=new Date()){return !!completedAt&&sameLocalDay(completedAt,now)&&Date.parse(completedAt)<=now.getTime();}
+export function dailyReviewObjective(review:DailyState["review"],dueCount:number|null):"done"|"pending"|"skipped"|"none"|"loading"{return review==="done"?"done":review==="skipped"?"skipped":dueCount===null?"loading":dueCount>0?"pending":"none";}
+const dailyGuideMemory=new Set<string>();
+export function claimDailyGuide(a:JourneyScope){const key="lexorune:daily-guide:v1:"+a.id+":"+a.target_locale;if(dailyGuideMemory.has(key))return false;try{if(localStorage.getItem(key)==="seen")return false;localStorage.setItem(key,"seen");}catch{}dailyGuideMemory.add(key);return true;}
