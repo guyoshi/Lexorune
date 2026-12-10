@@ -1,4 +1,9 @@
 # Changelog
+## 10/12/2026 — Lexovila: ilha vetorizada
+- Terreno `public/lexovila/map/ground.svg` (128 KB) substitui o pixel art: bordas lisas, nítido em qualquer zoom.
+- Praia larga e águas rasas com espuma ao redor da ilha; rio, grama, tufos e ondas em vetor.
+- Original guardado em `assets/lexovila/ground-pixel.webp`; regeneração com `scripts/vectorize-ground.py`.
+
 ## 10/12/2026 — Caça ao Som reformulado
 - Cena de cais noturno com os objetos espalhados em posições que mudam a cada rodada; a palavra toca sozinha e o jogador toca no objeto.
 - Erro: o objeto tocado mostra e fala a própria palavra (ensina o que era). Acerto: faíscas, sequência ×N, avanço automático, estrelas no fim.

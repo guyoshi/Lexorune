@@ -12,7 +12,7 @@ A ilha usa uma base única de terreno em WebP (1536 × 1024, exibível com câme
 
 ## Arquivos
 
-- `public/lexovila/map/ground.webp`: terreno, praia nos quatro lados, praça, circuitos e lagoa.
+- `public/lexovila/map/ground.svg`: terreno vetorial liso (gerado por `scripts/vectorize-ground.py` a partir de `assets/lexovila/ground-pixel.webp`), praia larga e águas rasas ao redor, praça, circuitos, rio e lagoa.
 - `public/lexovila/map/buildings.webp`: atlas transparente 3 × 2, casas.
 - `public/lexovila/map/nature.webp`: atlas transparente 3 × 2, árvores, palmeira, cerca, flores, banco.
 - `public/lexovila/npc/rabbit.webp`: folha experimental do primeiro morador, sem textos.

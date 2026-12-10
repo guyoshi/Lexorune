@@ -7,7 +7,7 @@
   },
   "renderScale": 2,
   "assets": {
-    "ground": "./ground.webp",
+    "ground": "./ground.svg",
     "buildings": "./buildings.webp",
     "nature": "./nature.webp",
     "rabbit": "../npc/rabbit.webp",

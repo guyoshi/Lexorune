@@ -2,7 +2,7 @@
 .sanctuary-shell{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;max-width:none;max-height:none;z-index:10000;background:#197f97;overflow:hidden;isolation:isolate;color:#28333a;height:100dvh}
 .sanctuary-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline-offset:-4px}
 .sanctuary-viewport:active{cursor:grabbing}
-.sanctuary-world{position:absolute;left:0;top:0;transform-origin:0 0;background-size:100% 100%;background-repeat:no-repeat;image-rendering:pixelated}
+.sanctuary-world{position:absolute;left:0;top:0;transform-origin:0 0;background-size:100% 100%;background-repeat:no-repeat;image-rendering:auto}.sanctuary-world .sanctuary-object,.sanctuary-world .sanctuary-actor{image-rendering:pixelated}
 .sanctuary-travel{transition:transform 1.8s ease-in-out}
 .sanctuary-object,.sanctuary-resident{position:absolute;background-repeat:no-repeat;image-rendering:pixelated}
 .sanctuary-object{pointer-events:none}
