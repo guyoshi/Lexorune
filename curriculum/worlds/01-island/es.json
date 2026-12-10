@@ -157,6 +157,12 @@
             "mi",
             "tu"
           ]
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "¿Cómo te llamas? / ¿Eres Ana? (enseñar explícitamente); tú/usted según contexto y variante"
+          ]
         }
       },
       "ledger": {
@@ -211,6 +217,12 @@
             "entender"
           ],
           "words": []
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "¿Qué significa eso? / ¿Puedes repetirlo? como bloques comunicativos"
+          ]
         }
       },
       "ledger": {
@@ -272,6 +284,12 @@
             "bien",
             "cansado"
           ]
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "¿Cómo estás? / ¿Está Ana cansada? (introducir tercera persona con apoyo visual)"
+          ]
         }
       },
       "ledger": {
@@ -329,6 +347,12 @@
             "mapa",
             "esto"
           ]
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "¿Qué es esto?; identificar agua/mapa/billete o boleto; contrastar qué y cómo"
+          ]
         }
       },
       "ledger": {
@@ -384,6 +408,12 @@
             "tener"
           ],
           "words": []
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "¿Tienes agua? / ¿Tiene agua?; respuestas sí/no; ¿Tiene Ana un mapa? solo tras enseñanza explícita"
+          ]
         }
       },
       "ledger": {
@@ -444,6 +474,12 @@
             "necesidad",
             "ayuda"
           ]
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "¿Qué necesitas? / ¿Necesitas ayuda?; puente receptivo ¿Qué necesita Ana? con tercera persona enseñada"
+          ]
         }
       },
       "ledger": {
@@ -502,6 +538,12 @@
             "aquí",
             "allí",
             "estación"
+          ]
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "¿Dónde está la estación? / ¿Dónde está el agua? / ¿Dónde está Ana? tras presentación contextual"
           ]
         }
       },
@@ -562,6 +604,12 @@
             "ayudar"
           ],
           "words": []
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "¿Puedes ayudarme? / ¿Puede ayudarme?; reconocer solicitudes"
+          ]
         }
       },
       "ledger": {
@@ -627,6 +675,12 @@
         "lexicalAnchors": {
           "verbs": [],
           "words": []
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "Puente receptivo opcional: ¿Quién es Ana? ¿Qué necesita Ana? ¿Dónde está Ana? tras enseñanza; apoyo disponible"
+          ]
         }
       },
       "ledger": {
@@ -729,6 +783,12 @@
         "lexicalAnchors": {
           "verbs": [],
           "words": []
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "Transferencia y revisión de familias interrogativas enseñadas; conservar evaluación y gates legados hasta revisión versionada"
+          ]
         }
       },
       "ledger": {

@@ -156,6 +156,13 @@
             "my",
             "your"
           ]
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "Receptive: What's your name? / Are you Ana? (teach explicitly, not assumed)",
+            "Productive: name introduction, answer familiar yes/no identity question"
+          ]
         }
       },
       "ledger": {
@@ -209,6 +216,12 @@
             "understand"
           ],
           "words": []
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "Recognise What does that mean? and Can you repeat that, please? as useful chunks; no general third-person mastery"
+          ]
         }
       },
       "ledger": {
@@ -270,6 +283,12 @@
             "fine",
             "tired"
           ]
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "How are you? / Is Ana tired? (introduce third-person be with a visual context)"
+          ]
         }
       },
       "ledger": {
@@ -325,6 +344,12 @@
             "map",
             "this"
           ]
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "What is this? / What's this?; contrast what = identification, how = state; recombine familiar map/water/ticket"
+          ]
         }
       },
       "ledger": {
@@ -378,6 +403,12 @@
             "have"
           ],
           "words": []
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "Do you have water? / Have you got water? (en-GB); yes/no short answers; recognise Does Ana have a map? only after explicit teaching"
+          ]
         }
       },
       "ledger": {
@@ -437,6 +468,12 @@
             "need",
             "help"
           ]
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "What do you need? / Do you need help?; bridge What does Ana need? with explicitly taught third-person form and short answer"
+          ]
         }
       },
       "ledger": {
@@ -494,6 +531,12 @@
             "here",
             "there",
             "station"
+          ]
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "Where is the station? / Where is the water?; recognise Where is Ana? in a familiar scene"
           ]
         }
       },
@@ -554,6 +597,12 @@
             "can"
           ],
           "words": []
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "Can you help me?; recognise and respond to familiar help requests"
+          ]
         }
       },
       "ledger": {
@@ -618,6 +667,12 @@
         "lexicalAnchors": {
           "verbs": [],
           "words": []
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "Optional receptive bridge: Who is Ana? What does Ana need? Where is Ana? only after teaching; support on demand, new context, never assume mastery of question grammar"
+          ]
         }
       },
       "ledger": {
@@ -720,6 +775,12 @@
         "lexicalAnchors": {
           "verbs": [],
           "words": []
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "Transfer and delayed review of explicitly taught question families; preserve legacy assessment and gate until new version validated"
+          ]
         }
       },
       "ledger": {

@@ -83,3 +83,11 @@ test("game sounds follow actual round lifecycle once and use creator-selected fi
  for(const event of ["start","end","results"])assert.equal(roomPresentation.games.effects[event],"/audio/sfx/games-"+event+".mp3");
  const room=read("src/RoomCollection.tsx");assert.match(room,/onStart=\{\(\)=>\{if\(active\)lifecycle.current\("start"\)/);assert.match(room,/onEnd=\{\(\)=>\{if\(active\)lifecycle.current\("end"\)/);assert.match(room,/onResults=\{\(\)=>\{if\(active\)lifecycle.current\("results"\)/);
 });
+
+import {cinemaSources,cinemaSourcesFor} from "../src/lib/collections/cinema-sources.ts";
+test("VOA cinema sources remain explicit EN-US editorial candidates until media clearance",()=>{
+ assert.equal(cinemaSources.length,2);assert.equal(cinemaSourcesFor("en-US").length,2);for(const locale of ["en-GB","es-ES","es-MX"])assert.equal(cinemaSourcesFor(locale).length,0);
+ assert.deepEqual(cinemaSources.map(x=>[x.phase,x.phaseNumber]),[["island.name",3],["island.have",7]]);
+ for(const c of cinemaSources){assert.ok(c.requiredPhases.includes("city.menu"));assert.ok(c.requiredPhases.includes(c.phase));assert.equal(c.status,"awaiting-media-and-rights-review");assert.equal(new URL(c.source).hostname,"learningenglish.voanews.com");assert.ok(!collectionCatalogue.some(x=>x.id===c.id));}
+ assert.match(read("src/RoomCollection.tsx"),/preview&&!previewItems&&kind==="cinema"&&cinemaSourcesFor/);
+});

@@ -60,6 +60,12 @@
             "age",
             "job"
           ]
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "Early identity yes/no and who/what/where with be, including Are you...? and Who is...? in context"
+          ]
         }
       },
       "ledger": {
@@ -632,6 +638,14 @@
         "lexicalAnchors": {
           "verbs": [],
           "words": []
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "Systematic be vs do/does vs can; subject and object questions with who/what; where, which, how; introduce when and why with familiar time/reason answers when taught",
+            "Contrast What does Ana need? / Where is Ana? / Who needs help? / When is...? / Why is...?; listen, read, produce and transfer in distinct contexts",
+            "Teach before asking book questions in target; if time or reason grammar not ready, defer productive when/why to forest.schedule or later"
+          ]
         }
       },
       "ledger": {
@@ -698,6 +712,12 @@
         "lexicalAnchors": {
           "verbs": [],
           "words": []
+        },
+        "questionTargets": {
+          "status": "authoring-required-not-active",
+          "examples": [
+            "Read and answer unfamiliar short profile questions using explicitly taught forms; support optional; no inferred mastery"
+          ]
         }
       },
       "ledger": {
