@@ -74,8 +74,8 @@ export const upcomingTrails:Record<UpcomingWorld,readonly (readonly XY[])[]>={
  [[15,84],[22,88],[30,88],[37,86],[44,82]],
  [[44,82],[52,86],[56,84],[58,79],[57,74],[60,70],[65,67],[70,66],[74,65],[86,65]],
  [[24,61],[30,60],[35,57],[37,53],[37,50],[41,48],[44,49],[48,55],[52,57]],
- [[52,57],[60,59],[64,62],[69,66]],
- [[52,57],[59,56],[63,53],[69,55],[72,59],[74,63]],
+ // Single eastern fork, with a shared vertex on the road to assistance.
+ [[52,57],[59,56],[63,53],[69,55],[72,59],[74,65]],
  [[63,53],[63,48],[68,45],[74,43],[78,40],[77,38],[71,40],[66,42]],
  [[37,50],[37,44],[32,41],[28,37],[30,34],[35,32],[32,29]],
  [[32,29],[39,29],[43,26],[46,23],[50,21],[55,20],[60,17],[65,15],[69,15],[74,17],[79,19],[83,20],[87,19]]
@@ -92,3 +92,29 @@ export function savePreviewFocus(world:UpcomingWorld,locale:MapLocale,index:numb
  const phase=upcomingRoute(world,locale)[index];if(!phase)return;try{(store??localStorage).setItem(previewKey(world,locale),phase.id);}catch{/* Optional device-local Studio preference. */}
 }
 export function previewPortalCrossing(world:UpcomingWorld,from:number,to:number){return world==="forest"&&((from===3&&to===4)||(from===4&&to===3));}
+
+// Rounded geometry in the map's percentage coordinates. Preserve markers and
+// shared intersections exactly; trim only intermediate corners without overshoot.
+const pointKey=(p:XY)=>p.join(",");
+export function roundedTrail(points:readonly XY[],pinned:ReadonlySet<string>=new Set(),aspect=1672/941){
+ if(!points.length)return "";
+ const fmt=(p:XY)=>p.map(n=>Number(n.toFixed(4))).join(" ");
+ const distance=(a:XY,b:XY)=>Math.hypot((a[0]-b[0])*aspect,a[1]-b[1]);
+ const toward=(a:XY,b:XY,amount:number):XY=>{const d=distance(a,b);const t=d?Math.min(.4,amount/d):0;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];};
+ let d="M"+fmt(points[0]);
+ for(let i=1;i<points.length-1;i++){
+  const prev=points[i-1],p=points[i],next=points[i+1];
+  if(pinned.has(pointKey(p))||distance(prev,p)<.01||distance(p,next)<.01){d+=" L"+fmt(p);continue;}
+  const radius=Math.min(3.2,distance(prev,p)*.4,distance(p,next)*.4);
+  d+=" L"+fmt(toward(p,prev,radius))+" Q"+fmt(p)+" "+fmt(toward(p,next,radius));
+ }
+ if(points.length>1)d+=" L"+fmt(points[points.length-1]);
+ return d;
+}
+export function upcomingTrailPaths(world:UpcomingWorld){
+ const trails=upcomingTrails[world],counts=new Map<string,number>(),pinned=new Set(upcomingWorlds[world].slots.map(p=>pointKey(p.xy)));
+ for(const trail of trails)for(const p of new Set(trail.map(pointKey)))counts.set(p,(counts.get(p)??0)+1);
+ for(const [key,n] of counts)if(n>1)pinned.add(key);
+ const [w,h]=upcomingWorlds[world].size;
+ return trails.map(trail=>roundedTrail(trail,pinned,w/h));
+}
