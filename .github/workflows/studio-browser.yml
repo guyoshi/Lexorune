@@ -563,7 +563,7 @@ jobs:
               await cinema.locator('video').waitFor();
               assert.equal(await cinema.locator('video track').getAttribute('srclang'),'en-GB');
               await cinema.getByText('Transcrição',{exact:true}).click();await cinema.getByText('Hello!',{exact:true}).waitFor();
-              await cinema.getByRole('button',{name:'Voltar ao mapa'}).click();await cinema.waitFor({state:'detached'});
+              await cinema.getByRole('button',{name:'Coleção',exact:true}).click();await cinema.getByRole('button',{name:'Voltar ao mapa'}).click();await cinema.waitFor({state:'detached'});
               await p.getByRole('button',{name:'games',exact:true}).click();await p.locator('dialog.room').waitFor();
               await p.keyboard.press('Escape');await p.getByRole('dialog',{name:'Salão de Jogos'}).waitFor({state:'detached'});
               assert.equal(await p.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('lexorune:collections:'))),false);
