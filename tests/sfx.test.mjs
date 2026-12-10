@@ -21,3 +21,23 @@ test("correct sounds are stable by exercise type",()=>{for(let i=0;i<5;i++){asse
 test("question-mark help has its own sound, with one delegated click and unchanged important note",()=>{const p=readFileSync(new URL("src/Tip.tsx",root),"utf8"),s=readFileSync(new URL("src/lib/sfx.ts",root),"utf8");assert.equal(buttonSound("Help","help"),"help");assert.notEqual(SFX.help,SFX.tip);assert.notEqual(SFX.help,SFX.tap);assert.match(p,/data-sfx=\{!note\?"help":important&&!open\?"tip":undefined\}/);assert.match(s,/target.dataset.sfx==="help"\?"help":/);assert.doesNotMatch(p,/playSfx\(/);assert.equal(readFileSync(new URL("public/audio/sfx/tip-help.mp3",root)).length,1253);});
 
 test("first journey music ends before atlas fade-in and preserves exact creator track",async()=>{const {createHash}=await import("node:crypto");const file=readFileSync(new URL("public/audio/music/onboarding.mp3",root));assert.equal(createHash("sha1").update("blob "+file.length+"\0").update(file).digest("hex"),"c8b6900540a849c7295c042663912a080a98f1e5");assert.ok(!existsSync(new URL("assets/sounds/mmaudio-jam-on-the-road-504165.mp3",root)));const learner=readFileSync(new URL("src/LearnerApp.tsx",root),"utf8"),intro=readFileSync(new URL("src/Intro.tsx",root),"utf8");assert.match(learner,/firstJourneyMusic=.*!introSeen\(userId\).*adventures.length===0/);assert.match(learner,/if\(!onboardingFade\)setAudioScene\("onboarding"\)/);assert.match(learner,/finishOnboardingMusic\(duration\/1000\)/);assert.match(learner,/finishOnboardingMusic\(0\);setAudioScene\("world"\);setView\("intro"\)/);assert.match(learner,/onboardingFade&&<div className="onboarding-white-out"/);assert.match(learner,/async function leave\(\)\{finishOnboardingMusic\(0\)/);assert.doesNotMatch(intro,/finishOnboardingMusic|onBeforeArrival/);assert.match(intro,/className="intro-fade"/);const {setAudioScene,getAudioScene,finishOnboardingMusic,ONBOARDING_FADE_MS}=await import("../src/lib/sfx.ts");assert.equal(ONBOARDING_FADE_MS,450);setAudioScene("onboarding");finishOnboardingMusic();assert.equal(getAudioScene(),"silent");finishOnboardingMusic(0);setAudioScene("world");finishOnboardingMusic(0);assert.equal(getAudioScene(),"world");setAudioScene("silent");});
+
+
+test("revised Greetings Studio and learner share actual graded-result sounds, not challenge or historical cues",()=>{
+ const c=readFileSync(new URL("src/GreetingRevisionFlow.tsx",root),"utf8");
+ assert.match(c,/import \{playFeedback\} from "\.\/lib\/sfx"/);
+ assert.match(c,/player\.current\.stop\(\);[\s\S]*await sendRevisionReceipt\(transport,old,key,value,previous===key\)/);
+ assert.match(c,/if\(old\.mode==="practice"&&result\.receipt\.result!=="ungraded"\)\{playFeedback\(result\.receipt\.result==="correct"&&result\.receipt\.feedback_note==="spelling"\?"note":result\.receipt\.result,result\.receipt\.id,a\.kind==="recall"\?"production":"recognition"\);setFeedback/);
+ assert.match(c,/data-sfx=\{study\?"none":undefined\} data-haptic=\{study\?"none":undefined\}/);
+ assert.match(c,/if\(result\|\|feedbackLock\.current\|\|!answer\.trim\(\)\)return/);
+ assert.match(c,/if\(graded\.result==="ungraded"\)return;feedbackLock\.current=true/);
+ assert.match(c,/playFeedback\(note\?"note":graded\.result,"greet-creation:"\+crypto\.randomUUID\(\),"production"\)/);
+ assert.match(c,/feedbackLock\.current=false;setI\(i\+1\)/);
+ assert.match(c,/data-sfx="none" data-haptic="none" onClick=\{check\}/);
+ assert.equal(feedbackSound("correct","recognition"),"correct");
+ assert.equal(feedbackSound("correct","production"),"correctAlt");
+ assert.equal(feedbackSound("note","production"),"note");
+ assert.equal(feedbackSound("incorrect","recognition"),"incorrect");
+ assert.match(readFileSync(new URL("src/StudioGreetingRevision.tsx",root),"utf8"),/<GreetingRevisionFlow/);
+ assert.match(readFileSync(new URL("src/GreetingRevisionGate.tsx",root),"utf8"),/<GreetingRevisionFlow/);
+});
