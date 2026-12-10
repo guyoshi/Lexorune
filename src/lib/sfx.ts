@@ -65,6 +65,8 @@ export function setAudioScene(scene:AudioScene,immediate=false){if(immediate&&sc
 export function setSfxEnabled(value:boolean){enabled=value;try{localStorage.setItem(preferenceKey,value?"1":"0");}catch{}if(!value)stopShots();}
 export function sfxEnabled(){return enabled;}
 export function beginSpeechDucking(){const key=Symbol();ducks.add(key);stopShots();if(current)fade(current,0,.08);if(pending)fade(pending,0,.08);for(const t of retiring)fade(t,0,.08);return()=>{ducks.delete(key);if(!ducks.size&&current&&mix.musicEnabled&&visible())fade(current,target(current),.25);};}
+const decodedGameSounds=new Map<string,AudioBuffer>();
+export function prepareGameSounds(){const c=audioContext();if(!c)return;for(const effect of ["start","end","results"] as const){const url=roomPresentation.games.effects[effect];if(url&&!decodedGameSounds.has(url))void buffer(c,url).then(clip=>decodedGameSounds.set(url,clip)).catch(()=>{});}}
 function buffer(c:AudioContext,url:string){let p=cache.get(url);if(!p){p=fetch(url,{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("audio");return r.arrayBuffer();}).then(data=>c.decodeAudioData(data));cache.set(url,p);void p.catch(()=>{if(cache.get(url)===p)cache.delete(url);});}return p;}
 function volume(name:SfxName){return (["tap","nav","select","back"].includes(name) ? .63 : name==="bossLaugh" ? .8 : name==="launch" ? .71 : 1)*mix.effectsVolume/100;}
 async function perform(name:SfxName,token:number,url:string=SFX[name],fallback?:string):Promise<boolean>{
@@ -76,7 +78,10 @@ async function perform(name:SfxName,token:number,url:string=SFX[name],fallback?:
  }catch{return false;}
 }
 export function playBookEffect(action:keyof typeof bookActionSounds){const {path,fallback}=bookActionSounds[action];void perform("nav",epoch,path,fallback);}
-export function playRoomEffect(kind:RoomKind,effect:RoomEffect){const path=roomPresentation[kind].effects[effect];if(!path||!enabled||!unlocked||!visible()||ducks.size||!ctx)return false;void perform("nav",epoch,path);return true;}
+export function playRoomEffect(kind:RoomKind,effect:RoomEffect){const path=roomPresentation[kind].effects[effect];if(!path||!enabled||!unlocked||!visible()||ducks.size||!ctx)return false;
+ // GO is an immediate, predecoded effect, never a delayed fetch after the countdown.
+ if(kind==="games"&&effect==="start"){const clip=decodedGameSounds.get(path),c=ctx;if(!clip||c.state!=="running")return false;try{const source=c.createBufferSource(),gain=c.createGain();source.buffer=clip;gain.gain.value=volume("nav");source.connect(gain).connect(c.destination);const shot={source,gain,name:"nav" as const};shots.add(shot);source.onended=()=>{shots.delete(shot);try{source.disconnect();gain.disconnect();}catch{}};source.start();return true;}catch{return false;}}
+ void perform("nav",epoch,path);return true;}
 export function playSfx(name:SfxName){if((name==="launch"&&!launchReady)||!enabled||!unlocked||!visible()||ducks.size||!ctx)return false;const now=Date.now();if(now-(last[name]??0)<100)return false;last[name]=now;void perform(name,epoch);return true;}
 function remember(key:string){if(played.has(key))return false;played.add(key);if(played.size>800){const first=played.values().next().value;if(first)played.delete(first);}return true;}
 export function playSfxOnce(name:SfxName,key:string){if(["complete","reviewComplete","victory","reward","unlock"].includes(name))haptic("complete",name+":"+key);if(!enabled||!unlocked||!visible()||ducks.size||!remember(name+":"+key))return false;return playSfx(name);}

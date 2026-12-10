@@ -4,7 +4,7 @@ import {huntRound,huntPhrase} from "./lib/collections/sound-hunt";
 import type {HuntObject} from "./lib/collections/sound-hunt";
 import {createCourseAudioPlayer} from "./lib/course-audio";
 import type {AudioState} from "./lib/speech";
-import {playFeedback} from "./lib/sfx";
+import {playFeedback,prepareGameSounds} from "./lib/sfx";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
 import "./sound-hunt.css";
@@ -26,9 +26,9 @@ export default function SoundHunt({item,active,onStart,onEnd,onResults,onFinish,
  function abort(){callbacks.current.onAbort?.();stop();lock.current=false;setStage("ready");setAudio("idle");}
  useEffect(()=>{const hidden=()=>{if(document.hidden)abort();};document.addEventListener("visibilitychange",hidden);return()=>{stop();document.removeEventListener("visibilitychange",hidden);};},[]);
  useEffect(()=>{if(!active)abort();},[active]);
- useEffect(()=>{if(!active||stage!=="countdown")return;const timer=setTimeout(()=>{if(count>0)setCount(n=>n-1);else{callbacks.current.onStart();setStage("play");}},count===0?550:850);return()=>clearTimeout(timer);},[count,stage,active]);
+ useEffect(()=>{if(!active||stage!=="countdown")return;const timer=setTimeout(()=>{if(count>0){if(count===1)callbacks.current.onStart();setCount(n=>n-1);}else setStage("play");},count===0?550:850);return()=>clearTimeout(timer);},[count,stage,active]);
  useEffect(()=>{if(!active||stage!=="end")return;const timer=setTimeout(()=>{callbacks.current.onResults();callbacks.current.onFinish();setStage("results");},1100);return()=>clearTimeout(timer);},[stage,active]);
- function begin(){if(!active)return;stop();setRound(huntRound());setIndex(0);setFound(0);setFirstTry(0);setAssisted(0);setSelected(null);setAudio("idle");setTextHelp(false);lock.current=false;wrong.current=false;attempt.current=0;roundId.current=crypto.randomUUID();setCount(3);setStage("countdown");}
+ function begin(){if(!active)return;prepareGameSounds();stop();setRound(huntRound());setIndex(0);setFound(0);setFirstTry(0);setAssisted(0);setSelected(null);setAudio("idle");setTextHelp(false);lock.current=false;wrong.current=false;attempt.current=0;roundId.current=crypto.randomUUID();setCount(3);setStage("countdown");}
  function listen(){if(!active||stage!=="play"||lock.current)return;player.current??=createCourseAudioPlayer();player.current.play(phrase,item.locale,setAudio);}
  function choose(id:HuntObject){
   if(!active||stage!=="play"||lock.current||audio!=="played"&&!textHelp)return;
