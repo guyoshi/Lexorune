@@ -1,4 +1,8 @@
 # Changelog
+## 10/12/2026 — Mercado Encantado nos 4 idiomas-alvo
+- Mercado Encantado agora existe em en-GB, en-US, es-ES e es-MX (pedidos, estações, avisos, dicas e fala), com variações regionais (cupboard/pantry, chopping/cutting board, Thank you/Thanks; armario/nevera/cocina e alacena/refrigerador/estufa; "Ponme"/"Me da").
+- Interface em inglês traduz também o apoio quando o alvo é espanhol. Estúdio lista os 4 idiomas para o jogo.
+
 ## 10/12/2026 — Studio: seletor global de idioma das prévias
 - Cabeçalho do Studio ganha seletor de idioma-alvo (en-GB, en-US, es-ES, es-MX) que vale para Lexovila e Espaços (jogos, livros, cinema); o seletor de Espaços usa o mesmo estado.
 - Limitação: Mercado Encantado só existe em inglês (en-GB/en-US).

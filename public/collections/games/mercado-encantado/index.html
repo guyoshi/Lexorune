@@ -138,6 +138,32 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     tick:()=>{ if(!fxLevel) return; try{ const a=new Audio('/audio/sfx/cd-tick.mp3'); a.volume=Math.min(1,fxLevel*1.6); a.play().catch(()=>{}) }catch{} }
   };
   /* ---- data ---- */
+  /* ---- idioma-alvo: en-GB, en-US, es-ES, es-MX ---- */
+  const LOC=q.get('target')||'en-GB', ES=LOC.startsWith('es'), US=LOC==='en-US', MX=LOC==='es-MX';
+  const TX = ES ? {
+    lang:'es', name:'Spanish',
+    items:{apple:['manzana','una manzana'],carrot:['zanahoria','una zanahoria'],bread:['pan','un poco de pan'],egg:['huevo','un huevo'],milk:['leche','un poco de leche'],choppedCarrot:['zanahoria cortada','una zanahoria cortada'],friedEgg:['huevo frito','un huevo frito'],coldMilk:['leche fría','un poco de leche fría']},
+    st:{board:'Cortar',stove:'Freír',ice:'Enfriar'}, verb:{chop:'cortar',fry:'freír',fridge:'enfriar'},
+    stMsg:{board:'La tabla es para zanahorias.',stove:(MX?'La estufa':'La cocina')+' es para huevos.',ice:'El cubo de hielo es para la leche.'},
+    stName:{board:'la tabla',stove:MX?'la estufa':'la cocina',ice:'el cubo de hielo'},
+    store:{cupboard:MX?['Alacena','la alacena']:['Armario','el armario'],fridge:MX?['Refrigerador','el refrigerador']:['Nevera','la nevera']}, table:'Mesa',
+    order:l=>(MX?'Me da ':'Ponme ')+l+', por favor.', join:(a,b)=>a+' y '+b,
+    ready:n=>'¡Listo: '+n+'!', warn:'¡Cuidado! ¡Se va a quemar!', burnt:'¡Se quemó!', hands:'¡Manos ocupadas!', gone:'¡Se acabó!', tableTip:'Deja cosas aquí para liberar las manos.', thrown:'A la basura.', still:'Aún se está haciendo… ¡prepara otra cosa!',
+    openFirst:(c,f)=>'Abre primero '+c+' o '+f+'.', busy:'¡Ocupado!', takeOrd:n=>'Toma lo que pidió '+n+'.', notOrd:n=>n+' no pidió eso.', thanks:n=>'¡Gracias, '+n+'!', left:n=>n+' se fue.',
+    tap:n=>'Toca a '+n+' para entregar.', takeIt:n=>'Recoge: '+n+'.', putIn:s=>'Ponlo en '+s+'.', hold:'Espera… ¿quién necesita esto?', open:(s,say)=>'Abre '+s+' y toma '+say+'.', almost:'Casi listo: ¡espera la comida!'
+  } : {
+    lang:'en', name:'English',
+    items:{apple:['apple','an apple'],carrot:['carrot','a carrot'],bread:['bread','some bread'],egg:['egg','an egg'],milk:['milk','some milk'],choppedCarrot:['chopped carrot','a chopped carrot'],friedEgg:['fried egg','a fried egg'],coldMilk:['cold milk','some cold milk']},
+    st:{board:'Chop',stove:'Fry',ice:'Chill'}, verb:{chop:'chop',fry:'fry',fridge:'chill'},
+    stMsg:{board:'The '+(US?'cutting':'chopping')+' board is for carrots.',stove:'The stove is for eggs.',ice:'The ice bucket is for milk.'},
+    stName:{board:'the '+(US?'cutting':'chopping')+' board',stove:'the stove',ice:'the ice bucket'},
+    store:{cupboard:US?['Pantry','the pantry']:['Cupboard','the cupboard'],fridge:['Fridge','the fridge']}, table:'Table',
+    order:l=>l+', please!', join:(a,b)=>a+' and '+b,
+    ready:n=>n+' is ready!', warn:'Careful! It is about to burn!', burnt:'Burnt!', hands:'Hands full!', gone:'All gone!', tableTip:'Put things here to free your hands.', thrown:'Thrown away.', still:'Still working… prepare something else!',
+    openFirst:(c,f)=>'Open '+c+' or '+f+' first.', busy:'Busy!', takeOrd:n=>'Take what '+n+' ordered.', notOrd:n=>n+" didn't order that.", thanks:n=>(US?'Thanks, ':'Thank you, ')+n+'!', left:n=>n+' left.',
+    tap:n=>'Tap '+n+' to deliver!', takeIt:n=>'Take the '+n+'!', putIn:s=>'Put it '+(s==='the stove'||s==='the ice bucket'?(s==='the stove'?'on ':'in '):'on ')+s+'.', hold:'Hold on… who needs this?', open:(s,say)=>'Open '+s+' and take '+say+'.', almost:'Almost there — wait for the food!'
+  };
+  window.__TX={name:TX.name,verb:TX.verb,es:ES}; window.__TXLABELS=TX.st;
   const ITEMS = {
     apple:{e:'🍎',en:'apple',pt:'maçã',say:'an apple'}, carrot:{e:'🥕',en:'carrot',pt:'cenoura',say:'a carrot'}, bread:{e:'🍞',en:'bread',pt:'pão',say:'some bread'},
     egg:{e:'🥚',en:'egg',pt:'ovo',say:'an egg'}, milk:{e:'🥛',en:'milk',pt:'leite',say:'some milk'},
@@ -160,12 +186,18 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   const SPAWN = [0,16,34], PATIENCE = 110;
   const shuffle = a => [...a].sort(() => Math.random()-.5);
   const STORAGES = {cupboard:{en:'Cupboard',pt:'armário',items:['bread','egg','apple'],el:'cupboard'},fridge:{en:'Fridge',pt:'geladeira',items:['milk','carrot'],el:'coldbox'}};
+  for(const k in ITEMS){ ITEMS[k].en=TX.items[k][0]; ITEMS[k].say=TX.items[k][1] }
+  for(const k in STATIONS) STATIONS[k].en=TX.stMsg[k];
+  for(const k in STORAGES) STORAGES[k].en=TX.store[k][0];
+  { const sl=(id,t)=>{ const el=$(id).querySelector('.slabel'); if(el&&el.firstChild) el.firstChild.nodeValue=t }; sl('board',TX.st.board); sl('stove',TX.st.stove); sl('ice',TX.st.ice); sl('cupboard',TX.store.cupboard[0]); sl('coldbox',TX.store.fridge[0]); const tb=document.querySelector('.tablebox .slabel'); if(tb&&tb.firstChild) tb.firstChild.nodeValue=TX.table;
+    document.documentElement.dataset.target=LOC; const ip=document.querySelector('#intro p'), io=document.querySelector('#intro ol');
+    if(ES){ ip.innerHTML=ip.innerHTML.replace('inglês','espanhol') } io.innerHTML=io.innerHTML.replace('<b>Chop</b>','<b>'+TX.st.board+'</b>').replace('<b>Fry</b>','<b>'+TX.st.stove+'</b>').replace('<b>Chill</b>','<b>'+TX.st.ice+'</b>') }
   const STOCK = 4;
   let state, loop, countdownTimer, generation = 0, toastTimer;
   /* ---- helpers ---- */
   function toast(en,pt,kind=''){ const t=$('toast'); t.className='toast on '+kind; t.innerHTML=`<span>${en}${pt?`<small>${pt}</small>`:''}</span>`; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),2300); state && (state.idle=0) }
   function floatAt(el,text){ const r=el.getBoundingClientRect(),f=document.createElement('div'); f.className='float'; f.textContent=text; f.style.left=(r.left+r.width/2-14)+'px'; f.style.top=(r.top+8)+'px'; document.body.append(f); setTimeout(()=>f.remove(),1000) }
-  function speak(c){ try{ const text=(c.need.length>1?c.need.slice(0,-1).map(n=>ITEMS[n].say).join(', ')+' and '+ITEMS[c.need.at(-1)].say:ITEMS[c.need[0]].say)+', please!'; const u=new SpeechSynthesisUtterance(text); u.lang=q.get('target')||'en-GB'; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u) }catch{} }
+  function speak(c){ try{ const say=c.need.map(n=>ITEMS[n].say), list=say.length>1?TX.join(say.slice(0,-1).join(', '),say.at(-1)):say[0]; const u=new SpeechSynthesisUtterance(TX.order(list)); u.lang=LOC; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u) }catch{} }
   const remaining = c => c.need.filter(n=>!c.got.includes(n));
   /* ---- setup ---- */
   function start(){
@@ -189,11 +221,11 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     if(state.paused) return; const dt=.1; state.t+=dt; state.idle+=dt;
     for(const c of state.clients){
       if(!c.visible && state.t>=c.spawn){ c.visible=true; sfx.good(); }
-      if(c.visible && !c.finished && !state.untimed){ c.patience-=dt; if(c.patience<=0){ c.finished=true; c.left=true; state.finished++; state.missed++; sfx.left(); toast(`${c.person.name} left.`,'Foi embora. Faça os itens demorados primeiro!','bad') } }
+      if(c.visible && !c.finished && !state.untimed){ c.patience-=dt; if(c.patience<=0){ c.finished=true; c.left=true; state.finished++; state.missed++; sfx.left(); toast(TX.left(c.person.name),'Foi embora. Faça os itens demorados primeiro!','bad') } }
     }
     for(const [id,s] of Object.entries(state.st)){ if(!s) continue; const def=STATIONS[id];
-      if(s.status==='working'){ s.t+=dt; if(s.t>=def.time){ s.status='ready'; s.t=0; sfx.ready(); toast(`${ITEMS[def.makes].en} is ready!`,'Pronto! Toque para pegar.','good') } }
-      else if(s.status==='ready' && def.burn){ s.t+=dt; if(!s.warned&&s.t>=def.burn*.5){ s.warned=true; sfx.warn(); toast('Careful! It is about to burn!','','bad') } if(s.t>=def.burn){ s.status='burnt'; sfx.burnt(); toast('Burnt! Toque para descartar.','Queimou!','bad') } } }
+      if(s.status==='working'){ s.t+=dt; if(s.t>=def.time){ s.status='ready'; s.t=0; sfx.ready(); toast(TX.ready(ITEMS[def.makes].en),'Pronto! Toque para pegar.','good') } }
+      else if(s.status==='ready' && def.burn){ s.t+=dt; if(!s.warned&&s.t>=def.burn*.5){ s.warned=true; sfx.warn(); toast(TX.warn,'','bad') } if(s.t>=def.burn){ s.status='burnt'; sfx.burnt(); toast(TX.burnt,'Queimou! Toque para descartar.','bad') } } }
     renderAll(false);
     if(state.finished===3) end();
   }
@@ -202,7 +234,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     $('result').textContent=state.success+'/3'; $('served').textContent=state.success; $('missed').textContent=state.missed;
     $('market-result-title').textContent=state.success===3?'Mercado concluído!':'Rodada concluída!'; $('market-confetti').replaceChildren();
     if(state.success>0){ for(let i=0;i<24;i++){ const bit=document.createElement('i'); bit.style.left=(i*37%100)+'%'; bit.style.animationDelay=(i%7)*.09+'s'; bit.style.background=['#e2af4c','#8269c1','#55b6a2','#e97c79'][i%4]; $('market-confetti').append(bit) } }
-    const done=[state.seen.has('chop')&&'🔪 chop',state.seen.has('fry')&&'🍳 fry',state.seen.has('fridge')&&'🧊 chill'].filter(Boolean);
+    const done=[state.seen.has('chop')&&'🔪 '+TX.verb.chop,state.seen.has('fry')&&'🍳 '+TX.verb.fry,state.seen.has('fridge')&&'🧊 '+TX.verb.fridge].filter(Boolean);
     $('review').innerHTML=done.length?`<b>Ações praticadas</b><span class="chips">${done.map(d=>`<em>${d}</em>`).join('')}</span><small>Dica: comece pelo que demora mais!</small>`:'Leia cada pedido e prepare os itens enquanto outros cozinham.';
     const run=generation; $('count-label').textContent='Fim!'; $('count').classList.remove('hidden');
     countdownTimer=setTimeout(()=>{ if(run!==generation) return; $('count').classList.add('hidden'); $('summary').classList.remove('hidden'); signal('results'); $('again').focus() },1100)
@@ -214,8 +246,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   }
   function takeFrom(k){
     if(state.paused||!state.open) return; state.idle=0;
-    if(state.held){ toast('Hands full!','Mãos ocupadas. Deixe o item na mesa primeiro.','bad'); sfx.bad(); shake($('handbar')); return }
-    if(!state.stock[k]){ toast('All gone!','Acabou!','bad'); sfx.bad(); return }
+    if(state.held){ toast(TX.hands,'Mãos ocupadas. Deixe o item na mesa primeiro.','bad'); sfx.bad(); shake($('handbar')); return }
+    if(!state.stock[k]){ toast(TX.gone,'Acabou!','bad'); sfx.bad(); return }
     state.stock[k]--; state.held=k; state.open=null; sfx.pick(); renderAll(true)
   }
   function useTable(i){
@@ -223,37 +255,37 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     if(state.held&&!slot){ state.table[i]=state.held; state.held=null; sfx.put(); renderAll(true); return }
     if(!state.held&&slot){ state.held=slot; state.table[i]=null; sfx.pick(); renderAll(true); return }
     if(state.held&&slot){ const h=state.held; state.held=slot; state.table[i]=h; sfx.put(); renderAll(true); return }
-    toast('Put things here to free your hands.','Use a mesa para liberar as mãos.')
+    toast(TX.tableTip,'Use a mesa para liberar as mãos.')
   }
   function shake(el){ el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); setTimeout(()=>el.classList.remove('no'),400) }
   function useStation(id){
     if(state.paused) return; state.idle=0; state.open=null; const def=STATIONS[id], s=state.st[id], el=$(id);
     if(s && state.held===null){
       if(s.status==='ready'){ state.held=def.makes; state.st[id]=null; state.seen.add(def.seen); sfx.pick(); renderAll(true); return }
-      if(s.status==='burnt'){ state.st[id]=null; sfx.put(); toast('Thrown away.','Descartado. Pegue outro ingrediente.'); renderAll(true); return }
-      toast('Still working… prepare something else!','Ainda cozinhando. Faça outra coisa enquanto espera!'); return }
-    if(state.held===null){ toast('Open the cupboard or fridge first.','Abra o armário ou a geladeira para pegar um ingrediente.'); shake(el); return }
-    if(s){ toast('Busy!','Ocupado. Espere ou use outra estação.','bad'); sfx.bad(); shake(el); return }
+      if(s.status==='burnt'){ state.st[id]=null; sfx.put(); toast(TX.thrown,'Descartado. Pegue outro ingrediente.'); renderAll(true); return }
+      toast(TX.still,'Ainda cozinhando. Faça outra coisa enquanto espera!'); return }
+    if(state.held===null){ toast(TX.openFirst(TX.store.cupboard[1],TX.store.fridge[1]),'Abra o armário ou a geladeira para pegar um ingrediente.'); shake(el); return }
+    if(s){ toast(TX.busy,'Ocupado. Espere ou use outra estação.','bad'); sfx.bad(); shake(el); return }
     if(state.held!==def.accepts){ toast(def.en,def.pt,'bad'); sfx.bad(); shake(el); return }
     state.st[id]={item:state.held,status:'working',t:0}; state.held=null; (id==='board'?sfx.chop:id==='stove'?sfx.sizzle:sfx.put)(); renderAll(true)
   }
   function useClient(i){
     if(state.paused) return; state.idle=0; const c=state.clients[i]; if(!c.visible||c.finished) return;
-    if(state.held===null){ toast('Take what '+c.person.name+' ordered.','Pegue o que o cliente pediu.'); return }
-    if(!remaining(c).includes(state.held)){ toast(`${c.person.name} didn't order that.`,'Não pediu isso.','bad'); sfx.bad(); shake(c.el); return }
+    if(state.held===null){ toast(TX.takeOrd(c.person.name),'Pegue o que o cliente pediu.'); return }
+    if(!remaining(c).includes(state.held)){ toast(TX.notOrd(c.person.name),'Não pediu isso.','bad'); sfx.bad(); shake(c.el); return }
     c.got.push(state.held); state.held=null; floatAt(c.el,'✓'); sfx.good();
-    if(!remaining(c).length){ c.finished=true; c.done=true; state.success++; state.finished++; sfx.serve(); floatAt(c.el,'⭐ +1'); toast(`Thank you, ${c.person.name}!`,'Cliente satisfeito!','good'); setTimeout(()=>c.el.classList.add('gone'),700) }
+    if(!remaining(c).length){ c.finished=true; c.done=true; state.success++; state.finished++; sfx.serve(); floatAt(c.el,'⭐ +1'); toast(TX.thanks(c.person.name),'Cliente satisfeito!','good'); setTimeout(()=>c.el.classList.add('gone'),700) }
     renderAll(true); if(state.finished===3) end()
   }
   /* ---- render ---- */
   function hintText(){
     const live=state.clients.find(c=>c.visible&&!c.finished); if(!live) return null; const need=remaining(live), h=state.held;
     const stationFor=k=>Object.entries(STATIONS).find(([,d])=>d.makes===k)?.[0];
-    if(h&&need.includes(h)) return ['Tap '+live.person.name+' to deliver!','Toque no cliente para entregar.'];
-    for(const n of need){ const sid=stationFor(n); if(sid){ const s=state.st[sid]; if(s?.item&&STATIONS[sid].makes===n&&s.status==='ready'&&!h) return ['Take the '+ITEMS[n].en+'!','Pegue o item pronto.'] } }
-    if(h){ const sid=Object.entries(STATIONS).find(([,d])=>d.accepts===h)?.[0]; if(sid&&need.some(n=>ITEMS[n].base===h)) return [`Put it in the ${sid==='board'?'chopping board':sid}.`,'Coloque na estação que brilha.']; return ['Hold on… who needs this?','Quem pediu isso? Ou devolva.'] }
-    for(const n of need){ const b=ITEMS[n].base; if(b&&Object.values(state.st).some(s=>s?.item===b&&s.status==='working')) continue; const base=b||n,sto=Object.values(STORAGES).find(x=>x.items.includes(base));return ['Open the '+sto.en.toLowerCase()+' and take '+ITEMS[base].say+'.','Abra o '+sto.pt+' e pegue '+ITEMS[base].pt+'.'] }
-    return ['Almost there — wait for the food!','Quase! Aguarde o preparo.']
+    if(h&&need.includes(h)) return [TX.tap(live.person.name),'Toque no cliente para entregar.'];
+    for(const n of need){ const sid=stationFor(n); if(sid){ const s=state.st[sid]; if(s?.item&&STATIONS[sid].makes===n&&s.status==='ready'&&!h) return [TX.takeIt(ITEMS[n].en),'Pegue o item pronto.'] } }
+    if(h){ const sid=Object.entries(STATIONS).find(([,d])=>d.accepts===h)?.[0]; if(sid&&need.some(n=>ITEMS[n].base===h)) return [TX.putIn(TX.stName[sid]),'Coloque na estação que brilha.']; return [TX.hold,'Quem pediu isso? Ou devolva.'] }
+    for(const n of need){ const b=ITEMS[n].base; if(b&&Object.values(state.st).some(s=>s?.item===b&&s.status==='working')) continue; const base=b||n,sto=Object.values(STORAGES).find(x=>x.items.includes(base));return [TX.open(TX.store[Object.keys(STORAGES).find(k=>STORAGES[k]===sto)][1],ITEMS[base].say),'Abra o '+sto.pt+' e pegue '+ITEMS[base].pt+'.'] }
+    return [TX.almost,'Quase! Aguarde o preparo.']
   }
   /* Nunca falta ingrediente para os pedidos ainda abertos: repõe o que faltar (queimado, descartado ou devolvido). */
   function ensureStock(){
@@ -316,16 +348,18 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 /* Interface em inglês (param ui=en): traduz textos fixos e dinâmicos; dicas em português (small) desconhecidas ficam ocultas. */
 (()=>{ if(new URLSearchParams(location.search).get('ui')!=='en') return;
   document.documentElement.lang='en';
-  const D={'Mercado Encantado — Lexorune':'Enchanted Market — Lexorune','Mercado Encantado':'Enchanted Market','Mãos livres':'Hands free','Abra o armário ou a geladeira':'Open the cupboard or the fridge','Devolver':'Put back','Pausa':'Paused','Continuar':'Resume','↻ Recomeçar':'↻ Restart','♫ Música ligada':'♫ Music on','♫ Música desligada':'♫ Music off','⏱ Tempo: ligado':'⏱ Timer: on','⏱ Tempo: desligado (sem pressa)':'⏱ Timer: off (no rush)','Voltar ao salão':'Back to game hall','Rodada concluída!':'Round complete!','Mercado concluído!':'Market complete!','Clientes atendidos':'Customers served','Pedidos perdidos':'Orders missed','Jogar novamente':'Play again','INICIAR':'START','Como jogar':'How to play','Fechar':'Close','Armário':'Cupboard',
+  const TXW=window.__TX||{name:'English',verb:{chop:'chop',fry:'fry',fridge:'chill'},es:false};
+  const D={'Queimou! Toque para descartar.':'Burnt! Tap to throw it away.','Mercado Encantado — Lexorune':'Enchanted Market — Lexorune','Mercado Encantado':'Enchanted Market','Mãos livres':'Hands free','Abra o armário ou a geladeira':'Open the cupboard or the fridge','Devolver':'Put back','Pausa':'Paused','Continuar':'Resume','↻ Recomeçar':'↻ Restart','♫ Música ligada':'♫ Music on','♫ Música desligada':'♫ Music off','⏱ Tempo: ligado':'⏱ Timer: on','⏱ Tempo: desligado (sem pressa)':'⏱ Timer: off (no rush)','Voltar ao salão':'Back to game hall','Rodada concluída!':'Round complete!','Mercado concluído!':'Market complete!','Clientes atendidos':'Customers served','Pedidos perdidos':'Orders missed','Jogar novamente':'Play again','INICIAR':'START','Como jogar':'How to play','Fechar':'Close','Armário':'Cupboard',
    'Foi embora. Faça os itens demorados primeiro!':'Do the slow items first!','Ações praticadas':'Actions practised','Dica: comece pelo que demora mais!':'Tip: start with what takes longest!','Mãos ocupadas. Deixe o item na mesa primeiro.':'Put the item on the table first.','Use a mesa para liberar as mãos.':'Use the table to free your hands.','Ainda cozinhando. Faça outra coisa enquanto espera!':'Still cooking. Prepare something else while you wait!','Abra o armário ou a geladeira para pegar um ingrediente.':'Open the cupboard or the fridge to take an ingredient.','Ocupado. Espere ou use outra estação.':'Wait or use another station.','Não pediu isso.':'That was not ordered.','Coloque na estação que brilha.':'Put it on the glowing station.','Quem pediu isso? Ou devolva.':'Who ordered this? Or put it back.','Cliente satisfeito!':'Happy customer!','Ações praticadas':'Actions practised','Dica: comece pelo que demora mais!':'Tip: start with what takes longest!','Leia cada pedido e prepare os itens enquanto outros cozinham.':'Read each order and prepare items while others cook.','Queimou!':'Burnt!','Toque para descartar.':'Tap to throw away.','Descartado. Pegue outro ingrediente.':'Thrown away. Take another ingredient.','Acabou!':'All gone!','Pegue o que o cliente pediu.':'Take what the customer ordered.'};
+  if(TXW.es) Object.assign(D,{'maçã':'apple','cenoura':'carrot','pão':'bread','ovo':'egg','leite':'milk','cenoura cortada':'chopped carrot','ovo frito':'fried egg','leite gelado':'cold milk','cortar':'chop','fritar':'fry','gelar':'chill','armário':'cupboard','geladeira':'fridge','mesa':'table','tábua':'board','fogão':'stove'});
   const INTRO={p:'<strong>Lexo:</strong> Three customers arrived! Read what each one asks for in English, prepare everything and serve.',ol:'<li>Ingredients are stored: tap the <b>cupboard</b> or the <b>fridge</b> to open it and take one. Your hand holds only one item — use the <b>table</b> to free your hands.</li><li>Tap a station to place an item: <b>Chop</b> cuts carrots, <b>Fry</b> fries eggs, <b>Chill</b> chills milk. They work on their own — prepare something else meanwhile!</li><li>When it glows, tap the station to take the item. The egg burns if you forget it!</li><li>Tap the customer who ordered that item. A customer with ✓ on everything leaves happy.</li>'};
-  const fix=s=>{ const t=s.trim(); if(!t) return s; if(D[t]) return s.replace(t,D[t]);
+  const fix=s=>{ const t=s.trim(); if(!t) return s; if(TXW.es&&/ · (armário|geladeira)$/.test(t)) return s.replace(' · armário',' · cupboard').replace(' · geladeira',' · fridge'); if(D[t]) return s.replace(t,D[t]);
     let m=t.match(/^Ações praticadas: (.*)\. Tente de novo: o que demora mais, comece primeiro!$/); if(m) return 'Actions practised: '+m[1]+'. Try again: start with what takes longest!';
     return s };
   const walk=n=>{ const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;const todo=[];while(x=w.nextNode())todo.push(x);
     for(const t of todo){ const v=fix(t.nodeValue); if(v!==t.nodeValue) t.nodeValue=v; const el=t.parentElement; if(el&&el.tagName==='SMALL'&&/[áàâãéêíóôõúç]|·|^[a-zà-ú ]+$/i.test(t.nodeValue)&&!/[A-Z][a-z]+ (the|it|a)\b/.test(t.nodeValue)&&!Object.values(D).includes(t.nodeValue.trim())) el.style.display='none' } };
   const attrs=()=>document.querySelectorAll('[aria-label]').forEach(e=>{const a=e.getAttribute('aria-label'); const v=D[a]||a.replace(/ · [^:]*/,'').replace(/: cortar$/,'').replace(/: fritar$/,''); if(v!==a) e.setAttribute('aria-label',v)});
-  const intro=()=>{ const art=document.querySelector('#intro article'); if(!art) return; const p=art.querySelector('p'); if(p) p.innerHTML=INTRO.p; const ol=art.querySelector('ol'); if(ol) ol.innerHTML=INTRO.ol; const hero=art.querySelector('.hero'); if(hero) hero.setAttribute('aria-label','Lexo presents the market') };
+  const intro=()=>{ const art=document.querySelector('#intro article'); if(!art) return; const p=art.querySelector('p'); if(p) p.innerHTML=INTRO.p.replace('in English','in '+TXW.name); const ol=art.querySelector('ol'); if(ol){ const w=window.__TXLABELS||{}; ol.innerHTML=INTRO.ol.replace('<b>Chop</b>','<b>'+(w.board||'Chop')+'</b>').replace('<b>Fry</b>','<b>'+(w.stove||'Fry')+'</b>').replace('<b>Chill</b>','<b>'+(w.ice||'Chill')+'</b>') } const hero=art.querySelector('.hero'); if(hero) hero.setAttribute('aria-label','Lexo presents the market') };
   document.title=D['Mercado Encantado — Lexorune']; intro(); walk(document.body); attrs();
   new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData'){ const v=fix(m.target.nodeValue); if(v!==m.target.nodeValue) m.target.nodeValue=v } else m.addedNodes.forEach(n=>{ if(n.nodeType===1) walk(n); else if(n.nodeType===3){ const v=fix(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v } }) } }).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();

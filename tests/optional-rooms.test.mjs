@@ -159,7 +159,7 @@ test("book completion keeps rating optional and separates review and restart act
 
 import {mercadoPreviewGames} from "../src/lib/collections/mercado-encantado.ts";
 test("market prototype is real, sandboxed and editorial only; all engines use immersive viewport",()=>{
- assert.equal(mercadoPreviewGames.length,2);for(const g of mercadoPreviewGames){assert.ok(validCollectionItem(g));assert.ok(g.requiredPhases.includes("forest.likes"));assert.ok(!collectionCatalogue.some(x=>x.id===g.id));}
+ assert.equal(mercadoPreviewGames.length,4);for(const g of mercadoPreviewGames){assert.ok(validCollectionItem(g));assert.ok(g.requiredPhases.includes("forest.likes"));assert.ok(!collectionCatalogue.some(x=>x.id===g.id));}
  const html=read("public/collections/games/mercado-encantado/index.html");assert.match(html,/textContent=goWord;signal\('start'\)/);assert.match(html,/portrait-capybara/);assert.match(html,/portrait-horse/);assert.match(html,/portrait-sheep/);assert.match(html,/portrait-goose/);
  for(const a of ["animals-sheet.png","mercado-encantado-tema.mp3","floor.svg","stove.svg","board.svg","fridge.svg","table.svg"])assert.ok(existsSync(new URL("../public/collections/games/mercado-encantado/art/"+a,import.meta.url)));
  assert.match(read("src/StudioSpaces.tsx"),/previewItems=\{room==="games"\?previewCatalogue:undefined\}/);assert.match(read("src/MercadoEncantado.tsx"),/sandbox="allow-scripts"/);assert.match(read("src/room-experience.css"),/room-interior:has\(\.room-playing\)>\.room-background/);assert.match(read("src/SoundHunt.tsx"),/if\(count===1\)callbacks.current.onStart\(\);setCount/);assert.match(read("src/lib/sfx.ts"),/decodedGameSounds.get\(path\)/);
