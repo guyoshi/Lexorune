@@ -24,3 +24,23 @@ test("received-message sound is the verified creator asset and only plays on act
  assert.match(read("src/StudioLexoChat.tsx"),/if\(learner\)playSfx\("messageReceived"\)/);
  assert.match(read("src/lib/sfx.ts"),/messageReceived:file\("lexo-message-received"\)/);
 });
+
+test("repeat activities require completed recording or explicit skip, never a pronunciation grade",async()=>{
+ const {recordingAttemptReady}=await import("../src/lib/pronunciation-practice.ts");
+ assert.equal(recordingAttemptReady("idle",false,0,"unknown"),false);
+ assert.equal(recordingAttemptReady("recording",true,2000,"usable"),false);
+ assert.equal(recordingAttemptReady("ready",true,100,"unknown"),false);
+ assert.equal(recordingAttemptReady("ready",false,1000,"usable"),false);
+ assert.equal(recordingAttemptReady("ready",true,1000,"quiet"),false);
+ assert.equal(recordingAttemptReady("ready",true,1000,"usable"),true);
+ assert.equal(recordingAttemptReady("ready",true,1000,"unknown"),true);
+ assert.equal(recordingAttemptReady("ready",true,1000,"clipped"),true);
+ for(const name of ["IslandStudy","GreetingRevisionFlow"]){const code=read("src/"+name+".tsx");
+ assert.match(code,/recordedStep===recordingStep/);
+ assert.match(code,/kind==="repeat"&&value==="continue"&&!recordingReady/);
+ assert.match(code,/disabled=\{busy\|\|a.kind==="repeat"&&!recordingReady\}/);
+ assert.match(code,/onRecordingReady=\{ready=>setRecordedStep/);
+ assert.match(code,/speech-skip-link/);assert.match(code,/submit\("skip"\)/);
+ }
+ assert.match(read("src/PronunciationPractice.tsx"),/recordingAttemptReady\(state,!!url,recordedMs,quality\)/);
+});
