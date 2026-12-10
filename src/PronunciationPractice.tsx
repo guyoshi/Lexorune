@@ -11,9 +11,12 @@ import {createCourseAudioPlayer} from "./lib/course-audio";
 import {useAutoPlayback} from "./lib/use-auto-playback";
 import {beginSpeechDucking,playSfx} from "./lib/sfx";
 import {recordingQuality,acousticFrame,pronunciationTip} from "./lib/pronunciation-practice";
-export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=false,independent=false,lab}:{phrase:string;variant:TargetLocale;itemId:string;onBefore?:()=>void;disabled?:boolean;independent?:boolean;lab?:{strictness:number;threshold:number;references?:readonly string[];onTest?:VoiceHistorySink}}){
+export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=false,independent=false,lab,onRecordingReady}:{phrase:string;variant:TargetLocale;itemId:string;onBefore?:()=>void;disabled?:boolean;independent?:boolean;onRecordingReady?:(ready:boolean)=>void;lab?:{strictness:number;threshold:number;references?:readonly string[];onTest?:VoiceHistorySink}}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [state,setState]=useState<"idle"|"permission"|"recording"|"ready"|"unavailable">("idle"),[url,setUrl]=useState(""),[quality,setQuality]=useState<ReturnType<typeof recordingQuality>>("unknown"),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
+ const [recordedMs,setRecordedMs]=useState(0);
+ const recordingReadyCallback=useRef(onRecordingReady);recordingReadyCallback.current=onRecordingReady;
+ useEffect(()=>{recordingReadyCallback.current?.(state==="ready"&&!!url&&recordedMs>=300&&quality!=="quiet");},[state,url,recordedMs,quality]);
  const [ownPlaying,setOwnPlaying]=useState(false),[playError,setPlayError]=useState(false),[revealed,setRevealed]=useState(false);
  const [modelPractice,setModelPractice]=useState(false),[assessment,setAssessment]=useState<"idle"|"loading"|"scoring"|"ready"|"unavailable"|"reference"|"quiet">("idle"),[assessmentProgress,setAssessmentProgress]=useState<number|undefined>(),[report,setReport]=useState<LocalPronunciationResult|null>(null);
  
@@ -66,11 +69,12 @@ export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=f
  function stop(){const r=rec.current;if(r&&r.state==="recording")try{r.stop();}catch{discard();setState("unavailable");}}
  async function record(){if(disabled||permissionPending.current||rec.current?.state==="recording"||state==="permission"||state==="recording")return;setSoftFeedback(x=>!x);cancelAuto();onBefore?.();discard();setUrl("");setAudio("idle");setQuality("unknown");setPlayError(false);const token=epoch.current;recordingId.current=lab?.onTest?crypto.randomUUID():"";permissionPending.current=true;setState("permission");
  try{if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined")throw Error("unsupported");const media=await navigator.mediaDevices.getUserMedia({audio:true});if(token!==epoch.current||document.hidden||!permissionPending.current){media.getTracks().forEach(x=>x.stop());return;}permissionPending.current=false;stream.current=media;release.current=beginSpeechDucking();
+ const startedRecordingAt=performance.now();
  const r=new MediaRecorder(media),parts:Blob[]=[],frames:{rms:number;clipped:number}[]=[];rec.current=r;
  try{const c=new AudioContext(),source=c.createMediaStreamSource(media),analyser=c.createAnalyser();ctx.current=c;analyser.fftSize=1024;source.connect(analyser);const buffer=new Float32Array(analyser.fftSize);void c.resume().catch(()=>{});tick.current=setInterval(()=>{analyser.getFloatTimeDomainData(buffer);frames.push(acousticFrame(buffer));},120);}catch{/* Recording remains available without acoustic diagnostics. */}
  r.ondataavailable=e=>{if(token===epoch.current&&e.data.size)parts.push(e.data);};
  r.onerror=()=>{if(token!==epoch.current)return;logTest(recordingId.current,phrase,lab?.strictness??.3,"recording","recording",null,0);discard();setState("unavailable");};
- r.onstop=()=>{if(token!==epoch.current)return;rec.current=null;clearCapture();const blob=new Blob(parts,{type:r.mimeType||parts[0]?.type});if(!blob.size){engine.current?.dispose();logTest(recordingId.current,phrase,lab?.strictness??.3,"recording","recording",null,0);setState("unavailable");return;}captured.current=blob;objectUrl.current=URL.createObjectURL(blob);setUrl(objectUrl.current);const q=recordingQuality(frames);setQuality(q);setState("ready");if(independent)setRevealed(true);if(canAssess&&q!=="quiet"&&q!=="clipped")void assess(blob,q,"recording");else engine.current?.dispose();if(lab?.onTest&&(!canAssess||q==="quiet"||q==="clipped"))logTest(recordingId.current,phrase,lab.strictness,"recording",q==="quiet"||q==="clipped"?q:"unavailable",null,0);};
+ r.onstop=()=>{if(token!==epoch.current)return;rec.current=null;clearCapture();const blob=new Blob(parts,{type:r.mimeType||parts[0]?.type});if(!blob.size){engine.current?.dispose();logTest(recordingId.current,phrase,lab?.strictness??.3,"recording","recording",null,0);setState("unavailable");return;}captured.current=blob;objectUrl.current=URL.createObjectURL(blob);setUrl(objectUrl.current);const q=recordingQuality(frames);setRecordedMs(performance.now()-startedRecordingAt);setQuality(q);setState("ready");if(independent)setRevealed(true);if(canAssess&&q!=="quiet"&&q!=="clipped")void assess(blob,q,"recording");else engine.current?.dispose();if(lab?.onTest&&(!canAssess||q==="quiet"||q==="clipped"))logTest(recordingId.current,phrase,lab.strictness,"recording",q==="quiet"||q==="clipped"?q:"unavailable",null,0);};
  r.start(250);limit.current=setTimeout(stop,12000);setState("recording");if(canAssess)void engine.current?.warm(variant);
  }catch{if(token===epoch.current){logTest(recordingId.current,phrase,lab?.strictness??.3,"recording","recording",null,0);discard();setState("unavailable");}}}
  function listenModel(){if(!modelVisible)return;cancelAuto();if(audio==="playing"){player.current.stop();setAudio("idle");return;}onBefore?.();stopPlayback();setPlayError(false);player.current.play(phrase,variant,setAudio);}
@@ -119,6 +123,6 @@ export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=f
  {url&&(quality==="quiet"||quality==="clipped")&&<p className="hint" role="status"><RuneIcon name="alert"/> {quality==="quiet"?l("Áudio baixo. Aproxime o microfone.","Quiet recording. Move closer to the microphone."):l("Áudio distorcido. Afaste o microfone.","Distorted recording. Move away from the microphone.")}</p>}
  {audio==="fallback"&&<p role="status" className="hint">{l("Modelo indisponível. Tente novamente.","Model unavailable. Try again.")}</p>}
  {playError&&<p role="status" className="hint">{l("Não foi possível reproduzir a gravação.","Could not play the recording.")}</p>}
- {state==="unavailable"&&<p role="status" className="hint">{l("Microfone indisponível. Você pode continuar.","Microphone unavailable. You can continue.")}</p>}
+ {state==="unavailable"&&<p role="status" className="hint">{l("Microfone indisponível. Use a opção de continuar sem gravar.","Microphone unavailable. Use the option to continue without recording.")}</p>}
  </section>;
 }
