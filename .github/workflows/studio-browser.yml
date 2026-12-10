@@ -335,7 +335,7 @@ jobs:
                     }
                     await stage.locator('.book-turn-under').waitFor({state:'detached'});
                   };
-                  await gesture(.08);await pageNumber(1);
+                  await gesture(Math.min(.08,35/(await stage.boundingBox()).width));await pageNumber(1);
                   await gesture(.40);await pageNumber(2);
                   if(name==='desktop'){await room.locator('.reader-pages').focus();await p.keyboard.press('ArrowLeft');}
                   else await room.getByRole('button',{name:'Página anterior'}).click();
