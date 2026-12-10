@@ -26,7 +26,7 @@ test("no YouGlish request or learner video without reviewed media",()=>{
  assert.equal(nativeClipFor({...key,variant:"es-MX"},[clip]),undefined);
  assert.equal(nativeClipFor(key,[{...clip,src:"https://example.invalid/video.mp4"}]),undefined);
  assert.equal(nativeClipFor(key,[{...clip,approved:false}]),undefined);
- const ui=read("src/LessonNativeExample.tsx");assert.match(ui,/if\(!clip\|\|failed\)return null/);assert.match(ui,/preload="none"/);assert.match(ui,/kind="captions"/);assert.doesNotMatch(ui,/iframe|autoPlay|widget\.js|fetch\(/);
+ const ui=read("src/LessonNativeExample.tsx");assert.match(ui,/if\(!clip\|\|failed\)return null/);assert.match(ui,/preload="auto"/);assert.match(ui,/!open\?<button/);assert.match(ui,/setTimeout\(fail,10000\)/);assert.match(ui,/onError=\{fail\}/);assert.match(ui,/kind="captions"/);assert.doesNotMatch(ui,/iframe|autoPlay|widget\.js|fetch\(/);
  for(const p of ["IslandStudy","GreetingRevisionFlow"])assert.match(read("src/"+p+".tsx"),/nativeExample=\{a.kind==="discover"&&study/);
 });
 
