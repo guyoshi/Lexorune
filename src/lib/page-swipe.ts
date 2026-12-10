@@ -1,4 +1,4 @@
-export const tabs=["home","map","review","settings"] as const;
+export const tabs=["home","map","sanctuary","review"] as const;
 export type SwipeTab=typeof tabs[number];
 export function swipeDestination(current:string,dx:number,dy:number,elapsed:number,width:number):SwipeTab|null{
  const i=tabs.indexOf(current as SwipeTab);

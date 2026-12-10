@@ -796,3 +796,6 @@ html,body{overscroll-behavior-y:none}
 
 /* Studio-only fictional dialogue preview, responsive and not part of learner navigation. */
 .npc-album-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px}.npc-album-preview span{padding:10px 6px;text-align:center;border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere}.studio-card:has(.npc-album-preview) code{overflow-wrap:anywhere}.studio-card:has(.npc-album-preview) details{max-width:100%;overflow-wrap:anywhere}.studio-card:has(.npc-album-preview) dl>div{margin:8px 0}.studio-card:has(.npc-album-preview) dd{margin-inline-start:0}
+
+/* Four approved adventure tabs, settings in shared top header. */
+.account-menu{display:flex;align-items:center;gap:8px}.account-menu .header-settings[aria-current=page]{color:var(--accent);background:var(--soft)}.nav-glyph{display:inline-flex;position:relative;align-items:center;justify-content:center}.nav-lock{position:absolute;right:-6px;bottom:-4px;background:var(--surface);border-radius:50%;padding:1px;line-height:1}.rune-nav .nav-lock .rune-icon{width:12px;height:12px}.sanctuary-entry{max-width:560px;margin:0 auto}.sanctuary-entry .rune-companion{margin:0 auto}
