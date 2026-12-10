@@ -20,6 +20,7 @@ on:
       - 'src/lib/worlds/island/greet-next.ts'
       - 'src/StudioSpaces.tsx'
       - 'src/Room*.tsx'
+      - 'src/MercadoEncantado.tsx'
       - 'src/room-experience.css'
       - 'src/lib/collections/**'
       - 'src/StudioEntry.tsx'
