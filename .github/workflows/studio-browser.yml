@@ -290,8 +290,28 @@ jobs:
               for(const title of ['Biblioteca','Cinema','Salão de jogos']){
                 await p.locator('.studio-card').filter({has:p.getByRole('heading',{name:title,exact:true})}).getByRole('button',{name:'Entrar (prévia)'}).click();
                 const room=p.getByRole('dialog',{name:title});
-                await room.locator('.room-empty').waitFor();
                 await p.locator('dialog.room').waitFor();
+                if(title==='Biblioteca'){
+                  await room.getByRole('button',{name:/The Lost Traveller/}).click();
+                  await room.getByRole('button',{name:'Abrir livro'}).click();
+                  const art=room.locator('.room-book-art img');
+                  await art.waitFor();assert.ok(await art.evaluate(img=>img.complete&&img.naturalWidth>0));
+                  const columns=()=>room.locator('.room-book-spread').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+                  assert.equal(await columns(),name==='mobile'?1:2);
+                  if(name==='mobile'){await p.setViewportSize({width:850,height:393});assert.equal(await columns(),2);await p.setViewportSize({width:412,height:915});}
+                  await room.getByRole('button',{name:'Good morning',exact:true}).click();
+                  await room.locator('.room-glossary').getByText('Bom dia').waitFor();
+                  await room.locator('.room-glossary').getByRole('button',{name:'Fechar'}).click();
+                  for(let i=1;i<8;i++)await room.getByRole('button',{name:'Próxima página'}).click();
+                  assert.match(await room.locator('.room-book-art img').getAttribute('src'),/page-8.webp/);
+                  await room.getByRole('button',{name:'Concluir leitura'}).click();
+                  await room.getByRole('button',{name:'Difícil'}).click();
+                  assert.equal(await room.getByRole('button',{name:'Difícil'}).getAttribute('aria-pressed'),'true');
+                  await room.getByRole('button',{name:'Relembre a aventura (opcional)'}).click();
+                  await room.locator('.room-quiz-choices button').first().click();
+                  await room.getByRole('button',{name:'Voltar à biblioteca'}).click();
+                  assert.equal(await p.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('lexorune:collections:v1:'))),false);
+                }else await room.locator('.room-empty').waitFor();
                 await p.screenshot({path:'studio-'+name+'-'+title.replaceAll(' ','-')+'.png'});
                 await room.getByRole('button',{name:'Voltar ao mapa'}).click();
                 await room.waitFor({state:'detached'});
