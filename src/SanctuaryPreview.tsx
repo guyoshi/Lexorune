@@ -8,14 +8,16 @@ import type {SanctuaryNpcAdapter} from "./lib/sanctuary/npc-adapter";
 import type {NpcState,NpcLocale,NpcContext,ResidentId} from "./lib/npc/model";
 import {assetPath,cameraZoom,clampCamera,layoutUrl,parseLayout,spriteStyle,patrolPosition,residentRoute,routePhase,visibleLayout} from "./lib/sanctuary/layout";
 import type {Atlas,Point,VillageLayout,VillageResident} from "./lib/sanctuary/layout";
-import {ambientTint,localAmbient,meetingAnchor} from "./lib/sanctuary/ambient";
+import {ambientTint,localAmbient,meetingAnchor,weatherAt,liteEffects} from "./lib/sanctuary/ambient";
 import type {TimeMode} from "./lib/sanctuary/ambient";
 import "./sanctuary-preview.css";
 type Props={npc:SanctuaryNpcAdapter;worldTitle:string;target:NpcLocale;state:NpcState;onState:(s:NpcState)=>void;introSeen:boolean;onIntroSeen:()=>void;onExit:()=>void;advanced:boolean;secondResident:boolean;timeMode:TimeMode;simulatedInterest:string;previewAll?:boolean};
 export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,onIntroSeen,onExit,advanced,secondResident,timeMode,simulatedInterest,previewAll=false}:Props){
  const {cat,albumView,availableDialogues,commitDialogue,dialogueView,residentProfile,residentCompanionship,optionalScenes}=npc;
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
+ const lite=useMemo(liteEffects,[]);
  const [clock,setClock]=useState(()=>new Date());useEffect(()=>{const t=setInterval(()=>setClock(new Date()),20000);return()=>clearInterval(t);},[]);
+ const rain=!lite&&weatherAt(clock)==="rain",drops=useMemo(()=>Array.from({length:typeof innerWidth==="number"&&innerWidth<700?22:42},(_,k)=>({k,x:(k*37+11)%100,d:-((k*13)%10)/10*1.1,s:.75+((k*7)%5)/10})),[]);
  const [layout,setLayout]=useState<VillageLayout|null>(null),[failed,setFailed]=useState(false),[retry,setRetry]=useState(0),[viewport,setViewport]=useState({width:1,height:1}),[center,setCenter]=useState<Point>({x:720,y:620}),[intro,setIntro]=useState(!introSeen),[arrived,setArrived]=useState(introSeen),[welcome,setWelcome]=useState(false),[menu,setMenu]=useState<"none"|"actions"|"profile"|"talk"|"album">("none"),[selected,setSelected]=useState(""),[exit,setExit]=useState(false),[picked,setPicked]=useState<ResidentId|null>(null),[activeResident,setActiveResident]=useState<ResidentId>("rabbit"),[ambient,setAmbient]=useState(()=>localAmbient(timeMode));
  const panel=useRef<HTMLDivElement>(null),exitPanel=useRef<HTMLDivElement>(null),returnFocus=useRef<HTMLElement|null>(null),root=useRef<HTMLDialogElement>(null),actorPoint=useRef<Point>({x:720,y:620}),stage=useRef<HTMLDivElement>(null),back=useRef<HTMLButtonElement>(null),drag=useRef<{id:number;x:number;y:number;center:Point}|null>(null),introTimer=useRef<ReturnType<typeof setTimeout>|null>(null),introFinished=useRef(introSeen);
  const evidence=["island.greet","island.name",...(secondResident?["island.help","island.identify","village.people","village.ability","village.home","village.alphabet"]:[]),...(advanced?["island.location","city.shopping","city.menu","forest.likes","forest.routine","island.identify","village.description","mountains.story","village.people"]:[])];
@@ -61,6 +63,7 @@ export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,
     {arrived&&world&&(previewAll?layout.residents:layout.residents.filter(r=>ctx.residents.includes(r.id as ResidentId))).map(r=>{const id=r.id as ResidentId,p=residentProfile(cat,id,state,ctx);return p&&<Actor key={r.id} world={world} resident={r} atlas={id==="rabbit"?layout.atlas.rabbit:layout.atlas.resident} src={assetPath(id==="rabbit"?layout.assets.rabbit:r.sprite)!} paused={welcome||menu!=="none"||exit||picked===id} picked={picked===id} zoom={zoom} label={p.name+(newFor(id)?l(", nova conversa",", new conversation"):"")} relevant={newFor(id)} onSelect={()=>chooseResident(id)} onTalk={()=>talkTo(id)} onInfo={()=>showInfo(id)} talkLabel={l("Conversar","Talk")} infoLabel={l("Informações","Information")} positionRef={id==="rabbit"?actorPoint:undefined}/>;})}
     {arrived&&scenes.length>0&&<button className="sanctuary-meeting" aria-label={l("Encontro entre moradores","Resident encounter")} onClick={()=>openScene(scenes[0].id)} style={{left:meetingAnchor(layout).x,top:meetingAnchor(layout).y-70,zIndex:3000}}><RuneIcon name="chat"/></button>}
    </div>}
+   {rain&&<div className="sanctuary-rain" aria-hidden="true">{drops.map(d=><i key={d.k} style={{left:d.x+"%",animationDelay:d.d+"s",animationDuration:d.s+"s"}}/>)}</div>}
    <div className="sanctuary-ambient" aria-hidden="true" style={{backgroundColor:ambientTint[ambient]}}/>
   </div>
   <button ref={back} inert={exit||menu!=="none"||welcome} className="sanctuary-back" aria-label={l("Voltar","Back")} onClick={()=>setExit(true)}><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/></svg></button>

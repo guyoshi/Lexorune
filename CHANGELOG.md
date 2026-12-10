@@ -1,4 +1,8 @@
 # Changelog
+## 10/12/2026 — Lexovila: chuva ocasional
+- Chuva leve e rara (≈22% dos blocos de 20 min, determinística), com 22 gotas no celular e 42 no computador (só `transform`, sem canvas).
+- Modo leve automático: sem chuva com "reduzir movimento", economia de dados, aparelho com ≤3 GB de RAM ou ≤3 núcleos, ou `localStorage lexorune:effects = "off"` (gancho para uma opção futura de desempenho). Aba oculta pausa as animações.
+
 ## 10/12/2026 — Lexovila: balão de diálogo de tamanho fixo
 - Balão com altura fixa (não cresce mais); "?" no canto superior direito e "▼" no inferior, sem empurrar o texto. A tradução ocupa o lugar do texto ao tocar "?".
 - Texto longo é dividido em páginas (~96 caracteres): toque para continuar. No computador a caixa tem largura máxima de 560 px e fica centralizada.
