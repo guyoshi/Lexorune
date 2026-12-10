@@ -1,4 +1,7 @@
 # Changelog
+## 10/12/2026 — Lexovila: filtro da noite não cobre mais a interface
+- O mapa e seus filtros (cor, lua, vinheta, brilho das janelas, chuva) ficam isolados numa camada própria; botões, hora, contador, balões e painéis ficam sempre acima, sem tingimento.
+
 ## 10/12/2026 — Lexovila: interface maior no computador
 - Telas ≥ 900 px: relógio, contador, botão voltar e álbum maiores; removido o contorno tracejado do voltar.
 
