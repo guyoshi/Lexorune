@@ -12,6 +12,9 @@ on:
       - 'src/lib/review.ts'
       - 'tests/guardian.test.mjs'
       - 'supabase/staging/guardian*.sql'
+      - 'supabase/staging/npc_event*.sql'
+      - 'scripts/npc-preview-rules-sql.mjs'
+      - 'src/lib/npc/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -55,5 +58,6 @@ jobs:
           set -euo pipefail
           node --experimental-strip-types scripts/greeting-sql-fixture.mjs > "$RUNNER_TEMP/guardian-base.sql"
           psql -X -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/guardian-base.sql"
-          psql -X -v ON_ERROR_STOP=1 -f supabase/staging/guardian_rescue_regression.sql
-          test "$(psql -X -At -v ON_ERROR_STOP=1 -c "select to_regclass('public.guardian_rescue_preview_contracts') is null")" = t
+          node --experimental-strip-types scripts/npc-preview-rules-sql.mjs > "$RUNNER_TEMP/npc-rules.sql"
+          psql -X -v ON_ERROR_STOP=1 -v npc_rules_file="$RUNNER_TEMP/npc-rules.sql" -f supabase/staging/guardian_rescue_regression.sql
+          test "$(psql -X -At -v ON_ERROR_STOP=1 -c "select to_regclass('public.guardian_rescue_preview_contracts') is null and to_regclass('lexorune_private.npc_preview_events') is null and to_regclass('lexorune_private.npc_preview_rules') is null")" = t

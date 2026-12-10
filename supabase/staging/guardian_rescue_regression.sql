@@ -54,4 +54,5 @@ do $$ begin
  begin perform * from public.lexorune_guardian_rescues_preview('d1000000-0000-4000-8000-000000000001'); raise exception 'anon rescue allowed'; exception when insufficient_privilege then null;end;
 end $$;
 reset role;
+\ir npc_event_regression.sql
 rollback;
