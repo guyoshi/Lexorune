@@ -278,7 +278,7 @@
     },
     {
       "source": "freesound_community-arcade-ambience-2-17112.mp3",
-      "file": "public/audio/music/game-hall.mp3",
+      "file": "public/audio/ambience/game-hall.mp3",
       "startMs": 0,
       "endMs": 183456,
       "sha": "08ff2adf9a2a6fa86e6d6d9f765e925b27e07e3b",

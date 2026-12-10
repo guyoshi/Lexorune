@@ -213,3 +213,22 @@
 .room-playing .sound-hunt>*{width:min(100%,640px);justify-self:center}
 .room-playing .sound-hunt .hunt-count{min-height:45dvh;color:#382653}
 .room-playing .market-game-frame{width:100%;height:calc(100dvh - 56px);flex:1;border:0;margin-top:56px;background:#f8edcf;display:block}
+
+/* The room is the shop window; each collection has a different material and silhouette. */
+.room-interior:has(.room-showcase) .room-hero{aspect-ratio:16/4;max-height:23dvh;min-height:64px}
+.room-content.room-showcase{width:min(100%,1000px);padding:clamp(12px,3vw,24px)}
+.room-shelf{min-width:0;display:grid;gap:8px;--shelf-gap:12px}
+.room-shelf-rail{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/3);gap:var(--shelf-gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:8px 0 14px;align-items:stretch}
+.room-shelf-rail>.room-item{scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:12px!important;min-width:0;min-height:210px;border-radius:14px;text-decoration:none;position:relative;overflow:hidden}
+.room-shelf .room-item img,.room-shelf .room-item-symbol{width:100%;height:auto;flex:none;aspect-ratio:4/3;object-fit:contain;display:grid;place-items:center}
+.room-shelf .room-item-copy{flex:1;align-content:start;overflow-wrap:anywhere}.room-shelf .room-item-copy strong{line-height:1.3}
+.room-shelf .room-item>svg{align-self:flex-end;width:20px;height:20px}
+.shelf-library .room-shelf-rail{background:linear-gradient(180deg,#bd8d5920 0 90%,#805136 90% 94%,#4b3022 94%);padding:10px 8px 20px;grid-auto-columns:calc((100% - 24px)/3);border-radius:8px}
+.shelf-library .room-item{background:#f8ecd5;color:#38291d;border:1px solid #b68b5c;border-left:7px solid #94633a;box-shadow:3px 4px 0 #6c472d55}.shelf-library .room-item-copy small{color:#65513e}.shelf-library .room-item img{aspect-ratio:3/4;object-fit:contain;background:#e8d4af;box-shadow:inset 4px 0 6px #4e322c44}
+.shelf-cinema .room-shelf-rail{background:#211b2c;padding:16px 8px;border-block:5px dotted #e8cfa1;border-radius:5px;grid-auto-columns:calc((100% - 24px)/3)}
+.shelf-cinema .room-item{background:#352638;color:#fff4e3;border:1px solid #a87b66}.shelf-cinema .room-item-copy small{color:#ead3bf}.shelf-cinema .room-item img{aspect-ratio:3/4;background:#211824;object-fit:contain}.shelf-cinema .room-item-symbol{aspect-ratio:3/4;background:#211824;color:#f5c990}
+.shelf-games .room-shelf-rail{background:linear-gradient(135deg,#33234d,#193d50);border:1px solid #8e74ac;padding:10px 8px 16px;border-radius:12px;grid-auto-columns:calc((100% - 24px)/3)}
+.shelf-games .room-item{background:linear-gradient(#524178,#302749);color:#fff4df;border:2px solid #b4a1db;box-shadow:0 4px 0 #1b142c}.shelf-games .room-item-copy small{color:#e2d4f1}.shelf-games .room-item-symbol{background:radial-gradient(ellipse,#487fa0,#202740);color:#ffdc91;border:2px solid #76b8ce;aspect-ratio:4/3}.shelf-games .room-item-symbol svg{width:44px;height:44px}
+.room-shelf-nav{display:flex;align-items:center;justify-content:center;gap:12px}.room-shelf-nav button{width:44px;min-height:44px;margin:0;padding:8px;display:grid;place-items:center}.room-shelf-nav svg{width:20px;height:20px}.shelf-next svg{transform:rotate(180deg)}.room-shelf-nav small{min-width:72px;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.room-shelf .room-shelf-rail{grid-auto-columns:calc((100% - 12px)/2)}.room-shelf-rail>.room-item{padding:9px!important;min-height:180px}.room-interior:has(.room-showcase) .room-hero{max-height:18dvh}.room-shelf .room-item-copy small{font-size:.77rem}}
+@media(max-width:340px){.room-shelf .room-shelf-rail{grid-auto-columns:85%}}

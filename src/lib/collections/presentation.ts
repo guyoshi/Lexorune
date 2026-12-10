@@ -6,7 +6,7 @@ type Presentation={background:string|null;music:{url:string;volume:number}|null;
 export const roomPresentation:Record<RoomKind,Presentation>={
  library:{background:"/worlds/02-village/locations/library.webp",music:{url:"/audio/music/library.mp3",volume:.12},ambience:{url:"/audio/ambience/library.mp3",volume:.035},effects:{close:"/audio/sfx/library-page-close.mp3",open:"/audio/sfx/library-page-open.mp3",page:"/audio/sfx/library-page-turn.mp3",select:"/audio/sfx/library-book-select.mp3"}},
  cinema:{background:"/worlds/04-city/locations/cinema.webp",music:null,effects:{close:"/audio/sfx/cinema-curtain-close.mp3",open:"/audio/sfx/cinema-curtain-open.mp3",select:"/audio/sfx/cinema-clapper.mp3"}},
- games:{background:"/worlds/03-forest/locations/game-hall.webp",music:{url:"/audio/music/game-hall.mp3",volume:.045},effects:{close:"/audio/sfx/games-entry-close.mp3",select:"/audio/sfx/games-select.mp3",start:"/audio/sfx/games-start.mp3",end:"/audio/sfx/games-end.mp3",results:"/audio/sfx/games-results.mp3"}}
+ games:{background:"/worlds/03-forest/locations/game-hall.webp",music:null,ambience:{url:"/audio/ambience/game-hall.mp3",volume:.045},effects:{close:"/audio/sfx/games-entry-close.mp3",select:"/audio/sfx/games-select.mp3",start:"/audio/sfx/games-start.mp3",end:"/audio/sfx/games-end.mp3",results:"/audio/sfx/games-results.mp3"}}
 };
 
 // Each actual round has one start, one end (timer or natural), and one results reveal.

@@ -14,7 +14,7 @@ export const SFX={
 } as const;
 export type SfxName=keyof typeof SFX;
 export type AudioScene="silent"|"onboarding"|"world"|"archipelago"|"library"|"cinema"|"games";
-export const sceneTracks={silent:null,onboarding:{url:"/audio/music/onboarding.mp3",volume:.12},world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},library:roomPresentation.library.music,cinema:null,games:roomPresentation.games.music} as const;
+export const sceneTracks={silent:null,onboarding:{url:"/audio/music/onboarding.mp3",volume:.12},world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},library:roomPresentation.library.music,cinema:null,games:roomPresentation.games.ambience} as const;
 export const CROSSFADE_SECONDS=1.2;
 const preferenceKey="lexorune:sound-enabled";
 function savedPreference(){try{return typeof localStorage==="undefined"||localStorage.getItem(preferenceKey)!=="0";}catch{return true;}}
