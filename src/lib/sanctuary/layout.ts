@@ -8,7 +8,7 @@ export type VillageLayout={version:1;coordinateSystem:"source-pixels";size:{widt
 const positive=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n)&&n>0;
 const finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n);
 const point=(p:any)=>p&&finite(p.x)&&finite(p.y);
-export function assetPath(path:string):string|null{
+export function assetPath(path:unknown):string|null{
  if(typeof path!=="string"||!/^\.{1,2}\/[a-z0-9/_-]+\.webp$/i.test(path))return null;
  const resolved=new URL(path,"https://local.invalid"+layoutUrl);
  return resolved.origin==="https://local.invalid"&&resolved.pathname.startsWith("/lexovila/")?resolved.pathname:null;
