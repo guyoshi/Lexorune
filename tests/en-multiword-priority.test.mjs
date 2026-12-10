@@ -8,7 +8,7 @@ test("English multiword inventory maps 150 reference forms and 100 priorities to
  const forms=new Map(),ids=new Set();
  for(const x of data.items){
   assert.ok(!ids.has(x.id),x.id);ids.add(x.id);
-  const w=worlds.get(x.world);assert.ok(w,x.world);assert.equal(x.level,w.chapter);assert.ok(w.phases.some(p=>p.id===x.phase),x.phase);
+  const w=worlds.get(x.world);assert.ok(w,x.world);assert.equal(x.level,w.level);assert.ok(w.phases.some(p=>p.id===x.phase),x.phase);
   assert.ok(x.meaningPt&&x.frequencyEvidence&&x.coverage==="planned-unverified");
   if(forms.has(x.form)){assert.equal(forms.get(x.form).phaveFormRank,x.phaveFormRank);assert.equal(forms.get(x.form).priority,x.priority);}
   else forms.set(x.form,x);
