@@ -728,7 +728,18 @@ html,body{overscroll-behavior-y:none}
 .lesson-native-example .native-example-heading button{width:auto;margin:0}
 .lesson-native-example details{font-size:.78rem;color:var(--lesson-muted)}
 /* While the optional native clip is expanded, avoid overlapping the model player. */
-.lesson-expression:has(.native-example-heading) .lesson-expression-audio{display:none}
+
 
 /* Studio-only review media pauses and hides the model playback while expanded. */
-.lesson-prompt-body:has(>.lesson-native-example .native-example-heading) .lesson-expression-audio{display:none}
+
+
+/* One inline clip immediately after the discovery expression. No extra panel or CTA. */
+.lesson-fit .inline-native-example{position:relative;display:grid;gap:0;justify-items:stretch;width:100%;max-width:420px;align-self:center;margin:0 auto}
+.inline-native-example .native-video-frame{position:relative;overflow:hidden;border-radius:12px;background:#17212b;aspect-ratio:16/9;max-height:min(28dvh,220px)}
+.inline-native-example .native-video-frame video{width:100%;height:100%;max-height:none;object-fit:contain;border-radius:0}
+.lesson-fit .native-video-play,.inline-native-example .native-video-play{position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;min-width:48px;min-height:48px;margin:0;padding:0;border:1px solid #ffffffb3;border-radius:50%;background:#17212bc9;color:white;box-shadow:none}
+.native-video-play svg{width:24px;height:24px}
+.inline-native-example .native-video-credit{justify-self:end;width:auto;max-width:100%;margin:0;text-align:right;font-size:.72rem}
+.inline-native-example .native-video-credit summary{display:flex;align-items:center;justify-content:center;min-height:28px;min-width:32px;cursor:pointer;list-style:none}
+.inline-native-example .native-video-credit summary::-webkit-details-marker{display:none}
+.inline-native-example .native-video-credit p,.inline-native-example .native-video-credit small{font-size:.75rem;line-height:1.35;overflow-wrap:anywhere}
