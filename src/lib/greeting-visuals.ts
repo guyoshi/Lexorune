@@ -7,6 +7,6 @@ export const greetingVisuals={
  "greet-evening":{photo:"greeting-evening",fallback:"meetup"},
  "greet-night":{photo:"greeting-night",fallback:"meetup"},
  bye:{photo:"greeting-bye",fallback:"departure"},
- "greet-day":{photo:"greeting-bye",fallback:"departure"}
+ "greet-day":{photo:"market",fallback:"street"}
 } as const;
 export function greetingVisualFor(phase:string,chunk:string){return phase==="island.greet"&&Object.hasOwn(greetingVisuals,chunk)?greetingVisuals[chunk as keyof typeof greetingVisuals]:undefined;}
