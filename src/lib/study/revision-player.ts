@@ -4,16 +4,17 @@ import {gradeActivity} from "./core.ts";
 import {resumeGreetingActivities,legacyGreetingRevision,greetingLocales,greetingRouteVersion} from "./greeting-revision.ts";
 import {greetingContentRevision,greetingActivities,greetingSegments,greetingPrompt,compactGreetingPreviewRevision,compactGreetingActivities,compactGreetingPrompt,gradeCompactGreeting} from "../worlds/island/greet-next.ts";
 import {studyPrompt,target} from "../early-island.ts";
+import {contextualGreetingRevision,contextualGreetingActivities,contextualGreetingPrompt} from "../worlds/island/greeting-context.ts";
 export const revisionContract="greeting-revision-v1";
 export type RevisionRun={id:string;phase_id:string;target_locale:TargetLocale;route_version:string;content_revision:string;mode:StudyMode;cursor:number;total:number;correct:number;completed_at:string|null;passed:boolean|null;activity_policy:"fixed-v1"|"adaptive-v1";activity_order:number[]|null};
-export type RevisionReceipt={id:string;run_id:string;ordinal:number;step_id:string;result:"correct"|"incorrect"|"ungraded";created_at:string;feedback_note?:string|null;corrected_form?:string|null;grammar_error?:string|null};
+export type RevisionReceipt={id:string;run_id:string;ordinal:number;step_id:string;result:"correct"|"incorrect"|"ungraded";created_at:string;feedback_note?:string|null;corrected_form?:string|null;grammar_error?:string|null;observed_modality?:"listening"|"reading"|"writing"|"speaking-attempt"|"speaking-skipped"};
 export type RevisionEvidence={transfer_run_id:string;transfer_at:string;retention_run_id:string|null;retained_at:string|null};
 export type RevisionStatus={enabled:boolean;runs:RevisionRun[];revision_evidence:RevisionEvidence|null};
 export type RevisionResult={run:RevisionRun;receipt:RevisionReceipt};
 export type RevisionDetail={run:RevisionRun;receipts:RevisionReceipt[];revision_evidence:RevisionEvidence|null};
 export type PendingReceipt={id:string;run_id:string;ordinal:number;step_id:string;revision:string};
 export type RevisionTransport={status:()=>Promise<RevisionStatus>;start:(mode:StudyMode)=>Promise<RevisionRun>;get:(run:RevisionRun)=>Promise<RevisionDetail>;recover:(run:RevisionRun,key:PendingReceipt)=>Promise<RevisionResult|null>;submit:(run:RevisionRun,key:PendingReceipt,answer:string)=>Promise<RevisionResult>};
-export const isCandidate=(r:RevisionRun)=>r.content_revision===greetingContentRevision||r.content_revision===compactGreetingPreviewRevision;
+export const isCandidate=(r:RevisionRun)=>r.content_revision===greetingContentRevision||r.content_revision===compactGreetingPreviewRevision||r.content_revision===contextualGreetingRevision;
 const record=(x:unknown):Record<string,unknown>=>{if(!x||typeof x!=="object"||Array.isArray(x))throw Error("invalid revision payload");return x as Record<string,unknown>;};
 const date=(x:unknown)=>typeof x==="string"&&Number.isFinite(Date.parse(x));
 export function parseRevisionRun(raw:unknown,locale:TargetLocale):RevisionRun{
@@ -87,7 +88,7 @@ export function revisionNext(status:RevisionStatus,done:RevisionNavigation,now=D
  if(!done.create)return "create";
  return "challenge";
 }
-export function revisionPrompt(run:RevisionRun,a:EarlyActivity,ui:SupportLocale){return run.content_revision===compactGreetingPreviewRevision?compactGreetingPrompt(run.target_locale,run.mode,a,ui):isCandidate(run)?greetingPrompt(run.target_locale,run.mode,a,ui):studyPrompt(a,run.mode,ui);}
+export function revisionPrompt(run:RevisionRun,a:EarlyActivity,ui:SupportLocale){return run.content_revision===contextualGreetingRevision?contextualGreetingPrompt(run.target_locale,run.mode,a,ui):run.content_revision===compactGreetingPreviewRevision?compactGreetingPrompt(run.target_locale,run.mode,a,ui):isCandidate(run)?greetingPrompt(run.target_locale,run.mode,a,ui):studyPrompt(a,run.mode,ui);}
 export function revisionApplications(locale:TargetLocale){
  const units=greetingSegments(locale).flat().map(x=>x.chunk),get=(id:string)=>units.find(x=>x.id===id)!;
  // Two different turns, not two incompatible greetings in a single sentence.
@@ -106,7 +107,9 @@ export function revisionObservations(detail:RevisionDetail):RevisionObservation[
  const bank=resumeGreetingActivities(detail.run);return detail.receipts.flatMap(r=>{const a=bank[r.ordinal];if(!a||a.id!==r.step_id||r.result==="ungraded"||!["choose","recall"].includes(a.kind))return [];return [{id:r.id,item_id:a.chunk.id,modality:a.kind==="recall"?"writing":"recognition",result:r.result,created_at:r.created_at}];});
 }
 // Studio-only in-memory transport. No account data, no production evidence.
-export function createRevisionPreview(locale:TargetLocale,clock=()=>Date.now(),compact=false){
+export function createRevisionPreview(locale:TargetLocale,clock=()=>Date.now(),compact:boolean|"contextual"=false){
+ const contextual=compact==="contextual";
+ const bank=contextual?contextualGreetingActivities:compact?compactGreetingActivities:greetingActivities;
  let runs:RevisionRun[]=[],receipts:RevisionReceipt[]=[],evidence:RevisionEvidence|null=null,offset=0;
  const now=()=>new Date(clock()+offset).toISOString();
  const copy=<T>(value:T):T=>JSON.parse(JSON.stringify(value));
@@ -114,10 +117,10 @@ export function createRevisionPreview(locale:TargetLocale,clock=()=>Date.now(),c
  const find=(r:RevisionRun)=>{const x=runs.find(x=>x.id===r.id);if(!x)throw Error("unknown preview run");return x;};
  const transport:RevisionTransport={
  status:async()=>status(),
- start:async(mode)=>{const open=runs.find(r=>r.mode===mode&&!r.completed_at);if(open)return copy(open);if(mode!=="practice"&&!runs.some(r=>r.mode==="practice"&&r.completed_at))throw Error("practice required");if(mode==="retention"&&(!evidence||clock()+offset<Date.parse(evidence.transfer_at)+86400000))throw Error("retention not due");const r:RevisionRun={id:crypto.randomUUID(),phase_id:"island.greet",target_locale:locale,route_version:greetingRouteVersion,content_revision:compact?compactGreetingPreviewRevision:greetingContentRevision,mode,cursor:0,total:(compact?compactGreetingActivities:greetingActivities)(locale,mode).length,correct:0,completed_at:null,passed:null,activity_policy:"fixed-v1",activity_order:null};runs.unshift(r);return copy(r);},
+ start:async(mode)=>{const open=runs.find(r=>r.mode===mode&&!r.completed_at);if(open)return copy(open);if(mode!=="practice"&&!runs.some(r=>r.mode==="practice"&&r.completed_at))throw Error("practice required");if(mode==="retention"&&(!evidence||clock()+offset<Date.parse(evidence.transfer_at)+86400000))throw Error("retention not due");const r:RevisionRun={id:crypto.randomUUID(),phase_id:"island.greet",target_locale:locale,route_version:greetingRouteVersion,content_revision:contextual?contextualGreetingRevision:compact?compactGreetingPreviewRevision:greetingContentRevision,mode,cursor:0,total:bank(locale,mode).length,correct:0,completed_at:null,passed:null,activity_policy:"fixed-v1",activity_order:null};runs.unshift(r);return copy(r);},
  get:async(run)=>{const r=find(run);return copy({run:r,receipts:receipts.filter(x=>x.run_id===r.id),revision_evidence:evidence});},
  recover:async(run,key)=>{const r=find(run),receipt=receipts.find(x=>x.id===key.id&&x.run_id===r.id&&x.ordinal===key.ordinal&&x.step_id===key.step_id);return receipt?copy({run:r,receipt}):null;},
- submit:async(run,key,answer)=>{const r=find(run),a=resumeGreetingActivities(r)[r.cursor];if(!a||key.run_id!==r.id||key.revision!==r.content_revision||key.ordinal!==r.cursor||key.step_id!==a.id||receipts.some(x=>x.id===key.id))throw Error("stale or duplicate preview receipt");const graded=compact?gradeCompactGreeting(a,locale,answer):{result:gradeActivity(a,locale,answer)},result=graded.result,receipt:RevisionReceipt={id:key.id,run_id:r.id,ordinal:r.cursor,step_id:a.id,...graded,created_at:now()};receipts.push(receipt);r.cursor++;if(result==="correct")r.correct++;if(r.cursor===r.total){r.completed_at=now();r.passed=r.mode!=="practice"&&r.correct===r.total;if(r.passed&&r.mode==="transfer"&&!evidence)evidence={transfer_run_id:r.id,transfer_at:now(),retention_run_id:null,retained_at:null};if(r.passed&&r.mode==="retention"&&evidence&&!evidence.retained_at)evidence={...evidence,retention_run_id:r.id,retained_at:now()};}return copy({run:r,receipt});}
+ submit:async(run,key,answer)=>{const r=find(run),a=resumeGreetingActivities(r)[r.cursor];if(!a||key.run_id!==r.id||key.revision!==r.content_revision||key.ordinal!==r.cursor||key.step_id!==a.id||receipts.some(x=>x.id===key.id))throw Error("stale or duplicate preview receipt");const fallback=contextual&&a.kind==="listen"&&answer.startsWith("read:");const raw=fallback?answer.slice(5):answer;const graded=compact?gradeCompactGreeting(a,locale,raw):{result:gradeActivity(a,locale,raw)},result=graded.result;const observed:RevisionReceipt["observed_modality"]=contextual&&r.mode!=="practice"?a.kind==="repeat"?(answer==="continue"?"speaking-attempt":"speaking-skipped"):a.kind==="listen"?(fallback?"reading":"listening"):a.kind==="choose"?"reading":"writing":undefined;const receipt:RevisionReceipt={id:key.id,run_id:r.id,ordinal:r.cursor,step_id:a.id,...graded,created_at:now(),...(observed?{observed_modality:observed}:{})};receipts.push(receipt);r.cursor++;if(result==="correct")r.correct++;if(r.cursor===r.total){r.completed_at=now();r.passed=r.mode!=="practice"&&r.correct===r.total-(contextual?bank(locale,r.mode).filter(a=>a.kind==="repeat").length:0);if(r.passed&&r.mode==="transfer"&&!evidence)evidence={transfer_run_id:r.id,transfer_at:now(),retention_run_id:null,retained_at:null};if(r.passed&&r.mode==="retention"&&evidence&&!evidence.retained_at)evidence={...evidence,retention_run_id:r.id,retained_at:now()};}return copy({run:r,receipt});}
  };
  return {transport,simulateDay:()=>{offset+=86400000;},now:()=>clock()+offset};
 }

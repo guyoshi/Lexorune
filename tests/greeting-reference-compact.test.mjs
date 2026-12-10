@@ -44,7 +44,7 @@ test("mic gate, no video dependency and session-only preview",()=>{
  assert.match(read("src/GreetingRevisionFlow.tsx"),/disabled=\{busy\|\|a.kind==="repeat"&&!recordingReady\}/);
  assert.match(read("src/GreetingRevisionFlow.tsx"),/disabled=\{!oralRecorded\}/);
  assert.match(read("src/StudioGreetingRevision.tsx"),/previewNavigation=\{navigation\}/);
- assert.match(read("src/StudioGreetingRevision.tsx"),/createRevisionPreview\(variant,\(\)=>Date.now\(\),true\)/);
+ assert.match(read("src/StudioGreetingRevision.tsx"),/createRevisionPreview\(variant,\(\)=>Date.now\(\),"contextual"\)/);
  assert.match(read("src/LessonDiscoveryMedia.tsx"),/onUnavailable=\{\(\)=>setFailed\(true\)\}/);
  assert.deepEqual(greetingNaturalVariants("en-GB","hello"),["Hi!"]);assert.deepEqual(greetingNaturalVariants("es-MX","bye"),["¡Hasta luego!"]);
 });

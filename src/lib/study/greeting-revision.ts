@@ -5,6 +5,8 @@ import {normaliseStudyAnswer} from "./core.ts";
 import {earlyPhases,studyActivities} from "../early-island.ts";
 import {greetingContentRevision,greetingActivities,compactGreetingPreviewRevision,compactGreetingActivities} from "../worlds/island/greet-next.ts";
 
+import {contextualGreetingRevision,contextualGreetingActivities} from "../worlds/island/greeting-context.ts";
+
 export const legacyGreetingRevision="legacy-0.1.0";
 export const greetingRouteVersion="0.1.0";
 export const greetingLocales=["en-GB","en-US","es-ES","es-MX"] as const;
@@ -29,8 +31,8 @@ export type GreetingRunScope={target_locale:TargetLocale;route_version:string;ph
 // Reconstruct exact persisted order, including repeated legacy remediation steps. Unknown scope fails closed.
 export function resumeGreetingActivities(run:GreetingRunScope):EarlyActivity[]{
  if(run.route_version!==greetingRouteVersion||run.phase_id!=="island.greet")throw Error("wrong route");
- const bank=run.content_revision===compactGreetingPreviewRevision?compactGreetingActivities(run.target_locale,run.mode):resolveGreetingActivities(run.target_locale,run.content_revision,run.mode);
- if((run.content_revision===greetingContentRevision||run.content_revision===compactGreetingPreviewRevision)&&run.activity_order!==null)throw Error("candidate uses fixed segmented order");
+ const bank=run.content_revision===contextualGreetingRevision?contextualGreetingActivities(run.target_locale,run.mode):run.content_revision===compactGreetingPreviewRevision?compactGreetingActivities(run.target_locale,run.mode):resolveGreetingActivities(run.target_locale,run.content_revision,run.mode);
+ if((run.content_revision===greetingContentRevision||run.content_revision===compactGreetingPreviewRevision||run.content_revision===contextualGreetingRevision)&&run.activity_order!==null)throw Error("candidate uses fixed segmented order");
  const order=run.activity_order??bank.map((_,i)=>i);
  if(!Number.isInteger(run.cursor)||run.cursor<0||run.cursor>run.total||!Number.isInteger(run.total)||run.total!==order.length||!order.length)throw Error("invalid run position");
  if(order.some(i=>!Number.isInteger(i)||i<0||i>=bank.length))throw Error("invalid activity ordinal");
