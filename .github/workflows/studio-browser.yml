@@ -306,238 +306,7 @@ jobs:
                   await room.getByRole('button',{name:'Good morning',exact:true}).click();
                   await room.locator('.room-glossary').getByText('Bom dia').waitFor();
                   await room.locator('.room-glossary').getByRole('button',{name:'Fechar'}).click();
-                  const pageNumber=n=>room.locator('.reader-footer small').filter({hasText:new RegExp('^'+n+'/8
-                  await room.getByRole('button',{name:'Concluir leitura'}).click();
-                  await room.getByRole('button',{name:'Difícil'}).click();
-                  assert.equal(await room.getByRole('button',{name:'Difícil'}).getAttribute('aria-pressed'),'true');
-                  await room.getByRole('button',{name:'Relembre a aventura (opcional)'}).click();
-                  await room.locator('.room-quiz-choices button').first().click();
-                  await room.getByRole('button',{name:'Voltar à biblioteca'}).click();
-                  assert.equal(await p.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('lexorune:collections:v1:'))),false);
-                }else if(title==='Salão de Jogos'){
-                  await room.getByRole('button',{name:/Sound Hunt/}).click();
-                  await room.getByRole('button',{name:'Jogar',exact:true}).click();
-                  await room.getByRole('status').filter({hasText:'3'}).waitFor();
-                  await room.getByRole('button',{name:'Ouvir pista'}).waitFor();
-                  assert.equal(await room.locator('.hunt-object:enabled').count(),0);
-                  for(let i=0;i<6;i++){
-                    await room.getByRole('button',{name:'Usar texto'}).click();
-                    const phrase=await room.locator('.sound-hunt p[lang]').innerText();
-                    const label=phrase.includes('water')?'Água':phrase.includes('map')?'Mapa':'Passagem';
-                    await room.getByRole('button',{name:label,exact:true}).click();
-                    await room.getByRole('button',{name:'Continuar',exact:true}).click();
-                  }
-                  await room.getByRole('heading',{name:'Tesouros encontrados!'}).waitFor();
-                  await room.getByText('0 acertos de primeira sem texto',{exact:true}).waitFor();
-                  await room.getByText('6 com apoio escrito',{exact:true}).waitFor();
-                }else await room.locator('.room-empty').waitFor();
-                await p.screenshot({path:'studio-'+name+'-'+title.replaceAll(' ','-')+'.png'});
-                await room.getByRole('button',{name:'Voltar ao mapa'}).click();
-                await room.waitFor({state:'detached'});
-              }
-              await fit();
-              await goSection('review','Revisão');
-              await p.getByLabel('Dias simulados').selectOption('30');
-              await fit();
-              await goSection('ai','IA e personalização');
-              await p.getByRole('heading',{name:'Laboratório de IA e personalização'}).waitFor();
-              await p.getByLabel('Interesse',{exact:true}).selectOption('travel');
-              await p.getByRole('button',{name:'Carregar exemplo local (não é resposta de IA)'}).click();
-              await p.getByRole('button',{name:'Validar e visualizar'}).click();
-              await p.getByRole('heading',{name:'Falas validadas',exact:false}).waitFor();
-              await p.getByLabel('Resultado da IA').fill('[{"template_id":"invented"}]');
-              await p.getByRole('button',{name:'Validar e visualizar'}).click();
-              await p.getByText('Resposta inválida para esta missão.',{exact:false}).waitFor();
-              await p.getByRole('button',{name:'Personalizar aulas',exact:true}).click();
-              await p.getByRole('button',{name:'Carregar exemplo local (não é resposta de IA)'}).click();
-              await p.getByRole('button',{name:'Validar e visualizar'}).click();
-              await p.getByRole('heading',{name:'Aula com IA'}).waitFor();
-              await fit();
-              assert.deepEqual(errors,[]);
-              console.log(name,'manual AI lab with local examples and invalid JSON passed; no actual AI response requested');
-              await goSection('releases','Novidades');
-              await p.getByRole('heading',{name:'Uma nova aventura te espera!'}).waitFor();
-              await p.getByLabel('JSON do anúncio').fill('bad json');
-              await p.getByRole('alert').waitFor();
-              await fit();
-              assert.deepEqual(errors,[]);
-              console.log(name,'synthetic component UI, validation scope and release preview passed');
-              await goSection('ai','IA e personalização');
-              await p.getByRole('heading',{name:'Laboratório de IA e personalização'}).waitFor();
-              await p.getByLabel('Interesse',{exact:true}).selectOption('travel');
-              await p.getByLabel('Detalhe fictício (opcional)').fill('camping e cidades');
-              await p.getByRole('button',{name:'Carregar exemplo local (não é resposta de IA)'}).click();
-              await p.getByRole('button',{name:'Validar e visualizar'}).click();
-              await p.getByRole('heading',{name:'Falas validadas'}).waitFor();
-              assert.ok(await p.getByText('Com IA:',{exact:false}).count()>=7);
-              await p.getByLabel('Resultado da IA').fill('[{"template_id":"invalid"}]');
-              await p.getByRole('button',{name:'Validar e visualizar'}).click();
-              await p.getByRole('alert').filter({hasText:'Resposta inválida para esta'}).waitFor();
-              await p.getByRole('button',{name:'Personalizar aulas',exact:true}).click();
-              await p.getByRole('button',{name:'Carregar exemplo local (não é resposta de IA)'}).click();
-              const raw=p.getByLabel('Resultado da IA'),valid=JSON.parse(await raw.inputValue());valid.slots['island.greet'].context='culture';
-              await raw.fill(JSON.stringify(valid));await p.getByRole('button',{name:'Validar e visualizar'}).click();
-              await p.getByRole('heading',{name:'Aula com IA'}).waitFor();
-              await p.getByLabel('Resposta de teste').fill('Hola');await p.getByRole('button',{name:'Conferir gabarito'}).click();
-              await p.getByText('Correto · ¡Hola!',{exact:true}).waitFor();
-              await fit();
-              console.log(name,'AI lab accepted valid manual replies, rejected invalid IDs and preserved lesson answer');
-              const receipts=[];
-              const observed=['hello','morning','bye'].map((item_id,i)=>({id:'synthetic-observed-'+i,item_id,modality:'recognition',result:'correct',created_at:'2026-12-01T10:00:00Z'}));
-              await c.route('https://studio-fixture.supabase.co/rest/v1/**',async route=>{
-                const u=new URL(route.request().url()),headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
-                if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
-                if(u.pathname.endsWith('/lesson_review_attempts')){
-                  if(route.request().method()==='POST'){
-                    const body=route.request().postDataJSON();assert.equal(body.item_id,'hello');const v={...body,created_at:new Date().toISOString()};receipts.push(v);return route.fulfill({status:201,headers,json:v});
-                  }
-                  return route.fulfill({status:200,headers,json:[...observed,...receipts]});
-                }
-                return route.fulfill({status:200,headers,json:[]});
-              });
-              await p.goto(origin+'/tests/studio-preview.html?knowledge=1');
-              await p.getByRole('heading',{name:'Meu conhecimento'}).waitFor();
-              await p.locator('.knowledge-locked').first().waitFor();
-              await p.getByRole('searchbox',{name:'Buscar conhecimento'}).fill('Gracias');
-              await p.getByText('Nenhuma expressão encontrada.').waitFor();
-              assert.equal(await p.locator('.knowledge-phrase').count(),0);
-              await p.getByRole('searchbox',{name:'Buscar conhecimento'}).fill('¡Hola!');
-              await p.locator('.knowledge-phrase .knowledge-new-dot').waitFor();
-              await p.locator('.knowledge-phrase').filter({hasText:'¡Hola!'}).first().click();
-              assert.equal(receipts.length,0);
-              await p.getByRole('button',{name:'Aprender esta expressão'}).click();
-              await p.getByRole('button',{name:'Olá',exact:true}).click();
-              await p.getByLabel('Sua resposta').waitFor();
-              await p.getByLabel('Sua resposta').fill('incorrect');
-              await p.getByRole('button',{name:'Verificar',exact:true}).click();
-              await p.getByText('Prática registrada.',{exact:false}).waitFor();
-              assert.equal(receipts.length,2);
-              assert.equal(receipts[0].result,'correct');
-              assert.equal(receipts[1].result,'incorrect');
-              await p.getByRole('button',{name:'Concluir',exact:true}).click();
-              await p.locator('.knowledge-phrase').filter({hasText:'¡Hola!'}).filter({hasText:'Reforçar'}).waitFor();
-              assert.equal(await p.locator('.knowledge-phrase .knowledge-new-dot').count(),0);
-              await p.getByRole('button',{name:'Voltar ao mapa',exact:true}).first().waitFor();
-              await fit();
-              assert.deepEqual(errors,[]);
-              console.log(name,'world knowledge consultation writes nothing; selective learning and error receipts passed with synthetic history');
-              await c.route('https://studio-fixture.supabase.co/rest/v1/profiles**',r=>r.fulfill({status:200,headers:{'access-control-allow-origin':origin,'access-control-allow-headers':'*','content-type':'application/json'},body:'null'}));
-              await p.goto(origin+'/tests/studio-preview.html?account=1');
-              await p.getByRole('heading',{name:'Lexorune Studio',exact:true}).waitFor();
-              await p.getByRole('heading',{name:'Saúde do produto'}).waitFor();
-              await p.getByRole('button',{name:'Jogo',exact:true}).click();
-              await p.getByText('Como podemos chamar você?',{exact:false}).first().waitFor();await depth(0);
-              await p.getByLabel('Seu nome',{exact:true}).fill('Tester');
-              await p.getByRole('button',{name:'Continuar',exact:true}).click();
-              await p.getByText('De onde você vem?',{exact:false}).first().waitFor();await depth(1);
-              await nativeBack();await p.getByLabel('Seu nome',{exact:true}).waitFor();await depth(0);
-              assert.equal(await p.getByLabel('Seu nome',{exact:true}).inputValue(),'Tester');
-              await p.goto(origin+'/tests/studio-preview.html?settings=1');
-              if(name==='mobile')await p.getByRole('button',{name:'Aparência',exact:true}).click();
-              const dark=p.getByRole('button',{name:'Escuro',exact:true});
-              await dark.click();
-              await p.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
-              assert.equal(await dark.getAttribute('aria-pressed'),'true');
-              const bg=await dark.evaluate(e=>getComputedStyle(e).backgroundColor);
-              if(name==='desktop')await dark.hover();
-              assert.equal(await dark.evaluate(e=>getComputedStyle(e).backgroundColor),bg);
-              await fit();
-              console.log(name,'owner without profile enters Studio; settings selected theme remains stable');
-              await p.addInitScript(()=>{
-                let timer;
-                Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text;}}});
-                Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'en-GB'}],cancel:()=>clearTimeout(timer),paused:false,speak:u=>{timer=setTimeout(()=>u.onend?.(),20);}}});
-              });
-              if(name==='mobile')await p.emulateMedia({reducedMotion:'reduce'});
-              await c.route('**/collections/films/test-fixture.mp4',r=>r.fulfill({status:404,body:''}));
-              await p.goto(origin+'/tests/studio-preview.html?rooms=1');
-              await p.getByRole('button',{name:'library',exact:true}).click();
-              await p.locator('dialog.room').waitFor();
-              const library=p.getByRole('dialog',{name:'Biblioteca'});
-              await library.getByText('Test story',{exact:true}).waitFor();
-              assert.equal(await library.getByText('Future story',{exact:true}).count(),0);
-              assert.equal(await library.getByRole('img',{name:'Novo',exact:true}).count(),1);
-              await library.getByRole('button',{name:/Test story/}).click();
-              await library.getByRole('button',{name:'Hello',exact:true}).click();
-              await library.getByText('Olá',{exact:true}).waitFor();
-              await library.getByRole('button',{name:'Ouvir livro'}).click();
-              await library.getByText('2/2',{exact:true}).waitFor();
-              await library.getByRole('button',{name:'Concluir leitura'}).click();
-              await library.getByRole('button',{name:'Voltar à biblioteca'}).click();
-              assert.equal(await library.getByRole('img',{name:'Novo',exact:true}).count(),0);
-              await library.getByText('Concluído',{exact:true}).waitFor();
-              await library.getByRole('button',{name:'Voltar ao mapa'}).click();await library.waitFor({state:'detached'});
-              await p.getByRole('button',{name:'cinema',exact:true}).click();await p.locator('dialog.room').waitFor();
-              const cinema=p.getByRole('dialog',{name:'Cinema'});await cinema.getByRole('button',{name:/Test screening/}).click();
-              await cinema.locator('video').waitFor();
-              assert.equal(await cinema.locator('video track').getAttribute('srclang'),'en-GB');
-              await cinema.getByText('Transcrição',{exact:true}).click();await cinema.getByText('Hello!',{exact:true}).waitFor();
-              await cinema.getByRole('button',{name:'Voltar ao mapa'}).click();await cinema.waitFor({state:'detached'});
-              await p.getByRole('button',{name:'games',exact:true}).click();await p.locator('dialog.room').waitFor();
-              await p.keyboard.press('Escape');await p.getByRole('dialog',{name:'Salão de Jogos'}).waitFor({state:'detached'});
-              assert.equal(await p.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('lexorune:collections:'))),false);
-              await fit();assert.deepEqual(errors,[]);
-              console.log(name,'room transitions, progressive reader, glossary, continuous synthetic narration, movie transcript and isolated previews passed');
-              await c.close();
-            }
-            const c=await browser.newContext({locale:"pt-BR"});await seed(c);const p=await c.newPage();
-            await c.route('https://studio-fixture.supabase.co/**',route=>route.fulfill({status:403,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'POST,OPTIONS'},json:{admin:false}}));
-            await p.goto(origin+'/tests/studio-preview.html');
-            await p.getByText('Acesso não autorizado ou painel indisponível.').waitFor();
-            assert.equal(await p.getByRole('heading',{name:'Saúde do produto'}).count(),0);
-            await c.route('https://studio-fixture.supabase.co/rest/v1/**',r=>r.fulfill({status:200,headers:{'access-control-allow-origin':origin,'access-control-allow-headers':'*','content-type':'application/json'},body:new URL(r.request().url()).pathname.endsWith('/profiles')?'null':'[]'}));
-            await c.route('https://studio-fixture.supabase.co/functions/v1/studio',r=>r.fulfill({status:401,headers:{'access-control-allow-origin':origin,'access-control-allow-headers':'*','access-control-allow-methods':'POST,OPTIONS'},json:{error:'auth'}}));
-            await p.goto(origin+'/tests/studio-preview.html?account=1');
-            await p.getByRole('heading',{name:'Não foi possível verificar o acesso ao Studio'}).waitFor();
-            assert.equal(await p.getByText('Como podemos chamar você?',{exact:false}).count(),0);
-            await c.close();
-            console.log('Denied fixture does not render private dashboard; actual authorization is server-side.');
-          }finally{await browser.close();}
-          JS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: studio-synthetic-screenshots
-          path: studio-*.png
-          retention-days: 7
-  public-smoke:
-    runs-on: ubuntu-latest
-    timeout-minutes: 7
-    steps:
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Check published UI bundle and unauthenticated Studio denial
-        run: |
-          node --input-type=module <<'JS'
-          import assert from 'node:assert/strict';
-          const origin='https://lexorune.pages.dev';
-          let found=false;
-          for(let i=0;i<16;i++){
-            try{
-              const html=await (await fetch(origin+'/?studio-smoke='+i,{cache:'no-store',signal:AbortSignal.timeout(15000)})).text();
-              const scripts=[...html.matchAll(/<script[^>]+src=["']([^"']+\.js)["']/g)].map(x=>x[1]);
-              // Studio and rooms are lazy chunks. Follow only same-origin Vite JS assets,
-              // never mistake absence from the entry chunk for an unpublished feature.
-              const queue=scripts.map(x=>new URL(x,origin).href),seen=new Set(),parts=[];
-              while(queue.length&&seen.size<64){
-                const u=new URL(queue.shift());if(u.origin!==origin||seen.has(u.href)||!u.pathname.endsWith('.js'))continue;seen.add(u.href);
-                const res=await fetch(u,{signal:AbortSignal.timeout(15000)});if(!res.ok)continue;
-                const code=await res.text();parts.push(code);
-                for(const match of code.matchAll(/(?:\.\/|\/assets\/|assets\/)([A-Za-z0-9_-]+\.js)/g))queue.push(new URL('/assets/'+match[1],origin).href);
-              }
-              const js=parts.join('');
-              found=js.includes('Lexorune Studio')&&js.includes('release_notice_seen')&&js.includes('Diagnóstico técnico local')&&js.includes('Aprender esta expressão')&&js.includes('Laboratório de IA e personalização')&&js.includes('Optional spaces')&&js.includes('Listen to book');
-              if(found)break;
-            }catch{}
-            await new Promise(r=>setTimeout(r,10000));
-          }
-          assert.ok(found,'Studio markers absent from live bundle');
-          const deny=await fetch('https://lhggfbxrwkgjeqpzdbzp.supabase.co/functions/v1/studio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'snapshot'}),signal:AbortSignal.timeout(15000)});
-          assert.ok([401,403].includes(deny.status),'unexpected unauthenticated status '+deny.status);
-          console.log('Studio bundle markers published, unauthenticated endpoint rejected',deny.status);
-          JS
-)}).waitFor();
+                  const pageNumber=n=>room.locator('.reader-footer small').filter({hasText:new RegExp('^'+n+'/8'+String.fromCharCode(36))}).waitFor();
                   const stage=room.locator('.book-turn-stage');
                   const gesture=async fraction=>{
                     const rect=await stage.boundingBox();assert.ok(rect&&rect.width>100);
@@ -566,11 +335,18 @@ jobs:
                   for(let i=2;i<=8;i++){await room.getByRole('button',{name:'Próxima página'}).click();await pageNumber(i);}
                   assert.match(await art.getAttribute('src'),/page-8.webp/);
                   await room.getByRole('button',{name:'Concluir leitura'}).click();
+                  await room.getByRole('heading',{name:'Livro concluído!'}).waitFor();
+                  assert.equal(await room.locator('.reader-rating-card').count(),3);
+                  assert.ok((await room.locator('.reader-finished').evaluate(el=>getComputedStyle(el).backgroundImage)).includes('library.webp'));
                   await room.getByRole('button',{name:'Difícil'}).click();
                   assert.equal(await room.getByRole('button',{name:'Difícil'}).getAttribute('aria-pressed'),'true');
                   await room.getByRole('button',{name:'Relembre a aventura (opcional)'}).click();
                   await room.locator('.room-quiz-choices button').first().click();
+                  await room.getByRole('button',{name:'Voltar ao resumo'}).click();
+                  assert.equal(await room.getByRole('button',{name:'Difícil'}).getAttribute('aria-pressed'),'true');
+                  await room.getByRole('button',{name:'Reler',exact:true}).click();await pageNumber(1);
                   await room.getByRole('button',{name:'Voltar à biblioteca'}).click();
+                  assert.equal(await soundScene(),'library');
                   assert.equal(await p.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('lexorune:collections:v1:'))),false);
                 }else if(title==='Salão de Jogos'){
                   await room.getByRole('button',{name:/Sound Hunt/}).click();
