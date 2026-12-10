@@ -6,6 +6,11 @@ on:
       - '.github/workflows/media-health.yml'
       - 'scripts/check-external-media.mjs'
       - 'src/lib/external-media.json'
+      - 'src/lib/native-examples.ts'
+      - 'src/lib/native-review-clips.ts'
+      - 'src/lib/video-health.ts'
+      - 'scripts/check-video-health.mjs'
+      - 'public/media/native/**'
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
@@ -21,9 +26,13 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/check-external-media.mjs
+      - run: node --experimental-strip-types scripts/check-video-health.mjs
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: external-media-health
-          path: media-health-report.json
+          path: |
+            media-health-report.json
+            video-health-report.json
           retention-days: 14
