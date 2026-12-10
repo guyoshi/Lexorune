@@ -29,3 +29,24 @@ test("no YouGlish request or learner video without reviewed media",()=>{
  const ui=read("src/LessonNativeExample.tsx");assert.match(ui,/if\(!clip\|\|failed\)return null/);assert.match(ui,/preload="none"/);assert.match(ui,/kind="captions"/);assert.doesNotMatch(ui,/iframe|autoPlay|widget\.js|fetch\(/);
  for(const p of ["IslandStudy","GreetingRevisionFlow"])assert.match(read("src/"+p+".tsx"),/nativeExample=\{a.kind==="discover"&&study/);
 });
+
+test("reference lesson editorial queue covers all four varieties without publishing clips",async()=>{
+ const {greetingMediaQueue,createEditorialDraft,sourceLeads}=await import("../src/lib/native-media-research.ts");
+ const queue=greetingMediaQueue();
+ assert.equal(queue.length,26);
+ assert.equal(queue.filter(q=>q.priority==="first").length,8);
+ assert.equal(new Set(queue.map(q=>q.variant+":"+q.chunk)).size,26);
+ assert.ok(queue.every(q=>q.leads.every(s=>s.status==="research"&&new URL(s.url).protocol==="https:")));
+ const hello=queue.find(q=>q.variant==="en-US"&&q.chunk==="hello");
+ assert.ok(sourceLeads(hello).some(s=>s.id==="voa-welcome"));
+ assert.ok(!sourceLeads(queue.find(q=>q.variant==="en-GB"&&q.chunk==="hello")).some(s=>s.id.startsWith("voa")));
+ const draft=createEditorialDraft(hello,"https://example.invalid/video","Licence still to verify");
+ assert.equal(draft.approved,false);assert.equal(draft.status,"pending-review");
+ assert.equal(nativeClipFor(draft),undefined);
+ assert.equal(createEditorialDraft(hello,"javascript:alert(1)",""),null);
+ assert.equal(createEditorialDraft(hello,"https://user:pass@example.invalid/",""),null);
+ assert.equal(createEditorialDraft(hello,"https://example.invalid/","x".repeat(501)),null);
+ const ui=read("src/NativeExamplesAdmin.tsx");
+ assert.match(ui,/createEditorialDraft/);assert.match(ui,/status:"research-only"/);
+ assert.doesNotMatch(ui,/fetch\(|invokeStudio|localStorage|iframe/);
+});
