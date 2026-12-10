@@ -405,7 +405,23 @@ jobs:
                   await p.screenshot({path:'studio-'+name+'-mercado-results.png'});
                   await market.locator('#market-exit').click();
                   await room.locator('iframe.market-game-frame').waitFor({state:'detached'});
-                }else await room.locator('.room-empty').waitFor();
+                }else if(title==='Cinema'){
+                  // Editorial preview now has a real, local authored film and external catalogue.
+                  const film=room.getByRole('button',{name:/A Glass of Water/});
+                  await film.waitFor();
+                  assert.equal(await room.locator('.room-empty').count(),0);
+                  await film.click();
+                  await room.locator('.film-live-canvas svg').waitFor();
+                  const audio=room.locator('.room-film audio');
+                  await audio.waitFor();
+                  assert.match(await audio.getAttribute('src'),/a-glass-of-water\.en\.webm$/);
+                  await audio.evaluate(a=>{if(a.readyState>=1)return;return new Promise((ok,fail)=>{a.addEventListener('loadedmetadata',ok,{once:true});a.addEventListener('error',()=>fail(Error('film audio unavailable')),{once:true});});});
+                  assert.ok(await audio.evaluate(a=>Number.isFinite(a.duration)&&a.duration>0));
+                  await room.getByRole('button',{name:'Transcrição',exact:true}).click();
+                  await room.locator('.film-transcript').getByText(/Good morning!/).first().waitFor();
+                  await room.getByRole('button',{name:'Coleção',exact:true}).click();
+                  await film.waitFor();
+                }else throw Error('unhandled room '+title);
                 await p.screenshot({path:'studio-'+name+'-'+title.replaceAll(' ','-')+'.png'});
                 await room.getByRole('button',{name:'Voltar ao mapa'}).click();
                 await room.waitFor({state:'detached'});
