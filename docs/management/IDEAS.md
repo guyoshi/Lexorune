@@ -77,3 +77,4 @@ Não esgota ideias históricas; conferir status e fonte antes de implementar.
 Entradas agrupam catálogos históricos; se uma mecânica for discutida individualmente, atribuir ID próprio e vincular ao grupo. Não presumir que todas são ideias do criador nem que foram aprovadas.
 
 | I-054 | 09/12/2026 | WhatsLexo: nome oficial, entrada junto ao Lexo em Aventura; conversa focada em idiomas, respostas curtas e filtros antiabuso | implementada (piloto do proprietário; ASR condicionado, voz real gated) | [contrato chat](../technical/LEXO_CHAT_AND_MEMORY.md) |
+| I-055 | 10/12/2026 | Ensino por frequência e utilidade; verbos de várias palavras nas aulas, consolidação temática e jogos existentes como prática | aprovada (planejamento) | [inventário e critérios](../pedagogy/EN_MULTIWORD_VERBS.md); não cria jogo novo nem muda currículo ativo |
