@@ -40,3 +40,5 @@ Próxima unidade em [handoff](06_HANDOFF.md). Evidência antiga: [histórico](hi
 10/12/2026 — [Etapa 2 Guardiões](game/GUARDIAN_IMPLEMENTATION.md): motor comum, objetivo de chegada da Ilha, feedback/revisão direcionados no código e duas formas de prova escrita no Studio; resgate em staging desativado. Validação/ativação pendentes, sem mudança de gate, DB real ou versão.
 
 10/12/2026 — [Etapa 3 parcial](technical/PERSONALISATION_STAGE_3.md): cânone seletivo, atlas draft indexado, WhatsLexo textual por retrato, edição manual e catálogo Studio, planejamento de orçamento/cache. Sem alteração de produção, versão ou gates. 481/484 testes (falhas de mídia), build aprovado; validações e integração restantes no relatório.
+
+10/12/2026 — [Etapa 4 inicial](game/NPC_DIALOGUE_IMPLEMENTATION.md), catálogo e motor NPC em Studio, 105 campos, seleção/descobertas locais e escolhas, sem Lexovila ativa. CTA revisão Guardião, nomes e regra de custo interno corrigidos. Opus 58 arquivos na main. 0.2.0; validações e persistência pendentes.

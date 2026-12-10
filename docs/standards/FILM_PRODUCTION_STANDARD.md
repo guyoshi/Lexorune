@@ -45,3 +45,5 @@ Status: vigente, pedido do criador em 10/12/2026. Vale para todo curta animado, 
 ## Entrega
 - Copiar os arquivos para a pasta do projeto do criador (`C:\sites\Lexorune`, pela ponte do app). Ele testa, faz commit e push.
 - Informar tamanho total, créditos gastos e o que ficou provisório.
+
+**Versionamento:** .gitignore mantém WebM de gravações privadas/temporárias excluídos, mas permite explicitamente `public/audio/books/**/*.webm` e `public/collections/films/**/*.webm`. Antes de commit, conferir os arquivos oficiais no Git (não apenas no PC), codec Opus, manifesto/locale e ausência de MP4 por idioma. Falhas de presença e codec não podem ser convertidas em skips. Recuperação 10/12/2026 documentada em [Etapa 4](../game/NPC_DIALOGUE_IMPLEMENTATION.md), sem nova geração Fish.
