@@ -86,3 +86,5 @@ Entradas agrupam catálogos históricos; se uma mecânica for discutida individu
 | I-060 | 10/12/2026 | Antecipar reconhecimento/recombinação de perguntas para leitura e conversação, progressão EN/ES Ilha/Vila | aprovada (alvos curriculares planejados; autoria pendente) | G03-2/G03-4 / [auditoria](../pedagogy/ISLAND_CORE_AUDIT.md); não alterar avaliações antigas |
 | I-061 | 10/12/2026 | Layout variável por livro e 2–3 vozes para papéis frequentes; preservar primeiro livro e rating | aprovada (direção editorial) | [biblioteca](../game/LIBRARY_EDITORIAL_DESIGN.md); casting futuro |
 | I-062 | 10/12/2026 | Dois vídeos VOA no cinema, classificação por fases | implementada (curadoria Studio, não reprodução) | G04-2 / [cinema](../game/OPTIONAL_ROOM_EXPERIENCE.md); direitos individuais, mídia e legenda pendentes |
+
+10/12/2026 — Gui aprovou antecipar os três espaços e desenvolver Caça ao Som como primeiro minigame. [Regras](../game/WORLD_OPTIONAL_SPACES.md) e [ficha do jogo](../game/MINIGAMES_CATALOG.md#caça-ao-som--aprovado-para-implementação-em-10122026). Implementado em código, CI e validação humana pendentes; não substituir Mercador paralelo.

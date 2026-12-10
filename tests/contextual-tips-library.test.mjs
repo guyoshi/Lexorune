@@ -19,7 +19,7 @@ test("library uses the shared catalogue with all six genres; preview never chang
  const room=read("src/RoomCollection.tsx"),map=read("src/VillagePreview.tsx"),model=read("src/lib/collections/model.ts"),catalogue=read("src/lib/collections/catalogue.ts");
  assert.match(catalogue,/books:readonly Book\[\]=lostTravellerBooks/);
  for(const id of ["adventure","culture","history","humour","mystery","classics"])assert.match(model,new RegExp('id:"'+id+'"'));
- assert.match(map,/<RoomExperience kind="library" variant=\{target\} approved=\{done\} preview/);
+ assert.match(map,/<RoomExperience kind=\{room\} variant=\{target\} approved=\{\[\.\.\.done,[^}]+\]\} preview/);
  assert.match(room,/!preview&&adventureId\?collectionKey/);assert.doesNotMatch(room,/world_approvals|\.rpc\(/);
 });
 

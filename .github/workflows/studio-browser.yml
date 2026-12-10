@@ -287,7 +287,7 @@ jobs:
               await revised.getByRole('button',{name:'Voltar',exact:true}).click();
               console.log(name,'complete revised greeting journey: discovery, resume, oral, creation, transfer and simulated delayed review; no learner writes');
               await goSection('spaces','Espaços opcionais');
-              for(const title of ['Biblioteca','Cinema','Salão de jogos']){
+              for(const title of ['Biblioteca','Cinema','Salão de Jogos']){
                 await p.locator('.studio-card').filter({has:p.getByRole('heading',{name:title,exact:true})}).getByRole('button',{name:'Entrar (prévia)'}).click();
                 const room=p.getByRole('dialog',{name:title});
                 await p.locator('dialog.room').waitFor();
@@ -311,6 +311,22 @@ jobs:
                   await room.locator('.room-quiz-choices button').first().click();
                   await room.getByRole('button',{name:'Voltar à biblioteca'}).click();
                   assert.equal(await p.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('lexorune:collections:v1:'))),false);
+                }else if(title==='Salão de Jogos'){
+                  await room.getByRole('button',{name:/Sound Hunt/}).click();
+                  await room.getByRole('button',{name:'Jogar',exact:true}).click();
+                  await room.getByRole('status').filter({hasText:'3'}).waitFor();
+                  await room.getByRole('button',{name:'Ouvir pista'}).waitFor();
+                  assert.equal(await room.locator('.hunt-object:enabled').count(),0);
+                  for(let i=0;i<6;i++){
+                    await room.getByRole('button',{name:'Usar texto'}).click();
+                    const phrase=await room.locator('.sound-hunt p[lang]').innerText();
+                    const label=phrase.includes('water')?'Água':phrase.includes('map')?'Mapa':'Passagem';
+                    await room.getByRole('button',{name:label,exact:true}).click();
+                    await room.getByRole('button',{name:'Continuar',exact:true}).click();
+                  }
+                  await room.getByRole('heading',{name:'Tesouros encontrados!'}).waitFor();
+                  await room.getByText('0 acertos de primeira sem texto',{exact:true}).waitFor();
+                  await room.getByText('6 com apoio escrito',{exact:true}).waitFor();
                 }else await room.locator('.room-empty').waitFor();
                 await p.screenshot({path:'studio-'+name+'-'+title.replaceAll(' ','-')+'.png'});
                 await room.getByRole('button',{name:'Voltar ao mapa'}).click();
@@ -455,7 +471,7 @@ jobs:
               await cinema.getByText('Transcrição',{exact:true}).click();await cinema.getByText('Hello!',{exact:true}).waitFor();
               await cinema.getByRole('button',{name:'Voltar ao mapa'}).click();await cinema.waitFor({state:'detached'});
               await p.getByRole('button',{name:'games',exact:true}).click();await p.locator('dialog.room').waitFor();
-              await p.keyboard.press('Escape');await p.getByRole('dialog',{name:'Salão de jogos'}).waitFor({state:'detached'});
+              await p.keyboard.press('Escape');await p.getByRole('dialog',{name:'Salão de Jogos'}).waitFor({state:'detached'});
               assert.equal(await p.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('lexorune:collections:'))),false);
               await fit();assert.deepEqual(errors,[]);
               console.log(name,'room transitions, progressive reader, glossary, continuous synthetic narration, movie transcript and isolated previews passed');

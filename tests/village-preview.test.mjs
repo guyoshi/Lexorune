@@ -13,12 +13,12 @@ for(const locale of variants)test("World 2 preview matches official route: "+loc
  for(const p of route){const examples=villageExamples(p,locale);assert.ok(examples.length>=3);assert.equal(new Set(examples.map(x=>x.target)).size,examples.length);for(const n of p.xy)assert.ok(n>0&&n<100);}
  for(const s of villageSpaces)assert.ok(route.some(p=>p.id===s.parent));
 });
-test("Library is empty and needs profile plus pack",()=>{
+test("Library and cinema need their respective stages and valid pack",()=>{
  assert.equal(villageLibrary.books.length,0);
- assert.equal(villageEligible(villageLibrary.parent,["village.profile"],false),false);
+ assert.equal(villageEligible(villageLibrary.parent,["village.identity"],false),false);
  assert.equal(villageEligible(villageLibrary.parent,["village.home"],true),false);
- assert.equal(villageEligible(villageLibrary.parent,["village.profile"],true),true);
- assert.equal(villageSpaces.length,5);
+ assert.equal(villageEligible(villageLibrary.parent,["village.identity"],true),true);
+ assert.equal(villageSpaces.length,6);assert.ok(villageSpaces.some(x=>x.kind==="cinema"&&x.parent==="village.objects"));
 });
 test("Studio preview has no server persistence or public course activation",()=>{
  const src=readFileSync(new URL("../src/VillagePreview.tsx",import.meta.url),"utf8");
@@ -43,7 +43,7 @@ test("Village shares a wider internal map in Studio and learner view without cha
  const css=readFileSync(new URL("../src/village-preview.css",import.meta.url),"utf8"),src=readFileSync(new URL("../src/VillageLearnerMap.tsx",import.meta.url),"utf8");
  assert.match(css,/\.village-map\{[^}]*width:max\(100%,1150px\)/);
  assert.match(src,/if\(!unlocked\)return/);
- assert.match(src,/eligible&&<button/);
+ assert.match(src,/spaces.map\(s=><button/);
  assert.match(src,/visible.map\(p=>/);
 });
 
@@ -54,9 +54,9 @@ test("Village art is a separate 1600 × 760 image behind unchanged route layers"
  const preview=readFileSync(new URL("../src/VillagePreview.tsx",import.meta.url),"utf8");
  const learner=readFileSync(new URL("../src/VillageLearnerMap.tsx",import.meta.url),"utf8");
  assert.match(art,/<svg[^>]*width="1600" height="760" viewBox="0 0 1600 760"/);
- assert.match(art,/translate\(1453 102\)/); // The library stays beneath its 91%, 14% marker.
+ assert.match(art,/translate\(288 114\)/); // The library sits beneath its new marker.
  assert.match(landscape,/src="\/worlds\/02-village\/map\/map\.svg"/);
  assert.match(preview,/<VillageLandscape\/>[\s\S]*className="village-map-paths"/);
  assert.match(learner,/<VillageLandscape\/>[\s\S]*className="village-map-paths"/);
- assert.match(learner,/left:"91%",top:"14%"/);
+ assert.match(learner,/xy:\[18,15\]/);
 });

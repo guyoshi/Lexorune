@@ -7,28 +7,28 @@ import {roomPresentation} from "../src/lib/collections/presentation.ts";
 import {validCollectionItem,eligibleCollection,itemKey,collectionKey,parseCollectionProgress,updateCollectionProgress,narrationRows} from "../src/lib/collections/model.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 // Synthetic fixture only, not a published book or a learner unlock.
-const book={kind:"library",id:"fixture-book",version:1,locale:"en-GB",title:"Fixture",description:["Teste","Test"],minutes:1,requiredPhases:["village.profile","village.home"],rights:{kind:"original",credit:"Synthetic test",reviewedOn:"2026-12-09"},genre:"adventure",pages:[[{text:"Hello!",glossary:[{term:"Hello",meaning:["Olá","Hello"]}]}],[{text:"Thank you."}]],narration:"approved-course-audio"};
+const book={kind:"library",id:"fixture-book",version:1,locale:"en-GB",title:"Fixture",description:["Teste","Test"],minutes:1,requiredPhases:["village.identity","village.home"],rights:{kind:"original",credit:"Synthetic test",reviewedOn:"2026-12-09"},genre:"adventure",pages:[[{text:"Hello!",glossary:[{term:"Hello",meaning:["Olá","Hello"]}]}],[{text:"Thank you."}]],narration:"approved-course-audio"};
 test("shared collections grow by approved phase and exact variant, not room location or calendar",()=>{
- assert.ok(validCollectionItem(book));assert.equal(eligibleCollection([book],"library","en-GB",["village.profile"]).length,0);assert.equal(eligibleCollection([book],"library","es-ES",book.requiredPhases).length,0);assert.deepEqual(eligibleCollection([book],"library","en-GB",[...book.requiredPhases,"forest.likes"]),[book]);assert.equal(eligibleCollection([{...book,requiredPhases:["village.home"]}],"library","en-GB",book.requiredPhases).length,0);
- assert.equal(eligibleCollection([{...book,kind:"games",requiredPhases:["forest.likes"],engine:"fixture"}],"games","en-GB",["forest.likes"]).length,0);
+ assert.ok(validCollectionItem(book));assert.equal(eligibleCollection([book],"library","en-GB",["village.identity"]).length,0);assert.equal(eligibleCollection([book],"library","es-ES",book.requiredPhases).length,0);assert.deepEqual(eligibleCollection([book],"library","en-GB",[...book.requiredPhases,"island.identify"]),[book]);assert.equal(eligibleCollection([{...book,requiredPhases:["village.home"]}],"library","en-GB",book.requiredPhases).length,0);
+ assert.equal(eligibleCollection([{...book,kind:"games",requiredPhases:["island.identify"],engine:"fixture"}],"games","en-GB",["island.identify"]).length,0);
 });
 test("progress is versioned, isolated by adventure and locale, and never resets seen or completion",()=>{
  const state=updateCollectionProgress({},book,{seen:true,position:1});const done=updateCollectionProgress(state,book,{completed:true});assert.deepEqual(updateCollectionProgress(done,book,{seen:false,completed:false})["fixture-book:v1"],{seen:true,position:1,completed:true});assert.notEqual(collectionKey("a","en-GB"),collectionKey("a","en-US"));assert.notEqual(collectionKey("a","en-GB"),collectionKey("b","en-GB"));assert.equal(Object.keys(parseCollectionProgress({"fixture-book:v1":{position:-1,seen:true,completed:false}})).length,0);
 });
 test("audio catalogue accepts approved short narration, never free-form generation or invalid media",()=>{
  assert.equal(narrationRows([book],"en-GB").length,2);assert.equal(narrationRows([book],"en-US").length,0);assert.equal(narrationRows([{...book,narration:"device"}],"en-GB").length,0);assert.equal(validCollectionItem({...book,pages:[[{text:"x".repeat(221)}]]}),false);
- const film={...book,kind:"cinema",requiredPhases:["city.menu"],video:"/collections/films/example.mp4",captions:"/collections/films/example.vtt",transcript:["Hello"]};assert.ok(validCollectionItem(film));assert.equal(validCollectionItem({...film,video:"https://example.com/film.mp4"}),false);assert.equal(validCollectionItem({...film,captions:"/collections/../secret.vtt"}),false);
+ const film={...book,kind:"cinema",requiredPhases:["village.objects"],video:"/collections/films/example.mp4",captions:"/collections/films/example.vtt",transcript:["Hello"]};assert.ok(validCollectionItem(film));assert.equal(validCollectionItem({...film,video:"https://example.com/film.mp4"}),false);assert.equal(validCollectionItem({...film,captions:"/collections/../secret.vtt"}),false);
  for(const item of collectionCatalogue){assert.ok(validCollectionItem(item));for(const path of [item.cover,item.kind==="cinema"?item.video:null,item.kind==="cinema"?item.captions:null].filter(Boolean))assert.ok(existsSync(new URL("../public"+path,import.meta.url)),path);}
  assert.equal(new Set(collectionCatalogue.map(x=>x.locale+":"+x.id+":v"+x.version)).size,collectionCatalogue.length);
  for(const room of Object.values(roomPresentation))for(const path of [room.background,room.music?.url,room.ambience?.url,...Object.values(room.effects)].filter(Boolean))assert.ok(existsSync(new URL("../public"+path,import.meta.url)),path);
 });
 test("room transitions cover the mounted map, restore audio, respect reduced motion and stay gated",()=>{
- const room=read("src/RoomExperience.tsx"),css=read("src/room-experience.css"),learner=read("src/VillageLearnerMap.tsx"),preview=read("src/UpcomingWorldPreview.tsx"),studio=read("src/Studio.tsx");assert.match(room,/el.showModal\(\)/);assert.match(room,/enter-close/);assert.match(room,/exit-open/);assert.match(room,/prefers-reduced-motion/);assert.match(room,/setAudioScene\(originalScene.current\)/);assert.match(css,/room-cinema .room-transition-left/);assert.match(learner,/library&&eligible&&<DeferredScreen>/);assert.match(learner,/village.profile.*approved/);assert.match(preview,/<RoomExperience kind=\{room\}.*preview/);assert.match(studio,/section==="spaces"&&<StudioSpaces/);
+ const room=read("src/RoomExperience.tsx"),css=read("src/room-experience.css"),learner=read("src/VillageLearnerMap.tsx"),preview=read("src/UpcomingWorldPreview.tsx"),studio=read("src/Studio.tsx");assert.match(room,/el.showModal\(\)/);assert.match(room,/enter-close/);assert.match(room,/exit-open/);assert.match(room,/prefers-reduced-motion/);assert.match(room,/setAudioScene\(originalScene.current\)/);assert.match(css,/room-cinema .room-transition-left/);assert.match(learner,/room&&spaces.some\(s=>s.kind===room\)&&<DeferredScreen>/);assert.match(learner,/village.identity.*approved/);assert.match(preview,/<RoomExperience kind=\{room\}.*preview/);assert.match(studio,/section==="spaces"&&<StudioSpaces/);
  assert.doesNotMatch(read("src/AdventureView.tsx"),/UpcomingWorldPreview/);assert.match(read("src/RoomCollection.tsx"),/createCourseAudioPlayer/);assert.match(read("src/RoomCollection.tsx"),/preload="metadata"/);assert.match(read("src/RoomCollection.tsx"),/!preview&&adventureId/);assert.doesNotMatch(read("src/RoomCollection.tsx"),/functions.invoke|world_approvals/);
 });
 
 
-test("each optional room loads a committed WebP in its first world",()=>{
+test("each optional room reuses committed WebP art",()=>{
  const paths={library:"/worlds/02-village/locations/library.webp",games:"/worlds/03-forest/locations/game-hall.webp",cinema:"/worlds/04-city/locations/cinema.webp"};
  for(const [kind,path] of Object.entries(paths)){
   assert.equal(roomPresentation[kind].background,path);
@@ -39,7 +39,7 @@ test("each optional room loads a committed WebP in its first world",()=>{
  }
 });
 
-test("continuous listening, distinct page and arcade transitions, and empty engine registry are explicit",()=>{const r=read("src/RoomCollection.tsx"),css=read("src/room-experience.css");assert.match(r,/continuous&&p\+1<book.pages.length/);assert.match(r,/playbackTimeoutMs:90000,speechTimeoutMs:60000/);assert.match(r,/registeredGameEngines/);assert.match(read("src/lib/collections/game-engines.tsx"),/Object.freeze\(Object.create\(null\)\)/);assert.match(css,/book-left-close/);assert.match(css,/arcade-top-close/);assert.match(css,/room-background\{position:fixed/);assert.match(read("supabase/functions/course-audio/catalog.ts"),/narrationRows\(collectionCatalogue,locale\)/);});
+test("continuous listening, distinct page and arcade transitions, and approved engine registry are explicit",()=>{const r=read("src/RoomCollection.tsx"),css=read("src/room-experience.css");assert.match(r,/continuous&&p\+1<book.pages.length/);assert.match(r,/playbackTimeoutMs:90000,speechTimeoutMs:60000/);assert.match(r,/registeredGameEngines/);assert.match(read("src/lib/collections/game-engines.tsx"),/Object.freeze\(Object.assign\(Object.create\(null\),\{"sound-hunt":lazy/);assert.match(css,/book-left-close/);assert.match(css,/arcade-top-close/);assert.match(css,/room-background\{position:fixed/);assert.match(read("supabase/functions/course-audio/catalog.ts"),/narrationRows\(collectionCatalogue,locale\)/);});
 
 import {createHash} from "node:crypto";
 test("uploaded room audio has verified bytes, quiet scene mix and one deliberate effect per action",()=>{
@@ -88,6 +88,27 @@ import {cinemaSources,cinemaSourcesFor} from "../src/lib/collections/cinema-sour
 test("VOA cinema sources remain explicit EN-US editorial candidates until media clearance",()=>{
  assert.equal(cinemaSources.length,2);assert.equal(cinemaSourcesFor("en-US").length,2);for(const locale of ["en-GB","es-ES","es-MX"])assert.equal(cinemaSourcesFor(locale).length,0);
  assert.deepEqual(cinemaSources.map(x=>[x.phase,x.phaseNumber]),[["island.name",3],["island.have",7]]);
- for(const c of cinemaSources){assert.ok(c.requiredPhases.includes("city.menu"));assert.ok(c.requiredPhases.includes(c.phase));assert.equal(c.status,"awaiting-media-and-rights-review");assert.equal(new URL(c.source).hostname,"learningenglish.voanews.com");assert.ok(!collectionCatalogue.some(x=>x.id===c.id));}
+ for(const c of cinemaSources){assert.ok(c.requiredPhases.includes("village.objects"));assert.ok(c.requiredPhases.includes(c.phase));assert.equal(c.status,"awaiting-media-and-rights-review");assert.equal(new URL(c.source).hostname,"learningenglish.voanews.com");assert.ok(!collectionCatalogue.some(x=>x.id===c.id));}
  assert.match(read("src/RoomCollection.tsx"),/preview&&!previewItems&&kind==="cinema"&&cinemaSourcesFor/);
+});
+
+import {huntRound,huntObjects,huntPhrase,soundHuntGames,huntLocales} from "../src/lib/collections/sound-hunt.ts";
+test("Sound Hunt begins after identification in every locale and recovers only taught chunks",()=>{
+ for(const locale of huntLocales){
+  const game=soundHuntGames.find(g=>g.locale===locale);
+  assert.ok(validCollectionItem(game));
+  assert.equal(eligibleCollection([game],"games",locale,[],new Set(["sound-hunt"])).length,0);
+  assert.equal(eligibleCollection([game],"games",locale,["island.identify"],new Set(["sound-hunt"])).length,1);
+ }
+ assert.equal(huntPhrase("ticket","es-MX"),"Es un boleto.");
+ assert.equal(huntPhrase("ticket","es-ES"),"Es un billete.");
+ for(let i=0;i<30;i++){
+  const round=huntRound();assert.equal(round.length,6);
+  for(const id of huntObjects)assert.equal(round.filter(x=>x.answer===id).length,2);
+  assert.ok(round.every(x=>x.options.length===3&&new Set(x.options).size===3&&x.options.includes(x.answer)));
+  assert.ok(round.every((x,j)=>j===0||x.answer!==round[j-1].answer));
+ }
+ const game=read("src/SoundHunt.tsx");assert.match(game,/count\|\|"GO!"/);assert.match(game,/audio!=="played"&&!textHelp/);assert.match(game,/callbacks.current.onEnd\(\)/);assert.match(game,/callbacks.current.onResults\(\);callbacks.current.onFinish\(\)/);
+ assert.match(game,/onAbort\?\.\(\)/);assert.doesNotMatch(game,/supabase|world_approvals|\.rpc\(/);
+ const map=read("src/AdventureView.tsx");assert.match(map,/remote\?\.pack&&!remote.failed&&visualRoute.some\(p=>p.id==="island.identify"&&p.state==="approved"\)/);
 });
