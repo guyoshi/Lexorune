@@ -74,3 +74,14 @@
 .sanctuary-shell button.sanctuary-resident,.sanctuary-shell button.sanctuary-resident:hover,.sanctuary-shell button.sanctuary-resident:active,.sanctuary-shell button.sanctuary-resident:focus{transform:none!important;filter:none;outline:none}
 .sanctuary-shell button.sanctuary-resident:focus-visible{outline:2px dashed #fff8cc;outline-offset:2px}
 .sanctuary-shell .sanctuary-clock{position:absolute;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;font:800 .95rem system-ui;color:#fff;background:#412b42cc;border-radius:999px;padding:4px 14px;letter-spacing:.04em;pointer-events:none;font-variant-numeric:tabular-nums}
+.sanctuary-dialogue{align-items:center}
+.sanctuary-dialogue>*{width:min(100%,560px)}
+.sanctuary-shell .sanctuary-bubble{height:9.4em;min-height:0;padding:14px 48px 14px 16px;display:block;overflow:visible;font-size:1rem}
+.sanctuary-bubble .sanctuary-spoken-line{height:5.4em;min-height:0;overflow:auto;font-size:1.1rem;line-height:1.35}
+.sanctuary-translation{font-style:italic;color:#5a4a63}
+.sanctuary-bubble-foot{position:static;margin:0;display:block}
+.sanctuary-shell .sanctuary-bubble .sanctuary-q{position:absolute;top:10px;right:10px}
+.sanctuary-shell .sanctuary-bubble .sanctuary-next{position:absolute;bottom:8px;right:12px}
+.sanctuary-word-tip{position:absolute;left:12px;right:48px;bottom:6px;margin:0;font-size:.82rem;font-weight:700;color:#8a5a12;background:#fff1c4;border-radius:8px;padding:2px 8px;pointer-events:none}
+.sanctuary-shell .sanctuary-choices{padding-left:0}
+@media(min-width:700px){.sanctuary-dialogue{padding-bottom:max(28px,env(safe-area-inset-bottom))}.sanctuary-shell .sanctuary-bubble{height:8.6em}.sanctuary-bubble .sanctuary-spoken-line{height:4.8em}}

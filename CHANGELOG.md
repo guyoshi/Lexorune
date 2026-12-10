@@ -1,4 +1,8 @@
 # Changelog
+## 10/12/2026 — Lexovila: balão de diálogo de tamanho fixo
+- Balão com altura fixa (não cresce mais); "?" no canto superior direito e "▼" no inferior, sem empurrar o texto. A tradução ocupa o lugar do texto ao tocar "?".
+- Texto longo é dividido em páginas (~96 caracteres): toque para continuar. No computador a caixa tem largura máxima de 560 px e fica centralizada.
+
 ## 10/12/2026 — Lexovila: hora atual
 - Relógio discreto no topo, centralizado, com a hora do aparelho (atualiza a cada 20 s).
 

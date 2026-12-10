@@ -99,12 +99,13 @@ function Actor({world,resident,atlas,src,paused,picked,zoom,label,relevant,onSel
  </div>;
 }
 type DView={id:string;phrase:string;support:string;glossary:{target:string;support:string}[];choices:{id:string;label:string}[]};
+function paginate(t:string,max:number):string[]{const out:string[]=[];let rest=t.trim();while(rest.length>max){let cut=Math.max(rest.lastIndexOf(". ",max),rest.lastIndexOf("? ",max),rest.lastIndexOf("! ",max));if(cut<max*.4)cut=rest.lastIndexOf(" ",max);if(cut<=0)cut=max;out.push(rest.slice(0,cut+1).trim());rest=rest.slice(cut+1).trim();}out.push(rest);return out;}
 function DialogueBubble({panelRef,inert,view,name,face,target,onConfirm,onChoose,onClose,gloss,qLabel,nextLabel}:{panelRef:{current:HTMLDivElement|null};inert:boolean;view:DView|null|undefined;name:string;face:Face;target:string;onConfirm:()=>void;onChoose:(id:string)=>void;onClose:()=>void;gloss:string;qLabel:string;nextLabel:string}){
- const text=view?.phrase??"…",reduced=useMemo(()=>matchMedia("(prefers-reduced-motion: reduce)").matches,[]),[n,setN]=useState(reduced?text.length:0),[support,setSupport]=useState(false),[word,setWord]=useState("");
+ const full=view?.phrase??"…",pages=useMemo(()=>paginate(full,96),[full]),[page,setPage]=useState(0),text=pages[Math.min(page,pages.length-1)],last=page>=pages.length-1,reduced=useMemo(()=>matchMedia("(prefers-reduced-motion: reduce)").matches,[]),[n,setN]=useState(reduced?text.length:0),[support,setSupport]=useState(false),[word,setWord]=useState("");
  const done=n>=text.length,blips=["lxSpeechLow","lxSpeechMid","lxSpeechHigh"] as const,base=useMemo(()=>[...name].reduce((a,c)=>a+c.charCodeAt(0),0)%3,[name]);
  useEffect(()=>{if(done)return;const id=setInterval(()=>setN(x=>{const m=Math.min(text.length,x+1);if(m%4===0&&text[m-1]!==" ")playSfx(blips[(base+(m/4)%2)%3]);return m;}),28);return()=>clearInterval(id);},[done,text]);
  const choices=view?.choices??[];
- function advance(){if(!done){setN(text.length);return;}if(!choices.length){playSfx("lxClose");view?onConfirm():onClose();}}
+ function advance(){if(!done){setN(text.length);return;}if(!last){playSfx("lxOpen");setPage(page+1);setN(reduced?pages[page+1].length:0);setWord("");return;}if(!choices.length){playSfx("lxClose");view?onConfirm():onClose();}}
  const shown=text.slice(0,n),terms=(view?.glossary??[]).filter(g=>g.target).sort((a,b)=>b.target.length-a.target.length);
  const parts=terms.length?shown.split(new RegExp("("+terms.map(g=>g.target.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","i")):[shown];
  return <div className="sanctuary-dialogue" ref={panelRef} inert={inert} role="dialog" aria-label={name} onClick={advance}>
@@ -112,10 +113,9 @@ function DialogueBubble({panelRef,inert,view,name,face,target,onConfirm,onChoose
    <div className="sanctuary-face" aria-hidden="true" style={{backgroundImage:'url("'+face.src+'")'}}/>
    <div className="sanctuary-bubble">
     <b className="sanctuary-speaker">{name}</b>
-    <p lang={target} className="sanctuary-spoken-line">{parts.map((p,i)=>{const g=terms.find(t=>t.target.toLowerCase()===p.toLowerCase());return g?<button type="button" key={i} className="sanctuary-word" onClick={e=>{e.stopPropagation();playSfx("lxWord");setWord(word===g.support?"":g.support);}}>{p}</button>:<Fragment key={i}>{p}</Fragment>;})}</p>
+    {done&&support&&view?<p className="sanctuary-spoken-line sanctuary-translation">{view.support}</p>:<p lang={target} className="sanctuary-spoken-line">{parts.map((p,i)=>{const g=terms.find(t=>t.target.toLowerCase()===p.toLowerCase());return g?<button type="button" key={i} className="sanctuary-word" onClick={e=>{e.stopPropagation();playSfx("lxWord");setWord(word===g.support?"":g.support);}}>{p}</button>:<Fragment key={i}>{p}</Fragment>;})}</p>}
     {word&&<p className="sanctuary-word-tip">{word}</p>}
-    {done&&support&&view&&<p className="sanctuary-translation">{view.support}</p>}
-    {done&&<div className="sanctuary-bubble-foot">{view&&<button type="button" className="sanctuary-q" aria-label={qLabel} aria-pressed={support} onClick={e=>{e.stopPropagation();playSfx("lxTranslate");setSupport(!support);}}>?</button>}{!choices.length&&<button type="button" className="sanctuary-next" aria-label={nextLabel} onClick={e=>{e.stopPropagation();advance();}}>▼</button>}</div>}
+    {done&&<div className="sanctuary-bubble-foot">{view&&<button type="button" className="sanctuary-q" aria-label={qLabel} aria-pressed={support} onClick={e=>{e.stopPropagation();playSfx("lxTranslate");setSupport(!support);}}>?</button>}{(!choices.length||!last)&&<button type="button" className="sanctuary-next" aria-label={nextLabel} onClick={e=>{e.stopPropagation();advance();}}>▼</button>}</div>}
    </div>
   </div>
   {done&&choices.length>0&&<div className="sanctuary-choices">{choices.map(o=><button type="button" key={o.id} onClick={e=>{e.stopPropagation();onChoose(o.id);}}>{o.label}</button>)}</div>}
