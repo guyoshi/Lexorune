@@ -232,3 +232,5 @@
 .room-shelf-nav{display:flex;align-items:center;justify-content:center;gap:12px}.room-shelf-nav button{width:44px;min-height:44px;margin:0;padding:8px;display:grid;place-items:center}.room-shelf-nav svg{width:20px;height:20px}.shelf-next svg{transform:rotate(180deg)}.room-shelf-nav small{min-width:72px;text-align:center;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.room-shelf .room-shelf-rail{grid-auto-columns:calc((100% - 12px)/2)}.room-shelf-rail>.room-item{padding:9px!important;min-height:180px}.room-interior:has(.room-showcase) .room-hero{max-height:18dvh}.room-shelf .room-item-copy small{font-size:.77rem}}
 @media(max-width:340px){.room-shelf .room-shelf-rail{grid-auto-columns:85%}}
+
+.cinema-category{min-width:0;display:grid;gap:6px}.cinema-category h3{margin:8px 0 0;font-size:1rem;font-weight:700}.cinema-external-indicator{display:flex;align-items:center;justify-content:flex-end;gap:5px;color:#ead3bf;font-size:.75rem}.cinema-external-indicator svg{width:16px;height:16px;flex-shrink:0}

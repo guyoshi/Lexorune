@@ -1,10 +1,12 @@
 // Explicit outbound sessions, not local Film items or licensed copies.
 // A phase marks thematic readiness, NOT mastery of the complete external video.
 import type {CollectionLocale,Pair} from "./model.ts";
-type ExternalSource={id:string;title:string;locale:CollectionLocale;source:string;credit:string;phase:string;phaseNumber:number;requiredPhases:readonly string[];label:Pair;selection:Pair;newLanguage:readonly string[];provider:"voa"|"bc"|"videoele"|"youtube";status:"external-link";reviewedOn:string};
+import type {CinemaCategory} from "./cinema-categories.ts";
+export type ExternalSource={category:CinemaCategory;id:string;title:string;locale:CollectionLocale;source:string;credit:string;phase:string;phaseNumber:number;requiredPhases:readonly string[];label:Pair;selection:Pair;newLanguage:readonly string[];provider:"voa"|"bc"|"videoele"|"youtube";status:"external-link";reviewedOn:string};
 export const cinemaSources:readonly ExternalSource[]=[
   {
     "id": "voa-welcome",
+    "category": "introductions",
     "title": "Welcome!",
     "locale": "en-US",
     "source": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",
@@ -35,6 +37,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "voa-what-is-it",
+    "category": "objects",
     "title": "What Is It?",
     "locale": "en-US",
     "source": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html",
@@ -70,6 +73,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "bc-meeting",
+    "category": "introductions",
     "title": "Meeting new people",
     "locale": "en-GB",
     "source": "https://learnenglish.britishcouncil.org/free-resources/speaking/a1/meeting-new-people",
@@ -102,6 +106,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "bc-understanding",
+    "category": "communication",
     "title": "Checking understanding",
     "locale": "en-GB",
     "source": "https://learnenglish.britishcouncil.org/free-resources/speaking/a1/checking-understanding",
@@ -134,6 +139,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "videoele-nombre",
+    "category": "introductions",
     "title": "¿Cómo se llama?",
     "locale": "es-ES",
     "source": "https://www.videoele.com/A1-Como-se-llama.html",
@@ -163,6 +169,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "videoele-preguntas",
+    "category": "objects",
     "title": "¿Qué, dónde, cómo?",
     "locale": "es-ES",
     "source": "https://www.videoele.com/A1-que-donde-como.html",
@@ -196,6 +203,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "sp-introductions",
+    "category": "introductions",
     "title": "Spanish Introductions and Greetings",
     "locale": "es-MX",
     "source": "https://www.youtube.com/watch?v=Dji9oiC8c3k",
@@ -227,6 +235,7 @@ export const cinemaSources:readonly ExternalSource[]=[
   },
   {
     "id": "sp-buena-gente",
+    "category": "daily-life",
     "title": "Buena Gente · T1 E1",
     "locale": "es-MX",
     "source": "https://www.youtube.com/watch?v=LtCorVH5ukU",

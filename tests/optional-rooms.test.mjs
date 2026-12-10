@@ -90,7 +90,7 @@ test("external screenings are locale-scoped, outbound links and phase gated, nev
  for(const locale of ["en-GB","en-US","es-ES","es-MX"]){const sources=cinemaSourcesFor(locale);assert.equal(sources.length,2);assert.equal(eligibleCinemaSources(locale,[],true).length,2);assert.equal(eligibleCinemaSources(locale,[]).length,0);
  for(const source of sources){assert.ok(source.requiredPhases.includes("village.objects"));assert.ok(source.requiredPhases.includes("island.boss"));assert.ok(source.requiredPhases.includes(source.phase));assert.equal(source.status,"external-link");assert.equal(new URL(source.source).protocol,"https:");assert.ok(!collectionCatalogue.some(x=>x.id===source.id));assert.ok(eligibleCinemaSources(locale,source.requiredPhases).includes(source));assert.ok(!eligibleCinemaSources(locale,source.requiredPhases.filter(x=>x!=="village.objects")).includes(source));}}
  assert.equal(new Set(cinemaSources.map(x=>x.source)).size,8);
- const ui=read("src/RoomCollection.tsx");assert.match(ui,/eligibleCinemaSources\(variant,approved,preview\)/);assert.match(ui,/href=\{item.source\} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer"/);assert.match(ui,/Sessões externas/);
+ const ui=read("src/RoomCollection.tsx");assert.match(ui,/eligibleCinemaSources\(variant,approved,preview\)/);assert.match(ui,/href=\{item.source\} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer"/);assert.doesNotMatch(ui,/Sessões externas/);assert.match(ui,/groupCinema\(/);assert.match(ui,/cinema-category/);
 });
 
 import {huntRound,huntObjects,huntPhrase,soundHuntGames,huntLocales} from "../src/lib/collections/sound-hunt.ts";
@@ -176,4 +176,10 @@ test("deployed market frame has an exact same-origin exception without weakening
  for(const path of [root,root+"/",root+"/index.html"]){const h=effective(path);assert.equal(h.has("x-frame-options"),false);assert.equal(h.get("content-security-policy"),"frame-ancestors 'self'");assert.equal(h.get("x-content-type-options"),"nosniff");}
  for(const path of ["/","/index.html","/studio","/settings",root+"/art/floor.svg","/collections/games/another/index.html"]){assert.equal(effective(path).get("x-frame-options"),"DENY");}
  const frame=read("src/MercadoEncantado.tsx");assert.match(frame,/sandbox="allow-scripts"/);assert.match(frame,/event\.source!==frame\.current\?\.contentWindow\|\|event\.origin!=="null"/);
+});
+
+import {groupCinema} from "../src/lib/collections/cinema-categories.ts";
+test("Cinema mixes originals and official links in the same thematic shelves",()=>{
+ for(const locale of ["en-GB","en-US","es-ES","es-MX"]){const films=collectionCatalogue.filter(x=>x.kind==="cinema"&&x.locale===locale),external=cinemaSourcesFor(locale),groups=groupCinema(films,external);const entries=groups.flatMap(g=>g.entries);assert.equal(entries.length,films.length+2);assert.ok(entries.every(e=>e.item.locale===locale));assert.ok(groups.every(g=>g.entries.length));assert.equal(entries.filter(e=>e.type==="external").length,2);}
+ const mexican=groupCinema(collectionCatalogue.filter(x=>x.kind==="cinema"&&x.locale==="es-MX"),cinemaSourcesFor("es-MX")).find(x=>x.id==="daily-life");assert.ok(mexican.entries.some(x=>x.type==="film"));assert.ok(mexican.entries.some(x=>x.type==="external"));
 });

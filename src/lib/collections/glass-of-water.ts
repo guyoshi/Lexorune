@@ -7,7 +7,7 @@ const transcript={
 } as const;
 export const glassOfWaterFilms:readonly Film[]=(["en-GB","en-US","es-ES","es-MX"] as const).map(locale=>{
  const lang=locale.startsWith("es")?"es":"en";
- return {kind:"cinema",id:"a-glass-of-water-"+locale.toLowerCase(),version:1,locale,
+ return {kind:"cinema",category:"daily-life",id:"a-glass-of-water-"+locale.toLowerCase(),version:1,locale,
   title:lang==="es"?"Un vaso de agua":"A Glass of Water",
   description:["Ana pede água num café de Lexoland e descobre o caminho para a estação.","Ana asks for water in a Lexoland café and finds the way to the station."],
   minutes:1,requiredPhases:["island.greet","island.courtesy","island.need","island.help","island.location","village.objects","city.menu"],

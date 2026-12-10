@@ -1,3 +1,4 @@
+import type {CinemaCategory} from "./cinema-categories.ts";
 // Authorial optional content, separate from lesson grades and review evidence.
 export type RoomKind="library"|"cinema"|"games";
 export type CollectionLocale="en-GB"|"en-US"|"es-ES"|"es-MX";
@@ -19,7 +20,7 @@ export type Gloss={term:string;meaning:Pair;phaseId?:string};
 export type Segment={text:string;speaker?:string;glossary?:readonly Gloss[]};
 export type BookQuestion={prompt:Pair;choices:readonly {label:Pair;symbol:string}[];answer:number};
 export type Book=Base&{kind:"library";genre:Genre;pages:readonly (readonly Segment[])[];narration:"device"|"approved-course-audio"|"recorded-book";recordedAudioRoot?:string;illustrations?:readonly {src:string;alt:Pair}[];titleGlossary?:readonly Gloss[];questions?:readonly BookQuestion[]};
-export type Film=Base&{kind:"cinema";video:string;captions:string;transcript:readonly string[];supportCaptions?:Readonly<Record<string,string>>};
+export type Film=Base&{kind:"cinema";category?:CinemaCategory;video:string;captions:string;transcript:readonly string[];supportCaptions?:Readonly<Record<string,string>>};
 export type Game=Base&{kind:"games";engine:string};
 export type CollectionItem=Book|Film|Game;
 export const itemKey=(item:CollectionItem)=>item.id+":v"+item.version;
