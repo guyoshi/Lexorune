@@ -25,6 +25,20 @@ test("quality is opt-in, server-only sampling with expiry and restricted studio 
  assert.ok(edge.indexOf("user.data.user.id!==uid")<edge.indexOf('if(b.action==="quality_snapshot")'));
  assert.match(settings,/p_enabled:null/);
  assert.match(settings,/change\(false\)/);
- assert.match(read("src/Studio.tsx"),/section==="quality"&&<StudioLessonQuality\/>/);
+ assert.match(read("src/Studio.tsx"),/section==="quality"&&<><StudioLessonQuality\/><StudioProductFeedback\/>/);
  assert.doesNotMatch(read("src/StudioLessonQuality.tsx"),/island_study_receipts|service_role|learner_personal_memory/);
+});
+
+test("app suppresses pull-to-refresh, preserves subtle phase art and separates support from AI",()=>{
+ const css=read("src/styles.css"),aid=read("src/NativeLessonAid.tsx"),feedback=read("src/ProductFeedback.tsx"),sql=read("supabase/staging/product_feedback_pilot.sql"),edge=read("supabase/functions/studio/index.ts");
+ assert.match(css,/html,body\{overscroll-behavior-y:none\}/);
+ assert.match(css,/rgba\(245,242,233,\.92\)/);assert.match(css,/rgba\(23,33,43,\.92\)/);
+ assert.match(css,/var\(--scene-light,none\)/);assert.match(css,/var\(--scene-dark,none\)/);
+ assert.match(aid,/kind==="lesson_help"\?"tip-button":"aid-link"/);
+ assert.match(feedback,/if\(!available\)return null/);assert.match(feedback,/lexorune_send_feedback/);
+ assert.doesNotMatch(feedback,/invokeNativeAi|Groq|MediaRecorder/);
+ assert.match(sql,/insert into lexorune_feedback_private.config values\(true,false\)/);
+ assert.match(sql,/on delete cascade/);assert.match(sql,/pg_advisory_xact_lock/);
+ assert.match(sql,/revoke all on function public.studio_product_feedback/);
+ assert.ok(edge.indexOf("user.data.user.id!==uid")<edge.indexOf('if(b.action==="product_feedback_list")'));
 });
