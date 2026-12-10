@@ -1,0 +1,31 @@
+import {earlyPhases,target} from "./early-island.ts";
+import {greetingActivities,greetingContentRevision} from "./worlds/island/greet-next.ts";
+import type {TargetLocale} from "./study/core.ts";
+
+// Provider-independent curriculum identity. Only authored phrases enter research.
+export type NativeExampleKey={phase:string;chunk:string;variant:TargetLocale;phrase:string};
+export type ResearchQuery=NativeExampleKey&{revision:string;query:string;language:"english"|"spanish";accent:"uk"|"us"|"es"|"la";url:string};
+export const nativeVariants:readonly TargetLocale[]=["en-GB","en-US","es-ES","es-MX"];
+export const youGlishIntegration=Object.freeze({status:"permission-pending",enabled:false,contact:"https://youglish.com/contact",docs:"https://youglish.com/api/doc/js-api"} as const);
+const regional={ "en-GB":{language:"english",accent:"uk"}, "en-US":{language:"english",accent:"us"}, "es-ES":{language:"spanish",accent:"es"}, "es-MX":{language:"spanish",accent:"la"}} as const;
+const queryText=(s:string)=>s.normalize("NFC").replace(/[¡!¿?.;,]+/g,"").trim();
+export function researchQueries(variant:TargetLocale,phase:string,revision:"legacy"|"candidate"="legacy"):ResearchQuery[]{
+ const p=earlyPhases.find(x=>x.id===phase);
+ if(!p||revision==="candidate"&&phase!=="island.greet")return [];
+ const chunks=revision==="candidate"?greetingActivities(variant,"practice").filter(a=>a.kind==="discover").map(a=>a.chunk):p.chunks;
+ const seen=new Set<string>();
+ return chunks.flatMap(chunk=>{
+  if(seen.has(chunk.id))return [];seen.add(chunk.id);
+  const phrase=target(chunk,variant),query=queryText(phrase),region=regional[variant];
+  if(!query||query.length>160)return [];
+  // Ordinary external research link; no widget, script, API call or automatic loading.
+  return [{phase,chunk:chunk.id,variant,phrase,revision:revision==="candidate"?greetingContentRevision:"legacy",query,...region,url:"https://youglish.com/pronounce/"+encodeURIComponent(query)+"/"+region.language}];
+ });
+}
+// A reviewed, self-hosted example needs no external provider or cookies.
+// Future authorised providers implement this same selection contract; never download a YouGlish clip.
+export type LicensedNativeClip=NativeExampleKey&{id:string;provider:"local";src:string;captions:string;source:string;rights:string;reviewedOn:string;durationSeconds:number;transcript:string;approved:true};
+export const approvedNativeClips:readonly LicensedNativeClip[]=Object.freeze([]);
+export function nativeClipFor(key:NativeExampleKey,clips:readonly LicensedNativeClip[]=approvedNativeClips){
+ return clips.find(c=>c.approved===true&&c.provider==="local"&&c.phase===key.phase&&c.chunk===key.chunk&&c.variant===key.variant&&c.phrase===key.phrase&&c.durationSeconds>=1&&c.durationSeconds<=12&&/^\/media\/native\/[a-zA-Z0-9_-]+\.mp4$/.test(c.src)&&/^\/media\/native\/[a-zA-Z0-9_-]+\.vtt$/.test(c.captions)&&!!c.source.trim()&&!!c.rights.trim()&&!!c.transcript.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(c.reviewedOn));
+}
