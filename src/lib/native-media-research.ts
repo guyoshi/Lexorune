@@ -28,3 +28,25 @@ export function createEditorialDraft(row:ResearchQuery,sourceUrl:string,notes:st
  return {phase:row.phase,chunk:row.chunk,variant:row.variant,phrase:row.phrase,revision:row.revision,sourceUrl:u.href,notes:notes.trim(),status:"pending-review",approved:false};
  }catch{return null;}
 }
+
+export const editorialDraftLimit=1000;
+export function editorialDraftKey(d:EditorialDraft){return JSON.stringify([d.phase,d.chunk,d.variant,d.revision,d.sourceUrl]);}
+// Reconstruct from the authoritative curriculum; imported data can never grant approval.
+export function importEditorialDrafts(raw:string):EditorialDraft[]|null{
+ if(raw.length>2000000)return null;
+ try{
+  const data=JSON.parse(raw);
+  if(!data||data.schema!=="lexorune-native-editorial-v1"||data.status!=="research-only"||!Array.isArray(data.drafts)||data.drafts.length>editorialDraftLimit)return null;
+  const result=new Map<string,EditorialDraft>();
+  for(const d of data.drafts){
+   if(!d||typeof d!=="object"||d.approved!==false||d.status!=="pending-review"||!nativeVariants.includes(d.variant)||typeof d.phase!=="string"||typeof d.sourceUrl!=="string"||typeof d.notes!=="string")return null;
+   const mode=d.revision==="legacy"?"legacy":"candidate";
+   const row=researchQueries(d.variant,d.phase,mode).find(r=>r.chunk===d.chunk&&r.revision===d.revision&&r.phrase===d.phrase);
+   if(!row)return null;
+   const draft=createEditorialDraft(row,d.sourceUrl,d.notes);
+   if(!draft)return null;
+   result.set(editorialDraftKey(draft),draft);
+  }
+  return [...result.values()];
+ }catch{return null;}
+}
