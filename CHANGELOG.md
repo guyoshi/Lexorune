@@ -1,4 +1,7 @@
 # Changelog
+## 10/12/2026 — Lexovila: toque no morador
+- Sem tremida ao tocar; o morador para, olha para baixo (de frente) e, ao tocar fora, retoma a rota de onde parou.
+
 ## 10/12/2026 — Lexovila: causa real do efeito "carrossel"
 - O botão global tinha `transition: background .16s`, que animava o `background-position` do sprite a cada troca de quadro (deslizava pelas células). O sprite agora tem `transition:none`.
 

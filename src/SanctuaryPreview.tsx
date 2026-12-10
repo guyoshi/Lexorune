@@ -86,11 +86,11 @@ function Actor({world,resident,atlas,src,paused,picked,zoom,label,relevant,onSel
   const first=patrolPosition(route,time.current);setPose(first);if(positionRef)positionRef.current={x:first.x,y:first.y};
   const stop=()=>{cancelAnimationFrame(raf);raf=0;last=0;};
   const tick=(now:number)=>{raf=requestAnimationFrame(tick);if(!last){last=now;return;}if(now-last<40)return;time.current+=Math.min(.2,(now-last)/1000);last=now;const p=patrolPosition(route,time.current);if(positionRef)positionRef.current={x:p.x,y:p.y};setPose(p);};
-  const update=()=>{stop();if(paused||document.hidden||mq.matches||route.length<2)return;raf=requestAnimationFrame(tick);};
+  const update=()=>{stop();if(paused||picked||document.hidden||mq.matches||route.length<2)return;raf=requestAnimationFrame(tick);};
   update();document.addEventListener("visibilitychange",update);mq.addEventListener("change",update);
   return()=>{stop();document.removeEventListener("visibilitychange",update);mq.removeEventListener("change",update);};
- },[route,paused]);
- const frame=paused||!pose.moving?pose.row*3:pose.frame;
+ },[route,paused,picked]);
+ const frame=picked?0:paused||!pose.moving?pose.row*3:pose.frame;
  return <div className="sanctuary-actor" style={{left:Math.round(pose.x-atlas.drawWidth/2),top:Math.round(pose.y-atlas.drawHeight),width:atlas.drawWidth,height:atlas.drawHeight,zIndex:Math.round(pose.y)+1}}>
   <button type="button" className="sanctuary-resident" aria-label={label} aria-pressed={picked} onClick={onSelect} style={{...spriteStyle(atlas,frame,src),left:0,top:0} as CSSProperties}>{relevant&&!picked&&<span className="sanctuary-bang" aria-hidden="true">!</span>}</button>
   {picked&&<div className="sanctuary-icons" style={{transform:"translateX(-50%) scale("+(1/zoom)+")"}}><button type="button" aria-label={talkLabel} onClick={onTalk}><RuneIcon name="chat"/></button><button type="button" aria-label={infoLabel} onClick={onInfo}><RuneIcon name="info"/></button></div>}
