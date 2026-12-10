@@ -14,7 +14,7 @@ test("video inventory includes both published assets and clearly separated previ
  assert.equal(validVideoHealthItem({...c,end:c.start+13}),false);
 });
 test("monitor distinguishes missing, temporary, invalid, redirect and bad captions",async()=>{
- const c=videoHealthItems.find(c=>c.scope==="preview");
+ const c={...videoHealthItems.find(c=>c.scope==="preview"),alternates:[]};
  assert.equal((await inspectVideo(c,async()=>video())).status,"available");
  assert.equal((await inspectVideo(c,async()=>new Response(null,{status:404}))).status,"missing");
  assert.equal((await inspectVideo(c,async()=>new Response(null,{status:503}))).status,"temporary-failure");
@@ -43,4 +43,10 @@ test("Studio shows exceptions by default and daily media job includes videos",()
  assert.match(read("src/NativeExamplesAdmin.tsx"),/<VideoHealthAdmin\/>/);
  assert.match(read(".github/workflows/media-health.yml"),/scripts\/check-video-health\.mjs/);
  assert.match(read(".github/workflows/media-health.yml"),/video-health-report\.json/);
+});
+
+test("missing or rate-limited preview can recover using an actual alternate rendition, without approving it",async()=>{
+ const c=videoHealthItems.find(c=>c.scope==="preview");const alt=c.alternates[0];
+ for(const code of [404,410,429]){const result=await inspectVideo(c,async url=>url===alt?video():new Response(null,{status:code}));assert.equal(result.status,"alternative-available");assert.equal(result.replacementUrl,alt);assert.equal(result.primaryStatus,code===429?"temporary-failure":"missing");}
+ assert.equal((await inspectVideo(c,async()=>new Response(null,{status:410}))).status,"missing");
 });

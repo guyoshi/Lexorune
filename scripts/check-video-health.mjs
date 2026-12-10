@@ -26,6 +26,13 @@ export async function inspectVideoResource(url,kind,request=fetch){
 export async function inspectVideo(item,request=fetch){
  if(!validVideoHealthItem(item))return {status:"invalid-catalogue"};
  const result=await inspectVideoResource(item.scope==="lesson"?base+item.src:item.src,"video",request);
+ if(result.status!=="available"&&item.scope==="preview"){
+  for(const src of item.alternates??[]){
+   if(src===item.src||!validVideoHealthItem({...item,src}))continue;
+   const alternative=await inspectVideoResource(src,"video",request);
+   if(alternative.status==="available")return {...result,status:"alternative-available",primaryStatus:result.status,replacementUrl:src};
+  }
+ }
  if(result.status!=="available"||!item.captions)return result;
  const captions=await inspectVideoResource(base+item.captions,"captions",request);
  return captions.status==="available"?{...result,captions}: {...result,status:"captions-"+captions.status,captions};
@@ -37,10 +44,10 @@ export async function run(){
   const group=videoHealthItems.slice(i,i+4);
   results.push(...await Promise.all(group.map(async c=>({id:c.id,phase:c.phase,variant:c.variant,scope:c.scope,source:c.source,...await inspectVideo(c)}))));
  }
- const report={checkedAt:new Date().toISOString(),results};
+ const report={checkedAt:new Date().toISOString(),results:results.map(r=>({...r,action:r.status==="available"?"none":r.status==="alternative-available"?"use-verified-rendition; review-primary":r.status.includes("temporary")||r.status.includes("network")?"retry; do not remove":r.scope==="lesson"?"review approved replacement; learner fallback active":"review source; find replacement"}))};
  await writeFile("video-health-report.json",JSON.stringify(report,null,2)+"\n");
  const bad=results.filter(r=>r.status!=="available");
- const summary="## Video health\n\n"+report.checkedAt+"\n\n"+results.length+" checked · "+bad.length+" to investigate\n\n| ID | Stage | Scope | Status | HTTP |\n|---|---|---|---|---|\n"+bad.map(r=>"| "+r.id+" | "+r.phase+" | "+r.scope+" | "+r.status+" | "+(r.http??"—")+" |").join("\n")+"\n\nHTTP/MIME checks only; not proof of playback, editorial quality or permanent removal. Learner fallback is independent.\n";
+ const summary="## Video health\n\n"+report.checkedAt+"\n\n"+results.length+" checked · "+bad.length+" to investigate\n\n| ID | Stage | Scope | Status | HTTP | Replacement |\n|---|---|---|---|---|---|\n"+bad.map(r=>"| "+r.id+" | "+r.phase+" | "+r.scope+" | "+r.status+" | "+(r.http??"—")+" | "+(r.replacementUrl??"—")+" |").join("\n")+"\n\nHTTP/MIME checks only; not proof of playback, editorial quality or permanent removal. Learner fallback is independent.\n";
  console.log(summary);if(process.env.GITHUB_STEP_SUMMARY)await appendFile(process.env.GITHUB_STEP_SUMMARY,summary);
  if(bad.length)process.exitCode=1;
 }
