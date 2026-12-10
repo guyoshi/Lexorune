@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+import {compactGreetingActivities} from "../src/lib/worlds/island/greet-next.ts";
+import {target} from "../src/lib/early-island.ts";
+import {comprehensionCue} from "../src/lib/learning-cues.ts";
+const origin="http://127.0.0.1:5173";
+for(let i=0;i<40;i++){try{if((await fetch(origin+"/tests/studio-preview.html")).ok)break;}catch{}await new Promise(r=>setTimeout(r,500));}
+const browser=await chromium.launch({channel:"chrome",headless:true,args:["--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream"]});
+try{
+ for(const variant of ["en-GB","en-US","es-ES","es-MX"]){
+ const theme=variant.endsWith("GB")||variant.endsWith("ES")?"light":"dark";
+ const ui=variant.endsWith("US")||variant.endsWith("ES")?"en-GB":"pt-BR",en=ui==="en-GB",l=(pt,gb)=>en?gb:pt;
+ const c=await browser.newContext({viewport:{width:360,height:640},isMobile:true,hasTouch:true,locale:ui,colorScheme:theme,permissions:["microphone"]});
+ await c.addInitScript(({theme,ui})=>{localStorage.setItem("lexorune:ui-locale",ui);document.documentElement.dataset.theme=theme;},{theme,ui});
+ await c.route("https://**/*",r=>r.abort()); // Deliberate external media/network loss. No learner writes or paid services.
+ const p=await c.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));p.setDefaultTimeout(12000);
+ await p.goto(origin+"/tests/studio-preview.html?greetings=1");
+ const card=p.locator(".studio-card").filter({has:p.getByRole("heading",{name:l("Nova aula de Cumprimentos","New Greetings lesson"),exact:true})});
+ const click=(pt,gb)=>card.getByRole("button",{name:l(pt,gb),exact:true}).click();
+ await card.getByLabel(l("Variante da nova aula","New lesson variety")).selectOption(variant);
+ await click("Experimentar nova aula","Try new lesson");await click("Iniciar missão","Start mission");
+ const practice=compactGreetingActivities(variant,"practice");
+ for(const [i,a] of practice.entries()){
+  await card.locator('progress[value="'+i+'"]').waitFor();await card.locator('[data-kind="'+a.kind+'"]').waitFor();
+  if(i===0){
+   const b=card.locator(".lesson-primary");await b.scrollIntoViewIfNeeded();
+   const pos=await b.boundingBox();assert.ok(pos&&pos.y>=0&&pos.y+pos.height<=640+2,"CTA not visible");
+   assert.equal(await p.locator("html").getAttribute("data-theme"),theme);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),"horizontal overflow");
+   await p.screenshot({path:"reference-"+variant+"-"+theme+".png"});
+  }
+  if(a.kind==="discover")await click("Continuar","Continue");
+  else if(a.kind==="repeat"){
+   const advance=card.getByRole("button",{name:l("Já pratiquei","I've practised"),exact:true});assert.equal(await advance.isEnabled(),false);
+   if(i===1&&variant==="en-GB"){
+    // Real MediaRecorder in Chrome with a synthetic microphone, not a human pronunciation validation.
+    const rec=card.locator(".hold-record");await rec.scrollIntoViewIfNeeded();const box=await rec.boundingBox();assert.ok(box);
+    await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();
+    await card.getByRole("button",{name:"Solte para parar"}).waitFor();await p.waitForTimeout(1400);await p.mouse.up();
+    await card.getByRole("button",{name:"Apagar gravação"}).waitFor();
+    await p.waitForFunction(()=>!document.querySelector(".lesson-primary").disabled);
+    await click("Apagar gravação","Delete recording");await p.waitForFunction(()=>document.querySelector(".lesson-primary").disabled);
+   }
+   await click("Não posso gravar agora","I can't record right now");
+   if(i===1){await click("Voltar","Back");await click("Experimentar nova aula","Try new lesson");await click("Continuar de onde parei","Resume");}
+  }else{
+   if(a.kind==="listen"){await click("Não posso ouvir agora","I can't listen now");await card.locator(".choices").getByRole("button",{name:comprehensionCue(a.chunk,variant,ui),exact:true}).click();}
+   else if(a.kind==="choose")await card.locator(".choices").getByRole("button",{name:target(a.chunk,variant),exact:true}).click();
+   else await card.getByLabel(l("Sua resposta","Your answer"),{exact:true}).fill(target(a.chunk,variant));
+   await click("Verificar","Check");await card.locator(".adaptive-feedback").waitFor();await click("Continuar","Continue");
+  }
+ }
+ await click("Continuar","Continue");await card.getByRole("heading",{name:l("Na vida real","Real life"),exact:true}).waitFor();
+ assert.equal(await card.getByRole("button",{name:l("Já tentei","I've tried")}).isEnabled(),false);
+ await click("Não posso gravar agora","I can't record right now");await card.getByRole("heading",{name:l("Crie frases","Make phrases"),exact:true}).waitFor();
+ await click("Voltar","Back");await click("Experimentar nova aula","Try new lesson");await card.getByRole("heading",{name:l("Crie frases","Make phrases"),exact:true}).waitFor();
+ for(const id of ["morning","greet-day"]){const a=practice.find(x=>x.chunk.id===id);await card.getByLabel(l("Sua resposta","Your answer"),{exact:true}).fill(target(a.chunk,variant));await click("Verificar","Check");await click("Continuar","Continue");}
+ await click("Fazer desafio","Take challenge");
+ for(const mode of ["transfer","retention"]){
+  if(mode==="retention"){assert.equal(await card.getByRole("button",{name:l("Revisão de 24h","24-hour review"),exact:true}).count(),0);await click("Simular 24h (apenas teste)","Simulate 24h (test only)");await click("Revisão de 24h","24-hour review");}
+  for(const [i,a] of compactGreetingActivities(variant,mode).entries()){await card.locator('progress[value="'+i+'"]').waitFor();assert.equal(await card.locator(".phrase").count(),0);await card.getByLabel(l("Sua resposta","Your answer"),{exact:true}).fill(target(a.chunk,variant));await click("Continuar","Continue");}
+  await click("Continuar","Continue");await card.getByRole("heading",{name:l("Parabéns!","Congratulations!"),exact:true}).waitFor();await click("Continuar","Continue");
+ }
+ assert.equal(await card.locator(".phase-checklist .is-done").count(),5);
+ assert.deepEqual(errors,[]);await p.screenshot({path:"reference-"+variant+"-complete.png"});
+ console.log(variant,theme,ui,"full compact journey, media fallback, resume, oral gate and simulated retention passed");
+ await c.close();
+ }
+}finally{await browser.close();}
