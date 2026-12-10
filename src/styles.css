@@ -752,3 +752,22 @@ html,body{overscroll-behavior-y:none}
 .lesson-fit .greeting-discovery-photo .oral-scene{margin:0;max-height:min(28dvh,220px);overflow:hidden;border-radius:12px}
 .lesson-fit .greeting-discovery-photo .oral-scene figcaption{display:none}
 .lesson-fit .speech-skip-link{align-self:center;min-height:44px;width:auto;margin:2px 0;padding:5px 10px;color:var(--lesson-muted);font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
+
+/* Reconcile approved mobile fixes against the current daily journey, not the old dashboard. */
+.home-lexo-short-message{display:none}
+@media(max-width:999px){
+ :root{--mobile-content-gutter:clamp(14px,4vw,24px)}
+ .shell.signed-in:not(:has(.map-screen,.phase-scene,.bag-session,.studio)){padding-inline:calc(var(--mobile-content-gutter) + env(safe-area-inset-left)) calc(var(--mobile-content-gutter) + env(safe-area-inset-right))}
+ .shell.signed-in:has(.bag-session)>.panel,.phase-scene-card:not(:has(.lesson-fit)),.phase-scene:has(.stage-name) .phase-scene-card:not(:has(.lesson-fit)){padding-inline:calc(var(--mobile-content-gutter) + env(safe-area-inset-left)) calc(var(--mobile-content-gutter) + env(safe-area-inset-right));min-width:0}
+ .lesson-fit{padding-inline:calc(var(--mobile-content-gutter) + env(safe-area-inset-left)) calc(var(--mobile-content-gutter) + env(safe-area-inset-right))}
+ .lesson-fit .lesson-primary{width:min(calc(100% - var(--mobile-content-gutter) - var(--mobile-content-gutter) - env(safe-area-inset-left) - env(safe-area-inset-right)),592px)}
+ .adventure-dashboard .dashboard-body{padding-inline:0}
+ .adventure-dashboard .world-info>.home-stage-progress{display:none!important}
+ .adventure-dashboard .home-lexo-full-message{display:none}
+ .adventure-dashboard .home-lexo-short-message{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+ .home-lexo-short-message>span:first-child{min-width:0}
+ .home-lexo-short-message>.tip{flex:none}
+ .adventure-dashboard .tip-box{max-width:min(280px,calc(100vw - 48px - env(safe-area-inset-left) - env(safe-area-inset-right)));max-height:50dvh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+ .adventure-dashboard .home-lexo-short-message .tip-box{width:min(230px,60vw)}
+ .lesson-fit .tip-box,.bag-session .tip-box{max-height:50dvh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+}

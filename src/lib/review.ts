@@ -90,7 +90,7 @@ export function mistakeEpisodes(events:readonly LessonEvent[],now:Date,seeds:rea
   seen.add(e.id);const previous=map.get(k);
   if(e.result==="incorrect"){
    map.set(k,{active:true,occurrences:previous?.active?previous.occurrences+1:1,spellingOccurrences:(previous?.active?previous.spellingOccurrences:0)+(e.error_kind==="spelling"?1:0),unclassifiedOccurrences:(previous?.active?previous.unclassifiedOccurrences:0)+(e.error_kind==="spelling"?0:1),successfulRetests:0,lastErrorAt:t,lastRetestAt:t});
-  }else if(previous?.active&&t-previous.lastRetestAt>=day){
+  }else if(!e.error_kind&&previous?.active&&t-previous.lastRetestAt>=day){
    const successfulRetests=previous.successfulRetests+1;
    map.set(k,{...previous,successfulRetests,lastRetestAt:t,active:successfulRetests<2});
   }

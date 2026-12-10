@@ -2,3 +2,12 @@ import test from "node:test";import assert from "node:assert/strict";import {rea
 test("keyboard detection distinguishes typing from browser pinch",()=>{assert.equal(keyboardIsOpen(800,450,1,true),true);assert.equal(keyboardIsOpen(800,450,1.4,true),false);assert.equal(keyboardIsOpen(800,760,1,true),false);assert.equal(keyboardIsOpen(800,450,1,false),false);});
 test("haptic defaults and independent opt-out, short patterns",()=>{const old=hapticsEnabled();try{assert.equal(setHapticsEnabled(false),false);assert.equal(hapticsEnabled(),false);assert.equal(setHapticsEnabled(true),true);assert.equal(hapticsEnabled(),true);assert.ok(Object.values(hapticPatterns).flat().every(n=>n<50));}finally{setHapticsEnabled(old);}});
 test("mobile shell, map controls, inventory and settings use existing gates and accessible controls",()=>{const css=read("src/styles.css"),map=read("src/AdventureView.tsx"),bag=read("src/Review.tsx"),settings=read("src/SettingsView.tsx");assert.match(css,/@media\(max-width:999px\)/);assert.match(css,/data-keyboard-open/);assert.match(css,/env\(safe-area-inset-bottom\)/);assert.match(map,/data-sheet=\{sheet\}/);assert.match(map,/!canStart\|\|!remote\?\.pack/);assert.match(read("src/ArchipelagoMap.tsx"),/useMapPinch\(viewport/);assert.match(read("src/WorldAtlas.tsx"),/useMapPinch\(viewport/);assert.match(bag,/showModal\(\)/);assert.match(bag,/mobile-list-selected/);assert.match(settings,/data-mobile-open=\{mobileOpen\}/);assert.match(settings,/setHapticsEnabled\(!hapticOn\)/);assert.match(read("index.html"),/viewport-fit=cover/);assert.match(read("src/lib/sfx.ts"),/haptic\(result,"feedback:"\+key\)/);});
+
+
+test("recovered mobile preferences keep the current daily journey and one visible daily progress bar",()=>{
+ const css=read("src/styles.css"),home=read("src/AdventureView.tsx"),lexo=read("src/LexoGreeting.tsx");
+ assert.match(css,/--mobile-content-gutter:clamp\(14px,4vw,24px\)/);assert.match(css,/world-info>\.home-stage-progress\{display:none!important\}/);
+ assert.match(home,/desktop-only home-stage-progress/);assert.match(home,/home-daily-time/);assert.match(home,/Progresso e próximo objetivo/);assert.match(home,/1 revisão \+ 1 aula/);
+ assert.match(lexo,/home-lexo-short-message/);assert.match(lexo,/!line\.phrase&&!line\.immersion/);assert.match(css,/max-height:50dvh;overflow:auto/);
+ for(const path of ["src/ArchipelagoMap.tsx","src/WorldAtlas.tsx"])assert.doesNotMatch(read(path),/className="mobile-only map-zoom-controls"/);
+});
