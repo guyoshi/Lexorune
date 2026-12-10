@@ -180,7 +180,7 @@ jobs:
               if(name==='mobile'){
                 assert.ok(await sectionPicker.isVisible());
                 assert.equal(await studioNav.isVisible(),false);
-                assert.equal(await sectionPicker.locator('option').count(),11);
+                assert.equal(await sectionPicker.locator('option').count(),12);
                 assert.equal(await sectionPicker.locator('optgroup').count(),4);
                 const oldViewport=p.viewportSize();
                 await p.setViewportSize({width:360,height:640});
@@ -197,7 +197,7 @@ jobs:
               }else{
                 assert.ok(await studioNav.isVisible());
                 assert.equal(await sectionPicker.isVisible(),false);
-                assert.equal(await studioNav.getByRole('button').count(),11);
+                assert.equal(await studioNav.getByRole('button').count(),12);
               }
               await goSection('validation','Validação');
               await p.getByLabel('Resultado manual').selectOption('passed');
