@@ -134,6 +134,42 @@ jobs:
               await dialog.getByText('Charlie · Friends · Draw together',{exact:true}).waitFor();
               await p.screenshot({path:'lexovila-social-'+name+'.png'});
               assert.deepEqual(errors,[]);
+              await dialog.getByRole('button',{name:'Fechar',exact:true}).click();
+              await dialog.getByRole('button',{name:'Voltar',exact:true}).click();
+              await dialog.getByRole('alertdialog').getByRole('button',{name:'Sair',exact:true}).click();
+              await dialog.waitFor({state:'detached'});
+              // All four target varieties, both simulated viewport types. Work art is only loaded in the explicit all-residents sandbox.
+              const vcard=p.locator('.studio-card').filter({has:p.getByLabel('Variante da Lexovila')});
+              for(const [variant,title,rabbit,greeting] of [
+                ['en-GB','Lexoville','Oliver','Hello! My name is Oliver.'],
+                ['en-US','Lexoville','Oliver','Hello! My name is Oliver.'],
+                ['es-ES','Lexovilla','Saltín','¡Hola! Me llamo Saltín.'],
+                ['es-MX','Lexovilla','Saltín','¡Hola! Me llamo Saltín.']
+              ]){
+                await vcard.getByLabel('Variante da Lexovila').selectOption(variant);
+                await vcard.getByLabel('Horário da prévia').selectOption('day');
+                await vcard.getByLabel('Mostrar todos os animais (prévia artística)').check();
+                await vcard.getByRole('button',{name:'Reiniciar prévia'}).click();
+                await vcard.getByRole('button',{name:'Entrar na Lexovila (prévia)'}).click();
+                const d=p.getByRole('dialog',{name:title,exact:true});
+                await d.waitFor();
+                if(name==='desktop')await d.getByRole('button',{name:'Pular',exact:true}).click();
+                await d.getByRole('button',{name:'Continuar',exact:true}).click();
+                assert.equal(await d.locator('.sanctuary-resident').count(),15);
+                await d.getByRole('button',{name:'Álbum de habitantes'}).click();
+                assert.equal(await d.locator('.sanctuary-album button').count(),15);
+                assert.ok(await d.locator('.sanctuary-viewport').evaluate(el=>el.inert));
+                await d.locator('.sanctuary-album').getByRole('button',{name:rabbit,exact:true}).click();
+                await d.getByRole('button',{name:'Conversar',exact:true}).click();
+                await d.getByText(greeting,{exact:true}).waitFor();
+                await d.getByRole('button',{name:'Continuar',exact:true}).click();
+                await d.getByRole('button',{name:'Voltar',exact:true}).click();
+                assert.ok(await d.locator('.sanctuary-viewport').evaluate(el=>el.inert));
+                await d.getByRole('alertdialog').getByRole('button',{name:'Sair',exact:true}).click();
+                await d.waitFor({state:'detached'});
+              }
+              assert.deepEqual(errors,[]);
+              console.log(name,'all four target varieties and all 15 Work residents passed');
               denied=true;await p.goto(origin+'/tests/studio-preview.html');await p.getByText('Acesso não autorizado ou painel indisponível.').waitFor();
               assert.equal(await p.getByRole('button',{name:'Entrar na Lexovila (prévia)'}).count(),0);
               console.log(name,'studio-only gate, intro, dialogue, skip/reoffer, album, exit/reentry and access denial passed');
