@@ -100,5 +100,22 @@
       "Full moon in the night sky"
     ],
     "fallback": "greeting-night"
+  },
+  {
+    "id": "greeting-bye-cc0",
+    "sceneId": "greeting-bye",
+    "title": "XPT train leaving Wangaratta station — June 2022",
+    "author": "Alison Newman",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:XPT_train_leaving_Wangaratta_station_%E2%80%94_June_2022.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/XPT_train_leaving_Wangaratta_station_%E2%80%94_June_2022.jpg/960px-XPT_train_leaving_Wangaratta_station_%E2%80%94_June_2022.jpg",
+    "licenseReviewedOn": "2026-12-10",
+    "status": "pilot",
+    "alt": [
+      "Trem partindo da estação",
+      "Train departing the station"
+    ],
+    "fallback": "greeting-bye"
   }
 ]
