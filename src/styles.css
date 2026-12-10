@@ -743,3 +743,12 @@ html,body{overscroll-behavior-y:none}
 .inline-native-example .native-video-credit summary{display:flex;align-items:center;justify-content:center;min-height:28px;min-width:32px;cursor:pointer;list-style:none}
 .inline-native-example .native-video-credit summary::-webkit-details-marker{display:none}
 .inline-native-example .native-video-credit p,.inline-native-example .native-video-credit small{font-size:.75rem;line-height:1.35;overflow-wrap:anywhere}
+
+/* Discovery media stays compact and does not displace the lesson action. */
+.lesson-fit .greeting-discovery-photo{width:100%;max-width:420px;align-self:center;margin:0 auto}
+.lesson-fit .greeting-photo-frame{position:relative;overflow:hidden;aspect-ratio:16/9;max-height:min(28dvh,220px);margin:0;border-radius:12px;background:var(--lesson-card)}
+.lesson-fit .greeting-photo-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.lesson-fit .greeting-photo-frame img.loading{position:absolute;inset:0;opacity:0}
+.lesson-fit .greeting-discovery-photo .oral-scene{margin:0;max-height:min(28dvh,220px);overflow:hidden;border-radius:12px}
+.lesson-fit .greeting-discovery-photo .oral-scene figcaption{display:none}
+.lesson-fit .speech-skip-link{align-self:center;min-height:44px;width:auto;margin:2px 0;padding:5px 10px;color:var(--lesson-muted);font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
