@@ -46,6 +46,7 @@ export default function SoundHunt({item,active,onStart,onEnd,onResults,onFinish,
  useEffect(()=>{const hidden=()=>{if(document.hidden)abort();};document.addEventListener("visibilitychange",hidden);return()=>{stop();document.removeEventListener("visibilitychange",hidden);};},[]);
  useEffect(()=>{if(!active)abort();},[active]);
  useEffect(()=>{if(!active||stage!=="countdown")return;const timer=setTimeout(()=>{if(count>0){if(count===1)callbacks.current.onStart();setCount(n=>n-1);}else setStage("play");},count===0?550:850);return()=>clearTimeout(timer);},[count,stage,active]);
+ useEffect(()=>{if(active&&stage==="countdown")playSfx(count>0?"cdTick":"cdGo");},[count,stage]);
  useEffect(()=>{if(!active||stage!=="end")return;const timer=setTimeout(()=>{callbacks.current.onResults();callbacks.current.onFinish();setStage("results");},1100);return()=>clearTimeout(timer);},[stage,active]);
  useEffect(()=>{if(!active||stage!=="play")return;const t=setTimeout(listen,index===0?500:350);return()=>clearTimeout(t);},[stage,index,active]);
  function begin(){if(!active)return;prepareGameSounds();stop();setRound(huntRound());setIndex(0);setFound(0);setFirstTry(0);setAssisted(0);setCombo(0);setBest(0);setChip(null);setSelected(null);setAudio("idle");setTextHelp(false);lock.current=false;wrong.current=false;attempt.current=0;roundId.current=crypto.randomUUID();setCount(3);setStage("countdown");}

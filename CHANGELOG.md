@@ -1,4 +1,8 @@
 # Changelog
+## 10/12/2026 — Minigames: sons da contagem e do voltar
+- Contagem 3-2-1 com "tick" e GO com som (Caça ao Som: `cd-tick`/`cd-go`; Mercado Encantado: sons sintetizados mais altos).
+- Voltar ao salão de jogos (botão do salão e saída do jogo) toca o som de voltar.
+
 ## 10/12/2026 — Lexovila: toque no morador
 - Sem tremida ao tocar; o morador para, olha para baixo (de frente) e, ao tocar fora, retoma a rota de onde parou.
 
