@@ -1,4 +1,8 @@
 # Changelog
+## 10/12/2026 — Caça ao Som: um toque por rodada; Mercado em inglês
+- Caça ao Som: errar encerra a rodada (mostra e fala o objeto certo e passa à próxima); não dá mais para tentar outro item.
+- Mercado Encantado: título "Enchanted Market" nos idiomas ingleses e interface traduzida quando o app está em inglês (`ui=en`).
+
 ## 10/12/2026 — Lexovila: filtro da noite não cobre mais a interface
 - O mapa e seus filtros (cor, lua, vinheta, brilho das janelas, chuva) ficam isolados numa camada própria; botões, hora, contador, balões e painéis ficam sempre acima, sem tingimento.
 
