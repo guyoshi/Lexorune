@@ -1,0 +1,30 @@
+import {researchQueries,nativeVariants} from "./native-examples.ts";
+import type {ResearchQuery} from "./native-examples.ts";
+
+export type SourceLead={id:string;title:string;url:string;rightsUrl:string;status:"research";notePt:string;noteEn:string};
+// Source pages only, not approved clips. No invented timestamps, downloads or provider calls.
+const voaRights="https://learningenglish.voanews.com/p/6861.html";
+const texasRights="https://coerll.utexas.edu/coerll/oer/spanish-proficiency-exercises/";
+export function sourceLeads(row:ResearchQuery):SourceLead[]{
+ const leads:SourceLead[]=[
+  {id:"filmot",title:"Filmot",url:"https://filmot.com/",rightsUrl:"https://apiv1.filmot.com/terms",status:"research",notePt:"Pesquisar a expressão nas legendas. API e direitos de cada vídeo ainda a verificar.",noteEn:"Search captions for the expression. API and individual video rights still need review."},
+  {id:"youglish",title:"YouGlish",url:row.url,rightsUrl:"https://youglish.com/api/doc/js-api",status:"research",notePt:"Pesquisa editorial externa; integração comercial/mobile aguarda autorização.",noteEn:"External editorial research; commercial/mobile integration awaits permission."}
+ ];
+ if(row.variant==="en-US"){
+  if(row.phase==="island.greet"&&row.chunk==="hello")leads.unshift({id:"voa-welcome",title:"VOA · Lesson 1: Welcome!",url:"https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",rightsUrl:voaRights,status:"research",notePt:"Diálogo contém Hi; verificar se o trecho e a variante alternativa servem ao objetivo.",noteEn:"Dialogue contains Hi; check whether the segment and alternative form fit the objective."});
+  if(row.phase==="island.greet"&&row.chunk==="bye")leads.unshift({id:"voa-bye",title:"VOA · Lesson 2: Hello, I'm Anna!",url:"https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html",rightsUrl:voaRights,status:"research",notePt:"Transcrição contém Bye; localizar trecho, confirmar áudio, imagem e direitos.",noteEn:"Transcript includes Bye; locate the segment and verify audio, picture and rights."});
+  leads.push({id:"voa-course",title:"VOA · Let's Learn English 1",url:"https://learningenglish.voanews.com/p/5644.html",rightsUrl:voaRights,status:"research",notePt:"Acervo em inglês americano. Somente material original autorizado, com crédito.",noteEn:"American English collection. Original authorised material only, with attribution."});
+ }
+ if(row.variant.startsWith("es"))leads.push({id:"texas-spe",title:"UT Austin · Spanish Proficiency Exercises",url:"https://laits.utexas.edu/spe/",rightsUrl:texasRights,status:"research",notePt:"Acervo CC BY; verificar vídeo individual, expressão e origem do falante.",noteEn:"CC BY collection; verify individual video, phrase and speaker origin."});
+ if(row.variant==="es-MX"&&row.phase==="island.greet")leads.push({id:"texas-int01",title:"UT Austin · Social introductions",url:"https://laits.utexas.edu/spe/int01.html",rightsUrl:texasRights,status:"research",notePt:"Inclui falante de Monterrey. Não comprova a expressão-alvo; revisar o vídeo.",noteEn:"Includes a speaker from Monterrey. Target phrase not verified; review the video."});
+ return leads;
+}
+export function greetingMediaQueue(){
+ return nativeVariants.flatMap(variant=>researchQueries(variant,"island.greet","candidate").map(row=>({...row,priority:row.chunk==="hello"||row.chunk==="bye"?"first":"later",leads:sourceLeads(row)})));
+}
+export type EditorialDraft={phase:string;chunk:string;variant:ResearchQuery["variant"];phrase:string;revision:string;sourceUrl:string;notes:string;status:"pending-review";approved:false};
+export function createEditorialDraft(row:ResearchQuery,sourceUrl:string,notes:string):EditorialDraft|null{
+ try{const u=new URL(sourceUrl.trim());if(u.protocol!=="https:"||u.username||u.password||u.href.length>2048||notes.length>500)return null;
+ return {phase:row.phase,chunk:row.chunk,variant:row.variant,phrase:row.phrase,revision:row.revision,sourceUrl:u.href,notes:notes.trim(),status:"pending-review",approved:false};
+ }catch{return null;}
+}
