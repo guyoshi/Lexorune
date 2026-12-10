@@ -222,7 +222,7 @@ jobs:
               await revised.locator('[data-kind="discover"]').waitFor();
               await revised.getByRole('button',{name:'Continuar',exact:true}).click();
               await revised.locator('[data-kind="repeat"]').waitFor();
-              await revised.getByRole('button',{name:'Pular fala por agora'}).click();
+              await revised.getByRole('button',{name:'Não posso gravar agora'}).click();
               await revised.locator('[data-kind="discover"]').waitFor();
               await revised.getByRole('button',{name:'Voltar',exact:true}).click();
               await revised.getByRole('button',{name:'Experimentar nova aula'}).click();
@@ -230,7 +230,7 @@ jobs:
               await revised.locator('[data-kind="discover"]').waitFor();
               assert.equal(await revised.locator('progress').getAttribute('value'),'2');
               const targetLocale=name==='mobile'?'es-MX':'en-GB';
-              const {greetingActivities}=await import('./src/lib/worlds/island/greet-next.ts');
+              const {compactGreetingActivities:greetingActivities}=await import('./src/lib/worlds/island/greet-next.ts');
               const {target}=await import('./src/lib/early-island.ts');
               const {comprehensionCue}=await import('./src/lib/learning-cues.ts');
               const runBank=async(mode,from=0)=>{
@@ -240,7 +240,7 @@ jobs:
                   await revised.locator('progress[value="'+i+'"]').waitFor();
                   await revised.locator('[data-kind="'+a.kind+'"]').waitFor();
                   if(a.kind==='discover'){await revised.getByRole('button',{name:'Continuar',exact:true}).click();continue;}
-                  if(a.kind==='repeat'){await revised.getByRole('button',{name:'Pular fala por agora'}).click();continue;}
+                  if(a.kind==='repeat'){assert.equal(await revised.getByRole('button',{name:'Já pratiquei'}).isEnabled(),false);await revised.getByRole('button',{name:'Não posso gravar agora'}).click();continue;}
                   if(a.kind==='listen'){
                     await revised.getByRole('button',{name:'Não posso ouvir agora'}).click();
                     await revised.locator('.choices').getByRole('button',{name:comprehensionCue(a.chunk,targetLocale,'pt-BR'),exact:true}).click();
@@ -260,7 +260,8 @@ jobs:
               };
               await runBank('practice',2);
               await revised.getByRole('heading',{name:'Na vida real',exact:true}).waitFor();
-              await revised.getByRole('button',{name:'Já tentei'}).click();
+              assert.equal(await revised.getByRole('button',{name:'Já tentei'}).isEnabled(),false);
+              await revised.getByRole('button',{name:'Não posso gravar agora'}).click();
               await revised.getByRole('heading',{name:'Crie frases',exact:true}).waitFor();
               for(const id of ['morning','greet-day']){
                 const chunk=greetingActivities(targetLocale,'practice').find(a=>a.chunk.id===id).chunk;
