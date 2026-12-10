@@ -1,0 +1,40 @@
+# Aula 1 · Cumprimentos — pesquisa audiovisual complementar (10/12/2026)
+
+Status: pesquisa editorial, **não aprovação de mídia**. Base: main de Lexorune, `src/lib/native-examples.ts`, `src/lib/native-review-clips.ts`, `src/lib/native-media-research.ts`, `src/lib/worlds/island/greet-next.ts` e `EXTERNAL_MEDIA.md`. A candidata continua fechada ao aluno. Não substituir fallback, não baixar vídeo nem ativar fornecedor.
+
+## Inventário anterior
+Quatro prévias de Studio: Hello (Sprite Fright, 17.375–19.458, CC BY 4.0); Hola (Wikitongues/Azariah, 1.164–4.809, CC BY 3.0, Honduras, não Espanha/México); Good morning (Life with Father, 149.504–151.586, PD EUA); Good afternoon (NASA, 375.541–377.076, direitos individuais pendentes). Monitor anterior 48538271189: três URLs acessíveis por HTTP/MIME, Hola 429 transitório. Isso não prova reprodução, sotaque nem licença. Catálogo aprovado vazio.
+
+## Novas pistas prioritárias
+| Expressão / variante candidata | Evidência disponível | Fonte e direitos | Próxima verificação |
+|---|---|---|---|
+| Hola / Buenas tardes, es-MX | Sol P., Mexicali, Baja California; transcrição individual começa “Hola, buenas tardes.” | [UT Austin Beginning 09](https://www.laits.utexas.edu/spe/beg09.html); [catálogo COERLL CC BY](https://coerll.utexas.edu/coerll/materials/format/video-collection/) | Localizar arquivo individual e início/fim exatos, ouvir, conferir licença específica e consentimento. Prioridade alta. |
+| Good evening, en-GB candidata | Sarah Worthington apresenta palestra; legenda 5.330–12.480; ajustar limite para expressão completa e contexto mínimo após escuta. | [TimedText en-gb](https://commons.wikimedia.org/wiki/TimedText:%27Principle_and_Pragmatism_in_Developing_Private_Law%27-_2019_Cambridge_Freshfields_Lecture.webm.en-gb.srt), [arquivo](https://commons.wikimedia.org/wiki/File:%27Principle_and_Pragmatism_in_Developing_Private_Law%27-_2019_Cambridge_Freshfields_Lecture.webm); Cambridge Law Faculty, CC BY 3.0; transcodes indicados disponíveis. | Confirmar sotaque, frame, fala, licença/terceiros; contexto formal, não cotidiano. |
+| Good evening, en-US/GB não verificado | The Most Dangerous Game, 172.200–174.000; troca de saudações, duas vozes. | [legenda](https://commons.wikimedia.org/wiki/TimedText:The_Most_Dangerous_Game_(1932).webm.en.srt), [arquivo](https://commons.wikimedia.org/wiki/File:The_Most_Dangerous_Game_(1932).webm), PD EUA | Reserva de baixa prioridade: filme de suspense; território, idade, áudio, sotaque, cena. |
+| Good night, en-US não verificado | The Bat, 3027.545–3029.090; troca de despedidas. | [legenda](https://commons.wikimedia.org/wiki/TimedText:The_Bat_(1959)_by_Crane_Wilbur.webm.en.srt), [arquivo](https://commons.wikimedia.org/wiki/File:The_Bat_(1959)_by_Crane_Wilbur.webm), PD EUA | Reserva de baixa prioridade: filme de suspense; território, idade e imagem/áudio. |
+| Bye, en-US candidata | VOA Lesson 2, transcrição individual de Jonathan contém Bye em despedida. | [Lesson 2](https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html); [direitos VOA](https://learningenglish.voanews.com/p/6861.html) | Já era pista; confirmar versão original VOA, variante alternativa, tempo e direitos. Preferível a arquivo antigo. |
+| Have a good day, en-US candidata | Josh Earnest Calling Kansas City, resultado indexado contém a expressão de despedida. | [TimedText](https://commons.wikimedia.org/wiki/TimedText:Josh_Earnest_Calling_Kansas_City.webm.en.srt) | Página completa não abriu; sem tempo nem licença individual confirmados. Não inventar. |
+| Goodbye, en-GB candidata | GLAM-Wiki Revolution; legenda contém a expressão numa fala citada. | [legenda](https://commons.wikimedia.org/wiki/TimedText:The_GLAM-Wiki_Revolution.webm.en-gb.srt), [arquivo](https://commons.wikimedia.org/wiki/File:The_GLAM-Wiki_Revolution.webm), CC BY-SA 4.0, Joe Sutherland e Rock drum; músicas e marcas de terceiros. | Tempo não recuperado; confirmar falante, situação comunicativa (citação não é despedida real), atribuição e share-alike. Baixa prioridade. |
+| Buenos días, espanhol (não es-MX/es-ES) | Claudia J., Lima, Peru, transcrição inicia com a expressão. | [UT Austin Intermediate 10](https://www.laits.utexas.edu/spe/int10.html), COERLL CC BY | Não atribuir a México/Espanha. Pode orientar futuras buscas. |
+| Buenas noches, espanhol sem variante | Exemplo simplificado contém a expressão em contexto de táxi. | [UT Austin Intermediate 07](https://www.laits.utexas.edu/spe/int07.html), COERLL CC BY | Não atribuir aos entrevistados mexicanos da mesma página; confirmar o falante do exemplo simplificado. |
+| Hasta luego, espanhol sem variante | [UT Austin Beginning 08](https://www.laits.utexas.edu/spe/beg08.html) contém a frase na página. | COERLL CC BY | Confirmar se é transcrição de vídeo ou apenas exercício escrito; não tratar como trecho confirmado. |
+
+As páginas individuais LAITS não abriram diretamente no navegador de pesquisa; o texto indexado identificou as falas e os falantes acima. Não foi possível executar reprodução audiovisual nem confirmar os binários novos. Nenhum candidato novo aprovado. CC BY permite uso comercial sujeito a atribuição e outros direitos; licença de coleção não substitui verificação individual.
+
+## Cobertura e lacunas
+| Variante | Hello/Hola | Morning | Afternoon | Bye | Evening/Night | Have a good day |
+|---|---|---|---|---|---|---|
+| en-GB | prévia sem sotaque | prévia sem sotaque | prévia sem sotaque | pista GLAM | pista Cambridge evening, night não confirmado | sem candidato específico |
+| en-US | prévia + VOA Hi (alternativa) | prévia sem sotaque | prévia NASA sem sotaque | pista VOA Bye | pistas de arquivo sem sotaque | pista Josh Earnest |
+| es-ES | prévia Honduras inadequada à variante | sem candidato específico | sem candidato específico | pista sem variante | pista sem variante | sem candidato específico |
+| es-MX | pista Sol P. | sem candidato específico | pista Sol P. | pista sem variante | pista sem variante | sem candidato específico |
+
+São 26 chaves candidatas (7 x 2 EN, 6 x 2 ES), não 26 clipes obrigatórios. Em espanhol Buenas noches serve a chegada e despedida; procurar os dois contextos sem duplicar o chunk. Não confundir título/saudação dinâmica do site UT com fala do vídeo. Não usar alternativas fora do que foi ensinado.
+
+## Rejeições explícitas
+Ikusgela Gabriel Aresti/Axular: as saudações espanholas estão nas legendas traduzidas de material basco; não contam como áudio espanhol. Wikitongues Anass speaking Tarifit: tradução espanhola, não comprova fala espanhola. Wikitongues Hugo speaking Mapudungun and Quechua: o texto espanhol é tradução, não prova áudio espanhol. Legendas es de filmes originalmente ingleses/japoneses também não servem. A etiqueta en-gb em legenda não prova sotaque (ex.: vídeo da Guarda Costeira dos EUA; palestra Andreas Kling). Não escolher discursos de tragédias ou conteúdo perturbador para uma aula de cumprimento infantil. Não usar os filmes de suspense na aula sem revisão específica de adequação.
+
+## Serviços e conclusão desta rodada
+Consulta Gmail 10/12: somente mensagem enviada ao YouGlish, sem resposta encontrada na conta consultada. [API](https://youglish.com/api/doc/js-api) oferece es/la, não filtro mexicano específico. [Termos Filmot](https://apiv1.filmot.com/terms) não acessíveis nesta consulta; sem comprovação de autorização comercial. Ambos permanecem pesquisa externa, sem custo contratado ou integração ativada.
+
+Prioridade de produção: conferir Sol P. e VOA Bye, Cambridge evening; procurar exemplos cotidianos para as lacunas restantes. Se não houver material licenciado e adequado, gravar material próprio de quatro falantes com autorização documentada. Não bloquear a aula nem exigir um vídeo por expressão; usar áudio-modelo existente. Antes de promover qualquer clipe: licença/território/atribuição, áudio original, sotaque, corte, legenda, adequação etária, reprodução e teste mobile/offline. Atualizar inventário só com evidência real. Esta rodada encerra a triagem documental, não a homologação audiovisual.
