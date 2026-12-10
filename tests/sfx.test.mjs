@@ -32,7 +32,7 @@ test("revised Greetings Studio and learner share actual graded-result sounds, no
  assert.match(c,/if\(result\|\|feedbackLock\.current\|\|!answer\.trim\(\)\)return/);
  assert.match(c,/if\(graded\.result==="ungraded"\)return;feedbackLock\.current=true/);
  assert.match(c,/playFeedback\(note\?"note":graded\.result,"greet-creation:"\+crypto\.randomUUID\(\),"production"\)/);
- assert.match(c,/feedbackLock\.current=false;setI\(i\+1\)/);
+ assert.match(c,/feedbackLock\.current=false;onCheckpoint\?\.\(i\+1\);setI\(i\+1\)/);
  assert.match(c,/data-sfx="none" data-haptic="none" onClick=\{check\}/);
  assert.equal(feedbackSound("correct","recognition"),"correct");
  assert.equal(feedbackSound("correct","production"),"correctAlt");
