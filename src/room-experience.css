@@ -152,3 +152,18 @@
  .reader-pages .room-paper{font-size:clamp(1rem,2.4vw,1.5rem);padding:8px 16px}
  .reader-cover .room-book-cover{max-width:min(65vw,850px);max-height:55dvh}
 }
+
+/* Interactive paper fold: current spread clips away over the real adjacent spread.
+   No cloned interactive controls or duplicated accessible text. */
+.reader-pages .book-turn-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);flex:1;min-width:0;min-height:0;isolation:isolate;touch-action:pan-y pinch-zoom}
+.book-turn-stage>.book-turn-front{position:relative;z-index:2;grid-area:1/1;min-width:0;background:var(--surface)}
+.book-turn-stage>.book-turn-under{position:absolute;inset:0;z-index:1;overflow:hidden;background:var(--surface);pointer-events:none}
+.book-turn-stage.is-turning{user-select:none;-webkit-user-select:none;overflow:hidden;cursor:grabbing}
+.book-turn-stage:not(.is-turning){cursor:grab}
+.book-turn-stage.is-turning[data-turn-direction=next]>.book-turn-front{clip-path:polygon(0 0,var(--turn-top) 0,var(--turn-bottom) 100%,0 100%)}
+.book-turn-stage.is-turning[data-turn-direction=previous]>.book-turn-front{clip-path:polygon(var(--turn-top) 0,100% 0,100% 100%,var(--turn-bottom) 100%)}
+.book-turn-fold{position:absolute;z-index:3;top:0;bottom:0;left:var(--turn-edge);width:var(--fold-width);opacity:var(--fold-opacity);transform:translateX(-50%) skewX(3deg);transform-origin:center;pointer-events:none;background:linear-gradient(90deg,transparent 0%,#30221945 14%,#b49d7d 28%,#fff5dc 49%,#e0cba6 65%,#4c352d55 84%,transparent 100%);box-shadow:8px 0 16px -8px #2b211b90;border-radius:48% 12% 12% 48% / 2% 2% 2% 2%}
+.book-turn-stage[data-turn-direction=previous]>.book-turn-fold{transform:translateX(-50%) skewX(-3deg) scaleX(-1)}
+.book-turn-stage[data-settling=true]>.book-turn-front{transition:clip-path 240ms cubic-bezier(.22,.7,.25,1)}
+.book-turn-stage[data-settling=true]>.book-turn-fold{transition:left 240ms cubic-bezier(.22,.7,.25,1),width 240ms ease,opacity 240ms ease}
+@media(prefers-reduced-motion:reduce){.book-turn-stage>.book-turn-front,.book-turn-stage>.book-turn-fold{transition:none!important}.book-turn-fold{display:none!important}}

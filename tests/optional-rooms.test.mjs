@@ -46,7 +46,7 @@ test("uploaded room audio has verified bytes, quiet scene mix and one deliberate
  const manifest=JSON.parse(read("docs/game/SOUND_ASSETS.json"));assert.equal(manifest.roomAssets.length,15);
  for(const row of manifest.roomAssets){const bytes=readFileSync(new URL("../"+row.file,import.meta.url));assert.equal(bytes.length,row.bytes);assert.equal(createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex"),row.sha);}
  assert.equal(roomPresentation.library.music.volume,.12);assert.equal(roomPresentation.library.ambience.volume,.035);assert.ok(roomPresentation.library.ambience.volume<roomPresentation.library.music.volume);assert.equal(roomPresentation.library.ambience.url,"/audio/ambience/library.mp3");assert.equal(roomPresentation.games.music.volume,.045);assert.equal(roomPresentation.cinema.music,null);assert.notEqual(roomPresentation.cinema.effects.open,roomPresentation.cinema.effects.close);assert.equal(roomPresentation.games.effects.open,undefined);assert.equal(roomPresentation.cinema.effects.select,"/audio/sfx/cinema-clapper.mp3");
- const room=read("src/RoomExperience.tsx"),collection=read("src/RoomCollection.tsx");assert.match(room,/lastEffect.current!==phase/);assert.match(collection,/data-sfx="none" onClick=\{\(\)=>open\(item\)\}/);assert.match(collection,/data-sfx="none" onClick=\{\(\)=>move\(page\+1\)\}/);
+ const room=read("src/RoomExperience.tsx"),collection=read("src/RoomCollection.tsx");assert.match(room,/lastEffect.current!==phase/);assert.match(collection,/data-sfx="none" onClick=\{\(\)=>open\(item\)\}/);assert.match(collection,/data-sfx="none" onClick=\{\(\)=>turning.request\(1\)\}/);
 });
 
 test("first illustrated book has four distinct variants, exact regional ticket, eight scenes and gated readable assets",()=>{
@@ -123,4 +123,16 @@ test("recorded audiobook contract uses distinct regional paths and exact speaker
 });
 test("recorded player reports completion, cancellation and missing media without device voice",async()=>{
  const fake=()=>({preload:"",onended:null,onerror:null,play:()=>Promise.resolve(),pause(){},removeAttribute(){},load(){}});let a;const p=createRecordedBookPlayer(()=>a=fake(),1000),states=[];p.play("/one.mp3",s=>states.push(s));a.onended();assert.deepEqual(states,["playing","played"]);p.play("/two.mp3",s=>states.push(s));const late=a.onended;p.stop();late();assert.equal(states.at(-1),"playing");p.play("/missing.mp3",s=>states.push(s));a.onerror();assert.equal(states.at(-1),"fallback");
+});
+
+
+import {adjacentPage,turnDirection,turnProgress,shouldCompleteTurn,foldGeometry} from "../src/lib/collections/book-turn.ts";
+test("paper turn distinguishes horizontal drag, cancellation and book boundaries",()=>{
+ assert.equal(turnDirection(-90,10),1);assert.equal(turnDirection(90,10),-1);assert.equal(turnDirection(30,40),0);assert.equal(turnDirection(5,1),0);
+ assert.equal(turnProgress(-150,300,1),.5);assert.equal(turnProgress(150,300,1),0);assert.equal(turnProgress(400,300,-1),1);
+ assert.equal(shouldCompleteTurn(.1,360),false);assert.equal(shouldCompleteTurn(.3,360),true);
+ assert.equal(adjacentPage(0,8,-1),null);assert.equal(adjacentPage(7,8,1),null);assert.equal(adjacentPage(0,8,1),1);
+ for(const d of [-1,1]){assert.equal(foldGeometry(0,d).edge,d===1?100:0);assert.equal(foldGeometry(1,d).edge,d===1?0:100);assert.ok(foldGeometry(.5,d).width>0);}
+ const ui=read("src/RoomCollection.tsx"),hook=read("src/lib/collections/use-book-turn.ts"),css=read("src/room-experience.css");
+ assert.match(ui,/book-turn-under" aria-hidden="true" inert/);assert.match(ui,/turning.request\(-1\)/);assert.match(ui,/turning.request\(1\)/);assert.match(hook,/if\(accept&&latest.current.enabled&&latest.current.page===startPage\)/);assert.match(hook,/onLostPointerCapture:onPointerCancel/);assert.match(hook,/if\(reduced\(\)\)/);assert.match(css,/touch-action:pan-y pinch-zoom/);assert.match(css,/transition:clip-path 240ms/);
 });
