@@ -266,3 +266,13 @@
  .shelf-library .room-shelf-rail>.room-item{padding:7px 7px 8px!important;gap:6px}
  .room-library .room-interior:has(.room-showcase) .room-hero{max-height:14dvh;min-height:48px}
 }
+
+/* Opening the actual book cover reveals the current spread beneath it. */
+.book-turn-stage.book-is-opening{perspective:1500px;overflow:hidden}
+.book-opening-cover{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:linear-gradient(90deg,#9b7049 0 2%,#c9a775 3%,#f7e9c9 7%,#f7e9c9 100%);border:2px solid #aa8053;border-radius:4px 12px 12px 4px;box-shadow:8px 0 20px #49352655;transform-origin:left center;animation:reader-open-cover .64s cubic-bezier(.35,.05,.22,1) both;pointer-events:auto;color:#493526;backface-visibility:hidden}
+.book-opening-cover img{width:min(90%,560px);max-height:62%;object-fit:contain;border-radius:6px}.book-opening-title{font-size:clamp(1.25rem,4vw,2rem);font-weight:800;text-align:center}.book-opening-cover small{letter-spacing:.16em}
+@keyframes reader-open-cover{0%{transform:rotateY(0);opacity:1}78%{opacity:1}100%{transform:rotateY(-94deg);opacity:0}}
+.reader-finish-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.reader-finish-pair[data-paired=true]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reader-finish-panel .reader-finish-pair .reader-finish-link{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;min-height:74px;padding:9px 5px;border:1px solid #c8ae87;border-radius:12px;background:#fff2da;color:#674829;font-size:clamp(.78rem,2.4vw,.95rem);font-weight:600;line-height:1.25;text-decoration:none;text-align:center;overflow-wrap:anywhere}
+.reader-finish-pair .reader-finish-link svg{width:24px;height:24px;flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.book-opening-cover{display:none;animation:none}}

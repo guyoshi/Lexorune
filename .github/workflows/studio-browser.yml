@@ -305,7 +305,7 @@ jobs:
                   const soundScene=()=>p.evaluate(async()=>{const {getAudioScene}=await import('/src/lib/sfx.ts');return getAudioScene();});
                   assert.equal(await soundScene(),'library');
                   await room.getByRole('button',{name:'Abrir livro'}).click();
-                  await room.locator('.reader-pages').waitFor();assert.equal(await soundScene(),'silent');
+                  await room.locator('.reader-pages').waitFor();assert.equal(await soundScene(),'silent');await room.locator('.book-opening-cover').waitFor({state:'detached'});
                   const art=room.locator('.book-turn-front .room-book-art img');
                   await art.waitFor();await p.waitForFunction(()=>{const img=document.querySelector('.book-turn-front .room-book-art img');return img?.complete&&img.naturalWidth>0;});
                   const columns=()=>room.locator('.book-turn-front').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
@@ -348,7 +348,7 @@ jobs:
                   assert.ok((await room.locator('.reader-finished').evaluate(el=>getComputedStyle(el).backgroundImage)).includes('library.webp'));
                   await room.getByRole('button',{name:'Difícil'}).click();
                   assert.equal(await room.getByRole('button',{name:'Difícil'}).getAttribute('aria-pressed'),'true');
-                  await room.getByRole('button',{name:'Relembre a aventura (opcional)'}).click();
+                  await room.getByRole('button',{name:'Relembrar a aventura'}).click();
                   await room.locator('.room-quiz-choices button').first().click();
                   await room.getByRole('button',{name:'Voltar ao resumo'}).click();
                   assert.equal(await room.getByRole('button',{name:'Difícil'}).getAttribute('aria-pressed'),'true');

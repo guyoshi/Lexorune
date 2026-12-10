@@ -80,3 +80,6 @@ Progressão interrogativa aprovada: questionTargets editoriais versionados nos a
 
 
 10/12/2026 — Revisão visual da vitrine pela captura mobile de Gui: capas preservam proporção nativa (o primeiro livro tem ilustração horizontal, formato álbum); não encaixar em moldura vertical, não esticar nem cortar a arte. Prateleira de madeira tem borda física abaixo dos livros, não faixa atravessando o cartão. Quando houver só um livro, centralizar e limitar largura a 270px mobile/320px desktop; manter carrossel para múltiplos. Na estante, título, duração e estado; sinopse completa continua na tela de capa. Reduzir altura do cenário no mobile. Sem alterar leitor, arquivos de arte, gate ou acervo.
+
+
+10/12/2026 — Ao clicar Abrir livro, capa abre em perspectiva sobre a página atual (~640ms), com fade sonoro existente. Narração contínua usa a mesma virada visual das setas, preserva a posição e só inicia a primeira fala da próxima cena após a transição e montagem da página. Em segundo plano ou movimento reduzido, troca imediata para conservar audiolivro. Parar áudio cancela transição pendente; sem som de papel sobre narração. No resumo, Reler e Relembrar a aventura têm mesmo tamanho e ícones diferentes, lado a lado; recordação continua facultativa, sem rótulo (opcional), sem gate. Validação visual e áudio real pendentes.

@@ -135,13 +135,13 @@ test("paper turn distinguishes horizontal drag, cancellation and book boundaries
  assert.equal(adjacentPage(0,8,-1),null);assert.equal(adjacentPage(7,8,1),null);assert.equal(adjacentPage(0,8,1),1);
  for(const d of [-1,1]){assert.equal(foldGeometry(0,d).edge,d===1?100:0);assert.equal(foldGeometry(1,d).edge,d===1?0:100);assert.ok(foldGeometry(.5,d).width>0);}
  const ui=read("src/RoomCollection.tsx"),hook=read("src/lib/collections/use-book-turn.ts"),css=read("src/room-experience.css");
- assert.match(ui,/book-turn-under" aria-hidden="true" inert/);assert.match(ui,/turning.request\(-1\)/);assert.match(ui,/turning.request\(1\)/);assert.match(hook,/if\(accept&&latest.current.enabled&&latest.current.page===startPage\)/);assert.match(hook,/onLostPointerCapture:onPointerCancel/);assert.match(hook,/if\(reduced\(\)\)/);assert.match(css,/touch-action:pan-y pinch-zoom/);assert.match(css,/transition:clip-path 240ms/);
+ assert.match(ui,/book-turn-under" aria-hidden="true" inert/);assert.match(ui,/turning.request\(-1\)/);assert.match(ui,/turning.request\(1\)/);assert.match(hook,/if\(accept&&latest.current.enabled&&latest.current.page===startPage\)/);assert.match(hook,/onLostPointerCapture:onPointerCancel/);assert.match(hook,/if\(reduced\(\)\|\|autoCommit&&document.hidden\)/);assert.match(css,/touch-action:pan-y pinch-zoom/);assert.match(css,/transition:clip-path 240ms/);
 });
 
 
 test("library sound continues on the cover and fades only when the reading begins",()=>{
  const room=read("src/RoomExperience.tsx"),reader=read("src/RoomCollection.tsx"),sfx=read("src/lib/sfx.ts");
- assert.match(reader,/useState\(!!book.cover\)/);assert.match(reader,/onReadingChange\?\.\(!coverOpen\)/);assert.match(reader,/if\(available\?\.kind!=="library"\)onReadingChange\?\.\(false\)/);assert.match(reader,/function openBook\(\)\{playBookEffect\("open"\);setCoverOpen\(false\)/);
+ assert.match(reader,/useState\(!!book.cover\)/);assert.match(reader,/onReadingChange\?\.\(!coverOpen\)/);assert.match(reader,/if\(available\?\.kind!=="library"\)onReadingChange\?\.\(false\)/);assert.match(reader,/function openBook\(\)\{playBookEffect\("open"\);[^}]*setCoverOpen\(false\)/);
  assert.match(room,/setAudioScene\(reading\?"silent":scene\)/);assert.doesNotMatch(room,/setAudioScene\(reading\?"silent":scene,reading\)/);
  assert.match(sfx,/CROSSFADE_SECONDS=1.2/);assert.match(sfx,/if\(!sceneTracks\[desired\]\)\{if\(current\)\{const old=current;current=null;retire\(old\)/);assert.match(sfx,/if\(t.ambience\)fade\(t.ambience/);
  assert.match(reader,/function listen\(continuous:boolean\).*setAudioScene\("silent",true\)/);
@@ -189,3 +189,6 @@ test("library uses fitted book covers and a real shelf edge without forcing land
 
 
 test("library shelf preserves native cover aspect ratio and seats the book above the wooden edge",()=>{const css=read("src/room-experience.css"),ui=read("src/RoomCollection.tsx");assert.match(css,/\.shelf-library \.room-item img\{[^}]*height:auto;aspect-ratio:auto;object-fit:contain/);assert.match(css,/\.shelf-library \.room-shelf-rail\{[^}]*padding:10px 10px 0;[^}]*border-bottom:12px solid/);assert.match(css,/room-shelf-rail:has\(>\.room-item:only-child\)\{grid-auto-columns:min\(100%,270px\)/);assert.match(ui,/kind==="library"\?\x60\$\{item.minutes\} min\x60/);});
+
+
+test("book opening and continuous narration share page transition timing and equal recall actions",()=>{const ui=read("src/RoomCollection.tsx"),hook=read("src/lib/collections/use-book-turn.ts"),css=read("src/room-experience.css");assert.match(ui,/book-opening-cover/);assert.match(css,/animation:reader-open-cover .64s/);assert.match(ui,/requestAutomatic\(1,advance\)/);assert.match(ui,/resumeNarration.current=\{page:target,token,run:\(\)=>next\(target,0\)\}/);assert.match(ui,/pending.page===page/);assert.match(ui,/generation.current===pending.token&&active/);assert.match(hook,/automatic.current=complete/);assert.match(ui,/Recall the adventure"/);assert.doesNotMatch(ui,/Recall the adventure \(optional\)/);assert.match(css,/reader-finish-pair\[data-paired=true\]\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);});
