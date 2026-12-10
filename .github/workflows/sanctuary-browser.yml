@@ -1,0 +1,118 @@
+name: Lexovila isolated browser preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sanctuary-browser.yml'
+      - 'src/SanctuaryPreview.tsx'
+      - 'src/sanctuary-preview.css'
+      - 'src/lib/sanctuary/**'
+      - 'src/lib/npc/**'
+      - 'src/Studio.tsx'
+      - 'public/lexovila/**'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm ci
+          npm install --no-save --package-lock=false playwright@1.55.0
+      - name: Test full-screen preview with synthetic Studio access
+        run: |
+          VITE_SUPABASE_URL=https://studio-fixture.supabase.co VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_studio_fixture npm run dev -- --host 127.0.0.1 > /tmp/lexorune-sanctuary.log 2>&1 &
+          node --experimental-strip-types --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium,devices} from 'playwright';
+          const origin='http://127.0.0.1:5173';
+          for(let i=0;i<30;i++){try{if((await fetch(origin+'/tests/studio-preview.html')).ok)break;}catch{}await new Promise(r=>setTimeout(r,500));}
+          const browser=await chromium.launch({channel:'chrome',headless:true});
+          const metrics={profiles:0,onboarded:0,active7:0,started7:0,completed7:0,review7:0,daily:[]};
+          try{
+            for(const [name,opts] of [['desktop',{viewport:{width:1366,height:768},reducedMotion:'no-preference'}],['mobile',{...devices['Pixel 7'],reducedMotion:'reduce'}]]){
+              const c=await browser.newContext({...opts,locale:'pt-BR'});
+              await c.addInitScript(()=>{const now=Math.floor(Date.now()/1000),user={id:'synthetic-user',aud:'authenticated',role:'authenticated',app_metadata:{},user_metadata:{},created_at:'2026-01-01T00:00:00Z'};const token=btoa(JSON.stringify({alg:'HS256',typ:'JWT'}))+'.'+btoa(JSON.stringify({sub:user.id,exp:now+3600,role:'authenticated'}))+'.fixture';localStorage.setItem('sb-studio-fixture-auth-token',JSON.stringify({access_token:token,refresh_token:'fixture-refresh',token_type:'bearer',expires_in:3600,expires_at:now+3600,user}));localStorage.setItem('lexorune:ui-locale','pt-BR');});
+              let denied=false;
+              await c.route('https://studio-fixture.supabase.co/**',async route=>{
+                const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
+                if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+                const b=route.request().postDataJSON();
+                assert.equal(b.action,'snapshot');
+                return route.fulfill({status:denied?403:200,headers,json:denied?{admin:false}:{admin:true,metrics,validations:[],asOf:'2026-12-10T12:00:00Z'}});
+              });
+              const p=await c.newPage(),errors=[],requests=[];
+              p.on('pageerror',e=>errors.push(e.message));p.on('request',req=>requests.push(req.url()));
+              await p.goto(origin+'/tests/studio-preview.html');
+              await p.getByRole('heading',{name:'Saúde do produto'}).waitFor();
+              if(name==='mobile')await p.getByRole('combobox',{name:'Seção do Studio'}).selectOption('lexo');
+              else await p.locator('.studio-nav').getByRole('button',{name:'Falas do Lexo',exact:true}).click();
+              assert.equal(requests.filter(u=>u.includes('/lexovila/map/')).length,0);
+              const card=p.locator('.studio-card').filter({has:p.getByRole('heading',{name:'Lexoville · Prévia funcional',exact:true})});
+              const gate=card.getByLabel('Simular Guardião concluído');
+              await gate.uncheck();assert.equal(await card.getByRole('button',{name:'Entrar na Lexovila (prévia)'}).count(),0);
+              await gate.check();
+              await card.getByLabel('Simular repertório posterior (teste de descobertas)').check();
+              const enter=card.getByRole('button',{name:'Entrar na Lexovila (prévia)'});
+              await enter.click();
+              const dialog=p.getByRole('dialog',{name:'Lexoville',exact:true});
+              await dialog.waitFor();
+              assert.equal(await p.getByRole('heading',{name:'Lexorune Studio',exact:true}).count(),0);
+              if(name==='desktop'){await dialog.getByRole('heading',{name:'Lexoville',exact:true}).waitFor();await dialog.getByRole('button',{name:'Pular',exact:true}).click();}
+              await dialog.getByText('Este é o nosso lar!',{exact:false}).waitFor();
+              await dialog.getByRole('button',{name:'Continuar',exact:true}).click();
+              const focus=dialog.getByRole('button',{name:'Encontrar morador'});
+              await focus.click();
+              await dialog.getByRole('button',{name:'Informações',exact:true}).click();
+              assert.equal(await dialog.locator('dd').filter({hasText:'???'}).count(),7);
+              await dialog.getByRole('button',{name:'Fechar',exact:true}).click();
+              await focus.click();await dialog.getByRole('button',{name:'Conversar',exact:true}).click();
+              await dialog.getByText('Hello! My name is Oliver.',{exact:true}).waitFor();
+              await dialog.getByRole('button',{name:'Continuar',exact:true}).click();
+              await focus.click();await dialog.getByRole('button',{name:'Conversar',exact:true}).click();
+              await dialog.getByText('My favourite colour is blue.',{exact:true}).waitFor();
+              await dialog.getByRole('button',{name:'Fechar',exact:true}).click();
+              await focus.click();await dialog.getByRole('button',{name:'Informações',exact:true}).click();
+              assert.equal(await dialog.locator('dd').filter({hasText:'???'}).count(),7);
+              await dialog.getByRole('button',{name:'Fechar',exact:true}).click();
+              await focus.click();await dialog.getByRole('button',{name:'Conversar',exact:true}).click();
+              await dialog.getByText('My favourite colour is blue.',{exact:true}).waitFor();
+              await dialog.getByRole('button',{name:'Continuar',exact:true}).click();
+              await dialog.getByRole('button',{name:'Álbum de habitantes'}).click();
+              assert.equal(await dialog.locator('.sanctuary-album span').count(),14);
+              await dialog.locator('.sanctuary-album').getByRole('button',{name:'Oliver',exact:true}).click();
+              assert.equal(await dialog.locator('dd').filter({hasText:'???'}).count(),6);
+              await dialog.getByRole('button',{name:'Fechar',exact:true}).click();
+              const size=await dialog.boundingBox();assert.ok(size&&size.width<=p.viewportSize().width+2);
+              await p.screenshot({path:'lexovila-'+name+'.png'});
+              await dialog.getByRole('button',{name:'Voltar',exact:true}).click();
+              await dialog.getByRole('alertdialog').getByRole('button',{name:'Ficar',exact:true}).click();
+              await dialog.getByRole('button',{name:'Voltar',exact:true}).click();
+              await dialog.getByRole('alertdialog').getByRole('button',{name:'Sair',exact:true}).click();
+              await dialog.waitFor({state:'detached'});
+              await enter.click();await dialog.waitFor();
+              await focus.waitFor();assert.equal(await dialog.getByText('Este é o nosso lar!',{exact:false}).count(),0);
+              await focus.click();await dialog.getByRole('button',{name:'Informações',exact:true}).click();
+              assert.equal(await dialog.locator('dd').filter({hasText:'???'}).count(),6);
+              assert.ok(requests.some(u=>u.includes('/lexovila/map/layout.json')));
+              assert.ok(!requests.some(u=>u.includes('/audio/music/lexovila/')));
+              assert.deepEqual(errors,[]);
+              denied=true;await p.goto(origin+'/tests/studio-preview.html');await p.getByText('Acesso não autorizado ou painel indisponível.').waitFor();
+              assert.equal(await p.getByRole('button',{name:'Entrar na Lexovila (prévia)'}).count(),0);
+              console.log(name,'studio-only gate, intro, dialogue, skip/reoffer, album, exit/reentry and access denial passed');
+              await c.close();
+            }
+          }finally{await browser.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lexovila-preview-screenshots
+          path: lexovila-*.png
+          retention-days: 7

@@ -1,6 +1,6 @@
 # Lexovila — protótipo modular de arte e colisão
 
-**Estado (10/12/2026):** proposta visual e prévia isolada para revisão do Gui. Não há entrada na jornada, resgate, diálogo, progresso, desbloqueio ou publicação de habitantes. A Etapa 5 continua dependente dos gates de Guardião e persistência. O primeiro sprite (rabbit) aguarda aprovação visual antes da produção dos demais.
+**Estado (10/12/2026):** proposta visual e prévia isolada para revisão do Gui. Não há entrada na jornada real, resgate, progresso, desbloqueio ou publicação de habitantes. A [prévia funcional do Studio](LEXOVILA_RUNTIME.md) consome estes assets e integra diálogos sintéticos, sem alterar a arte. A Etapa 5 continua dependente dos gates de Guardião e persistência. O primeiro sprite (rabbit) aguarda aprovação visual antes da produção dos demais.
 
 ## Escolha de composição
 

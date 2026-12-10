@@ -42,3 +42,5 @@ Próxima unidade em [handoff](06_HANDOFF.md). Evidência antiga: [histórico](hi
 10/12/2026 — [Etapa 3 parcial](technical/PERSONALISATION_STAGE_3.md): cânone seletivo, atlas draft indexado, WhatsLexo textual por retrato, edição manual e catálogo Studio, planejamento de orçamento/cache. Sem alteração de produção, versão ou gates. 481/484 testes (falhas de mídia), build aprovado; validações e integração restantes no relatório.
 
 10/12/2026 — [Etapa 4 inicial](game/NPC_DIALOGUE_IMPLEMENTATION.md), catálogo e motor NPC em Studio, 105 campos, seleção/descobertas locais e escolhas, sem Lexovila ativa. CTA revisão Guardião, nomes e regra de custo interno corrigidos. Opus 58 arquivos na main. 0.2.0; validações e persistência pendentes.
+
+10/12/2026 — [Etapa 5 inicial](game/LEXOVILA_RUNTIME.md): Lexovila funcional em prévia Studio, reutilizando arte Work; diálogo e álbum sintéticos, câmera, caminhada, gate fechado. 503/503, build e isolamento aprovados, browser específico e música/persistência/entrada real pendentes. 0.2.0.
