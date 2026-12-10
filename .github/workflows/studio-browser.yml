@@ -556,7 +556,7 @@ jobs:
               await library.getByRole('button',{name:'Concluir leitura'}).click();
               await library.getByRole('button',{name:'Voltar à biblioteca',exact:true}).click();
               assert.equal(await library.getByRole('img',{name:'Novo',exact:true}).count(),0);
-              await library.getByText('Concluído',{exact:true}).waitFor();
+              await library.getByRole('button',{name:/Test story.*Concluído/}).waitFor();
               await library.getByRole('button',{name:'Voltar ao mapa'}).click();await library.waitFor({state:'detached'});
               await p.getByRole('button',{name:'cinema',exact:true}).click();await p.locator('dialog.room').waitFor();
               const cinema=p.getByRole('dialog',{name:'Cinema'});await cinema.getByRole('button',{name:/Test screening/}).click();
