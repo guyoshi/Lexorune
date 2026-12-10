@@ -143,5 +143,6 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md](history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md)
 - [pedagogy/ISLAND_CORE_AUDIT.md](pedagogy/ISLAND_CORE_AUDIT.md)
 - [technical/GREETING_REVISION_CLIENT_CONTRACT.md](technical/GREETING_REVISION_CLIENT_CONTRACT.md)
+- [Greeting video research — 10/12/2026](technical/GREETING_VIDEO_RESEARCH_2026-12-10.md)
 
 - [decisions/0018-native-ai-default-and-commercial-cost-gate.md](decisions/0018-native-ai-default-and-commercial-cost-gate.md)
