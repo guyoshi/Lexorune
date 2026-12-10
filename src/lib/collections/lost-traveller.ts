@@ -1,7 +1,7 @@
 import type {Book,CollectionLocale,Pair,Segment} from "./model.ts";
 
 const root="/collections/books/lost-traveller";
-const requiredPhases=["island.greet","island.courtesy","island.name","island.identify","island.have","island.need","island.location","island.help","island.boss","village.profile"] as const;
+const requiredPhases=["island.greet","island.courtesy","island.name","island.identify","island.have","island.need","island.location","island.help","island.boss","village.identity"] as const;
 const scenes:readonly Pair[]=[
  ["Ana chega ao porto e cumprimenta um habitante.","Ana arrives at the harbour and greets a local."],
  ["Ana procura o caminho no mapa.","Ana looks for the way on her map."],

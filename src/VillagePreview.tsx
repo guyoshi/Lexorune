@@ -1,3 +1,4 @@
+import type {RoomKind} from "./lib/collections/model";
 import {RoomExperience} from "./RoomExperience";
 import {useEffect,useRef,useState} from "react";
 import {villageExpressions,villagePostcard} from "./lib/village-discoveries";
@@ -13,14 +14,14 @@ export {VillageLandscape};
 
 export function VillagePreview(){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const [target,setTarget]=useState<VillageLocale>("en-GB"),[done,setDone]=useState<string[]>([]),[revealed,setRevealed]=useState<string[]>([]),[selected,setSelected]=useState(""),[pack,setPack]=useState(true),[cursor,setCursor]=useState(0),[show,setShow]=useState(false),[answer,setAnswer]=useState(""),[feedback,setFeedback]=useState(""),[focusSecret,setFocusSecret]=useState(""),[visit,setVisit]=useState(0),[room,setRoom]=useState(false);
+ const [target,setTarget]=useState<VillageLocale>("en-GB"),[done,setDone]=useState<string[]>([]),[revealed,setRevealed]=useState<string[]>([]),[selected,setSelected]=useState(""),[pack,setPack]=useState(true),[cursor,setCursor]=useState(0),[show,setShow]=useState(false),[answer,setAnswer]=useState(""),[feedback,setFeedback]=useState(""),[focusSecret,setFocusSecret]=useState(""),[visit,setVisit]=useState(0),[room,setRoom]=useState<RoomKind|null>(null);
  const mapRef=useRef<HTMLDivElement>(null);
  const route=villageRoute(target),phase=route.find(p=>p.id===selected),examples=phase?villageExamples(phase,target):[],example=examples[cursor],next=route.find(p=>!done.includes(p.id));
  const extra=villageSpaces.find(p=>p.id===selected);
- function reset(){setRoom(false);setDone([]);setRevealed([]);setSelected("");setCursor(0);setShow(false);setAnswer("");setFeedback("");setFocusSecret("");setVisit(0);}
+ function reset(){setRoom(null);setDone([]);setRevealed([]);setSelected("");setCursor(0);setShow(false);setAnswer("");setFeedback("");setFocusSecret("");setVisit(0);}
  function returnMap(parent?:string){setSelected("");setVisit(v=>v+1);const after=parent?[...done,parent]:done;const options=villageSpaces.filter(p=>villageEligible(p.parent,after,pack)&&!revealed.includes(p.id));const preferred=options.find(p=>p.parent===parent&&p.kind==="library")??options.find(p=>p.parent===parent);setFocusSecret(preferred?.id??options[visit%Math.max(1,options.length)]?.id??"");}
  function open(id:string){setSelected(id);setCursor(0);setShow(false);setAnswer("");setFeedback("");}
- function discover(id:string){if(!revealed.includes(id)){setRevealed(a=>[...a,id]);playSfx("discovery");}else if(villageSpaces.find(p=>p.id===id)?.kind==="library")setRoom(true);else open(id);}
+ function discover(id:string){if(!revealed.includes(id)){setRevealed(a=>[...a,id]);playSfx("discovery");}else{const kind=villageSpaces.find(p=>p.id===id)?.kind;if(kind==="library"||kind==="cinema")setRoom(kind);else open(id);}}
  function speak(text:string){if(typeof speechSynthesis==="undefined")return;const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase()===target.toLowerCase());if(!voice){setFeedback(l("Voz regional indisponível neste aparelho.","Regional voice unavailable on this device."));return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=target;u.voice=voice;speechSynthesis.speak(u);}
  function normal(s:string){return s.trim().toLocaleLowerCase().replace(/[.!?¡¿]/g,"").replace(/[’]/g,"'").replace(/\s+/g," ");}
  const eligible=villageSpaces.filter(p=>villageEligible(p.parent,done,pack));
@@ -37,9 +38,9 @@ export function VillagePreview(){
  {feedback&&<p role="status">{feedback}</p>}{show&&<details><summary>?</summary><p>{example.target}</p></details>}{cursor+1<examples.length?<button className="secondary" type="button" onClick={()=>{setCursor(n=>n+1);setShow(false);setAnswer("");setFeedback("");}}>{l("Próximo exemplo","Next example")}</button>:<button type="button" className="secondary" onClick={()=>{setDone(a=>a.includes(phase.id)?a:[...a,phase.id]);returnMap(phase.id);}}>{l("Simular aprovação da fase (Studio)","Simulate stage approval (Studio)")}</button>}</>:null}</div>:
  <><div className="village-map-scroll" ref={mapRef}><div className="village-map"><VillageLandscape/><svg className="village-map-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{pack&&visiblePhases.length>1&&<><polyline className="village-route-border" points={visiblePhases.map(p=>p.xy.join(",")).join(" ")}/><polyline className="village-route-line" points={visiblePhases.map(p=>p.xy.join(",")).join(" ")}/></>}{revealed.map(id=>{const s=eligible.find(x=>x.id===id),p=route.find(x=>x.id===s?.parent);return s&&p?<line className="village-side-path" key={id} x1={p.xy[0]} y1={p.xy[1]} x2={s.xy[0]} y2={s.xy[1]}/>:null;})}</svg>
  {visiblePhases.map((p)=><button type="button" key={p.id} disabled={!pack} className={"village-node "+(done.includes(p.id)?"done":"")} style={{left:p.xy[0]+"%",top:p.xy[1]+"%"}} aria-label={l(...p.name)} title={l(...p.name)} onClick={()=>open(p.id)}>{done.includes(p.id)?"✓":route.indexOf(p)+1}</button>)}
- {eligible.filter(p=>revealed.includes(p.id)||p.id===focusSecret).map(p=><button type="button" className={"village-node village-secret "+(revealed.includes(p.id)?"revealed":"")} key={p.id} style={{left:p.xy[0]+"%",top:p.xy[1]+"%"}} aria-label={revealed.includes(p.id)?p.kind==="library"?l("Biblioteca","Library"):l("Descoberta","Discovery"):l("Detalhe do cenário","Scenery detail")} onClick={()=>discover(p.id)}>{revealed.includes(p.id)?p.kind==="library"?<RuneIcon name="book"/>:"✧":"✦"}</button>)}
+ {eligible.filter(p=>revealed.includes(p.id)||p.id===focusSecret).map(p=><button type="button" className={"village-node village-secret "+(revealed.includes(p.id)?"revealed":"")} key={p.id} style={{left:p.xy[0]+"%",top:p.xy[1]+"%"}} aria-label={revealed.includes(p.id)?p.kind==="library"?l("Biblioteca","Library"):p.kind==="cinema"?l("Cinema","Cinema"):l("Descoberta","Discovery"):l("Detalhe do cenário","Scenery detail")} onClick={()=>discover(p.id)}>{revealed.includes(p.id)?p.kind==="library"?<RuneIcon name="book"/>:p.kind==="cinema"?<RuneIcon name="cinema"/>:"✧":"✦"}</button>)}
  </div></div><p>{next?l(...next.name):l("Percurso simulado concluído.","Simulated route completed.")}</p>{!pack&&<p role="status">{l("Pack inválido: percurso bloqueado.","Invalid pack: route locked.")}</p>}</>}
- {room&&<RoomExperience kind="library" variant={target} approved={done} preview onExit={()=>setRoom(false)}/>}
+ {room&&<RoomExperience kind={room} variant={target} approved={[...done,"island.greet","island.courtesy","island.name","island.identify","island.have","island.need","island.location","island.help","island.boss"]} preview onExit={()=>setRoom(null)}/>}
  </section>;
 }
 

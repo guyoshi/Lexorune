@@ -27,8 +27,9 @@ export const villageSpaces=[
 {id:"village.extra.02",parent:"village.home",xy:[60,24],kind:"expression"},
 {id:"village.postcard.01",parent:"village.identity",xy:[13,83],kind:"postcard"},
 {id:"village.postcard.02",parent:"village.home",xy:[59,83],kind:"postcard"},
-{id:"village.library",parent:"village.profile",xy:[91,14],kind:"library"}
+{id:"village.library",parent:"village.identity",xy:[18,15],kind:"library"},
+{id:"village.cinema",parent:"village.objects",xy:[53,20],kind:"cinema"}
 ] as const;
 export function villageEligible(parent:string,completed:readonly string[],validPack:boolean){return validPack&&completed.includes(parent);}
-export const villageLibrary={id:"village.library",parent:"village.profile",books:[] as readonly never[],status:"shell-only"} as const;
+export const villageLibrary={id:"village.library",parent:"village.identity",books:[] as readonly never[],status:"shell-only"} as const;
 

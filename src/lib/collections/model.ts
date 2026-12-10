@@ -2,8 +2,8 @@
 export type RoomKind="library"|"cinema"|"games";
 export type CollectionLocale="en-GB"|"en-US"|"es-ES"|"es-MX";
 export type Pair=readonly [string,string];
-export const roomNames:Record<RoomKind,Pair>={library:["Biblioteca","Library"],cinema:["Cinema","Cinema"],games:["Salão de jogos","Game hall"]};
-export const roomAnchors:Record<RoomKind,string>={library:"village.profile",cinema:"city.menu",games:"forest.likes"};
+export const roomNames:Record<RoomKind,Pair>={library:["Biblioteca","Library"],cinema:["Cinema","Cinema"],games:["Salão de Jogos","Game Hall"]};
+export const roomAnchors:Record<RoomKind,string>={library:"village.identity",cinema:"village.objects",games:"island.identify"};
 export const libraryGenres=[
  {id:"adventure",pt:"Aventura e fantasia",en:"Adventure and fantasy",symbol:"✦",color:"#527f93"},
  {id:"culture",pt:"Mundo e culturas",en:"World and cultures",symbol:"◎",color:"#487b63"},
