@@ -43,7 +43,7 @@ test("continuous listening, distinct page and arcade transitions, and empty engi
 
 import {createHash} from "node:crypto";
 test("uploaded room audio has verified bytes, quiet scene mix and one deliberate effect per action",()=>{
- const manifest=JSON.parse(read("docs/game/SOUND_ASSETS.json"));assert.equal(manifest.roomAssets.length,12);
+ const manifest=JSON.parse(read("docs/game/SOUND_ASSETS.json"));assert.equal(manifest.roomAssets.length,15);
  for(const row of manifest.roomAssets){const bytes=readFileSync(new URL("../"+row.file,import.meta.url));assert.equal(bytes.length,row.bytes);assert.equal(createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex"),row.sha);}
  assert.equal(roomPresentation.library.music.volume,.12);assert.equal(roomPresentation.library.ambience.volume,.035);assert.ok(roomPresentation.library.ambience.volume<roomPresentation.library.music.volume);assert.equal(roomPresentation.library.ambience.url,"/audio/ambience/library.mp3");assert.equal(roomPresentation.games.music.volume,.045);assert.equal(roomPresentation.cinema.music,null);assert.notEqual(roomPresentation.cinema.effects.open,roomPresentation.cinema.effects.close);assert.equal(roomPresentation.games.effects.open,undefined);assert.equal(roomPresentation.cinema.effects.select,"/audio/sfx/cinema-clapper.mp3");
  const room=read("src/RoomExperience.tsx"),collection=read("src/RoomCollection.tsx");assert.match(room,/lastEffect.current!==phase/);assert.match(collection,/data-sfx="none" onClick=\{\(\)=>open\(item\)\}/);assert.match(collection,/data-sfx="none" onClick=\{\(\)=>move\(page\+1\)\}/);
@@ -72,4 +72,14 @@ test("first illustrated book has four distinct variants, exact regional ticket, 
  assert.equal(parseCollectionProgress(state)[itemKey(b)].difficulty,"hard");
  assert.equal(parseCollectionProgress({"lost-traveller-en-gb:v1":{seen:true,completed:true,position:0,difficulty:"invalid"}})[itemKey(b)].difficulty,undefined);
  assert.equal(updateCollectionProgress(state,b,{position:4})[itemKey(b)].difficulty,"hard");
+});
+
+test("game sounds follow actual round lifecycle once and use creator-selected files",async()=>{
+ const {createGameSoundLifecycle}=await import("../src/lib/collections/presentation.ts");
+ const events=[],signal=createGameSoundLifecycle(e=>events.push(e));
+ assert.equal(signal("end"),false);assert.equal(signal("results"),false);
+ for(const event of ["start","start","end","end","results","results","start","end","results"])signal(event);
+ assert.deepEqual(events,["start","end","results","start","end","results"]);
+ for(const event of ["start","end","results"])assert.equal(roomPresentation.games.effects[event],"/audio/sfx/games-"+event+".mp3");
+ const room=read("src/RoomCollection.tsx");assert.match(room,/onStart=\{\(\)=>\{if\(active\)lifecycle.current\("start"\)/);assert.match(room,/onEnd=\{\(\)=>\{if\(active\)lifecycle.current\("end"\)/);assert.match(room,/onResults=\{\(\)=>\{if\(active\)lifecycle.current\("results"\)/);
 });

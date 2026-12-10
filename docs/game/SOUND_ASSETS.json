@@ -294,6 +294,30 @@
       "bytes": 3905410,
       "licence": "creator selected; pending individual verification",
       "verification": "Git blob preserved without re-encoding; listening and duration pending"
+    },
+    {
+      "source": "freesound_community-bell-ringing-ii-98323.mp3",
+      "file": "public/audio/sfx/games-end.mp3",
+      "sha": "e25917e05d371699b62dd1576de9c5afe522c1c3",
+      "bytes": 84480,
+      "licence": "creator selected; pending individual verification",
+      "verification": "Git blob preserved without re-encoding; listening and duration pending"
+    },
+    {
+      "source": "nomagician-successfinish-ui-sound-effect-467873.mp3",
+      "file": "public/audio/sfx/games-results.mp3",
+      "sha": "767753f4241f6b66f28d91783b03b5b3ff278a07",
+      "bytes": 96966,
+      "licence": "creator selected; pending individual verification",
+      "verification": "Git blob preserved without re-encoding; listening and duration pending"
+    },
+    {
+      "source": "freesound_community-game-start-6104.mp3",
+      "file": "public/audio/sfx/games-start.mp3",
+      "sha": "0c383ec481f28d1489c839947e9404d8a02c32db",
+      "bytes": 57600,
+      "licence": "creator selected; pending individual verification",
+      "verification": "Git blob preserved without re-encoding; listening and duration pending"
     }
   ]
 }
