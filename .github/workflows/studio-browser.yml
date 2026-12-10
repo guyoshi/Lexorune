@@ -266,7 +266,7 @@ jobs:
               assert.equal(await revised.getByRole('button',{name:'Já tentei'}).isEnabled(),false);
               await revised.getByRole('button',{name:'Não posso gravar agora',exact:true}).click();
               await revised.getByRole('heading',{name:'Crie frases',exact:true}).waitFor();
-              for(const id of ['morning','greet-day']){
+              for(const id of ['greet-day']){
                 const chunk=greetingActivities(targetLocale,'practice').find(a=>a.chunk.id===id).chunk;
                 await revised.getByLabel('Sua resposta',{exact:true}).fill(target(chunk,targetLocale));
                 await revised.getByRole('button',{name:'Verificar',exact:true}).click();

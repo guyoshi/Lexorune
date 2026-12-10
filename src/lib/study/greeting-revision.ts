@@ -32,8 +32,9 @@ export type GreetingRunScope={target_locale:TargetLocale;route_version:string;ph
 export function resumeGreetingActivities(run:GreetingRunScope):EarlyActivity[]{
  if(run.route_version!==greetingRouteVersion||run.phase_id!=="island.greet")throw Error("wrong route");
  const bank=run.content_revision===contextualGreetingRevision?contextualGreetingActivities(run.target_locale,run.mode):run.content_revision===compactGreetingPreviewRevision?compactGreetingActivities(run.target_locale,run.mode):resolveGreetingActivities(run.target_locale,run.content_revision,run.mode);
- if((run.content_revision===greetingContentRevision||run.content_revision===compactGreetingPreviewRevision||run.content_revision===contextualGreetingRevision)&&run.activity_order!==null)throw Error("candidate uses fixed segmented order");
+ if((run.content_revision===greetingContentRevision||run.content_revision===compactGreetingPreviewRevision )&&run.activity_order!==null)throw Error("candidate uses fixed segmented order");
  const order=run.activity_order??bank.map((_,i)=>i);
+ if(run.content_revision===contextualGreetingRevision&&run.activity_order!==null&&(run.mode!=="practice"||order.length<bank.length||order.length>bank.length+4||bank.some((_,i)=>order[i]!==i)||order.slice(bank.length).some(i=>!bank[i]||!["listen","choose","recall"].includes(bank[i].kind))))throw Error("invalid contextual practice order");
  if(!Number.isInteger(run.cursor)||run.cursor<0||run.cursor>run.total||!Number.isInteger(run.total)||run.total!==order.length||!order.length)throw Error("invalid run position");
  if(order.some(i=>!Number.isInteger(i)||i<0||i>=bank.length))throw Error("invalid activity ordinal");
  return order.map(i=>bank[i]);
