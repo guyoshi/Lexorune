@@ -44,3 +44,5 @@ Próxima unidade em [handoff](06_HANDOFF.md). Evidência antiga: [histórico](hi
 10/12/2026 — [Etapa 4 inicial](game/NPC_DIALOGUE_IMPLEMENTATION.md), catálogo e motor NPC em Studio, 105 campos, seleção/descobertas locais e escolhas, sem Lexovila ativa. CTA revisão Guardião, nomes e regra de custo interno corrigidos. Opus 58 arquivos na main. 0.2.0; validações e persistência pendentes.
 
 10/12/2026 — [Etapa 5 inicial](game/LEXOVILA_RUNTIME.md): Lexovila funcional em prévia Studio, reutilizando arte Work; diálogo e álbum sintéticos, câmera, caminhada, gate fechado. 503/503, build e isolamento aprovados, browser específico e música/persistência/entrada real pendentes. 0.2.0.
+
+10/12/2026 — [Etapa 6 parcial](game/LEXOVILA_EXPANSION.md): segundo residente e encontros opcionais, dia/noite, slots e falas por progressão na prévia Studio. Work preservado, nenhuma ativação real, versão 0.2.0; próxima 7.

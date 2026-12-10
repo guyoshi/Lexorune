@@ -68,3 +68,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 10/12/2026 — Lexovila: arte modular em prévia isolada (terreno, atlas de casas/natureza, 16 construções, colisões por pegada e primeiro sprite rabbit); consultar [contrato visual](../game/LEXOVILA_ART_PROTOTYPE.md). Sprite aguarda aprovação do Gui. Nenhum resgate, diálogo, desbloqueio ou gate alterado; teste de browser/dispositivo e integração na jornada pendentes.
 
 10/12/2026 — [Etapa 5 inicial](../game/LEXOVILA_RUNTIME.md): prévia integrada ao Studio, reutiliza arte do Work, lazy/câmera/entrada/coelho/interação/álbum; sem alteração de binários, nav real, produção ou gates. 503/503 e build/isolamento aprovados (48616467821); teste isolado de browser adicionado, trilha e persistência pendentes. Próxima frente 6 quando pedida, 0.2.0.
+
+10/12/2026 — [Etapa 6 parcial](../game/LEXOVILA_EXPANSION.md): segundo residente/cenas/relógio/slots em Studio, motor rev2 e matriz de continuidade. Foundation e browser isolado aprovados antes do último slot; revalidação pendente. Próxima 7, gates 0.3 e dependências preservados, versão 0.2.0.
