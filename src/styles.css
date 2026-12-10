@@ -683,3 +683,8 @@ button.hold-record{touch-action:none;user-select:none;-webkit-user-select:none;-
 .lesson-quality .optional-pair{align-items:end}
 /* Creator-approved: the shared brand header blends into the page gradient, never a solid stripe. */
 .shell.signed-in>.brand,.shell.signed-in:has(.map-screen)>.brand,.shell.signed-in:has(.rune-nav)>.brand{background:transparent;box-shadow:none;border-bottom:0}
+/* Compact pronunciation feedback: no redundant paragraph or separate help row on success. */
+.pronunciation-result{padding:9px 12px;gap:4px;border-width:1px;border-radius:12px}
+.pronunciation-result-heading{min-height:28px;gap:8px;line-height:1.35}
+.pronunciation-result-heading>span{flex:0 0 24px;height:24px}
+.pronunciation-result p{font-size:.9rem;line-height:1.35;margin:0}
