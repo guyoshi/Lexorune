@@ -48,7 +48,7 @@
 .sanctuary-shell .sanctuary-choices button{min-height:44px;border:3px solid #412b42;border-radius:14px;background:#fff4af;color:#28333a;font-size:1rem;box-shadow:0 3px 0 #412b42}
 .sanctuary-topright{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;align-items:center;gap:6px;z-index:5}
 .sanctuary-count{font:700 .72rem system-ui;color:#fff;background:#412b42cc;border-radius:999px;padding:2px 8px;letter-spacing:.03em}
-.sanctuary-topright button{min-width:44px;min-height:44px;display:grid;place-items:center;background:var(--panel,#fffdf3);color:var(--text,#28333a);border-radius:12px;padding:8px}
+.sanctuary-topright button{width:auto;min-width:44px;min-height:44px;display:grid;place-items:center;background:var(--panel,#fffdf3);color:var(--text,#28333a);border-radius:12px;padding:8px}
 .sanctuary-panel h3 small{font-size:.7em;opacity:.6;font-weight:600}
 .sanctuary-album{max-height:46dvh;overflow-y:auto;gap:10px;padding:2px;overscroll-behavior:contain}
 .sanctuary-shell .sanctuary-album button,.sanctuary-album-locked{display:grid;justify-items:center;gap:4px;padding:8px 4px;border:2px solid #d9c49a;border-radius:14px;background:#fff8e4;color:#412b42;font-size:.78rem;box-shadow:0 2px 0 #d9c49a;min-height:0}
@@ -64,3 +64,6 @@
 .sanctuary-bubble{background:linear-gradient(#fffef8,#fff6dc);box-shadow:0 5px 0 #412b42,0 10px 18px #0003;border-radius:18px}
 .sanctuary-speaker{display:inline-block;background:#412b42;color:#fff4d4;border-radius:8px;padding:1px 8px;margin:-18px 0 4px -6px;font-size:.72rem;letter-spacing:.03em;box-shadow:0 2px 0 #00000033}
 .sanctuary-face{width:62px;height:62px;border-radius:14px}
+.sanctuary-shell .sanctuary-back{width:44px!important;max-width:44px;background:none!important;border:0!important;box-shadow:none!important;color:#fff;min-width:44px;min-height:44px;padding:0;border-radius:0;top:max(8px,env(safe-area-inset-top));left:max(4px,env(safe-area-inset-left));filter:drop-shadow(0 1px 2px #0008) drop-shadow(0 0 1px #0006)}
+.sanctuary-shell .sanctuary-back svg{width:30px;height:30px}
+.sanctuary-shell .sanctuary-count{position:absolute;width:auto;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:5;font:800 .8rem system-ui;padding:4px 14px;pointer-events:none}

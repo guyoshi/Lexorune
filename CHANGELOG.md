@@ -1,4 +1,8 @@
 # Changelog
+## 10/12/2026 — Lexovila: voltar discreto e contador embaixo
+- Botão de voltar vira só um sinal "‹" no canto superior esquerdo, sem fundo (largura fixa de 44 px; antes esticava como barra).
+- Contador X/15 passou para o centro, embaixo, longe do botão do álbum.
+
 ## 10/12/2026 — Lexovila: coelho sem teletransporte e animação estável
 - Rota dos moradores agora é circuito fechado (voltava ao início sem andar); coelho passeia em área maior (raio até 150).
 - Folha do coelho reduzida suavemente para células de 128 px e desenhada sem serrilhado (o vizinho-mais-próximo de 362→36 px causava o efeito "carrossel").
