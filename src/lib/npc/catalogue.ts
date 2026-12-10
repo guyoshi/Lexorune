@@ -43,7 +43,7 @@ function sentence(f:Fact):Text{
  const a=forms[f.field];return t(a[0]+v.pt+".",a[1]+v.en+".",a[2]+v.es+".",(a[3]??a[1])+(v.us??v.en)+".",a[2]+(v.mx??v.es)+".");
 }
 function dialogue(r:Resident):DialogueNode[]{
- const greet:DialogueNode={id:r.id+".hello",resident:r.id,kind:"greeting",text:t("Olá! Meu nome é "+r.name.pt+".","Hello! My name is "+r.name.en+".","¡Hola! Me llamo "+r.name.es+"."),requires:["island.greet","island.name"],residents:[r.id],after:[],permanent:true,mood:"happy",voice:"text-only"};
+ const greet:DialogueNode={id:r.id+".hello",resident:r.id,kind:"greeting",text:t("Olá! Meu nome é {{name}}.","Hello! My name is {{name}}.","¡Hola! Me llamo {{name}}."),requires:["island.greet","island.name"],residents:[r.id],after:[],permanent:true,mood:"happy",voice:"text-only"};
  const nodes:DialogueNode[]=[greet];
  for(const f of r.facts){const prefix=f.id,base={resident:r.id,requires:f.requires,residents:[r.id],after:[],permanent:true,fact:f.id,mood:"curious" as const,voice:"text-only" as const};
  if(f.kind!=="variable"){nodes.push({...base,id:prefix+".reveal",kind:"reveal",text:sentence(f),glossary:[f.label,...(f.value?[f.value]:[])]});continue;}
@@ -57,6 +57,7 @@ function dialogue(r:Resident):DialogueNode[]{
 const scene=(id:string,resident:ResidentId,participants:ResidentId[],requires:string[],line:Text,choices?:readonly Choice[]):DialogueNode=>({id,resident,kind:"scene",text:line,requires,residents:participants,after:[],permanent:false,mood:"happy",voice:"text-only",choices});
 export const npcCatalogue:NpcCatalogue={schemaVersion:npcSchemaVersion,revision:1,residents,albumOrder:["owl","rabbit","wolf","cat","butterfly","goat","dog","otter","elephant","raven","squirrel","octopus","camel","beaver","parrot"],nodes:[...residents.flatMap(dialogue),
  scene("scene.city.food","cat",["cat","rabbit"],["city.menu","forest.likes"],t("Milo: Pizza! Oliver: Cenoura! E você?","Milo: Pizza! Oliver: Carrots! What about you?","Milo: ¡Pizza! Saltín: ¡Zanahorias! ¿Y tú?"),[o("pizza",t("Pizza","Pizza","Pizza")),o("carrot",t("Cenoura","Carrots","Zanahorias")),o("both",t("Os dois","Both","Los dos"))]),
+ ...([["pizza",t("Uma ótima escolha!","A great choice!","¡Una gran elección!")],["carrot",t("Milo pensa: pizza de cenoura?","Milo wonders: carrot pizza?","Milo piensa: ¿pizza de zanahoria?")],["both",t("Pizza de cenoura? Vamos pensar nisso!","Carrot pizza? Let's think about it!","¿Pizza de zanahoria? ¡Vamos a pensarlo!")]] as const).map(([choiceId,line])=>({...scene("scene.city.food.reply."+choiceId,"cat",["cat","rabbit"],["city.menu","forest.likes"],line),after:["scene.city.food"],conditions:[{sceneId:"scene.city.food",choiceId}]})),
  scene("scene.ocean.reunion","otter",["cat","otter"],["ocean.conversation","village.people"],t("Que bom te ver de novo, Milo!","It's lovely to see you again, Milo!","¡Qué alegría volver a verte, Milo!")),
  scene("scene.kingdom.project","beaver",["beaver","butterfly"],["kingdom.instructions","future.intentions"],t("Podemos construir algo juntos.","We can build something together.","Podemos construir algo juntos."))
 ]};

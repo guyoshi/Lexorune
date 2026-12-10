@@ -15,10 +15,11 @@ export function validateNpcCatalogue(cat:NpcCatalogue):string[]{
   const permanent=cat.nodes.filter(n=>n.fact===f.id&&n.permanent&&n.resident===own&&n.residents.length===1&&n.residents[0]===own);
   // A fixed fact always has an independent permanent solo path. A variable can be suggested again and then resolved.
   const paths=f.kind==="variable"?["suggest","resolve","recall"]:["reveal"];
-  if(paths.some(k=>!permanent.some(n=>n.kind===k&&n.requires.every(p=>f.requires.includes(p))&&f.requires.every(p=>n.requires.includes(p))&&((k==="reveal"||k==="suggest")?n.after.length===0:k==="resolve"?n.after.length===1&&n.after[0]===f.id+".suggest":n.after.length===1&&n.after[0]===f.id+".resolve"))))errors.push("unrecoverable:"+f.id);
+  if(paths.some(k=>!permanent.some(n=>n.kind===k&&!n.conditions?.length&&n.requires.every(p=>f.requires.includes(p))&&f.requires.every(p=>n.requires.includes(p))&&((k==="reveal"||k==="suggest")?n.after.length===0:k==="resolve"?n.after.length===1&&n.after[0]===f.id+".suggest":n.after.length===1&&n.after[0]===f.id+".resolve"))))errors.push("unrecoverable:"+f.id);
  }
  for(const n of cat.nodes){
   if(!localized(n.text)||!exists(ids,n.resident)||!n.residents.includes(n.resident)||n.residents.some(id=>!exists(ids,id))||n.after.some(id=>!exists(nodeIds,id))||n.fact&&!exists(factIds,n.fact)||n.choices?.some(o=>!localized(o.label))||n.glossary?.some(g=>!localized(g)))errors.push("node:"+n.id);
+  if(n.conditions?.some(c=>!n.after.includes(c.sceneId)||!cat.nodes.some(p=>p.id===c.sceneId&&p.kind==="scene"&&p.choices?.some(o=>o.id===c.choiceId))))errors.push("condition:"+n.id);
   if(n.kind==="resolve"&&(!n.fact||!n.after.some(id=>cat.nodes.some(x=>x.id===id&&x.kind==="suggest"&&x.fact===n.fact))))errors.push("resolve:"+n.id);
  }
  const done=new Set<string>(),visiting=new Set<string>();function visit(id:string){if(done.has(id))return;if(visiting.has(id)){errors.push("cycle:"+id);return;}visiting.add(id);for(const d of cat.nodes.find(n=>n.id===id)?.after??[])visit(d);visiting.delete(id);done.add(id);}for(const id of nodeIds)visit(id);
@@ -26,23 +27,25 @@ export function validateNpcCatalogue(cat:NpcCatalogue):string[]{
 }
 function allowedChoice(n:DialogueNode,c:NpcContext){return (n.choices??[]).filter(o=>!o.requiresResidents||o.requiresResidents.every(id=>c.residents.includes(id)));}
 function eligible(n:DialogueNode,s:NpcState,c:NpcContext){
- return scoped(s,c)&&n.residents.every(id=>c.residents.includes(id))&&n.requires.every(id=>c.evidence.includes(id))&&n.after.every(id=>s.seen.includes(id))&&(n.permanent||!s.seen.includes(n.id))&&(n.kind!=="suggest"||!!n.fact&&!s.pending[n.fact]&&!s.decided[n.fact]&&allowedChoice(n,c).length>0)&&(n.kind!=="resolve"||!!n.fact&&!!s.pending[n.fact]&&!s.decided[n.fact])&&(n.kind!=="recall"||!!n.fact&&!!s.decided[n.fact]);
+ return scoped(s,c)&&n.residents.every(id=>c.residents.includes(id))&&n.requires.every(id=>c.evidence.includes(id))&&n.after.every(id=>s.seen.includes(id))&&(!n.conditions||n.conditions.every(x=>s.sceneChoices[x.sceneId]===x.choiceId))&&(n.permanent||!s.seen.includes(n.id))&&(n.kind!=="suggest"||!!n.fact&&!s.pending[n.fact]&&!s.decided[n.fact]&&allowedChoice(n,c).length>0)&&(n.kind!=="resolve"||!!n.fact&&!!s.pending[n.fact]&&!s.decided[n.fact])&&(n.kind!=="recall"||!!n.fact&&!!s.decided[n.fact]);
 }
 export function availableDialogues(cat:NpcCatalogue,s:NpcState,c:NpcContext,resident?:ResidentId){
  return cat.nodes.filter(n=>(!resident||n.resident===resident)&&eligible(n,s,c)).sort((a,b)=>Number(s.seen.includes(a.id))-Number(s.seen.includes(b.id))||Number(b.kind==="greeting")-Number(a.kind==="greeting"));
 }
 export function dialogueView(cat:NpcCatalogue,id:string,s:NpcState,c:NpcContext,ui:"pt-BR"|"en-GB"="pt-BR"){
  const n=cat.nodes.find(x=>x.id===id);if(!n||!eligible(n,s,c))return null;
- let phrase=local(n.text,c.locale),support=local(n.text,ui);
+ const speaker=cat.residents.find(r=>r.id===n.resident)!;
+ const displayName=local(speaker.name,c.locale);
+ let phrase=local(n.text,c.locale).replaceAll("{{name}}",displayName),support=local(n.text,ui).replaceAll("{{name}}",displayName);
  if(n.kind==="greeting"&&c.time==="morning"&&c.knownItems?.includes("morning")){phrase=phrase.replace(/^Hello!|^¡Hola!/ ,c.locale.startsWith("es")?"¡Buenos días!":"Good morning!");support=support.replace(/^Olá!|^Hello!/ ,ui==="pt-BR"?"Bom dia!":"Good morning!");}
  if((n.kind==="resolve"||n.kind==="recall")&&n.fact){
   const f=factOf(cat,n.fact),o=f?.options?.find(o=>o.id===(n.kind==="recall"?s.decided[n.fact!]:s.pending[n.fact!]));
   if(!o||o.requiresResidents?.some(id=>!c.residents.includes(id)))return null;
-  const val=local(o.label,c.locale),valSupport=local(o.label,ui);
+  const val=local(o.label,c.locale),valSupport=o.requiresResidents?.length?val:local(o.label,ui);
   if(f?.field==="closest_friend"){phrase=c.locale.startsWith("es")?"Hablé con "+val+". ¡Me cayó muy bien!":"I talked to "+val+". We got on really well!";support=ui==="pt-BR"?"Conversei com "+valSupport+". Gostei muito!":"I talked to "+valSupport+". We got on really well!";}
   else{phrase=local(n.text,c.locale)+" "+local(f!.label,c.locale)+": "+val+".";support=local(n.text,ui)+" "+local(f!.label,ui)+": "+valSupport+".";}
  }
- return {id:n.id,resident:n.resident,phrase,support,choices:allowedChoice(n,c).map(o=>({id:o.id,label:local(o.label,c.locale),support:local(o.label,ui)})),glossary:(n.glossary??[]).map(g=>({target:local(g,c.locale),support:local(g,ui)})),mood:n.mood,voice:n.voice};
+ return {id:n.id,resident:n.resident,phrase,support,choices:allowedChoice(n,c).map(o=>({id:o.id,label:local(o.label,c.locale),support:o.requiresResidents?.length?local(o.label,c.locale):local(o.label,ui)})),glossary:(n.glossary??[]).map(g=>({target:local(g,c.locale),support:local(g,ui)})),mood:n.mood,voice:n.voice};
 }
 // No change on opening, closing, skipping or invalid/stale action. Caller commits only after displaying the reveal.
 // No real persistence in this stage. Future server must derive context from verified evidence and CAS revision.
@@ -65,7 +68,7 @@ export function residentProfile(cat:NpcCatalogue,id:ResidentId,s:NpcState,c:NpcC
  return {name:local(r.name,c.locale),species:local(r.species,c.locale),fields:r.facts.map(f=>{
   const option=f.options?.find(o=>o.id===s.decided[f.id]);
   const v=s.discovered.includes(f.id)?f.kind==="variable"?option?.label:f.value:undefined;
-  return {id:f.id,label:local(f.label,c.locale),value:v?local(v,c.locale):"???",support:v?local(v,"pt-BR"):null};
+  return {id:f.id,label:local(f.label,c.locale),value:v?local(v,c.locale):"???",support:v?(option?.requiresResidents?.length?local(v,c.locale):local(v,"pt-BR")):null};
  })};
 }
 // Locked album cards contain no ID/name/species/world, not even in accessibility labels.

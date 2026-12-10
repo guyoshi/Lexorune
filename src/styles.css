@@ -793,3 +793,6 @@ html,body{overscroll-behavior-y:none}
 
 /* WhatsLexo: discoverable mascot target, no extra navigation label. */
 .lexo-portrait-button{display:grid;place-items:center;min-width:48px;min-height:48px;padding:0;margin:0;background:transparent;border:0;border-radius:12px;box-shadow:none;cursor:pointer;touch-action:manipulation}.lexo-portrait-button:active{transform:scale(.94)}.lexo-portrait-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(prefers-reduced-motion:no-preference){.lexo-portrait-button{transition:transform .12s ease}.whatslexo{animation:lexo-chat-open .18s ease-out}@keyframes lexo-chat-open{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Studio-only fictional dialogue preview, responsive and not part of learner navigation. */
+.npc-album-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px}.npc-album-preview span{padding:10px 6px;text-align:center;border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere}.studio-card:has(.npc-album-preview) code{overflow-wrap:anywhere}.studio-card:has(.npc-album-preview) details{max-width:100%;overflow-wrap:anywhere}.studio-card:has(.npc-album-preview) dl>div{margin:8px 0}.studio-card:has(.npc-album-preview) dd{margin-inline-start:0}
