@@ -140,8 +140,17 @@ test("paper turn distinguishes horizontal drag, cancellation and book boundaries
 
 test("library sound continues on the cover and fades only when the reading begins",()=>{
  const room=read("src/RoomExperience.tsx"),reader=read("src/RoomCollection.tsx"),sfx=read("src/lib/sfx.ts");
- assert.match(reader,/useState\(!!book.cover\)/);assert.match(reader,/onReadingChange\?\.\(!coverOpen\)/);assert.match(reader,/if\(available\?\.kind!=="library"\)onReadingChange\?\.\(false\)/);assert.match(reader,/onClick=\{\(\)=>setCoverOpen\(false\)\}/);
+ assert.match(reader,/useState\(!!book.cover\)/);assert.match(reader,/onReadingChange\?\.\(!coverOpen\)/);assert.match(reader,/if\(available\?\.kind!=="library"\)onReadingChange\?\.\(false\)/);assert.match(reader,/function openBook\(\)\{playBookEffect\("open"\);setCoverOpen\(false\)/);
  assert.match(room,/setAudioScene\(reading\?"silent":scene\)/);assert.doesNotMatch(room,/setAudioScene\(reading\?"silent":scene,reading\)/);
  assert.match(sfx,/CROSSFADE_SECONDS=1.2/);assert.match(sfx,/if\(!sceneTracks\[desired\]\)\{if\(current\)\{const old=current;current=null;retire\(old\)/);assert.match(sfx,/if\(t.ambience\)fade\(t.ambience/);
  assert.match(reader,/function listen\(continuous:boolean\).*setAudioScene\("silent",true\)/);
+});
+
+
+import {bookActionSounds} from "../src/lib/collections/presentation.ts";
+test("book completion keeps rating optional and separates review and restart actions",()=>{
+ const ui=read("src/RoomCollection.tsx"),css=read("src/room-experience.css"),audio=read("src/lib/sfx.ts");
+ assert.equal(bookActionSounds.open.path,"/audio/sfx/library-book-open.mp3");assert.equal(bookActionSounds.finish.path,"/audio/sfx/library-book-finish.mp3");
+ for(const a of Object.values(bookActionSounds))assert.ok(existsSync(new URL("../public"+a.fallback,import.meta.url)));
+ assert.match(ui,/function finish\(\).*playBookEffect\("finish"\)/);assert.match(ui,/function reread\(\).*setPage\(0\).*save\(\{position:0\}\)/);assert.match(ui,/reader-rating-card rating-/);assert.match(ui,/aria-pressed=\{initial.difficulty===level\}/);assert.match(ui,/onClick=\{beginQuiz\}/);assert.match(css,/reader-finished.*library.webp/);assert.match(audio,/target.closest\("\.reader-pages"\)/);assert.match(audio,/perform\("nav",epoch,path,fallback\)/);
 });

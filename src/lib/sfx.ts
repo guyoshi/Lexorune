@@ -1,4 +1,4 @@
-import {roomPresentation} from "./collections/presentation.ts";
+import {roomPresentation,bookActionSounds} from "./collections/presentation.ts";
 import type {RoomEffect} from "./collections/presentation.ts";
 import type {RoomKind} from "./collections/model.ts";
 import {haptic} from "./haptics.ts";
@@ -67,14 +67,15 @@ export function sfxEnabled(){return enabled;}
 export function beginSpeechDucking(){const key=Symbol();ducks.add(key);stopShots();if(current)fade(current,0,.08);if(pending)fade(pending,0,.08);for(const t of retiring)fade(t,0,.08);return()=>{ducks.delete(key);if(!ducks.size&&current&&mix.musicEnabled&&visible())fade(current,target(current),.25);};}
 function buffer(c:AudioContext,url:string){let p=cache.get(url);if(!p){p=fetch(url,{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("audio");return r.arrayBuffer();}).then(data=>c.decodeAudioData(data));cache.set(url,p);void p.catch(()=>{if(cache.get(url)===p)cache.delete(url);});}return p;}
 function volume(name:SfxName){return (["tap","nav","select","back"].includes(name) ? .63 : name==="bossLaugh" ? .8 : name==="launch" ? .71 : 1)*mix.effectsVolume/100;}
-async function perform(name:SfxName,token:number,url:string=SFX[name]):Promise<boolean>{
+async function perform(name:SfxName,token:number,url:string=SFX[name],fallback?:string):Promise<boolean>{
  const c=ctx;if(!enabled||!unlocked||!visible()||!c||ducks.size||token!==epoch||(name==="launch"&&!launchReady))return false;
- try{if(c.state!=="running")await c.resume();const clip=await buffer(c,url);if(!enabled||!visible()||ducks.size||token!==epoch||c.state!=="running"||(name==="launch"&&!launchReady))return false;
+ try{if(c.state!=="running")await c.resume();const clip=await buffer(c,url).catch(error=>{if(!fallback||token!==epoch)throw error;return buffer(c,fallback);});if(!enabled||!visible()||ducks.size||token!==epoch||c.state!=="running"||(name==="launch"&&!launchReady))return false;
   if(shots.size>=3){const old=shots.values().next().value;if(old){try{old.source.stop();}catch{}shots.delete(old);}}
   const source=c.createBufferSource(),gain=c.createGain();source.buffer=clip;gain.gain.value=volume(name);source.connect(gain).connect(c.destination);const shot={source,gain,name};shots.add(shot);
   return await new Promise<boolean>(resolve=>{source.onended=()=>{shots.delete(shot);try{source.disconnect();gain.disconnect();}catch{}resolve(token===epoch);};source.start();});
  }catch{return false;}
 }
+export function playBookEffect(action:keyof typeof bookActionSounds){const {path,fallback}=bookActionSounds[action];void perform("nav",epoch,path,fallback);}
 export function playRoomEffect(kind:RoomKind,effect:RoomEffect){const path=roomPresentation[kind].effects[effect];if(!path||!enabled||!unlocked||!visible()||ducks.size||!ctx)return false;void perform("nav",epoch,path);return true;}
 export function playSfx(name:SfxName){if((name==="launch"&&!launchReady)||!enabled||!unlocked||!visible()||ducks.size||!ctx)return false;const now=Date.now();if(now-(last[name]??0)<100)return false;last[name]=now;void perform(name,epoch);return true;}
 function remember(key:string){if(played.has(key))return false;played.add(key);if(played.size>800){const first=played.values().next().value;if(first)played.delete(first);}return true;}
@@ -94,7 +95,7 @@ export function playSwipeSfx(){const c=audioContext();if(!c)return false;unlocke
 export function installSfx(){
  if(typeof document==="undefined")return()=>{};
  function unlock(){const c=audioContext();if(!c)return false;unlocked=true;void c.resume().then(()=>{reconcile();tryOpening();}).catch(()=>{});return tryOpening();}
- const onClick=(e:Event)=>{if(!e.isTrusted)return;const opening=unlock();const target=e.target instanceof Element?e.target.closest("button"):null;if(!target||target.disabled||opening||!enabled||target.closest(".room-reading"))return;
+ const onClick=(e:Event)=>{if(!e.isTrusted)return;const opening=unlock();const target=e.target instanceof Element?e.target.closest("button"):null;if(!target||target.disabled||opening||!enabled||target.closest(".reader-pages"))return;
   const kind=target.dataset.sfx==="none"?"none":target.dataset.sfx==="tip"?"tip":target.dataset.sfx==="help"?"help":target.matches(".archipelago-node,.atlas-node")?"map":target.matches(".corner-exit,.intro-skip")||target.dataset.sfx==="back"?"back":target.closest(".rune-nav")?"nav":"normal";
   const name=buttonSound(target.getAttribute("aria-label")??target.textContent??"",kind);if(name)playSfx(name);
  };

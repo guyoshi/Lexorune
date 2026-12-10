@@ -21,3 +21,6 @@ export function createGameSoundLifecycle(emit:(event:GameSoundEvent)=>void){
   emit(event);return true;
  };
 }
+
+// Pending creator recordings: use the existing paper sounds until the exact MP3s arrive.
+export const bookActionSounds={open:{path:"/audio/sfx/library-book-open.mp3",fallback:roomPresentation.library.effects.open!},finish:{path:"/audio/sfx/library-book-finish.mp3",fallback:roomPresentation.library.effects.close!}} as const;
