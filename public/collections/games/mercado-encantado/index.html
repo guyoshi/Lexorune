@@ -1,102 +1,265 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mercado Encantado — protótipo Lexorune</title>
-  <style>
-    :root{font:16px/1.35 system-ui,sans-serif;color:#253044;background:#f8edcf}*{box-sizing:border-box}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #211359;outline-offset:3px}button:disabled{cursor:default;opacity:.65}
-    body{margin:0}.app{max-width:1180px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top h1{margin:0;font:800 clamp(25px,4vw,40px) Georgia,serif;color:#3a2456}.sub{margin:3px 0 12px}.pill,.help{background:#fffaf0;border:2px solid #5b3e63;border-radius:20px;padding:8px 13px}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.top button,.action{border:2px solid #49335c;background:#fff8e4;color:#302247;border-radius:12px;padding:8px 12px;font-weight:700}
-    .guide{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}.guide span{background:#e5f6ef;border:1px solid #527b6e;border-radius:20px;padding:5px 10px}.scene{position:relative;overflow:hidden;border:5px solid #553859;border-radius:25px;box-shadow:0 12px 30px #43304b33;background:linear-gradient(180deg,#9bdad7 0 12%,#6abf9e 12% 18%,#d89f6d 18% 19%,#b77c50 19% 100%);padding:16px;min-height:650px}
-    .scene:before{content:"";position:absolute;inset:0 0 40%;pointer-events:none;background:radial-gradient(ellipse at 50% 20%,#fff5b890,transparent 58%),repeating-linear-gradient(90deg,transparent 0 18%,#76504a 18.2% 19.3%,transparent 19.5% 39%);opacity:.5}.scene:after{content:"";position:absolute;inset:41% 0 0;pointer-events:none;background:repeating-linear-gradient(0deg,#563e351a 0 2px,transparent 3px 50px)}
-    .scene>*{position:relative;z-index:1}.line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-height:213px}.client{background:#fffaf0f2;border:3px solid #5c4763;border-radius:19px;padding:9px;min-width:0;box-shadow:0 6px 0 #60415644}.client.empty{display:grid;place-items:center;color:#5a5070;background:#fff8ebbb;border-style:dashed}.client-head{display:flex;gap:8px;align-items:center}.portrait{display:inline-block;flex:none;width:52px;height:52px;border-radius:14px;border:2px solid #73546b;background-image:url("art/animals-sheet.png");background-size:200% 200%;background-repeat:no-repeat}.portrait-horse{background-position:left top}.portrait-sheep{background-position:right top}.portrait-goose{background-position:left bottom}.portrait-capybara{background-position:right bottom}.client strong{display:block}.client small{display:block}.order{margin:8px 0;min-height:43px}.need{display:inline-block;background:#e6f4f3;padding:3px 7px;border-radius:9px;margin:2px;font-size:13px;border:1px solid #9aada9}.need.done{background:#c9eac5;text-decoration:line-through}.basket{width:100%;border:2px solid #4f3c62;border-radius:12px;background:#ffe0a6;padding:8px;font-weight:750}.patience{height:8px;background:#ddd5cf;border-radius:9px;margin:8px 0}.patience i{display:block;height:100%;background:#458e6e;border-radius:9px}.patience.low i{background:#c65c49}
-    .stations{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;margin-top:16px}.station{min-height:120px;background:#fff6e8ed;border:3px solid #664a5b;border-radius:18px;padding:12px;text-align:center;box-shadow:0 8px 0 #57412f75}.station h2,.table h2{font-size:17px;margin:0 0 8px}.station p{margin:4px 0}.station button,.source{border:2px solid #4d3e61;border-radius:12px;background:#fffdf2;padding:8px;min-height:45px}.station button{width:100%;font-weight:700}.station.ready{border-color:#267a50;background:#e5f7df}.station.danger{border-color:#bd4733;background:#ffe3d9}
-    .tables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:25px 0 12px}.table{background:linear-gradient(#e9b77d,#b47847);border:4px solid #67424e;border-radius:24px;padding:13px;min-height:135px;text-align:center;box-shadow:0 12px 0 #64403f}.products{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}.source{font-weight:700;background:#fff7e6}.source:hover,.basket:hover,.station button:hover{filter:brightness(.94)}.source[aria-pressed=true]{background:#e2d4ff}
-    .add-item{width:100%;margin:4px 0;border:2px solid #267a50;border-radius:12px;background:#e5f7df;padding:8px;font-weight:750;min-height:42px}.hand{display:flex;align-items:center;gap:10px;margin:14px 0 2px;padding:11px 15px;min-height:57px;background:#352d55;color:white;border:2px solid #f4d288;border-radius:14px;font-weight:700}.hand button{margin-left:auto;background:#fff8e4;border:0;border-radius:8px;padding:5px 8px;color:#332348}.feedback{min-height:44px;background:#fffaf0;border:2px solid #a0885b;border-radius:12px;padding:9px;margin:12px 0;font-weight:650}.feedback.bad{border-color:#b3493e;background:#ffe9e5}.feedback.good{border-color:#367b56;background:#e6f8e9}.foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.foot p{margin:0}.summary{position:absolute;z-index:5;inset:0;background:#211839bb;display:grid;place-items:center;padding:20px}.summary article{background:#fff9e9;border:4px solid #5a4166;border-radius:22px;padding:28px;max-width:540px;text-align:center}.summary h2{font:800 30px Georgia,serif}.summary button{background:#614281;color:white;border:0;border-radius:12px;padding:11px 20px;font-weight:800}.hidden{display:none!important}.dragging{opacity:.6}
-    @media(max-width:700px){.app{padding:8px}.scene{padding:8px;min-height:0}.line{gap:5px;min-height:240px}.client{padding:5px;border-width:2px}.portrait{width:37px;height:37px}.client strong{font-size:12px}.client small,.need{font-size:11px}.client-head{display:block}.basket{font-size:12px;padding:5px}.stations{gap:5px}.station{padding:7px;min-height:145px;border-width:2px}.station h2,.table h2{font-size:13px}.station p,.station button{font-size:12px}.tables{gap:5px}.table{padding:6px;border-width:2px}.source{font-size:12px;padding:4px;min-height:41px}}
-    /* Each prop is an independent asset with its own anchor and orientation. */
-    .scene{height:790px;min-height:0;background:#c88554 url('art/floor.svg') center/cover no-repeat}.scene:before,.scene:after{display:none}
-    .line{position:absolute;top:2%;left:2%;width:96%;height:220px;min-height:0}.client{background:#fffaf0f5}
-    .stations,.tables{display:contents}.station,.table{position:absolute;isolation:isolate;left:var(--x);top:var(--y);width:var(--w);height:205px;transform:translate(-50%,-50%);box-shadow:none;background:transparent;border:0;border-radius:12px;padding:105px 7px 4px;min-height:0}
-    .station:before,.table:before{content:"";position:absolute;z-index:-1;left:0;top:0;width:100%;height:145px;background:var(--art) center/contain no-repeat;transform:rotate(var(--angle));filter:drop-shadow(0 8px 2px #43333e55);pointer-events:none}
-    .station h2,.table h2{display:inline-block;background:#fff9e8eF;border:2px solid #5b4560;border-radius:9px;padding:2px 6px;margin:0;font-size:13px}.station p{background:#fff9e8ef;border-radius:8px;font-size:12px;margin:2px 0;padding:2px}.station button{min-height:35px;padding:2px;font-size:12px}.table{height:170px;padding-top:100px}.table:before{height:150px}.table h2{font-size:13px}.products{gap:4px}.source{font-size:12px;min-height:33px;padding:3px 6px;box-shadow:0 3px 0 #64414e}.hand{position:absolute;left:2%;bottom:1%;width:96%;margin:0}
-    #stove{--art:url('art/stove.svg')}#board{--art:url('art/board.svg')}#fridge{--art:url('art/fridge.svg')}.table{--art:url('art/table.svg')}
-    .station.ready:before{filter:drop-shadow(0 0 9px #96ff8d)}.station.danger:before{filter:drop-shadow(0 0 9px #ff604c)}
-    @media(max-width:700px){.app{overflow:hidden}.top-actions{width:100%;max-width:100%;gap:5px}.top-actions .pill{flex:1 1 100%;text-align:center}.top-actions button{flex:1 1 110px;padding:7px;font-size:13px}.scene{height:1240px;width:100%;padding:8px;background-size:auto 100%}.line{top:1%;height:215px;display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;scrollbar-width:none}.line::-webkit-scrollbar{display:none}.client{flex:0 0 180px;scroll-snap-align:start;min-width:180px;padding:7px}.client-head{display:flex}.portrait{width:40px;height:40px}.station,.table{left:var(--mx);top:var(--my);width:var(--mw);height:185px;padding-top:97px}.station:before{height:126px;transform:rotate(var(--mangle))}.station h2,.table h2{font-size:12px}.station p{font-size:11px}.table{height:165px;padding-top:92px}.table:before{height:135px;transform:rotate(var(--mangle))}.source{font-size:12px;min-height:32px}.hand{bottom:1%;font-size:12px}}
-    .modal{position:fixed;z-index:20;inset:0;background:#211839bb;display:grid;place-items:center;padding:15px}.modal-card{width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff9e9;border:4px solid #553859;border-radius:26px;padding:20px;text-align:center;box-shadow:0 20px 60px #26182b88}.modal-card h2{font:800 clamp(26px,5vw,36px) Georgia,serif;color:#3a2456;margin:8px 0}.modal-card p{margin:8px 0}.hero{height:180px;border:3px solid #79586b;border-radius:18px;background:#d39767 url('art/floor.svg') center/cover;display:flex;align-items:center;justify-content:space-around;overflow:hidden}.hero .lexo{display:block;width:135px;height:165px;filter:drop-shadow(0 5px 2px #4e374d)}.hero .mini{font-size:40px;background:#fff9e9dc;border:2px solid #64465a;border-radius:15px;padding:8px}.start-button{display:block;width:100%;margin:16px 0 8px;padding:15px;background:#5d3987;color:#fff;border:3px solid #382052;border-radius:17px;font-size:25px;font-weight:900;box-shadow:0 5px 0 #34234c}.how{font-size:13px;text-align:left}.how summary{display:inline-block;cursor:pointer;text-decoration:underline;font-weight:700;color:#57406c}.how ol{padding-left:22px;line-height:1.55}.count{position:fixed;z-index:21;inset:0;display:grid;place-items:center;background:#291c4bcc;color:#fff}.count strong{font:900 clamp(110px,22vw,220px) Georgia,serif;text-shadow:0 8px 0 #6b488e}
-    /* Timed updates leave client controls mounted so keyboard focus is stable. */
-   .app{max-width:none;min-height:100dvh;padding:clamp(8px,2vw,20px)}.scene{border-radius:16px}.portrait{width:64px;height:64px;background-size:200% 200%}.summary{position:fixed;inset:0}.top h1{font-size:clamp(20px,3vw,34px)}@media(max-width:700px){.portrait{width:48px;height:48px}.app{padding:8px}.scene{border-radius:12px}.top .sub{font-size:12px}}
-  
-.summary{background:radial-gradient(ellipse at 50% 20%,#74568d,#241a37);overflow:auto;align-items:center}.summary article{position:relative;isolation:isolate;overflow:hidden;width:min(100%,450px);max-height:100%;overflow:auto;display:grid;gap:12px;padding:clamp(16px,4vw,30px);animation:market-result-in .45s ease both}.summary h2,.summary p{margin:0}.market-medal{width:76px;height:76px;border:4px solid #e0b252;border-radius:50%;background:#ffedb9;font-size:36px;display:grid;place-items:center;justify-self:center}.market-score{font-size:42px;line-height:1;color:#5a3f77}.market-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.market-stats>div{display:grid;gap:4px;background:#f4ead7;border:1px solid #cab389;border-radius:12px;padding:10px;font-size:13px}.market-stats strong{font-size:25px;color:#3a2456}.summary .market-exit{background:transparent;color:#5a4166;border:1px solid #8c729a}.summary button{min-height:44px}#market-confetti{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}#market-confetti i{position:absolute;top:-20px;width:8px;height:13px;border-radius:2px;animation:market-confetti 1.6s ease-out both}.count strong{animation:market-end-in .25s ease both;font-size:clamp(76px,18vw,180px)}@keyframes market-confetti{from{transform:translateY(-20px) rotate(0);opacity:1}to{transform:translateY(540px) rotate(620deg);opacity:0}}@keyframes market-result-in{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}@keyframes market-end-in{from{transform:scale(.7)}to{transform:scale(1)}}@media(prefers-reduced-motion:reduce){#market-confetti{display:none}.summary article,.count strong{animation:none}}
-
-/* Compact, softer mobile layout: two columns (ingredients left, station right), no clipped cards. */
-@media(max-width:700px){.top .sub{display:none}.top h1{font-size:22px}.top-actions .pill{padding:4px 10px;font-size:13px}.top-actions button{padding:5px 8px;font-size:12px;border-radius:14px}.guide{margin:4px 0 6px;gap:4px}.guide span{padding:2px 8px;font-size:11px}.scene{height:1000px}.line{height:292px}.station,.table{height:175px;padding-top:92px}.station:before,.table:before{height:120px}.client{border-radius:16px}}
-button{transition:transform .12s ease,filter .12s ease}button:active:not(:disabled){transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){button{transition:none}}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mercado Encantado — Lexorune</title>
+<style>
+:root{font:16px/1.3 system-ui,sans-serif;color:#2c2340;background:#f8edcf;--ink:#4a3350;--cream:#fff9e8;--gold:#f4cf79;--ok:#52b788;--bad:#e5645a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#3a2a40}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #211359;outline-offset:2px}button:disabled{cursor:default}
+.app{height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column;gap:6px;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));background:#c88554 url('art/floor.svg') center/cover no-repeat;position:relative}
+.hud{display:flex;align-items:center;gap:8px;min-height:44px}
+.score{display:flex;align-items:center;gap:4px;background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:4px 12px;font-weight:800;box-shadow:0 3px 0 #4a335066;white-space:nowrap}
+.coach{flex:1;min-width:0;background:#352d55;color:#fff;border-radius:14px;padding:5px 10px;font-size:13px;font-weight:700;line-height:1.2;opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s}
+.coach.on{opacity:1;transform:none}.coach small{display:block;font-weight:500;opacity:.8;font-size:11px}
+#pause{width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:var(--cream);font-size:18px;box-shadow:0 3px 0 #4a335066}
+.clients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-height:178px}
+.client{position:relative;display:flex;flex-direction:column;gap:5px;padding:7px 6px 8px;background:#fffaf0f7;border:3px solid #5c4763;border-radius:18px;box-shadow:0 5px 0 #60415644;min-width:0;text-align:left;animation:enter .45s cubic-bezier(.2,.9,.3,1.2) both;transition:box-shadow .2s,border-color .2s,transform .2s}
+.client.empty{display:grid;place-items:center;background:#fff8eb88;border-style:dashed;color:#5a5070;font-size:12px;animation:none;text-align:center}
+.client.want{border-color:var(--ok);box-shadow:0 0 0 4px #52b78855,0 5px 0 #60415644;transform:translateY(-2px)}
+.client.done{animation:hop .6s ease both}.client.gone{opacity:.0;transform:translateY(-14px) scale(.9);transition:all .5s}.client.left{filter:grayscale(1);opacity:.35}
+.chead{display:flex;align-items:center;gap:6px;min-width:0;padding-right:20px}.chead b{font-size:11.5px;line-height:1.1;flex:1;min-width:0}
+.portrait{display:inline-block;flex:none;width:38px;height:38px;border-radius:12px;border:2px solid #73546b;background-image:url("art/animals-sheet.png");background-size:200% 200%;background-repeat:no-repeat}
+.portrait-horse{background-position:left top}.portrait-sheep{background-position:right top}.portrait-goose{background-position:left bottom}.portrait-capybara{background-position:right bottom}
+.say{position:absolute;top:4px;right:4px;border:0;background:#efe3ff;border-radius:50%;width:24px;height:24px;font-size:12px;padding:0;display:grid;place-items:center;cursor:pointer}
+.needs{display:grid;gap:3px}
+.chip{display:flex;align-items:center;gap:5px;background:#f3ead4;border:2px solid #d5bd98;border-radius:10px;padding:2px 5px;font-size:11.5px;line-height:1.1;transition:all .2s}
+.chip .ic{font-size:19px;position:relative;flex:none;line-height:1}.chip .bd{position:absolute;right:-5px;bottom:-4px;font-size:10px}
+.chip.ok{background:#d7f3e0;border-color:var(--ok);text-decoration:line-through;text-decoration-color:#2c7a52aa}.chip.ok:after{content:"✓";margin-left:auto;color:#2c7a52;font-weight:900;text-decoration:none}
+.chip.match{background:#fff1b8;border-color:#e0a82a;animation:pulse 1s infinite}
+.pat{height:7px;border-radius:5px;background:#e3d6bd;overflow:hidden;margin-top:auto}.pat i{display:block;height:100%;width:100%;background:var(--ok);transition:width .2s linear,background .3s}.client.low .pat i{background:#ef9a3c}.client.crit{animation:shake .5s infinite}.client.crit .pat i{background:var(--bad)}
+.kitchen{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;justify-content:space-between}.stations{flex:1;min-height:0;align-items:center}
+.stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.station{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:min(100%,190px);border:0;background:transparent;padding:0 2px 2px;isolation:isolate;transition:transform .15s}
+.station .art{position:absolute;inset:0 0 38px;z-index:-1;background:var(--art) center/contain no-repeat;filter:drop-shadow(0 6px 2px #43333e55);transition:filter .2s}
+.station:nth-child(1){--art:url('art/board.svg')}.station:nth-child(2){--art:url('art/stove.svg')}.station:nth-child(3){--art:url('art/fridge.svg')}
+.sitem{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 3px 0 #0003);line-height:1}.sitem .bd{position:absolute;right:-10px;bottom:-4px;font-size:16px}
+.slabel{background:var(--cream);border:2px solid var(--ink);border-radius:10px;padding:2px 7px;font-weight:800;font-size:12.5px;line-height:1.15;text-align:center}.slabel small{display:block;font-weight:500;font-size:10px;opacity:.75}
+.sbar{width:84%;height:8px;border-radius:5px;background:#0003;overflow:hidden}.sbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .12s linear}
+.station.ok{animation:pulseok 1s infinite}.station.ok .art{filter:drop-shadow(0 0 10px #8cff9c)}
+.station.take .art{filter:drop-shadow(0 0 12px #fff27a)}.station.take{animation:bob .8s infinite}
+.station.burnt .art{filter:drop-shadow(0 0 10px #ff604c)}.station.burnt .sitem{animation:shake .4s infinite}
+.station.no{animation:shake .35s}.station.dim{opacity:.72}.station.working .sitem{opacity:.7;animation:bob 1.1s infinite}
+.crates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.crate{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 2px 6px;border:3px solid #67424e;border-radius:14px;background:linear-gradient(#f0c48c,#d29a60);box-shadow:0 5px 0 #64403f;font-size:11px;font-weight:800;transition:transform .1s,box-shadow .1s}
+.crate .ic{font-size:36px;line-height:1.05}.crate:active{transform:translateY(3px);box-shadow:0 2px 0 #64403f}.crate.sel{background:linear-gradient(#fff0a8,#f4cf79);transform:translateY(-3px)}
+.handbar{display:flex;align-items:center;gap:10px;background:#352d55;color:#fff;border:3px solid var(--gold);border-radius:18px;padding:6px 8px 6px 10px;min-height:62px;transition:border-color .2s}
+.handbar.full{border-color:#fff}.handslot{width:48px;height:48px;border-radius:14px;background:#ffffff1c;border:2px dashed #ffffff55;display:grid;place-items:center;font-size:30px;position:relative;flex:none}
+.handslot.has{border-style:solid;background:#ffffff30;animation:pop .25s ease both}.handslot .bd{position:absolute;right:-4px;bottom:-4px;font-size:16px}
+#handtext{flex:1;font-size:13px;font-weight:700;line-height:1.2}#handtext small{display:block;font-weight:500;opacity:.8;font-size:11px}
+#drop{border:0;background:#fff;color:#352d55;border-radius:12px;padding:8px 10px;font-weight:800;font-size:12px}#drop.hidden{display:none}
+.toast{position:absolute;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:6;pointer-events:none;text-align:center;opacity:0;transform:translateY(8px);transition:all .25s}
+.toast.on{opacity:1;transform:none}.toast span{display:inline-block;max-width:100%;background:var(--cream);border:3px solid var(--ink);border-radius:14px;padding:6px 12px;font-weight:800;font-size:14px;box-shadow:0 4px 0 #4a335066}.toast small{display:block;font-weight:500;font-size:11px}.toast.good span{border-color:var(--ok)}.toast.bad span{border-color:var(--bad)}
+.float{position:absolute;z-index:7;pointer-events:none;font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 #4a3350;animation:floatup 1s ease-out both}
+.hidden{display:none!important}
+.modal{position:fixed;z-index:20;inset:0;background:#211839bb;display:grid;place-items:center;padding:15px}
+.modal-card{width:min(440px,100%);max-height:92dvh;overflow:auto;background:#fff9e9;border:4px solid #553859;border-radius:26px;padding:18px;text-align:center;box-shadow:0 20px 60px #26182b88;display:grid;gap:10px}
+.modal-card h2{font:800 clamp(24px,6vw,32px) Georgia,serif;color:#3a2456;margin:0}.modal-card p{margin:0}
+.hero{height:140px;border:3px solid #79586b;border-radius:18px;background:#d39767 url('art/floor.svg') center/cover;display:flex;align-items:center;justify-content:space-around;overflow:hidden}.hero img{height:128px}.hero .mini{font-size:34px}
+.big,.start-button{border:3px solid #2b1a55;border-radius:16px;background:#5c3b8c;color:#fff;font-weight:900;font-size:19px;padding:12px;box-shadow:0 5px 0 #2b1a55;letter-spacing:.04em}
+.soft{border:2px solid #8c729a;background:#fff;color:#4a3350;border-radius:14px;padding:10px;font-weight:700}
+.how{text-align:left;font-size:13.5px}.how summary{cursor:pointer;font-weight:800;color:#5a3f77;text-align:center}.how ol{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.count{position:fixed;inset:0;z-index:15;display:grid;place-items:center;pointer-events:none;background:#21183955}.count strong{font:900 clamp(70px,24vw,130px) Georgia,serif;color:#fff;text-shadow:0 6px 0 #5c3b8c,0 0 30px #0007;animation:pop .5s ease both}
+.summary{background:radial-gradient(ellipse at 50% 20%,#74568d,#241a37)}.summary article{position:relative;isolation:isolate;overflow:hidden;animation:rin .45s ease both}
+.market-medal{width:76px;height:76px;border:4px solid #e0b252;border-radius:50%;background:#ffedb9;font-size:36px;display:grid;place-items:center;justify-self:center}.market-score{font-size:42px;line-height:1;color:#5a3f77}
+.market-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.market-stats>div{display:grid;gap:4px;background:#f4ead7;border:1px solid #cab389;border-radius:12px;padding:10px;font-size:13px}.market-stats strong{font-size:25px;color:#3a2456}
+#market-confetti{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}#market-confetti i{position:absolute;top:-20px;width:8px;height:13px;border-radius:2px;animation:conf 1.6s ease-out both}
+@keyframes enter{from{transform:translateY(-30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes hop{0%,100%{transform:none}30%{transform:translateY(-12px) scale(1.05)}}
+@keyframes pulse{50%{transform:scale(1.04)}}@keyframes pulseok{50%{transform:scale(1.03)}}@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.12)}100%{transform:none;opacity:1}}
+@keyframes floatup{from{transform:translateY(0);opacity:1}to{transform:translateY(-50px);opacity:0}}
+@keyframes conf{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(560px) rotate(620deg);opacity:0}}
+@keyframes rin{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@media(max-height:700px){.clients{min-height:150px}.station{height:124px}.sitem{font-size:28px;top:12px}.crate .ic{font-size:24px}.handbar{min-height:52px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#market-confetti{display:none}}
 </style>
 </head>
-<body><main class="app">
-  <header class="top"><div><h1>Mercado Encantado</h1><p class="sub">Uma compra de cada vez • pedidos em inglês • três clientes por rodada</p></div><div class="top-actions"><span class="pill" id="score">Atendidos: 0/3 · Erros: 0</span><button id="music-toggle" aria-pressed="true">♫ Música ligada</button><button id="pause">⏸ Pausar</button><button id="restart">↻ Recomeçar</button></div></header>
-  <div class="guide"><span><b>to chop</b> = cortar</span><span><b>to fry</b> = fritar</span><span><b>put it in the fridge</b> = pôr na geladeira</span></div>
-  <section class="scene" aria-label="Cozinha do Mercado Encantado">
-    <div id="clients" class="line" aria-label="Fila de carrinhos"></div>
+<body><main class="app" id="app">
+  <header class="hud"><div class="score" aria-live="polite">⭐ <span id="score">0</span>/3</div><div id="hint" class="coach" aria-live="polite"></div><button id="pause" aria-label="Pausar">⏸</button></header>
+  <section id="clients" class="clients" aria-label="Clientes"></section>
+  <section class="kitchen" aria-label="Cozinha">
     <div class="stations">
-      <section id="stove" class="station" data-drop="stove"><h2>🍳 Stove · fogão</h2><p id="stove-state">Arraste um egg para fritar.</p><button id="stove-action" data-action="stove">Fry · fritar</button></section>
-      <section id="board" class="station" data-drop="board"><h2>🔪 Chopping board · tábua</h2><p id="board-state">Arraste uma carrot para cortar.</p><button id="board-action" data-action="board">Chop · cortar</button></section>
-      <section id="fridge" class="station" data-drop="fridge"><h2>🧊 Fridge · geladeira</h2><p id="fridge-state">Arraste milk para gelar.</p><button id="fridge-action" data-action="fridge">Put in the fridge</button></section>
+      <button id="board" class="station" data-station="board" aria-label="Chopping board · tábua: cortar"><span class="art"></span><span class="sitem"></span><span class="slabel">Chop<small>cortar</small></span><span class="sbar"><i></i></span></button>
+      <button id="stove" class="station" data-station="stove" aria-label="Stove · fogão: fritar"><span class="art"></span><span class="sitem"></span><span class="slabel">Fry<small>fritar</small></span><span class="sbar"><i></i></span></button>
+      <button id="fridge" class="station" data-station="fridge" aria-label="Fridge · geladeira: gelar"><span class="art"></span><span class="sitem"></span><span class="slabel">Fridge<small>gelar</small></span><span class="sbar"><i></i></span></button>
     </div>
-    <div class="tables">
-      <section id="fresh" class="table"><h2>Fresh · frescos</h2><div class="products"><button class="source" draggable="true" data-item="apple">🍎 apple</button><button class="source" draggable="true" data-item="carrot">🥕 carrot</button></div></section>
-      <section id="pantry" class="table"><h2>Pantry · despensa</h2><div class="products"><button class="source" draggable="true" data-item="bread">🍞 bread</button><button class="source" draggable="true" data-item="egg">🥚 egg</button></div></section>
-      <section id="cold" class="table"><h2>Cold shelf · frios</h2><div class="products"><button class="source" draggable="true" data-item="milk">🥛 milk</button></div></section>
-    </div>
-    <div class="hand" aria-live="polite"><span id="held">Mãos livres. Escolha um alimento, depois toque numa estação ou carrinho.</span><button id="put-back" class="hidden">Devolver</button></div>
+    <div class="crates" id="crates"></div>
+    <div id="handbar" class="handbar"><div id="handslot" class="handslot" aria-hidden="true"></div><div id="handtext">Mãos livres<small>Toque num alimento</small></div><button id="drop" class="hidden">Devolver</button></div>
   </section>
-  <p id="feedback" class="feedback" role="status" aria-live="polite">Rune: observe os pedidos. Você pode arrastar ou tocar para pegar e colocar um item por vez.</p>
-  <div class="foot"><button id="untimed" class="action" aria-pressed="false">⏱ Tempo: ligado</button><p>Entregar cedo leva o carrinho embora e conta como erro. Tempo desligado mantém o desafio das receitas.</p></div>
-  <div id="summary" class="summary hidden" role="dialog" aria-modal="true" aria-labelledby="market-result-title"><article><div id="market-confetti" aria-hidden="true"></div><div class="market-medal" aria-hidden="true">🛒</div><h2 id="market-result-title">Rodada concluída!</h2><strong id="result" class="market-score"></strong><div class="market-stats"><div><strong id="served"></strong><span>Clientes atendidos</span></div><div><strong id="missed"></strong><span>Pedidos perdidos</span></div></div><p id="review"></p><button id="again">Jogar novamente</button><button id="market-exit" class="market-exit">Voltar ao salão</button></article></div>
-  <div id="intro" class="modal" role="dialog" aria-modal="true" aria-labelledby="intro-title"><article class="modal-card"><div class="hero" role="img" aria-label="Lexo apresenta os carrinhos e as três bancadas da cozinha"><img class="lexo" src="art/lexo-placeholder.svg" alt=""><span class="mini">🛒 🥕 🍳</span></div><h2 id="intro-title">Mercado Encantado</h2><p><strong>Lexo:</strong> Três clientes chegaram ao meu mercado! Leia as listas, prepare os alimentos e entregue cada carrinho completo.</p><button id="begin" class="start-button">INICIAR</button><details class="how"><summary>Como jogar</summary><ol><li>Veja o pedido em inglês no balão de cada carrinho.</li><li>Pegue apenas um alimento por vez. Arraste ou toque no alimento e depois na estação ou no carrinho.</li><li>Use <b>Chop</b> na tábua, <b>Fry</b> no fogão e <b>Put in the fridge</b> na geladeira. Pegue o item preparado antes de entregar.</li><li>O ovo fica pronto em 5 segundos e queima em 12. Clicar em Deliver envia o carrinho mesmo se faltar algo.</li></ol></details></article></div>
-  <div id="count" class="count hidden" role="status" aria-live="assertive"><strong id="count-label">3</strong></div>
-  <audio id="music" src="art/mercado-encantado-tema.mp3" preload="auto" loop></audio>
-</main><script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</main>
+<div id="pausemenu" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title"><article class="modal-card"><h2 id="pause-title">Pausa</h2><button id="resume" class="big">Continuar</button><button id="restart" class="soft">↻ Recomeçar</button><button id="music-toggle" class="soft" aria-pressed="true">♫ Música ligada</button><button id="untimed" class="soft" aria-pressed="false">⏱ Tempo: ligado</button><button id="market-exit2" class="soft">Voltar ao salão</button></article></div>
+<div id="summary" class="modal summary hidden" role="dialog" aria-modal="true" aria-labelledby="market-result-title"><article class="modal-card"><div id="market-confetti" aria-hidden="true"></div><div class="market-medal" aria-hidden="true">🛒</div><h2 id="market-result-title">Rodada concluída!</h2><strong id="result" class="market-score"></strong><div class="market-stats"><div><strong id="served"></strong><span>Clientes atendidos</span></div><div><strong id="missed"></strong><span>Pedidos perdidos</span></div></div><p id="review"></p><button id="again" class="big">Jogar novamente</button><button id="market-exit" class="soft">Voltar ao salão</button></article></div>
+<div id="intro" class="modal" role="dialog" aria-modal="true" aria-labelledby="intro-title"><article class="modal-card"><div class="hero" role="img" aria-label="Lexo apresenta o mercado"><img src="art/lexo-placeholder.svg" alt=""><span class="mini">🛒 🥕 🍳</span></div><h2 id="intro-title">Mercado Encantado</h2><p><strong>Lexo:</strong> Três clientes chegaram! Leia o que cada um pede em inglês, prepare tudo e entregue.</p><button id="begin" class="start-button">INICIAR</button><details class="how"><summary>Como jogar</summary><ol><li>Toque num alimento para pegar. Só cabe um na mão.</li><li>Toque numa estação para colocar: <b>Chop</b> corta cenoura, <b>Fry</b> frita ovo, <b>Fridge</b> gela leite. Elas trabalham sozinhas — aproveite para preparar outra coisa!</li><li>Quando brilhar, toque na estação para pegar. O ovo queima se esquecer!</li><li>Toque no cliente que pediu aquele item. Cliente com ✓ em tudo vai embora feliz.</li></ol></details></article></div>
+<div id="count" class="count hidden" role="status" aria-live="assertive"><strong id="count-label">3</strong></div>
+<audio id="music" src="art/mercado-encantado-tema.mp3" preload="auto" loop></audio>
+<script>
 (() => {
-  const $ = id => document.getElementById(id);
-  const names = {apple:'🍎 apple',carrot:'🥕 carrot',bread:'🍞 bread',egg:'🥚 egg',milk:'🥛 milk',choppedCarrot:'🥕 chopped carrot',friedEgg:'🍳 fried egg',coldMilk:'🥛 cold milk'};
-  const people = [{name:'Sir Espresso',portrait:'horse',trait:'O cavalo do monóculo e café'}, {name:'Dona Novelo',portrait:'sheep',trait:'A ovelha da lista enorme'}, {name:'Dom Plim',portrait:'goose',trait:'Ganso de chapéu e sineta'}, {name:'Capi Sol',portrait:'capybara',trait:'Calma e flores no cabelo'}];
-  const recipes = [['apple','choppedCarrot'],['bread','friedEgg'],['apple','coldMilk'],['bread','choppedCarrot','coldMilk'],['apple','friedEgg','bread'],['carrot','bread','coldMilk']];
-  // Scene layout is data, independent of the SVG floor and prop artwork.
-  // [desktop x/y/width/rotation, mobile x/y/width/rotation]. Percentages are relative to the room.
-  const layout = {stove:[15,43,23,-8,74,56.5,44,-6],board:[50,43,23,0,74,38,44,6],fridge:[85,43,23,8,74,75,44,4],fresh:[19,75,27,-4,26,38,46,-4],pantry:[50,75,27,0,26,56.5,46,4],cold:[81,75,27,4,26,75,46,-3]};
-  Object.entries(layout).forEach(([id,[x,y,w,angle,mx,my,mw,mangle]])=>{const style=$(id).style;for(const [key,value] of Object.entries({x:x+'%',y:y+'%',w:w+'%',angle:angle+'deg',mx:mx+'%',my:my+'%',mw:mw+'%',mangle:mangle+'deg'}))style.setProperty('--'+key,value)});
-  let state, clock, countdownTimer, generation=0, musicEnabled=new URLSearchParams(location.search).get('music')!=='0';
-  const embedded=window.parent!==window;const signal=event=>{if(embedded)window.parent.postMessage({type:'lexorune-market-v1',event},'*')};
-  const music=$('music');music.volume=.38;
-  const goWord=new URLSearchParams(location.search).get('target')?.startsWith('es')?'¡YA!':'GO!';
-
-  // Soft synthesised effects (no external files); volume comes from the app mix (?fx=0-100).
-  const fxLevel=Math.max(0,Math.min(100,Number(new URLSearchParams(location.search).get('fx')??30)))/100;let actx=null;
-  function sfx(kind){if(!fxLevel)return;try{actx??=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const seq={pick:[[560,.07]],good:[[660,.08],[880,.12]],bad:[[330,.1],[262,.16]],serve:[[523,.08],[659,.08],[784,.18]]}[kind]||[];let t=actx.currentTime;for(const [f,d] of seq){const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16*fxLevel,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+.08);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.1);t+=d*.9}}catch{}}
-  const shuffle = arr => [...arr].sort(() => Math.random() - .5);
-  function say(message, kind=''){if(kind==='good')sfx('good');else if(kind==='bad')sfx('bad');const el=$('feedback');el.textContent='Rune: '+message;el.className='feedback '+kind}
-  function start(){signal('abort');generation++;clearInterval(clock);clearTimeout(countdownTimer);music.pause();music.currentTime=0;const orders=shuffle(recipes).slice(0,3),cast=shuffle(people).slice(0,3);state={elapsed:0,paused:true,untimed:false,held:null,station:{stove:null,board:null,fridge:null},clients:orders.map((order,i)=>({person:cast[i],order,cart:[],spawn:i*15,patience:82,visible:false,finished:false})),success:0,errors:0,finished:0,seen:new Set()};$('summary').classList.add('hidden');$('count').classList.add('hidden');$('intro').classList.remove('hidden');$('pause').textContent='⏸ Pausar';$('untimed').textContent='⏱ Tempo: ligado';$('untimed').setAttribute('aria-pressed','false');say('Lexo está apresentando a rodada.');render();$('begin').focus()}
-  function begin(){const run=generation;$('intro').classList.add('hidden');$('count').classList.remove('hidden');let n=3;function step(){if(run!==generation)return;if(n>0){$('count-label').textContent=String(n--);countdownTimer=setTimeout(step,1000);return}$('count-label').textContent=goWord;signal('start');countdownTimer=setTimeout(()=>{if(run!==generation)return;$('count').classList.add('hidden');state.paused=false;tick();clock=setInterval(tick,250);if(musicEnabled)music.play().catch(()=>{say('Não foi possível tocar a música. Use o botão de música para tentar novamente.','bad');$('music-toggle').textContent='▶ Tocar música'});$('pause').focus()},650)}step()}
-  function tick(){if(state.paused)return;state.elapsed+=.25;let changed=false;for(const c of state.clients){if(!c.visible && state.elapsed>=c.spawn){c.visible=true;changed=true;say(`${c.person.name} chegou com um pedido!`)}if(c.visible&&!c.finished&&!state.untimed){c.patience-=.25;if(c.patience<=0){c.finished=true;changed=true;state.finished++;state.errors++;say(`${c.person.name} saiu da fila. Tente preparar primeiro o item mais demorado.`, 'bad')}}}const pan=state.station.stove;if(pan&&pan.status==='cooking'){pan.time+=.25;if(pan.time>=12){pan.status='burnt';say('The egg burned! O ovo queimou. Descarte e comece outro.','bad')}else if(pan.time>=5&&pan.time<5.25){pan.status='ready';pan.time=5;say('The fried egg is ready! Pegue-o antes que queime.','good')}}else if(pan&&pan.status==='ready'){pan.time+=.25;if(pan.time>=12){pan.status='burnt';say('The egg burned! Descarte o ovo e tente novamente.','bad')}}const cold=state.station.fridge;if(cold&&cold.status==='cooling'){cold.time+=.25;if(cold.time>=4){cold.status='ready';say('The milk is cold! Take it out of the fridge.','good')}}render(changed);if(state.finished===3)end()}
-  function render(refreshClients=true){const line=$('clients');if(refreshClients)line.innerHTML=state.clients.map((c,i)=>!c.visible?`<div class="client empty" aria-label="Cliente ainda não chegou">✨ Vaga ${i+1}<br>em breve</div>`:c.finished?`<div class="client empty"><span class="portrait portrait-${c.person.portrait}" role="img" aria-label="${c.person.name}"></span> ${c.cart.length===c.order.length?'Atendido':'Saiu da fila'}</div>`:`<section class="client" data-drop="cart-${i}"><div class="client-head"><span class="portrait portrait-${c.person.portrait}" role="img" aria-label="${c.person.name}"></span><div><strong>${c.person.name}</strong><small>${c.person.trait}</small></div></div><div class="order" aria-label="Pedido">${c.order.map(item=>`<span class="need ${c.cart.includes(item)?'done':''}">${names[item]}</span>`).join('')}</div><small>Carrinho: ${c.cart.length ? c.cart.map(x=>names[x]).join(', ') : 'vazio'}</small><div class="patience ${c.patience<24?'low':''}" aria-label="Tempo restante"><i style="width:${Math.max(0,c.patience/82*100)}%"></i></div><button class="add-item" data-cart="${i}" ${state.held?"":"disabled"} aria-label="Colocar item no carrinho de ${c.person.name}">+ Colocar no carrinho</button><button class="basket" data-deliver="${i}" aria-label="Entregar carrinho para ${c.person.name}">🛒 Deliver · entregar</button></section>`).join('');
-    line.querySelectorAll('.client[data-drop]').forEach(card=>{const c=state.clients[Number(card.dataset.drop.slice(5))];card.querySelector('.patience i').style.width=Math.max(0,c.patience/82*100)+'%';card.querySelector('.patience').classList.toggle('low',c.patience<24)});
-    $('score').textContent=`Atendidos: ${state.success}/3 · Erros: ${state.errors}`;$('held').textContent=state.held?`Na mão: ${names[state.held]}. Coloque no carrinho ou numa estação.`:'Mãos livres. Pegue um alimento por vez.';$('put-back').classList.toggle('hidden',!state.held);
-    for(const id of ['stove','board','fridge']){let s=state.station[id];$(id).classList.toggle('ready',s?.status==='ready');$(id).classList.toggle('danger',s?.status==='burnt');$(id+'-state').textContent=!s?({stove:'Coloque egg aqui.',board:'Coloque carrot aqui.',fridge:'Coloque milk aqui.'})[id]:s.status==='burnt'?'🔥 Burnt egg · queimou':s.status==='ready'?`${names[s.output]} · pronto!`:s.status==='cooking'?`Frying… ${Math.max(0,Math.ceil(5-s.time))}s · queima em ${Math.ceil(12-s.time)}s`:s.status==='cooling'?`Cooling… ${Math.max(0,Math.ceil(4-s.time))}s`:`${names[s.input]} · pronto para preparar`;$(id+'-action').textContent=s?.status==='ready'?'Take · pegar':s?.status==='burnt'?'Descartar':s?.status==='cooking'||s?.status==='cooling'?'Aguarde…':({stove:'Fry · fritar',board:'Chop · cortar',fridge:'Put in the fridge'})[id]}
+  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search);
+  const embedded = window.parent !== window, signal = event => { if (embedded) window.parent.postMessage({type:'lexorune-market-v1',event},'*') };
+  let musicEnabled = q.get('music') !== '0';
+  const fxLevel = Math.max(0,Math.min(100,Number(q.get('fx') ?? 30)))/100;
+  const goWord = q.get('target')?.startsWith('es') ? '¡YA!' : 'GO!';
+  const music = $('music'); music.volume = .34;
+  /* ---- soft synthesised effects ---- */
+  let actx = null;
+  const ctx = () => { actx ??= new (window.AudioContext||window.webkitAudioContext)(); if (actx.state==='suspended') actx.resume(); return actx };
+  function tones(seq,type='sine',vol=.16){ if(!fxLevel) return; try{ const c=ctx(); let t=c.currentTime; for(const [f,d] of seq){ const o=c.createOscillator(),g=c.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol*fxLevel,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+d+.08); o.connect(g).connect(c.destination); o.start(t); o.stop(t+d+.1); t+=d*.85 } }catch{} }
+  function noise(d,freq,vol=.1){ if(!fxLevel) return; try{ const c=ctx(),b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),a=b.getChannelData(0); for(let i=0;i<a.length;i++) a[i]=(Math.random()*2-1)*(1-i/a.length); const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(); s.buffer=b; f.type='bandpass'; f.frequency.value=freq; g.gain.value=vol*fxLevel; s.connect(f).connect(g).connect(c.destination); s.start() }catch{} }
+  const sfx = {
+    pick:()=>tones([[560,.06]]), put:()=>tones([[420,.07],[500,.07]]), chop:()=>{noise(.05,1800,.14);setTimeout(()=>noise(.05,1500,.12),110)},
+    sizzle:()=>noise(.35,3200,.07), ready:()=>tones([[880,.1],[1175,.18]]), burnt:()=>tones([[196,.25],[147,.3]],'triangle',.18),
+    good:()=>tones([[660,.08],[880,.12]]), bad:()=>tones([[330,.1],[262,.16]]), serve:()=>tones([[523,.08],[659,.08],[784,.08],[1047,.22]]), left:()=>tones([[392,.12],[311,.12],[262,.24]],'triangle')
+  };
+  /* ---- data ---- */
+  const ITEMS = {
+    apple:{e:'🍎',en:'apple',pt:'maçã',say:'an apple'}, carrot:{e:'🥕',en:'carrot',pt:'cenoura',say:'a carrot'}, bread:{e:'🍞',en:'bread',pt:'pão',say:'some bread'},
+    egg:{e:'🥚',en:'egg',pt:'ovo',say:'an egg'}, milk:{e:'🥛',en:'milk',pt:'leite',say:'some milk'},
+    choppedCarrot:{e:'🥕',b:'🔪',en:'chopped carrot',pt:'cenoura cortada',say:'a chopped carrot',base:'carrot'},
+    friedEgg:{e:'🍳',en:'fried egg',pt:'ovo frito',say:'a fried egg',base:'egg'},
+    coldMilk:{e:'🥛',b:'❄️',en:'cold milk',pt:'leite gelado',say:'some cold milk',base:'milk'}
+  };
+  const icon = k => `<span class="ic">${ITEMS[k].e}${ITEMS[k].b?`<span class="bd">${ITEMS[k].b}</span>`:''}</span>`;
+  const STATIONS = {
+    board:{accepts:'carrot',makes:'choppedCarrot',time:3,burn:null,verb:'chop',en:"The board is for carrots.",pt:'A tábua é para cenouras.',seen:'chop'},
+    stove:{accepts:'egg',makes:'friedEgg',time:4,burn:6,verb:'fry',en:"The stove is for eggs.",pt:'O fogão é para ovos.',seen:'fry'},
+    fridge:{accepts:'milk',makes:'coldMilk',time:5,burn:null,verb:'fridge',en:"The fridge is for milk.",pt:'A geladeira é para leite.',seen:'fridge'}
+  };
+  const people = [{name:'Sir Espresso',portrait:'horse'},{name:'Dona Novelo',portrait:'sheep'},{name:'Dom Plim',portrait:'goose'},{name:'Capi Sol',portrait:'capybara'}];
+  const tiers = [
+    [['apple','choppedCarrot'],['bread','coldMilk'],['apple','friedEgg']],
+    [['bread','choppedCarrot','coldMilk'],['apple','friedEgg','coldMilk'],['choppedCarrot','friedEgg','bread']],
+    [['choppedCarrot','friedEgg','coldMilk'],['friedEgg','coldMilk','apple'],['choppedCarrot','friedEgg','bread']]
+  ];
+  const SPAWN = [0,16,34], PATIENCE = 110;
+  const shuffle = a => [...a].sort(() => Math.random()-.5);
+  $('crates').innerHTML = ['apple','carrot','bread','egg','milk'].map(k=>`<button class="crate" data-item="${k}" aria-label="${ITEMS[k].en} · ${ITEMS[k].pt}">${icon(k)}<span>${ITEMS[k].en}</span></button>`).join('');
+  let state, loop, countdownTimer, generation = 0, toastTimer;
+  /* ---- helpers ---- */
+  function toast(en,pt,kind=''){ const t=$('toast'); t.className='toast on '+kind; t.innerHTML=`<span>${en}${pt?`<small>${pt}</small>`:''}</span>`; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),2300); state && (state.idle=0) }
+  function floatAt(el,text){ const r=el.getBoundingClientRect(),f=document.createElement('div'); f.className='float'; f.textContent=text; f.style.left=(r.left+r.width/2-14)+'px'; f.style.top=(r.top+8)+'px'; document.body.append(f); setTimeout(()=>f.remove(),1000) }
+  function speak(c){ try{ const text=(c.need.length>1?c.need.slice(0,-1).map(n=>ITEMS[n].say).join(', ')+' and '+ITEMS[c.need.at(-1)].say:ITEMS[c.need[0]].say)+', please!'; const u=new SpeechSynthesisUtterance(text); u.lang=q.get('target')||'en-GB'; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u) }catch{} }
+  const remaining = c => c.need.filter(n=>!c.got.includes(n));
+  /* ---- setup ---- */
+  function start(){
+    signal('abort'); generation++; clearInterval(loop); clearTimeout(countdownTimer); try{speechSynthesis.cancel()}catch{} music.pause(); music.currentTime=0;
+    const cast=shuffle(people).slice(0,3);
+    state={t:0,paused:true,untimed:state?.untimed||false,held:null,idle:0,st:{board:null,stove:null,fridge:null},success:0,missed:0,finished:0,seen:new Set(),
+      clients:tiers.map((tier,i)=>({person:cast[i],need:shuffle(tier)[0],got:[],spawn:SPAWN[i],patience:PATIENCE,visible:false,finished:false,el:null}))};
+    $('summary').classList.add('hidden'); $('count').classList.add('hidden'); $('pausemenu').classList.add('hidden'); $('intro').classList.remove('hidden');
+    $('toast').classList.remove('on'); $('score').textContent='0'; $('begin').focus(); renderAll(true)
   }
-  function pick(item){if(state.paused)return;sfx('pick');if(state.held){say('Só pode carregar um alimento por vez. Coloque ou devolva o que está na mão.','bad');return}state.held=item;render()}
-  function station(id){if(state.paused)return;let s=state.station[id];if(s?.status==='burnt'){state.station[id]=null;say('O ovo queimado foi descartado. Pegue outro egg.');render();return}if(s?.status==='ready'){if(state.held){say('Solte primeiro o alimento que está na mão.','bad');return}state.held=s.output;state.station[id]=null;state.seen.add(s.output);say(id==='fridge'?'Take it out of the fridge. O leite saiu gelado.':`You made ${s.output==='friedEgg'?'a fried egg':'a chopped carrot'}!`,'good');render();return}if(s?.status==='cooking'||s?.status==='cooling')return;if(!s){const accepted={stove:'egg',board:'carrot',fridge:'milk'}[id];if(state.held!==accepted){say(`Para esta estação, pegue ${names[accepted]}.`,'bad');return}state.station[id]={input:state.held,status:'loaded',time:0,output:{stove:'friedEgg',board:'choppedCarrot',fridge:'coldMilk'}[id]};state.held=null;render();return}if(state.held){say('Esta estação já está ocupada.','bad');return}if(id==='board'){state.station[id].status='ready';state.seen.add('chop');say('Chop the carrot! A cenoura está cortada.','good')}else{state.station[id].status=id==='stove'?'cooking':'cooling';state.seen.add(id==='stove'?'fry':'fridge');say(id==='stove'?'Fry the egg! Vigie a frigideira.':'Put the milk in the fridge! Espere gelar.','good')}render()}
-  function cart(i){if(state.paused)return;const c=state.clients[i];if(!c.visible||c.finished||!state.held)return;const item=state.held;if(!c.order.includes(item)){say(`${c.person.name} não pediu ${names[item]}. Confira o balão.`, 'bad');return}if(c.cart.includes(item)){say('Este item já está no carrinho.','bad');return}c.cart.push(item);state.held=null;state.seen.add(item);say(`${names[item]} no carrinho de ${c.person.name}.`,'good');render()}
-  function deliver(i){if(state.paused)return;const c=state.clients[i];if(!c.visible||c.finished)return;const missing=c.order.filter(x=>!c.cart.includes(x));c.finished=true;state.finished++;if(missing.length){state.errors++;say(`O carrinho foi levado. Faltou ${missing.map(x=>names[x]).join(' e ')} para ${c.person.name}.`,'bad')}else{state.success++;say(`${c.person.name}: Thank you! Pedido completo.`,'good')}render();if(state.finished===3)end()}
-  function end(){signal('end');clearInterval(clock);state.paused=true;music.pause();$('result').textContent=state.success+'/3';$('served').textContent=state.success;$('missed').textContent=state.errors;$('market-result-title').textContent=state.success===3?'Mercado concluído!':'Rodada concluída!';$('market-confetti').replaceChildren();if(state.success>0){for(let i=0;i<24;i++){const bit=document.createElement('i');bit.style.left=(i*37%100)+'%';bit.style.animationDelay=(i%7)*.09+'s';bit.style.background=['#e2af4c','#8269c1','#55b6a2','#e97c79'][i%4];$('market-confetti').append(bit)}}$('review').textContent=state.seen.has('chop')||state.seen.has('fry')||state.seen.has('fridge')?`Ações praticadas: ${[state.seen.has('chop')&&'to chop',state.seen.has('fry')&&'to fry',state.seen.has('fridge')&&'put it in the fridge'].filter(Boolean).join(' · ')}. Tente outra rodada com novas listas.`:'Leia cada lista e prepare os ingredientes antes de entregar.';const run=generation;$('count-label').textContent='Fim!';$('count').classList.remove('hidden');countdownTimer=setTimeout(()=>{if(run!==generation)return;$('count').classList.add('hidden');$('summary').classList.remove('hidden');signal('results');$('again').focus()},1100)}
-  document.addEventListener('click',e=>{const target=e.target.closest('button');if(!target)return;if(target.id==='market-exit'){signal('exit');return}if(target.id==='begin'){begin();return}if(target.id==='music-toggle'){if(target.textContent.includes('Tocar música')){musicEnabled=true;music.play().then(()=>{target.textContent='♫ Música ligada';target.setAttribute('aria-pressed','true')}).catch(()=>say('Não foi possível abrir o arquivo de áudio.','bad'));return}musicEnabled=!musicEnabled;target.setAttribute('aria-pressed',String(musicEnabled));target.textContent=musicEnabled?'♫ Música ligada':'♫ Música desligada';if(!musicEnabled)music.pause();else if(!state.paused&&$('intro').classList.contains('hidden')&&$('count').classList.contains('hidden'))music.play().catch(()=>{target.textContent='▶ Tocar música';say('Não foi possível abrir o arquivo de áudio.','bad')});return}if(!$('intro').classList.contains('hidden')||!$('count').classList.contains('hidden')){if(target.id==='restart'||target.id==='again')start();return}if(target.dataset.item)pick(target.dataset.item);else if(target.dataset.action)station(target.dataset.action);else if(target.dataset.cart!==undefined)cart(Number(target.dataset.cart));else if(target.dataset.deliver!==undefined)deliver(Number(target.dataset.deliver));else if(target.id==='put-back'){state.held=null;say('Item devolvido à bancada.');render()}else if(target.id==='restart'||target.id==='again')start();else if(target.id==='pause'){state.paused=!state.paused;target.textContent=state.paused?'▶ Continuar':'⏸ Pausar';if(state.paused)music.pause();else if(musicEnabled)music.play().catch(()=>{});say(state.paused?'Jogo pausado.':'Vamos continuar!')}else if(target.id==='untimed'){state.untimed=!state.untimed;target.textContent=state.untimed?'⏱ Tempo: desligado':'⏱ Tempo: ligado';target.setAttribute('aria-pressed',String(state.untimed));say(state.untimed?'Sem espera dos clientes. A frigideira ainda pode queimar.':'Os clientes voltaram a esperar.')}});
-  document.addEventListener('dragstart',e=>{const button=e.target.closest('[data-item]');if(!button)return;e.dataTransfer.setData('text/plain',button.dataset.item);e.dataTransfer.effectAllowed='move';button.classList.add('dragging')});document.addEventListener('dragend',e=>e.target.classList?.remove('dragging'));
-  document.addEventListener('dragover',e=>{if(e.target.closest('[data-drop]'))e.preventDefault()});document.addEventListener('drop',e=>{const zone=e.target.closest('[data-drop]');if(!zone)return;e.preventDefault();const item=e.dataTransfer.getData('text/plain');if(item){if(state.held){say('Só pode pegar um alimento por vez.','bad');return}state.held=item}const drop=zone.dataset.drop;if(drop.startsWith('cart-'))cart(Number(drop.slice(5)));else station(drop)});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){generation++;clearInterval(clock);clearTimeout(countdownTimer);music.pause();start()}});
-  window.addEventListener('pagehide',()=>{generation++;clearInterval(clock);clearTimeout(countdownTimer);music.pause()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&embedded){e.preventDefault();signal('exit')}});
-  if(!musicEnabled){$('music-toggle').textContent='♫ Música desligada';$('music-toggle').setAttribute('aria-pressed','false')}
+  function begin(){
+    const run=generation; $('intro').classList.add('hidden'); $('count').classList.remove('hidden'); let n=3;
+    function step(){ if(run!==generation) return; if(n>0){ $('count-label').textContent=String(n--); sfx.pick(); countdownTimer=setTimeout(step,900); return }
+      $('count-label').textContent=goWord;signal('start'); sfx.serve();
+      countdownTimer=setTimeout(()=>{ if(run!==generation) return; $('count').classList.add('hidden'); state.paused=false; tick(); loop=setInterval(tick,100);
+        if(musicEnabled) music.play().catch(()=>{}) },650) }
+    step()
+  }
+  /* ---- game loop ---- */
+  function tick(){
+    if(state.paused) return; const dt=.1; state.t+=dt; state.idle+=dt;
+    for(const c of state.clients){
+      if(!c.visible && state.t>=c.spawn){ c.visible=true; sfx.good(); }
+      if(c.visible && !c.finished && !state.untimed){ c.patience-=dt; if(c.patience<=0){ c.finished=true; c.left=true; state.finished++; state.missed++; sfx.left(); toast(`${c.person.name} left.`,'Foi embora. Faça os itens demorados primeiro!','bad') } }
+    }
+    for(const [id,s] of Object.entries(state.st)){ if(!s) continue; const def=STATIONS[id];
+      if(s.status==='working'){ s.t+=dt; if(s.t>=def.time){ s.status='ready'; s.t=0; sfx.ready(); toast(`${ITEMS[def.makes].en} is ready!`,'Pronto! Toque para pegar.','good') } }
+      else if(s.status==='ready' && def.burn){ s.t+=dt; if(s.t>=def.burn){ s.status='burnt'; sfx.burnt(); toast('Burnt! Toque para descartar.','Queimou!','bad') } } }
+    renderAll(false);
+    if(state.finished===3) end();
+  }
+  function end(){
+    signal('end'); clearInterval(loop); state.paused=true; music.pause();
+    $('result').textContent=state.success+'/3'; $('served').textContent=state.success; $('missed').textContent=state.missed;
+    $('market-result-title').textContent=state.success===3?'Mercado concluído!':'Rodada concluída!'; $('market-confetti').replaceChildren();
+    if(state.success>0){ for(let i=0;i<24;i++){ const bit=document.createElement('i'); bit.style.left=(i*37%100)+'%'; bit.style.animationDelay=(i%7)*.09+'s'; bit.style.background=['#e2af4c','#8269c1','#55b6a2','#e97c79'][i%4]; $('market-confetti').append(bit) } }
+    const done=[state.seen.has('chop')&&'to chop',state.seen.has('fry')&&'to fry',state.seen.has('fridge')&&'put it in the fridge'].filter(Boolean);
+    $('review').textContent=done.length?`Ações praticadas: ${done.join(' · ')}. Tente de novo: o que demora mais, comece primeiro!`:'Leia cada pedido e prepare os itens enquanto outros cozinham.';
+    const run=generation; $('count-label').textContent='Fim!'; $('count').classList.remove('hidden');
+    countdownTimer=setTimeout(()=>{ if(run!==generation) return; $('count').classList.add('hidden'); $('summary').classList.remove('hidden'); signal('results'); $('again').focus() },1100)
+  }
+  /* ---- actions ---- */
+  function holdState(){ return state.held }
+  function takeItem(k){
+    if(state.paused) return; state.idle=0;
+    if(state.held){ toast('Hands full!','Mãos ocupadas. Coloque numa estação, entregue ou devolva.','bad'); sfx.bad(); shake($('handbar')); return }
+    state.held=k; sfx.pick(); renderAll(true)
+  }
+  function shake(el){ el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); setTimeout(()=>el.classList.remove('no'),400) }
+  function useStation(id){
+    if(state.paused) return; state.idle=0; const def=STATIONS[id], s=state.st[id], el=$(id);
+    if(s && state.held===null){
+      if(s.status==='ready'){ state.held=def.makes; state.st[id]=null; state.seen.add(def.seen); sfx.pick(); renderAll(true); return }
+      if(s.status==='burnt'){ state.st[id]=null; sfx.put(); toast('Thrown away.','Descartado. Pegue outro ingrediente.'); renderAll(true); return }
+      toast('Still working… prepare something else!','Ainda cozinhando. Faça outra coisa enquanto espera!'); return }
+    if(state.held===null){ toast('Take an ingredient first.','Pegue um ingrediente primeiro.'); shake(el); return }
+    if(s){ toast('Busy!','Ocupado. Espere ou use outra estação.','bad'); sfx.bad(); shake(el); return }
+    if(state.held!==def.accepts){ toast(def.en,def.pt,'bad'); sfx.bad(); shake(el); return }
+    state.st[id]={item:state.held,status:'working',t:0}; state.held=null; (id==='board'?sfx.chop:id==='stove'?sfx.sizzle:sfx.put)(); renderAll(true)
+  }
+  function useClient(i){
+    if(state.paused) return; state.idle=0; const c=state.clients[i]; if(!c.visible||c.finished) return;
+    if(state.held===null){ toast('Take what '+c.person.name+' ordered.','Pegue o que o cliente pediu.'); return }
+    if(!remaining(c).includes(state.held)){ toast(`${c.person.name} didn't order that.`,'Não pediu isso.','bad'); sfx.bad(); shake(c.el); return }
+    c.got.push(state.held); state.held=null; floatAt(c.el,'✓'); sfx.good();
+    if(!remaining(c).length){ c.finished=true; c.done=true; state.success++; state.finished++; sfx.serve(); floatAt(c.el,'⭐ +1'); toast(`Thank you, ${c.person.name}!`,'Cliente satisfeito!','good'); setTimeout(()=>c.el.classList.add('gone'),700) }
+    renderAll(true); if(state.finished===3) end()
+  }
+  /* ---- render ---- */
+  function hintText(){
+    const live=state.clients.find(c=>c.visible&&!c.finished); if(!live) return null; const need=remaining(live), h=state.held;
+    const stationFor=k=>Object.entries(STATIONS).find(([,d])=>d.makes===k)?.[0];
+    if(h&&need.includes(h)) return ['Tap '+live.person.name+' to deliver!','Toque no cliente para entregar.'];
+    for(const n of need){ const sid=stationFor(n); if(sid){ const s=state.st[sid]; if(s?.item&&STATIONS[sid].makes===n&&s.status==='ready'&&!h) return ['Take the '+ITEMS[n].en+'!','Pegue o item pronto.'] } }
+    if(h){ const sid=Object.entries(STATIONS).find(([,d])=>d.accepts===h)?.[0]; if(sid&&need.some(n=>ITEMS[n].base===h)) return [`Put it in the ${sid==='board'?'chopping board':sid}.`,'Coloque na estação que brilha.']; return ['Hold on… who needs this?','Quem pediu isso? Ou devolva.'] }
+    for(const n of need){ const b=ITEMS[n].base; if(b&&Object.values(state.st).some(s=>s?.item===b&&s.status==='working')) continue; return b?['Take '+ITEMS[b].say+' from the crate.','Pegue o ingrediente.']:['Take '+ITEMS[n].say+'.','Pegue no caixote.'] }
+    return ['Almost there — wait for the food!','Quase! Aguarde o preparo.']
+  }
+  function renderAll(full){
+    const h=state.held;
+    /* clients */
+    const row=$('clients');
+    if(full&&!row.children.length||row.dataset.gen!==String(generation)){ row.dataset.gen=generation; row.innerHTML=''; state.clients.forEach(c=>{ const d=document.createElement('div'); d.className='client empty'; d.textContent='✨ …'; row.append(d); c.shell=d }) }
+    state.clients.forEach((c,i)=>{
+      if(c.visible&&!c.el){ const b=document.createElement('button'); b.className='client'; b.setAttribute('aria-label',c.person.name); b.addEventListener('click',()=>useClient(i));
+        b.innerHTML=`<div class="chead"><span class="portrait portrait-${c.person.portrait}"></span><b>${c.person.name}</b><span class="say" role="button" tabindex="0" aria-label="Ouvir pedido">🔊</span></div><div class="needs">${c.need.map(n=>`<div class="chip" data-n="${n}">${icon(n)}<span>${ITEMS[n].en}</span></div>`).join('')}</div><div class="pat"><i></i></div>`;
+        b.querySelector('.say').addEventListener('click',e=>{e.stopPropagation();speak(c)}); c.shell.replaceWith(b); c.el=b; speak(c) }
+      if(c.el){ const left=remaining(c); c.el.querySelectorAll('.chip').forEach((chip,ci)=>{ const n=c.need[ci],ok=ci<0?false:c.got.includes(n)&&c.need.slice(0,ci).filter(x=>x===n).length<c.got.filter(x=>x===n).length; chip.classList.toggle('ok',ok); chip.classList.toggle('match',!c.finished&&!ok&&h===n) });
+        const p=c.patience/PATIENCE; c.el.querySelector('.pat i').style.width=Math.max(0,p*100)+'%';
+        c.el.classList.toggle('want',!c.finished&&h!==null&&left.includes(h)); c.el.classList.toggle('low',!c.finished&&p<.45&&p>=.2); c.el.classList.toggle('crit',!c.finished&&p<.2&&!state.untimed); c.el.classList.toggle('left',!!c.left); c.el.disabled=c.finished }
+    });
+    $('score').textContent=state.success;
+    /* stations */
+    for(const [id,def] of Object.entries(STATIONS)){ const el=$(id),s=state.st[id]; const item=s?(s.status==='working'?s.item:s.status==='ready'?def.makes:null):null;
+      el.querySelector('.sitem').innerHTML=s?(s.status==='burnt'?'<span class="ic">💨</span>':icon(item)):'';
+      el.querySelector('.sbar i').style.width=s?(s.status==='working'?(s.t/def.time*100):s.status==='ready'&&def.burn?(100-s.t/def.burn*100):100)+'%':'0%';
+      el.querySelector('.sbar i').style.background=s?.status==='ready'&&def.burn&&s.t>def.burn*.55?'#ef7d3c':s?.status==='burnt'?'#e5645a':s?.status==='ready'?'#52b788':'#f4cf79';
+      el.classList.toggle('working',s?.status==='working'); el.classList.toggle('take',(s?.status==='ready'&&!h)||(s?.status==='burnt'&&!h)); el.classList.toggle('burnt',s?.status==='burnt');
+      el.classList.toggle('ok',!!h&&!s&&h===def.accepts); el.classList.toggle('dim',!!h&&(!!s||h!==def.accepts)&&!(s?.status==='ready')) }
+    document.querySelectorAll('.crate').forEach(b=>b.classList.toggle('sel',h===b.dataset.item));
+    /* hand */
+    $('handslot').innerHTML=h?icon(h):''; $('handslot').classList.toggle('has',!!h); $('handbar').classList.toggle('full',!!h); $('drop').classList.toggle('hidden',!h);
+    $('handtext').innerHTML=h?`${ITEMS[h].en}<small>${ITEMS[h].pt} · toque numa estação ou cliente</small>`:'Mãos livres<small>Toque num alimento</small>';
+    /* hint */
+    const hint=!state.paused?hintText():null, show=hint&&(state.success===0||state.idle>9); $('hint').classList.toggle('on',!!show); if(show) $('hint').innerHTML=`${hint[0]}<small>${hint[1]}</small>`
+  }
+  /* ---- input ---- */
+  $('app').addEventListener('click',e=>{ const crate=e.target.closest('.crate'); if(crate){ takeItem(crate.dataset.item); return } const st=e.target.closest('.station'); if(st){ useStation(st.dataset.station); return } if(e.target.closest('#drop')){ if(state.held&&!state.paused){ state.held=null; sfx.put(); state.idle=0; renderAll(true) } } });
+  $('pause').addEventListener('click',()=>{ if(state.paused&&!$('intro').classList.contains('hidden')) return; state.paused=true; $('pausemenu').classList.remove('hidden'); $('resume').focus() });
+  $('resume').addEventListener('click',()=>{ $('pausemenu').classList.add('hidden'); state.paused=false });
+  $('restart').addEventListener('click',()=>{ start() });
+  $('again').addEventListener('click',()=>start()); $('begin').addEventListener('click',begin);
+  $('market-exit').addEventListener('click',()=>signal('exit')); $('market-exit2').addEventListener('click',()=>signal('exit'));
+  $('music-toggle').addEventListener('click',()=>{ musicEnabled=!musicEnabled; $('music-toggle').textContent=musicEnabled?'♫ Música ligada':'♫ Música desligada'; $('music-toggle').setAttribute('aria-pressed',String(musicEnabled)); if(musicEnabled&&!state.paused) music.play().catch(()=>{}); else music.pause() });
+  $('untimed').addEventListener('click',()=>{ state.untimed=!state.untimed; $('untimed').textContent=state.untimed?'⏱ Tempo: desligado (sem pressa)':'⏱ Tempo: ligado'; $('untimed').setAttribute('aria-pressed',String(state.untimed)) });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ generation++; clearInterval(loop); clearTimeout(countdownTimer); music.pause(); start() } });
+  window.addEventListener('pagehide',()=>{ generation++; clearInterval(loop); clearTimeout(countdownTimer); music.pause() });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&embedded){ e.preventDefault(); signal('exit') } });
+  if(!musicEnabled){ $('music-toggle').textContent='♫ Música desligada'; $('music-toggle').setAttribute('aria-pressed','false') }
   start();
 })();
-  </script></body></html>
+</script></body></html>

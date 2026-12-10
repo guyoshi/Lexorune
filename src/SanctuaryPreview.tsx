@@ -85,7 +85,7 @@ function Actor({world,resident,atlas,src,paused,picked,zoom,label,relevant,onSel
   return()=>{stop();document.removeEventListener("visibilitychange",update);mq.removeEventListener("change",update);};
  },[route,paused]);
  const frame=paused||!pose.moving?pose.row*3:pose.frame;
- return <div className="sanctuary-actor" style={{left:pose.x-atlas.drawWidth/2,top:pose.y-atlas.drawHeight,width:atlas.drawWidth,height:atlas.drawHeight,zIndex:Math.round(pose.y)+1}}>
+ return <div className="sanctuary-actor" style={{left:Math.round(pose.x-atlas.drawWidth/2),top:Math.round(pose.y-atlas.drawHeight),width:atlas.drawWidth,height:atlas.drawHeight,zIndex:Math.round(pose.y)+1}}>
   <button type="button" className="sanctuary-resident" aria-label={label} aria-pressed={picked} onClick={onSelect} style={{...spriteStyle(atlas,frame,src),left:0,top:0} as CSSProperties}>{relevant&&!picked&&<span className="sanctuary-bang" aria-hidden="true">!</span>}</button>
   {picked&&<div className="sanctuary-icons" style={{transform:"translateX(-50%) scale("+(1/zoom)+")"}}><button type="button" aria-label={talkLabel} onClick={onTalk}><RuneIcon name="chat"/></button><button type="button" aria-label={infoLabel} onClick={onInfo}><RuneIcon name="info"/></button></div>}
  </div>;
