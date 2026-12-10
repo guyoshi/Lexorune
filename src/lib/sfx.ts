@@ -10,7 +10,8 @@ export const SFX={
  note:file("answer-correct-alt"),incorrect:file("answer-incorrect"),complete:file("activity-complete"),
  victory:file("stage-victory"),confetti:file("celebration-confetti"),applause:file("celebration-applause"),reward:file("skill-reward"),
  reviewComplete:file("review-complete"),dailyGoal:file("daily-goal"),bossVictory:file("major-victory-welcome"),portal:file("world-portal"),
- welcome:file("major-victory-welcome"),tip:file("tip-important"),help:file("tip-help"),bossLaugh:file("boss-laugh"),popup:file("popup-notification"),launch:file("app-opening"),messageReceived:file("lexo-message-received")
+ welcome:file("major-victory-welcome"),tip:file("tip-important"),help:file("tip-help"),bossLaugh:file("boss-laugh"),popup:file("popup-notification"),launch:file("app-opening"),messageReceived:file("lexo-message-received"),
+ lxSpeechLow:file("lexovila-speech-low"),lxSpeechMid:file("lexovila-speech-mid"),lxSpeechHigh:file("lexovila-speech-high"),lxSelect:file("lexovila-actor-select"),lxOpen:file("lexovila-dialogue-open"),lxClose:file("lexovila-dialogue-close"),lxWord:file("lexovila-word-tap"),lxTranslate:file("lexovila-translate"),lxHouse:file("lexovila-house-appear")
 } as const;
 export type SfxName=keyof typeof SFX;
 export type AudioScene="silent"|"onboarding"|"world"|"archipelago"|"village"|"library"|"cinema"|"games";

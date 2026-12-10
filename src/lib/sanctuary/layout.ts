@@ -3,7 +3,7 @@ export const layoutUrl="/lexovila/map/layout.json";
 export type Point={x:number;y:number};
 export type Atlas={columns:number;rows:number;cellWidth:number;cellHeight:number;drawWidth:number;drawHeight:number};
 type Footprint={type:"circle";dx:number;dy:number;r:number}|{type:"rect";dx:number;dy:number;w:number;h:number};
-export type MapObject=Point&{id:string;kind:"house"|"nature";variant:number;footprint?:Footprint;door?:Point;resident?:string;mirror?:boolean;sideBench?:boolean;accent?:string};
+export type MapObject=Point&{id:string;kind:"house"|"nature";variant:number;footprint?:Footprint;door?:Point;resident?:string;mirror?:boolean;sideBench?:boolean;accent?:string;scale?:number};
 export type VillageResident={id:string;home:string;sprite:string};
 export type VillageLayout={version:1;coordinateSystem:"source-pixels";size:{width:number;height:number};assets:Record<"ground"|"buildings"|"nature"|"rabbit"|"benchSide",string>&{dog?:string};atlas:Record<"buildings"|"nature"|"rabbit"|"resident",Atlas>&{dog?:Atlas};walkablePolygon:[number,number][];waterHoles:(Point&{rx:number;ry:number})[];spawn:Point;objects:MapObject[];residents:VillageResident[]};
 const positive=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n)&&n>0;
@@ -26,7 +26,7 @@ export function parseLayout(raw:unknown):VillageLayout|null{
  if(!Array.isArray(l.walkablePolygon)||l.walkablePolygon.length<3||l.walkablePolygon.some(p=>!Array.isArray(p)||p.length!==2||!p.every(finite)))return null;
  if(!Array.isArray(l.waterHoles)||l.waterHoles.some(h=>!point(h)||!positive(h.rx)||!positive(h.ry)))return null;
  if(!Array.isArray(l.objects)||l.objects.length>2000||new Set(l.objects.map(o=>o?.id)).size!==l.objects.length)return null;
- for(const o of l.objects){if(!point(o)||typeof o.id!=="string"||!["house","nature"].includes(o.kind)||!Number.isInteger(o.variant)||o.variant<0)return null;const a=l.atlas[o.kind==="house"?"buildings":"nature"];if(o.variant>=a.columns*a.rows)return null;const f=o.footprint;if(f&&(!finite(f.dx)||!finite(f.dy)||(f.type==="circle"?!positive(f.r):f.type==="rect"?!(positive(f.w)&&positive(f.h)):true)))return null;if(o.door&&!point(o.door))return null;if(o.mirror!==undefined&&typeof o.mirror!=="boolean")return null;if(o.sideBench&&!(o.kind==="nature"&&o.variant===5))return null;if(o.accent&&!/^#[0-9a-f]{6}$/i.test(o.accent))return null;}
+ for(const o of l.objects){if(!point(o)||typeof o.id!=="string"||!["house","nature"].includes(o.kind)||!Number.isInteger(o.variant)||o.variant<0)return null;const a=l.atlas[o.kind==="house"?"buildings":"nature"];if(o.variant>=a.columns*a.rows)return null;const f=o.footprint;if(f&&(!finite(f.dx)||!finite(f.dy)||(f.type==="circle"?!positive(f.r):f.type==="rect"?!(positive(f.w)&&positive(f.h)):true)))return null;if(o.door&&!point(o.door))return null;if(o.mirror!==undefined&&typeof o.mirror!=="boolean")return null;if(o.sideBench&&!(o.kind==="nature"&&o.variant===5))return null;if(o.scale!==undefined&&!(positive(o.scale)&&o.scale<=3))return null;if(o.accent&&!/^#[0-9a-f]{6}$/i.test(o.accent))return null;}
  if(!Array.isArray(l.residents)||l.residents.length!==15||new Set(l.residents.map(r=>r.id)).size!==15||new Set(l.residents.map(r=>r.home)).size!==15)return null;
  const homes=new Map(l.objects.filter(o=>o.kind==="house").map(o=>[o.id,o]));
  if(homes.size!==16||l.residents.some(r=>!r||!r.id||homes.get(r.home)?.resident!==r.id||assetPath(r.sprite)!==`/lexovila/npc/${r.id}.${r.id==='rabbit'?'webp':'svg'}`))return null;
@@ -45,29 +45,46 @@ export function clampCamera(center:Point,map:{width:number;height:number},viewpo
  return {x:axis(center.x,map.width,viewport.width/zoom),y:axis(center.y,map.height,viewport.height/zoom)};
 }
 export function cameraZoom(map:{width:number;height:number},viewport:{width:number;height:number}){return Math.max(.85,Math.min(1.6,Math.max(viewport.width/map.width,viewport.height/map.height)));}
-export function spriteStyle(a:Atlas,variant:number,src:string){return {width:a.drawWidth,height:a.drawHeight,backgroundImage:'url("'+src+'")',backgroundSize:(a.columns*a.drawWidth)+"px "+(a.rows*a.drawHeight)+"px",backgroundPosition:(-(variant%a.columns)*a.drawWidth)+"px "+(-Math.floor(variant/a.columns)*a.drawHeight)+"px"};}
-// Candidate ambient walking circuit; use collision geometry, never sprite bounding boxes.
-export function patrolRoute(l:VillageLayout):Point[]{
- const a=l.spawn,points=[a,{x:a.x+42,y:a.y},{x:a.x+42,y:a.y+48},{x:a.x,y:a.y+48},a];
- const safe=(p:Point,q:Point)=>{const count=Math.ceil(Math.hypot(q.x-p.x,q.y-p.y)/4);for(let i=0;i<=count;i++){const t=count?i/count:0;if(!canStand(l,{x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t}))return false;}return true;};
- return points.every((p,i)=>!i||safe(points[i-1],p))?points:[a];
-}
+export function spriteStyle(a:Atlas,variant:number,src:string,scale=1){const w=a.drawWidth*scale,h=a.drawHeight*scale;return {width:w,height:h,backgroundImage:'url("'+src+'")',backgroundSize:(a.columns*w)+"px "+(a.rows*h)+"px",backgroundPosition:(-(variant%a.columns)*w)+"px "+(-Math.floor(variant/a.columns)*h)+"px"};}
+// Ambient walking: each resident wanders on a verified route around their own door.
+export type Pose=Point&{frame:number;row:number;moving:boolean};
+export const walkSpeed=24,dwellSeconds=1.6;
+const hash=(t:string)=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;};
+export const routePhase=(id:string)=>hash(id)%23;
+function clear(l:VillageLayout,a:Point,b:Point){const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/3));for(let i=0;i<=n;i++)if(!canStand(l,{x:a.x+(b.x-a.x)*i/n,y:a.y+(b.y-a.y)*i/n}))return false;return true;}
 export function residentRoute(l:VillageLayout,resident:VillageResident):Point[]{
  const home=l.objects.find(o=>o.id===resident.home);if(!home)return [l.spawn];
- for(const dy of [34,48,62,76,90,-42])for(const dx of [0,-28,28,-52,52,-76,76])for(const sign of [1,-1])for(const span of [22,12]){
-  const start={x:home.x+dx,y:home.y+dy};
-  const points=[start,{x:start.x+sign*span,y:start.y},{x:start.x+sign*span,y:start.y+12},{x:start.x,y:start.y+12},start];
-  if(points.every((p,i)=>{const a=points[Math.max(0,i-1)],n=Math.ceil(Math.hypot(p.x-a.x,p.y-a.y)/3);return Array.from({length:n+1},(_,j)=>j/n||0).every(t=>canStand(l,{x:a.x+(p.x-a.x)*t,y:a.y+(p.y-a.y)*t}));}))return points;
+ const door=home.door??{x:home.x,y:home.y+3};
+ let start:Point|null=null;for(const dy of [14,18,24,32,44]){const p={x:door.x,y:door.y+dy};if(canStand(l,p)){start=p;break;}}
+ if(!start)return [l.spawn];
+ const seed=hash(resident.id),waypoints=[start];
+ for(const radius of [95,60,34]){
+  const found:Point[]=[waypoints[0]];let current=start;
+  for(let k=0;k<12&&found.length<5;k++){
+   const ang=((seed%360)+k*30)*Math.PI/180,c={x:Math.round(start.x+Math.cos(ang)*radius),y:Math.round(start.y+Math.sin(ang)*radius*.7)};
+   if(found.every(q=>Math.hypot(q.x-c.x,q.y-c.y)>=30)&&clear(l,current,c)){found.push(c);current=c;}
+  }
+  if(found.length>=3||radius===34){waypoints.splice(0,waypoints.length,...found);break;}
  }
- return [l.spawn];
+ return waypoints.length<2?[start]:[...waypoints,...waypoints.slice(1,-1).reverse()];
 }
-export function patrolPosition(route:readonly Point[],seconds:number):Point&{frame:number;moving:boolean}{
+export const patrolRoute=(l:VillageLayout)=>residentRoute(l,l.residents.find(r=>r.id==="rabbit")!);
+const stride=[1,0,2,0];
+export function patrolPosition(route:readonly Point[],seconds:number):Pose{
  const start=route[0]??{x:0,y:0};
- if(route.length<2)return {...start,frame:0,moving:false};
- const distances=route.slice(1).map((p,i)=>Math.hypot(p.x-route[i].x,p.y-route[i].y)),total=distances.reduce((a,b)=>a+b,0);
- if(!total)return {...start,frame:0,moving:false};
- let distance=(Math.max(0,seconds)*28)%total;
- for(let i=0;i<distances.length;i++){const len=distances[i];if(distance<=len&&len){const a=route[i],b=route[i+1],t=distance/len,dx=b.x-a.x,dy=b.y-a.y,row=Math.abs(dx)>Math.abs(dy)?(dx>0?3:2):(dy>0?0:1);return {x:a.x+dx*t,y:a.y+dy*t,frame:row*3+1+Math.floor(seconds*5)%2,moving:true};}distance-=len;}
- return {...start,frame:0,moving:false};
+ if(route.length<2)return {...start,frame:0,row:0,moving:false};
+ const legs=route.slice(1).map((p,i)=>Math.hypot(p.x-route[i].x,p.y-route[i].y)/walkSpeed),cycle=legs.reduce((a,b)=>a+b+dwellSeconds,0);
+ let t=Math.max(0,seconds)%cycle,row=0,walked=0;
+ for(let i=0;i<legs.length;i++){const a=route[i],b=route[i+1],dx=b.x-a.x,dy=b.y-a.y;row=Math.abs(dx)>Math.abs(dy)?(dx>0?3:2):(dy>0?0:1);
+  if(t<legs[i]){const u=t/legs[i];return {x:a.x+dx*u,y:a.y+dy*u,frame:row*3+stride[Math.floor((walked+t*walkSpeed)/6)%4],row,moving:true};}
+  t-=legs[i];walked+=legs[i]*walkSpeed;
+  if(t<dwellSeconds)return {x:b.x,y:b.y,frame:row*3,row,moving:false};
+  t-=dwellSeconds;
+ }
+ return {...start,frame:0,row:0,moving:false};
 }
-
+// Only houses whose resident has arrived (plus the shop) exist in the world.
+export function visibleLayout(l:VillageLayout,present:readonly string[]):VillageLayout{
+ const homes=new Set(l.residents.filter(r=>present.includes(r.id)).map(r=>r.home));
+ return {...l,objects:l.objects.filter(o=>o.kind!=="house"||homes.has(o.id)||!o.resident||!l.residents.some(r=>r.home===o.id))};
+}

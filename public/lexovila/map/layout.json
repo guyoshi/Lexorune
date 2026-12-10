@@ -35,16 +35,16 @@
       "rows": 4,
       "cellWidth": 362,
       "cellHeight": 362,
-      "drawWidth": 56,
-      "drawHeight": 56
+      "drawWidth": 36,
+      "drawHeight": 36
     },
     "resident": {
       "columns": 3,
       "rows": 4,
       "cellWidth": 64,
       "cellHeight": 64,
-      "drawWidth": 56,
-      "drawHeight": 56
+      "drawWidth": 36,
+      "drawHeight": 36
     }
   },
   "walkablePolygon": [
@@ -513,9 +513,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-2",
@@ -526,9 +527,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-3",
@@ -539,10 +541,11 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
+        "dy": -8,
+        "r": 12
       },
-      "mirror": true
+      "mirror": true,
+      "scale": 0.85
     },
     {
       "id": "tree-4",
@@ -553,9 +556,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-5",
@@ -566,9 +570,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-6",
@@ -579,10 +584,11 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
+        "dy": -8,
+        "r": 12
       },
-      "mirror": true
+      "mirror": true,
+      "scale": 0.85
     },
     {
       "id": "tree-7",
@@ -593,9 +599,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-8",
@@ -606,9 +613,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-9",
@@ -619,10 +627,11 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
+        "dy": -8,
+        "r": 12
       },
-      "mirror": true
+      "mirror": true,
+      "scale": 0.85
     },
     {
       "id": "tree-10",
@@ -633,9 +642,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-11",
@@ -646,9 +656,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-12",
@@ -659,10 +670,11 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
+        "dy": -8,
+        "r": 12
       },
-      "mirror": true
+      "mirror": true,
+      "scale": 0.85
     },
     {
       "id": "tree-13",
@@ -673,9 +685,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-14",
@@ -686,9 +699,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-15",
@@ -699,10 +713,11 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
+        "dy": -8,
+        "r": 12
       },
-      "mirror": true
+      "mirror": true,
+      "scale": 0.85
     },
     {
       "id": "tree-16",
@@ -713,9 +728,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-17",
@@ -726,9 +742,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-18",
@@ -739,10 +756,11 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
+        "dy": -8,
+        "r": 12
       },
-      "mirror": true
+      "mirror": true,
+      "scale": 0.85
     },
     {
       "id": "tree-19",
@@ -753,9 +771,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-20",
@@ -766,9 +785,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-21",
@@ -779,10 +799,11 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
+        "dy": -8,
+        "r": 12
       },
-      "mirror": true
+      "mirror": true,
+      "scale": 0.85
     },
     {
       "id": "tree-22",
@@ -793,9 +814,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-23",
@@ -806,9 +828,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-24",
@@ -819,10 +842,11 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
+        "dy": -8,
+        "r": 12
       },
-      "mirror": true
+      "mirror": true,
+      "scale": 0.85
     },
     {
       "id": "tree-25",
@@ -833,9 +857,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-26",
@@ -846,9 +871,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "tree-27",
@@ -859,10 +885,11 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
+        "dy": -8,
+        "r": 12
       },
-      "mirror": true
+      "mirror": true,
+      "scale": 0.85
     },
     {
       "id": "tree-28",
@@ -873,9 +900,10 @@
       "footprint": {
         "type": "circle",
         "dx": 0,
-        "dy": -10,
-        "r": 16
-      }
+        "dy": -8,
+        "r": 12
+      },
+      "scale": 0.85
     },
     {
       "id": "flowers-1",
@@ -883,7 +911,8 @@
       "variant": 4,
       "x": 400,
       "y": 400,
-      "footprint": null
+      "footprint": null,
+      "scale": 0.35
     },
     {
       "id": "flowers-2",
@@ -891,7 +920,8 @@
       "variant": 4,
       "x": 810,
       "y": 430,
-      "footprint": null
+      "footprint": null,
+      "scale": 0.35
     },
     {
       "id": "flowers-3",
@@ -899,7 +929,8 @@
       "variant": 4,
       "x": 790,
       "y": 620,
-      "footprint": null
+      "footprint": null,
+      "scale": 0.35
     },
     {
       "id": "flowers-4",
@@ -907,7 +938,8 @@
       "variant": 4,
       "x": 250,
       "y": 430,
-      "footprint": null
+      "footprint": null,
+      "scale": 0.35
     },
     {
       "id": "flowers-5",
@@ -915,7 +947,8 @@
       "variant": 4,
       "x": 550,
       "y": 520,
-      "footprint": null
+      "footprint": null,
+      "scale": 0.35
     },
     {
       "id": "flowers-6",
@@ -923,7 +956,8 @@
       "variant": 4,
       "x": 1200,
       "y": 480,
-      "footprint": null
+      "footprint": null,
+      "scale": 0.35
     },
     {
       "id": "flowers-7",
@@ -931,7 +965,8 @@
       "variant": 4,
       "x": 1090,
       "y": 740,
-      "footprint": null
+      "footprint": null,
+      "scale": 0.35
     },
     {
       "id": "flowers-8",
@@ -939,7 +974,8 @@
       "variant": 4,
       "x": 330,
       "y": 870,
-      "footprint": null
+      "footprint": null,
+      "scale": 0.35
     },
     {
       "id": "flowers-9",
@@ -947,7 +983,8 @@
       "variant": 4,
       "x": 770,
       "y": 870,
-      "footprint": null
+      "footprint": null,
+      "scale": 0.35
     },
     {
       "id": "flowers-10",
@@ -955,7 +992,8 @@
       "variant": 4,
       "x": 1310,
       "y": 890,
-      "footprint": null
+      "footprint": null,
+      "scale": 0.35
     },
     {
       "id": "flowers-11",
@@ -963,7 +1001,8 @@
       "variant": 4,
       "x": 610,
       "y": 275,
-      "footprint": null
+      "footprint": null,
+      "scale": 0.35
     },
     {
       "id": "flowers-12",
@@ -971,7 +1010,8 @@
       "variant": 4,
       "x": 975,
       "y": 260,
-      "footprint": null
+      "footprint": null,
+      "scale": 0.35
     },
     {
       "id": "fence-1",
@@ -981,11 +1021,12 @@
       "y": 250,
       "footprint": {
         "type": "rect",
-        "dx": -34,
-        "dy": -14,
-        "w": 68,
-        "h": 16
-      }
+        "dx": -25,
+        "dy": -8,
+        "w": 50,
+        "h": 10
+      },
+      "scale": 0.5
     },
     {
       "id": "fence-2",
@@ -995,11 +1036,12 @@
       "y": 250,
       "footprint": {
         "type": "rect",
-        "dx": -34,
-        "dy": -14,
-        "w": 68,
-        "h": 16
-      }
+        "dx": -25,
+        "dy": -8,
+        "w": 50,
+        "h": 10
+      },
+      "scale": 0.5
     },
     {
       "id": "fence-3",
@@ -1009,11 +1051,12 @@
       "y": 250,
       "footprint": {
         "type": "rect",
-        "dx": -34,
-        "dy": -14,
-        "w": 68,
-        "h": 16
-      }
+        "dx": -25,
+        "dy": -8,
+        "w": 50,
+        "h": 10
+      },
+      "scale": 0.5
     },
     {
       "id": "fence-4",
@@ -1023,11 +1066,12 @@
       "y": 220,
       "footprint": {
         "type": "rect",
-        "dx": -34,
-        "dy": -14,
-        "w": 68,
-        "h": 16
-      }
+        "dx": -25,
+        "dy": -8,
+        "w": 50,
+        "h": 10
+      },
+      "scale": 0.5
     },
     {
       "id": "fence-5",
@@ -1037,11 +1081,12 @@
       "y": 220,
       "footprint": {
         "type": "rect",
-        "dx": -34,
-        "dy": -14,
-        "w": 68,
-        "h": 16
-      }
+        "dx": -25,
+        "dy": -8,
+        "w": 50,
+        "h": 10
+      },
+      "scale": 0.5
     },
     {
       "id": "fence-6",
@@ -1051,11 +1096,12 @@
       "y": 220,
       "footprint": {
         "type": "rect",
-        "dx": -34,
-        "dy": -14,
-        "w": 68,
-        "h": 16
-      }
+        "dx": -25,
+        "dy": -8,
+        "w": 50,
+        "h": 10
+      },
+      "scale": 0.5
     },
     {
       "id": "fence-7",
@@ -1065,11 +1111,12 @@
       "y": 690,
       "footprint": {
         "type": "rect",
-        "dx": -34,
-        "dy": -14,
-        "w": 68,
-        "h": 16
-      }
+        "dx": -25,
+        "dy": -8,
+        "w": 50,
+        "h": 10
+      },
+      "scale": 0.5
     },
     {
       "id": "fence-8",
@@ -1079,11 +1126,12 @@
       "y": 690,
       "footprint": {
         "type": "rect",
-        "dx": -34,
-        "dy": -14,
-        "w": 68,
-        "h": 16
-      }
+        "dx": -25,
+        "dy": -8,
+        "w": 50,
+        "h": 10
+      },
+      "scale": 0.5
     },
     {
       "id": "fence-9",
@@ -1093,11 +1141,12 @@
       "y": 690,
       "footprint": {
         "type": "rect",
-        "dx": -34,
-        "dy": -14,
-        "w": 68,
-        "h": 16
-      }
+        "dx": -25,
+        "dy": -8,
+        "w": 50,
+        "h": 10
+      },
+      "scale": 0.5
     },
     {
       "id": "fence-10",
@@ -1107,11 +1156,12 @@
       "y": 680,
       "footprint": {
         "type": "rect",
-        "dx": -34,
-        "dy": -14,
-        "w": 68,
-        "h": 16
-      }
+        "dx": -25,
+        "dy": -8,
+        "w": 50,
+        "h": 10
+      },
+      "scale": 0.5
     },
     {
       "id": "fence-11",
@@ -1121,11 +1171,12 @@
       "y": 680,
       "footprint": {
         "type": "rect",
-        "dx": -34,
-        "dy": -14,
-        "w": 68,
-        "h": 16
-      }
+        "dx": -25,
+        "dy": -8,
+        "w": 50,
+        "h": 10
+      },
+      "scale": 0.5
     },
     {
       "id": "bench-1",
@@ -1135,13 +1186,14 @@
       "y": 465,
       "footprint": {
         "type": "rect",
-        "dx": -9,
-        "dy": -52,
-        "w": 18,
-        "h": 46
+        "dx": -6,
+        "dy": -31,
+        "w": 12,
+        "h": 28
       },
       "sideBench": true,
-      "mirror": false
+      "mirror": false,
+      "scale": 0.6
     },
     {
       "id": "bench-2",
@@ -1151,11 +1203,12 @@
       "y": 590,
       "footprint": {
         "type": "rect",
-        "dx": -24,
-        "dy": -12,
-        "w": 48,
-        "h": 16
-      }
+        "dx": -20,
+        "dy": -10,
+        "w": 40,
+        "h": 12
+      },
+      "scale": 0.42
     },
     {
       "id": "bench-3",
@@ -1165,11 +1218,12 @@
       "y": 710,
       "footprint": {
         "type": "rect",
-        "dx": -24,
-        "dy": -12,
-        "w": 48,
-        "h": 16
-      }
+        "dx": -20,
+        "dy": -10,
+        "w": 40,
+        "h": 12
+      },
+      "scale": 0.42
     },
     {
       "id": "bench-4",
@@ -1179,13 +1233,14 @@
       "y": 230,
       "footprint": {
         "type": "rect",
-        "dx": -9,
-        "dy": -52,
-        "w": 18,
-        "h": 46
+        "dx": -6,
+        "dy": -31,
+        "w": 12,
+        "h": 28
       },
       "sideBench": true,
-      "mirror": true
+      "mirror": true,
+      "scale": 0.6
     }
   ],
   "notes": {

@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from "react";
+import {Fragment,useEffect,useMemo,useRef,useState} from "react";
 import type {CSSProperties,PointerEvent as ReactPointerEvent} from "react";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
@@ -6,8 +6,8 @@ import {useBackLayer} from "./lib/use-back-history";
 import {getAudioScene,setAudioScene,playSfx} from "./lib/sfx";
 import type {SanctuaryNpcAdapter} from "./lib/sanctuary/npc-adapter";
 import type {NpcState,NpcLocale,NpcContext,ResidentId} from "./lib/npc/model";
-import {assetPath,cameraZoom,clampCamera,layoutUrl,parseLayout,spriteStyle,patrolRoute,patrolPosition,residentRoute} from "./lib/sanctuary/layout";
-import type {Point,VillageLayout,VillageResident} from "./lib/sanctuary/layout";
+import {assetPath,cameraZoom,clampCamera,layoutUrl,parseLayout,spriteStyle,patrolPosition,residentRoute,routePhase,visibleLayout} from "./lib/sanctuary/layout";
+import type {Atlas,Point,VillageLayout,VillageResident} from "./lib/sanctuary/layout";
 import {ambientTint,localAmbient,meetingAnchor} from "./lib/sanctuary/ambient";
 import type {TimeMode} from "./lib/sanctuary/ambient";
 import "./sanctuary-preview.css";
@@ -15,12 +15,15 @@ type Props={npc:SanctuaryNpcAdapter;worldTitle:string;target:NpcLocale;state:Npc
 export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,onIntroSeen,onExit,advanced,secondResident,timeMode,simulatedInterest,previewAll=false}:Props){
  const {cat,albumView,availableDialogues,commitDialogue,dialogueView,residentProfile,residentCompanionship,optionalScenes}=npc;
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const [layout,setLayout]=useState<VillageLayout|null>(null),[failed,setFailed]=useState(false),[retry,setRetry]=useState(0),[viewport,setViewport]=useState({width:1,height:1}),[center,setCenter]=useState<Point>({x:720,y:620}),[intro,setIntro]=useState(!introSeen),[arrived,setArrived]=useState(introSeen),[welcome,setWelcome]=useState(false),[menu,setMenu]=useState<"none"|"actions"|"profile"|"talk"|"album">("none"),[selected,setSelected]=useState(""),[exit,setExit]=useState(false),[activeResident,setActiveResident]=useState<ResidentId>("rabbit"),[ambient,setAmbient]=useState(()=>localAmbient(timeMode));
+ const [layout,setLayout]=useState<VillageLayout|null>(null),[failed,setFailed]=useState(false),[retry,setRetry]=useState(0),[viewport,setViewport]=useState({width:1,height:1}),[center,setCenter]=useState<Point>({x:720,y:620}),[intro,setIntro]=useState(!introSeen),[arrived,setArrived]=useState(introSeen),[welcome,setWelcome]=useState(false),[menu,setMenu]=useState<"none"|"actions"|"profile"|"talk"|"album">("none"),[selected,setSelected]=useState(""),[exit,setExit]=useState(false),[picked,setPicked]=useState<ResidentId|null>(null),[activeResident,setActiveResident]=useState<ResidentId>("rabbit"),[ambient,setAmbient]=useState(()=>localAmbient(timeMode));
  const panel=useRef<HTMLDivElement>(null),exitPanel=useRef<HTMLDivElement>(null),returnFocus=useRef<HTMLElement|null>(null),root=useRef<HTMLDialogElement>(null),actorPoint=useRef<Point>({x:720,y:620}),stage=useRef<HTMLDivElement>(null),back=useRef<HTMLButtonElement>(null),drag=useRef<{id:number;x:number;y:number;center:Point}|null>(null),introTimer=useRef<ReturnType<typeof setTimeout>|null>(null),introFinished=useRef(introSeen);
  const evidence=["island.greet","island.name",...(secondResident?["island.help","island.identify","village.people","village.ability","village.home","village.alphabet"]:[]),...(advanced?["island.location","city.shopping","city.menu","forest.likes","forest.routine","island.identify","village.description","mountains.story","village.people"]:[])];
  const ctx:NpcContext={adventureId:state.adventureId,locale:target,residents:(previewAll&&layout?layout.residents.map(r=>r.id):secondResident?["rabbit","dog"]:["rabbit"]) as ResidentId[],evidence,time:ambient,knownItems:secondResident?["morning","evening"]:[],personalisation:{consent:simulatedInterest!=="",leisureTopic:simulatedInterest}};
  const profile=residentProfile(cat,activeResident,state,ctx),nodes=availableDialogues(cat,state,ctx,activeResident),view=dialogueView(cat,selected,state,ctx,locale),name=profile?.name??"";
  const zoom=layout?cameraZoom(layout.size,viewport):1;
+ const presentKey=ctx.residents.join(","),world=useMemo(()=>layout?visibleLayout(layout,ctx.residents):null,[layout,presentKey]);
+ const housesNow=world?world.objects.filter(o=>o.kind==="house").length:0,housesBefore=useRef(0);
+ useEffect(()=>{if(housesBefore.current&&housesNow>housesBefore.current&&arrived)playSfx("lxHouse");housesBefore.current=housesNow;},[housesNow,arrived]);
  const camera=layout?clampCamera(center,layout.size,viewport,zoom):center;
  const rabbitProfile=residentProfile(cat,"rabbit",state,ctx),relationship=residentCompanionship(cat,state,ctx),scenes=optionalScenes(cat,state,ctx);
  const newFor=(id:ResidentId)=>availableDialogues(cat,state,ctx,id).some(n=>n.kind!=="scene"&&!state.seen.includes(n.id));
@@ -36,20 +39,20 @@ export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,
  function closeLayer(){if(exit){setExit(false);return false;}if(menu!=="none"){setMenu("none");setSelected("");return false;}if(welcome){setWelcome(false);return false;}if(intro){finishIntro();return false;}setExit(true);return false;}
  useBackLayer(1+(menu!=="none"||welcome?1:0)+(exit?1:0),closeLayer,80);
 
- function pointerDown(e:ReactPointerEvent<HTMLDivElement>){if(intro||welcome||menu!=="none"||exit||e.button!==0||(e.target as HTMLElement).closest("button"))return;drag.current={id:e.pointerId,x:e.clientX,y:e.clientY,center:camera};e.currentTarget.setPointerCapture(e.pointerId);}
+ function pointerDown(e:ReactPointerEvent<HTMLDivElement>){if(!(e.target as HTMLElement).closest(".sanctuary-actor"))setPicked(null);if(intro||welcome||menu!=="none"||exit||e.button!==0||(e.target as HTMLElement).closest("button"))return;drag.current={id:e.pointerId,x:e.clientX,y:e.clientY,center:camera};e.currentTarget.setPointerCapture(e.pointerId);}
  function pointerMove(e:ReactPointerEvent<HTMLDivElement>){const d=drag.current;if(!d||d.id!==e.pointerId||!layout)return;setCenter(clampCamera({x:d.center.x-(e.clientX-d.x)/zoom,y:d.center.y-(e.clientY-d.y)/zoom},layout.size,viewport,zoom));}
  function move(dx:number,dy:number){if(layout)setCenter(clampCamera({x:camera.x+dx,y:camera.y+dy},layout.size,viewport,zoom));}
- function chooseResident(id:ResidentId){setActiveResident(id);setSelected("");setMenu("actions");}
- function talk(){const n=nodes.find(x=>!state.seen.includes(x.id)&&x.kind!=="scene")??nodes.find(x=>x.kind!=="scene");setSelected(n?.id??"");setMenu("talk");}
- function openScene(id:string){const n=scenes.find(x=>x.id===id);if(!n||!layout)return;setActiveResident(n.resident);setSelected(id);setCenter(meetingAnchor(layout));setMenu("talk");}
+ function chooseResident(id:ResidentId){setActiveResident(id);setSelected("");if(picked!==id)playSfx("lxSelect");setPicked(picked===id?null:id);}
+ function showInfo(id:ResidentId){setActiveResident(id);setPicked(null);setMenu("profile");}
+ function talkTo(id:ResidentId){setActiveResident(id);setPicked(null);const n=availableDialogues(cat,state,ctx,id);const d=n.find(x=>!state.seen.includes(x.id)&&x.kind!=="scene")??n.find(x=>x.kind!=="scene");setSelected(d?.id??"");playSfx("lxOpen");setMenu("talk");}
+ function openScene(id:string){const n=scenes.find(x=>x.id===id);if(!n||!layout)return;setActiveResident(n.resident);setSelected(id);setCenter(meetingAnchor(layout));setPicked(null);setMenu("talk");}
  function confirm(kind:"confirm"|"choose",choiceId?:string){if(!view)return;onState(commitDialogue(cat,view.id,state,ctx,{kind,choiceId,expectedRevision:state.revision}));setSelected("");setMenu("none");}
  const style=layout?{width:layout.size.width,height:layout.size.height,transform:"translate("+ (viewport.width/2-camera.x*zoom)+"px,"+(viewport.height/2-camera.y*zoom)+"px) scale("+zoom+")",backgroundImage:'url("'+assetPath(layout.assets.ground)+'")'}:undefined;
  return <dialog ref={root} className="sanctuary-shell" aria-label={worldTitle} onCancel={e=>{e.preventDefault();closeLayer();}}>
   <div ref={stage} className="sanctuary-viewport" data-ambient={ambient} inert={exit||menu!=="none"||welcome||intro} tabIndex={0} aria-label={l("Mapa da Lexovila. Use as setas para mover a câmera.","Lexoville map. Use arrow keys to move the camera.")} onKeyDown={e=>{if(e.target!==e.currentTarget||intro||menu!=="none"||welcome||exit)return;const d:Record<string,[number,number]>={ArrowLeft:[-100,0],ArrowRight:[100,0],ArrowUp:[0,-100],ArrowDown:[0,100]};if(d[e.key]){e.preventDefault();move(...d[e.key]);}}} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}} onLostPointerCapture={()=>{drag.current=null;}}>
    {layout&&<div className={"sanctuary-world"+(intro?" sanctuary-travel":"")} style={style}>
-    {layout.objects.map(o=>{const key=o.kind==="house"?"buildings":"nature",a=layout.atlas[key],resident=layout.residents.find(r=>r.home===o.id);return <div aria-hidden="true" key={o.id} className="sanctuary-object" style={{...(o.sideBench?{width:64,height:64,backgroundImage:'url("'+assetPath(layout.assets.benchSide)+'")',backgroundSize:"64px 64px"}:spriteStyle(a,o.variant,assetPath(layout.assets[key])!)),left:o.x-(o.sideBench?32:a.drawWidth/2),top:o.y-(o.sideBench?64:a.drawHeight),zIndex:Math.round(o.y),transform:o.mirror?"scaleX(-1)":undefined}}>{o.kind==="house"&&previewAll&&resident&&<span className="sanctuary-house-accent" style={{backgroundColor:o.accent,backgroundImage:'url("'+assetPath(resident.sprite)+'")'}}/>}</div>;})}
-    {arrived&&rabbitProfile&&<RabbitActor layout={layout} paused={welcome||menu!=="none"||exit} label={rabbitProfile.name+(newFor("rabbit")?l(", nova conversa",", new conversation"):"")} relevant={newFor("rabbit")} onSelect={()=>chooseResident("rabbit")} positionRef={actorPoint}/>}
-    {arrived&&(previewAll?layout.residents.filter(r=>r.id!=="rabbit"):secondResident?layout.residents.filter(r=>r.id==="dog"):[]).map(r=>{const id=r.id as ResidentId,p=residentProfile(cat,id,state,ctx);return p&&<ResidentActor key={r.id} layout={layout} resident={r} paused={welcome||menu!=="none"||exit} label={p.name+(newFor(id)?l(", nova conversa",", new conversation"):"")} relevant={newFor(id)} onSelect={()=>chooseResident(id)}/>;})}
+    {world!.objects.map(o=>{const key=o.kind==="house"?"buildings":"nature",a=layout.atlas[key],k=o.scale??1,dw=a.drawWidth*k,dh=a.drawHeight*k,resident=layout.residents.find(r=>r.home===o.id);return <div aria-hidden="true" key={o.id} className={"sanctuary-object"+(o.kind==="house"?" sanctuary-house":"")} style={{...(o.sideBench?{width:64*k,height:64*k,backgroundImage:'url("'+assetPath(layout.assets.benchSide)+'")',backgroundSize:(64*k)+"px "+(64*k)+"px"}:spriteStyle(a,o.variant,assetPath(layout.assets[key])!,k)),left:o.x-(o.sideBench?32*k:dw/2),top:o.y-(o.sideBench?64*k:dh),zIndex:Math.round(o.y),transform:o.mirror?"scaleX(-1)":undefined}}>{o.kind==="house"&&previewAll&&resident&&<span className="sanctuary-house-accent" style={{backgroundColor:o.accent,backgroundImage:'url("'+assetPath(resident.sprite)+'")'}}/>}</div>;})}
+    {arrived&&world&&(previewAll?layout.residents:layout.residents.filter(r=>ctx.residents.includes(r.id as ResidentId))).map(r=>{const id=r.id as ResidentId,p=residentProfile(cat,id,state,ctx);return p&&<Actor key={r.id} world={world} resident={r} atlas={id==="rabbit"?layout.atlas.rabbit:layout.atlas.resident} src={assetPath(id==="rabbit"?layout.assets.rabbit:r.sprite)!} paused={welcome||menu!=="none"||exit||picked===id} picked={picked===id} zoom={zoom} label={p.name+(newFor(id)?l(", nova conversa",", new conversation"):"")} relevant={newFor(id)} onSelect={()=>chooseResident(id)} onTalk={()=>talkTo(id)} onInfo={()=>showInfo(id)} talkLabel={l("Conversar","Talk")} infoLabel={l("Informações","Information")} positionRef={id==="rabbit"?actorPoint:undefined}/>;})}
     {arrived&&scenes.length>0&&<button className="sanctuary-meeting" aria-label={l("Encontro entre moradores","Resident encounter")} onClick={()=>openScene(scenes[0].id)} style={{left:meetingAnchor(layout).x,top:meetingAnchor(layout).y-70,zIndex:3000}}><RuneIcon name="chat"/></button>}
    </div>}
    <div className="sanctuary-ambient" aria-hidden="true" style={{backgroundColor:ambientTint[ambient]}}/>
@@ -59,37 +62,55 @@ export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,
   {failed&&<div className="sanctuary-loading" inert={exit} role="alert">{l("Mapa indisponível.","Map unavailable.")}<button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Retry")}</button></div>}
   {layout&&intro&&<div className="sanctuary-intro" inert={exit}><h2>{worldTitle}</h2><button className="secondary" onClick={finishIntro}>{l("Pular","Skip")}</button></div>}
   {welcome&&<div ref={panel} inert={exit} className="sanctuary-panel"><img src="/mascot/lexo-head-128.webp" alt="Lexo" width="56" height="56"/><p>{l("Este é o nosso lar! Aos poucos, vamos reencontrar os nossos amigos.","This is our home! Little by little, we'll find our friends again.")}</p><button onClick={()=>setWelcome(false)}>{l("Continuar","Continue")}</button></div>}
-  {arrived&&!intro&&!welcome&&<div className="sanctuary-accessible" inert={exit||menu!=="none"}><button aria-label={l("Encontrar morador","Find resident")} title={l("Encontrar morador","Find resident")} onClick={()=>{setCenter(actorPoint.current);chooseResident("rabbit");}}><RuneIcon name="focus"/></button><button aria-label={l("Álbum de habitantes","Resident album")} onClick={()=>setMenu("album")}><RuneIcon name="book"/></button></div>}
-  {menu!=="none"&&<div ref={panel} inert={exit} className="sanctuary-panel" role="region" aria-label={menu==="album"?l("Álbum","Album"):name}>
-   {menu==="actions"&&<><h3>{name}</h3><div className="sanctuary-actions"><button aria-label={l("Informações","Information")} onClick={()=>setMenu("profile")}><RuneIcon name="info"/></button><button aria-label={l("Conversar","Talk")} onClick={talk}><RuneIcon name="chat"/></button></div></>}
-   {menu==="profile"&&profile&&<><h3>{name}</h3>{relationship&&relationship.residents.some(id=>id===activeResident)&&<p className="sanctuary-relationship">{relationship.names.filter(x=>x!==name).join(", ")} · {localRelationship(relationship.relationship)}{relationship.activity&&<> · {localRelationship(relationship.activity)}</>}</p>}<dl>{profile.fields.map(f=><div key={f.id}><dt>{f.label}</dt><dd>{f.value}{f.support&&<details><summary>?</summary>{f.support}</details>}</dd></div>)}</dl><button onClick={talk}>{l("Conversar","Talk")}</button></>}
-   {menu==="talk"&&<><h3>{name}</h3>{view?<><p lang={target} className="sanctuary-spoken-line">{view.phrase}</p><details><summary>?</summary><p className="sanctuary-spoken-line">{view.support}</p>{view.glossary.map(g=><p key={g.target}>{g.target} · {g.support}</p>)}</details>{view.choices.map(o=><button key={o.id} onClick={()=>confirm("choose",o.id)}>{o.label}</button>)}{!view.choices.length&&<button onClick={()=>confirm("confirm")}>{l("Continuar","Continue")}</button>}</>:<p>{l("Até logo!","See you!")}</p>}</>}
+  {arrived&&!intro&&!welcome&&<div className="sanctuary-accessible" inert={exit||menu!=="none"}><button aria-label={l("Encontrar morador","Find resident")} title={l("Encontrar morador","Find resident")} onClick={()=>{setCenter(actorPoint.current);setActiveResident("rabbit");setPicked("rabbit");}}><RuneIcon name="focus"/></button><button aria-label={l("Álbum de habitantes","Resident album")} onClick={()=>setMenu("album")}><RuneIcon name="book"/></button></div>}
+  {menu==="talk"&&<DialogueBubble key={view?.id??"end"} panelRef={panel} inert={exit} view={view} name={name} face={faceOf(layout!,activeResident)} target={target} onConfirm={()=>confirm("confirm")} onChoose={id=>confirm("choose",id)} onClose={()=>{setMenu("none");setSelected("");}} gloss={l("Toque numa palavra destacada","Tap a highlighted word")} qLabel={l("Tradução","Translation")} nextLabel={l("Continuar","Continue")}/>}
+  {menu!=="none"&&menu!=="talk"&&<div ref={panel} inert={exit} className="sanctuary-panel" role="region" aria-label={menu==="album"?l("Álbum","Album"):name}>
+   {menu==="profile"&&profile&&<><h3>{name}</h3>{relationship&&relationship.residents.some(id=>id===activeResident)&&<p className="sanctuary-relationship">{relationship.names.filter(x=>x!==name).join(", ")} · {localRelationship(relationship.relationship)}{relationship.activity&&<> · {localRelationship(relationship.activity)}</>}</p>}<dl>{profile.fields.map(f=><div key={f.id}><dt>{f.label}</dt><dd>{f.value}{f.support&&<details><summary>?</summary>{f.support}</details>}</dd></div>)}</dl><button onClick={()=>talkTo(activeResident)}>{l("Conversar","Talk")}</button></>}
    {menu==="album"&&<><h3>{l("Habitantes","Residents")}</h3><div className="sanctuary-album">{albumView(cat,state,ctx).map(slot=>slot.unlocked?<button key={slot.slot} onClick={()=>{setActiveResident(slot.resident);setMenu("profile");}}>{slot.name}</button>:<span key={slot.slot} aria-label={l("Habitante desconhecido","Unknown resident")+" "+slot.slot}>???</span>)}</div>{scenes.length>0&&<button onClick={()=>openScene(scenes[0].id)}>{l("Encontro entre moradores","Resident encounter")}</button>}</>}
    <button className="secondary" onClick={()=>{setMenu("none");setSelected("");}}>{l("Fechar","Close")}</button>
   </div>}
   {exit&&<div className="sanctuary-confirm"><div ref={exitPanel} role="alertdialog" aria-modal="true" aria-label={l("Sair da Lexovila?","Leave Lexoville?")}><h3>{l("Sair da Lexovila?","Leave Lexoville?")}</h3><button autoFocus onClick={()=>setExit(false)}>{l("Ficar","Stay")}</button><button className="secondary" onClick={onExit}>{l("Sair","Leave")}</button></div></div>}
  </dialog>;
 }
-function RabbitActor({layout,paused,label,relevant,onSelect,positionRef}:{layout:VillageLayout;paused:boolean;label:string;relevant:boolean;onSelect:()=>void;positionRef:{current:Point}}){
- const time=useRef(0),[pose,setPose]=useState(()=>patrolPosition([layout.spawn],0));
- useEffect(()=>{const route=patrolRoute(layout),mq=matchMedia("(prefers-reduced-motion: reduce)");let id:ReturnType<typeof setInterval>|undefined;
-  const stop=()=>{if(id!==undefined)clearInterval(id);id=undefined;};
-  const update=()=>{stop();if(paused||document.hidden||mq.matches||route.length<2)return;id=setInterval(()=>{time.current+=.12;const p=patrolPosition(route,time.current);positionRef.current={x:p.x,y:p.y};setPose(p);},120);};
-  positionRef.current={x:pose.x,y:pose.y};update();document.addEventListener("visibilitychange",update);mq.addEventListener("change",update);
-  return()=>{stop();document.removeEventListener("visibilitychange",update);mq.removeEventListener("change",update);};
- },[layout,paused]);
- const a=layout.atlas.rabbit,frame=paused?Math.floor(pose.frame/3)*a.columns:Math.floor(pose.frame/3)*a.columns+pose.frame%3;
- return <button type="button" className="sanctuary-resident" aria-label={label} onClick={onSelect} style={{...spriteStyle(a,frame,assetPath(layout.assets.rabbit)!),left:pose.x-a.drawWidth/2,top:pose.y-a.drawHeight,zIndex:Math.round(pose.y)+1} as CSSProperties}>{relevant&&<span className="sanctuary-bang" aria-hidden="true">!</span>}</button>;
-}
-function ResidentActor({layout,resident,paused,label,relevant,onSelect}:{layout:VillageLayout;resident:VillageResident;paused:boolean;label:string;relevant:boolean;onSelect:()=>void}){
- const route=useMemo(()=>residentRoute(layout,resident),[layout,resident]),time=useRef(0),[pose,setPose]=useState(()=>patrolPosition(route,0));
- useEffect(()=>{const mq=matchMedia("(prefers-reduced-motion: reduce)");let id:ReturnType<typeof setInterval>|undefined;
-  const stop=()=>{if(id!==undefined)clearInterval(id);id=undefined;};
-  const update=()=>{stop();if(paused||document.hidden||mq.matches||route.length<2)return;id=setInterval(()=>{time.current+=.12;setPose(patrolPosition(route,time.current));},120);};
+type Face={src:string;atlas:Atlas;top:number};
+function faceOf(layout:VillageLayout,id:ResidentId):Face{const rabbit=id==="rabbit",r=layout.residents.find(x=>x.id===id);return {src:assetPath(rabbit?layout.assets.rabbit:r?.sprite??layout.assets.rabbit)!,atlas:rabbit?layout.atlas.rabbit:layout.atlas.resident,top:rabbit?-4:-26};}
+function Actor({world,resident,atlas,src,paused,picked,zoom,label,relevant,onSelect,onTalk,onInfo,talkLabel,infoLabel,positionRef}:{world:VillageLayout;resident:VillageResident;atlas:Atlas;src:string;paused:boolean;picked:boolean;zoom:number;label:string;relevant:boolean;onSelect:()=>void;onTalk:()=>void;onInfo:()=>void;talkLabel:string;infoLabel:string;positionRef?:{current:Point}}){
+ const route=useMemo(()=>residentRoute(world,resident),[world,resident]),time=useRef(routePhase(resident.id)),[pose,setPose]=useState(()=>patrolPosition(route,time.current));
+ useEffect(()=>{const mq=matchMedia("(prefers-reduced-motion: reduce)");let raf=0,last=0;
+  const first=patrolPosition(route,time.current);setPose(first);if(positionRef)positionRef.current={x:first.x,y:first.y};
+  const stop=()=>{cancelAnimationFrame(raf);raf=0;last=0;};
+  const tick=(now:number)=>{raf=requestAnimationFrame(tick);if(!last){last=now;return;}if(now-last<40)return;time.current+=Math.min(.2,(now-last)/1000);last=now;const p=patrolPosition(route,time.current);if(positionRef)positionRef.current={x:p.x,y:p.y};setPose(p);};
+  const update=()=>{stop();if(paused||document.hidden||mq.matches||route.length<2)return;raf=requestAnimationFrame(tick);};
   update();document.addEventListener("visibilitychange",update);mq.addEventListener("change",update);
   return()=>{stop();document.removeEventListener("visibilitychange",update);mq.removeEventListener("change",update);};
- },[layout,paused,resident]);
- const a=layout.atlas.resident,frame=paused?Math.floor(pose.frame/3)*a.columns:pose.frame;
- return <button type="button" className="sanctuary-resident" aria-label={label} onClick={onSelect} style={{...spriteStyle(a,frame,assetPath(resident.sprite)!),left:pose.x-a.drawWidth/2,top:pose.y-a.drawHeight,zIndex:Math.round(pose.y)+1} as CSSProperties}>{relevant&&<span className="sanctuary-bang" aria-hidden="true">!</span>}</button>;
+ },[route,paused]);
+ const frame=paused||!pose.moving?pose.row*3:pose.frame;
+ return <div className="sanctuary-actor" style={{left:pose.x-atlas.drawWidth/2,top:pose.y-atlas.drawHeight,width:atlas.drawWidth,height:atlas.drawHeight,zIndex:Math.round(pose.y)+1}}>
+  <button type="button" className="sanctuary-resident" aria-label={label} aria-pressed={picked} onClick={onSelect} style={{...spriteStyle(atlas,frame,src),left:0,top:0} as CSSProperties}>{relevant&&!picked&&<span className="sanctuary-bang" aria-hidden="true">!</span>}</button>
+  {picked&&<div className="sanctuary-icons" style={{transform:"translateX(-50%) scale("+(1/zoom)+")"}}><button type="button" aria-label={talkLabel} onClick={onTalk}><RuneIcon name="chat"/></button><button type="button" aria-label={infoLabel} onClick={onInfo}><RuneIcon name="info"/></button></div>}
+ </div>;
 }
-
+type DView={id:string;phrase:string;support:string;glossary:{target:string;support:string}[];choices:{id:string;label:string}[]};
+function DialogueBubble({panelRef,inert,view,name,face,target,onConfirm,onChoose,onClose,gloss,qLabel,nextLabel}:{panelRef:{current:HTMLDivElement|null};inert:boolean;view:DView|null|undefined;name:string;face:Face;target:string;onConfirm:()=>void;onChoose:(id:string)=>void;onClose:()=>void;gloss:string;qLabel:string;nextLabel:string}){
+ const text=view?.phrase??"…",reduced=useMemo(()=>matchMedia("(prefers-reduced-motion: reduce)").matches,[]),[n,setN]=useState(reduced?text.length:0),[support,setSupport]=useState(false),[word,setWord]=useState("");
+ const done=n>=text.length,blips=["lxSpeechLow","lxSpeechMid","lxSpeechHigh"] as const,base=useMemo(()=>[...name].reduce((a,c)=>a+c.charCodeAt(0),0)%3,[name]);
+ useEffect(()=>{if(done)return;const id=setInterval(()=>setN(x=>{const m=Math.min(text.length,x+1);if(m%4===0&&text[m-1]!==" ")playSfx(blips[(base+(m/4)%2)%3]);return m;}),28);return()=>clearInterval(id);},[done,text]);
+ const choices=view?.choices??[];
+ function advance(){if(!done){setN(text.length);return;}if(!choices.length){playSfx("lxClose");view?onConfirm():onClose();}}
+ const shown=text.slice(0,n),terms=(view?.glossary??[]).filter(g=>g.target).sort((a,b)=>b.target.length-a.target.length);
+ const parts=terms.length?shown.split(new RegExp("("+terms.map(g=>g.target.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","i")):[shown];
+ const S=130,a=face.atlas;
+ return <div className="sanctuary-dialogue" ref={panelRef} inert={inert} role="dialog" aria-label={name} onClick={advance}>
+  <div className="sanctuary-dialogue-row">
+   <div className="sanctuary-face" aria-hidden="true" style={{backgroundImage:'url("'+face.src+'")',backgroundSize:(a.columns*S)+"px "+(a.rows*S)+"px",backgroundPosition:(-(S/2-28))+"px "+face.top+"px"}}/>
+   <div className="sanctuary-bubble">
+    <b className="sanctuary-speaker">{name}</b>
+    <p lang={target} className="sanctuary-spoken-line">{parts.map((p,i)=>{const g=terms.find(t=>t.target.toLowerCase()===p.toLowerCase());return g?<button type="button" key={i} className="sanctuary-word" onClick={e=>{e.stopPropagation();playSfx("lxWord");setWord(word===g.support?"":g.support);}}>{p}</button>:<Fragment key={i}>{p}</Fragment>;})}</p>
+    {word&&<p className="sanctuary-word-tip">{word}</p>}
+    {done&&support&&view&&<p className="sanctuary-translation">{view.support}</p>}
+    {done&&<div className="sanctuary-bubble-foot">{view&&<button type="button" className="sanctuary-q" aria-label={qLabel} aria-pressed={support} onClick={e=>{e.stopPropagation();playSfx("lxTranslate");setSupport(!support);}}>?</button>}{!choices.length&&<button type="button" className="sanctuary-next" aria-label={nextLabel} onClick={e=>{e.stopPropagation();advance();}}>▼</button>}</div>}
+   </div>
+  </div>
+  {done&&choices.length>0&&<div className="sanctuary-choices">{choices.map(o=><button type="button" key={o.id} onClick={e=>{e.stopPropagation();onChoose(o.id);}}>{o.label}</button>)}</div>}
+ </div>;
+}

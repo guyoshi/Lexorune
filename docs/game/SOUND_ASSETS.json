@@ -105,6 +105,42 @@
       "source": "assets/sounds/u_o8xh7gwsrj-cute_happy_victory-476376.mp3",
       "file": "public/audio/sfx/app-opening.mp3",
       "sha": "5b076f4a2242b9b839f9eee3733fb531abd24702"
+    },
+    {
+      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
+      "file": "public/audio/sfx/lexovila-speech-low.mp3"
+    },
+    {
+      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
+      "file": "public/audio/sfx/lexovila-speech-mid.mp3"
+    },
+    {
+      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
+      "file": "public/audio/sfx/lexovila-speech-high.mp3"
+    },
+    {
+      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
+      "file": "public/audio/sfx/lexovila-actor-select.mp3"
+    },
+    {
+      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
+      "file": "public/audio/sfx/lexovila-dialogue-open.mp3"
+    },
+    {
+      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
+      "file": "public/audio/sfx/lexovila-dialogue-close.mp3"
+    },
+    {
+      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
+      "file": "public/audio/sfx/lexovila-word-tap.mp3"
+    },
+    {
+      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
+      "file": "public/audio/sfx/lexovila-translate.mp3"
+    },
+    {
+      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
+      "file": "public/audio/sfx/lexovila-house-appear.mp3"
     }
   ],
   "packCuts": [
