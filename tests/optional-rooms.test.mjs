@@ -84,12 +84,13 @@ test("game sounds follow actual round lifecycle once and use creator-selected fi
  const room=read("src/RoomCollection.tsx");assert.match(room,/onStart=\{\(\)=>\{if\(active\)lifecycle.current\("start"\)/);assert.match(room,/onEnd=\{\(\)=>\{if\(active\)lifecycle.current\("end"\)/);assert.match(room,/onResults=\{\(\)=>\{if\(active\)lifecycle.current\("results"\)/);
 });
 
-import {cinemaSources,cinemaSourcesFor} from "../src/lib/collections/cinema-sources.ts";
-test("VOA cinema sources remain explicit EN-US editorial candidates until media clearance",()=>{
- assert.equal(cinemaSources.length,2);assert.equal(cinemaSourcesFor("en-US").length,2);for(const locale of ["en-GB","es-ES","es-MX"])assert.equal(cinemaSourcesFor(locale).length,0);
- assert.deepEqual(cinemaSources.map(x=>[x.phase,x.phaseNumber]),[["island.name",3],["island.have",7]]);
- for(const c of cinemaSources){assert.ok(c.requiredPhases.includes("village.objects"));assert.ok(c.requiredPhases.includes(c.phase));assert.equal(c.status,"awaiting-media-and-rights-review");assert.equal(new URL(c.source).hostname,"learningenglish.voanews.com");assert.ok(!collectionCatalogue.some(x=>x.id===c.id));}
- assert.match(read("src/RoomCollection.tsx"),/preview&&!previewItems&&kind==="cinema"&&cinemaSourcesFor/);
+import {cinemaSources,cinemaSourcesFor,eligibleCinemaSources} from "../src/lib/collections/cinema-sources.ts";
+test("external screenings are locale-scoped, outbound links and phase gated, never local Films",()=>{
+ assert.equal(cinemaSources.length,8);
+ for(const locale of ["en-GB","en-US","es-ES","es-MX"]){const sources=cinemaSourcesFor(locale);assert.equal(sources.length,2);assert.equal(eligibleCinemaSources(locale,[],true).length,2);assert.equal(eligibleCinemaSources(locale,[]).length,0);
+ for(const source of sources){assert.ok(source.requiredPhases.includes("village.objects"));assert.ok(source.requiredPhases.includes("island.boss"));assert.ok(source.requiredPhases.includes(source.phase));assert.equal(source.status,"external-link");assert.equal(new URL(source.source).protocol,"https:");assert.ok(!collectionCatalogue.some(x=>x.id===source.id));assert.ok(eligibleCinemaSources(locale,source.requiredPhases).includes(source));assert.ok(!eligibleCinemaSources(locale,source.requiredPhases.filter(x=>x!=="village.objects")).includes(source));}}
+ assert.equal(new Set(cinemaSources.map(x=>x.source)).size,8);
+ const ui=read("src/RoomCollection.tsx");assert.match(ui,/eligibleCinemaSources\(variant,approved,preview\)/);assert.match(ui,/href=\{item.source\} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer"/);assert.match(ui,/Sessões externas/);
 });
 
 import {huntRound,huntObjects,huntPhrase,soundHuntGames,huntLocales} from "../src/lib/collections/sound-hunt.ts";
