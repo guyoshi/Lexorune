@@ -304,3 +304,15 @@
 .shelf-library .room-shelf-rail>.shelf-book{padding:0!important;align-self:end;box-shadow:none;background:transparent;border:0;gap:0;min-height:0}
 .shelf-library .shelf-book-front{width:100%;aspect-ratio:auto;min-height:0;padding:14px 10px 12px 14px;justify-content:center;gap:8px}
 .shelf-library .shelf-book .shelf-book-front img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+
+/* Filme do Claude ao vivo: SVG + áudio Opus do idioma (sem MP4) */
+.film-live{display:grid;gap:8px}
+.film-live-frame{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:#000;border-radius:14px;box-shadow:0 0 0 1px #ffffff1a,0 28px 80px #000d,0 0 140px #f6ba7226}
+.film-live-canvas,.film-live-canvas>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.film-live .film-captions{bottom:6%}
+.film-live audio{width:100%;height:40px;display:block}
+.film-stage.film-live:fullscreen,.film-stage.film-pseudo-fs{flex-direction:column;gap:8px;padding:8px;box-sizing:border-box}
+.film-stage.film-pseudo-fs{position:fixed;inset:0;z-index:1000;width:100%;height:100dvh;display:flex;align-items:center;justify-content:center;background:#000}
+.film-stage.film-live:fullscreen .film-live-frame,.film-stage.film-pseudo-fs .film-live-frame{width:min(100%,calc((100dvh - 64px)*16/9));border-radius:0;box-shadow:none}
+.film-stage.film-live:fullscreen audio,.film-stage.film-pseudo-fs audio{width:min(100%,calc((100dvh - 64px)*16/9))}
+.room-film .film-stage button.film-fs-exit{position:absolute;top:10px;right:10px;left:auto;z-index:2;width:44px;height:44px;min-height:44px;padding:0;margin:0;display:grid;place-items:center;border-radius:999px;background:#000a;color:#fff;border:1px solid #fff4;box-shadow:none}

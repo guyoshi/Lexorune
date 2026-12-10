@@ -19,6 +19,7 @@ import type {Book,Film,Game,CollectionItem,CollectionProgress,ItemProgress,RoomK
 import {Tip} from "./Tip";
 import {RoomShelf} from "./RoomShelf";
 import {ScreenArt,GameTileArt} from "./RoomTileArt";
+import {mountLiveFilm} from "./lib/collections/live-film";
 import {parseVtt,cueAt} from "./lib/collections/vtt";
 import type {Cue} from "./lib/collections/vtt";
 type L=(pt:string,en:string)=>string;
@@ -118,15 +119,18 @@ function useCues(src:string|undefined){
 }
 function FilmPlayer({film,initial,save,active,onClose}:{film:Film;initial:ItemProgress;save:Save;active:boolean;onClose:()=>void}){
  const {locale}=useUi(),l:L=(pt,en)=>locale==="en-GB"?en:pt;
- const stage=useRef<HTMLDivElement>(null),video=useRef<HTMLVideoElement>(null),track=useRef<HTMLTrackElement>(null),release=useRef<(()=>void)|null>(null),last=useRef(initial.position),nativeFs=useRef(false);
- const [error,setError]=useState(false),[retry,setRetry]=useState(0),[finished,setFinished]=useState(initial.completed),[now,setNow]=useState(0),[prefs,setPrefs]=useState(readCaptionPrefs),[transcriptOpen,setTranscriptOpen]=useState(false);
+ const stage=useRef<HTMLDivElement>(null),video=useRef<HTMLMediaElement|null>(null),canvas=useRef<HTMLDivElement>(null),livePlayer=useRef<{render(t:number):void}|null>(null),track=useRef<HTMLTrackElement>(null),release=useRef<(()=>void)|null>(null),last=useRef(initial.position),nativeFs=useRef(false);
+ const [error,setError]=useState(false),[retry,setRetry]=useState(0),[finished,setFinished]=useState(initial.completed),[now,setNow]=useState(0),[prefs,setPrefs]=useState(readCaptionPrefs),[transcriptOpen,setTranscriptOpen]=useState(false),[pseudoFs,setPseudoFs]=useState(false);
  const uiLang=locale==="en-GB"?"en":"pt",filmLang=film.locale.slice(0,2),supportSrc=uiLang!==filmLang?film.supportCaptions?.[uiLang]:undefined;
  const cues=useCues(film.captions),support=useCues(supportSrc),cue=cueAt(cues,now),help=cue?support.find(c=>c.start<cue.end&&c.end>cue.start)??null:null;
  function setPref(patch:Partial<{on:boolean;translate:boolean}>){setPrefs(p=>{const n={...p,...patch};try{localStorage.setItem(captionKey,JSON.stringify(n));}catch{/* optional */}return n;});}
  function unduck(){release.current?.();release.current=null;}
  function remember(){const v=video.current;if(v&&Number.isFinite(v.currentTime)){last.current=v.currentTime;save({position:v.currentTime});}}
  function nativeCaptions(show:boolean){nativeFs.current=show;const t=track.current?.track;if(t)t.mode=show&&prefs.on?"showing":"hidden";}
- function fullscreen(){const el=stage.current;if(!el)return;if(document.fullscreenElement){void document.exitFullscreen();return;}if(el.requestFullscreen)void el.requestFullscreen().catch(()=>{});else (video.current as (HTMLVideoElement&{webkitEnterFullscreen?:()=>void})|null)?.webkitEnterFullscreen?.();}
+ function fullscreen(){const el=stage.current;if(!el)return;if(pseudoFs){setPseudoFs(false);return;}if(document.fullscreenElement){void document.exitFullscreen();return;}if(el.requestFullscreen)void el.requestFullscreen().catch(()=>setPseudoFs(!!film.live));else if(film.live)setPseudoFs(true);else (video.current as (HTMLVideoElement&{webkitEnterFullscreen?:()=>void})|null)?.webkitEnterFullscreen?.();}
+ // Filme do Claude: SVG ao vivo; o relógio é o áudio do idioma e a boca segue o timing dele.
+ useEffect(()=>{const live=film.live,el=canvas.current;if(!live||!el)return;let off=false;mountLiveFilm(live,el).then(p=>{if(off)return;livePlayer.current=p;p.render(video.current?.currentTime??0);}).catch(()=>{if(!off)setError(true);});return()=>{off=true;livePlayer.current=null;};},[film.live,retry]);
+ useEffect(()=>{livePlayer.current?.render(now);},[now]);
  useEffect(()=>{const hidden=()=>{if(document.hidden)video.current?.pause();};document.addEventListener("visibilitychange",hidden);return()=>{document.removeEventListener("visibilitychange",hidden);unduck();};},[]);
  useEffect(()=>{if(!active)video.current?.pause();},[active]);
  useEffect(()=>{nativeCaptions(nativeFs.current);const v=video.current;if(!v)return;const on=()=>nativeCaptions(true),off=()=>nativeCaptions(false);v.addEventListener("webkitbeginfullscreen",on);v.addEventListener("webkitendfullscreen",off);return()=>{v.removeEventListener("webkitbeginfullscreen",on);v.removeEventListener("webkitendfullscreen",off);};});
@@ -134,9 +138,13 @@ function FilmPlayer({film,initial,save,active,onClose}:{film:Film;initial:ItemPr
  const lines=cues.length?cues.map(c=>(c.speaker?c.speaker+": ":"")+c.text):film.transcript;
  return <article className="room-film">
  <div className="film-topbar"><button type="button" className="film-back" onClick={onClose}><RuneIcon name="back"/>{l("Coleção","Collection")}</button><h2 lang={film.locale}>{film.title}</h2></div>
- <div className="film-stage" ref={stage}>
-  <video key={retry} ref={video} controls controlsList="nofullscreen nodownload" playsInline preload="metadata" poster={film.cover} src={film.video} onLoadedMetadata={()=>{const v=video.current;if(v&&Number.isFinite(v.duration)&&last.current<v.duration-1)v.currentTime=last.current;}} onPlay={()=>{if(!active){video.current?.pause();return;}unduck();release.current=beginSpeechDucking();}} onPause={()=>{unduck();remember();}} onTimeUpdate={()=>{const v=video.current;if(!v)return;setNow(v.currentTime);if(Math.abs(v.currentTime-last.current)>=5)remember();}} onEnded={()=>{unduck();remember();setFinished(true);save({completed:true});}} onError={()=>{unduck();setError(true);}}><track ref={track} kind="captions" label={film.locale} srcLang={film.locale} src={film.captions}/></video>
-  {prefs.on&&cue&&<div className="film-captions" aria-live="off"><p lang={film.locale}>{cue.text}</p>{prefs.translate&&help&&<p className="film-caption-help" lang={uiLang==="en"?"en-GB":"pt-BR"}>{help.text}</p>}</div>}
+ <div className={"film-stage"+(film.live?" film-live":"")+(pseudoFs?" film-pseudo-fs":"")} ref={stage}>
+  {film.live?<>{pseudoFs&&<button type="button" className="film-fs-exit" aria-label={l("Sair da tela cheia","Exit full screen")} onClick={()=>setPseudoFs(false)}><RuneIcon name="back"/></button>}<div className="film-live-frame"><div className="film-live-canvas" ref={canvas} role="img" aria-label={film.title}/>
+   {prefs.on&&cue&&<div className="film-captions" aria-live="off"><p lang={film.locale}>{cue.text}</p>{prefs.translate&&help&&<p className="film-caption-help" lang={uiLang==="en"?"en-GB":"pt-BR"}>{help.text}</p>}</div>}
+  </div>
+  <audio key={retry} ref={el=>{video.current=el;}} controls controlsList="nodownload" preload="metadata" src={film.video} onLoadedMetadata={()=>{const v=video.current;if(v&&Number.isFinite(v.duration)&&last.current<v.duration-1)v.currentTime=last.current;}} onPlay={()=>{if(!active){video.current?.pause();return;}unduck();release.current=beginSpeechDucking();}} onPause={()=>{unduck();remember();}} onTimeUpdate={()=>{const v=video.current;if(!v)return;setNow(v.currentTime);if(Math.abs(v.currentTime-last.current)>=5)remember();}} onEnded={()=>{unduck();remember();setFinished(true);save({completed:true});}} onError={()=>{unduck();setError(true);}}/></>
+  :<><video key={retry} ref={el=>{video.current=el;}} controls controlsList="nofullscreen nodownload" playsInline preload="metadata" poster={film.cover} src={film.video} onLoadedMetadata={()=>{const v=video.current;if(v&&Number.isFinite(v.duration)&&last.current<v.duration-1)v.currentTime=last.current;}} onPlay={()=>{if(!active){video.current?.pause();return;}unduck();release.current=beginSpeechDucking();}} onPause={()=>{unduck();remember();}} onTimeUpdate={()=>{const v=video.current;if(!v)return;setNow(v.currentTime);if(Math.abs(v.currentTime-last.current)>=5)remember();}} onEnded={()=>{unduck();remember();setFinished(true);save({completed:true});}} onError={()=>{unduck();setError(true);}}><track ref={track} kind="captions" label={film.locale} srcLang={film.locale} src={film.captions}/></video>
+  {prefs.on&&cue&&<div className="film-captions" aria-live="off"><p lang={film.locale}>{cue.text}</p>{prefs.translate&&help&&<p className="film-caption-help" lang={uiLang==="en"?"en-GB":"pt-BR"}>{help.text}</p>}</div>}</>}
  </div>
  {error&&<div role="alert" className="film-error"><p>{l("Não foi possível carregar o vídeo.","Could not load the video.")}</p><button type="button" className="secondary" onClick={()=>{setError(false);setRetry(n=>n+1);}}>{l("Tentar novamente","Retry")}</button></div>}
  <div className="film-controls">

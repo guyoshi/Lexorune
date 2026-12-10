@@ -1,14 +1,14 @@
 """Exporta um curta de Lexoland em MP4 comprimido, pronto para public/.
 
-Uso (na raiz do repo) — filmes do Claude usam --live (padrão desde 10/12/2026):
-  python3 tools/film/export.py assets/films/<slug> --lang en --voices en-US --live
-  python3 tools/film/export.py assets/films/<slug> --lang es --voices es-MX --live
+Uso (na raiz do repo) — padrão desde 10/12/2026 = ao vivo + Opus:
+  python3 tools/film/export.py assets/films/<slug> --lang en --voices en-US
+  python3 tools/film/export.py assets/films/<slug> --lang es --voices es-MX
 
---live: não filma nada. Grava só o mix de áudio do idioma em Opus/WebM
+Padrão (ao vivo): não filma nada. Grava só o mix de áudio do idioma em Opus/WebM
 (<slug>.<lang>.webm, 40 kb/s mono) e publica o renderizador (film.js, film-data.js,
 timing/<lang>.json) em public/. O app desenha o SVG ao vivo e as bocas seguem o
 timing do idioma, então há um visual único e um áudio por idioma.
-Sem --live: modo antigo, MP4 por idioma (só para casos em que o SVG não serve).
+--mp4: modo antigo, MP4 por idioma (só se o SVG não servir e com aprovação do criador).
 
 Passos: aplica timing/<lang>.json (fim de cada fala = duração real da voz), filma
 frame.html cena a cena, mixa vozes + ambiência (com ducking) + efeitos e grava
@@ -21,8 +21,8 @@ import numpy as np
 
 ap = argparse.ArgumentParser()
 ap.add_argument("film"); ap.add_argument("--lang", required=True); ap.add_argument("--voices", required=True)
-ap.add_argument("--out"); ap.add_argument("--crf", default="28"); ap.add_argument("--audio-only", action="store_true"); ap.add_argument("--live", action="store_true")
-a = ap.parse_args()
+ap.add_argument("--out"); ap.add_argument("--crf", default="28"); ap.add_argument("--audio-only", action="store_true"); ap.add_argument("--mp4", action="store_true")
+a = ap.parse_args(); a.live = not a.mp4
 FILM = os.path.abspath(a.film); slug = os.path.basename(FILM.rstrip("/"))
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PUB = os.path.join(ROOT, "public/collections/films", slug)

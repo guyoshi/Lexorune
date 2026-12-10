@@ -11,5 +11,5 @@ Curta original de Lexoland, 42 s, 1280×720. Processo completo: [FILM_PRODUCTION
 - `timing/<idioma>.json` — fim real de cada fala por idioma (`tools/sync-from-audio.mjs`).
 - `cue-sheet.csv` — gerado por `tools/build-data.mjs`.
 
-Exportar (app desenha ao vivo; sem MP4): `python3 tools/film/export.py assets/films/a-glass-of-water --lang en --voices en-US --live` (e `--lang es --voices es-MX --live`). Publica `film.js`, `film-data.js`, `timing/` e o áudio Opus `a-glass-of-water.<lang>.webm`.
+Exportar (app desenha ao vivo; sem MP4): `python3 tools/film/export.py assets/films/a-glass-of-water --lang en --voices en-US` (e `--lang es --voices es-MX`). Publica `film.js`, `film-data.js`, `timing/` e o áudio Opus `a-glass-of-water.<lang>.webm`.
 Fonte Fredoka: SIL OFL 1.1 (`fonts/OFL-Fredoka.txt`).
