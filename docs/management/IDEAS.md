@@ -109,3 +109,5 @@ Lexovila e história opcionais; resgate conquista significativa. Convite volunt�
 
 
 | I-067 | 10/12/2026 | Gui: unificar os dois botões do cabeçalho numa engrenagem que abre configurações, nova aventura e saída | implementada em código; CI e aparelho pendentes | G03-3 / [Design](../game/DESIGN_SYSTEM.md); preservar troca de aventura e Studio autorizado, sem mudar gates |
+
+| I-068 | 10/12/2026 | Gui: contexto visual progressivo, textos mínimos, fala/escuta prioritárias também no desafio, pacote de falas Lexo por fase; testar só Cumprimentos antes de replicar | implementada em prévia; validação humana, oral livre e release pendentes | G03-2/G03-3 / [Aula-modelo](../pedagogy/REFERENCE_LESSON.md) e [contrato](../pedagogy/LESSON_AUTHORING_CONTRACT.md); sem extras ou avanço ao mundo 2 |

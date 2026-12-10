@@ -46,5 +46,5 @@ export function contextualGreetingPrompt(locale:TargetLocale,mode:StudyMode,a:Ea
  if(mode==="practice"&&a.kind==="discover")return compactGreetingPrompt(locale,mode,a,ui);
  const cue=greetingContext(a.chunk.id,locale,mode,a.kind,a.id.endsWith(".extra"));
  const en=ui==="en-GB";
- return cue.action==="wish"?(en?"Wish them a good day.":"Deseje um bom dia."):cue.action==="leave"?(en?"Say goodbye.":"Despeça-se."):(en?"Greet them.":"Cumprimente.");
+ return cue.action==="wish"?(en?"Wish them a good day.":"Deseje um bom dia."):cue.action==="leave"?(cue.hour?(en?"Say goodbye for the time of day.":"Despeça-se pelo horário."):(en?"Say a general goodbye.":"Despedida geral.")):cue.hour?(en?"Greet for the time of day.":"Cumprimente pelo horário."):(en?"Give a general greeting.":"Cumprimento geral.");
 }

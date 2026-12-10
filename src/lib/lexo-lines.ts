@@ -538,7 +538,7 @@ export function lexoEditorialCatalogue():EditorialLine[]{
  for(const variant of ["en-GB","en-US","es-ES","es-MX"])for(const d of discoveriesFor(variant,Number.MAX_SAFE_INTEGER)){
   if(seen.has(d.id))continue;seen.add(d.id);out.push({id:"discovery:"+d.id,category:"discovery",binding:d.id,pt:discoveryText(d,"pt-BR"),en:discoveryText(d,"en-GB"),target:d.region,phrase:d.phrase,minimum:d.min});
  }
- for(const x of immersionEntries)out.push({id:"immersion:"+x.id,category:"immersion",binding:x.id,pt:x.support[0],en:x.support[1],target:"en / es",phrase:x.en,alternatePhrase:x.es,translation:x.meaning});
+ for(const x of immersionEntries)out.push({id:"immersion:"+x.id,category:"immersion",binding:x.id,pt:x.support[0],en:x.support[1],target:x.englishOnly?"en":"en / es",phrase:x.en,...(!x.englishOnly?{alternatePhrase:x.es}:{}),translation:x.meaning});
  add("ai","general",extraGeneral,"ai-general");add("ai","practice",extraPractice,"ai-practice");
  return out.map(x=>({...x,worldId:lexoWorldScope(x.pt,x.en)}));
 }

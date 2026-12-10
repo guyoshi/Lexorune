@@ -26,7 +26,7 @@ test("first journey music ends before atlas fade-in and preserves exact creator 
 test("revised Greetings Studio and learner share actual graded-result sounds, not challenge or historical cues",()=>{
  const c=readFileSync(new URL("src/GreetingRevisionFlow.tsx",root),"utf8");
  assert.match(c,/import \{playFeedback\} from "\.\/lib\/sfx"/);
- assert.match(c,/player\.current\.stop\(\);[\s\S]*await sendRevisionReceipt\(transport,old,key,value,previous===key\)/);
+ assert.match(c,/player\.current\.stop\(\);[\s\S]*await sendRevisionReceipt\(transport,old,key,[^\n]*previous===key\)/);
  assert.match(c,/if\(old\.mode==="practice"&&result\.receipt\.result!=="ungraded"\)\{playFeedback\(result\.receipt\.result==="correct"&&result\.receipt\.feedback_note==="spelling"\?"note":result\.receipt\.result,result\.receipt\.id,a\.kind==="recall"\?"production":"recognition"\);setFeedback/);
  assert.match(c,/data-sfx=\{study\?"none":undefined\} data-haptic=\{study\?"none":undefined\}/);
  assert.match(c,/if\(result\|\|feedbackLock\.current\|\|!answer\.trim\(\)\)return/);

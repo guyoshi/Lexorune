@@ -2,9 +2,19 @@
 import type {LessonEvent} from "./review";
 import type {LexoLine} from "./lexo-lines";
 type Pair=readonly [string,string];
-type Entry={id:string;en:string;es:string;meaning:Pair;support:Pair};
+type Entry={id:string;en:string;es:string;meaning:Pair;support:Pair;phase?:string;englishOnly?:boolean};
+// A phase package is authored with exact knowledge IDs; these are contextual practice lines, not time-dependent greetings.
+export const greetingImmersionEntries:readonly Entry[]=[
+ {id:"hello",phase:"island.greet",en:"Hello!",es:"¡Hola!",meaning:["Olá!","Hello!"],support:["O mapa está esperando por nós.","The map is waiting for us."]},
+ {id:"morning",phase:"island.greet",en:"Good morning!",es:"¡Buenos días!",meaning:["Bom dia!","Good morning!"],support:["Ensaio de uma chegada pela manhã.","A morning arrival rehearsal."]},
+ {id:"greet-afternoon",phase:"island.greet",en:"Good afternoon!",es:"¡Buenas tardes!",meaning:["Boa tarde!","Good afternoon!"],support:["Imagine que chegamos às 15h.","Imagine arriving at 3 pm."]},
+ {id:"greet-evening",phase:"island.greet",englishOnly:true,en:"Good evening!",es:"¡Buenas noches!",meaning:["Boa noite (chegada)!","Evening greeting!"],support:["Chegamos depois de anoitecer.","We have arrived after dark."]},
+ {id:"greet-night",phase:"island.greet",en:"Good night!",es:"¡Buenas noches!",meaning:["Boa noite!","Good night!"],support:["Imagine que é hora de dormir.","Imagine it is bedtime."]},
+ {id:"bye",phase:"island.greet",en:"Goodbye!",es:"¡Adiós!",meaning:["Tchau!","Goodbye!"],support:["Só um ensaio. A aventura continua!","Just a rehearsal. The adventure continues!"]},
+ {id:"greet-day",phase:"island.greet",en:"Have a good day!",es:"¡Que tengas un buen día!",meaning:["Tenha um bom dia!","Have a good day!"],support:["Treino de despedida durante o dia.","A daytime farewell rehearsal."]}
+];
 export const immersionEntries:readonly Entry[]=[
- {id:"hello",en:"Hello!",es:"¡Hola!",meaning:["Olá!","Hello!"],support:["O mapa está esperando por nós.","The map is waiting for us."]},
+ ...greetingImmersionEntries,
  {id:"thanks",en:"Thank you.",es:"Gracias.",meaning:["Obrigado!","Thank you."],support:["Por voltar para mais uma aventura.","For coming back for another adventure."]},
  {id:"help-thanks",en:"Thank you very much.",es:"Muchas gracias.",meaning:["Muito obrigado!","Thank you very much."],support:["Explorar fica mais divertido com companhia.","Exploring is more fun with company."]},
  {id:"fine",en:"I'm fine.",es:"Estoy bien.",meaning:["Estou bem.","I'm fine."],support:["Minha cauda só ficou presa na mochila de novo!","My tail just got caught in the bag again!"]},
@@ -19,5 +29,5 @@ export function lexoRecognitionIds(events:readonly LessonEvent[],now:Date):strin
 export function islandImmersionLines(target:string|undefined,locale:string,eligible:readonly string[]):LexoLine[]{
  if(!target||!["en-GB","en-US","es-ES","es-MX"].includes(target)||target.startsWith("en-")&&locale==="en-GB")return [];
  const i=locale==="en-GB"?1:0;
- return immersionEntries.filter(x=>eligible.includes(x.id)).map(x=>{const phrase=target.startsWith("es-")?x.es:x.en,support=x.support[i],translation=x.meaning[i];return {id:"practice:"+x.id+":immersion-v1",category:"practice",binding:x.id,text:phrase+" "+support,phrase,immersion:{support,translation}};});
+ return immersionEntries.filter(x=>eligible.includes(x.id)&&(!x.englishOnly||target.startsWith("en-"))).map(x=>{const phrase=target.startsWith("es-")?x.es:x.en,support=x.support[i],translation=x.meaning[i];return {id:"practice:"+x.id+":immersion-v1",category:"practice",binding:x.id,text:phrase+" "+support,phrase,immersion:{support,translation}};});
 }
