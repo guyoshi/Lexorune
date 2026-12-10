@@ -1,0 +1,58 @@
+name: Restore approved Opus assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/restore-approved-opus.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: restore-approved-opus
+  cancel-in-progress: false
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Recover original approved recordings, without provider calls
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_commit=2b7070d76d8aaf5101cd8899c60e298f0df6b68f
+          git cat-file -e "$source_commit^{commit}"
+          command -v ffmpeg
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          count=0
+          while IFS= read -r p; do
+            dst="${p%.mp3}.webm"
+            if [[ ! -f "$dst" ]]; then
+              mkdir -p "$(dirname "$dst")"
+              git show "$source_commit:$p" > "$tmp/input.mp3"
+              # Historical MP3 is already trimmed and mastered; preserve timing.
+              ffmpeg -nostdin -loglevel error -y -i "$tmp/input.mp3" -map 0:a:0 -ac 1 -c:a libopus -b:a 40k -application audio "$dst"
+            fi
+            test "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$dst")" = opus
+            count=$((count+1))
+          done < <(git ls-tree -r --name-only "$source_commit" public/audio/books/lost-traveller/v1/ | grep -E '\.mp3$')
+          test "$count" = 56
+          for lang in en es; do
+            root=public/collections/films/a-glass-of-water
+            dst="$root/a-glass-of-water.$lang.webm"
+            if [[ ! -f "$dst" ]]; then
+              git show "$source_commit:$root/a-glass-of-water.$lang.mp4" > "$tmp/input.mp4"
+              ffmpeg -nostdin -loglevel error -y -i "$tmp/input.mp4" -map 0:a:0 -vn -ac 1 -c:a libopus -b:a 40k -application audio "$dst"
+            fi
+            test "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$dst")" = opus
+          done
+          git add -- public/audio/books/lost-traveller/v1/ public/collections/films/a-glass-of-water/
+          git diff --cached --stat
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "Lexorune media restoration"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "fix: restore 56 Opus narration cues and two approved film audio tracks"
+          # Never force, never overwrite a concurrent main update.
+          git push origin HEAD:main

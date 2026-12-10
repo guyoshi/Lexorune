@@ -1,8 +1,8 @@
 // Versioned fictional facts. Server only. No learner data, no network, no spoiler identity.
 import type {PilotInput,PilotReply} from "./protocol.ts";
 type Names={en:string;es:string;pt:string};
-const names={father:{en:"Rowan",es:"Bruno",pt:"Bruno"},mother:{en:"Clover",es:"Trébol",pt:"Trevo"},sister:{en:"Poppy",es:"Amapola",pt:"Papoula"},dog:{en:"Bark Twain",es:"Guaucho",pt:"Latônio"}} satisfies Record<string,Names>;
-export const canonVersion="lexo-canon-v1.2";
+const names={father:{en:"Rowan",es:"Bruno",pt:"Bruno"},mother:{en:"Clover",es:"Flora",pt:"Flora"},sister:{en:"Poppy",es:"Amapola",pt:"Papoula"},dog:{en:"Bark Twain",es:"Guaucho",pt:"Latônio"}} satisfies Record<string,Names>;
+export const canonVersion="lexo-canon-v1.3";
 export function canonName(id:keyof typeof names,locale:string){return names[id][locale.startsWith("es")?"es":locale.startsWith("pt")?"pt":"en"];}
 type Fact={id:string;pt:string;en:string;es:string};
 const fact=(id:string,pt:string,en:string,es:string):Fact=>({id,pt,en,es});

@@ -13,6 +13,9 @@ indexes/
 *.sqlite*
 *.wav
 *.webm
+# Approved, compressed course media must be versioned.
+!public/audio/books/**/*.webm
+!public/collections/films/**/*.webm
 node_modules/
 dist/
 coverage/

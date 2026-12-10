@@ -5,7 +5,7 @@ Status: parcialmente implementada em main, 10/12/2026. Não é release, deploy d
 - Consulta mínima e indexada, nunca carregar biografia/atlas inteiro por pergunta. Família localizada por idioma; corrigir contrações de país PT-BR. Referência brasileira do bilhete rejeitada como padrão; curar por público, não supor reconhecimento. Humor original em lacunas.
 - Guardiões das Runas, conceito aprovado, não aprovação de cada arte/implementação/release.
 - A IA existe para conversar naturalmente e apoiar idiomas, não forçar lição por mensagem. Resposta de texto por padrão, áudio de entrada com consentimento, voz sob demanda conforme gate atual, futuro chat de voz não autorizado.
-- Separar orçamento automático e explícito; não permitir que automatização consuma reserva do aluno. Preferir seleção autoral, cache e lotes úteis.
+- Separar orçamento automático e explícito; não permitir que automatização consuma reserva do aluno. Orçamento automático é exclusivamente interno, nunca visível como saldo/crédito/consumo no app do aluno; só Studio/admin pode consultar telemetria, com transparência de IA e consentimento preservados. Preferir seleção autoral, cache e lotes úteis.
 
 ## Implementado em código
 | Superfície | Evidência | Limite |
