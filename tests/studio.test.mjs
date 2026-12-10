@@ -43,7 +43,7 @@ test("announcements are account-scoped and only shown at a safe home screen",()=
  assert.match(c,/announcementForVersion\(catalogue.releases,appVersion\)/);
  assert.match(c,/release-seen:"\+userId\+":"\+active.version/);
  assert.match(c,/\.eq\("user_id",userId\)\.eq\("version",active.version\)/);
- assert.match(p,/view==='home'&&profile\?\.onboarding_complete&&active&&!loading&&!error&&!goalOpen&&<ReleaseNotice/);
+ assert.match(p,/view==='home'&&profile\?\.onboarding_complete&&active&&!loading&&!error&&!goalOpen&&!guideVisible&&<ReleaseNotice/);
  assert.match(m,/primary key\(user_id,version\)/i);
  assert.match(m,/using \(\(select auth.uid\(\)\)=user_id\)/i);
  assert.match(m,/with check \(\(select auth.uid\(\)\)=user_id\)/i);
