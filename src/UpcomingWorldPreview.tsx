@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from "react";
 import {RoomExperience} from "./RoomExperience";
 import type {RoomKind} from "./lib/collections/model";
 import {useUi} from "./lib/i18n";
-import {upcomingWorlds,upcomingRoute,upcomingTrails,forestPortal,readPreviewFocus,savePreviewFocus,previewPortalCrossing} from "./lib/upcoming-world-maps";
+import {upcomingWorlds,upcomingRoute,upcomingTrailPaths,forestPortal,readPreviewFocus,savePreviewFocus,previewPortalCrossing} from "./lib/upcoming-world-maps";
 import type {UpcomingWorld,MapLocale} from "./lib/upcoming-world-maps";
 import "./upcoming-world-preview.css";
 export function UpcomingWorldPreview(){
@@ -23,7 +23,7 @@ export function UpcomingWorldPreview(){
  {missing&&<div role="alert"><p>{l("Não foi possível carregar o mapa. Tente novamente.","Could not load the map. Try again.")}</p><button type="button" className="secondary" onClick={()=>{setMissing(false);setRetry(n=>n+1);}}>{l("Recarregar mapa","Reload map")}</button></div>}
  <div className={"upcoming-map-frame"+(transition?" upcoming-transition":"")}><div className="upcoming-map-scroll" ref={scroll}><div className="upcoming-map" style={{aspectRatio:config.size.join(" / ")}}>
  <img key={world+":"+retry} className="upcoming-painting" src={config.src} width={config.size[0]} height={config.size[1]} alt="" draggable={false} onError={()=>setMissing(true)}/>
- <svg className="upcoming-trails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{upcomingTrails[world].map((trail,i)=><polyline key={i} points={trail.map(p=>p.join(",")).join(" ")}/>)}{world==="forest"&&[forestPortal.from,forestPortal.to].map((p,i)=><circle key={i} cx={p[0]} cy={p[1]} r="1.7" className="upcoming-portal"/>)}</svg>
+ <svg className="upcoming-trails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{upcomingTrailPaths(world).map((d,i)=><path key={i} d={d}/>)}{world==="forest"&&[forestPortal.from,forestPortal.to].map((p,i)=><circle key={i} cx={p[0]} cy={p[1]} r="1.7" className="upcoming-portal"/>)}</svg>
  {route.map((p,i)=><button type="button" className="upcoming-node" key={p.id} style={{left:p.xy[0]+"%",top:p.xy[1]+"%"}} aria-pressed={i===index} aria-label={p.order+". "+l(...p.name)} title={l(...p.name)} disabled={transition||missing} onClick={()=>selectPhase(i)}>{p.order}</button>)}
  {showExtras&&config.extras.map(p=><button type="button" key={p.id} className="upcoming-node upcoming-extra" aria-label={l(...p.name)} aria-pressed={extra===p.id} style={{left:p.xy[0]+"%",top:p.xy[1]+"%"}} disabled={transition||missing} onClick={()=>setExtra(p.id)}>{p.kind==="cinema"?"▶":p.kind==="games"?"♟":p.kind==="postcard"?"▣":"✦"}</button>)}
  </div></div>{transition&&<div className="upcoming-fade" aria-hidden="true"/>}</div>
