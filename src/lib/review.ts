@@ -116,7 +116,7 @@ export function planLessonReview(known:readonly string[],events:readonly LessonE
  const result:LessonReviewKey[]=[],used=new Set<string>();let seconds=0;
  for(const x of due){
   if(result.length>=budget.cap)break;
-  if((!only&&used.has(x.item_id))||seconds+cost[x.modality]>budget.seconds)continue;
+  if(((!only||Array.isArray(only))&&used.has(x.item_id))||seconds+cost[x.modality]>budget.seconds)continue;
   result.push(x);used.add(x.item_id);seconds+=cost[x.modality];
  }
  return result;

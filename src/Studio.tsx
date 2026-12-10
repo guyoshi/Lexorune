@@ -65,7 +65,7 @@ export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<
  {section==="validation"&&<><div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div><ValidationPanel rows={snapshot.validations} onSave={update}/></>}
  {section==="voice"&&<VoiceLab/>}
  {section==="quality"&&<><StudioLessonQuality/><StudioProductFeedback/></>}
- {section==="lessons"&&<><StudioGuardian/><StudioGreetingRevision/><EarlyIslandLab embedded/><VillagePreview/><UpcomingWorldPreview/></>}
+ {section==="lessons"&&<><StudioGreetingRevision/><EarlyIslandLab embedded/><VillagePreview/><UpcomingWorldPreview/><StudioGuardian/></>}
  {section==="spaces"&&<StudioSpaces onAudio={()=>setSection("media")}/>}
  {section==="lexo"&&<StudioLexoCatalogue/>}
  {section==="ai"&&<><StudioNativeAi/><StudioAiLab/></>}

@@ -1,0 +1,59 @@
+name: Guardian isolated checks
+on:
+  push:
+    paths:
+      - '.github/workflows/guardian-checks.yml'
+      - 'src/lib/study/guardian.ts'
+      - 'src/lib/worlds/island/guardian.ts'
+      - 'src/GuardianFeedback.tsx'
+      - 'src/StudioGuardian.tsx'
+      - 'src/IslandStudy.tsx'
+      - 'src/LessonReview.tsx'
+      - 'src/lib/review.ts'
+      - 'tests/guardian.test.mjs'
+      - 'supabase/staging/guardian*.sql'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guardian:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_fixture_only
+          POSTGRES_DB: lexorune_guardian_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d lexorune_guardian_fixture"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - name: Guardian logic and TypeScript
+        run: |
+          node --experimental-strip-types --test tests/guardian.test.mjs tests/lesson-review.test.mjs tests/village-preview.test.mjs
+          npm run typecheck
+      - name: Disposable SQL rescue fixture (no production connection)
+        env:
+          PGPASSWORD: local_fixture_only
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGDATABASE: lexorune_guardian_fixture
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types scripts/greeting-sql-fixture.mjs > "$RUNNER_TEMP/guardian-base.sql"
+          psql -X -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/guardian-base.sql"
+          psql -X -v ON_ERROR_STOP=1 -f supabase/staging/guardian_rescue_regression.sql
+          test "$(psql -X -At -v ON_ERROR_STOP=1 -c "select to_regclass('public.guardian_rescue_preview_contracts') is null")" = t
