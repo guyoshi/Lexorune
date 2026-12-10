@@ -119,7 +119,7 @@ test("recorded audiobook contract uses distinct regional paths and exact speaker
  const rows=lostTravellerBooks.flatMap(bookAudioManifest);assert.equal(rows.length,56);assert.equal(new Set(rows.map(x=>x.path)).size,56);
  assert.equal(bookAudioCue(lostTravellerBooks[0],0,0),"/audio/books/lost-traveller/v1/en-GB/p01-a.mp3");assert.equal(bookAudioCue(lostTravellerBooks[3],6,1),"/audio/books/lost-traveller/v1/es-MX/p07-b.mp3");assert.equal(rows.find(x=>x.path.endsWith("es-MX/p07-b.mp3")).text,"Es un boleto.");assert.equal(bookAudioCue(lostTravellerBooks[0],8,0),undefined);
  for(const b of lostTravellerBooks){assert.equal(b.rights.credit,"© Lexorune");assert.equal(narrationRows([b],b.locale).length,0);}
- assert.match(read("src/RoomExperience.tsx"),/setAudioScene\(reading\?"silent":scene,reading\)/);assert.match(read("src/room-experience.css"),/room-interior:has\(\.room-reading\)/);
+ assert.match(read("src/RoomExperience.tsx"),/setAudioScene\(reading\?"silent":scene\)/);assert.match(read("src/room-experience.css"),/room-interior:has\(\.room-reading\)/);
 });
 test("recorded player reports completion, cancellation and missing media without device voice",async()=>{
  const fake=()=>({preload:"",onended:null,onerror:null,play:()=>Promise.resolve(),pause(){},removeAttribute(){},load(){}});let a;const p=createRecordedBookPlayer(()=>a=fake(),1000),states=[];p.play("/one.mp3",s=>states.push(s));a.onended();assert.deepEqual(states,["playing","played"]);p.play("/two.mp3",s=>states.push(s));const late=a.onended;p.stop();late();assert.equal(states.at(-1),"playing");p.play("/missing.mp3",s=>states.push(s));a.onerror();assert.equal(states.at(-1),"fallback");
@@ -135,4 +135,13 @@ test("paper turn distinguishes horizontal drag, cancellation and book boundaries
  for(const d of [-1,1]){assert.equal(foldGeometry(0,d).edge,d===1?100:0);assert.equal(foldGeometry(1,d).edge,d===1?0:100);assert.ok(foldGeometry(.5,d).width>0);}
  const ui=read("src/RoomCollection.tsx"),hook=read("src/lib/collections/use-book-turn.ts"),css=read("src/room-experience.css");
  assert.match(ui,/book-turn-under" aria-hidden="true" inert/);assert.match(ui,/turning.request\(-1\)/);assert.match(ui,/turning.request\(1\)/);assert.match(hook,/if\(accept&&latest.current.enabled&&latest.current.page===startPage\)/);assert.match(hook,/onLostPointerCapture:onPointerCancel/);assert.match(hook,/if\(reduced\(\)\)/);assert.match(css,/touch-action:pan-y pinch-zoom/);assert.match(css,/transition:clip-path 240ms/);
+});
+
+
+test("library sound continues on the cover and fades only when the reading begins",()=>{
+ const room=read("src/RoomExperience.tsx"),reader=read("src/RoomCollection.tsx"),sfx=read("src/lib/sfx.ts");
+ assert.match(reader,/useState\(!!book.cover\)/);assert.match(reader,/onReadingChange\?\.\(!coverOpen\)/);assert.match(reader,/if\(available\?\.kind!=="library"\)onReadingChange\?\.\(false\)/);assert.match(reader,/onClick=\{\(\)=>setCoverOpen\(false\)\}/);
+ assert.match(room,/setAudioScene\(reading\?"silent":scene\)/);assert.doesNotMatch(room,/setAudioScene\(reading\?"silent":scene,reading\)/);
+ assert.match(sfx,/CROSSFADE_SECONDS=1.2/);assert.match(sfx,/if\(!sceneTracks\[desired\]\)\{if\(current\)\{const old=current;current=null;retire\(old\)/);assert.match(sfx,/if\(t.ambience\)fade\(t.ambience/);
+ assert.match(reader,/function listen\(continuous:boolean\).*setAudioScene\("silent",true\)/);
 });

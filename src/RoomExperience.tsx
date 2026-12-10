@@ -18,8 +18,9 @@ export function RoomExperience({kind,variant,adventureId,approved,preview=false,
  const lastEffect=useRef<Phase|null>(null),readingRef=useRef(false);readingRef.current=reading;
  const scene=kind==="library"?"library":kind==="games"?"games":"cinema";
  useLayoutEffect(()=>{const el=dialog.current;if(!el)return;const focused=document.activeElement instanceof HTMLElement?document.activeElement:null;el.showModal();return()=>{if(el.open)el.close();focused?.focus({preventScroll:true});};},[]);
- useEffect(()=>{if(reduced)setAudioScene(scene);},[reduced,scene]);
- useLayoutEffect(()=>{if(kind==="library"&&phase==="room")setAudioScene(reading?"silent":scene,reading);},[kind,phase,reading,scene]);
+ useEffect(()=>{if(reduced&&kind!=="library")setAudioScene(scene);},[reduced,scene,kind]);
+ // The cover is still part of the library soundscape. Only reading requests the normal fade to silence.
+ useLayoutEffect(()=>{if(kind==="library"&&phase==="room")setAudioScene(reading?"silent":scene);},[kind,phase,reading,scene]);
  useEffect(()=>()=>{if(getAudioScene()===scene||kind==="library"&&readingRef.current&&getAudioScene()==="silent")setAudioScene(originalScene.current);},[scene,kind]);
  useEffect(()=>{
   if(phase==="room"){back.current?.focus({preventScroll:true});return;}
