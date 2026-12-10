@@ -60,6 +60,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [game/LEXOVILA_ART_PROTOTYPE.md](game/LEXOVILA_ART_PROTOTYPE.md)
 - [game/LEXOVILA_RUNTIME.md](game/LEXOVILA_RUNTIME.md)
 - [game/LEXOVILA_EXPANSION.md](game/LEXOVILA_EXPANSION.md)
+- [game/LEXOVILA_VALIDATION.md](game/LEXOVILA_VALIDATION.md)
 - [game/REWARDS_ECONOMY.md](game/REWARDS_ECONOMY.md)
 - [game/SOUND_ASSETS.json](game/SOUND_ASSETS.json)
 - [game/SOUND_SYSTEM.md](game/SOUND_SYSTEM.md)

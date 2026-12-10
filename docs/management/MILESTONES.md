@@ -70,3 +70,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 10/12/2026 — [Etapa 5 inicial](../game/LEXOVILA_RUNTIME.md): prévia integrada ao Studio, reutiliza arte do Work, lazy/câmera/entrada/coelho/interação/álbum; sem alteração de binários, nav real, produção ou gates. 503/503 e build/isolamento aprovados (48616467821); teste isolado de browser adicionado, trilha e persistência pendentes. Próxima frente 6 quando pedida, 0.2.0.
 
 10/12/2026 — [Etapa 6 parcial](../game/LEXOVILA_EXPANSION.md): segundo residente/cenas/relógio/slots em Studio, motor rev2 e matriz de continuidade. Foundation e browser isolado aprovados antes do último slot; revalidação pendente. Próxima 7, gates 0.3 e dependências preservados, versão 0.2.0.
+
+10/12/2026 — [Etapa 7 parcial](../game/LEXOVILA_VALIDATION.md): Foundation 514/514, SQL Guardião e persistência experimental, replay e browser isolado aprovados; 15 habitantes em prévia Work. Gates G03-1–5 permanecem incompletos; privacidade Git público confirmada. Sem deploy/migração/ativação. Próxima unidade curricular: G03-2 Ilha (Cortesia/Esclarecimento), piloto físico e demais bloqueios; versão 0.2.0.

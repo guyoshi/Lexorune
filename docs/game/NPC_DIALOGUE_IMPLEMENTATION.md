@@ -25,3 +25,5 @@ Commit a6e0f11: CTA, gramática/gênero e correção gitignore; 6310d9d: schema/
 Verificação final do código: Foundation 48614254518 (54aba009) 495/495 testes, build e auditoria npm aprovados; 48614101238 anterior 493/493. Guardian isolated 48614254641: 19/19 testes direcionados e TypeScript aprovados, mas SQL descartável ainda falha por FK de fase ausente; não declarar prova/resgate validado. Browser Studio/Auth/reference em execução ao verificar; não comprova teste físico nem produção. Os novos ramos condicionais e variáveis de nome fazem parte dos 495 testes. A etapa seguinte é 5 quando solicitada.
 
 Etapa 6: [expansão](LEXOVILA_EXPANSION.md) — catálogo revision 2 com cenas iniciais Oliver/Charlie, consequências por escolha, slots de contexto e preferência simulada, dia/noite e novas falas por repertório; sem persistência de aluno ou publicação. A autoria integral das árvores permanece pendente.
+
+[Etapa 7](LEXOVILA_VALIDATION.md): FK SQL de Guardião corrigida; candidato de persistência ficcional e replay aprovados no banco descartável/CI. Nenhuma integração com dados reais ou autorização de produção; autoria e teste humano pendentes.

@@ -46,3 +46,5 @@ Próxima unidade em [handoff](06_HANDOFF.md). Evidência antiga: [histórico](hi
 10/12/2026 — [Etapa 5 inicial](game/LEXOVILA_RUNTIME.md): Lexovila funcional em prévia Studio, reutilizando arte Work; diálogo e álbum sintéticos, câmera, caminhada, gate fechado. 503/503, build e isolamento aprovados, browser específico e música/persistência/entrada real pendentes. 0.2.0.
 
 10/12/2026 — [Etapa 6 parcial](game/LEXOVILA_EXPANSION.md): segundo residente e encontros opcionais, dia/noite, slots e falas por progressão na prévia Studio. Work preservado, nenhuma ativação real, versão 0.2.0; próxima 7.
+
+10/12/2026 — [Etapa 7 parcial](game/LEXOVILA_VALIDATION.md): roteiro percorrido, 514/514, testes SQL descartáveis Guardião/NPC e replay, preview visual 15 habitantes; integração real e gates incompletos. Versão 0.2.0. Próxima unidade G03-2 Ilha, não nova etapa numerada Lexovila.
