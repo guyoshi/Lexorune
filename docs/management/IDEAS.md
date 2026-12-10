@@ -106,3 +106,6 @@ Lexovila e história opcionais; resgate conquista significativa. Convite volunt�
 10/12/2026 — Gui aprovou Guardiões das Runas (conceito, não arte final ou ativação), pediu recuperação seletiva de fatos, nomes familiares localizados, localização gramatical de país e humor por público, rejeitou meme do bilhete como padrão. [Entrega Etapa 3](../technical/PERSONALISATION_STAGE_3.md). I-063–I-066 permanecem com dependências descritas; preservar ética e gates.
 
 10/12/2026 — Gui determinou CTA direto para revisão personalizada após Guardião, correção de mídia Opus, gênero correto dos nomes em cada idioma e orçamento automático invisível ao aluno. [Etapa 4](../game/NPC_DIALOGUE_IMPLEMENTATION.md) integra motor inicial e Studio, sem ativar resgates/IA/mundos. I-063/I-066: manter dependências e limites.
+
+
+| I-067 | 10/12/2026 | Gui: unificar os dois botões do cabeçalho numa engrenagem que abre configurações, nova aventura e saída | implementada em código; CI e aparelho pendentes | G03-3 / [Design](../game/DESIGN_SYSTEM.md); preservar troca de aventura e Studio autorizado, sem mudar gates |

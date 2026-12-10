@@ -6,7 +6,7 @@ import {useUi} from "./lib/i18n";
 import {TargetDisplay} from "./TargetDisplay";
 import {RuneIcon} from "./RuneIcon";
 import {StudioEntry} from "./StudioEntry";
-// Fixed account button in the header (slot #header-actions, rendered by App): switch/new adventure and sign out.
+// Single settings/account menu in the header (slot #header-actions, rendered by App).
 export function AccountMenu({adventures,activeId,onSelect,onNew,onLogout,onStudio,onSettings,settingsCurrent=false}:{adventures:Adventure[];activeId?:string;onSelect:(id:string)=>void;onNew:()=>void;onLogout:()=>void;onStudio?:()=>void;onSettings?:()=>void;settingsCurrent?:boolean}){
  const {t}=useUi();
  const [open,setOpen]=useState(false),[slot,setSlot]=useState<HTMLElement|null>(null),ref=useRef<HTMLDivElement>(null);
@@ -21,9 +21,9 @@ export function AccountMenu({adventures,activeId,onSelect,onNew,onLogout,onStudi
  if(!slot)return null;
  const others=adventures.filter(a=>a.id!==activeId),run=(fn:()=>void)=>()=>{setOpen(false);fn();};
  return createPortal(<div className="account-menu" ref={ref}>
-  {onSettings&&<button type="button" className="menu-button header-settings" aria-label={t("Configurações")} title={t("Configurações")} aria-current={settingsCurrent?"page":undefined} onClick={run(onSettings)}><RuneIcon name="settings"/></button>}
-  <button type="button" className="menu-button" aria-haspopup="menu" aria-expanded={open} aria-label={t("Menu da conta")} title={t("Menu da conta")} onClick={()=>setOpen(o=>!o)}><RuneIcon name="menu"/></button>
+  <button type="button" className="menu-button header-settings" aria-haspopup="menu" aria-expanded={open} aria-label={t("Configurações")} title={t("Configurações")} data-settings-current={settingsCurrent} onClick={()=>setOpen(o=>!o)}><RuneIcon name="settings"/></button>
   {open&&<div className="menu-panel" role="menu">
+   {onSettings&&<button type="button" role="menuitem" className="secondary icon-action" aria-current={settingsCurrent?"page":undefined} onClick={run(onSettings)}><RuneIcon name="settings"/>{t("Configurações")}</button>}
    {others.map(a=><button key={a.id} type="button" role="menuitem" className="secondary" onClick={run(()=>onSelect(a.id))}>{t("Trocar para")} <TargetDisplay code={a.target_locale}/></button>)}
    {adventures.length<2&&<button type="button" role="menuitem" className="secondary icon-action" onClick={run(onNew)}><RuneIcon name="plus"/>{t("Nova aventura")}</button>}
    {onStudio&&<StudioEntry menu onOpen={run(onStudio)}/>}
