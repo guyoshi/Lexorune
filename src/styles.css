@@ -729,3 +729,6 @@ html,body{overscroll-behavior-y:none}
 .lesson-native-example details{font-size:.78rem;color:var(--lesson-muted)}
 /* While the optional native clip is expanded, avoid overlapping the model player. */
 .lesson-expression:has(.native-example-heading) .lesson-expression-audio{display:none}
+
+/* Studio-only review media pauses and hides the model playback while expanded. */
+.lesson-prompt-body:has(>.lesson-native-example .native-example-heading) .lesson-expression-audio{display:none}
