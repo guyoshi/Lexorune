@@ -90,6 +90,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [pedagogy/PHASE_CONTENT_ES.md](pedagogy/PHASE_CONTENT_ES.md)
 - [pedagogy/PHASE_CONTENT_LEDGER.md](pedagogy/PHASE_CONTENT_LEDGER.md)
 - [pedagogy/PLACEMENT_WITHOUT_GAPS.md](pedagogy/PLACEMENT_WITHOUT_GAPS.md)
+- [pedagogy/REFERENCE_LESSON.md](pedagogy/REFERENCE_LESSON.md)
 - [pedagogy/RESEARCH.md](pedagogy/RESEARCH.md)
 - [pedagogy/REVIEW_ENGINE.md](pedagogy/REVIEW_ENGINE.md)
 - [pedagogy/WORLD_KNOWLEDGE_AND_LEXO.md](pedagogy/WORLD_KNOWLEDGE_AND_LEXO.md)
