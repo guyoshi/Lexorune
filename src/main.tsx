@@ -7,6 +7,7 @@ import { App } from "./App";
 import "./styles.css";
 import {installSfx} from "./lib/sfx";
 const lab=import.meta.env.DEV&&new URLSearchParams(location.search).get("lab")==="early-island";
+if(lab)document.getElementById("lexo-boot")?.remove();
 const EarlyIslandLab=lazy(()=>import("./EarlyIslandLab").then(m=>({default:m.EarlyIslandLab})));
 createRoot(document.getElementById("root")!).render(<StrictMode>{lab?<Suspense fallback={null}><EarlyIslandLab/></Suspense>:<App/>}</StrictMode>);
 installSfx();
