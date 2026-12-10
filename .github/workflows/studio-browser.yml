@@ -292,6 +292,14 @@ jobs:
                 const room=p.getByRole('dialog',{name:title});
                 await p.locator('dialog.room').waitFor();
                 if(title==='Biblioteca'){
+                  const bookTile=room.locator('.shelf-library .shelf-book').first();
+                  await bookTile.waitFor();
+                  await bookTile.locator('img').evaluate(img=>img.decode());
+                  assert.equal(await bookTile.locator('img').evaluate(img=>getComputedStyle(img).aspectRatio),'auto');
+                  const shelfGeometry=await bookTile.evaluate(el=>{const rail=el.closest('.room-shelf-rail'),r=rail.getBoundingClientRect(),b=el.getBoundingClientRect(),img=el.querySelector('img');return {shelfBottom:r.bottom-parseFloat(getComputedStyle(rail).borderBottomWidth),bookBottom:b.bottom,ratio:img.getBoundingClientRect().width/img.getBoundingClientRect().height,original:img.naturalWidth/img.naturalHeight};});
+                  assert.ok(Math.abs(shelfGeometry.shelfBottom-shelfGeometry.bookBottom)<3,JSON.stringify(shelfGeometry));
+                  assert.ok(Math.abs(shelfGeometry.ratio-shelfGeometry.original)<.03,JSON.stringify(shelfGeometry));
+                  await p.screenshot({path:'studio-'+name+'-library-shelf.png'});
                   await room.getByRole('button',{name:/The Lost Traveller/}).click();
                   await room.locator('.reader-cover').waitFor();
                   const soundScene=()=>p.evaluate(async()=>{const {getAudioScene}=await import('/src/lib/sfx.ts');return getAudioScene();});
