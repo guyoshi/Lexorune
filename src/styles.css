@@ -720,3 +720,10 @@ html,body{overscroll-behavior-y:none}
 .product-feedback-form textarea{min-height:60px;resize:vertical;margin:0}
 .product-feedback-form small{color:var(--muted);font-size:.76rem}
 .product-feedback-form p{margin:0}
+/* Native examples are optional, compact and never a separate required activity. */
+.lesson-native-example{display:grid;gap:6px;min-width:0}
+.lesson-fit .native-example-link{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--lesson-accent);margin:0;font-size:.85rem}
+.lesson-native-example video{display:block;width:100%;max-height:min(30dvh,240px);background:#111;border-radius:10px;object-fit:contain}
+.lesson-native-example .native-example-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem}
+.lesson-native-example .native-example-heading button{width:auto;margin:0}
+.lesson-native-example details{font-size:.78rem;color:var(--lesson-muted)}
