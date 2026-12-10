@@ -1,3 +1,5 @@
+import {LessonNativeExample} from "./LessonNativeExample";
+import type {NativeExampleKey} from "./lib/native-examples";
 import type {ReactNode} from "react";
 import {useUi} from "./lib/i18n";
 import {Tip} from "./Tip";
@@ -7,7 +9,7 @@ export function LessonPrompt({children,mood="guide"}:{children:ReactNode;mood?:"
  const face=mood==="correct"?"thinking":mood==="encourage"?"excited":"happy";
  return <section className="lesson-prompt"><header className="lesson-mentor"><img src={"/mascot/lexo-head-"+face+".webp"} alt="" width={36} height={36} decoding="async" draggable={false} onError={e=>{if(!e.currentTarget.dataset.fallback){e.currentTarget.dataset.fallback="1";e.currentTarget.src="/mascot/lexo-head-128.webp";}}}/><strong>Lexo</strong></header><div className="lesson-prompt-body">{children}</div></section>;
 }
-export function LessonExpression({phrase,variant,meaning,audio,notes}:{phrase:string;variant:string;meaning?:string;audio?:ReactNode;notes?:ReactNode}){
+export function LessonExpression({phrase,variant,meaning,audio,notes,nativeExample,onNativeOpen}:{phrase:string;variant:string;meaning?:string;audio?:ReactNode;notes?:ReactNode;nativeExample?:NativeExampleKey;onNativeOpen?:()=>void}){
  const {locale}=useUi(),en=locale==="en-GB";
- return <div className="lesson-expression"><div className="lesson-expression-meta"><small>{en?"Expression":"Expressão"}</small>{notes&&<Tip kind="info" label={en?"About this expression":"Sobre esta expressão"}>{notes}</Tip>}</div><p className="phrase" lang={variant}>{phrase}</p>{meaning&&<p className="lesson-translation">{meaning}</p>}{audio&&<div className="lesson-expression-audio">{audio}</div>}</div>;
+ return <div className="lesson-expression"><div className="lesson-expression-meta"><small>{en?"Expression":"Expressão"}</small>{notes&&<Tip kind="info" label={en?"About this expression":"Sobre esta expressão"}>{notes}</Tip>}</div><p className="phrase" lang={variant}>{phrase}</p>{meaning&&<p className="lesson-translation">{meaning}</p>}{audio&&<div className="lesson-expression-audio">{audio}</div>}{nativeExample&&<LessonNativeExample key={nativeExample.phase+":"+nativeExample.chunk+":"+nativeExample.variant+":"+nativeExample.phrase} example={nativeExample} onOpen={onNativeOpen}/>}</div>;
 }
