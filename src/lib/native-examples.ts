@@ -26,6 +26,12 @@ export function researchQueries(variant:TargetLocale,phase:string,revision:"lega
 // Future authorised providers implement this same selection contract; never download a YouGlish clip.
 export type LicensedNativeClip=NativeExampleKey&{id:string;provider:"local";src:string;captions:string;source:string;rights:string;reviewedOn:string;durationSeconds:number;transcript:string;approved:true};
 export const approvedNativeClips:readonly LicensedNativeClip[]=Object.freeze([]);
+// Match the actual taught words, not synonyms or substrings. Editorial AV verification remains mandatory.
+export function transcriptContainsExpression(phrase:string,transcript:string){
+ const words=(s:string)=>s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu," ").trim();
+ const target=words(phrase),spoken=words(transcript);
+ return !!target&&(" "+spoken+" ").includes(" "+target+" ");
+}
 export function nativeClipFor(key:NativeExampleKey,clips:readonly LicensedNativeClip[]=approvedNativeClips){
- return clips.find(c=>c.approved===true&&c.provider==="local"&&c.phase===key.phase&&c.chunk===key.chunk&&c.variant===key.variant&&c.phrase===key.phrase&&c.durationSeconds>=1&&c.durationSeconds<=12&&/^\/media\/native\/[a-zA-Z0-9_-]+\.mp4$/.test(c.src)&&/^\/media\/native\/[a-zA-Z0-9_-]+\.vtt$/.test(c.captions)&&!!c.source.trim()&&!!c.rights.trim()&&!!c.transcript.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(c.reviewedOn));
+ return clips.find(c=>c.approved===true&&c.provider==="local"&&c.phase===key.phase&&c.chunk===key.chunk&&c.variant===key.variant&&c.phrase===key.phrase&&c.durationSeconds>=1&&c.durationSeconds<=12&&/^\/media\/native\/[a-zA-Z0-9_-]+\.mp4$/.test(c.src)&&/^\/media\/native\/[a-zA-Z0-9_-]+\.vtt$/.test(c.captions)&&!!c.source.trim()&&!!c.rights.trim()&&transcriptContainsExpression(key.phrase,c.transcript)&&/^\d{4}-\d{2}-\d{2}$/.test(c.reviewedOn));
 }
