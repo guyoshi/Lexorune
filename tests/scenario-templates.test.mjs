@@ -13,5 +13,5 @@ test("standard route packs are complete, stable, varied and use the exact same v
 test("scenario templates leave original answer keys unchanged and work in both interface languages",()=>{
  for(const phase of earlyPhases)for(const item of studyActivities(phase,"practice").filter(a=>a.kind==="recall"&&!a.skill))for(const context of scenarioContexts)for(const ui of ["pt-BR","en-GB"]){const prompt=contextualPracticePrompt(item,context,ui,"synthetic");assert.ok(prompt.trim());assert.equal(prompt,contextualPracticePrompt(item,context,ui,"synthetic"));for(const locale of Object.keys(manifest.routes))assert.equal(gradeActivity(item,locale,target(item.chunk,locale)),"correct");}
  const pack=read("src/TeachingPack.tsx");assert.match(pack,/Continuar sem IA/);assert.match(pack,/standardTeachingSlots\(options,adventure.goal,adventure.id/);
- assert.match(read("src/IslandStudy.tsx"),/slot.context,locale,run.id\+":"\+a.id/);
+ const island=read("src/IslandStudy.tsx");assert.match(island,/const practiceSeed=run.id\+":"\+a.id/);assert.match(island,/const practiceContext=.*slot.context/);assert.match(island,/contextualPracticePrompt\(a,practiceContext,locale,practiceSeed\)/);assert.match(island,/contextualPracticeScene\(practiceContext,practiceSeed\)/);
 });
