@@ -3,7 +3,7 @@ import {referenceReviewClips} from "./native-review-clips.ts";
 export type VideoHealthItem={id:string;title:string;phase:string;variant:string;scope:"lesson"|"preview";src:string;source:string;start:number;end:number;captions?:string};
 export const videoHealthItems:readonly VideoHealthItem[]=[
  ...approvedNativeClips.map(c=>({id:c.id,title:c.phrase,phase:c.phase,variant:c.variant,scope:"lesson" as const,src:c.src,source:c.source,start:0,end:c.durationSeconds,captions:c.captions})),
- ...referenceReviewClips.map(c=>({id:c.id,title:"¡Hola!",phase:"island.greet",variant:c.region,scope:"preview" as const,src:c.src,source:c.source,start:c.start,end:c.end}))
+ ...referenceReviewClips.map(c=>({id:c.id,title:c.lang==="en"?"Hello!":"¡Hola!",phase:"island.greet",variant:c.region,scope:"preview" as const,src:c.src,source:c.source,start:c.start,end:c.end}))
 ];
 export type VideoHealthStatus="available"|"unavailable"|"timeout"|"invalid";
 export function validVideoHealthItem(c:VideoHealthItem){
