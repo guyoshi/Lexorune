@@ -17,7 +17,7 @@ Registro acumulado de tudo que foi gerado no Fish Audio para o Lexorune, para es
 | Livro ilustrado Pre-A1, 8 páginas / 14 falas | 1 idioma | ≈ 175–185 créditos (sem reaproveitar) |
 | Narração corrida (audiolivro longo) | 1.000 caracteres | ≈ 1.000–1.100 créditos |
 
-Variantes com a mesma voz e o mesmo texto (ex.: en-GB = en-US provisório) não custam de novo: o arquivo é copiado.
+Só a mesma voz com o mesmo texto não custa de novo (o arquivo é copiado). Variantes de sotaque (en-GB/en-US, es-ES/es-MX) geram sempre com vozes próprias.
 
 ## Lançamentos
 | Data | Lote | Itens | Créditos | Observação |
@@ -27,14 +27,19 @@ Variantes com a mesma voz e o mesmo texto (ex.: en-GB = en-US provisório) não 
 | 10/12/2026 | Livro "O viajante perdido" — EN | 10 falas novas (4 reaproveitadas do curta) | 175 | inclui atendente (woman-2) |
 | 10/12/2026 | Livro "El viajero perdido" — ES | 10 falas novas (4 reaproveitadas; p07-b ES/MX separadas) | 185 | |
 | 10/12/2026 | Refação: Barista/habitante ES com voz masculina | 5 falas | 61 | voz anterior (Ale Happy) soava feminina |
-| | **Total acumulado** | **47 gerações** | **743** | saldo do pacote: 9.000 → 8.257 (+1.000 extra intactos) |
+| 10/12/2026 | Testes de sotaque es-ES ("Casa. Caza.") | 6 vozes | 66 | escolhidas as 3 com distinción |
+| 10/12/2026 | Livro — en-GB com vozes britânicas | 14 falas | 235 | substitui cópia das vozes US |
+| 10/12/2026 | Livro — es-ES com vozes de Espanha | 14 falas | 257 | substitui cópia das vozes MX |
+| | **Total acumulado** | **81 gerações** | **1.301** | ver saldo com `get_credit_balance` |
 
 ## Elenco usado (IDs Fish)
-| Papel | EN (en-US; en-GB provisório) | ES (es-MX; es-ES provisório) |
+| Papel | EN (en-US) | ES (es-MX) |
 |---|---|---|
 | woman-1 — Ana | f6a19fe5ab494e1fa51bb1476d583a44 (Abby) | 2f9812acd7b345cd8f9f61cafe5a2806 (Ale Happy) |
 | man-1 — Barista / habitante | 802e3bc2b27e49c2995d23ef70e6ac89 (Energetic Male) | 6503f7c20e954c4ba7712df717f3045a (Adam Velocidad) |
 | woman-2 — atendente da estação | bddf65d5a84c4a9aa36b7136bdac57a9 (Women KatKat) | 5e816f5a0658460b960881a24733c418 (Mujer) |
 | Rune — narrador PT-BR | 761fdd3faa1c4b639d2fab5994dc47f9 (Professor xico) | — (EN: beb44e5f… / 0327fdb5… a validar) |
+
+en-GB: woman-1 b85455e9… (British woman accent), man-1 f46db4bd… (british), woman-2 91f2fede… (British Female). es-ES: woman-1 9eaaf7f8… (Castellano), man-1 5bb94403… (Castellano), woman-2 31ad80dd… (españa).
 
 Configuração completa por locale: `assets/voices/voice-cast.json`. Processo de produção: [FILM_PRODUCTION_STANDARD](../standards/FILM_PRODUCTION_STANDARD.md).

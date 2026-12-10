@@ -13,8 +13,8 @@ export const SFX={
  welcome:file("major-victory-welcome"),tip:file("tip-important"),help:file("tip-help"),bossLaugh:file("boss-laugh"),popup:file("popup-notification"),launch:file("app-opening"),messageReceived:file("lexo-message-received")
 } as const;
 export type SfxName=keyof typeof SFX;
-export type AudioScene="silent"|"onboarding"|"world"|"archipelago"|"library"|"cinema"|"games";
-export const sceneTracks={silent:null,onboarding:{url:"/audio/music/onboarding.mp3",volume:.12},world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},library:roomPresentation.library.music,cinema:null,games:roomPresentation.games.ambience} as const;
+export type AudioScene="silent"|"onboarding"|"world"|"archipelago"|"village"|"library"|"cinema"|"games";
+export const sceneTracks={silent:null,onboarding:{url:"/audio/music/onboarding.mp3",volume:.12},world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},village:{url:"/audio/ambience/village.mp3",volume:.055},library:roomPresentation.library.music,cinema:null,games:roomPresentation.games.ambience} as const;
 export const CROSSFADE_SECONDS=1.2;
 const preferenceKey="lexorune:sound-enabled";
 function savedPreference(){try{return typeof localStorage==="undefined"||localStorage.getItem(preferenceKey)!=="0";}catch{return true;}}

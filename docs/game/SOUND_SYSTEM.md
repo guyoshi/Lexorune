@@ -34,3 +34,5 @@ Unit tests for paths/provenance, selection, preference, server-backed feedback a
 
 
 10/12/2026 — Salão: game-hall.mp3 é ambiente, não trilha musical. Arquivo movido sem alterar bytes para public/audio/ambience/. Fade ao entrar em qualquer jogo, antes do GO; restaura ao voltar. Seleção horizontal usa efeito de seleção apenas ao mudar a posição visível. Música exclusiva de cada jogo não é a do salão.
+
+10/12/2026 — Gui escolheu dois sons: (1) fim de livro — freesound_community-winfantasia-6912 acelerado 1,5x (atempo, tom preservado), +3,5 dB, MP3 44,1 kHz 128 kb/s, 2,43 s → public/audio/sfx/library-book-finish.mp3 (bookActionSounds.finish; antes caía no fallback de fechar). (2) Ambiente do mapa da Vila — freesound_community-village-79043, loop sem emenda (crossfade de 3 s do fim para o início), +2,5 dB (≈ -25 LUFS, igual ao mar do Arquipélago), 42,1 s → public/audio/ambience/village.mp3, cena "village" volume .055, ativa no mapa local da Vila; atlas mantém world-map e o Arquipélago o mar. Escuta física e licenças individuais pendentes.

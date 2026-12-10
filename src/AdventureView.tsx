@@ -76,7 +76,6 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  const daily=useDailyState(adventure),journey=useJourneyOverview(adventure),overview=journey.data,due=overview?dueRetention(overview.approvals):new Set<string>();
  const [extra,setExtra]=useState<ExtraStage|null>(null),[revelations,setRevelations]=useState(()=>readExtraReveals(adventure)),[secretAnnouncement,setSecretAnnouncement]=useState(""),[freshExtra,setFreshExtra]=useState<string|null>(null);
  const [scope,setScope]=useState<"local"|"world">(startScope??"local"),[sheet,setSheet]=useState<"peek"|"full">("peek");const sheetStart=useRef<number|null>(null),dragged=useRef(false);
- useEffect(()=>{setAudioScene(scope==="world"?"world":"archipelago");},[scope]);
  useEffect(()=>{onScopeStarted?.();},[]);
  const [localWorld,setLocalWorld]=useState<"island"|"village">("island");
  const [gamesOpen,setGamesOpen]=useState(false);
@@ -99,6 +98,8 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  },[key,retry]);
  const allRoute=remote?.key===key?remote.route:[],route=worldRoute(allRoute,"island"),canVillage=villageUnlocked(allRoute);
  const villageArrivalKey=key+":village",islandArrivalKey=key+":island";
+ const villageScene=scope==="local"&&localWorld==="village"&&canVillage;
+ useEffect(()=>{setAudioScene(scope==="world"?"world":villageScene?"village":"archipelago");},[scope,villageScene]);
  useEffect(()=>{if(scope==="local"&&localWorld==="village"&&canVillage&&!arrivalSeen(villageArrivalKey)&&!allRoute.some(p=>p.id.startsWith("village.")&&p.state==="approved"))setArrival(true);},[scope,localWorld,canVillage,villageArrivalKey]);
  useEffect(()=>{if(scope==="local"&&localWorld==="island"&&remote&&!remote.failed&&!arrivalSeen(islandArrivalKey)&&!allRoute.some(p=>p.id.startsWith("island.")&&p.state==="approved"))setArrival(true);},[scope,localWorld,remote,islandArrivalKey]);
  function enterWorld(id:"island"|"village"){
