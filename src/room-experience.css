@@ -223,8 +223,8 @@
 .room-shelf .room-item img,.room-shelf .room-item-symbol{width:100%;height:auto;flex:none;aspect-ratio:4/3;object-fit:contain;display:grid;place-items:center}
 .room-shelf .room-item-copy{flex:1;align-content:start;overflow-wrap:anywhere}.room-shelf .room-item-copy strong{line-height:1.3}
 .room-shelf .room-item>svg{align-self:flex-end;width:20px;height:20px}
-.shelf-library .room-shelf-rail{background:linear-gradient(180deg,#bd8d5920 0 90%,#805136 90% 94%,#4b3022 94%);padding:10px 8px 20px;grid-auto-columns:calc((100% - 24px)/3);border-radius:8px}
-.shelf-library .room-item{background:#f8ecd5;color:#38291d;border:1px solid #b68b5c;border-left:7px solid #94633a;box-shadow:3px 4px 0 #6c472d55}.shelf-library .room-item-copy small{color:#65513e}.shelf-library .room-item img{aspect-ratio:3/4;object-fit:contain;background:#e8d4af;box-shadow:inset 4px 0 6px #4e322c44}
+.shelf-library .room-shelf-rail{background:linear-gradient(180deg,#ead8ba55,#d5b28640);padding:10px 10px 0;grid-auto-columns:calc((100% - 24px)/3);border-radius:10px 10px 7px 7px;border-bottom:12px solid #865537;box-shadow:0 6px 0 #4b3022;align-items:end;scrollbar-width:none}.shelf-library .room-shelf-rail::-webkit-scrollbar{display:none}
+.shelf-library .room-item{background:#f8ecd5;color:#38291d;border:1px solid #b68b5c;border-left:7px solid #94633a;box-shadow:3px 4px 0 #6c472d55}.shelf-library .room-item-copy small{color:#65513e}.shelf-library .room-item img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:transparent;box-shadow:none;border-radius:6px 9px 9px 6px}
 .shelf-cinema .room-shelf-rail{background:#211b2c;padding:16px 8px;border-block:5px dotted #e8cfa1;border-radius:5px;grid-auto-columns:calc((100% - 24px)/3)}
 .shelf-cinema .room-item{background:#352638;color:#fff4e3;border:1px solid #a87b66}.shelf-cinema .room-item-copy small{color:#ead3bf}.shelf-cinema .room-item img{aspect-ratio:3/4;background:#211824;object-fit:contain}.shelf-cinema .room-item-symbol{aspect-ratio:3/4;background:#211824;color:#f5c990}
 .shelf-games .room-shelf-rail{background:linear-gradient(135deg,#33234d,#193d50);border:1px solid #8e74ac;padding:10px 8px 16px;border-radius:12px;grid-auto-columns:calc((100% - 24px)/3)}
@@ -249,3 +249,20 @@
 .shelf-library .shelf-book:focus-visible{outline:3px solid #9a6f46;outline-offset:3px}
 @media(max-width:600px){.shelf-library .room-shelf-rail{grid-auto-columns:minmax(0,calc((100% - 16px)/2))}.shelf-library.shelf-single .room-shelf-rail{grid-auto-columns:minmax(0, min(65%,200px))}.shelf-book-front{gap:7px;padding:12px 7px 10px 10px}}
 @media(max-width:340px){.shelf-library:not(.shelf-single) .room-shelf-rail{grid-auto-columns:65%}}
+
+/* Library books sit on the shelf, not across a painted stripe.
+   Preserve the native cover ratio: landscape illustrated books are albums, not cropped portraits. */
+.shelf-library .room-shelf-rail>.room-item{min-height:0;padding:9px 9px 10px!important;gap:7px;border-radius:7px 12px 5px 3px;border-left-width:6px;box-shadow:2px 0 0 #6c472d55,0 -1px 5px #4b30221a;align-self:stretch}
+.shelf-library .room-shelf-rail>.room-item:only-child{width:100%;max-width:320px;justify-self:center}
+.shelf-library .room-shelf-rail:has(>.room-item:only-child){grid-auto-columns:min(100%,320px);justify-content:center}
+.shelf-library .room-item-copy{gap:4px;flex:1}
+.shelf-library .room-item-copy strong{font-size:clamp(.9rem,2.4vw,1.08rem);line-height:1.28}
+.shelf-library .room-item-copy small{font-size:.8rem;line-height:1.35}
+.shelf-library .room-item>svg{width:18px;height:18px}
+.shelf-library .room-shelf-rail>.room-item:focus-visible{outline-offset:-3px}
+@media(max-width:600px){
+ .shelf-library .room-shelf-rail:has(>.room-item:only-child){grid-auto-columns:min(100%,270px)}
+ .shelf-library .room-shelf-rail{padding:9px 8px 0;border-bottom-width:10px}
+ .shelf-library .room-shelf-rail>.room-item{padding:7px 7px 8px!important;gap:6px}
+ .room-library .room-interior:has(.room-showcase) .room-hero{max-height:14dvh;min-height:48px}
+}

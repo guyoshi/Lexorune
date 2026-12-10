@@ -186,3 +186,6 @@ test("Cinema mixes originals and official links in the same thematic shelves",()
 
 
 test("library uses fitted book covers and a real shelf edge without forcing landscape art into portrait",()=>{const ui=read("src/RoomCollection.tsx"),css=read("src/room-experience.css"),shelf=read("src/RoomShelf.tsx");assert.match(ui,/shelf-book-front/);assert.match(ui,/shelf-book-title/);assert.match(ui,/shelf-book-imprint/);assert.match(shelf,/count===1\?" shelf-single"/);assert.match(css,/shelf-book-front img\{[^}]*aspect-ratio:auto;object-fit:contain/);assert.match(css,/border-bottom:14px solid #805136/);assert.match(css,/shelf-library\.shelf-single .*justify-content:center/);});
+
+
+test("library shelf preserves native cover aspect ratio and seats the book above the wooden edge",()=>{const css=read("src/room-experience.css"),ui=read("src/RoomCollection.tsx");assert.match(css,/\.shelf-library \.room-item img\{[^}]*height:auto;aspect-ratio:auto;object-fit:contain/);assert.match(css,/\.shelf-library \.room-shelf-rail\{[^}]*padding:10px 10px 0;[^}]*border-bottom:12px solid/);assert.match(css,/room-shelf-rail:has\(>\.room-item:only-child\)\{grid-auto-columns:min\(100%,270px\)/);assert.match(ui,/kind==="library"\?\x60\$\{item.minutes\} min\x60/);});
