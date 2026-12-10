@@ -30,8 +30,8 @@ test('Lexovila assets are modular WebP resources with coherent atlas cells',()=>
   assert.equal(bytes.toString('ascii',8,12),'WEBP');
   assert.ok(statSync(target).size<400_000,path);
  }
- assert.equal(map.atlas.rabbit.columns*map.atlas.rabbit.cellWidth,1086);
- assert.equal(map.atlas.rabbit.rows*map.atlas.rabbit.cellHeight,1448);
+ assert.equal(map.atlas.rabbit.columns*map.atlas.rabbit.cellWidth,384);
+ assert.equal(map.atlas.rabbit.rows*map.atlas.rabbit.cellHeight,512);
  assert.equal(map.atlas.buildings.columns*map.atlas.buildings.cellWidth,map.size.width);
 });
 

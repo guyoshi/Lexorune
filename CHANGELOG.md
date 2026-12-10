@@ -1,4 +1,8 @@
 # Changelog
+## 10/12/2026 — Lexovila: coelho sem teletransporte e animação estável
+- Rota dos moradores agora é circuito fechado (voltava ao início sem andar); coelho passeia em área maior (raio até 150).
+- Folha do coelho reduzida suavemente para células de 128 px e desenhada sem serrilhado (o vizinho-mais-próximo de 362→36 px causava o efeito "carrossel").
+
 ## 10/12/2026 — Lexovila: ilha vetorizada
 - Terreno `public/lexovila/map/ground.svg` (128 KB) substitui o pixel art: bordas lisas, nítido em qualquer zoom.
 - Praia larga e águas rasas com espuma ao redor da ilha; rio, grama, tufos e ondas em vetor.

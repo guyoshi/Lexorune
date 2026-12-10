@@ -33,8 +33,8 @@
     "rabbit": {
       "columns": 3,
       "rows": 4,
-      "cellWidth": 362,
-      "cellHeight": 362,
+      "cellWidth": 128,
+      "cellHeight": 128,
       "drawWidth": 36,
       "drawHeight": 36
     },

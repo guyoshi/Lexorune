@@ -58,7 +58,7 @@ export function residentRoute(l:VillageLayout,resident:VillageResident):Point[]{
  let start:Point|null=null;for(const dy of [14,18,24,32,44]){const p={x:door.x,y:door.y+dy};if(canStand(l,p)){start=p;break;}}
  if(!start)return [l.spawn];
  const seed=hash(resident.id),waypoints=[start];
- for(const radius of [95,60,34]){
+ for(const radius of [150,100,60,34]){
   const found:Point[]=[waypoints[0]];let current=start;
   for(let k=0;k<12&&found.length<5;k++){
    const ang=((seed%360)+k*30)*Math.PI/180,c={x:Math.round(start.x+Math.cos(ang)*radius),y:Math.round(start.y+Math.sin(ang)*radius*.7)};
@@ -66,7 +66,7 @@ export function residentRoute(l:VillageLayout,resident:VillageResident):Point[]{
   }
   if(found.length>=3||radius===34){waypoints.splice(0,waypoints.length,...found);break;}
  }
- return waypoints.length<2?[start]:[...waypoints,...waypoints.slice(1,-1).reverse()];
+ return waypoints.length<2?[start]:[...waypoints,...waypoints.slice(0,-1).reverse()];
 }
 export const patrolRoute=(l:VillageLayout)=>residentRoute(l,l.residents.find(r=>r.id==="rabbit")!);
 const stride=[1,0,2,0];
