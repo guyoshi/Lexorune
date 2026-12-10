@@ -74,6 +74,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [pedagogy/DUOLINGO_TEARDOWN_REVIEW.md](pedagogy/DUOLINGO_TEARDOWN_REVIEW.md)
 - [pedagogy/EXPRESSION_EXTRAS.md](pedagogy/EXPRESSION_EXTRAS.md)
 - [pedagogy/FREQUENCY_AND_REGISTER.md](pedagogy/FREQUENCY_AND_REGISTER.md)
+- [pedagogy/EN_MULTIWORD_VERBS.md](pedagogy/EN_MULTIWORD_VERBS.md)
 - [pedagogy/HIGH_FREQUENCY_100.md](pedagogy/HIGH_FREQUENCY_100.md)
 - [pedagogy/ISLAND_ALPHA_AUDIT.md](pedagogy/ISLAND_ALPHA_AUDIT.md)
 - [pedagogy/ISLAND_COMPLETION.md](pedagogy/ISLAND_COMPLETION.md)
