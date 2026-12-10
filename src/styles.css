@@ -697,3 +697,19 @@ button.hold-record{touch-action:none;user-select:none;-webkit-user-select:none;-
 :root[data-theme=dark] .lesson-context-photo .context-fallback-dark{display:block}
 @media(prefers-color-scheme:dark){:root[data-theme=auto] .lesson-context-photo .context-fallback-light{display:none}:root[data-theme=auto] .lesson-context-photo .context-fallback-dark{display:block}}
 @media(max-height:650px){.lesson-fit .lesson-context-photo{height:72px}}
+
+/* App-like scrolling: suppress browser pull-to-refresh, not ordinary scrolling or zoom. */
+html,body{overscroll-behavior-y:none}
+.lesson-fit,.phase-scene,.lexo-chat-history{overscroll-behavior-y:contain}
+/* Restore the phase atmosphere beneath the neutral reading surface. */
+.phase-scene:has(.lesson-fit){--lesson-scene-overlay:rgba(245,242,233,.92);background-color:#f5f2e9;background-image:linear-gradient(var(--lesson-scene-overlay),var(--lesson-scene-overlay)),var(--scene-light,none);background-position:center;background-size:cover;background-repeat:no-repeat}
+.phase-scene:has(.lesson-fit) .lesson-fit{background:transparent}
+:root[data-theme=dark] .phase-scene:has(.lesson-fit){--lesson-scene-overlay:rgba(23,33,43,.92);background-color:#17212b;background-image:linear-gradient(var(--lesson-scene-overlay),var(--lesson-scene-overlay)),var(--scene-dark,none)}
+@media(prefers-color-scheme:dark){:root[data-theme=auto] .phase-scene:has(.lesson-fit){--lesson-scene-overlay:rgba(23,33,43,.92);background-color:#17212b;background-image:linear-gradient(var(--lesson-scene-overlay),var(--lesson-scene-overlay)),var(--scene-dark,none)}}
+.native-lesson-aid>.notice{display:grid;gap:8px;padding:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:14px;box-shadow:none}
+.native-lesson-aid>.notice p,.native-lesson-aid>.notice small{margin:0;text-align:left;line-height:1.4}
+.native-lesson-aid>.notice .aid-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.native-lesson-aid>.notice .aid-close{width:44px;min-width:44px;max-width:44px;margin:0;padding:0;border:0;box-shadow:none;background:transparent;color:var(--ink)}
+.native-lesson-aid>.notice textarea{resize:vertical;min-height:58px;margin:0}
+.native-lesson-aid>.notice .aid-privacy{font-size:.76rem;color:var(--muted)}
+.native-lesson-aid .aid-link,.product-feedback-link{width:auto;min-height:36px;margin:0;padding:4px 0;border:0;border-radius:0;box-shadow:none;background:transparent;color:var(--muted);font:inherit;font-size:.78rem;text-decoration:underline;text-underline-offset:3px;text-align:left}
