@@ -69,6 +69,16 @@ Deno.serve(async req=>{
    const v=await q;
    return v.error?reply({error:"delete_failed"},503):reply({admin:true,deleted:true});
   }
+  if(b.action==="product_feedback_list"){
+   const offset=Number.isInteger(b.offset)&&b.offset>=0&&b.offset<=10000?b.offset:0;
+   const q=await admin.rpc("studio_product_feedback",{p_offset:offset});
+   return q.error?reply({error:"feedback_unavailable"},503):reply({admin:true,rows:q.data});
+  }
+  if(b.action==="product_feedback_delete"){
+   if(!uuid(b.id)||b.confirm!==true)return reply({error:"invalid"},400);
+   const q=await admin.rpc("studio_delete_product_feedback",{p_id:b.id});
+   return q.error||q.data!==true?reply({error:"feedback_unavailable"},503):reply({admin:true,deleted:true});
+  }
   if(b.action==="quality_snapshot"){
    const q=await admin.rpc("studio_quality_snapshot",{p_admin:uid});
    return q.error?reply({error:"quality_unavailable"},503):reply({admin:true,report:q.data});
