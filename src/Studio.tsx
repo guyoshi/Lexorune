@@ -1,3 +1,4 @@
+import {StudioProductFeedback} from "./StudioProductFeedback";
 import {StudioLessonQuality} from "./StudioLessonQuality";
 import {StudioGreetingRevision} from "./StudioGreetingRevision";
 import {StudioNativeAi} from "./StudioNativeAi";
@@ -59,7 +60,7 @@ export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<
  {section==="overview"&&<Overview snapshot={snapshot} onRefresh={()=>setReload(n=>n+1)} onValidate={()=>setSection("validation")}/>}
  {section==="validation"&&<><div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div><ValidationPanel rows={snapshot.validations} onSave={update}/></>}
  {section==="voice"&&<VoiceLab/>}
- {section==="quality"&&<StudioLessonQuality/>}
+ {section==="quality"&&<><StudioLessonQuality/><StudioProductFeedback/></>}
  {section==="lessons"&&<><StudioGreetingRevision/><EarlyIslandLab embedded/><VillagePreview/><UpcomingWorldPreview/></>}
  {section==="spaces"&&<StudioSpaces onAudio={()=>setSection("media")}/>}
  {section==="lexo"&&<StudioLexoCatalogue/>}
