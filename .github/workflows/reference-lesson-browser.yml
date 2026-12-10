@@ -1,0 +1,39 @@
+name: Reference lesson browser checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/GreetingRevisionFlow.tsx'
+      - 'src/StudioGreetingRevision.tsx'
+      - 'src/lib/study/revision-player.ts'
+      - 'src/lib/worlds/island/greet-next.ts'
+      - 'src/PronunciationPractice.tsx'
+      - 'src/LessonDiscoveryMedia.tsx'
+      - 'src/styles.css'
+      - 'tests/greeting-reference-browser.mjs'
+      - 'tests/studio-preview.*'
+      - '.github/workflows/reference-lesson-browser.yml'
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          npm install --no-save --package-lock=false playwright@1.55.0
+      - run: |
+          npm run dev -- --host 127.0.0.1 > /tmp/lexorune-reference.log 2>&1 &
+          node --experimental-strip-types tests/greeting-reference-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-lesson-screenshots
+          path: reference-*.png
+          retention-days: 7
