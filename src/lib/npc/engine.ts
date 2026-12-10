@@ -22,6 +22,7 @@ export function validateNpcCatalogue(cat:NpcCatalogue):string[]{
   if(n.conditions?.some(c=>!n.after.includes(c.sceneId)||!cat.nodes.some(p=>p.id===c.sceneId&&p.kind==="scene"&&p.choices?.some(o=>o.id===c.choiceId))))errors.push("condition:"+n.id);
   if(n.kind==="resolve"&&(!n.fact||!n.after.some(id=>cat.nodes.some(x=>x.id===id&&x.kind==="suggest"&&x.fact===n.fact))))errors.push("resolve:"+n.id);
  }
+ for(const n of cat.nodes){for(const value of locales.map(l=>local(n.text,l))){for(const match of value.matchAll(/\{\{([a-z-]+)\}\}/g)){const slot=match[1];if(slot!=="name"&&!(slot==="count"&&n.contextSlot==="resident-count")&&!n.residents.some(id=>id===slot))errors.push("slot:"+n.id);}}if(n.contextSlot==="resident-count"&&(!n.requires.includes("village.home")||!n.requires.includes("village.alphabet")))errors.push("slot-evidence:"+n.id);}
  const done=new Set<string>(),visiting=new Set<string>();function visit(id:string){if(done.has(id))return;if(visiting.has(id)){errors.push("cycle:"+id);return;}visiting.add(id);for(const d of cat.nodes.find(n=>n.id===id)?.after??[])visit(d);visiting.delete(id);done.add(id);}for(const id of nodeIds)visit(id);
  return [...new Set(errors)];
 }
@@ -36,8 +37,10 @@ export function dialogueView(cat:NpcCatalogue,id:string,s:NpcState,c:NpcContext,
  const n=cat.nodes.find(x=>x.id===id);if(!n||!eligible(n,s,c))return null;
  const speaker=cat.residents.find(r=>r.id===n.resident)!;
  const displayName=local(speaker.name,c.locale);
- let phrase=local(n.text,c.locale).replaceAll("{{name}}",displayName),support=local(n.text,ui).replaceAll("{{name}}",displayName);
- if(n.kind==="greeting"&&c.time==="morning"&&c.knownItems?.includes("morning")){phrase=phrase.replace(/^Hello!|^¡Hola!/ ,c.locale.startsWith("es")?"¡Buenos días!":"Good morning!");support=support.replace(/^Olá!|^Hello!/ ,ui==="pt-BR"?"Bom dia!":"Good morning!");}
+ const substitute=(raw:string)=>raw.replace(/\{\{([a-z-]+)\}\}/g,(token,key:string)=>key==="name"?displayName:cat.residents.some(r=>r.id===key&&n.residents.includes(r.id))?local(cat.residents.find(r=>r.id===key)!.name,c.locale):token);
+ let phrase=substitute(local(n.text,c.locale)),support=substitute(local(n.text,ui));
+ if(n.contextSlot==="resident-count"){const count=new Set(c.residents.filter(id=>cat.residents.some(r=>r.id===id))).size;const countLine=(lang:string)=>lang.startsWith("es")?count===1?"Hay 1 habitante aquí.":"Hay "+count+" habitantes aquí.":lang==="pt-BR"?count===1?"Há 1 morador aqui.":"Há "+count+" moradores aqui.":count===1?"There is 1 resident here.":"There are "+count+" residents here.";phrase=countLine(c.locale);support=countLine(ui);}
+ if(n.kind==="greeting"&&n.id.endsWith(".hello")){const slot=c.time==="morning"?"morning":c.time==="evening"||c.time==="night"?"evening":null;if(slot&&c.knownItems?.includes(slot)){phrase=phrase.replace(/^Hello!|^¡Hola!/,c.locale.startsWith("es")?(slot==="morning"?"¡Buenos días!":"¡Buenas noches!"):(slot==="morning"?"Good morning!":"Good evening!"));support=support.replace(/^Olá!|^Hello!/,ui==="pt-BR"?(slot==="morning"?"Bom dia!":"Boa noite!"):(slot==="morning"?"Good morning!":"Good evening!"));}}
  if((n.kind==="resolve"||n.kind==="recall")&&n.fact){
   const f=factOf(cat,n.fact),o=f?.options?.find(o=>o.id===(n.kind==="recall"?s.decided[n.fact!]:s.pending[n.fact!]));
   if(!o||o.requiresResidents?.some(id=>!c.residents.includes(id)))return null;
@@ -74,3 +77,13 @@ export function residentProfile(cat:NpcCatalogue,id:ResidentId,s:NpcState,c:NpcC
 // Locked album cards contain no ID/name/species/world, not even in accessibility labels.
 export function albumView(cat:NpcCatalogue,s:NpcState,c:NpcContext){return cat.albumOrder.map((id,i)=>{const p=residentProfile(cat,id,s,c);return p?{slot:i+1,unlocked:true as const,name:p.name,species:p.species,resident:id}:{slot:i+1,unlocked:false as const,label:"Habitante desconhecido"};});}
 export function resetPreview(locale:NpcLocale){return newNpcState("studio-synthetic",locale);}
+// A social scene is an optional narrative opportunity, not a relationship score.
+export function residentCompanionship(cat:NpcCatalogue,s:NpcState,c:NpcContext){
+ if(!scoped(s,c)||!c.residents.includes("rabbit")||!c.residents.includes("dog")||!s.seen.includes("scene.village.welcome"))return null;
+ const choice=s.sceneChoices["scene.village.activity"];
+ const common=choice&&["read","draw","either"].includes(choice)&&s.seen.includes("scene.village.activity.reply."+choice)?choice:null;
+ const activities:Record<string,Text>={read:{pt:"Leem juntos",en:"Read together",es:"Leen juntos"},draw:{pt:"Desenham juntos",en:"Draw together",es:"Dibujan juntos"},either:{pt:"Leem e desenham juntos",en:"Read and draw together",es:"Leen y dibujan juntos"}};
+ return {residents:["rabbit","dog"] as const,relationship:{pt:"Amigos",en:"Friends",es:"Amigos"},activity:common?activities[common]:null,names:["rabbit","dog"].map(id=>local(cat.residents.find(r=>r.id===id)!.name,c.locale))};
+}
+// Scene selection deliberately does not reorder essential profile recovery. A one-shot scene remains eligible until acknowledged.
+export function optionalScenes(cat:NpcCatalogue,s:NpcState,c:NpcContext){return availableDialogues(cat,s,c).filter(n=>n.kind==="scene");}

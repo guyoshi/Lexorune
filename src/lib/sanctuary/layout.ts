@@ -4,7 +4,7 @@ export type Point={x:number;y:number};
 export type Atlas={columns:number;rows:number;cellWidth:number;cellHeight:number;drawWidth:number;drawHeight:number};
 type Footprint={type:"circle";dx:number;dy:number;r:number}|{type:"rect";dx:number;dy:number;w:number;h:number};
 export type MapObject=Point&{id:string;kind:"house"|"nature";variant:number;footprint?:Footprint;door?:Point};
-export type VillageLayout={version:1;coordinateSystem:"source-pixels";size:{width:number;height:number};assets:Record<"ground"|"buildings"|"nature"|"rabbit",string>;atlas:Record<"buildings"|"nature"|"rabbit",Atlas>;walkablePolygon:[number,number][];waterHoles:(Point&{rx:number;ry:number})[];spawn:Point;objects:MapObject[]};
+export type VillageLayout={version:1;coordinateSystem:"source-pixels";size:{width:number;height:number};assets:Record<"ground"|"buildings"|"nature"|"rabbit",string>&{dog?:string};atlas:Record<"buildings"|"nature"|"rabbit",Atlas>&{dog?:Atlas};walkablePolygon:[number,number][];waterHoles:(Point&{rx:number;ry:number})[];spawn:Point;objects:MapObject[]};
 const positive=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n)&&n>0;
 const finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n);
 const point=(p:any)=>p&&finite(p.x)&&finite(p.y);
@@ -20,6 +20,7 @@ export function parseLayout(raw:unknown):VillageLayout|null{
  if(!l.assets||!["ground","buildings","nature","rabbit"].every(k=>assetPath(l.assets[k as keyof VillageLayout["assets"]])))return null;
  if(!l.atlas||!["buildings","nature","rabbit"].every(k=>{const a=l.atlas[k as keyof VillageLayout["atlas"]];return a&&[a.columns,a.rows,a.cellWidth,a.cellHeight,a.drawWidth,a.drawHeight].every(positive)&&Number.isInteger(a.columns)&&Number.isInteger(a.rows)&&a.columns*a.rows<=100;}))return null;
  if(l.atlas.rabbit.columns<3||l.atlas.rabbit.rows<4)return null;
+ if(l.assets.dog||l.atlas.dog){const a=l.atlas.dog;if(!l.assets.dog||!assetPath(l.assets.dog)||!a||![a.columns,a.rows,a.cellWidth,a.cellHeight,a.drawWidth,a.drawHeight].every(positive)||!Number.isInteger(a.columns)||!Number.isInteger(a.rows)||a.columns!==3||a.rows!==4)return null;}
  if(!Array.isArray(l.walkablePolygon)||l.walkablePolygon.length<3||l.walkablePolygon.some(p=>!Array.isArray(p)||p.length!==2||!p.every(finite)))return null;
  if(!Array.isArray(l.waterHoles)||l.waterHoles.some(h=>!point(h)||!positive(h.rx)||!positive(h.ry)))return null;
  if(!Array.isArray(l.objects)||l.objects.length>2000||new Set(l.objects.map(o=>o?.id)).size!==l.objects.length)return null;
