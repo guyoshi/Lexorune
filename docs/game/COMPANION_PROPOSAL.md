@@ -31,7 +31,7 @@ Curioso, acolhedor, observador, bem-humorado, otimista sem elogio falso. Ama des
 | lexo.place | gosta do banco perto do cais e de observar as estrelas | localização, céu/rotina quando elegíveis |
 | lexo.habit | carrega um caderno de palavras e costuma procurar o mapa que está na própria mochila | objetos/posse, Ilha/Vila, versão simples |
 | lexo.skill | tenta tocar violão; sabe apenas alguns acordes, gosta de praticar | capacidades Vila, música Floresta |
-| lexo.dog | adotou um cachorro adulto fictício, distinto de dog/Charlie, que hoje vive feliz com um cuidador amigo fora da ilha; não é resgate adicional nem pet obrigatório; não inventar morte, abandono ou parentesco | passado e pets após repertório; Montanhas para relato |
+| lexo.dog | adotou um cachorro adulto fictício, distinto de dog/Charlie, que hoje vive feliz com a família de Lexo na Enseada das Páginas; não é resgate adicional nem pet obrigatório; não inventar morte, abandono ou parentesco | passado e pets após repertório; Montanhas para relato |
 | lexo.dog.name | nome EN Bark Twain (bark/Mark Twain), ES Guaucho (guau/gaucho), PT Latônio (latir/Antônio); mesmo cão em todos os idiomas, nome de personagem de apoio localizado, não muda acontecimentos | pode dizer nome quando perguntado, explicar trocadilho apenas quando inteligível |
 | lexo.old_friend | rabbit é velho amigo, costumavam desenhar mapas e conversar perto do cais | primeiro resgate/visita |
 | lexo.expedition | os moradores saíram para explorar Lexoland, não voltaram; ele ficou para ajudar viajantes e mais tarde descobre que os Guardiões os retêm; não sabe a localização de todos de antemão | pistas opcionais desde Ilha, explicação após primeiro Guardião |
