@@ -170,8 +170,13 @@ jobs:
               }
               assert.deepEqual(errors,[]);
               console.log(name,'all four target varieties and all 15 Work residents passed');
+              await p.getByRole('button',{name:'Abrir Lexovila',exact:true}).click();
+              const shortcut=p.getByRole('dialog',{name:'Lexovilla',exact:true});await shortcut.waitFor();
+              await shortcut.getByRole('button',{name:'Voltar',exact:true}).click();
+              await shortcut.getByRole('alertdialog').getByRole('button',{name:'Sair',exact:true}).click();
+              await shortcut.waitFor({state:'detached'});
               denied=true;await p.goto(origin+'/tests/studio-preview.html');await p.getByText('Acesso não autorizado ou painel indisponível.').waitFor();
-              assert.equal(await p.getByRole('button',{name:'Entrar na Lexovila (prévia)'}).count(),0);
+              assert.equal(await p.getByRole('button',{name:'Entrar na Lexovila (prévia)'}).count(),0);assert.equal(await p.getByRole('button',{name:'Abrir Lexovila',exact:true}).count(),0);
               console.log(name,'studio-only gate, intro, dialogue, skip/reoffer, album, exit/reentry and access denial passed');
               await c.close();
             }
