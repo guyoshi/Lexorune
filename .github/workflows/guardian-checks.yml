@@ -25,11 +25,11 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: local_fixture_only
-          POSTGRES_DB: lexorune_guardian_fixture
+          POSTGRES_DB: lexorune_greeting_fixture
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -d lexorune_guardian_fixture"
+          --health-cmd "pg_isready -U postgres -d lexorune_greeting_fixture"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 12
@@ -50,7 +50,7 @@ jobs:
           PGHOST: 127.0.0.1
           PGPORT: '5432'
           PGUSER: postgres
-          PGDATABASE: lexorune_guardian_fixture
+          PGDATABASE: lexorune_greeting_fixture
         run: |
           set -euo pipefail
           node --experimental-strip-types scripts/greeting-sql-fixture.mjs > "$RUNNER_TEMP/guardian-base.sql"
