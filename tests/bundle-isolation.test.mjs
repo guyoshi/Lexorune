@@ -7,8 +7,10 @@ test("admin entries remain lightweight and admin screens load on demand",()=>{
  assert.match(a,/const Studio=lazy\(\(\)=>import\("\.\/Studio"\)/);
  assert.match(a,/const AudioAdmin=lazy\(\(\)=>import\("\.\/AudioAdmin"\)/);
  assert.doesNotMatch(a,/^import .* from "\.\/(?:Studio|AudioAdmin)";/m);
- for(const p of ["src/AccountMenu.tsx","src/SettingsView.tsx"])assert.match(read(p),/from "\.\/StudioEntry"/);
- assert.match(read("src/StudioEntry.tsx"),/checkStudioAccess\(\)/);
+ assert.match(read("src/SettingsView.tsx"),/from "\.\/StudioEntry"/);
+ assert.doesNotMatch(read("src/AccountMenu.tsx"),/checkStudioAccess|from "\.\/StudioEntry"/);
+ assert.doesNotMatch(read("src/StudioEntry.tsx"),/checkStudioAccess|useEffect|supabase/);
+ assert.match(a,/checkStudioAccess\(\)/);
  assert.match(read("src/AudioAdminEntry.tsx"),/action:"plan"/);
  assert.match(read("src/DeferredScreen.tsx"),/<Suspense fallback=/);
  for(const p of ["src/AdventureView.tsx","src/WorldArrival.tsx","src/VillageLearnerMap.tsx"])assert.match(read(p),/from "\.\/VillageLandscape"/);
