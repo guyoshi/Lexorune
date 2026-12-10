@@ -1,3 +1,4 @@
+import {NativeExamplesAdmin} from "./NativeExamplesAdmin";
 import {StudioProductFeedback} from "./StudioProductFeedback";
 import {StudioLessonQuality} from "./StudioLessonQuality";
 import {StudioGreetingRevision} from "./StudioGreetingRevision";
@@ -67,7 +68,7 @@ export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<
  {section==="ai"&&<><StudioNativeAi/><StudioAiLab/></>}
  {section==="review"&&<ReviewLab/>}
  {section==="curriculum"&&<Curriculum/>}
- {section==="media"&&<AudioAdmin onExit={()=>setSection("overview")}/>}
+ {section==="media"&&<><NativeExamplesAdmin/><AudioAdmin onExit={()=>setSection("overview")}/></>}
  {section==="releases"&&<ReleaseLab/>}
  </div></div>}
  {snapshot&&replay&&<Intro onDone={()=>setReplay(false)}/>}
