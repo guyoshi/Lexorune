@@ -10,3 +10,6 @@ export function pronunciationTip(item:string,locale:string,ui:string){
  if(es&&["thanks","help-thanks"].includes(item))return locale==="es-MX"?l("Em gracias, use o som de s. Ouça o modelo.","In gracias, use an s sound. Listen to the model."):l("Ouça o modelo de gracias: há pronúncias com som interdental e com s na Espanha.","Listen to the model of gracias: both interdental and s pronunciations occur in Spain.");
  return l("Compare os sons, o ritmo e a sílaba mais forte com o modelo. Não precisa imitar uma voz ou sotaque perfeitamente.","Compare sounds, rhythm and stress with the model. You do not need to imitate a voice or accent perfectly.");
 }
+
+// UX evidence of an attempted recording, never evidence of correct speech.
+export function recordingAttemptReady(state:string,hasBlob:boolean,durationMs:number,quality:ReturnType<typeof recordingQuality>){return state==="ready"&&hasBlob&&Number.isFinite(durationMs)&&durationMs>=300&&quality!=="quiet";}
