@@ -16,7 +16,87 @@
     ]
   },
   "ledger": {
-    "phaseCount": 9
+    "phaseCount": 9,
+    "requiredBeforeOptionalActivities": [
+      {
+        "activityId": "I-033",
+        "title": "Mercado das Palavras / Mercado Encantado",
+        "beforePhaseApproval": "forest.likes",
+        "status": "required-planning-pending-authoring-and-prototype-inventory",
+        "policy": "Teach and practise in ordinary required lessons before game eligibility; tutorial teaches controls only; audit actual authored content and variant, never infer from world completion alone.",
+        "inventoryComplete": false,
+        "inventorySource": "Creator's prototype report: egg can burn; commands chop, fry, put it in the fridge; exact remaining ingredients/recipes/orders require reading the existing prototype. Example order forms are editorial targets, not confirmed game strings.",
+        "allocation": "World-level requirement; specific normal lesson slots to be decided when the world is authored. No phase ID, gate, global form count or runtime change.",
+        "targets": [
+          {
+            "id": "egg",
+            "meaningPt": "ovo",
+            "forms": {
+              "en-GB": [
+                "egg",
+                "an egg"
+              ],
+              "en-US": [
+                "egg",
+                "an egg"
+              ]
+            }
+          },
+          {
+            "id": "chop",
+            "meaningPt": "picar",
+            "forms": {
+              "en-GB": [
+                "chop"
+              ],
+              "en-US": [
+                "chop"
+              ]
+            }
+          },
+          {
+            "id": "fry",
+            "meaningPt": "fritar",
+            "forms": {
+              "en-GB": [
+                "fry"
+              ],
+              "en-US": [
+                "fry"
+              ]
+            }
+          },
+          {
+            "id": "fridge",
+            "meaningPt": "geladeira",
+            "forms": {
+              "en-GB": [
+                "fridge",
+                "put it in the fridge"
+              ],
+              "en-US": [
+                "fridge",
+                "put it in the fridge"
+              ]
+            }
+          },
+          {
+            "id": "order",
+            "meaningPt": "fazer pedido curto e cortês",
+            "forms": {
+              "en-GB": [
+                "An egg, please.",
+                "I'd like an egg, please."
+              ],
+              "en-US": [
+                "An egg, please.",
+                "I'd like an egg, please."
+              ]
+            }
+          }
+        ]
+      }
+    ]
   },
   "phases": [
     {

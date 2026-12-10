@@ -16,7 +16,91 @@
     ]
   },
   "ledger": {
-    "phaseCount": 9
+    "phaseCount": 9,
+    "requiredBeforeOptionalActivities": [
+      {
+        "activityId": "I-033",
+        "title": "Mercado das Palavras / Mercado Encantado",
+        "beforePhaseApproval": "forest.likes",
+        "status": "required-planning-pending-authoring-and-prototype-inventory",
+        "policy": "Teach and practise in ordinary required lessons before game eligibility; tutorial teaches controls only; audit actual authored content and variant, never infer from world completion alone.",
+        "inventoryComplete": false,
+        "inventorySource": "Creator's prototype report: egg can burn; commands chop, fry, put it in the fridge; exact remaining ingredients/recipes/orders require reading the existing prototype. Example order forms are editorial targets, not confirmed game strings.",
+        "allocation": "World-level requirement; specific normal lesson slots to be decided when the world is authored. No phase ID, gate, global form count or runtime change.",
+        "targets": [
+          {
+            "id": "egg",
+            "meaningPt": "ovo",
+            "forms": {
+              "es-ES": [
+                "huevo",
+                "un huevo"
+              ],
+              "es-MX": [
+                "huevo",
+                "un huevo"
+              ]
+            }
+          },
+          {
+            "id": "chop",
+            "meaningPt": "picar",
+            "forms": {
+              "es-ES": [
+                "picar",
+                "pica"
+              ],
+              "es-MX": [
+                "picar",
+                "pica"
+              ]
+            }
+          },
+          {
+            "id": "fry",
+            "meaningPt": "fritar",
+            "forms": {
+              "es-ES": [
+                "freír",
+                "fríe"
+              ],
+              "es-MX": [
+                "freír",
+                "fríe"
+              ]
+            }
+          },
+          {
+            "id": "fridge",
+            "meaningPt": "geladeira",
+            "forms": {
+              "es-ES": [
+                "frigorífico",
+                "ponlo en el frigorífico"
+              ],
+              "es-MX": [
+                "refrigerador",
+                "ponlo en el refrigerador"
+              ]
+            }
+          },
+          {
+            "id": "order",
+            "meaningPt": "fazer pedido curto e cortês",
+            "forms": {
+              "es-ES": [
+                "Un huevo, por favor.",
+                "Quisiera un huevo, por favor."
+              ],
+              "es-MX": [
+                "Un huevo, por favor.",
+                "Quisiera un huevo, por favor."
+              ]
+            }
+          }
+        ]
+      }
+    ]
   },
   "phases": [
     {
