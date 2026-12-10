@@ -11,14 +11,14 @@ import type {Point,VillageLayout} from "./lib/sanctuary/layout";
 import {ambientTint,localAmbient,guestAnchor,meetingAnchor} from "./lib/sanctuary/ambient";
 import type {TimeMode} from "./lib/sanctuary/ambient";
 import "./sanctuary-preview.css";
-type Props={npc:SanctuaryNpcAdapter;worldTitle:string;target:NpcLocale;state:NpcState;onState:(s:NpcState)=>void;introSeen:boolean;onIntroSeen:()=>void;onExit:()=>void;advanced:boolean;secondResident:boolean;timeMode:TimeMode};
-export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,onIntroSeen,onExit,advanced,secondResident,timeMode}:Props){
+type Props={npc:SanctuaryNpcAdapter;worldTitle:string;target:NpcLocale;state:NpcState;onState:(s:NpcState)=>void;introSeen:boolean;onIntroSeen:()=>void;onExit:()=>void;advanced:boolean;secondResident:boolean;timeMode:TimeMode;simulatedInterest:string};
+export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,onIntroSeen,onExit,advanced,secondResident,timeMode,simulatedInterest}:Props){
  const {cat,albumView,availableDialogues,commitDialogue,dialogueView,residentProfile,residentCompanionship,optionalScenes}=npc;
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [layout,setLayout]=useState<VillageLayout|null>(null),[failed,setFailed]=useState(false),[retry,setRetry]=useState(0),[viewport,setViewport]=useState({width:1,height:1}),[center,setCenter]=useState<Point>({x:720,y:620}),[intro,setIntro]=useState(!introSeen),[arrived,setArrived]=useState(introSeen),[welcome,setWelcome]=useState(false),[menu,setMenu]=useState<"none"|"actions"|"profile"|"talk"|"album">("none"),[selected,setSelected]=useState(""),[exit,setExit]=useState(false),[activeResident,setActiveResident]=useState<ResidentId>("rabbit"),[ambient,setAmbient]=useState(()=>localAmbient(timeMode)),[dogReady,setDogReady]=useState(false);
  const root=useRef<HTMLDialogElement>(null),actorPoint=useRef<Point>({x:720,y:620}),stage=useRef<HTMLDivElement>(null),back=useRef<HTMLButtonElement>(null),drag=useRef<{id:number;x:number;y:number;center:Point}|null>(null),introTimer=useRef<ReturnType<typeof setTimeout>|null>(null),introFinished=useRef(introSeen);
  const evidence=["island.greet","island.name",...(secondResident?["island.help","island.identify","village.people","village.ability","village.home","village.alphabet"]:[]),...(advanced?["island.location","city.shopping","city.menu","forest.likes","forest.routine","island.identify","village.description","mountains.story","village.people"]:[])];
- const ctx:NpcContext={adventureId:state.adventureId,locale:target,residents:secondResident?["rabbit","dog"]:["rabbit"],evidence,time:ambient,knownItems:secondResident?["morning","evening"]:[]};
+ const ctx:NpcContext={adventureId:state.adventureId,locale:target,residents:secondResident?["rabbit","dog"]:["rabbit"],evidence,time:ambient,knownItems:secondResident?["morning","evening"]:[],personalisation:{consent:simulatedInterest!=="",leisureTopic:simulatedInterest}};
  const profile=residentProfile(cat,activeResident,state,ctx),nodes=availableDialogues(cat,state,ctx,activeResident),view=dialogueView(cat,selected,state,ctx,locale),name=profile?.name??"";
  const zoom=layout?cameraZoom(layout.size,viewport):1;
  const camera=layout?clampCamera(center,layout.size,viewport,zoom):center;
