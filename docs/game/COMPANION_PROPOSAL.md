@@ -95,19 +95,19 @@ Autoria delegada por Gui, sem tragédias. Não altera elenco, primeiro/último r
 | ID | Episódio anterior às expedições |
 |---|---|
 | rabbit | Encontrou Oliver/Saltín no cais; ambos desenharam dois mapas diferentes para a mesma rua. Descobriram que perguntar ao vizinho era mais útil. |
-| dog | Conheceu Charlie/Chispa num encontro de recém-chegados; Charlie apresentou Lexo a três vizinhos antes de lembrar de dizer o próprio nome. |
+| dog | Conheceu Charlie/Chispín num encontro de recém-chegados; Charlie apresentou Lexo a três vizinhos antes de lembrar de dizer o próprio nome. |
 | squirrel | Hazel/Avellana ajudou Lexo a encontrar uma folha do caderno que voou numa tarde de música; guardou-a entre partituras. |
-| cat | Milo/Miga organizou um almoço; Lexo confundiu o pedido e descobriu a pizza de cenoura que inspirou a rivalidade culinária com rabbit. |
+| cat | Milo/Milo organizou um almoço; Lexo confundiu o pedido e descobriu a pizza de cenoura que inspirou a rivalidade culinária com rabbit. |
 | camel | Sahara/Duna encontrou Lexo comparando duas direções num mapa virado ao contrário; decidiram aprender a confirmar instruções. |
-| goat | Alpine/Bruma contou uma história de trilha; Lexo tentou recontar os acontecimentos fora de ordem e ela o ajudou a organizá-los. |
+| goat | Alina/Bruma contou uma história de trilha; Lexo tentou recontar os acontecimentos fora de ordem e ela o ajudou a organizá-los. |
 | butterfly | Nova/Alba fez um convite para passeio com três datas diferentes; Lexo aprendeu a confirmar a agenda. |
-| otter | Finn/Rizo recomendou um livro, e Lexo resumiu o enredo sem contar o final; descobriram o gosto comum por boas histórias. |
-| beaver | Baxter/Astilla consertou a estante do café depois que Lexo montou uma prateleira invertida; escreveram instruções mais claras. |
-| wolf | Ash/Ceniza propôs duas rotas quando um caminho estava fechado; Lexo aprendeu a explicar motivos e escolher alternativas. |
-| elephant | Atlas/Trompi pediu ajuda para catalogar lembranças; Lexo mostrou seu caderno de palavras e ambos trocaram ideias sobre como registrar fatos. |
-| parrot | Piper/Palique entrevistou Lexo sobre suas viagens; ele respondeu tão depressa que ela pediu que repetisse. |
+| otter | Fiona/Fina recomendou um livro, e Lexo resumiu o enredo sem contar o final; descobriram o gosto comum por boas histórias. |
+| beaver | Baxter/Berto consertou a estante do café depois que Lexo montou uma prateleira invertida; escreveram instruções mais claras. |
+| wolf | Ash/Fresno propôs duas rotas quando um caminho estava fechado; Lexo aprendeu a explicar motivos e escolher alternativas. |
+| elephant | Atlas/Trompín pediu ajuda para catalogar lembranças; Lexo mostrou seu caderno de palavras e ambos trocaram ideias sobre como registrar fatos. |
+| parrot | Piper/Pía entrevistou Lexo sobre suas viagens; ele respondeu tão depressa que ela pediu que repetisse. |
 | octopus | Octavia mostrou um protótipo de porta-lápis; juntos aprenderam a explicar o processo em etapas, sem prometer invenção perfeita. |
-| raven | Raven/Cuervo discordou de Lexo sobre a melhor maneira de organizar mapas; terminaram a conversa com duas soluções possíveis. |
+| raven | Corbin/Cuervo discordou de Lexo sobre a melhor maneira de organizar mapas; terminaram a conversa com duas soluções possíveis. |
 | owl | Orion/Orión conheceu Lexo ainda jovem numa noite de estrelas; ambos inventaram nomes de constelações, trocaram cadernos e construíram amizade profunda. Fato e identidade protegidos até resgate final; antes disso apenas "um velho amigo". |
 
 ### Gostos adicionais e hábitos

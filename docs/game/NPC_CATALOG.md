@@ -29,19 +29,19 @@ Habitantes viviam juntos, partiram para explorar Lexoland e não retornaram, pre
 | Mundo/ID | Espécie/ID estável | EN / ES | Temas |
 |---|---|---|---|
 | island | rabbit | Oliver / Saltín | primeiras interações, ajuda, amizade |
-| village | dog | Charlie / Chispa | família, casa, identidade, profissões |
+| village | dog | Charlie / Chispín | família, casa, identidade, profissões |
 | forest | squirrel | Hazel / Avellana | rotina, horários, lazer, música |
-| city | cat | Milo / Miga | comida, compras, serviços |
+| city | cat | Milo / Milo | comida, compras, serviços |
 | desert | camel | Sahara / Duna | viagens, direções, transporte |
-| mountains | goat | Alpine / Bruma | passado, experiências, narrativas |
+| mountains | goat | Alina / Bruma | passado, experiências, narrativas |
 | future | butterfly | Nova / Alba | planos, convites, sonhos |
-| ocean | otter | Finn / Rizo | cultura, opiniões, recomendações |
-| kingdom | beaver | Baxter / Astilla | reparos, instruções, problemas |
-| crossroads | wolf | Ash / Ceniza | imprevistos, hipóteses, negociação |
-| ruins | elephant | Atlas / Trompi | memória, história, relatos |
-| harbour | parrot | Piper / Palique | trabalho, entrevistas, notícias |
+| ocean | otter | Fiona / Fina | cultura, opiniões, recomendações |
+| kingdom | beaver | Baxter / Berto | reparos, instruções, problemas |
+| crossroads | wolf | Ash / Fresno | imprevistos, hipóteses, negociação |
+| ruins | elephant | Atlas / Trompín | memória, história, relatos |
+| harbour | parrot | Piper / Pía | trabalho, entrevistas, notícias |
 | workshop | octopus | Octavia / Octavia | tecnologia, projetos, processos |
-| debate | raven | Raven / Cuervo | perspectivas, argumentação |
+| debate | raven | Corbin / Cuervo | perspectivas, argumentação |
 | observatory | owl | Orion / Orión | ciência, síntese, ideias |
 Lexo é o companheiro e morador inicial, não conta como resgate. Melhor amigo: owl, Orion/Orión, última libertação no observatory. Primeiro resgatado é rabbit, Oliver/Saltín (como na proposta anterior; a menção incerta de coruja na última conversa não é troca explícita de elenco). Esta escolha editorial mantém a progressão curricular e o mistério, pode ser revista antes de implementação por decisão do criador. IDs e ordem são informação de autoria, não mostrar ao aluno. Nomes iguais entre variantes quando naturais; adaptar vocabulário e voz, não impor diferenças artificiais. Interface de apoio permanece independente da língua-alvo. Lexo é invariável.
 
@@ -55,19 +55,19 @@ Todas as personagens são adultas antropomórficas fictícias; gêneros são esc
 | ID | Identidade, temperamento e passado | Cor / comida favorita | Hobby / lugar preferido | Relação inicial e gancho |
 |---|---|---|---|---|
 | rabbit | Oliver/Saltín, ele; gentil, tímido, oferece ajuda; saiu com um mapa e ficou preso tentando chegar ao porto | azul / cenoura | fazer amigos e desenhar mapas / banco perto do cais | amigo antigo de Lexo; aprende a conversar com dog |
-| dog | Charlie/Chispa, ele; expansivo e leal; organizava visitas entre vizinhos | INDEFINIDA (amarelo/azul/verde) / maçã | jogos de bola / praça | amigo de squirrel em ramo opcional; não é o cachorro adotado por Lexo |
+| dog | Charlie/Chispín, ele; expansivo e leal; organizava visitas entre vizinhos | INDEFINIDA (amarelo/azul/verde) / maçã | jogos de bola / praça | amigo de squirrel em ramo opcional; não é o cachorro adotado por Lexo |
 | squirrel | Hazel/Avellana, ela; acelerada, esquece horários, guarda pequenas coisas; saiu buscando músicas | verde / avelã | música / bosque | admira dog; melhor amigo INDEFINIDO, cena de amizade com dog ou rabbit |
-| cat | Milo/Miga, ele; cozinheiro vaidoso, meticuloso, adora opiniões; explorou mercados | vermelho / pizza | cozinhar / cozinha da casa | rivalidade culinária leve com rabbit; casal com otter (reencontro mundo 8) |
+| cat | Milo/Milo, ele; cozinheiro vaidoso, meticuloso, adora opiniões; explorou mercados | vermelho / pizza | cozinhar / cozinha da casa | rivalidade culinária leve com rabbit; casal com otter (reencontro mundo 8) |
 | camel | Sahara/Duna, ela; aventureira, mapas de cabeça para baixo; saiu para conhecer caminhos | INDEFINIDA (laranja/azul/roxo) / tâmaras | viagens / praia e caminho sul | antiga parceira de expedição de goat |
-| goat | Alpine/Bruma, ela; calma e nostálgica, conta histórias; fez trilhas com camel | lilás / pera | contar histórias / colina | amizade antiga com camel; encontros de viagem e passado |
+| goat | Alina/Bruma, ela; calma e nostálgica, conta histórias; fez trilhas com camel | lilás / pera | contar histórias / colina | amizade antiga com camel; encontros de viagem e passado |
 | butterfly | Nova/Alba, ela; otimista, agenda cheia de ideias; saiu em busca de novas paisagens | rosa / néctar de flores | planejar passeios / lugar INDEFINIDO (jardim/praia/praça) | colabora com beaver; convida moradores a eventos |
-| otter | Finn/Rizo, ela; brincalhona, cinéfila, leitora; atravessou o oceano procurando histórias | turquesa / mirtilos | filmes e livros / lagoa | companheira de cat; reencontro afetuoso sem exigir visita |
-| beaver | Baxter/Astilla, ele; prestativo, inventivo, conserta antes de ler instruções; saiu atrás de ferramentas | INDEFINIDA (castanho/azul/verde) / maçã | reparar objetos / oficina junto da água | colaboração com butterfly, possível amizade com octopus |
-| wolf | Ash/Ceniza, ele; ponderado, analisa opções, não gosta de decisões apressadas; guiava expedições | cinzento / comida INDEFINIDA (sopa/pão/maçã) | enigmas / encruzilhada | respeita goat; contraste leve com raven |
-| elephant | Atlas/Trompi, ele; historiador paciente, anota para não esquecer; saiu buscando vestígios do passado | índigo / melancia | história e escrita / árvore antiga | amigo de owl, conhece passado sem revelar a identidade antes do final |
-| parrot | Piper/Palique, ela; curiosa e sociável, faz perguntas, conta notícias; saiu entrevistando viajantes | coral / manga | jornalismo / mirante do porto | amiga de squirrel; melhor amigo INDEFINIDO (squirrel/raven), ramo opcional |
+| otter | Fiona/Fina, ela; brincalhona, cinéfila, leitora; atravessou o oceano procurando histórias | turquesa / mirtilos | filmes e livros / lagoa | companheira de cat; reencontro afetuoso sem exigir visita |
+| beaver | Baxter/Berto, ele; prestativo, inventivo, conserta antes de ler instruções; saiu atrás de ferramentas | INDEFINIDA (castanho/azul/verde) / maçã | reparar objetos / oficina junto da água | colaboração com butterfly, possível amizade com octopus |
+| wolf | Ash/Fresno, ele; ponderado, analisa opções, não gosta de decisões apressadas; guiava expedições | cinzento / comida INDEFINIDA (sopa/pão/maçã) | enigmas / encruzilhada | respeita goat; contraste leve com raven |
+| elephant | Atlas/Trompín, ele; historiador paciente, anota para não esquecer; saiu buscando vestígios do passado | índigo / melancia | história e escrita / árvore antiga | amigo de owl, conhece passado sem revelar a identidade antes do final |
+| parrot | Piper/Pía, ela; curiosa e sociável, faz perguntas, conta notícias; saiu entrevistando viajantes | coral / manga | jornalismo / mirante do porto | amiga de squirrel; melhor amigo INDEFINIDO (squirrel/raven), ramo opcional |
 | octopus | Octavia/Octavia, ela; cientista criativa, perfeccionista, muitos projetos simultâneos; saiu buscar invenções | roxo / algas | invenções / oficina e lagoa | colabora com beaver, possível amizade com butterfly |
-| raven | Raven/Cuervo, ele; questionador espirituoso, gosta de ouvir dois lados; saiu para comparar ideias | preto / uvas | debates / mirante | rivalidade intelectual gentil com wolf; ramo com parrot |
+| raven | Corbin/Cuervo, ele; questionador espirituoso, gosta de ouvir dois lados; saiu para comparar ideias | preto / uvas | debates / mirante | rivalidade intelectual gentil com wolf; ramo com parrot |
 | owl | Orion/Orión, ele; curioso, filósofo, escritor noturno, humor seco; saiu por último para ajudar amigos e ficou no observatório | azul-escuro / pêssego | leitura, astronomia, escrita / árvore do observatório | melhor amigo de Lexo desde antes das viagens; só revelar após resgate final |
 
 Relações fixas: Lexo↔owl (best_friend, segredo até final), cat↔otter (parceiros adultos, ambos felizes em reencontrar-se), camel↔goat (travel_partners), Lexo↔rabbit (old_friend). As relações influenciáveis abaixo são ramos ficcionais; nenhuma altera consentimento, progresso, estado real do aluno ou acessibilidade. Não confundir o cachorro de Lexo com dog. Não inventar parentesco/casal novo em IA de runtime; se uma cena futura quiser romance, escrever decisão consensual dos personagens adultos e ramo neutro.
@@ -114,7 +114,7 @@ Lugar: Lexovila/Lexoville/Lexovilla. Usar speaker_id e fact_id estáveis; nomes 
 Etapa 1 (fundação e identidade): concluída documentalmente nesta entrega 10/12/2026; elenco v1, cânone [Lexo](COMPANION_PROPOSAL.md), regras e decisões, sem código.
 Etapa 2 (aprendizagem e Guardiões): em execução, [entrega parcial e bloqueios](GUARDIAN_IMPLEMENTATION.md). Ler WORLD_CREATION_STANDARD, ASSESSMENT, ISLAND_CORE_AUDIT, REFERENCE_LESSON e gates G03-2/3; auditar evidências existentes, projetar e implementar contrato reutilizável de Guardião (can-do/entrada, mapa de competências/erros, feedback proporcional local, revisão e aula original, novas formas equivalentes, recibos/gates, resgate idempotente), testar sem liberar conteúdo não autorizado. Entregar ficha Island com mapeamento de fases, modalidades e lacunas, testes e handoff. Não inventar nota oral ou alterar aprovação legada; se currículo ainda incompleto, motor/fixture em Studio e registrar bloqueios.
 Etapa 3 (personalização e WhatsLexo): em implementação, [entrega e bloqueios](../technical/PERSONALISATION_STAGE_3.md); auditoria de preferências por aula/variante, catálogo e controle pessoal bilíngue/manual opcional, perguntas contextuais, orçamento protegido automático/explícito, slots/cache incremental e telemetria antes de geração, ajuste WhatsLexo textual/natural/ASR entrada, filtragem e cânone; não ampliar piloto nem definir valores comerciais.
-Etapa 4 (motor de personagens e diálogos): catálogo de dados e schema versionado, seleção local, variáveis por locale e evidence, estados narrativos, cenas, glossário, perfil de fatos recuperáveis, álbum e Studio com grafo/simulação/validação, testes de reachability e ausência de spoiler; nenhuma IA por interação.
+Etapa 4 (motor de personagens e diálogos): implementação inicial em [NPC_DIALOGUE_IMPLEMENTATION](NPC_DIALOGUE_IMPLEMENTATION.md); catálogo de dados e schema versionado, seleção local, variáveis por locale e evidence, estados narrativos, cenas, glossário, perfil de fatos recuperáveis, álbum e Studio com grafo/simulação/validação, testes de reachability e ausência de spoiler; nenhuma IA por interação.
 Etapa 5 (construção da Lexovila): contrato de arte modular pixel art (tiles, sprites, escala, âncoras, zonas), Work pode produzir em paralelo só depois do contrato; nav/entrada/saída, shell isolado, câmera e primeira visita, áudio em camadas, coelho e Lexo, integração resgate, sem manutenção.
 Etapa 6 (expansão da experiência): segundo habitante em preview, 2–3 cenas iniciais e consequências simples, dia/noite, integração slots e atualização de todas as árvores pertinentes por novo mundo, sem ativar Vila prematuramente.
 Etapa 7 (validação e expansão): E2E quatro variantes, mobile real, acessibilidade, privacidade, segurança/RLS, sync, desempenho, avaliação e piloto humano; cumprir gates 0.3 existentes, expansão conforme autorização. Não promover versão só por Lexovila.
@@ -122,3 +122,5 @@ Cada entrega: ler HEAD main e AGENTS; não repetir etapa concluída; respeitar d
 
 ### Guardiões das Runas — conceito visual e narrativo aprovado em 10/12/2026
 Decisão aprovada pelo criador: Guardiões das Runas, seres mágicos de pedra/madeira/luz, com olhos e símbolos expressivos, cada um com silhueta e material do bioma. Protegem passagens e mantêm os habitantes em recintos seguros por uma antiga regra de comunicação; não são vilões cruéis. Guardião do Porto: figura de farol/boia de pedra com luz quente, voz curta e amigável, testa comunicação em contexto de porto. Vila: guardião de placas/portas, testa conexões; Floresta: guardião de madeira/folhas, testa rotina; Observatório: guardião de constelações, testa síntese. Conceito aprovado, arte individual ainda não criada/validada; sem combate, barra de vida, armas, dano, violência ou narrativa obrigatória. Não mudar nomes/IDs ativos ou criar arte sem escopo. A Etapa 2 pode implementar motor padrão e validar prova independentemente de identidade visual final. A aparência e história nunca substituem avaliação por evidência.
+
+**Localização de nomes (10/12/2026):** gênero autoral fixo por ID e nome escolhido de forma natural no locale; não usar substantivo claramente de outro gênero como nome traduzido. Nomes unissex estabelecidos são permitidos se naturais ao personagem; não inferir gênero pela espécie gramatical. Flora é a mãe de Lexo em PT/ES (Clover EN). Revisados os 15 habitantes no [catálogo estruturado](../../src/lib/npc/catalogue.ts); os IDs permanecem idênticos. Corbin, Alina, Fiona e Fina substituem nomes de conotação ambígua, e Chispín, Milo, Berto, Fresno, Trompín e Pía substituem trocadilhos inadequados. Revisão humana de naturalidade regional antes de publicar permanece.

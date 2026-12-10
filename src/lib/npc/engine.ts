@@ -14,8 +14,8 @@ export function validateNpcCatalogue(cat:NpcCatalogue):string[]{
   const own=f.id.split(".")[1];
   const permanent=cat.nodes.filter(n=>n.fact===f.id&&n.permanent&&n.resident===own&&n.residents.length===1&&n.residents[0]===own);
   // A fixed fact always has an independent permanent solo path. A variable can be suggested again and then resolved.
-  const paths=f.kind==="variable"?["suggest","resolve"]:["reveal"];
-  if(paths.some(k=>!permanent.some(n=>n.kind===k&&n.requires.every(p=>f.requires.includes(p))&&f.requires.every(p=>n.requires.includes(p)))))errors.push("unrecoverable:"+f.id);
+  const paths=f.kind==="variable"?["suggest","resolve","recall"]:["reveal"];
+  if(paths.some(k=>!permanent.some(n=>n.kind===k&&n.requires.every(p=>f.requires.includes(p))&&f.requires.every(p=>n.requires.includes(p))&&((k==="reveal"||k==="suggest")?n.after.length===0:k==="resolve"?n.after.length===1&&n.after[0]===f.id+".suggest":n.after.length===1&&n.after[0]===f.id+".resolve"))))errors.push("unrecoverable:"+f.id);
  }
  for(const n of cat.nodes){
   if(!localized(n.text)||!exists(ids,n.resident)||!n.residents.includes(n.resident)||n.residents.some(id=>!exists(ids,id))||n.after.some(id=>!exists(nodeIds,id))||n.fact&&!exists(factIds,n.fact)||n.choices?.some(o=>!localized(o.label))||n.glossary?.some(g=>!localized(g)))errors.push("node:"+n.id);
@@ -26,17 +26,17 @@ export function validateNpcCatalogue(cat:NpcCatalogue):string[]{
 }
 function allowedChoice(n:DialogueNode,c:NpcContext){return (n.choices??[]).filter(o=>!o.requiresResidents||o.requiresResidents.every(id=>c.residents.includes(id)));}
 function eligible(n:DialogueNode,s:NpcState,c:NpcContext){
- return scoped(s,c)&&n.residents.every(id=>c.residents.includes(id))&&n.requires.every(id=>c.evidence.includes(id))&&n.after.every(id=>s.seen.includes(id))&&(n.permanent||!s.seen.includes(n.id))&&(n.kind!=="suggest"||!!n.fact&&!s.pending[n.fact]&&!s.decided[n.fact]&&allowedChoice(n,c).length>0)&&(n.kind!=="resolve"||!!n.fact&&!!s.pending[n.fact]&&!s.decided[n.fact]);
+ return scoped(s,c)&&n.residents.every(id=>c.residents.includes(id))&&n.requires.every(id=>c.evidence.includes(id))&&n.after.every(id=>s.seen.includes(id))&&(n.permanent||!s.seen.includes(n.id))&&(n.kind!=="suggest"||!!n.fact&&!s.pending[n.fact]&&!s.decided[n.fact]&&allowedChoice(n,c).length>0)&&(n.kind!=="resolve"||!!n.fact&&!!s.pending[n.fact]&&!s.decided[n.fact])&&(n.kind!=="recall"||!!n.fact&&!!s.decided[n.fact]);
 }
 export function availableDialogues(cat:NpcCatalogue,s:NpcState,c:NpcContext,resident?:ResidentId){
- return cat.nodes.filter(n=>(!resident||n.resident===resident)&&eligible(n,s,c)).sort((a,b)=>Number(s.seen.includes(a.id))-Number(s.seen.includes(b.id))||Number(a.kind==="greeting")-Number(b.kind==="greeting"));
+ return cat.nodes.filter(n=>(!resident||n.resident===resident)&&eligible(n,s,c)).sort((a,b)=>Number(s.seen.includes(a.id))-Number(s.seen.includes(b.id))||Number(b.kind==="greeting")-Number(a.kind==="greeting"));
 }
 export function dialogueView(cat:NpcCatalogue,id:string,s:NpcState,c:NpcContext,ui:"pt-BR"|"en-GB"="pt-BR"){
  const n=cat.nodes.find(x=>x.id===id);if(!n||!eligible(n,s,c))return null;
  let phrase=local(n.text,c.locale),support=local(n.text,ui);
  if(n.kind==="greeting"&&c.time==="morning"&&c.knownItems?.includes("morning")){phrase=phrase.replace(/^Hello!|^¡Hola!/ ,c.locale.startsWith("es")?"¡Buenos días!":"Good morning!");support=support.replace(/^Olá!|^Hello!/ ,ui==="pt-BR"?"Bom dia!":"Good morning!");}
- if(n.kind==="resolve"&&n.fact){
-  const f=factOf(cat,n.fact),o=f?.options?.find(o=>o.id===s.pending[n.fact!]);
+ if((n.kind==="resolve"||n.kind==="recall")&&n.fact){
+  const f=factOf(cat,n.fact),o=f?.options?.find(o=>o.id===(n.kind==="recall"?s.decided[n.fact!]:s.pending[n.fact!]));
   if(!o||o.requiresResidents?.some(id=>!c.residents.includes(id)))return null;
   const val=local(o.label,c.locale),valSupport=local(o.label,ui);
   if(f?.field==="closest_friend"){phrase=c.locale.startsWith("es")?"Hablé con "+val+". ¡Me cayó muy bien!":"I talked to "+val+". We got on really well!";support=ui==="pt-BR"?"Conversei com "+valSupport+". Gostei muito!":"I talked to "+valSupport+". We got on really well!";}
@@ -52,12 +52,13 @@ export function commitDialogue(cat:NpcCatalogue,id:string,s:NpcState,c:NpcContex
  if(n.kind==="suggest"&&(action.kind!=="choose"||!allowedChoice(n,c).some(o=>o.id===action.choiceId)))return s;
  if(n.kind==="scene"&&n.choices?.length&&(action.kind!=="choose"||!allowedChoice(n,c).some(o=>o.id===action.choiceId)))return s;
  if(n.kind!=="suggest"&&!(n.kind==="scene"&&n.choices?.length)&&action.kind!=="confirm")return s;
- const seen=[...new Set([...s.seen,id])],discovered=[...s.discovered],pending={...s.pending},decided={...s.decided};
+ const seen=[...new Set([...s.seen,id])],discovered=[...s.discovered],pending={...s.pending},decided={...s.decided},sceneChoices={...s.sceneChoices};
+ if(n.kind==="scene"&&action.kind==="choose"&&action.choiceId)sceneChoices[n.id]=action.choiceId;
  if(n.fact&&n.kind==="suggest"){pending[n.fact]=action.choiceId!;}
  if(n.fact&&n.kind==="resolve"){decided[n.fact]=pending[n.fact];delete pending[n.fact];if(!discovered.includes(n.fact))discovered.push(n.fact);}
  if(n.fact&&n.kind==="reveal"&&!discovered.includes(n.fact))discovered.push(n.fact);
  if(seen.length===s.seen.length&&discovered.length===s.discovered.length&&n.kind!=="resolve"&&n.kind!=="suggest")return s;
- return {...s,revision:s.revision+1,seen,discovered,pending,decided};
+ return {...s,revision:s.revision+1,seen,discovered,pending,decided,sceneChoices};
 }
 export function residentProfile(cat:NpcCatalogue,id:ResidentId,s:NpcState,c:NpcContext){
  if(!scoped(s,c)||!c.residents.includes(id))return null;const r=cat.residents.find(r=>r.id===id);if(!r)return null;

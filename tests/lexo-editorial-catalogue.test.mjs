@@ -16,6 +16,6 @@ test("catalogue derives all recurring authored pairs and unique editorial IDs",(
 });
 test("Studio catalogue is behind existing authenticated snapshot and has no learner writes",()=>{
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8"),studio=read("src/Studio.tsx"),catalogue=read("src/StudioLexoCatalogue.tsx");
- assert.ok(studio.indexOf("!snapshot?")<studio.indexOf('section==="lexo"&&<StudioLexoCatalogue/>'));
+ assert.ok(studio.indexOf("!snapshot?")<studio.indexOf('section==="lexo"&&<><StudioLexoCatalogue/><StudioNpcLab/></>'));
  assert.match(catalogue,/lexoEditorialCatalogue/);assert.doesNotMatch(catalogue,/supabase|localStorage|fetch\(/);
 });
