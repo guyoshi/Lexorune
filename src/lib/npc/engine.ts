@@ -1,0 +1,72 @@
+import {local,npcSchemaVersion,newNpcState,fields} from "./model.ts";
+import type {NpcCatalogue,NpcContext,NpcState,DialogueNode,Fact,FactId,ResidentId,NpcLocale,Text} from "./model.ts";
+const locales=["en-GB","en-US","es-ES","es-MX","pt-BR"] as const;
+const exists=(xs:readonly string[],x:string)=>xs.includes(x);
+function scoped(s:NpcState,c:NpcContext){return s.schemaVersion===npcSchemaVersion&&s.adventureId===c.adventureId&&s.locale===c.locale;}
+const factOf=(cat:NpcCatalogue,id?:FactId)=>cat.residents.flatMap(r=>r.facts).find(f=>f.id===id);
+export function validateNpcCatalogue(cat:NpcCatalogue):string[]{
+ const errors:string[]=[],unique=(a:readonly string[])=>new Set(a).size===a.length,localized=(t?:Text)=>!!t&&locales.every(l=>typeof local(t,l)==="string"&&!!local(t,l).trim());
+ const ids=cat.residents.map(r=>r.id),nodeIds=cat.nodes.map(n=>n.id),facts=cat.residents.flatMap(r=>r.facts),factIds=facts.map(f=>f.id);
+ if(cat.schemaVersion!==npcSchemaVersion||cat.revision<1||ids.length!==15||!unique(ids)||!unique(nodeIds)||!unique(factIds)||!unique(cat.albumOrder)||cat.albumOrder.length!==15||cat.albumOrder.some(id=>!exists(ids,id)))errors.push("identity");
+ for(const r of cat.residents){if(!localized(r.name)||!localized(r.species)||r.facts.length!==fields.length||!unique(r.facts.map(f=>f.field))||r.facts.some(f=>!exists(fields,f.field)||f.id!==`npc.${r.id}.${f.field}`))errors.push("resident:"+r.id);}
+ for(const f of facts){
+  if(!localized(f.label)||f.kind!=="variable"&&!localized(f.value)||f.kind==="variable"&&(!f.options?.length||!unique(f.options.map(o=>o.id))||f.options.some(o=>!localized(o.label)||o.requiresResidents?.some(id=>!exists(ids,id)))))errors.push("fact:"+f.id);
+  const own=f.id.split(".")[1];
+  const permanent=cat.nodes.filter(n=>n.fact===f.id&&n.permanent&&n.resident===own&&n.residents.length===1&&n.residents[0]===own);
+  // A fixed fact always has an independent permanent solo path. A variable can be suggested again and then resolved.
+  const paths=f.kind==="variable"?["suggest","resolve"]:["reveal"];
+  if(paths.some(k=>!permanent.some(n=>n.kind===k&&n.requires.every(p=>f.requires.includes(p))&&f.requires.every(p=>n.requires.includes(p)))))errors.push("unrecoverable:"+f.id);
+ }
+ for(const n of cat.nodes){
+  if(!localized(n.text)||!exists(ids,n.resident)||!n.residents.includes(n.resident)||n.residents.some(id=>!exists(ids,id))||n.after.some(id=>!exists(nodeIds,id))||n.fact&&!exists(factIds,n.fact)||n.choices?.some(o=>!localized(o.label))||n.glossary?.some(g=>!localized(g)))errors.push("node:"+n.id);
+  if(n.kind==="resolve"&&(!n.fact||!n.after.some(id=>cat.nodes.some(x=>x.id===id&&x.kind==="suggest"&&x.fact===n.fact))))errors.push("resolve:"+n.id);
+ }
+ const done=new Set<string>(),visiting=new Set<string>();function visit(id:string){if(done.has(id))return;if(visiting.has(id)){errors.push("cycle:"+id);return;}visiting.add(id);for(const d of cat.nodes.find(n=>n.id===id)?.after??[])visit(d);visiting.delete(id);done.add(id);}for(const id of nodeIds)visit(id);
+ return [...new Set(errors)];
+}
+function allowedChoice(n:DialogueNode,c:NpcContext){return (n.choices??[]).filter(o=>!o.requiresResidents||o.requiresResidents.every(id=>c.residents.includes(id)));}
+function eligible(n:DialogueNode,s:NpcState,c:NpcContext){
+ return scoped(s,c)&&n.residents.every(id=>c.residents.includes(id))&&n.requires.every(id=>c.evidence.includes(id))&&n.after.every(id=>s.seen.includes(id))&&(n.permanent||!s.seen.includes(n.id))&&(n.kind!=="suggest"||!!n.fact&&!s.pending[n.fact]&&!s.decided[n.fact]&&allowedChoice(n,c).length>0)&&(n.kind!=="resolve"||!!n.fact&&!!s.pending[n.fact]&&!s.decided[n.fact]);
+}
+export function availableDialogues(cat:NpcCatalogue,s:NpcState,c:NpcContext,resident?:ResidentId){
+ return cat.nodes.filter(n=>(!resident||n.resident===resident)&&eligible(n,s,c)).sort((a,b)=>Number(s.seen.includes(a.id))-Number(s.seen.includes(b.id))||Number(a.kind==="greeting")-Number(b.kind==="greeting"));
+}
+export function dialogueView(cat:NpcCatalogue,id:string,s:NpcState,c:NpcContext,ui:"pt-BR"|"en-GB"="pt-BR"){
+ const n=cat.nodes.find(x=>x.id===id);if(!n||!eligible(n,s,c))return null;
+ let phrase=local(n.text,c.locale),support=local(n.text,ui);
+ if(n.kind==="greeting"&&c.time==="morning"&&c.knownItems?.includes("morning")){phrase=phrase.replace(/^Hello!|^¡Hola!/ ,c.locale.startsWith("es")?"¡Buenos días!":"Good morning!");support=support.replace(/^Olá!|^Hello!/ ,ui==="pt-BR"?"Bom dia!":"Good morning!");}
+ if(n.kind==="resolve"&&n.fact){
+  const f=factOf(cat,n.fact),o=f?.options?.find(o=>o.id===s.pending[n.fact!]);
+  if(!o||o.requiresResidents?.some(id=>!c.residents.includes(id)))return null;
+  const val=local(o.label,c.locale),valSupport=local(o.label,ui);
+  if(f?.field==="closest_friend"){phrase=c.locale.startsWith("es")?"Hablé con "+val+". ¡Me cayó muy bien!":"I talked to "+val+". We got on really well!";support=ui==="pt-BR"?"Conversei com "+valSupport+". Gostei muito!":"I talked to "+valSupport+". We got on really well!";}
+  else{phrase=local(n.text,c.locale)+" "+local(f!.label,c.locale)+": "+val+".";support=local(n.text,ui)+" "+local(f!.label,ui)+": "+valSupport+".";}
+ }
+ return {id:n.id,resident:n.resident,phrase,support,choices:allowedChoice(n,c).map(o=>({id:o.id,label:local(o.label,c.locale),support:local(o.label,ui)})),glossary:(n.glossary??[]).map(g=>({target:local(g,c.locale),support:local(g,ui)})),mood:n.mood,voice:n.voice};
+}
+// No change on opening, closing, skipping or invalid/stale action. Caller commits only after displaying the reveal.
+// No real persistence in this stage. Future server must derive context from verified evidence and CAS revision.
+export function commitDialogue(cat:NpcCatalogue,id:string,s:NpcState,c:NpcContext,action:{kind:"confirm"|"choose"|"skip";choiceId?:string;expectedRevision:number}):NpcState{
+ if(action.kind==="skip"||action.expectedRevision!==s.revision||!scoped(s,c))return s;
+ const n=cat.nodes.find(x=>x.id===id);if(!n||!eligible(n,s,c)||!dialogueView(cat,id,s,c))return s;
+ if(n.kind==="suggest"&&(action.kind!=="choose"||!allowedChoice(n,c).some(o=>o.id===action.choiceId)))return s;
+ if(n.kind==="scene"&&n.choices?.length&&(action.kind!=="choose"||!allowedChoice(n,c).some(o=>o.id===action.choiceId)))return s;
+ if(n.kind!=="suggest"&&!(n.kind==="scene"&&n.choices?.length)&&action.kind!=="confirm")return s;
+ const seen=[...new Set([...s.seen,id])],discovered=[...s.discovered],pending={...s.pending},decided={...s.decided};
+ if(n.fact&&n.kind==="suggest"){pending[n.fact]=action.choiceId!;}
+ if(n.fact&&n.kind==="resolve"){decided[n.fact]=pending[n.fact];delete pending[n.fact];if(!discovered.includes(n.fact))discovered.push(n.fact);}
+ if(n.fact&&n.kind==="reveal"&&!discovered.includes(n.fact))discovered.push(n.fact);
+ if(seen.length===s.seen.length&&discovered.length===s.discovered.length&&n.kind!=="resolve"&&n.kind!=="suggest")return s;
+ return {...s,revision:s.revision+1,seen,discovered,pending,decided};
+}
+export function residentProfile(cat:NpcCatalogue,id:ResidentId,s:NpcState,c:NpcContext){
+ if(!scoped(s,c)||!c.residents.includes(id))return null;const r=cat.residents.find(r=>r.id===id);if(!r)return null;
+ return {name:local(r.name,c.locale),species:local(r.species,c.locale),fields:r.facts.map(f=>{
+  const option=f.options?.find(o=>o.id===s.decided[f.id]);
+  const v=s.discovered.includes(f.id)?f.kind==="variable"?option?.label:f.value:undefined;
+  return {id:f.id,label:local(f.label,c.locale),value:v?local(v,c.locale):"???",support:v?local(v,"pt-BR"):null};
+ })};
+}
+// Locked album cards contain no ID/name/species/world, not even in accessibility labels.
+export function albumView(cat:NpcCatalogue,s:NpcState,c:NpcContext){return cat.albumOrder.map((id,i)=>{const p=residentProfile(cat,id,s,c);return p?{slot:i+1,unlocked:true as const,name:p.name,species:p.species,resident:id}:{slot:i+1,unlocked:false as const,label:"Habitante desconhecido"};});}
+export function resetPreview(locale:NpcLocale){return newNpcState("studio-synthetic",locale);}

@@ -1,3 +1,4 @@
+import {StudioNpcLab} from "./StudioNpcLab";
 import {StudioPersonalisationCatalogue} from "./StudioPersonalisationCatalogue";
 import {StudioGuardian} from "./StudioGuardian";
 import {NativeExamplesAdmin} from "./NativeExamplesAdmin";
@@ -68,7 +69,7 @@ export function Studio({onExit,onLogout}:{onExit:()=>void;onLogout?:()=>Promise<
  {section==="quality"&&<><StudioLessonQuality/><StudioProductFeedback/></>}
  {section==="lessons"&&<><StudioGreetingRevision/><EarlyIslandLab embedded/><VillagePreview/><UpcomingWorldPreview/><StudioGuardian/></>}
  {section==="spaces"&&<StudioSpaces onAudio={()=>setSection("media")}/>}
- {section==="lexo"&&<StudioLexoCatalogue/>}
+ {section==="lexo"&&<><StudioLexoCatalogue/><StudioNpcLab/></>}
  {section==="ai"&&<><StudioNativeAi/><StudioAiLab/><StudioPersonalisationCatalogue/></>}
  {section==="review"&&<ReviewLab/>}
  {section==="curriculum"&&<Curriculum/>}
