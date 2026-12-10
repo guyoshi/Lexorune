@@ -12,7 +12,11 @@ test("review clips are separate from approved course media, only at the introduc
  assert.equal(nativeClipFor(key),undefined);
  assert.equal(referenceReviewClip({...key,chunk:"bye"}),undefined);
  }
- for(const variant of ["en-US","en-GB"])assert.equal(referenceReviewClip({phase:"island.greet",chunk:"hello",variant,phrase:"Hello!"}),undefined);
+ for(const variant of ["en-US","en-GB"]){
+ const key={phase:"island.greet",chunk:"hello",variant,phrase:"Hello!"};const c=referenceReviewClip(key);
+ assert.equal(c.id,"review-blender-sprite-fright-hello");assert.equal(c.transcript,"Hello, Mr. Snail!");assert.equal(c.licence,"CC BY 4.0");assert.equal(c.start,17.375);assert.equal(c.end,19.458);assert.match(c.region,/accent unverified/);
+ assert.equal(nativeClipFor(key),undefined);
+ }
  assert.equal(approvedNativeClips.length,0);
 });
 test("video review is limited to preview, user-initiated and dismissible",()=>{
