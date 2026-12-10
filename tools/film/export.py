@@ -1,8 +1,14 @@
 """Exporta um curta de Lexoland em MP4 comprimido, pronto para public/.
 
-Uso (na raiz do repo):
-  python3 tools/film/export.py assets/films/<slug> --lang en --voices en-US
-  python3 tools/film/export.py assets/films/<slug> --lang es --voices es-MX
+Uso (na raiz do repo) — filmes do Claude usam --live (padrão desde 10/12/2026):
+  python3 tools/film/export.py assets/films/<slug> --lang en --voices en-US --live
+  python3 tools/film/export.py assets/films/<slug> --lang es --voices es-MX --live
+
+--live: não filma nada. Grava só o mix de áudio do idioma em Opus/WebM
+(<slug>.<lang>.webm, 40 kb/s mono) e publica o renderizador (film.js, film-data.js,
+timing/<lang>.json) em public/. O app desenha o SVG ao vivo e as bocas seguem o
+timing do idioma, então há um visual único e um áudio por idioma.
+Sem --live: modo antigo, MP4 por idioma (só para casos em que o SVG não serve).
 
 Passos: aplica timing/<lang>.json (fim de cada fala = duração real da voz), filma
 frame.html cena a cena, mixa vozes + ambiência (com ducking) + efeitos e grava
@@ -15,11 +21,12 @@ import numpy as np
 
 ap = argparse.ArgumentParser()
 ap.add_argument("film"); ap.add_argument("--lang", required=True); ap.add_argument("--voices", required=True)
-ap.add_argument("--out"); ap.add_argument("--crf", default="28"); ap.add_argument("--audio-only", action="store_true")
+ap.add_argument("--out"); ap.add_argument("--crf", default="28"); ap.add_argument("--audio-only", action="store_true"); ap.add_argument("--live", action="store_true")
 a = ap.parse_args()
 FILM = os.path.abspath(a.film); slug = os.path.basename(FILM.rstrip("/"))
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = a.out or os.path.join(ROOT, "public/collections/films", slug, f"{slug}.{a.lang}.mp4")
+PUB = os.path.join(ROOT, "public/collections/films", slug)
+OUT = a.out or os.path.join(PUB, f"{slug}.{a.lang}." + ("webm" if a.live else "mp4"))
 WORK = os.path.join(tempfile.gettempdir(), f"lexo-film-{slug}-{a.lang}"); os.makedirs(WORK, exist_ok=True)
 
 # 1. Cópia de trabalho com os tempos do idioma (a boca segue o fim real de cada fala)
@@ -59,7 +66,7 @@ async def shoot():
             if ff.wait() != 0: sys.exit("ffmpeg falhou na cena %d" % (i + 1))
             os.replace(tmp, dst); print(f"cena {i+1}/{len(SCENES)} ok", flush=True)
         await b.close()
-if not a.audio_only: asyncio.run(shoot())
+if not (a.audio_only or a.live): asyncio.run(shoot())
 
 # 3. Mixagem: vozes + ambiência com ducking + efeitos
 SR = 44100; N = int(SR * D)
@@ -82,6 +89,15 @@ fo = int(.6 * SR); mix[-fo:] *= np.linspace(1, 0, fo); fi = int(.3 * SR); mix[:f
 mix = np.clip(mix, -1, 1); print("pico do mix", round(float(np.abs(mix).max()), 2), "(ideal 0,7–0,9)")
 with wave.open(f"{WORK}/mix.wav", "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
+
+# 4a. Modo ao vivo: áudio Opus + renderizador, sem vídeo
+if a.live:
+    os.makedirs(os.path.join(PUB, "timing"), exist_ok=True); tmp = OUT[:-5] + ".tmp.webm"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"{WORK}/mix.wav", "-c:a", "libopus", "-b:a", "40k", "-ac", "1", "-application", "audio", tmp], check=True)
+    os.replace(tmp, OUT)
+    for f in ["film.js", "film-data.js"]: shutil.copyfile(os.path.join(FILM, f), os.path.join(PUB, f))
+    if os.path.exists(tf): shutil.copyfile(tf, os.path.join(PUB, "timing", f"{a.lang}.json"))
+    print(f"{OUT}  {os.path.getsize(OUT) / 1e3:.0f} KB  + film.js/film-data.js/timing"); sys.exit(0)
 
 # 4. Junta as cenas e coloca o som (AAC 64 kbps mono, faststart)
 open(f"{WORK}/list.txt", "w").write("".join(f"file 's{i+1:02d}.mp4'\n" for i in range(len(SCENES))))

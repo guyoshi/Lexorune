@@ -2,7 +2,7 @@ import type {Book} from "./model.ts";
 import type {AudioState} from "../speech.ts";
 export function bookAudioCue(book:Book,page:number,segment:number){
  if(book.narration!=="recorded-book"||!book.recordedAudioRoot||!Number.isInteger(page)||!Number.isInteger(segment)||!book.pages[page]?.[segment]||segment>=26)return undefined;
- return book.recordedAudioRoot+"/"+book.locale+"/p"+String(page+1).padStart(2,"0")+"-"+String.fromCharCode(97+segment)+".mp3";
+ return book.recordedAudioRoot+"/"+book.locale+"/p"+String(page+1).padStart(2,"0")+"-"+String.fromCharCode(97+segment)+".webm"; // Opus em WebM (Safari 17.4+, Chrome, Firefox)
 }
 export function bookAudioManifest(book:Book){return book.pages.flatMap((page,p)=>page.map((segment,i)=>({path:bookAudioCue(book,p,i),locale:book.locale,page:p+1,speaker:segment.speaker??"narrator",text:segment.text}))).filter(x=>!!x.path);}
 export function createRecordedBookPlayer(makeAudio:(path:string)=>HTMLAudioElement=path=>new Audio(path),timeoutMs=90000){

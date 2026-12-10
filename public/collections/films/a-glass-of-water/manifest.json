@@ -12,9 +12,17 @@
   "height": 720,
   "audience": "Pre-A1, após Mundo 1 (Ilha)",
   "media": {
-    "videos": {
-      "en": "a-glass-of-water.en.mp4",
-      "es": "a-glass-of-water.es.mp4"
+    "live": {
+      "script": "film.js",
+      "data": "film-data.js",
+      "timing": {
+        "en": "timing/en.json",
+        "es": "timing/es.json"
+      }
+    },
+    "audio": {
+      "en": "a-glass-of-water.en.webm",
+      "es": "a-glass-of-water.es.webm"
     },
     "poster": "poster.webp",
     "subtitles": [
