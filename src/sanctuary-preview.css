@@ -6,7 +6,7 @@
 .sanctuary-travel{transition:transform 1.8s ease-in-out}
 .sanctuary-object,.sanctuary-resident{position:absolute;background-repeat:no-repeat;image-rendering:pixelated}
 .sanctuary-object{pointer-events:none}
-.sanctuary-house-accent{position:absolute;left:45%;bottom:8%;width:11%;height:7%;border:2px solid #412b42;border-radius:3px;box-shadow:0 2px 0 #f6e5bb;opacity:.95}
+.sanctuary-house-accent{position:absolute;left:43%;top:52%;width:20px;height:20px;border:2px solid #412b42;border-radius:3px;background-size:60px 80px;background-position:0 0;background-repeat:no-repeat;image-rendering:pixelated;box-shadow:0 2px 0 #f6e5bb;opacity:.98}
 .sanctuary-shell::backdrop{background:#197f97}
 .sanctuary-shell button.sanctuary-resident{min-height:0;min-width:0;padding:0;border:0;border-radius:0;background-color:transparent;box-shadow:none}
 .sanctuary-bang{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font:bold 23px system-ui;color:#fff4af;text-shadow:1px 2px 2px #402813}
