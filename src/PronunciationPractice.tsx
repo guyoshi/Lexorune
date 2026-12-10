@@ -10,13 +10,13 @@ import type {TargetLocale} from "./lib/early-island";
 import {createCourseAudioPlayer} from "./lib/course-audio";
 import {useAutoPlayback} from "./lib/use-auto-playback";
 import {beginSpeechDucking,playSfx} from "./lib/sfx";
-import {recordingQuality,acousticFrame,pronunciationTip} from "./lib/pronunciation-practice";
+import {recordingQuality,acousticFrame,pronunciationTip,recordingAttemptReady} from "./lib/pronunciation-practice";
 export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=false,independent=false,lab,onRecordingReady}:{phrase:string;variant:TargetLocale;itemId:string;onBefore?:()=>void;disabled?:boolean;independent?:boolean;onRecordingReady?:(ready:boolean)=>void;lab?:{strictness:number;threshold:number;references?:readonly string[];onTest?:VoiceHistorySink}}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [state,setState]=useState<"idle"|"permission"|"recording"|"ready"|"unavailable">("idle"),[url,setUrl]=useState(""),[quality,setQuality]=useState<ReturnType<typeof recordingQuality>>("unknown"),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
  const [recordedMs,setRecordedMs]=useState(0);
  const recordingReadyCallback=useRef(onRecordingReady);recordingReadyCallback.current=onRecordingReady;
- useEffect(()=>{recordingReadyCallback.current?.(state==="ready"&&!!url&&recordedMs>=300&&quality!=="quiet");},[state,url,recordedMs,quality]);
+ useEffect(()=>{recordingReadyCallback.current?.(recordingAttemptReady(state,!!url,recordedMs,quality));},[state,url,recordedMs,quality]);
  const [ownPlaying,setOwnPlaying]=useState(false),[playError,setPlayError]=useState(false),[revealed,setRevealed]=useState(false);
  const [modelPractice,setModelPractice]=useState(false),[assessment,setAssessment]=useState<"idle"|"loading"|"scoring"|"ready"|"unavailable"|"reference"|"quiet">("idle"),[assessmentProgress,setAssessmentProgress]=useState<number|undefined>(),[report,setReport]=useState<LocalPronunciationResult|null>(null);
  
@@ -81,7 +81,7 @@ export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=f
  function listenOwn(){cancelAuto();const el=element.current;if(!el)return;if(!el.paused){el.pause();return;}onBefore?.();player.current.stop();setAudio("idle");setPlayError(false);void el.play().catch(()=>{setOwnPlaying(false);setPlayError(true);});}
  useEffect(()=>{if(disabled){discard();engine.current?.dispose();setUrl("");setState("idle");setAudio("idle");}},[disabled]);
  const locked=state==="permission"||state==="recording";
- const hold=useHoldRecording(()=>void record(),()=>{if(rec.current?.state==="recording")stop();else if(permissionPending.current){discard();setState("idle");}},locked,disabled);
+ const hold=useHoldRecording(()=>void record(),()=>{if(rec.current?.state==="recording")stop();else if(permissionPending.current){discard();setState("idle");}},locked,disabled,()=>{discard();setUrl("");setState("idle");setAudio("idle");});
  const cancelAuto=useAutoPlayback(independent?null:variant+":"+itemId+":"+phrase,!disabled&&!locked&&!independent,()=>{onBefore?.();stopPlayback();player.current.play(phrase,variant,state=>setAudio(state==="fallback"?"idle":state));},()=>{player.current.stop();setAudio(state=>state==="playing"?"idle":state);});
  const modelLabel=audio==="playing"?l("Pausar modelo","Pause model"):l("Ouvir modelo","Listen to model"),recordLabel=state==="recording"?l("Solte para parar","Release to stop"):state==="permission"?l("Solte para cancelar","Release to cancel"):url?l("Segure para gravar novamente","Hold to record again"):l("Segure para gravar minha voz","Hold to record my voice"),ownLabel=ownPlaying?l("Pausar gravação","Pause recording"):l("Ouvir minha gravação","Listen to my recording"),deleteLabel=l("Apagar gravação","Delete recording");
  return <section className="notice pronunciation-practice" aria-label={l("Praticar pronúncia","Practise pronunciation")}>
@@ -123,6 +123,7 @@ export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=f
  {url&&(quality==="quiet"||quality==="clipped")&&<p className="hint" role="status"><RuneIcon name="alert"/> {quality==="quiet"?l("Áudio baixo. Aproxime o microfone.","Quiet recording. Move closer to the microphone."):l("Áudio distorcido. Afaste o microfone.","Distorted recording. Move away from the microphone.")}</p>}
  {audio==="fallback"&&<p role="status" className="hint">{l("Modelo indisponível. Tente novamente.","Model unavailable. Try again.")}</p>}
  {playError&&<p role="status" className="hint">{l("Não foi possível reproduzir a gravação.","Could not play the recording.")}</p>}
- {state==="unavailable"&&<p role="status" className="hint">{l("Microfone indisponível. Use a opção de continuar sem gravar.","Microphone unavailable. Use the option to continue without recording.")}</p>}
+ {onRecordingReady&&state==="ready"&&url&&recordedMs<300&&<p role="status" className="hint">{l("Grave um pouco mais.","Record a little longer.")}</p>}
+ {state==="unavailable"&&<p role="status" className="hint">{onRecordingReady?l("Microfone indisponível. Use a opção de continuar sem gravar.","Microphone unavailable. Use the option to continue without recording."):l("Microfone indisponível.","Microphone unavailable.")}</p>}
  </section>;
 }
