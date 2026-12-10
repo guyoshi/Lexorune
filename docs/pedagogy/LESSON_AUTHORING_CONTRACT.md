@@ -18,3 +18,6 @@ Lacuna concreta: 39 chunks centrais + 64 unidades suplementares + 100 formas fre
 - Transferência inédita, oral/escrita/receptiva conforme competência e revisão; sem inferir domínio.
 - Coleção revela somente evidência existente; não vaza resposta por busca, áudio ou alternativas; novidade acessível, independente de nota.
 - Variante, áudio, interface PT/EN, mobile/desktop, reduced motion e CI, RLS/gates e teste autenticado antes de liberar.
+
+## Aula-modelo obrigatória para revisão
+10/12/2026 — Gui escolheu Cumprimentos como referência de experiência para todas as aulas e mundos. Consultar [Aula-modelo](REFERENCE_LESSON.md) antes de autorar/revisar uma fase; validar experiência com o criador e evidência humana, sem confundir candidato com referência final. Reutilizar padrão de qualidade, não contagem rígida de exercícios. Vídeos opcionais com direitos verificados e fallback local; não criar dependência nem novas etapas obrigatórias.
