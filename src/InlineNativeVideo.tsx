@@ -2,15 +2,15 @@ import {useEffect,useRef,useState} from "react";
 import type {ReactNode} from "react";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
-type Props={src:string;phrase:string;variant:string;start?:number;end?:number;captions?:string;transcript:string;credit:ReactNode;onPlay?:()=>void};
+type Props={src:string;phrase:string;variant:string;start?:number;end?:number;captions?:string;transcript:string;credit:ReactNode;onPlay?:()=>void;onUnavailable?:()=>void};
 // Visible in the discovery screen immediately. One play/pause control, no autoplay.
 // A video error or stalled download removes only the optional media, never the expression.
-export function InlineNativeVideo({src,phrase,variant,start=0,end,captions,transcript,credit,onPlay}:Props){
+export function InlineNativeVideo({src,phrase,variant,start=0,end,captions,transcript,credit,onPlay,onUnavailable}:Props){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [failed,setFailed]=useState(false),[playing,setPlaying]=useState(false);
  const video=useRef<HTMLVideoElement>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),requested=useRef(false);
  function clear(){if(timer.current!==null){clearTimeout(timer.current);timer.current=null;}}
- function fail(){clear();requested.current=false;video.current?.pause();setFailed(true);}
+ function fail(){clear();requested.current=false;video.current?.pause();setFailed(true);onUnavailable?.();}
  function arm(){if(timer.current===null)timer.current=setTimeout(fail,10000);}
  useEffect(()=>{arm();return()=>{clear();};},[src]);
  function toggle(){const v=video.current;if(!v)return;if(!v.paused||requested.current){requested.current=false;v.pause();clear();return;}
