@@ -212,7 +212,7 @@
     },
     {
       "source": "u_dreamysoul-library-ambience-542977.mp3",
-      "file": "public/audio/music/library.mp3",
+      "file": "public/audio/ambience/library.mp3",
       "startMs": 0,
       "endMs": 62520,
       "sha": "127c5cad844a55e8b37149fed2b6fca036219de1",
@@ -286,6 +286,14 @@
       "durationSeconds": 183.484082,
       "licence": "pending individual verification",
       "provenance": "Creator supplied, processed preview package; uploaded by creator, Git blob hash matched local ZIP"
+    },
+    {
+      "source": "public/audio/music/leberch-piano-627002.mp3",
+      "file": "public/audio/music/library.mp3",
+      "sha": "f5a430bc5fc0d23cde7fec0f80a6de06cf717c3f",
+      "bytes": 3905410,
+      "licence": "creator selected; pending individual verification",
+      "verification": "Git blob preserved without re-encoding; listening and duration pending"
     }
   ]
 }
