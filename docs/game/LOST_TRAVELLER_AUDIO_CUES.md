@@ -8,10 +8,10 @@
 | guide | habitante do porto, homem adulto, acolhedor | pendente por locale |
 | clerk | atendente da estação, mulher adulta | pendente por locale |
 
-O leitor usa voz regional do aparelho para cada segmento no locale exato, com fallback para texto. Uma produção Fish futura precisa de referência, licença comercial, modelo, parâmetros, digest, orçamento e chave de cache por `voiceId + locale + texto + modelo + parâmetros + versão`; o catálogo atual deduplica por texto/locale e deve ser estendido antes de gerar falas de personagens distintos. Não associar voz de aula ou Lexo a estes papéis. Não sintetizar a partir desta ficha sem aprovação específica.
+O leitor agora usa arquivos MP3 locais por fala, na variante exata; sem arquivo, mantém leitura silenciosa. O glossário continua com reprodução opcional própria. Não usa voz do aparelho para substituir o audiolivro. Uma produção Fish futura precisa de referência, licença comercial, modelo, parâmetros, digest, orçamento e chave de cache por `voiceId + locale + texto + modelo + parâmetros + versão`; o catálogo atual deduplica por texto/locale e deve ser estendido antes de gerar falas de personagens distintos. Não associar voz de aula ou Lexo a estes papéis. Não sintetizar a partir desta ficha sem aprovação específica.
 
 ## Cues por página
-IDs de fala estáveis para futura produção; arquivos sugeridos `audio/books/lost-traveller/v1/<locale>/<cue-id>.mp3`. Segmentos reais são definidos no catálogo `src/lib/collections/lost-traveller.ts`; nesta etapa o modo é `device`.
+IDs de fala estáveis para futura produção; arquivos definidos `public/audio/books/lost-traveller/v1/<locale>/<cue-id>.mp3`. Segmentos reais são definidos no catálogo `src/lib/collections/lost-traveller.ts`; o modo é `recorded-book`. Gere o manifesto exato com `node --experimental-strip-types scripts/book-audio-manifest.mjs` (56 falas, quatro variantes); mantenha os nomes/case, speaker e texto.
 
 | Página | Cue | Falante | en-GB / en-US | es-ES / es-MX |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ IDs de fala estáveis para futura produção; arquivos sugeridos `audio/books/lo
 | 7 | p07-b | clerk | It's a ticket. | Es un billete. (ES); Es un boleto. (MX) |
 | 8 | p08-a | Ana | Thank you very much! Goodbye! | ¡Muchas gracias! ¡Adiós! |
 
-As frases múltiplas no mesmo cue devem manter pausa natural curta, sem narração de rótulos ou instruções. Revisar pronúncia, ritmo e inteligibilidade com humanos nas quatro variantes antes de trocar `device` por áudio aprovado. O fallback de voz do aparelho não promete qualidade regional uniforme.
+As frases múltiplas no mesmo cue devem manter pausa natural curta, sem narração de rótulos ou instruções. Revisar pronúncia, ritmo e inteligibilidade com humanos nas quatro variantes antes de colocar os MP3 no diretório público. Não gerar áudio no cliente nem usar outra variante. A ausência de MP3 não bloqueia a leitura.
 
 ## Auditoria do repertório ativo da Ilha
 Fonte: `src/lib/worlds/island/content.ts` na main de 10/12/2026, não os 203 candidatos em auditoria. As fórmulas abaixo são chunks ou aliases autorais; isto atesta cobertura do texto, não domínio do aluno. Exigir também conclusão `island.boss` e `village.profile`, sem ativar a Vila.

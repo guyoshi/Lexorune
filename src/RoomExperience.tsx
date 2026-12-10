@@ -13,13 +13,14 @@ import "./room-experience.css";
 type Phase="enter-close"|"enter-open"|"room"|"exit-close"|"exit-open";
 export function RoomExperience({kind,variant,adventureId,approved,preview=false,previewItems,onReviewPhase,onExit}:{kind:RoomKind;variant:string;adventureId?:string;approved:readonly string[];preview?:boolean;previewItems?:readonly CollectionItem[];onReviewPhase?:(phaseId:string)=>void;onExit:()=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,title=l(...roomNames[kind]);
- const [reduced]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches),[phase,setPhase]=useState<Phase>(reduced?"room":"enter-close"),[artFailed,setArtFailed]=useState(false);
+ const [reduced]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches),[phase,setPhase]=useState<Phase>(reduced?"room":"enter-close"),[artFailed,setArtFailed]=useState(false),[reading,setReading]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null),back=useRef<HTMLButtonElement>(null),done=useRef(onExit),originalScene=useRef(getAudioScene());done.current=onExit;
- const lastEffect=useRef<Phase|null>(null);
+ const lastEffect=useRef<Phase|null>(null),readingRef=useRef(false);readingRef.current=reading;
  const scene=kind==="library"?"library":kind==="games"?"games":"cinema";
  useLayoutEffect(()=>{const el=dialog.current;if(!el)return;const focused=document.activeElement instanceof HTMLElement?document.activeElement:null;el.showModal();return()=>{if(el.open)el.close();focused?.focus({preventScroll:true});};},[]);
  useEffect(()=>{if(reduced)setAudioScene(scene);},[reduced,scene]);
- useEffect(()=>()=>{if(getAudioScene()===scene)setAudioScene(originalScene.current);},[scene]);
+ useLayoutEffect(()=>{if(kind==="library"&&phase==="room")setAudioScene(reading?"silent":scene,reading);},[kind,phase,reading,scene]);
+ useEffect(()=>()=>{if(getAudioScene()===scene||kind==="library"&&readingRef.current&&getAudioScene()==="silent")setAudioScene(originalScene.current);},[scene,kind]);
  useEffect(()=>{
   if(phase==="room"){back.current?.focus({preventScroll:true});return;}
   if(phase==="enter-open")setAudioScene(scene);
@@ -36,7 +37,7 @@ export function RoomExperience({kind,variant,adventureId,approved,preview=false,
  {art&&!artFailed&&!show&&<img className="room-preload" src={art} alt="" aria-hidden="true" loading="eager" onError={()=>setArtFailed(true)}/>}
  {show&&<div className={"room-interior"+(hasArt?" has-room-art":"")}>{hasArt&&art&&<img className="room-background" src={art} alt="" decoding="async" onError={()=>setArtFailed(true)}/>}<header className="room-header"><button ref={back} type="button" className="secondary room-inline" data-sfx="none" onClick={leave} aria-label={l("Voltar ao mapa","Back to map")}><RuneIcon name="back"/>{l("Mapa","Map")}</button><h1>{title}</h1>{preview&&<small>{l("Prévia","Preview")}</small>}</header>
  <div className="room-hero" aria-hidden="true">{hasArt?null:kind==="library"?<LibraryBackdrop/>:<div className="room-placeholder-art" aria-hidden="true">{kind==="cinema"?<><div className="room-screen"/><div className="room-seats"><i/><i/><i/><i/><i/></div></>:<div className="room-machines"><i/><i/><i/><i/></div>}</div>}</div>
- <RoomCollection kind={kind} variant={variant} adventureId={adventureId} approved={approved} preview={preview} previewItems={previewItems} onReviewPhase={onReviewPhase} active={phase==="room"||reduced}/></div>}
+ <RoomCollection kind={kind} variant={variant} adventureId={adventureId} approved={approved} preview={preview} previewItems={previewItems} onReviewPhase={onReviewPhase} onReadingChange={setReading} active={phase==="room"||reduced}/></div>}
  {phase!=="room"&&<div className="room-transition" aria-hidden="true"><div className="room-transition-left"/><div className="room-transition-right"/></div>}
  </dialog>;
 }

@@ -118,3 +118,37 @@
 .room-book-cover figcaption{position:absolute;inset:2% 16% auto;display:grid;place-items:center;min-height:22%;text-align:center;pointer-events:none}
 .room-book-cover h2{color:#2d2540;background:#f8ecd5e8;border:2px solid #8e6945;border-radius:12px;padding:.3em .6em;text-wrap:balance;font-size:clamp(1.4rem,3vw,2.4rem);box-shadow:0 6px 16px #2b1d2466}
 @media(max-width:680px){.room-book-cover figcaption{inset:2% 5% auto}.room-book-cover h2{font-size:clamp(1.1rem,5vw,1.6rem)}}
+
+/* Reading is a separate, quiet, viewport-filling book, not a card in the library. */
+.room-library .room-interior:has(.room-reading){padding:0;gap:0;align-items:stretch;background:var(--surface);overflow:auto}
+.room-interior:has(.room-reading)>.room-header,.room-interior:has(.room-reading)>.room-hero,.room-interior:has(.room-reading)>.room-background{display:none}
+.room-library .room-content.room-reading{width:100%;max-width:none;min-height:100%;padding:0;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--surface);display:flex;flex-direction:column}
+.room-reading .room-reader{min-height:100dvh;flex:1;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:8px;align-content:center}
+.room-reading .reader-pages{display:flex;flex-direction:column;justify-content:space-between}
+.reader-top,.reader-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;flex-shrink:0}
+.reader-title{min-width:0;overflow-wrap:anywhere;flex:1;font-size:.86rem;text-align:center;line-height:1.3}
+.reader-audio{display:flex;gap:4px;flex-shrink:0}
+.room-reading .reader-icon{display:inline-grid;place-items:center;flex:none;width:44px;min-width:44px;min-height:44px;height:44px;margin:0;padding:0;border:0;background:transparent;color:var(--ink);box-shadow:none;border-radius:8px}
+.reader-icon svg{width:22px;height:22px}.reader-next svg{transform:rotate(180deg)}
+.reader-footer small{font-variant-numeric:tabular-nums;color:var(--muted)}
+.reader-pages .room-book-spread{flex:1;min-height:0;border:0;border-radius:0;background:transparent;overflow:visible}
+.reader-pages .room-book-art{background:transparent;min-height:0}
+.reader-pages .room-book-art img{height:auto;min-height:0;max-height:calc(100dvh - 130px);object-fit:contain;display:block}
+.reader-pages .room-paper{border:0;box-shadow:none;background:transparent;padding:clamp(12px,3vw,30px);font-size:clamp(1.05rem,3vw,1.55rem);line-height:1.6;overflow-wrap:anywhere}
+.reader-pages .room-word{font-weight:inherit}
+.reader-pages .room-glossary{background:var(--surface);flex-shrink:0}
+.reader-audio-status{font-size:.8rem;color:var(--muted);text-align:center}
+.reader-cover .room-book-cover{width:min(100%,850px);margin:auto;aspect-ratio:16/9}
+.reader-cover-meta{width:min(100%,540px);margin:auto;text-align:center;display:grid;gap:8px}
+.reader-cover-meta small{color:var(--muted);font-size:.8rem}.reader-cover-meta p{margin:0}.reader-cover-meta button{margin:0;min-height:44px}
+@media(orientation:portrait){
+ .reader-pages .room-book-spread{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:start}
+ .reader-pages .room-book-art img{width:100%;max-height:42dvh;aspect-ratio:auto}
+ .reader-pages .room-paper{justify-content:center;min-height:0;padding:12px 6px}
+}
+@media(orientation:landscape){
+ .reader-pages .room-book-spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+ .reader-pages .room-book-art img{max-height:calc(100dvh - 120px)}
+ .reader-pages .room-paper{font-size:clamp(1rem,2.4vw,1.5rem);padding:8px 16px}
+ .reader-cover .room-book-cover{max-width:min(65vw,850px);max-height:55dvh}
+}

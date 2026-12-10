@@ -61,7 +61,7 @@ export function getAudioScene(){return desired;}
 export const ONBOARDING_FADE_MS=450;
 // Finish the registration track before revealing the atlas; hard-stop any retiring copy at the white midpoint.
 export function finishOnboardingMusic(seconds=ONBOARDING_FADE_MS/1000){if(desired==="onboarding")desired="silent";if(pending?.scene==="onboarding"){const p=pending;pending=null;dispose(p);}if(current?.scene==="onboarding"){const old=current;current=null;retire(old,seconds);}if(seconds<=0)for(const track of [...retiring])if(track.scene==="onboarding")dispose(track);reconcileSoon();}
-export function setAudioScene(scene:AudioScene){if(desired===scene)return;desired=scene;reconcileSoon();}
+export function setAudioScene(scene:AudioScene,immediate=false){if(immediate&&scene==="silent"){desired=scene;stopTracks();stopShots();return;}if(desired===scene)return;desired=scene;reconcileSoon();}
 export function setSfxEnabled(value:boolean){enabled=value;try{localStorage.setItem(preferenceKey,value?"1":"0");}catch{}if(!value)stopShots();}
 export function sfxEnabled(){return enabled;}
 export function beginSpeechDucking(){const key=Symbol();ducks.add(key);stopShots();if(current)fade(current,0,.08);if(pending)fade(pending,0,.08);for(const t of retiring)fade(t,0,.08);return()=>{ducks.delete(key);if(!ducks.size&&current&&mix.musicEnabled&&visible())fade(current,target(current),.25);};}
@@ -94,7 +94,7 @@ export function playSwipeSfx(){const c=audioContext();if(!c)return false;unlocke
 export function installSfx(){
  if(typeof document==="undefined")return()=>{};
  function unlock(){const c=audioContext();if(!c)return false;unlocked=true;void c.resume().then(()=>{reconcile();tryOpening();}).catch(()=>{});return tryOpening();}
- const onClick=(e:Event)=>{if(!e.isTrusted)return;const opening=unlock();const target=e.target instanceof Element?e.target.closest("button"):null;if(!target||target.disabled||opening||!enabled)return;
+ const onClick=(e:Event)=>{if(!e.isTrusted)return;const opening=unlock();const target=e.target instanceof Element?e.target.closest("button"):null;if(!target||target.disabled||opening||!enabled||target.closest(".room-reading"))return;
   const kind=target.dataset.sfx==="none"?"none":target.dataset.sfx==="tip"?"tip":target.dataset.sfx==="help"?"help":target.matches(".archipelago-node,.atlas-node")?"map":target.matches(".corner-exit,.intro-skip")||target.dataset.sfx==="back"?"back":target.closest(".rune-nav")?"nav":"normal";
   const name=buttonSound(target.getAttribute("aria-label")??target.textContent??"",kind);if(name)playSfx(name);
  };

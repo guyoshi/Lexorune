@@ -112,3 +112,15 @@ test("Sound Hunt begins after identification in every locale and recovers only t
  assert.match(game,/onAbort\?\.\(\)/);assert.doesNotMatch(game,/supabase|world_approvals|\.rpc\(/);
  const map=read("src/AdventureView.tsx");assert.match(map,/remote\?\.pack&&!remote.failed&&visualRoute.some\(p=>p.id==="island.identify"&&p.state==="approved"\)/);
 });
+
+
+import {bookAudioCue,bookAudioManifest,createRecordedBookPlayer} from "../src/lib/collections/book-audio.ts";
+test("recorded audiobook contract uses distinct regional paths and exact speaker cues",()=>{
+ const rows=lostTravellerBooks.flatMap(bookAudioManifest);assert.equal(rows.length,56);assert.equal(new Set(rows.map(x=>x.path)).size,56);
+ assert.equal(bookAudioCue(lostTravellerBooks[0],0,0),"/audio/books/lost-traveller/v1/en-GB/p01-a.mp3");assert.equal(bookAudioCue(lostTravellerBooks[3],6,1),"/audio/books/lost-traveller/v1/es-MX/p07-b.mp3");assert.equal(rows.find(x=>x.path.endsWith("es-MX/p07-b.mp3")).text,"Es un boleto.");assert.equal(bookAudioCue(lostTravellerBooks[0],8,0),undefined);
+ for(const b of lostTravellerBooks){assert.equal(b.rights.credit,"© Lexorune");assert.equal(narrationRows([b],b.locale).length,0);}
+ assert.match(read("src/RoomExperience.tsx"),/setAudioScene\(reading\?"silent":scene,reading\)/);assert.match(read("src/room-experience.css"),/room-interior:has\(\.room-reading\)/);
+});
+test("recorded player reports completion, cancellation and missing media without device voice",async()=>{
+ const fake=()=>({preload:"",onended:null,onerror:null,play:()=>Promise.resolve(),pause(){},removeAttribute(){},load(){}});let a;const p=createRecordedBookPlayer(()=>a=fake(),1000),states=[];p.play("/one.mp3",s=>states.push(s));a.onended();assert.deepEqual(states,["playing","played"]);p.play("/two.mp3",s=>states.push(s));const late=a.onended;p.stop();late();assert.equal(states.at(-1),"playing");p.play("/missing.mp3",s=>states.push(s));a.onerror();assert.equal(states.at(-1),"fallback");
+});

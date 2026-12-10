@@ -45,8 +45,8 @@ export const lostTravellerBooks:readonly Book[]=(["en-GB","en-US","es-ES","es-MX
  const title=es?"El viajero perdido":locale==="en-US"?"The Lost Traveler":"The Lost Traveller";
  return {kind:"library",id:"lost-traveller-"+locale.toLowerCase(),version:1,locale,title,
   description:["Ana se perde no porto e encontra o caminho com a ajuda de novas pessoas.","Ana loses her way at the harbour and finds help."],minutes:2,
-  requiredPhases,rights:{kind:"original",credit:"Lexorune · história e ilustrações originais (direção editorial de Gui, arte gerada para este livro)",reviewedOn:"2026-12-10"},
-  cover:root+"/cover.webp",genre:"adventure",pages:pages(locale),narration:"device",
+  requiredPhases,rights:{kind:"original",credit:"© Lexorune",reviewedOn:"2026-12-10"},
+  cover:root+"/cover.webp",genre:"adventure",pages:pages(locale),narration:"recorded-book",recordedAudioRoot:"/audio/books/lost-traveller/v1",
   titleGlossary:es?[g("viajero","viajante","traveller"),g("perdido","perdido","lost","island.help")]:[g(locale==="en-US"?"Traveler":"Traveller","viajante","traveller"),g("Lost","perdido","lost","island.help")],
   illustrations:scenes.map((alt,i)=>({src:root+"/page-"+(i+1)+".webp",alt})),questions
  };
