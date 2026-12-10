@@ -36,3 +36,5 @@ Próxima unidade em [handoff](06_HANDOFF.md). Evidência antiga: [histórico](hi
 10/12/2026 — Lexovila I-063–I-066: [Etapa 1](game/NPC_CATALOG.md) concluída documentalmente (elenco v1, nomes localizados, relações, regras de descoberta permanente, primeira visita, [cânone Lexo](game/COMPANION_PROPOSAL.md) e roteiro numerado). Nenhuma nova função, áudio, arte, migração, release ou gate curricular implementado por esta entrega. Próxima etapa da frente em [handoff](06_HANDOFF.md); 0.2.0 preservada.
 
 10/12/2026 — Complemento Etapa 1 Lexovila: [cânone familiar e linguístico](game/COMPANION_PROPOSAL.md), [atlas editorial 195 países](game/LEXO_TRAVEL_ATLAS.md) e [preferências ficcionais influenciáveis](game/NPC_CATALOG.md). Conteúdo cultural em revisão, sem ativação, sem alteração de versão 0.2.0. Próxima unidade desta frente: Etapa 2.
+
+10/12/2026 — [Etapa 2 Guardiões](game/GUARDIAN_IMPLEMENTATION.md): motor comum, objetivo de chegada da Ilha, feedback/revisão direcionados no código e duas formas de prova escrita no Studio; resgate em staging desativado. Validação/ativação pendentes, sem mudança de gate, DB real ou versão.
