@@ -30,7 +30,7 @@ import {RuneCompanion} from "./RuneCompanion";
 import {loadLessonHistory,reviewCatalogueFor,reviewVersion as version} from "./lib/lesson-history";
 import {createOralCapture,oralAvailable,spokenMatch} from "./lib/oral-review";
 import {useHoldRecording} from "./lib/use-hold-recording";
-export function LessonReview({adventure,minutes,onDone,onExit,only,quick=false,automatic=false}:{adventure:Adventure;minutes:LessonMinutes;onDone:()=>void;onExit:()=>void;only?:string;quick?:boolean;automatic?:boolean}){
+export function LessonReview({adventure,minutes,onDone,onExit,only,quick=false,automatic=false}:{adventure:Adventure;minutes:LessonMinutes;onDone:()=>void;onExit:()=>void;only?:string|readonly string[];quick?:boolean;automatic?:boolean}){
  const learner=useLearnerName();
  const exit=useConfirmExit(onExit);
  const reviewSync=useRef<ReviewSyncSession|null>(null);

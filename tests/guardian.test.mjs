@@ -1,7 +1,8 @@
+import {planLessonReview} from "../src/lib/review.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {guardianFeedback,guardianMessage,nextGuardianForm,gradeGuardianPreview,guardianRescueKey} from "../src/lib/study/guardian.ts";
-import {islandGuardian,islandGuardianForms,guardianSteps} from "../src/lib/worlds/island/guardian.ts";
+import {islandGuardian,islandGuardianForms,guardianSteps,islandGuardianReviewItems} from "../src/lib/worlds/island/guardian.ts";
 import {earlyPhases,studyActivities} from "../src/lib/early-island.ts";
 const forms=islandGuardianForms,def=islandGuardian,steps=guardianSteps(forms[0].activities),all=steps.map(s=>({step_id:s.id,result:"correct"}));
 test("guardian feedback is based on complete receipts, not an invented score",()=>{
@@ -43,3 +44,7 @@ test("rescue projection is scoped and idempotent and disabled unless authorized"
  assert.notEqual(key,guardianRescueKey(def,{...scope,locale:"es-MX"}));
  for(const patch of [{serverConfirmed:false},{rescueEnabled:false},{approvedPhaseId:"island.greet"},{adventureId:""}])assert.equal(guardianRescueKey(def,{...scope,...patch}),null);
 });
+
+test("targeted guardian review uses only taught chunks for failed competencies",()=>{const ids=islandGuardianReviewItems(["help","help","reading"]);assert.deepEqual(ids,["can-help","need-help","lost"]);assert.ok(ids.every(id=>earlyPhases.some(p=>p.chunks.some(c=>c.id===id))));assert.deepEqual(islandGuardianReviewItems(["reading"]),[]);});
+
+test("manual guardian review scopes the queue to discovered requested items",()=>{const q=planLessonReview(["hello","morning","bye"],[],new Date("2026-12-10T12:00:00Z"),15,[],false,["hello","missing"]);assert.ok(q.length>0);assert.ok(q.every(x=>x.item_id==="hello"));assert.deepEqual(planLessonReview(["hello"],[],new Date("2026-12-10T12:00:00Z"),15,[],false,["missing"]),[]);});
