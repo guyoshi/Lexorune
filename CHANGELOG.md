@@ -1,4 +1,8 @@
 # Changelog
+## 10/12/2026 — Studio: seletor global de idioma das prévias
+- Cabeçalho do Studio ganha seletor de idioma-alvo (en-GB, en-US, es-ES, es-MX) que vale para Lexovila e Espaços (jogos, livros, cinema); o seletor de Espaços usa o mesmo estado.
+- Limitação: Mercado Encantado só existe em inglês (en-GB/en-US).
+
 ## 10/12/2026 — Mercado Encantado: aviso de queimar e resumo legível
 - Estação com item pronto: a partir de 50% do tempo a barra fica laranja e mais grossa, a estação treme com contorno laranja, aparece 🔥 e toca um aviso; a partir de 75% fica vermelha e treme mais rápido.
 - Resumo: "Ações praticadas" em fichas (🔪 chop, 🍳 fry, 🧊 chill) com dica separada, em vez de uma frase corrida.

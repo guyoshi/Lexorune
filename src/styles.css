@@ -812,3 +812,5 @@ html[data-perf="lite"] .sanctuary-rain,html[data-perf="lite"] .hunt-confetti,htm
 
 /* Optional replays stay tucked behind a native accessible disclosure. */
 .phase-replay-options{width:100%;max-width:420px;align-self:center;text-align:center;margin:2px auto}.phase-replay-options summary{font-size:.85rem;color:var(--lesson-muted);cursor:pointer;padding:9px 4px;min-height:44px;display:list-item;list-style-position:inside}.phase-replay-options[open]{border-radius:12px;border:1px solid var(--lesson-edge);padding:0 6px 6px}.phase-replay-options button{display:block;width:100%;min-height:44px;margin:2px 0}
+
+.studio-preview-variant{display:inline-flex;align-items:center;gap:6px;margin:0 8px;font-weight:700}.studio-preview-variant select{width:auto;min-height:40px;margin:0}
