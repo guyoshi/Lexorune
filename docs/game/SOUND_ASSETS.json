@@ -157,10 +157,6 @@
     {
       "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
       "file": "public/audio/sfx/cd-tick.mp3"
-    },
-    {
-      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
-      "file": "public/audio/sfx/cd-go.mp3"
     }
   ],
   "packCuts": [

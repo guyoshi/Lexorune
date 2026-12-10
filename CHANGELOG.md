@@ -1,4 +1,8 @@
 # Changelog
+## 10/12/2026 — Padrão de minigames
+- Novo `docs/game/MINIGAME_STANDARD.md`: contagem 3-2-1 (`cd-tick`), GO (`games-start`), "Fim!" (`games-end`), resultados (`games-results`) e voltar (`back`), mais checklist para jogos novos.
+- Mercado Encantado passa a usar o mesmo tick da Caça ao Som; o som próprio de início foi removido (o app toca o padrão).
+
 ## 10/12/2026 — Minigames: sons da contagem e do voltar
 - Contagem 3-2-1 com "tick" e GO com som (Caça ao Som: `cd-tick`/`cd-go`; Mercado Encantado: sons sintetizados mais altos).
 - Voltar ao salão de jogos (botão do salão e saída do jogo) toca o som de voltar.

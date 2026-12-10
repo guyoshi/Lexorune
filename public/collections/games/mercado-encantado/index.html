@@ -131,7 +131,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     pick:()=>tones([[560,.06]]), put:()=>tones([[420,.07],[500,.07]]), chop:()=>{noise(.05,1800,.14);setTimeout(()=>noise(.05,1500,.12),110)},
     sizzle:()=>noise(.35,3200,.07), ready:()=>tones([[880,.1],[1175,.18]]), burnt:()=>tones([[196,.25],[147,.3]],'triangle',.18),
     good:()=>tones([[660,.08],[880,.12]]), bad:()=>tones([[330,.1],[262,.16]]), serve:()=>tones([[523,.08],[659,.08],[784,.08],[1047,.22]]), left:()=>tones([[392,.12],[311,.12],[262,.24]],'triangle'),
-    tick:()=>tones([[660,.1],[1320,.05]],'triangle',.34), go:()=>tones([[784,.09],[988,.09],[1319,.3]],'triangle',.34)
+    tick:()=>{ if(!fxLevel) return; try{ const a=new Audio('/audio/sfx/cd-tick.mp3'); a.volume=Math.min(1,fxLevel*1.6); a.play().catch(()=>{}) }catch{} }
   };
   /* ---- data ---- */
   const ITEMS = {
@@ -175,7 +175,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   function begin(){
     const run=generation; $('intro').classList.add('hidden'); $('count').classList.remove('hidden'); let n=3;
     function step(){ if(run!==generation) return; if(n>0){ $('count-label').textContent=String(n--); sfx.tick(); countdownTimer=setTimeout(step,900); return }
-      $('count-label').textContent=goWord;signal('start'); sfx.go();
+      $('count-label').textContent=goWord;signal('start');
       countdownTimer=setTimeout(()=>{ if(run!==generation) return; $('count').classList.add('hidden'); state.paused=false; tick(); loop=setInterval(tick,100);
         if(musicEnabled) music.play().catch(()=>{}) },650) }
     step()

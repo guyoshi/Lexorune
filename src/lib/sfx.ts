@@ -11,7 +11,7 @@ export const SFX={
  victory:file("stage-victory"),confetti:file("celebration-confetti"),applause:file("celebration-applause"),reward:file("skill-reward"),
  reviewComplete:file("review-complete"),dailyGoal:file("daily-goal"),bossVictory:file("major-victory-welcome"),portal:file("world-portal"),
  welcome:file("major-victory-welcome"),tip:file("tip-important"),help:file("tip-help"),bossLaugh:file("boss-laugh"),popup:file("popup-notification"),launch:file("app-opening"),messageReceived:file("lexo-message-received"),
- lxSpeechLow:file("lexovila-speech-low"),lxSpeechMid:file("lexovila-speech-mid"),lxSpeechHigh:file("lexovila-speech-high"),lxSelect:file("lexovila-actor-select"),lxOpen:file("lexovila-dialogue-open"),lxClose:file("lexovila-dialogue-close"),lxWord:file("lexovila-word-tap"),lxTranslate:file("lexovila-translate"),huntTap:file("hunt-tap"),huntFound:file("hunt-found"),huntCombo:file("hunt-combo"),cdTick:file("cd-tick"),cdGo:file("cd-go"),lxHouse:file("lexovila-house-appear")
+ lxSpeechLow:file("lexovila-speech-low"),lxSpeechMid:file("lexovila-speech-mid"),lxSpeechHigh:file("lexovila-speech-high"),lxSelect:file("lexovila-actor-select"),lxOpen:file("lexovila-dialogue-open"),lxClose:file("lexovila-dialogue-close"),lxWord:file("lexovila-word-tap"),lxTranslate:file("lexovila-translate"),huntTap:file("hunt-tap"),huntFound:file("hunt-found"),huntCombo:file("hunt-combo"),cdTick:file("cd-tick"),lxHouse:file("lexovila-house-appear")
 } as const;
 export type SfxName=keyof typeof SFX;
 export type AudioScene="silent"|"onboarding"|"world"|"archipelago"|"village"|"library"|"cinema"|"games";
