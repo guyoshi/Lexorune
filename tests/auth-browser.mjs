@@ -49,7 +49,14 @@ try{
  const passwordInputs=p.locator('input[type="password"]');if(await passwordInputs.count()>1)await passwordInputs.nth(1).fill("fixture-password-only");
  await p.getByRole("button",{name:"Criar conta",exact:true}).click();
  await p.getByRole("heading",{name:"Como podemos chamar você?"}).waitFor();
- await p.getByRole("textbox",{name:"Seu nome"}).fill("Teste");await p.getByRole("button",{name:"Continuar",exact:true}).click();
+ await p.getByRole("textbox",{name:"Seu nome"}).fill("Teste");
+ const question=p.locator(".wizard-question");
+ assert.equal(await question.evaluate(el=>getComputedStyle(el).animationName),"wizard-question-in");
+ await p.getByRole("button",{name:"Continuar",exact:true}).evaluate(el=>{el.click();el.click();});
+ await p.getByRole("heading",{name:"De onde você vem?"}).waitFor();
+ await p.locator(".wizard-progress-heading button").click();await p.getByRole("heading",{name:"Como podemos chamar você?"}).waitFor();
+ assert.equal(await p.getByRole("textbox",{name:"Seu nome"}).inputValue(),"Teste");
+ await p.getByRole("button",{name:"Continuar",exact:true}).click();
  await p.locator("#origin").selectOption("BR");await p.getByRole("button",{name:"Continuar",exact:true}).click();
  await p.getByRole("heading",{name:"Conhece outros idiomas? (opcional)"}).waitFor();
  await p.getByRole("button",{name:"Pular",exact:true}).click();
@@ -58,6 +65,8 @@ try{
  assert.equal(await p.locator("#adventure-ui-language").count(),0);
  assert.equal(await p.evaluate(id=>localStorage.getItem("lexorune:first-target:"+id),user.id),"en-GB");
  await c.close();
+ // Check the same wizard on desktop and with the OS motion preference enabled.
+ for(const reducedMotion of ["no-preference","reduce"]){const dc=await browser.newContext({viewport:{width:1366,height:768},locale:"pt-BR",reducedMotion});await network(dc);const dp=await dc.newPage();await dp.goto(origin);await dp.getByRole("button",{name:"Já tenho uma conta",exact:true}).click();await dp.locator("#email").fill("fixture@example.invalid");await dp.locator("#password").fill("fixture-password-only");await dp.getByRole("button",{name:"Entrar",exact:true}).click();await dp.getByRole("textbox",{name:"Seu nome"}).fill("Desktop");const animation=await dp.locator(".wizard-question").evaluate(el=>getComputedStyle(el).animationName);assert.equal(animation,reducedMotion==="reduce"?"none":"wizard-question-in");await dp.getByRole("button",{name:"Continuar",exact:true}).click();await dp.locator("#origin").selectOption("BR");await dp.screenshot({path:"auth-desktop-wizard-"+reducedMotion+".png"});await dc.close();}
  const adminContext=await browser.newContext({...devices["Pixel 7"],locale:"en-GB"});await network(adminContext,false,true);const ap=await adminContext.newPage();await ap.goto(origin);
  await ap.getByRole("button",{name:"I already have an account",exact:true}).click();
  await ap.locator("#email").fill("fixture@example.invalid");await ap.locator("#password").fill("fixture-password-only");
