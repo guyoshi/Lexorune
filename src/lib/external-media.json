@@ -15,5 +15,22 @@
       "Bread on display in a bakery"
     ],
     "fallback": "bakery"
+  },
+  {
+    "id": "market-vegetables-cc0",
+    "sceneId": "market",
+    "title": "Village vegetables market",
+    "author": "RonRubs",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Village_vegetables_market.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Village_vegetables_market.jpg/960px-Village_vegetables_market.jpg",
+    "licenseReviewedOn": "2026-12-10",
+    "status": "pilot",
+    "alt": [
+      "Legumes expostos num mercado",
+      "Vegetables on display at a market"
+    ],
+    "fallback": "market"
   }
 ]
