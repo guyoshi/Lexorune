@@ -727,3 +727,5 @@ html,body{overscroll-behavior-y:none}
 .lesson-native-example .native-example-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem}
 .lesson-native-example .native-example-heading button{width:auto;margin:0}
 .lesson-native-example details{font-size:.78rem;color:var(--lesson-muted)}
+/* While the optional native clip is expanded, avoid overlapping the model player. */
+.lesson-expression:has(.native-example-heading) .lesson-expression-audio{display:none}
