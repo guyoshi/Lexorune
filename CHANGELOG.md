@@ -1,4 +1,7 @@
 # Changelog
+## 10/12/2026 — Lexovila: hora atual
+- Relógio discreto no topo, centralizado, com a hora do aparelho (atualiza a cada 20 s).
+
 ## 10/12/2026 — Mercado Encantado: ingredientes nunca acabam
 - `ensureStock()` repõe automaticamente o que faltar para os pedidos ainda abertos (ex.: ovo queimado/descartado), contando o que está na mão, na mesa e nas estações. Nunca mais falta ingrediente para completar uma receita.
 
