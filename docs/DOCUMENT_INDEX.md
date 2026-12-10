@@ -112,6 +112,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [standards/BENCHMARK_STANDARD.md](standards/BENCHMARK_STANDARD.md)
 - [standards/CONTENT_ARCHITECTURE.md](standards/CONTENT_ARCHITECTURE.md)
 - [standards/DOCUMENTATION_STANDARD.md](standards/DOCUMENTATION_STANDARD.md)
+- [standards/FILM_PRODUCTION_STANDARD.md](standards/FILM_PRODUCTION_STANDARD.md)
 - [standards/WORLD_CREATION_STANDARD.md](standards/WORLD_CREATION_STANDARD.md)
 - [technical/AI_PROTOCOL.md](technical/AI_PROTOCOL.md)
 - [technical/ANALYTICS.md](technical/ANALYTICS.md)

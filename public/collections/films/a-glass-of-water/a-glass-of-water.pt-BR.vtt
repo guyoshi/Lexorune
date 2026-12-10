@@ -1,9 +1,9 @@
 WEBVTT - Um copo de água — Apoio em português
 
-NOTE Lexoland Film 001 v1. Tempos alinhados às vozes Fish (10/12/2026).
+NOTE Lexoland Film 001 v1. Tempos: maior duração real entre as vozes de cada fala.
 
 L01
-00:00:04.350 --> 00:00:05.770 line:85%
+00:00:04.350 --> 00:00:05.570 line:85%
 <v Atendente>Bom dia!
 
 L02
@@ -15,7 +15,7 @@ L03
 <v Ana>Eu queria água, por favor.
 
 L04
-00:00:14.650 --> 00:00:15.850 line:85%
+00:00:14.650 --> 00:00:15.750 line:85%
 <v Atendente>Aqui está.
 
 L05
@@ -35,7 +35,7 @@ L08
 <v Ana>Onde fica a estação?
 
 L09
-00:00:28.050 --> 00:00:29.170 line:85%
+00:00:28.050 --> 00:00:29.080 line:85%
 <v Atendente>Ali!
 
 L10
@@ -43,6 +43,6 @@ L10
 <v Ana>Muito obrigada!
 
 L11
-00:00:33.950 --> 00:00:35.110 line:85%
+00:00:33.950 --> 00:00:35.090 line:85%
 <v Atendente>Tchau!
 

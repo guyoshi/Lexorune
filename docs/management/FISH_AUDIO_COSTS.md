@@ -37,4 +37,4 @@ Variantes com a mesma voz e o mesmo texto (ex.: en-GB = en-US provisório) não 
 | woman-2 — atendente da estação | bddf65d5a84c4a9aa36b7136bdac57a9 (Women KatKat) | 5e816f5a0658460b960881a24733c418 (Mujer) |
 | Rune — narrador PT-BR | 761fdd3faa1c4b639d2fab5994dc47f9 (Professor xico) | — (EN: beb44e5f… / 0327fdb5… a validar) |
 
-Configuração completa por locale: `voices/voice-cast.json` do pacote do curta.
+Configuração completa por locale: `assets/voices/voice-cast.json`. Processo de produção: [FILM_PRODUCTION_STANDARD](../standards/FILM_PRODUCTION_STANDARD.md).

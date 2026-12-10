@@ -1,0 +1,446 @@
+{
+  "_doc": "Elenco fixo de vozes do Lexorune (Fish Audio). Cada papel tem uma voz por locale; 'default' é usada quando o locale não tiver voz própria. pitch: variação em semitons (-1, 0, +1) definida por personagem em film-data.js (speakers.<id>.cast).",
+  "provider": "fish.audio",
+  "model": "s3-pro",
+  "roles": {
+    "rune": {
+      "label": "Rune (companheiro / narrador de audiobooks)",
+      "profile": "masculino, jovem, grave, calmo, acolhedor, claro, didático",
+      "voices": {
+        "default": {
+          "id": "761fdd3faa1c4b639d2fab5994dc47f9",
+          "url": "https://fish.audio/m/761fdd3faa1c4b639d2fab5994dc47f9/",
+          "title": "Professor xico"
+        },
+        "pt-BR": {
+          "id": "761fdd3faa1c4b639d2fab5994dc47f9",
+          "url": "https://fish.audio/m/761fdd3faa1c4b639d2fab5994dc47f9/",
+          "title": "Professor xico",
+          "status": "validado"
+        },
+        "en-GB": {
+          "id": "beb44e5fac1e4b33a15dfcdcc2a9421d",
+          "url": "https://fish.audio/m/beb44e5fac1e4b33a15dfcdcc2a9421d/",
+          "title": "Sleepless historian",
+          "status": "a validar",
+          "alt": {
+            "id": "2947ec32c7e1479c8ec5628a1fc035f1",
+            "title": "Stoic"
+          }
+        },
+        "en-US": {
+          "id": "0327fdb5da9e4fd782899a8058c8ae2b",
+          "url": "https://fish.audio/m/0327fdb5da9e4fd782899a8058c8ae2b/",
+          "title": "Narrator",
+          "status": "a validar",
+          "alt": {
+            "id": "48b83695ea7f4b2d8ebcd63a0775a3bd",
+            "title": "Man - Mae"
+          }
+        },
+        "es-ES": {
+          "id": "761fdd3faa1c4b639d2fab5994dc47f9",
+          "url": "https://fish.audio/m/761fdd3faa1c4b639d2fab5994dc47f9/",
+          "title": "Professor xico (fallback cross-lingual)",
+          "status": "provisório — sem voz es-ES genérica adequada na biblioteca"
+        },
+        "es-MX": {
+          "id": "d909678dc2fa48a5ae78924ea2c541a7",
+          "url": "https://fish.audio/m/d909678dc2fa48a5ae78924ea2c541a7/",
+          "title": "VOZ VIDEO LARGOS DE RELIGION",
+          "status": "a validar (sotaque latino não confirmado)"
+        }
+      }
+    },
+    "man-1": {
+      "label": "Homem 1",
+      "profile": "adulto ~30-40, caloroso, simpático",
+      "voices": {
+        "default": {
+          "id": "802e3bc2b27e49c2995d23ef70e6ac89",
+          "url": "https://fish.audio/m/802e3bc2b27e49c2995d23ef70e6ac89/",
+          "title": "Energetic Male",
+          "status": "a validar"
+        },
+        "en-GB": {
+          "id": "802e3bc2b27e49c2995d23ef70e6ac89",
+          "url": "https://fish.audio/m/802e3bc2b27e49c2995d23ef70e6ac89/",
+          "title": "Energetic Male (provisório, sem voz UK genérica)",
+          "status": "provisório"
+        },
+        "en-US": {
+          "id": "802e3bc2b27e49c2995d23ef70e6ac89",
+          "url": "https://fish.audio/m/802e3bc2b27e49c2995d23ef70e6ac89/",
+          "title": "Energetic Male",
+          "status": "a validar"
+        },
+        "es-ES": {
+          "id": "6503f7c20e954c4ba7712df717f3045a",
+          "url": "https://fish.audio/m/6503f7c20e954c4ba7712df717f3045a/",
+          "title": "Adam Velocidad (provisório)",
+          "status": "provisório"
+        },
+        "es-MX": {
+          "id": "6503f7c20e954c4ba7712df717f3045a",
+          "url": "https://fish.audio/m/6503f7c20e954c4ba7712df717f3045a/",
+          "title": "Adam Velocidad",
+          "status": "a validar"
+        },
+        "pt-BR": {
+          "id": "",
+          "url": ""
+        }
+      }
+    },
+    "man-2": {
+      "label": "Homem 2",
+      "profile": "adulto ~25-35, energético, jovem",
+      "voices": {
+        "default": {
+          "id": "",
+          "url": ""
+        },
+        "en-GB": {
+          "id": "",
+          "url": ""
+        },
+        "en-US": {
+          "id": "",
+          "url": ""
+        },
+        "es-ES": {
+          "id": "",
+          "url": ""
+        },
+        "es-MX": {
+          "id": "",
+          "url": ""
+        },
+        "pt-BR": {
+          "id": "",
+          "url": ""
+        }
+      }
+    },
+    "man-3": {
+      "label": "Homem 3",
+      "profile": "adulto ~40-55, grave, calmo",
+      "voices": {
+        "default": {
+          "id": "",
+          "url": ""
+        },
+        "en-GB": {
+          "id": "",
+          "url": ""
+        },
+        "en-US": {
+          "id": "",
+          "url": ""
+        },
+        "es-ES": {
+          "id": "",
+          "url": ""
+        },
+        "es-MX": {
+          "id": "",
+          "url": ""
+        },
+        "pt-BR": {
+          "id": "",
+          "url": ""
+        }
+      }
+    },
+    "woman-1": {
+      "label": "Mulher 1",
+      "profile": "adulta ~25-35, clara, gentil",
+      "voices": {
+        "default": {
+          "id": "f6a19fe5ab494e1fa51bb1476d583a44",
+          "url": "https://fish.audio/m/f6a19fe5ab494e1fa51bb1476d583a44/",
+          "title": "Abby: English Woman (US) - Audiobook",
+          "status": "a validar"
+        },
+        "en-GB": {
+          "id": "f6a19fe5ab494e1fa51bb1476d583a44",
+          "url": "https://fish.audio/m/f6a19fe5ab494e1fa51bb1476d583a44/",
+          "title": "Abby: English Woman (US) - Audiobook (provisório, sem voz UK genérica)",
+          "status": "provisório"
+        },
+        "en-US": {
+          "id": "f6a19fe5ab494e1fa51bb1476d583a44",
+          "url": "https://fish.audio/m/f6a19fe5ab494e1fa51bb1476d583a44/",
+          "title": "Abby: English Woman (US) - Audiobook",
+          "status": "a validar"
+        },
+        "es-ES": {
+          "id": "2f9812acd7b345cd8f9f61cafe5a2806",
+          "url": "https://fish.audio/m/2f9812acd7b345cd8f9f61cafe5a2806/",
+          "title": "Ale Happy (provisório, sem voz ES genérica)",
+          "status": "provisório"
+        },
+        "es-MX": {
+          "id": "2f9812acd7b345cd8f9f61cafe5a2806",
+          "url": "https://fish.audio/m/2f9812acd7b345cd8f9f61cafe5a2806/",
+          "title": "Ale Happy",
+          "status": "a validar"
+        },
+        "pt-BR": {
+          "id": "",
+          "url": ""
+        }
+      }
+    },
+    "woman-2": {
+      "label": "Mulher 2",
+      "profile": "adulta ~30-45, confiante, profissional",
+      "voices": {
+        "default": {
+          "id": "bddf65d5a84c4a9aa36b7136bdac57a9",
+          "url": "https://fish.audio/m/bddf65d5a84c4a9aa36b7136bdac57a9/",
+          "title": "Women KatKat",
+          "status": "a validar"
+        },
+        "en-GB": {
+          "id": "bddf65d5a84c4a9aa36b7136bdac57a9",
+          "url": "https://fish.audio/m/bddf65d5a84c4a9aa36b7136bdac57a9/",
+          "title": "Women KatKat (provisório)",
+          "status": "provisório"
+        },
+        "en-US": {
+          "id": "bddf65d5a84c4a9aa36b7136bdac57a9",
+          "url": "https://fish.audio/m/bddf65d5a84c4a9aa36b7136bdac57a9/",
+          "title": "Women KatKat",
+          "status": "a validar"
+        },
+        "es-ES": {
+          "id": "5e816f5a0658460b960881a24733c418",
+          "url": "https://fish.audio/m/5e816f5a0658460b960881a24733c418/",
+          "title": "Mujer (provisório)",
+          "status": "provisório"
+        },
+        "es-MX": {
+          "id": "5e816f5a0658460b960881a24733c418",
+          "url": "https://fish.audio/m/5e816f5a0658460b960881a24733c418/",
+          "title": "Mujer",
+          "status": "a validar"
+        },
+        "pt-BR": {
+          "id": "",
+          "url": ""
+        }
+      }
+    },
+    "woman-3": {
+      "label": "Mulher 3",
+      "profile": "adulta ~40-55, acolhedora, madura",
+      "voices": {
+        "default": {
+          "id": "",
+          "url": ""
+        },
+        "en-GB": {
+          "id": "",
+          "url": ""
+        },
+        "en-US": {
+          "id": "",
+          "url": ""
+        },
+        "es-ES": {
+          "id": "",
+          "url": ""
+        },
+        "es-MX": {
+          "id": "",
+          "url": ""
+        },
+        "pt-BR": {
+          "id": "",
+          "url": ""
+        }
+      }
+    },
+    "boy-child": {
+      "label": "Menino pequeno",
+      "profile": "~6-9 anos",
+      "voices": {
+        "default": {
+          "id": "",
+          "url": ""
+        },
+        "en-GB": {
+          "id": "",
+          "url": ""
+        },
+        "en-US": {
+          "id": "",
+          "url": ""
+        },
+        "es-ES": {
+          "id": "",
+          "url": ""
+        },
+        "es-MX": {
+          "id": "",
+          "url": ""
+        },
+        "pt-BR": {
+          "id": "",
+          "url": ""
+        }
+      }
+    },
+    "girl-child": {
+      "label": "Menina pequena",
+      "profile": "~6-9 anos",
+      "voices": {
+        "default": {
+          "id": "",
+          "url": ""
+        },
+        "en-GB": {
+          "id": "",
+          "url": ""
+        },
+        "en-US": {
+          "id": "",
+          "url": ""
+        },
+        "es-ES": {
+          "id": "",
+          "url": ""
+        },
+        "es-MX": {
+          "id": "",
+          "url": ""
+        },
+        "pt-BR": {
+          "id": "",
+          "url": ""
+        }
+      }
+    },
+    "boy-teen": {
+      "label": "Adolescente menino",
+      "profile": "~14-17 anos",
+      "voices": {
+        "default": {
+          "id": "",
+          "url": ""
+        },
+        "en-GB": {
+          "id": "",
+          "url": ""
+        },
+        "en-US": {
+          "id": "",
+          "url": ""
+        },
+        "es-ES": {
+          "id": "",
+          "url": ""
+        },
+        "es-MX": {
+          "id": "",
+          "url": ""
+        },
+        "pt-BR": {
+          "id": "",
+          "url": ""
+        }
+      }
+    },
+    "girl-teen": {
+      "label": "Adolescente menina",
+      "profile": "~14-17 anos",
+      "voices": {
+        "default": {
+          "id": "",
+          "url": ""
+        },
+        "en-GB": {
+          "id": "",
+          "url": ""
+        },
+        "en-US": {
+          "id": "",
+          "url": ""
+        },
+        "es-ES": {
+          "id": "",
+          "url": ""
+        },
+        "es-MX": {
+          "id": "",
+          "url": ""
+        },
+        "pt-BR": {
+          "id": "",
+          "url": ""
+        }
+      }
+    },
+    "old-man": {
+      "label": "Senhor idoso",
+      "profile": "~70+, voz suave e um pouco rouca",
+      "voices": {
+        "default": {
+          "id": "",
+          "url": ""
+        },
+        "en-GB": {
+          "id": "",
+          "url": ""
+        },
+        "en-US": {
+          "id": "",
+          "url": ""
+        },
+        "es-ES": {
+          "id": "",
+          "url": ""
+        },
+        "es-MX": {
+          "id": "",
+          "url": ""
+        },
+        "pt-BR": {
+          "id": "",
+          "url": ""
+        }
+      }
+    },
+    "old-woman": {
+      "label": "Senhora idosa",
+      "profile": "~70+, voz doce e calma",
+      "voices": {
+        "default": {
+          "id": "",
+          "url": ""
+        },
+        "en-GB": {
+          "id": "",
+          "url": ""
+        },
+        "en-US": {
+          "id": "",
+          "url": ""
+        },
+        "es-ES": {
+          "id": "",
+          "url": ""
+        },
+        "es-MX": {
+          "id": "",
+          "url": ""
+        },
+        "pt-BR": {
+          "id": "",
+          "url": ""
+        }
+      }
+    }
+  }
+}
