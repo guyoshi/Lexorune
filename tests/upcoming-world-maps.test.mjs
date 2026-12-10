@@ -2,7 +2,7 @@ import {loadCurriculum} from "../scripts/curriculum-data.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {upcomingRoute,upcomingWorlds,upcomingTrails,forestPortal,readPreviewFocus,savePreviewFocus,previewPortalCrossing} from "../src/lib/upcoming-world-maps.ts";
+import {upcomingRoute,upcomingWorlds,upcomingTrails,roundedTrail,upcomingTrailPaths,forestPortal,readPreviewFocus,savePreviewFocus,previewPortalCrossing} from "../src/lib/upcoming-world-maps.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("all previews use exact planned phase IDs and order for all four locales",()=>{
  for(const locale of ["en-GB","en-US","es-ES","es-MX"]){
@@ -59,4 +59,28 @@ test("Desert finishes with the A1 checkpoint and keeps its locale-specific seven
  assert.equal(upcomingWorlds.desert.extras.length,5);assert.match(read("src/UpcomingWorldPreview.tsx"),/option value="desert"/);
  const planned=JSON.parse(read("curriculum/planning/expression-extras-prea1-b2.json")).units.filter(x=>x.world==="desert").map(x=>x.id);
  assert.deepEqual(upcomingWorlds.desert.extras.filter(x=>x.kind==="expression").map(x=>x.id),planned);
+});
+
+test("rounded trails preserve endpoints and pinned junctions without overshooting",()=>{
+ assert.equal(roundedTrail([]),"");
+ assert.equal(roundedTrail([[1,2]]),"M1 2");
+ const trail=roundedTrail([[0,0],[10,0],[10,10],[20,10]],new Set(["10,10"]),1);
+ assert.match(trail,/^M0 0 L/);assert.match(trail,/Q10 0 /);assert.match(trail,/L10 10/);assert.match(trail,/L20 10$/);
+ for(const world of ["forest","city","desert"]){
+ const paths=upcomingTrailPaths(world);assert.equal(paths.length,upcomingTrails[world].length);
+ assert.ok(paths.some(p=>p.includes(" Q")));assert.ok(paths.every(p=>!p.includes("NaN")));
+ }
+ assert.match(read("src/UpcomingWorldPreview.tsx"),/upcomingTrailPaths\(world\).*<path/);
+});
+test("desert physical trail network joins all eight phase anchors exactly",()=>{
+ const adjacency=new Map(),add=(a,b)=>{if(!adjacency.has(a))adjacency.set(a,new Set());adjacency.get(a).add(b);};
+ for(const trail of upcomingTrails.desert)for(let i=1;i<trail.length;i++){
+ const a=trail[i-1].join(","),b=trail[i].join(",");add(a,b);add(b,a);
+ }
+ const route=upcomingRoute("desert","en-GB"),start=route[0].xy.join(","),visited=new Set([start]),queue=[start];
+ while(queue.length){for(const node of adjacency.get(queue.shift())??[])if(!visited.has(node)){visited.add(node);queue.push(node);}}
+ assert.equal(visited.size,adjacency.size);
+ assert.ok(route.every(p=>visited.has(p.xy.join(","))));
+ assert.ok(adjacency.get("74,65").size>=3);assert.ok(adjacency.get("63,53").size>=3);
+ assert.ok(!adjacency.has("74,63")&&!adjacency.has("69,66"));
 });
