@@ -141,6 +141,18 @@
     {
       "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
       "file": "public/audio/sfx/lexovila-house-appear.mp3"
+    },
+    {
+      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
+      "file": "public/audio/sfx/hunt-tap.mp3"
+    },
+    {
+      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
+      "file": "public/audio/sfx/hunt-found.mp3"
+    },
+    {
+      "source": "generated in-repo (synthesised sine blips, original, no third-party material)",
+      "file": "public/audio/sfx/hunt-combo.mp3"
     }
   ],
   "packCuts": [

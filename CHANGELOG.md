@@ -1,4 +1,9 @@
 # Changelog
+## 10/12/2026 — Caça ao Som reformulado
+- Cena de cais noturno com os objetos espalhados em posições que mudam a cada rodada; a palavra toca sozinha e o jogador toca no objeto.
+- Erro: o objeto tocado mostra e fala a própria palavra (ensina o que era). Acerto: faíscas, sequência ×N, avanço automático, estrelas no fim.
+- Novos sons: hunt-tap, hunt-found, hunt-combo (gerados no repositório).
+
 ## 10/12/2026 — Lexovila: balão, zoom; Mercado Encantado reformulado
 - Balão: rosto por morador (`public/lexovila/npc/faces`), botão "?" redondo pequeno, balão mais bonito.
 - Mapa: zoom por pinça/roda com limites e transição suave.
