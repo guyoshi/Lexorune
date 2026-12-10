@@ -29,7 +29,7 @@ fs.writeFileSync(path.join(root, "cue-sheet.csv"), csv);
 // manifesto para o catálogo/cinema
 const manifest = {
   id: F.id, version: F.version, title: F.title, durationSeconds: F.duration, fps: F.fps, width: F.width, height: F.height, audience: F.audience,
-  media: { videos: Object.fromEntries(langs.map(l => [l, `${slug}.${l}.mp4`])), poster: "poster.webp",
+  media: { live: { script: "film.js", data: "film-data.js", timing: Object.fromEntries(langs.map(l => [l, `timing/${l}.json`])) }, audio: Object.fromEntries(langs.map(l => [l, `${slug}.${l}.webm`])), poster: "poster.webp",
     subtitles: Object.keys(tracks).map(c => ({ srclang: c, kind: c === "pt-BR" ? "captions-support" : "subtitles", file: `${slug}.${c}.vtt` })) },
   voiceLocales: F.voiceLocales, scenes: F.scenes,
   lines: F.lines.map(L => ({ id: L.id, speaker: L.speaker, start: L.start, end: L.end, en: L.en, es: L.es, pt: L.pt, novelty: !!L.novelty,

@@ -27,7 +27,7 @@ window.FILM = {
     barista: { name: { en: "Barista", es: "Camarero", "pt-BR": "Atendente" }, color: "#5FA88A", cast: { role: "man-1", pitch: 0 } }
   },
   voiceLocales: ["en-GB", "en-US", "es-ES", "es-MX"],
-  videos: { en: "en-US", es: "es-MX" },   // MP4 por idioma -> locale das vozes usadas
+  videos: { en: "en-US", es: "es-MX" },   // áudio por idioma (Opus) -> locale das vozes usadas; visual desenhado ao vivo
   status: "Vozes Fish (elenco fixo). Assistir não conta como domínio.",
   // Cada fala: texto literal por idioma-alvo + tradução de apoio PT-BR.
   lines: [
