@@ -11,10 +11,11 @@ try{
  const theme=variant.endsWith("GB")||variant.endsWith("ES")?"light":"dark";
  const ui=variant.endsWith("US")||variant.endsWith("ES")?"en-GB":"pt-BR",en=ui==="en-GB",l=(pt,gb)=>en?gb:pt;
  const c=await browser.newContext({viewport:{width:360,height:640},isMobile:true,hasTouch:true,locale:ui,colorScheme:theme,permissions:["microphone"]});
- await c.addInitScript(({theme,ui})=>{localStorage.setItem("lexorune:ui-locale",ui);document.documentElement.dataset.theme=theme;},{theme,ui});
+ await c.addInitScript(({theme,ui})=>{localStorage.setItem("lexorune:ui-locale",ui);},{theme,ui});
  await c.route("https://**/*",r=>r.abort()); // Deliberate external media/network loss. No learner writes or paid services.
  const p=await c.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));p.setDefaultTimeout(12000);
  await p.goto(origin+"/tests/studio-preview.html?greetings=1");
+ await p.evaluate(theme=>{document.documentElement.dataset.theme=theme;},theme);
  const card=p.locator(".studio-card").filter({has:p.getByRole("heading",{name:l("Nova aula de Cumprimentos","New Greetings lesson"),exact:true})});
  const click=(pt,gb)=>card.getByRole("button",{name:l(pt,gb),exact:true}).click();
  await card.getByLabel(l("Variante da nova aula","New lesson variety")).selectOption(variant);
