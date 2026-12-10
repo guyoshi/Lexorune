@@ -10,6 +10,7 @@ on:
       - 'src/lib/native-review-clips.ts'
       - 'src/lib/video-health.ts'
       - 'scripts/check-video-health.mjs'
+      - 'scripts/find-native-video.mjs'
       - 'public/media/native/**'
   schedule:
     - cron: '17 6 * * *'
@@ -28,6 +29,11 @@ jobs:
       - run: node scripts/check-external-media.mjs
       - run: node --experimental-strip-types scripts/check-video-health.mjs
         if: always()
+      - name: Resolve current Commons preview renditions if a check fails
+        if: failure() && github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          node --experimental-strip-types --input-type=module -e 'import {resolveVideos} from "./scripts/find-native-video.mjs"; import {referenceReviewClips} from "./src/lib/native-review-clips.ts"; const titles=referenceReviewClips.map(c=>decodeURIComponent(new URL(c.source).pathname.slice(6)).replaceAll("_"," ")); console.log(JSON.stringify(await resolveVideos(titles),null,2));'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
