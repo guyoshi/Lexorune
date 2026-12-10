@@ -1,9 +1,9 @@
 import {approvedNativeClips} from "./native-examples.ts";
-import {referenceReviewClips,referenceReviewPhrases} from "./native-review-clips.ts";
-export type VideoHealthItem={id:string;title:string;phase:string;variant:string;scope:"lesson"|"preview";src:string;source:string;start:number;end:number;captions?:string};
+import {referenceReviewClips,referenceReviewPhrases,referenceReviewAlternates} from "./native-review-clips.ts";
+export type VideoHealthItem={id:string;title:string;phase:string;variant:string;scope:"lesson"|"preview";src:string;source:string;start:number;end:number;captions?:string;alternates?:readonly string[]};
 export const videoHealthItems:readonly VideoHealthItem[]=[
  ...approvedNativeClips.map(c=>({id:c.id,title:c.phrase,phase:c.phase,variant:c.variant,scope:"lesson" as const,src:c.src,source:c.source,start:0,end:c.durationSeconds,captions:c.captions})),
- ...referenceReviewClips.map(c=>({id:c.id,title:referenceReviewPhrases[c.id]??c.transcript,phase:"island.greet",variant:c.region,scope:"preview" as const,src:c.src,source:c.source,start:c.start,end:c.end}))
+ ...referenceReviewClips.map(c=>({id:c.id,title:referenceReviewPhrases[c.id]??c.transcript,phase:"island.greet",variant:c.region,scope:"preview" as const,src:c.src,source:c.source,start:c.start,end:c.end,alternates:referenceReviewAlternates[c.id]}))
 ];
 export type VideoHealthStatus="available"|"unavailable"|"timeout"|"invalid";
 export function validVideoHealthItem(c:VideoHealthItem){

@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 import {collectionCatalogue} from "../src/lib/collections/catalogue.ts";
+import {lostTravellerBooks} from "../src/lib/collections/lost-traveller.ts";
 import {roomPresentation} from "../src/lib/collections/presentation.ts";
-import {validCollectionItem,eligibleCollection,collectionKey,parseCollectionProgress,updateCollectionProgress,narrationRows} from "../src/lib/collections/model.ts";
+import {validCollectionItem,eligibleCollection,itemKey,collectionKey,parseCollectionProgress,updateCollectionProgress,narrationRows} from "../src/lib/collections/model.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 // Synthetic fixture only, not a published book or a learner unlock.
 const book={kind:"library",id:"fixture-book",version:1,locale:"en-GB",title:"Fixture",description:["Teste","Test"],minutes:1,requiredPhases:["village.profile","village.home"],rights:{kind:"original",credit:"Synthetic test",reviewedOn:"2026-12-09"},genre:"adventure",pages:[[{text:"Hello!",glossary:[{term:"Hello",meaning:["Olá","Hello"]}]}],[{text:"Thank you."}]],narration:"approved-course-audio"};
@@ -19,7 +20,7 @@ test("audio catalogue accepts approved short narration, never free-form generati
  const film={...book,kind:"cinema",requiredPhases:["city.menu"],video:"/collections/films/example.mp4",captions:"/collections/films/example.vtt",transcript:["Hello"]};assert.ok(validCollectionItem(film));assert.equal(validCollectionItem({...film,video:"https://example.com/film.mp4"}),false);assert.equal(validCollectionItem({...film,captions:"/collections/../secret.vtt"}),false);
  for(const item of collectionCatalogue){assert.ok(validCollectionItem(item));for(const path of [item.cover,item.kind==="cinema"?item.video:null,item.kind==="cinema"?item.captions:null].filter(Boolean))assert.ok(existsSync(new URL("../public"+path,import.meta.url)),path);}
  assert.equal(new Set(collectionCatalogue.map(x=>x.locale+":"+x.id+":v"+x.version)).size,collectionCatalogue.length);
- for(const room of Object.values(roomPresentation))for(const path of [room.background,room.music?.url,...Object.values(room.effects)].filter(Boolean))assert.ok(existsSync(new URL("../public"+path,import.meta.url)),path);
+ for(const room of Object.values(roomPresentation))for(const path of [room.background,room.music?.url,room.ambience?.url,...Object.values(room.effects)].filter(Boolean))assert.ok(existsSync(new URL("../public"+path,import.meta.url)),path);
 });
 test("room transitions cover the mounted map, restore audio, respect reduced motion and stay gated",()=>{
  const room=read("src/RoomExperience.tsx"),css=read("src/room-experience.css"),learner=read("src/VillageLearnerMap.tsx"),preview=read("src/UpcomingWorldPreview.tsx"),studio=read("src/Studio.tsx");assert.match(room,/el.showModal\(\)/);assert.match(room,/enter-close/);assert.match(room,/exit-open/);assert.match(room,/prefers-reduced-motion/);assert.match(room,/setAudioScene\(originalScene.current\)/);assert.match(css,/room-cinema .room-transition-left/);assert.match(learner,/library&&eligible&&<DeferredScreen>/);assert.match(learner,/village.profile.*approved/);assert.match(preview,/<RoomExperience kind=\{room\}.*preview/);assert.match(studio,/section==="spaces"&&<StudioSpaces/);
@@ -42,8 +43,33 @@ test("continuous listening, distinct page and arcade transitions, and empty engi
 
 import {createHash} from "node:crypto";
 test("uploaded room audio has verified bytes, quiet scene mix and one deliberate effect per action",()=>{
- const manifest=JSON.parse(read("docs/game/SOUND_ASSETS.json"));assert.equal(manifest.roomAssets.length,11);
+ const manifest=JSON.parse(read("docs/game/SOUND_ASSETS.json"));assert.equal(manifest.roomAssets.length,12);
  for(const row of manifest.roomAssets){const bytes=readFileSync(new URL("../"+row.file,import.meta.url));assert.equal(bytes.length,row.bytes);assert.equal(createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex"),row.sha);}
- assert.equal(roomPresentation.library.music.volume,.065);assert.equal(roomPresentation.games.music.volume,.045);assert.equal(roomPresentation.cinema.music,null);assert.notEqual(roomPresentation.cinema.effects.open,roomPresentation.cinema.effects.close);assert.equal(roomPresentation.games.effects.open,undefined);assert.equal(roomPresentation.cinema.effects.select,"/audio/sfx/cinema-clapper.mp3");
+ assert.equal(roomPresentation.library.music.volume,.12);assert.equal(roomPresentation.library.ambience.volume,.035);assert.ok(roomPresentation.library.ambience.volume<roomPresentation.library.music.volume);assert.equal(roomPresentation.library.ambience.url,"/audio/ambience/library.mp3");assert.equal(roomPresentation.games.music.volume,.045);assert.equal(roomPresentation.cinema.music,null);assert.notEqual(roomPresentation.cinema.effects.open,roomPresentation.cinema.effects.close);assert.equal(roomPresentation.games.effects.open,undefined);assert.equal(roomPresentation.cinema.effects.select,"/audio/sfx/cinema-clapper.mp3");
  const room=read("src/RoomExperience.tsx"),collection=read("src/RoomCollection.tsx");assert.match(room,/lastEffect.current!==phase/);assert.match(collection,/data-sfx="none" onClick=\{\(\)=>open\(item\)\}/);assert.match(collection,/data-sfx="none" onClick=\{\(\)=>move\(page\+1\)\}/);
+});
+
+test("first illustrated book has four distinct variants, exact regional ticket, eight scenes and gated readable assets",()=>{
+ assert.equal(lostTravellerBooks.length,4);
+ assert.deepEqual(lostTravellerBooks.map(b=>b.locale),["en-GB","en-US","es-ES","es-MX"]);
+ assert.equal(lostTravellerBooks[0].title,"The Lost Traveller");
+ assert.equal(lostTravellerBooks[1].title,"The Lost Traveler");
+ assert.equal(lostTravellerBooks[2].pages[6][1].text,"Es un billete.");
+ assert.equal(lostTravellerBooks[3].pages[6][1].text,"Es un boleto.");
+ for(const book of lostTravellerBooks){
+  assert.ok(validCollectionItem(book),book.locale);assert.equal(book.pages.length,8);assert.equal(book.illustrations?.length,8);
+  assert.equal(eligibleCollection([book],"library",book.locale,book.requiredPhases.filter(x=>x!=="island.boss")).length,0);
+  assert.equal(eligibleCollection([book],"library",book.locale,book.requiredPhases).length,1);
+  for(const path of [book.cover,...book.illustrations.map(x=>x.src)]){
+   const image=readFileSync(new URL("../public"+path,import.meta.url));
+   assert.ok(image.length>50_000&&image.length<500_000,path);
+   assert.equal(image.toString("ascii",0,4),"RIFF");assert.equal(image.toString("ascii",8,12),"WEBP");
+  }
+  assert.equal(book.questions.length,3);
+  assert.ok(book.pages.flat().every(s=>!/[|/]/.test(s.text)),book.locale);
+ }
+ const b=lostTravellerBooks[0],state=updateCollectionProgress({},b,{seen:true,completed:true,difficulty:"hard"});
+ assert.equal(parseCollectionProgress(state)[itemKey(b)].difficulty,"hard");
+ assert.equal(parseCollectionProgress({"lost-traveller-en-gb:v1":{seen:true,completed:true,position:0,difficulty:"invalid"}})[itemKey(b)].difficulty,undefined);
+ assert.equal(updateCollectionProgress(state,b,{position:4})[itemKey(b)].difficulty,"hard");
 });

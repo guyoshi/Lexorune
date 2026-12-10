@@ -11,7 +11,7 @@ import {roomPresentation} from "./lib/collections/presentation";
 import {getAudioScene,setAudioScene,playRoomEffect} from "./lib/sfx";
 import "./room-experience.css";
 type Phase="enter-close"|"enter-open"|"room"|"exit-close"|"exit-open";
-export function RoomExperience({kind,variant,adventureId,approved,preview=false,previewItems,onExit}:{kind:RoomKind;variant:string;adventureId?:string;approved:readonly string[];preview?:boolean;previewItems?:readonly CollectionItem[];onExit:()=>void}){
+export function RoomExperience({kind,variant,adventureId,approved,preview=false,previewItems,onReviewPhase,onExit}:{kind:RoomKind;variant:string;adventureId?:string;approved:readonly string[];preview?:boolean;previewItems?:readonly CollectionItem[];onReviewPhase?:(phaseId:string)=>void;onExit:()=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,title=l(...roomNames[kind]);
  const [reduced]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches),[phase,setPhase]=useState<Phase>(reduced?"room":"enter-close"),[artFailed,setArtFailed]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null),back=useRef<HTMLButtonElement>(null),done=useRef(onExit),originalScene=useRef(getAudioScene());done.current=onExit;
@@ -36,7 +36,7 @@ export function RoomExperience({kind,variant,adventureId,approved,preview=false,
  {art&&!artFailed&&!show&&<img className="room-preload" src={art} alt="" aria-hidden="true" loading="eager" onError={()=>setArtFailed(true)}/>}
  {show&&<div className={"room-interior"+(hasArt?" has-room-art":"")}>{hasArt&&art&&<img className="room-background" src={art} alt="" decoding="async" onError={()=>setArtFailed(true)}/>}<header className="room-header"><button ref={back} type="button" className="secondary room-inline" data-sfx="none" onClick={leave} aria-label={l("Voltar ao mapa","Back to map")}><RuneIcon name="back"/>{l("Mapa","Map")}</button><h1>{title}</h1>{preview&&<small>{l("Prévia","Preview")}</small>}</header>
  <div className="room-hero" aria-hidden="true">{hasArt?null:kind==="library"?<LibraryBackdrop/>:<div className="room-placeholder-art" aria-hidden="true">{kind==="cinema"?<><div className="room-screen"/><div className="room-seats"><i/><i/><i/><i/><i/></div></>:<div className="room-machines"><i/><i/><i/><i/></div>}</div>}</div>
- <RoomCollection kind={kind} variant={variant} adventureId={adventureId} approved={approved} preview={preview} previewItems={previewItems} active={phase==="room"||reduced}/></div>}
+ <RoomCollection kind={kind} variant={variant} adventureId={adventureId} approved={approved} preview={preview} previewItems={previewItems} onReviewPhase={onReviewPhase} active={phase==="room"||reduced}/></div>}
  {phase!=="room"&&<div className="room-transition" aria-hidden="true"><div className="room-transition-left"/><div className="room-transition-right"/></div>}
  </dialog>;
 }

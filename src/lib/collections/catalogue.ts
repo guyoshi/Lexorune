@@ -1,6 +1,7 @@
 import type {Book,Film,Game,CollectionItem} from "./model.ts";
 // Add reviewed, rights-cleared items here. Never publish placeholder titles.
-export const books:readonly Book[]=[];
+import {lostTravellerBooks} from "./lost-traveller.ts";
+export const books:readonly Book[]=lostTravellerBooks;
 export const films:readonly Film[]=[];
 export const games:readonly Game[]=[];
 export const collectionCatalogue:readonly CollectionItem[]=[...books,...films,...games];

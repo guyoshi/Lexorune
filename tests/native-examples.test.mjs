@@ -23,6 +23,7 @@ test("no YouGlish request or learner video without reviewed media",()=>{
  assert.equal(nativeClipFor(key),undefined);
  const clip={...key,id:"fixture",provider:"local",src:"/media/native/fixture.mp4",captions:"/media/native/fixture.vtt",source:"fixture",rights:"fixture",reviewedOn:"2026-12-10",durationSeconds:3,transcript:"Buenos días",approved:true};
  assert.equal(nativeClipFor(key,[clip]),clip);
+ const backup={...clip,id:"backup",src:"/media/native/backup.mp4"};assert.equal(nativeClipFor(key,[clip,{...backup,variant:"es-MX"},backup],[clip.id]),backup);assert.equal(nativeClipFor(key,[clip,backup],[clip.id,backup.id]),undefined);
  assert.equal(nativeClipFor({...key,variant:"es-MX"},[clip]),undefined);
  assert.equal(nativeClipFor(key,[{...clip,src:"https://example.invalid/video.mp4"}]),undefined);
  assert.equal(nativeClipFor(key,[{...clip,approved:false}]),undefined);

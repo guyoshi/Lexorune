@@ -30,7 +30,7 @@ let enabled=savedPreference(),ctx:AudioContext|null=null,unlocked=false,launchAt
 const cache=new Map<string,Promise<AudioBuffer>>(),played=new Set<string>(),last:Partial<Record<SfxName,number>>={};
 const shots=new Set<{source:AudioBufferSourceNode;gain:GainNode;name:SfxName}>();
 const ducks=new Set<symbol>();
-type Track={scene:Exclude<AudioScene,"silent">;audio:HTMLAudioElement;source:MediaElementAudioSourceNode;gain:GainNode;timer:ReturnType<typeof setTimeout>|null};
+type Track={scene:Exclude<AudioScene,"silent">;audio:HTMLAudioElement;source:MediaElementAudioSourceNode;gain:GainNode;timer:ReturnType<typeof setTimeout>|null;volume:number;ambience?:Track;disposed?:boolean};
 let current:Track|null=null,pending:Track|null=null;
 const retiring=new Set<Track>();
 const visible=()=>typeof document!=="undefined"&&!document.hidden;
@@ -38,10 +38,10 @@ function audioContext(){if(typeof window==="undefined")return null;if(!ctx){cons
 // Reuse only a context already unlocked by a trusted interaction. No autoplay-policy bypass.
 export function coursePlaybackContext():AudioContext|null{return unlocked&&visible()&&ctx?.state==="running"?ctx:null;}
 function stopShots(){epoch++;for(const x of shots){try{x.source.stop();x.source.disconnect();x.gain.disconnect();}catch{}}shots.clear();}
-function dispose(t:Track){if(t.timer!==null)clearTimeout(t.timer);t.timer=null;t.audio.pause();t.audio.removeAttribute("src");t.audio.load();try{t.source.disconnect();t.gain.disconnect();}catch{}retiring.delete(t);}
+function dispose(t:Track){if(t.disposed)return;t.disposed=true;if(t.ambience){dispose(t.ambience);t.ambience=undefined;}if(t.timer!==null)clearTimeout(t.timer);t.timer=null;t.audio.pause();t.audio.removeAttribute("src");t.audio.load();try{t.source.disconnect();t.gain.disconnect();}catch{}retiring.delete(t);}
 function stopTracks(){if(pending){const p=pending;pending=null;dispose(p);}if(current){dispose(current);current=null;}for(const t of [...retiring])dispose(t);}
-function target(t:Track){return ducks.size||!mix.musicEnabled?0:(sceneTracks[t.scene]?.volume??0)*(mix.musicVolume/16);}
-function fade(t:Track,to:number,seconds=CROSSFADE_SECONDS){if(!ctx)return;const now=ctx.currentTime,p=t.gain.gain;p.cancelScheduledValues(now);p.setValueAtTime(p.value,now);p.linearRampToValueAtTime(to,now+seconds);}
+function target(t:Track){return ducks.size||!mix.musicEnabled?0:t.volume*(mix.musicVolume/16);}
+function fade(t:Track,to:number,seconds=CROSSFADE_SECONDS){if(!ctx)return;const now=ctx.currentTime,p=t.gain.gain;p.cancelScheduledValues(now);p.setValueAtTime(p.value,now);p.linearRampToValueAtTime(to,now+seconds);if(t.ambience)fade(t.ambience,to===0?0:to*t.ambience.volume/t.volume,seconds);}
 function retire(t:Track,seconds=CROSSFADE_SECONDS){if(seconds<=0){dispose(t);return;}retiring.add(t);fade(t,0,seconds);t.timer=setTimeout(()=>dispose(t),seconds*1000+80);}
 function reconcile(){
  if(!mix.musicEnabled||mix.musicVolume===0||!visible()){stopTracks();return;}
@@ -51,8 +51,9 @@ function reconcile(){
  if(current?.scene===desired){return;}
  if(pending?.scene===desired)return;
  const c=ctx,scene=desired,spec=sceneTracks[scene];if(!spec||scene==="silent")return;
- try{const audio=new Audio(spec.url);audio.preload="none";audio.loop=true;const source=c.createMediaElementSource(audio),gain=c.createGain();gain.gain.value=0;source.connect(gain).connect(c.destination);const t:Track={scene,audio,source,gain,timer:null};pending=t;
-  void audio.play().then(()=>{if(pending!==t||!mix.musicEnabled||mix.musicVolume===0||!visible()||desired!==scene){dispose(t);return;}pending=null;const previous=current;current=t;if(previous)retire(previous);fade(t,target(t));}).catch(()=>{if(pending===t)pending=null;dispose(t);});
+ try{const makeTrack=(trackSpec:{url:string;volume:number}):Track=>{const audio=new Audio(trackSpec.url);audio.preload="none";audio.loop=true;const source=c.createMediaElementSource(audio),gain=c.createGain();gain.gain.value=0;source.connect(gain).connect(c.destination);return {scene,audio,source,gain,timer:null,volume:trackSpec.volume};};const t=makeTrack(spec);pending=t;
+  if(scene==="library"&&roomPresentation.library.ambience){try{const layer=makeTrack(roomPresentation.library.ambience);t.ambience=layer;void layer.audio.play().then(()=>{if(t.disposed||current!==t&&pending!==t){dispose(layer);return;}if(current===t)fade(layer,target(layer));}).catch(()=>{dispose(layer);if(t.ambience===layer)t.ambience=undefined;});}catch{/* Optional ambience must not block piano. */}}
+  void t.audio.play().then(()=>{if(pending!==t||!mix.musicEnabled||mix.musicVolume===0||!visible()||desired!==scene){dispose(t);return;}pending=null;const previous=current;current=t;if(previous)retire(previous);fade(t,target(t));}).catch(()=>{if(pending===t)pending=null;dispose(t);});
  }catch{/* Audio must never prevent study. */}
 }
 function reconcileSoon(){if(scheduled)return;scheduled=true;queueMicrotask(()=>{scheduled=false;reconcile();});}

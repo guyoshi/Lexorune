@@ -32,6 +32,6 @@ export function transcriptContainsExpression(phrase:string,transcript:string){
  const target=words(phrase),spoken=words(transcript);
  return !!target&&(" "+spoken+" ").includes(" "+target+" ");
 }
-export function nativeClipFor(key:NativeExampleKey,clips:readonly LicensedNativeClip[]=approvedNativeClips){
- return clips.find(c=>c.approved===true&&c.provider==="local"&&c.phase===key.phase&&c.chunk===key.chunk&&c.variant===key.variant&&c.phrase===key.phrase&&c.durationSeconds>=1&&c.durationSeconds<=12&&/^\/media\/native\/[a-zA-Z0-9_-]+\.mp4$/.test(c.src)&&/^\/media\/native\/[a-zA-Z0-9_-]+\.vtt$/.test(c.captions)&&!!c.source.trim()&&!!c.rights.trim()&&transcriptContainsExpression(key.phrase,c.transcript)&&/^\d{4}-\d{2}-\d{2}$/.test(c.reviewedOn));
+export function nativeClipFor(key:NativeExampleKey,clips:readonly LicensedNativeClip[]=approvedNativeClips,excluded:readonly string[]=[]){
+ return clips.find(c=>!excluded.includes(c.id)&&c.approved===true&&c.provider==="local"&&c.phase===key.phase&&c.chunk===key.chunk&&c.variant===key.variant&&c.phrase===key.phrase&&c.durationSeconds>=1&&c.durationSeconds<=12&&/^\/media\/native\/[a-zA-Z0-9_-]+\.mp4$/.test(c.src)&&/^\/media\/native\/[a-zA-Z0-9_-]+\.vtt$/.test(c.captions)&&!!c.source.trim()&&!!c.rights.trim()&&transcriptContainsExpression(key.phrase,c.transcript)&&/^\d{4}-\d{2}-\d{2}$/.test(c.reviewedOn));
 }

@@ -49,6 +49,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [game/LEARNING_DISCOVERIES_AND_MEDIA.md](game/LEARNING_DISCOVERIES_AND_MEDIA.md)
 - [game/LEXOLAND_ATLAS.md](game/LEXOLAND_ATLAS.md)
 - [game/LIBRARY_EDITORIAL_DESIGN.md](game/LIBRARY_EDITORIAL_DESIGN.md)
+- [game/LOST_TRAVELLER_AUDIO_CUES.md](game/LOST_TRAVELLER_AUDIO_CUES.md)
 - [game/MINIGAMES_CATALOG.md](game/MINIGAMES_CATALOG.md)
 - [game/MINIGAME_DESIGN_FOUNDATION.md](game/MINIGAME_DESIGN_FOUNDATION.md)
 - [game/NPC_CATALOG.md](game/NPC_CATALOG.md)
@@ -143,5 +144,6 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md](history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md)
 - [pedagogy/ISLAND_CORE_AUDIT.md](pedagogy/ISLAND_CORE_AUDIT.md)
 - [technical/GREETING_REVISION_CLIENT_CONTRACT.md](technical/GREETING_REVISION_CLIENT_CONTRACT.md)
+- [technical/GREETING_VIDEO_RESEARCH_2026-12-10.md](technical/GREETING_VIDEO_RESEARCH_2026-12-10.md)
 
 - [decisions/0018-native-ai-default-and-commercial-cost-gate.md](decisions/0018-native-ai-default-and-commercial-cost-gate.md)

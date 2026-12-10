@@ -98,3 +98,23 @@
 
 /* Fetch the room image while the entrance closes, without painting it over the map. */
 .room-preload{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* Illustrated book: text stays selectable alongside the picture. */
+.room-library .room-content{width:min(100%,1000px)}
+.room-book-spread{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;min-height:320px;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft)}
+.room-book-art{margin:0;min-width:0;background:#e4d7b6;display:grid;place-items:center}
+.room-book-art img{width:100%;height:100%;min-height:320px;max-height:62vh;object-fit:cover;display:block}
+.room-book-art>div{padding:24px;color:var(--ink);text-align:center}
+.room-book-spread .room-paper{border:0;border-left:2px solid var(--line);border-radius:0;display:flex;flex-direction:column;justify-content:center;gap:12px;box-shadow:inset 18px 0 25px #513e1b14}
+.room-speaker{display:block;color:var(--muted);font-size:.82rem;font-weight:700;margin-bottom:2px}
+.room-glossary-actions,.room-difficulty>div{display:flex;flex-wrap:wrap;gap:8px}
+.room-difficulty{border-top:1px solid var(--border);padding-top:12px}.room-difficulty p{margin:0 0 8px}
+.room-difficulty button[aria-pressed=true],.room-quiz-choices button[aria-pressed=true]{outline:3px solid var(--accent)}
+.room-quiz{display:grid;gap:10px}.room-quiz h3{margin:0}.room-quiz-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.room-quiz-choices button{min-height:76px;display:grid;place-items:center;gap:3px}.room-quiz-choices button span{font-size:1.55rem}
+@media(max-width:680px) and (orientation:portrait){.room-book-spread{grid-template-columns:1fr}.room-book-art img{height:auto;min-height:0;max-height:36vh;aspect-ratio:16/9;object-fit:cover}.room-book-spread .room-paper{border-left:0;border-top:2px solid var(--line);min-height:190px;box-shadow:inset 0 12px 20px #513e1b14}.room-quiz-choices{grid-template-columns:1fr}.room-quiz-choices button{min-height:50px;display:flex;justify-content:flex-start;padding:8px 14px}}
+
+.room-book-cover{margin:0;position:relative;overflow:hidden;border-radius:16px;background:#d6be94;aspect-ratio:16/9}
+.room-book-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.room-book-cover figcaption{position:absolute;inset:2% 16% auto;display:grid;place-items:center;min-height:22%;text-align:center;pointer-events:none}
+.room-book-cover h2{color:#2d2540;background:#f8ecd5e8;border:2px solid #8e6945;border-radius:12px;padding:.3em .6em;text-wrap:balance;font-size:clamp(1.4rem,3vw,2.4rem);box-shadow:0 6px 16px #2b1d2466}
+@media(max-width:680px){.room-book-cover figcaption{inset:2% 5% auto}.room-book-cover h2{font-size:clamp(1.1rem,5vw,1.6rem)}}

@@ -8,6 +8,14 @@ const english={id:"review-blender-sprite-fright-hello",lang:"en",region:"English
 // rights still require review. Neither candidate is approved for the learner catalogue.
 const morning={id:"review-life-with-father-morning",lang:"en",region:"English · archive (accent unverified; rights pending)",regionPt:"Inglês · filme de arquivo (sotaque e direitos pendentes)",source:"https://commons.wikimedia.org/wiki/File:Life_with_Father_(1947)_by_Michael_Curtiz.webm",timedText:"https://commons.wikimedia.org/wiki/TimedText:Life_with_Father_(1947)_by_Michael_Curtiz.webm.en.srt",src:"https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c3/Life_with_Father_(1947)_by_Michael_Curtiz.webm/Life_with_Father_(1947)_by_Michael_Curtiz.webm.240p.vp9.webm",start:149.504,end:151.586,transcript:"Good morning. Good morning.",credit:"Life with Father (1947) · Michael Curtiz · excerpt",licence:"US public domain; territory review pending",licenceUrl:"https://commons.wikimedia.org/wiki/File:Life_with_Father_(1947)_by_Michael_Curtiz.webm"};
 const afternoon={id:"review-nasa-good-afternoon",lang:"en",region:"English · broadcast (accent unverified; rights pending)",regionPt:"Inglês · transmissão (sotaque e direitos pendentes)",source:"https://commons.wikimedia.org/wiki/File:Hear_from_Record-Breaking_NASA_Astronaut_Christina_Koch.webm",timedText:"https://commons.wikimedia.org/wiki/TimedText:Hear_from_Record-Breaking_NASA_Astronaut_Christina_Koch.webm.en.srt",src:"https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b2/Hear_from_Record-Breaking_NASA_Astronaut_Christina_Koch.webm/Hear_from_Record-Breaking_NASA_Astronaut_Christina_Koch.webm.480p.vp9.webm",start:375.541,end:377.076,transcript:"Good afternoon.",credit:"NASA · press conference, 12 February 2020 · excerpt",licence:"NASA media; individual rights review pending",licenceUrl:"https://www.nasa.gov/nasa-brand-center/images-and-media/"};
+// Alternate renditions of the exact same source, returned by Commons videoinfo
+// in monitor run 48538271189. Preview only; network availability may vary.
+export const referenceReviewAlternates:Readonly<Record<string,readonly string[]>>=Object.freeze({
+ [spanish.id]:[spanish.src.replace(".360p.",".240p."),spanish.src.replace(".360p.",".480p.")],
+ [english.id]:[english.src.replace(".360p.",".240p."),english.src.replace(".360p.",".480p.")],
+ [morning.id]:[morning.src.replace(".240p.",".480p.")],
+ [afternoon.id]:[afternoon.src.replace(".480p.",".240p.")]
+});
 export const referenceReviewClips=Object.freeze([spanish,english,morning,afternoon]);
 export const referenceReviewPhrases:Readonly<Record<string,string>>=Object.freeze({[spanish.id]:"¡Hola!",[english.id]:"Hello!",[morning.id]:"Good morning!",[afternoon.id]:"Good afternoon!"});
 export function referenceReviewClip(key:NativeExampleKey){
