@@ -5,7 +5,6 @@ import type {Adventure} from "./lib/onboarding";
 import {useUi} from "./lib/i18n";
 import {TargetDisplay} from "./TargetDisplay";
 import {RuneIcon} from "./RuneIcon";
-import {StudioEntry} from "./StudioEntry";
 // Single settings/account menu in the header (slot #header-actions, rendered by App).
 export function AccountMenu({adventures,activeId,onSelect,onNew,onLogout,onStudio,onSettings,settingsCurrent=false}:{adventures:Adventure[];activeId?:string;onSelect:(id:string)=>void;onNew:()=>void;onLogout:()=>void;onStudio?:()=>void;onSettings?:()=>void;settingsCurrent?:boolean}){
  const {t}=useUi();
@@ -26,7 +25,7 @@ export function AccountMenu({adventures,activeId,onSelect,onNew,onLogout,onStudi
    {onSettings&&<button type="button" role="menuitem" className="secondary icon-action" aria-current={settingsCurrent?"page":undefined} onClick={run(onSettings)}><RuneIcon name="settings"/>{t("Configurações")}</button>}
    {others.map(a=><button key={a.id} type="button" role="menuitem" className="secondary" onClick={run(()=>onSelect(a.id))}>{t("Trocar para")} <TargetDisplay code={a.target_locale}/></button>)}
    {adventures.length<2&&<button type="button" role="menuitem" className="secondary icon-action" onClick={run(onNew)}><RuneIcon name="plus"/>{t("Nova aventura")}</button>}
-   {onStudio&&<StudioEntry menu onOpen={run(onStudio)}/>}
+   {onStudio&&<button type="button" role="menuitem" className="secondary settings-item" onClick={run(onStudio)}><RuneIcon name="shield"/>Lexorune Studio</button>}
    <button type="button" role="menuitem" className="secondary icon-action" onClick={run(onLogout)}><RuneIcon name="exit"/>{t("Sair")}</button>
   </div>}
  </div>,slot);
