@@ -9,7 +9,7 @@ for(let i=0;i<40;i++){try{if((await fetch(origin)).ok)break;}catch{}await new Pr
 const now=Math.floor(Date.now()/1000),user={id:"e030b2b2-7ac0-4b1f-8ca0-55f34e252571",aud:"authenticated",role:"authenticated",email:"fixture@example.invalid",app_metadata:{},user_metadata:{},created_at:"2026-01-01T00:00:00Z"};
 const enc=x=>Buffer.from(JSON.stringify(x)).toString("base64url");
 const session={access_token:enc({alg:"HS256",typ:"JWT"})+"."+enc({sub:user.id,exp:now+3600,role:"authenticated"})+".fixture",refresh_token:"fixture-only",token_type:"bearer",expires_in:3600,expires_at:now+3600,user};
-async function network(c,google=false){
+async function network(c,google=false,admin=false){
  let savedProfile=null;
  await c.route(api+"/**",async route=>{
  const req=route.request(),path=new URL(req.url()).pathname,headers={"access-control-allow-origin":origin,"access-control-allow-headers":"*","access-control-allow-methods":"GET,POST,PATCH,OPTIONS,DELETE","content-type":"application/json"};
@@ -18,7 +18,10 @@ async function network(c,google=false){
  if(path==="/auth/v1/token")return route.fulfill({headers,json:session});
  if(path==="/auth/v1/signup"){const data=req.postDataJSON()?.data??{};return route.fulfill({headers,json:{...session,user:{...user,user_metadata:data}}});}
  if(path==="/auth/v1/user")return route.fulfill({headers,json:user});
- if(path==="/functions/v1/studio")return route.fulfill({headers,json:{admin:false}});
+ if(path==="/functions/v1/studio"){
+  if(admin){const action=req.postDataJSON()?.action;await new Promise(r=>setTimeout(r,action==="snapshot"?850:450));return route.fulfill({headers,json:action==="snapshot"?{admin:true,metrics:{profiles:0,onboarded:0,active7:0,started7:0,completed7:0,review7:0,daily:[]},validations:[],asOf:"2026-12-10T00:00:00Z"}:{admin:true}});}
+  return route.fulfill({headers,json:{admin:false}});
+ }
  if(path==="/rest/v1/profiles"){if(req.method()==="POST"||req.method()==="PATCH"){savedProfile={...savedProfile,...req.postDataJSON()};return route.fulfill({headers,json:savedProfile});}return route.fulfill({headers,json:savedProfile});}
  return route.fulfill({headers,json:[]});
  });
@@ -55,6 +58,13 @@ try{
  assert.equal(await p.locator("#adventure-ui-language").count(),0);
  assert.equal(await p.evaluate(id=>localStorage.getItem("lexorune:first-target:"+id),user.id),"en-GB");
  await c.close();
+ const adminContext=await browser.newContext({...devices["Pixel 7"],locale:"en-GB"});await network(adminContext,false,true);const ap=await adminContext.newPage();await ap.goto(origin);
+ await ap.getByRole("button",{name:"I already have an account",exact:true}).click();
+ await ap.locator("#email").fill("fixture@example.invalid");await ap.locator("#password").fill("fixture-password-only");
+ const snapshotRequest=ap.waitForRequest(req=>req.url().includes("/functions/v1/studio")&&req.postDataJSON()?.action==="snapshot");
+ await ap.getByRole("button",{name:"Sign in",exact:true}).click();await snapshotRequest;
+ await ap.locator(".lexo-transition-overlay[data-phase=loading]").waitFor();assert.equal(await ap.locator(".lexo-transition-overlay").count(),1);assert.equal(await ap.getByText("Opening…",{exact:true}).count(),0);assert.equal(await ap.getByText("Checking access and data…",{exact:true}).count(),0);
+ await ap.locator(".lexo-transition-overlay").waitFor({state:"detached"});await ap.getByRole("heading",{name:"Lexorune Studio",exact:true}).waitFor();await adminContext.close();
 }finally{await browser.close();}
 const dir=await mkdtemp(join(tmpdir(),"lexorune-auth-"));
 try{

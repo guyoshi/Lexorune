@@ -39,6 +39,7 @@ import {ExchangePreferences} from "./ExchangePreferences";
 import {LearningMemory} from "./LearningMemory";
 import {StudioEntry} from "./StudioEntry";
 import {DeferredScreen} from "./DeferredScreen";
+import {LexoLoading} from "./LexoTransition";
 import {checkStudioAccess} from "./lib/studio-access";
 import {ReleaseNotice} from "./ReleaseNotice";
 import {SettingsView,SettingsSubpage} from "./SettingsView";
@@ -205,7 +206,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied,init
  const settingsPage=(current:"profile"|"edit"|"integration"|"memory"|"audioadmin",content:ReactNode,mobileNav=false)=><><SettingsSubpage current={current} hasAdventure={!!active} go={v=>setView(v)} onSection={section=>{setSettingsSection(section);setView("settings");}}>{content}</SettingsSubpage>{mobileNav?settingsNav:<div className="desktop-only settings-desktop-nav">{settingsNav}</div>}</>;
  const page=(()=>{
  if(view==="studio")return <DeferredScreen key="studio"><Studio onExit={()=>setView("home")} onLogout={leave}/></DeferredScreen>;
- if(loading||studioAccess==="checking")return <div className="app-splash"><img className="splash-logo" src="/icon.svg" alt=""/><img className="splash-lexo" src="/mascot/lexo-head-happy.webp" alt=""/><h2 id="heading" role="status">{t("Abrindo sua aventura…")}</h2></div>;
+ if(loading||studioAccess==="checking")return <LexoLoading/>;
  if(studioAccess==="unavailable"&&!allowLearnerFallback)return <><h2 id="heading">{locale==="en-GB"?"Could not verify Studio access":"Não foi possível verificar o acesso ao Studio"}</h2><p role="alert">{locale==="en-GB"?"Your sign-in succeeded, but the access check did not. Try again or explicitly continue to the game.":"O login foi concluído, mas a verificação de acesso falhou. Tente novamente ou escolha continuar no jogo."}</p><button onClick={()=>{setStudioAccess("checking");setStudioRetry(x=>x+1);}}>{t("Tentar novamente")}</button><button className="secondary" onClick={()=>setAllowLearnerFallback(true)}>{locale==="en-GB"?"Continue to game":"Continuar para o jogo"}</button><button className="text-button" onClick={leave}>{t("Sair")}</button></>;
  if(error||!profile)return <><h2 id="heading">{t("Não foi possível abrir sua conta")}</h2><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Tentar novamente")}</button><button className="secondary" onClick={leave}>{t("Sair")}</button></>;
  if(!profile.onboarding_complete)return <>{studioAccess==="allowed"?<button className="secondary settings-item" onClick={()=>setView("studio")}>Lexorune Studio</button>:<StudioEntry onOpen={()=>setView('studio')}/> }<ProfileWizard initial={profile} initialTarget={firstTarget||initialTargetAfterReset(userId,initialTarget)} onSave={async (p,target)=>{saveFirstTarget(userId,target);setFirstTarget(target);await saveProfile(p);writePendingTarget("");setView('home');}}/><button className="text-button" onClick={leave}>{t("Sair")}</button></>;

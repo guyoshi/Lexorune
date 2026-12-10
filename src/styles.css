@@ -771,3 +771,12 @@ html,body{overscroll-behavior-y:none}
  .adventure-dashboard .home-lexo-short-message .tip-box{width:min(230px,60vw)}
  .lesson-fit .tip-box,.bag-session .tip-box{max-height:50dvh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
 }
+
+/* One Lexo transition layer, above the app while real data/code is loading. */
+.lexo-transition-content{display:contents}
+.lexo-transition-overlay{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;min-height:100dvh;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:var(--bg,#e8f6ff);color:var(--ink,#30273d);opacity:1;transition:opacity 320ms ease-in-out;overscroll-behavior:contain}
+.lexo-transition-overlay[data-phase=fading]{opacity:0}
+.lexo-transition-character{display:grid;justify-items:center;gap:14px;text-align:center;max-width:320px}
+.lexo-transition-character img{display:block;width:clamp(104px,25vw,148px);height:auto;object-fit:contain;animation:mobile-splash-bob 1s ease-in-out infinite alternate}
+.lexo-transition-character p{font-weight:700;font-size:clamp(1rem,3.8vw,1.25rem);line-height:1.45;margin:0}
+@media(prefers-reduced-motion:reduce){.lexo-transition-overlay{transition:none}.lexo-transition-character img{animation:none}}
