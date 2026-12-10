@@ -83,6 +83,8 @@ export function availableRevisionReplays(status:RevisionStatus,done:RevisionNavi
 export const emptyNavigation:RevisionNavigation={oral:false,create:false};
 export function revisionNext(status:RevisionStatus,done:RevisionNavigation,now=Date.now()):RevisionStep{
  const runs=status.runs.filter(isCandidate),ev=status.revision_evidence;
+ // A remedial practice run opened after an unsuccessful challenge must resume, not disappear behind a completed practice run.
+ const active=runs.find(r=>!r.completed_at);if(active?.mode==="practice")return "lesson";if(active?.mode==="transfer"&&!ev&&done.oral&&done.create)return "challenge";
  if(ev?.retained_at)return "complete";
  if(ev)return Date.parse(ev.transfer_at)+86400000<=now?"retention":"waiting";
  if(!runs.some(r=>r.mode==="practice"&&r.completed_at))return "lesson";
