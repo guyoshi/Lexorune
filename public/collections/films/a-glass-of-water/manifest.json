@@ -1,0 +1,493 @@
+{
+  "id": "lexoland-film-001-a-glass-of-water",
+  "version": 1,
+  "title": {
+    "en": "A Glass of Water",
+    "es": "Un vaso de agua",
+    "pt-BR": "Um copo de água"
+  },
+  "durationSeconds": 42,
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "audience": "Pre-A1, após Mundo 1 (Ilha)",
+  "media": {
+    "mp4": "a-glass-of-water.mp4",
+    "poster": "a-glass-of-water.poster.webp",
+    "subtitles": [
+      {
+        "srclang": "en",
+        "kind": "subtitles",
+        "file": "subtitles/a-glass-of-water.en.vtt"
+      },
+      {
+        "srclang": "es",
+        "kind": "subtitles",
+        "file": "subtitles/a-glass-of-water.es.vtt"
+      },
+      {
+        "srclang": "pt-BR",
+        "kind": "captions-support",
+        "file": "subtitles/a-glass-of-water.pt-BR.vtt"
+      }
+    ],
+    "transcripts": [
+      {
+        "lang": "en",
+        "file": "subtitles/a-glass-of-water.transcript.en.txt"
+      },
+      {
+        "lang": "es",
+        "file": "subtitles/a-glass-of-water.transcript.es.txt"
+      },
+      {
+        "lang": "pt-BR",
+        "file": "subtitles/a-glass-of-water.transcript.pt-BR.txt"
+      }
+    ]
+  },
+  "voiceLocales": [
+    "en-GB",
+    "en-US",
+    "es-ES",
+    "es-MX"
+  ],
+  "scenes": [
+    {
+      "id": "S01-arrival",
+      "start": 0,
+      "end": 4,
+      "shot": "wide",
+      "note": "Ana chega cansada, mochila e mapa; sino da porta"
+    },
+    {
+      "id": "S02-greeting",
+      "start": 4,
+      "end": 8,
+      "shot": "two-shot",
+      "note": "Atendente sorri, Ana responde"
+    },
+    {
+      "id": "S03-order",
+      "start": 8,
+      "end": 13,
+      "shot": "medium-ana",
+      "note": "Ana aponta jarra e copo e pede"
+    },
+    {
+      "id": "S04-delivery",
+      "start": 13,
+      "end": 18,
+      "shot": "counter-close",
+      "note": "Atendente serve e entrega; Ana agradece"
+    },
+    {
+      "id": "S05-lost",
+      "start": 18,
+      "end": 23,
+      "shot": "close-ana",
+      "note": "Ana bebe, abre o mapa, confusa"
+    },
+    {
+      "id": "S06-help",
+      "start": 23,
+      "end": 31,
+      "shot": "two-shot→door",
+      "note": "Ana mostra o mapa; atendente aponta a estação pela porta"
+    },
+    {
+      "id": "S07-farewell",
+      "start": 31,
+      "end": 39,
+      "shot": "two-shot→wide",
+      "note": "Agradece, acena, sai rumo à estação"
+    },
+    {
+      "id": "S08-final",
+      "start": 39,
+      "end": 42,
+      "shot": "window-push",
+      "note": "Ana a caminho da estação; fecho"
+    }
+  ],
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "barista",
+      "start": 4.4,
+      "end": 5.32,
+      "en": "Good morning!",
+      "es": "¡Buenos días!",
+      "pt": "Bom dia!",
+      "novelty": false,
+      "files": {
+        "en-GB": "audio/voices/en-GB/L01-barista.wav",
+        "en-US": "audio/voices/en-US/L01-barista.wav",
+        "es-ES": "audio/voices/es-ES/L01-barista.wav",
+        "es-MX": "audio/voices/es-MX/L01-barista.wav"
+      }
+    },
+    {
+      "id": "L02",
+      "speaker": "ana",
+      "start": 6.2,
+      "end": 7.12,
+      "en": "Good morning!",
+      "es": "¡Buenos días!",
+      "pt": "Bom dia!",
+      "novelty": false,
+      "files": {
+        "en-GB": "audio/voices/en-GB/L02-ana.wav",
+        "en-US": "audio/voices/en-US/L02-ana.wav",
+        "es-ES": "audio/voices/es-ES/L02-ana.wav",
+        "es-MX": "audio/voices/es-MX/L02-ana.wav"
+      }
+    },
+    {
+      "id": "L03",
+      "speaker": "ana",
+      "start": 8.7,
+      "end": 10.09,
+      "en": "I'd like water, please.",
+      "es": "Quisiera agua, por favor.",
+      "pt": "Eu queria água, por favor.",
+      "novelty": false,
+      "files": {
+        "en-GB": "audio/voices/en-GB/L03-ana.wav",
+        "en-US": "audio/voices/en-US/L03-ana.wav",
+        "es-ES": "audio/voices/es-ES/L03-ana.wav",
+        "es-MX": "audio/voices/es-MX/L03-ana.wav"
+      }
+    },
+    {
+      "id": "L04",
+      "speaker": "barista",
+      "start": 14.7,
+      "end": 15.4,
+      "en": "Here you are.",
+      "es": "Aquí tiene.",
+      "pt": "Aqui está.",
+      "novelty": true,
+      "files": {
+        "en-GB": "audio/voices/en-GB/L04-barista.wav",
+        "en-US": "audio/voices/en-US/L04-barista.wav",
+        "es-ES": "audio/voices/es-ES/L04-barista.wav",
+        "es-MX": "audio/voices/es-MX/L04-barista.wav"
+      }
+    },
+    {
+      "id": "L05",
+      "speaker": "ana",
+      "start": 16.4,
+      "end": 17.18,
+      "en": "Thank you!",
+      "es": "¡Gracias!",
+      "pt": "Obrigada!",
+      "novelty": false,
+      "files": {
+        "en-GB": "audio/voices/en-GB/L05-ana.wav",
+        "en-US": "audio/voices/en-US/L05-ana.wav",
+        "es-ES": "audio/voices/es-ES/L05-ana.wav",
+        "es-MX": "audio/voices/es-MX/L05-ana.wav"
+      }
+    },
+    {
+      "id": "L06",
+      "speaker": "ana",
+      "start": 21.2,
+      "end": 22.55,
+      "en": "I'm lost.",
+      "es": "Estoy perdida.",
+      "pt": "Estou perdida.",
+      "novelty": false,
+      "files": {
+        "en-GB": "audio/voices/en-GB/L06-ana.wav",
+        "en-US": "audio/voices/en-US/L06-ana.wav",
+        "es-ES": "audio/voices/es-ES/L06-ana.wav",
+        "es-MX": "audio/voices/es-MX/L06-ana.wav"
+      }
+    },
+    {
+      "id": "L07",
+      "speaker": "ana",
+      "start": 23.6,
+      "end": 24.51,
+      "en": "Can you help me?",
+      "es": "¿Puede ayudarme?",
+      "pt": "Pode me ajudar?",
+      "novelty": false,
+      "files": {
+        "en-GB": "audio/voices/en-GB/L07-ana.wav",
+        "en-US": "audio/voices/en-US/L07-ana.wav",
+        "es-ES": "audio/voices/es-ES/L07-ana.wav",
+        "es-MX": "audio/voices/es-MX/L07-ana.wav"
+      }
+    },
+    {
+      "id": "L08",
+      "speaker": "ana",
+      "start": 25.5,
+      "end": 26.78,
+      "en": "Where is the station?",
+      "es": "¿Dónde está la estación?",
+      "pt": "Onde fica a estação?",
+      "novelty": false,
+      "files": {
+        "en-GB": "audio/voices/en-GB/L08-ana.wav",
+        "en-US": "audio/voices/en-US/L08-ana.wav",
+        "es-ES": "audio/voices/es-ES/L08-ana.wav",
+        "es-MX": "audio/voices/es-MX/L08-ana.wav"
+      }
+    },
+    {
+      "id": "L09",
+      "speaker": "barista",
+      "start": 28.1,
+      "end": 28.72,
+      "en": "There!",
+      "es": "¡Allí!",
+      "pt": "Ali!",
+      "novelty": false,
+      "files": {
+        "en-GB": "audio/voices/en-GB/L09-barista.wav",
+        "en-US": "audio/voices/en-US/L09-barista.wav",
+        "es-ES": "audio/voices/es-ES/L09-barista.wav",
+        "es-MX": "audio/voices/es-MX/L09-barista.wav"
+      }
+    },
+    {
+      "id": "L10",
+      "speaker": "ana",
+      "start": 31.7,
+      "end": 32.89,
+      "en": "Thank you very much!",
+      "es": "¡Muchas gracias!",
+      "pt": "Muito obrigada!",
+      "novelty": false,
+      "files": {
+        "en-GB": "audio/voices/en-GB/L10-ana.wav",
+        "en-US": "audio/voices/en-US/L10-ana.wav",
+        "es-ES": "audio/voices/es-ES/L10-ana.wav",
+        "es-MX": "audio/voices/es-MX/L10-ana.wav"
+      }
+    },
+    {
+      "id": "L11",
+      "speaker": "barista",
+      "start": 34,
+      "end": 34.66,
+      "en": "Goodbye!",
+      "es": "¡Adiós!",
+      "pt": "Tchau!",
+      "novelty": false,
+      "files": {
+        "en-GB": "audio/voices/en-GB/L11-barista.wav",
+        "en-US": "audio/voices/en-US/L11-barista.wav",
+        "es-ES": "audio/voices/es-ES/L11-barista.wav",
+        "es-MX": "audio/voices/es-MX/L11-barista.wav"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Here you are.",
+      "es": "Aquí tiene.",
+      "pt": "Aqui está (entregando algo).",
+      "en_gloss": "Said when handing something over.",
+      "novelty": true
+    },
+    {
+      "en": "glass",
+      "es": "vaso",
+      "pt": "copo",
+      "en_gloss": "A cup made of glass, for water.",
+      "novelty": true
+    },
+    {
+      "en": "water",
+      "es": "agua",
+      "pt": "água"
+    },
+    {
+      "en": "station",
+      "es": "estación",
+      "pt": "estação"
+    },
+    {
+      "en": "lost",
+      "es": "perdida",
+      "pt": "perdida"
+    },
+    {
+      "en": "There!",
+      "es": "¡Allí!",
+      "pt": "Ali!"
+    }
+  ],
+  "interactive": {
+    "pauses": [
+      {
+        "id": "Q1",
+        "at": 13,
+        "question": {
+          "en": "What did Ana ask for?",
+          "es": "¿Qué pidió Ana?",
+          "pt-BR": "O que a Ana pediu?"
+        },
+        "options": [
+          {
+            "id": "water",
+            "icon": "glass",
+            "correct": true,
+            "label": {
+              "en": "Water",
+              "es": "Agua",
+              "pt-BR": "Água"
+            }
+          },
+          {
+            "id": "coffee",
+            "icon": "cup",
+            "label": {
+              "en": "Coffee",
+              "es": "Café",
+              "pt-BR": "Café"
+            }
+          }
+        ]
+      }
+    ],
+    "end": [
+      {
+        "id": "E1",
+        "question": {
+          "en": "What did Ana ask for?",
+          "es": "¿Qué pidió Ana?",
+          "pt-BR": "O que a Ana pediu?"
+        },
+        "options": [
+          {
+            "id": "water",
+            "icon": "glass",
+            "correct": true,
+            "label": {
+              "en": "Water",
+              "es": "Agua",
+              "pt-BR": "Água"
+            }
+          },
+          {
+            "id": "coffee",
+            "icon": "cup",
+            "label": {
+              "en": "Coffee",
+              "es": "Café",
+              "pt-BR": "Café"
+            }
+          }
+        ]
+      },
+      {
+        "id": "E2",
+        "question": {
+          "en": "Where is Ana going?",
+          "es": "¿Adónde va Ana?",
+          "pt-BR": "Para onde a Ana vai?"
+        },
+        "options": [
+          {
+            "id": "station",
+            "icon": "station",
+            "correct": true,
+            "label": {
+              "en": "The station",
+              "es": "La estación",
+              "pt-BR": "Estação"
+            }
+          },
+          {
+            "id": "beach",
+            "icon": "wave",
+            "label": {
+              "en": "The beach",
+              "es": "La playa",
+              "pt-BR": "Praia"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "id": "door-bell",
+      "file": "audio/sfx/door-bell.mp3",
+      "at": 0.45,
+      "gain": 0.55
+    },
+    {
+      "id": "steps-in",
+      "file": "audio/sfx/steps.mp3",
+      "at": 0.9,
+      "gain": 0.35
+    },
+    {
+      "id": "pour",
+      "file": "audio/sfx/pour.mp3",
+      "at": 13.55,
+      "gain": 0.45
+    },
+    {
+      "id": "glass-set",
+      "file": "audio/sfx/glass-set.mp3",
+      "at": 14.55,
+      "gain": 0.5
+    },
+    {
+      "id": "glass-set2",
+      "file": "audio/sfx/glass-set.mp3",
+      "at": 20.15,
+      "gain": 0.4
+    },
+    {
+      "id": "map-open",
+      "file": "audio/sfx/paper.mp3",
+      "at": 20.35,
+      "gain": 0.5
+    },
+    {
+      "id": "map-fold",
+      "file": "audio/sfx/paper.mp3",
+      "at": 30.7,
+      "gain": 0.4
+    },
+    {
+      "id": "steps-out",
+      "file": "audio/sfx/steps.mp3",
+      "at": 35.6,
+      "gain": 0.35
+    },
+    {
+      "id": "door-bell2",
+      "file": "audio/sfx/door-bell.mp3",
+      "at": 37.55,
+      "gain": 0.5
+    }
+  ],
+  "ambience": {
+    "file": "audio/ambience/cafe-room.mp3",
+    "gain": 0.22,
+    "duckTo": 0.12
+  },
+  "rights": {
+    "origin": "Original Lexorune (animação, cenário, personagens e efeitos sintetizados)",
+    "thirdParty": "nenhum",
+    "font": "Fredoka (SIL OFL 1.1) apenas no player",
+    "voices": "pendente — Fish Audio, vozes escolhidas pelo criador"
+  },
+  "status": "Prévia Studio; vozes não gravadas; não conta como domínio.",
+  "videos": {
+    "en-US": "a-glass-of-water.mp4",
+    "es-MX": "a-glass-of-water.es.mp4"
+  }
+}

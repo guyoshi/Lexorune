@@ -63,6 +63,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [game/OPTIONAL_ROOM_EXPERIENCE.md](game/OPTIONAL_ROOM_EXPERIENCE.md)
 - [game/WORLD_OPTIONAL_SPACES.md](game/WORLD_OPTIONAL_SPACES.md)
 - [history/DEVELOPMENT_RECORDS_2026-12-09.md](history/DEVELOPMENT_RECORDS_2026-12-09.md)
+- [management/FISH_AUDIO_COSTS.md](management/FISH_AUDIO_COSTS.md)
 - [management/IDEAS.md](management/IDEAS.md)
 - [management/MILESTONES.md](management/MILESTONES.md)
 - [pedagogy/ADAPTIVE_SYNC_PILOT.md](pedagogy/ADAPTIVE_SYNC_PILOT.md)

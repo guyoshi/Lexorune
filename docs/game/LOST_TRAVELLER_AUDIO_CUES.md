@@ -4,9 +4,9 @@
 ## Elenco e continuidade
 | Personagem | Papel | Voz aprovada |
 |---|---|---|
-| Ana | jovem mulher, curiosa; mesmo timbre em todas as oito cenas | pendente por locale |
-| guide | habitante do porto, homem adulto, acolhedor | pendente por locale |
-| clerk | atendente da estação, mulher adulta | pendente por locale |
+| Ana | jovem mulher, curiosa; mesmo timbre em todas as oito cenas | woman-1 (ver README do v1) |
+| guide | habitante do porto, homem adulto, acolhedor | man-1 (ver README do v1) |
+| clerk | atendente da estação, mulher adulta | woman-2 (ver README do v1) |
 
 O leitor agora usa arquivos MP3 locais por fala, na variante exata; sem arquivo, mantém leitura silenciosa. O glossário continua com reprodução opcional própria. Não usa voz do aparelho para substituir o audiolivro. Uma produção Fish futura precisa de referência, licença comercial, modelo, parâmetros, digest, orçamento e chave de cache por `voiceId + locale + texto + modelo + parâmetros + versão`; o catálogo atual deduplica por texto/locale e deve ser estendido antes de gerar falas de personagens distintos. Não associar voz de aula ou Lexo a estes papéis. Não sintetizar a partir desta ficha sem aprovação específica.
 
