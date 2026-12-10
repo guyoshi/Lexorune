@@ -1,7 +1,7 @@
 // G03-2 staged greeting curriculum. Not imported by the learner route or server.
 // Candidate content revision, NOT a new route_version or a migration.
 import type {TargetLocale,SupportLocale,CoreChunk,EarlyActivity,StudyMode,Bilingual} from "../../study/core.ts";
-import {support,gradeActivity} from "../../study/core.ts";
+import {support,gradeActivity,normaliseStudyAnswer} from "../../study/core.ts";
 import {earlyPhases} from "./content.ts";
 
 export const greetingContentRevision="greet-core-candidate-1";
@@ -64,7 +64,7 @@ export function compactGreetingActivities(locale:TargetLocale,mode:StudyMode):Ea
   // Complement listening with contextual choice rather than duplicating both for every item.
   chosen.add((i%2===0?"listen":"choose")+":"+u.chunk.id);
  }
- return old.filter(a=>mode!=="practice"||!["listen","choose"].includes(a.kind)||chosen.has(a.kind+":"+a.chunk.id)).map(a=>({...a,id:a.id.replace(greetingContentRevision,compactGreetingPreviewRevision)}));
+ return old.filter(a=>mode!=="practice"||!["listen","choose"].includes(a.kind)||chosen.has(a.kind+":"+a.chunk.id)).map(a=>({...a,id:a.id.replace(greetingContentRevision,compactGreetingPreviewRevision),chunk:a.chunk.id==="bye"?{...a.chunk,aliasesEn:[...a.chunk.aliasesEn,"See you","See you later"]}:a.chunk}));
 }
 export function compactGreetingPrompt(locale:TargetLocale,mode:StudyMode,a:EarlyActivity,ui:SupportLocale){
  if(mode==="practice"&&a.chunk.id==="morning")return ui==="en-GB"?"At 8 am, greet someone using the time of day.":"Às 8h, cumprimente alguém de acordo com o horário.";
@@ -76,3 +76,13 @@ export function greetingNaturalVariants(locale:TargetLocale,chunk:string):readon
  if(chunk==="bye")return locale.startsWith("es")?["¡Hasta luego!"]:["Bye!","See you!"];
  return [];
 }
+
+ // Restricted spelling feedback for already authored greeting aliases only.
+ export function gradeCompactGreeting(a:EarlyActivity,locale:TargetLocale,answer:string){
+  const result=gradeActivity(a,locale,answer);
+  if(result!=="incorrect"||a.kind!=="recall"||!locale.startsWith("es"))return {result};
+  const normal=normaliseStudyAnswer(answer);
+  // Only omitted acute accents in these specific greeting phrases; no ñ or other transformations.
+  const allowed=a.chunk.aliasesEs.find(x=>{const n=normaliseStudyAnswer(x);return /[áéíóú]/.test(n)&&n.replace(/[áéíóú]/g,ch=>({"á":"a","é":"e","í":"i","ó":"o","ú":"u"}[ch]!))===normal;});
+  return allowed?{result:"correct" as const,feedback_note:"spelling",corrected_form:allowed}:{result};
+ }
