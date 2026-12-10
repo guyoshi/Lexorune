@@ -1,4 +1,9 @@
 # Changelog
+## 10/12/2026 — Lexovila: balão, zoom; Mercado Encantado reformulado
+- Balão: rosto por morador (`public/lexovila/npc/faces`), botão "?" redondo pequeno, balão mais bonito.
+- Mapa: zoom por pinça/roda com limites e transição suave.
+- Mercado Encantado: tela única estilo Overcooked (armário/geladeira com estoque, mão de 1 item, mesa, estações).
+
 ## 10/12/2026 — Lexovila: caminhada, escalas, casas progressivas e diálogo estilo jogo
 - Rota de cada morador agora parte da porta da própria casa (ida e volta por pontos validados contra colisão, pausas nos pontos, quadro de passos 1-0-2-0 na direção do movimento); antes o coelho andava num quadrado de 42×48 px em volta do spawn com troca de quadros irregular. Movimento por requestAnimationFrame (~25 fps), fase própria por morador.
 - Escalas por objeto (`scale` opcional no layout, até 3): moradores 36 px (porta ≈ morador), flores 0,35, bancos 0,42/0,6, cercas 0,5, árvores 0,85; colisões ajustadas. Copas continuam passando por cima de quem está atrás (ordem por pé).

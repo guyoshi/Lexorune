@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 .stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .station{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:min(100%,190px);border:0;background:transparent;padding:0 2px 2px;isolation:isolate;transition:transform .15s}
 .station .art{position:absolute;inset:0 0 38px;z-index:-1;background:var(--art) center/contain no-repeat;filter:drop-shadow(0 6px 2px #43333e55);transition:filter .2s}
-.station:nth-child(1){--art:url('art/board.svg')}.station:nth-child(2){--art:url('art/stove.svg')}.station:nth-child(3){--art:url('art/fridge.svg')}
+.station:nth-child(1){--art:url('art/board.svg')}.station:nth-child(2){--art:url('art/stove.svg')}.station:nth-child(3){--art:url('art/table.svg')}
 .sitem{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 3px 0 #0003);line-height:1}.sitem .bd{position:absolute;right:-10px;bottom:-4px;font-size:16px}
 .slabel{background:var(--cream);border:2px solid var(--ink);border-radius:10px;padding:2px 7px;font-weight:800;font-size:12.5px;line-height:1.15;text-align:center}.slabel small{display:block;font-weight:500;font-size:10px;opacity:.75}
 .sbar{width:84%;height:8px;border-radius:5px;background:#0003;overflow:hidden}.sbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .12s linear}
@@ -43,6 +43,20 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 .crates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .crate{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 2px 6px;border:3px solid #67424e;border-radius:14px;background:linear-gradient(#f0c48c,#d29a60);box-shadow:0 5px 0 #64403f;font-size:11px;font-weight:800;transition:transform .1s,box-shadow .1s}
 .crate .ic{font-size:36px;line-height:1.05}.crate:active{transform:translateY(3px);box-shadow:0 2px 0 #64403f}.crate.sel{background:linear-gradient(#fff0a8,#f4cf79);transform:translateY(-3px)}
+
+.storerow{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;align-items:end}
+.storage{display:flex;flex-direction:column;align-items:center;gap:3px;border:3px solid #67424e;border-radius:16px;padding:8px 4px 5px;background:linear-gradient(#c58a55,#a56d3f);box-shadow:0 5px 0 #64403f;transition:transform .1s}
+.storage.cold{background:linear-gradient(#a6ecee,#6cc6cc);border-color:#2f6b7a;box-shadow:0 5px 0 #2f6b7a}
+.storage .sico{font-size:34px;line-height:1}.storage:active{transform:translateY(3px)}.storage.need{animation:pulseok 1s infinite;filter:drop-shadow(0 0 8px #fff27a)}.storage.open{outline:3px solid #fff27a}
+.tablebox{display:flex;flex-direction:column;align-items:center;gap:3px;border:3px solid #67424e;border-radius:16px;padding:6px 6px 5px;background:linear-gradient(#e9b77d,#b47847);box-shadow:0 5px 0 #64403f}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:100%}.slot{height:48px;border:2px dashed #67424e88;border-radius:11px;background:#fff3;font-size:28px;display:grid;place-items:center;position:relative;line-height:1;padding:0}
+.slot.has{border-style:solid;background:#fff9e8;animation:pop .25s ease both}.slot .bd{position:absolute;right:-2px;bottom:-2px;font-size:13px}.slot.free{background:#fff8;border-color:#e0a82a}
+.sheet{position:absolute;inset:0;z-index:9;display:grid;align-items:end;background:#21183966;padding:8px}
+.sheetcard{background:var(--cream);border:4px solid var(--ink);border-radius:22px;padding:10px;display:grid;gap:8px;animation:rin .25s ease both}
+.sheethead{display:flex;justify-content:space-between;align-items:center;font-size:16px}.sheethead button{width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;background:#fff;font-weight:900}
+.sheetitems{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px}
+.sitemb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;border:3px solid #67424e;border-radius:14px;background:linear-gradient(#f0c48c,#d29a60);box-shadow:0 4px 0 #64403f;font-weight:800;font-size:12px;position:relative}
+.sitemb .ic{font-size:38px;line-height:1}.sitemb small{font-weight:600;opacity:.75}.sitemb:disabled{filter:grayscale(1);opacity:.55}.sitemb .cnt{position:absolute;top:-6px;right:-6px;background:#352d55;color:#fff;border-radius:10px;padding:0 6px;font-size:11px}
 .handbar{display:flex;align-items:center;gap:10px;background:#352d55;color:#fff;border:3px solid var(--gold);border-radius:18px;padding:6px 8px 6px 10px;min-height:62px;transition:border-color .2s}
 .handbar.full{border-color:#fff}.handslot{width:48px;height:48px;border-radius:14px;background:#ffffff1c;border:2px dashed #ffffff55;display:grid;place-items:center;font-size:30px;position:relative;flex:none}
 .handslot.has{border-style:solid;background:#ffffff30;animation:pop .25s ease both}.handslot .bd{position:absolute;right:-4px;bottom:-4px;font-size:16px}
@@ -83,16 +97,21 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     <div class="stations">
       <button id="board" class="station" data-station="board" aria-label="Chopping board · tábua: cortar"><span class="art"></span><span class="sitem"></span><span class="slabel">Chop<small>cortar</small></span><span class="sbar"><i></i></span></button>
       <button id="stove" class="station" data-station="stove" aria-label="Stove · fogão: fritar"><span class="art"></span><span class="sitem"></span><span class="slabel">Fry<small>fritar</small></span><span class="sbar"><i></i></span></button>
-      <button id="fridge" class="station" data-station="fridge" aria-label="Fridge · geladeira: gelar"><span class="art"></span><span class="sitem"></span><span class="slabel">Fridge<small>gelar</small></span><span class="sbar"><i></i></span></button>
+      <button id="ice" class="station" data-station="ice" aria-label="Ice bucket · balde de gelo: gelar"><span class="art"></span><span class="sitem"></span><span class="slabel">Chill<small>gelar</small></span><span class="sbar"><i></i></span></button>
     </div>
-    <div class="crates" id="crates"></div>
-    <div id="handbar" class="handbar"><div id="handslot" class="handslot" aria-hidden="true"></div><div id="handtext">Mãos livres<small>Toque num alimento</small></div><button id="drop" class="hidden">Devolver</button></div>
+    <div class="storerow">
+      <button id="cupboard" class="storage" data-storage="cupboard" aria-label="Cupboard · armário"><span class="sico">🗄️</span><span class="slabel">Cupboard<small>armário</small></span></button>
+      <button id="coldbox" class="storage cold" data-storage="fridge" aria-label="Fridge · geladeira"><span class="sico">🧊</span><span class="slabel">Fridge<small>geladeira</small></span></button>
+      <div class="tablebox" aria-label="Table · mesa"><div class="slots" id="slots"></div><span class="slabel">Table<small>mesa</small></span></div>
+    </div>
+    <div id="sheet" class="sheet hidden" role="dialog" aria-label="Armário"><div class="sheetcard"><div class="sheethead"><b id="sheettitle"></b><button id="sheetclose" aria-label="Fechar">✕</button></div><div id="sheetitems" class="sheetitems"></div></div></div>
+    <div id="handbar" class="handbar"><div id="handslot" class="handslot" aria-hidden="true"></div><div id="handtext">Mãos livres<small>Abra o armário ou a geladeira</small></div><button id="drop" class="hidden">Devolver</button></div>
   </section>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </main>
 <div id="pausemenu" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title"><article class="modal-card"><h2 id="pause-title">Pausa</h2><button id="resume" class="big">Continuar</button><button id="restart" class="soft">↻ Recomeçar</button><button id="music-toggle" class="soft" aria-pressed="true">♫ Música ligada</button><button id="untimed" class="soft" aria-pressed="false">⏱ Tempo: ligado</button><button id="market-exit2" class="soft">Voltar ao salão</button></article></div>
 <div id="summary" class="modal summary hidden" role="dialog" aria-modal="true" aria-labelledby="market-result-title"><article class="modal-card"><div id="market-confetti" aria-hidden="true"></div><div class="market-medal" aria-hidden="true">🛒</div><h2 id="market-result-title">Rodada concluída!</h2><strong id="result" class="market-score"></strong><div class="market-stats"><div><strong id="served"></strong><span>Clientes atendidos</span></div><div><strong id="missed"></strong><span>Pedidos perdidos</span></div></div><p id="review"></p><button id="again" class="big">Jogar novamente</button><button id="market-exit" class="soft">Voltar ao salão</button></article></div>
-<div id="intro" class="modal" role="dialog" aria-modal="true" aria-labelledby="intro-title"><article class="modal-card"><div class="hero" role="img" aria-label="Lexo apresenta o mercado"><img src="art/lexo-placeholder.svg" alt=""><span class="mini">🛒 🥕 🍳</span></div><h2 id="intro-title">Mercado Encantado</h2><p><strong>Lexo:</strong> Três clientes chegaram! Leia o que cada um pede em inglês, prepare tudo e entregue.</p><button id="begin" class="start-button">INICIAR</button><details class="how"><summary>Como jogar</summary><ol><li>Toque num alimento para pegar. Só cabe um na mão.</li><li>Toque numa estação para colocar: <b>Chop</b> corta cenoura, <b>Fry</b> frita ovo, <b>Fridge</b> gela leite. Elas trabalham sozinhas — aproveite para preparar outra coisa!</li><li>Quando brilhar, toque na estação para pegar. O ovo queima se esquecer!</li><li>Toque no cliente que pediu aquele item. Cliente com ✓ em tudo vai embora feliz.</li></ol></details></article></div>
+<div id="intro" class="modal" role="dialog" aria-modal="true" aria-labelledby="intro-title"><article class="modal-card"><div class="hero" role="img" aria-label="Lexo apresenta o mercado"><img src="art/lexo-placeholder.svg" alt=""><span class="mini">🛒 🥕 🍳</span></div><h2 id="intro-title">Mercado Encantado</h2><p><strong>Lexo:</strong> Três clientes chegaram! Leia o que cada um pede em inglês, prepare tudo e entregue.</p><button id="begin" class="start-button">INICIAR</button><details class="how"><summary>Como jogar</summary><ol><li>Os ingredientes ficam guardados: toque no <b>armário</b> ou na <b>geladeira</b> para abrir e pegar um. Só cabe um na mão — use a <b>mesa</b> para liberar as mãos.</li><li>Toque numa estação para colocar: <b>Chop</b> corta cenoura, <b>Fry</b> frita ovo, <b>Chill</b> gela leite. Elas trabalham sozinhas — aproveite para preparar outra coisa!</li><li>Quando brilhar, toque na estação para pegar. O ovo queima se esquecer!</li><li>Toque no cliente que pediu aquele item. Cliente com ✓ em tudo vai embora feliz.</li></ol></details></article></div>
 <div id="count" class="count hidden" role="status" aria-live="assertive"><strong id="count-label">3</strong></div>
 <audio id="music" src="art/mercado-encantado-tema.mp3" preload="auto" loop></audio>
 <script>
@@ -125,7 +144,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   const STATIONS = {
     board:{accepts:'carrot',makes:'choppedCarrot',time:3,burn:null,verb:'chop',en:"The board is for carrots.",pt:'A tábua é para cenouras.',seen:'chop'},
     stove:{accepts:'egg',makes:'friedEgg',time:4,burn:6,verb:'fry',en:"The stove is for eggs.",pt:'O fogão é para ovos.',seen:'fry'},
-    fridge:{accepts:'milk',makes:'coldMilk',time:5,burn:null,verb:'fridge',en:"The fridge is for milk.",pt:'A geladeira é para leite.',seen:'fridge'}
+    ice:{accepts:'milk',makes:'coldMilk',time:5,burn:null,verb:'fridge',en:"The ice bucket is for milk.",pt:'O balde de gelo é para leite.',seen:'fridge'}
   };
   const people = [{name:'Sir Espresso',portrait:'horse'},{name:'Dona Novelo',portrait:'sheep'},{name:'Dom Plim',portrait:'goose'},{name:'Capi Sol',portrait:'capybara'}];
   const tiers = [
@@ -135,7 +154,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   ];
   const SPAWN = [0,16,34], PATIENCE = 110;
   const shuffle = a => [...a].sort(() => Math.random()-.5);
-  $('crates').innerHTML = ['apple','carrot','bread','egg','milk'].map(k=>`<button class="crate" data-item="${k}" aria-label="${ITEMS[k].en} · ${ITEMS[k].pt}">${icon(k)}<span>${ITEMS[k].en}</span></button>`).join('');
+  const STORAGES = {cupboard:{en:'Cupboard',pt:'armário',items:['bread','egg','apple'],el:'cupboard'},fridge:{en:'Fridge',pt:'geladeira',items:['milk','carrot'],el:'coldbox'}};
+  const STOCK = 4;
   let state, loop, countdownTimer, generation = 0, toastTimer;
   /* ---- helpers ---- */
   function toast(en,pt,kind=''){ const t=$('toast'); t.className='toast on '+kind; t.innerHTML=`<span>${en}${pt?`<small>${pt}</small>`:''}</span>`; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),2300); state && (state.idle=0) }
@@ -146,10 +166,10 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   function start(){
     signal('abort'); generation++; clearInterval(loop); clearTimeout(countdownTimer); try{speechSynthesis.cancel()}catch{} music.pause(); music.currentTime=0;
     const cast=shuffle(people).slice(0,3);
-    state={t:0,paused:true,untimed:state?.untimed||false,held:null,idle:0,st:{board:null,stove:null,fridge:null},success:0,missed:0,finished:0,seen:new Set(),
+    state={t:0,paused:true,untimed:state?.untimed||false,held:null,idle:0,st:{board:null,stove:null,ice:null},stock:{bread:STOCK,egg:STOCK,apple:STOCK,milk:STOCK,carrot:STOCK},table:[null,null,null],open:null,success:0,missed:0,finished:0,seen:new Set(),
       clients:tiers.map((tier,i)=>({person:cast[i],need:shuffle(tier)[0],got:[],spawn:SPAWN[i],patience:PATIENCE,visible:false,finished:false,el:null}))};
     $('summary').classList.add('hidden'); $('count').classList.add('hidden'); $('pausemenu').classList.add('hidden'); $('intro').classList.remove('hidden');
-    $('toast').classList.remove('on'); $('score').textContent='0'; $('begin').focus(); renderAll(true)
+    $('sheet').classList.add('hidden'); $('toast').classList.remove('on'); $('score').textContent='0'; $('begin').focus(); renderAll(true)
   }
   function begin(){
     const run=generation; $('intro').classList.add('hidden'); $('count').classList.remove('hidden'); let n=3;
@@ -177,26 +197,37 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     $('result').textContent=state.success+'/3'; $('served').textContent=state.success; $('missed').textContent=state.missed;
     $('market-result-title').textContent=state.success===3?'Mercado concluído!':'Rodada concluída!'; $('market-confetti').replaceChildren();
     if(state.success>0){ for(let i=0;i<24;i++){ const bit=document.createElement('i'); bit.style.left=(i*37%100)+'%'; bit.style.animationDelay=(i%7)*.09+'s'; bit.style.background=['#e2af4c','#8269c1','#55b6a2','#e97c79'][i%4]; $('market-confetti').append(bit) } }
-    const done=[state.seen.has('chop')&&'to chop',state.seen.has('fry')&&'to fry',state.seen.has('fridge')&&'put it in the fridge'].filter(Boolean);
+    const done=[state.seen.has('chop')&&'to chop',state.seen.has('fry')&&'to fry',state.seen.has('fridge')&&'to chill (put it on ice)'].filter(Boolean);
     $('review').textContent=done.length?`Ações praticadas: ${done.join(' · ')}. Tente de novo: o que demora mais, comece primeiro!`:'Leia cada pedido e prepare os itens enquanto outros cozinham.';
     const run=generation; $('count-label').textContent='Fim!'; $('count').classList.remove('hidden');
     countdownTimer=setTimeout(()=>{ if(run!==generation) return; $('count').classList.add('hidden'); $('summary').classList.remove('hidden'); signal('results'); $('again').focus() },1100)
   }
   /* ---- actions ---- */
   function holdState(){ return state.held }
-  function takeItem(k){
-    if(state.paused) return; state.idle=0;
-    if(state.held){ toast('Hands full!','Mãos ocupadas. Coloque numa estação, entregue ou devolva.','bad'); sfx.bad(); shake($('handbar')); return }
-    state.held=k; sfx.pick(); renderAll(true)
+  function openStorage(id){
+    if(state.paused) return; state.idle=0; state.open=state.open===id?null:id; sfx.put(); renderAll(true)
+  }
+  function takeFrom(k){
+    if(state.paused||!state.open) return; state.idle=0;
+    if(state.held){ toast('Hands full!','Mãos ocupadas. Deixe o item na mesa primeiro.','bad'); sfx.bad(); shake($('handbar')); return }
+    if(!state.stock[k]){ toast('All gone!','Acabou!','bad'); sfx.bad(); return }
+    state.stock[k]--; state.held=k; state.open=null; sfx.pick(); renderAll(true)
+  }
+  function useTable(i){
+    if(state.paused) return; state.idle=0; const slot=state.table[i];
+    if(state.held&&!slot){ state.table[i]=state.held; state.held=null; sfx.put(); renderAll(true); return }
+    if(!state.held&&slot){ state.held=slot; state.table[i]=null; sfx.pick(); renderAll(true); return }
+    if(state.held&&slot){ const h=state.held; state.held=slot; state.table[i]=h; sfx.put(); renderAll(true); return }
+    toast('Put things here to free your hands.','Use a mesa para liberar as mãos.')
   }
   function shake(el){ el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); setTimeout(()=>el.classList.remove('no'),400) }
   function useStation(id){
-    if(state.paused) return; state.idle=0; const def=STATIONS[id], s=state.st[id], el=$(id);
+    if(state.paused) return; state.idle=0; state.open=null; const def=STATIONS[id], s=state.st[id], el=$(id);
     if(s && state.held===null){
       if(s.status==='ready'){ state.held=def.makes; state.st[id]=null; state.seen.add(def.seen); sfx.pick(); renderAll(true); return }
       if(s.status==='burnt'){ state.st[id]=null; sfx.put(); toast('Thrown away.','Descartado. Pegue outro ingrediente.'); renderAll(true); return }
       toast('Still working… prepare something else!','Ainda cozinhando. Faça outra coisa enquanto espera!'); return }
-    if(state.held===null){ toast('Take an ingredient first.','Pegue um ingrediente primeiro.'); shake(el); return }
+    if(state.held===null){ toast('Open the cupboard or fridge first.','Abra o armário ou a geladeira para pegar um ingrediente.'); shake(el); return }
     if(s){ toast('Busy!','Ocupado. Espere ou use outra estação.','bad'); sfx.bad(); shake(el); return }
     if(state.held!==def.accepts){ toast(def.en,def.pt,'bad'); sfx.bad(); shake(el); return }
     state.st[id]={item:state.held,status:'working',t:0}; state.held=null; (id==='board'?sfx.chop:id==='stove'?sfx.sizzle:sfx.put)(); renderAll(true)
@@ -216,7 +247,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     if(h&&need.includes(h)) return ['Tap '+live.person.name+' to deliver!','Toque no cliente para entregar.'];
     for(const n of need){ const sid=stationFor(n); if(sid){ const s=state.st[sid]; if(s?.item&&STATIONS[sid].makes===n&&s.status==='ready'&&!h) return ['Take the '+ITEMS[n].en+'!','Pegue o item pronto.'] } }
     if(h){ const sid=Object.entries(STATIONS).find(([,d])=>d.accepts===h)?.[0]; if(sid&&need.some(n=>ITEMS[n].base===h)) return [`Put it in the ${sid==='board'?'chopping board':sid}.`,'Coloque na estação que brilha.']; return ['Hold on… who needs this?','Quem pediu isso? Ou devolva.'] }
-    for(const n of need){ const b=ITEMS[n].base; if(b&&Object.values(state.st).some(s=>s?.item===b&&s.status==='working')) continue; return b?['Take '+ITEMS[b].say+' from the crate.','Pegue o ingrediente.']:['Take '+ITEMS[n].say+'.','Pegue no caixote.'] }
+    for(const n of need){ const b=ITEMS[n].base; if(b&&Object.values(state.st).some(s=>s?.item===b&&s.status==='working')) continue; const base=b||n,sto=Object.values(STORAGES).find(x=>x.items.includes(base));return ['Open the '+sto.en.toLowerCase()+' and take '+ITEMS[base].say+'.','Abra o '+sto.pt+' e pegue '+ITEMS[base].pt+'.'] }
     return ['Almost there — wait for the food!','Quase! Aguarde o preparo.']
   }
   function renderAll(full){
@@ -240,15 +271,20 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
       el.querySelector('.sbar i').style.background=s?.status==='ready'&&def.burn&&s.t>def.burn*.55?'#ef7d3c':s?.status==='burnt'?'#e5645a':s?.status==='ready'?'#52b788':'#f4cf79';
       el.classList.toggle('working',s?.status==='working'); el.classList.toggle('take',(s?.status==='ready'&&!h)||(s?.status==='burnt'&&!h)); el.classList.toggle('burnt',s?.status==='burnt');
       el.classList.toggle('ok',!!h&&!s&&h===def.accepts); el.classList.toggle('dim',!!h&&(!!s||h!==def.accepts)&&!(s?.status==='ready')) }
-    document.querySelectorAll('.crate').forEach(b=>b.classList.toggle('sel',h===b.dataset.item));
+    /* storages, table, sheet */
+    const needBase=(()=>{const live=state.clients.find(c=>c.visible&&!c.finished);return live?remaining(live).map(n=>ITEMS[n].base||n):[]})();
+    for(const [id,sto] of Object.entries(STORAGES)){ const el=$(sto.el); el.classList.toggle('open',state.open===id); el.classList.toggle('need',!h&&!state.open&&state.success===0&&needBase.some(b=>sto.items.includes(b))) }
+    const slotsHtml=state.table.map((it,i)=>`<button class="slot${it?' has':h?' free':''}" data-slot="${i}" aria-label="Mesa ${i+1}">${it?icon(it):''}</button>`).join(''); if(slotsHtml!==renderAll.sl){ renderAll.sl=slotsHtml; $('slots').innerHTML=slotsHtml }
+    const open=state.open?STORAGES[state.open]:null; $('sheet').classList.toggle('hidden',!open);
+    if(open){ $('sheettitle').textContent=open.en+' · '+open.pt; const sh=open.items.map(k=>`<button class="sitemb" data-take="${k}" ${state.stock[k]&&!h?'':'disabled'} aria-label="${ITEMS[k].en}">${icon(k)}<span>${ITEMS[k].en}</span><small>${ITEMS[k].pt}</small><span class="cnt">${state.stock[k]}</span></button>`).join(''); if(sh!==renderAll.sh){ renderAll.sh=sh; $('sheetitems').innerHTML=sh } }
     /* hand */
     $('handslot').innerHTML=h?icon(h):''; $('handslot').classList.toggle('has',!!h); $('handbar').classList.toggle('full',!!h); $('drop').classList.toggle('hidden',!h);
-    $('handtext').innerHTML=h?`${ITEMS[h].en}<small>${ITEMS[h].pt} · toque numa estação ou cliente</small>`:'Mãos livres<small>Toque num alimento</small>';
+    $('handtext').innerHTML=h?`${ITEMS[h].en}<small>${ITEMS[h].pt} · toque numa estação ou cliente</small>`:'Mãos livres<small>Abra o armário ou a geladeira</small>';
     /* hint */
     const hint=!state.paused?hintText():null, show=hint&&(state.success===0||state.idle>9); $('hint').classList.toggle('on',!!show); if(show) $('hint').innerHTML=`${hint[0]}<small>${hint[1]}</small>`
   }
   /* ---- input ---- */
-  $('app').addEventListener('click',e=>{ const crate=e.target.closest('.crate'); if(crate){ takeItem(crate.dataset.item); return } const st=e.target.closest('.station'); if(st){ useStation(st.dataset.station); return } if(e.target.closest('#drop')){ if(state.held&&!state.paused){ state.held=null; sfx.put(); state.idle=0; renderAll(true) } } });
+  $('app').addEventListener('click',e=>{ const tk=e.target.closest('[data-take]'); if(tk){ takeFrom(tk.dataset.take); return } const so=e.target.closest('[data-storage]'); if(so){ openStorage(so.dataset.storage); return } const sl=e.target.closest('[data-slot]'); if(sl){ useTable(Number(sl.dataset.slot)); return } if(e.target.id==='sheet'||e.target.closest('#sheetclose')){ state.open=null; renderAll(true); return } const st=e.target.closest('.station'); if(st){ useStation(st.dataset.station); return } if(e.target.closest('#drop')){ if(state.held&&!state.paused){ state.held=null; sfx.put(); state.idle=0; renderAll(true) } } });
   $('pause').addEventListener('click',()=>{ if(state.paused&&!$('intro').classList.contains('hidden')) return; state.paused=true; $('pausemenu').classList.remove('hidden'); $('resume').focus() });
   $('resume').addEventListener('click',()=>{ $('pausemenu').classList.add('hidden'); state.paused=false });
   $('restart').addEventListener('click',()=>{ start() });
