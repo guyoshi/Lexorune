@@ -802,3 +802,7 @@ html,body{overscroll-behavior-y:none}
 
 /* Single header settings control: accessible touch target and viewport-safe menu. */
 .signed-in .account-menu .header-settings{width:44px;min-width:44px;height:44px;min-height:44px}.account-menu .menu-panel{max-width:calc(100vw - 32px);max-height:calc(100dvh - 100px);overflow-y:auto}
+
+/* Modo de desempenho: sem animações/transições, sem desfoque de fundo, sem mistura de camadas e sem partículas decorativas. */
+html[data-perf="lite"] *,html[data-perf="lite"] *::before,html[data-perf="lite"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important;mix-blend-mode:normal!important}
+html[data-perf="lite"] .sanctuary-rain,html[data-perf="lite"] .hunt-confetti,html[data-perf="lite"] #market-confetti{display:none!important}

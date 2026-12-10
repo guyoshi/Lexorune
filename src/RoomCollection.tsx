@@ -22,6 +22,7 @@ import {ScreenArt,GameTileArt} from "./RoomTileArt";
 import {mountLiveFilm} from "./lib/collections/live-film";
 import {parseVtt,cueAt} from "./lib/collections/vtt";
 import type {Cue} from "./lib/collections/vtt";
+import {reducedMotion} from "./lib/performance";
 type L=(pt:string,en:string)=>string;
 type Save=(patch:Partial<ItemProgress>)=>void;
 const emptyProgress:ItemProgress={seen:false,position:0,completed:false};
@@ -88,7 +89,7 @@ function BookReader({book,initial,save,active,onClose,onReviewPhase,onReadingCha
   const next=(p:number,i:number)=>{if(generation.current!==token)return;const segments=book.pages[p];if(i>=segments.length){if(continuous&&p+1<book.pages.length){setSpoken(-1);setAudio("playing");const advance=(target:number)=>{if(generation.current!==token)return;setArtFailed(false);setWord(null);save({position:target});if(document.hidden){setPage(target);next(target,0);return;}resumeNarration.current={page:target,token,run:()=>next(target,0)};setPage(target);};if(!turningRef.current.requestAutomatic(1,advance))advance(p+1);return;}setAudio("played");setSpoken(-1);return;}setSpoken(i);if(book.narration==="recorded-book")setBookMediaSession({title:book.title,album:l("Página","Page")+" "+(p+1),artwork:book.cover},{pause:stop,play:()=>listen(continuous),next:p+1<book.pages.length?()=>{stop();setPage(p+1);save({position:p+1});}:undefined,previous:p>0?()=>{stop();setPage(p-1);save({position:p-1});}:undefined});const notify=(state:AudioState)=>{if(generation.current!==token)return;setAudio(state);if(state==="played")next(p,i+1);else if(state==="fallback")setSpoken(-1);};if(book.narration==="recorded-book"){const path=bookAudioCue(book,p,i);if(!path){notify("fallback");return;}recorded.current??=createRecordedBookPlayer();recorded.current.play(path,notify);}else player.current!.play(segments[i].text,book.locale,notify);};next(page,0);
  }
  function hearWord(){if(!word)return;stop();if(getAudioScene()==="silent")setAudioScene("silent",true);glossPlayer.current??=createSpeechPlayer(30000);glossPlayer.current.play(word.term,book.locale,setWordAudio);}
- function openBook(){playBookEffect("open");if(book.cover&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)setOpening(true);setCoverOpen(false);}
+ function openBook(){playBookEffect("open");if(book.cover&&!reducedMotion())setOpening(true);setCoverOpen(false);}
  function finish(){if(summary)return;turning.reset();stop();if(getAudioScene()==="silent")setAudioScene("silent",true);playBookEffect("finish");setFinished(true);save({completed:true,position:page});setSummary(true);}
  function reread(){turning.reset();stop();setWord(null);setArtFailed(false);setPage(0);setSummary(false);setQuiz(false);setAnswer(null);save({position:0});}
  function beginQuiz(){const order=[0,1,2];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}setQuestionOrder(order);setQuiz(true);setQuestionIndex(0);setAnswer(null);}

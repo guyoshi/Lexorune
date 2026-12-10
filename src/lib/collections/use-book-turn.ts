@@ -2,9 +2,10 @@ import {useLayoutEffect,useRef,useState} from "react";
 import type {PointerEvent,KeyboardEvent} from "react";
 import {adjacentPage,turnDirection,turnProgress,shouldCompleteTurn,foldGeometry} from "./book-turn.ts";
 import type {TurnDirection} from "./book-turn.ts";
+import {reducedMotion} from "../performance";
 type Turn={direction:TurnDirection;progress:number;settling:boolean};
 type Drag={id:number;x:number;y:number;width:number;direction:TurnDirection|0;surface:HTMLElement};
-const reduced=()=>typeof window!=="undefined"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduced=()=>typeof window!=="undefined"&&reducedMotion();
 export function useBookTurn(page:number,count:number,enabled:boolean,commit:(next:number)=>void){
  const [turn,setTurn]=useState<Turn|null>(null),drag=useRef<Drag|null>(null),busy=useRef(false),timer=useRef<ReturnType<typeof setTimeout>|null>(null),frame=useRef<number|null>(null),automatic=useRef<(()=>void)|null>(null),latest=useRef({page,count,enabled,commit});latest.current={page,count,enabled,commit};
  function release(){const d=drag.current;drag.current=null;if(d?.surface.hasPointerCapture(d.id)){try{d.surface.releasePointerCapture(d.id);}catch{}}}

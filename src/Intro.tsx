@@ -4,12 +4,13 @@ import {RuneIcon} from "./RuneIcon";
 import {useUi} from "./lib/i18n";
 import {WorldArrival,atlasName} from "./WorldArrival";
 import type {TargetLocale} from "./lib/early-island";
+import {reducedMotion} from "./lib/performance";
 const key=(u:string)=>"lexorune:intro:"+u;
 export const introSeen=(u:string)=>{try{return localStorage.getItem(key(u))==="1";}catch{return false;}};
 export const markIntroSeen=(u:string)=>{try{localStorage.setItem(key(u),"1");}catch{}};
 const {width:W,height:H}=lexolandSize;
 export function Intro({onDone,scope="studio-preview",variant="en-GB"}:{onDone:()=>void;scope?:string;variant?:TargetLocale}){
- const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,reduced=useState(()=>matchMedia("(prefers-reduced-motion: reduce)").matches)[0];
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,reduced=useState(()=>reducedMotion())[0];
  const [part,setPart]=useState<"atlas"|"fade"|"island">(reduced?"island":"atlas"),stage=useRef<HTMLDivElement>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const [{start,pan,end}]=useState(()=>{const vw=window.innerWidth,vh=window.innerHeight,s=Math.max(vw/W,vh/H)*1.12,z=s*1.6,p=worldLandmarks.island;
  const position=(scale:number)=>`translate(${Math.min(0,Math.max(vw-W*scale,vw*.45-p.x*scale))}px,${Math.min(0,Math.max(vh-H*scale,vh*.42-p.y*scale))}px) scale(${scale})`;

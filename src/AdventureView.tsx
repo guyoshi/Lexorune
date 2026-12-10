@@ -37,6 +37,7 @@ import {earlyPhases} from "./lib/early-island";
 import {RuneIcon} from "./RuneIcon";
 import {sanctuaryName} from "./lib/sanctuary/access";
 import {islandPhases as phaseRegistry} from "./lib/island-phases";
+import {reducedMotion} from "./lib/performance";
 export const islandPhases=phaseRegistry.map(p=>p.title);
 type NavProps={target?:Adventure["target_locale"];current:"home"|"map"|"bag"|"settings"|"sanctuary";onHome:()=>void;onMap:()=>void;onBag:()=>void;onSettings:()=>void;onSanctuary:()=>void;sanctuaryLocked?:boolean};
 export function Nav({target,current,onHome,onMap,onBag,onSanctuary,sanctuaryLocked=false}:NavProps){
@@ -107,7 +108,7 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
   if(worldTimer.current!==null||worldEntering||!remote||remote.failed||id==="village"&&!canVillage)return;
   setSelectedWorld(id);setScope("world");setWorldEntering(true);
   const finish=()=>{worldTimer.current=null;const last=readWorldFocus(key,id,allRoute);setFocus(last??"");setLocalWorld(id);setArrival(!arrivalSeen(key+":"+id)&&!allRoute.some(p=>p.id.startsWith(id+".")&&p.state==="approved"));setScope("local");setWorldEntering(false);};
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)finish();else worldTimer.current=setTimeout(finish,850);
+  if(reducedMotion())finish();else worldTimer.current=setTimeout(finish,850);
  }
  const label=(p:RoutePhase)=>phaseRegistry.find(x=>x.id===p.id)?.title??p.id;
  const place=(p:RoutePhase)=>phasePlace(p.id,locale)??t(label(p));
@@ -115,13 +116,13 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  const current=chartFocus(route,focus),visible=revealedChart(visualRoute);
  const gamesEligible=!!remote?.pack&&!remote.failed&&visualRoute.some(p=>p.id==="island.identify"&&p.state==="approved");
  const extras=eligibleExtras(visualRoute,!!remote?.pack&&!remote.failed),visited=[...new Set([...readExtraVisits(adventure),...(overview?.extraCompleted??[])])],revealed=revealedExtraIds([...revelations,...readExtraReveals(adventure),...(overview?.extraStudied??[])],visited),discovered=extras.filter(s=>revealed.includes(s.id));
- function touchExtra(s:ExtraStage){if(opening||travelling||freshExtra||!extras.some(e=>e.id===s.id))return;if(!revealed.includes(s.id)){markExtraRevealed(adventure,s.id);setFreshExtra(s.id);setRevelations(prev=>revealedExtraIds([...prev,s.id]));setSecretAnnouncement((locale==="en-GB"?"New optional stage: ":"Nova fase opcional: ")+s.title[locale==="en-GB"?1:0]);playSfxOnce("discovery",key+":reveal:"+s.id);if(revealTimer.current!==null)clearTimeout(revealTimer.current);revealTimer.current=setTimeout(()=>{setFreshExtra(null);revealTimer.current=null;},window.matchMedia("(prefers-reduced-motion: reduce)").matches?250:900);return;}setExtra(s);}
+ function touchExtra(s:ExtraStage){if(opening||travelling||freshExtra||!extras.some(e=>e.id===s.id))return;if(!revealed.includes(s.id)){markExtraRevealed(adventure,s.id);setFreshExtra(s.id);setRevelations(prev=>revealedExtraIds([...prev,s.id]));setSecretAnnouncement((locale==="en-GB"?"New optional stage: ":"Nova fase opcional: ")+s.title[locale==="en-GB"?1:0]);playSfxOnce("discovery",key+":reveal:"+s.id);if(revealTimer.current!==null)clearTimeout(revealTimer.current);revealTimer.current=setTimeout(()=>{setFreshExtra(null);revealTimer.current=null;},reducedMotion()?250:900);return;}setExtra(s);}
 
  function choose(id:string){if(opening)return;setSheet("peek");if(moveTimer.current!==null)clearTimeout(moveTimer.current);setFocus(id);if(validWorldFocus(allRoute,"island",id))rememberWorldFocus(key,id);onFocus?.(id);
-  if(id!==current?.id&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){setTravelling(true);moveTimer.current=setTimeout(()=>{moveTimer.current=null;setTravelling(false);},620);}else setTravelling(false);
+  if(id!==current?.id&&!reducedMotion()){setTravelling(true);moveTimer.current=setTimeout(()=>{moveTimer.current=null;setTravelling(false);},620);}else setTravelling(false);
  }
  useEffect(()=>{if(!remote||remote.failed||!advanceFrom||localWorld!=="island")return;const next=nextChartFocus(worldRoute(remote.route,"island"),advanceFrom);if(!next)return;
-  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced=reducedMotion();
   const before=chartBeforeApproval(worldRoute(remote.route,"island"),advanceFrom),previousVisible=new Set(revealedChart(before).map(p=>p.id));
   const newlyOpen=worldRoute(remote.route,"island").some(p=>isOpen(p)&&!before.some(b=>b.id===p.id&&isOpen(b))),newRegion=revealedChart(worldRoute(remote.route,"island")).some(p=>!previousVisible.has(p.id));
   const reveal=setTimeout(()=>{setRevealAfter(true);if(newlyOpen)playSfxOnce("unlock",key+":"+advanceFrom);},reduced?0:350);
@@ -130,7 +131,7 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
   return()=>{clearTimeout(reveal);clearTimeout(discovery);clearTimeout(move);};
  },[remote,advanceFrom,localWorld]);
  function enter(id:string){if(openTimer.current!==null||opening||travelling||!canStart||!remote?.pack||current?.id!==id)return;setOpening(true);rememberWorldFocus(key,id);onFocus?.(id);
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){onStudy(id);return;}
+  if(reducedMotion()){onStudy(id);return;}
   openTimer.current=setTimeout(()=>{openTimer.current=null;onStudy(id);},360);
  }
  const canStart=!!current&&earlyPhases.some(p=>p.id===current.id)&&["available","approved"].includes(current.state);

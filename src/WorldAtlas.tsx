@@ -7,6 +7,7 @@ import {cameraPosition,lexolandSize,worldLandmarks,worldRoutes} from "./lib/lexo
 import {RuneIcon} from "./RuneIcon";
 import {Tip} from "./Tip";
 import {useUi} from "./lib/i18n";
+import {reducedMotion} from "./lib/performance";
 
 export const glyphs:Record<string,string>={
  island:"wave",village:"home",forest:"tree",city:"town",desert:"sun",mountains:"mountain",
@@ -25,7 +26,7 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info,enterin
   if(typeof ResizeObserver==="undefined")return;const observer=new ResizeObserver(update);observer.observe(el);return()=>observer.disconnect();},[]);
  useLayoutEffect(()=>{const el=viewport.current;if(!el||!size.width||!size.height)return;
   const {left,top}=cameraPosition(focused,scale,size.width,size.height);
-  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced=reducedMotion();
   el.scrollTo({left,top,behavior:reduced||last.current===null||overview||lastScale.current!==scale?"auto":"smooth"});last.current=selected;lastScale.current=scale;
  },[selected,scale,size.width,size.height,overview]);
  const toggle=()=>{setPinch(1);if(overview){onSelect(currentWorld);setOverview(false);}else setOverview(true);};

@@ -1,4 +1,8 @@
 # Changelog
+## 10/12/2026 — Modo de desempenho
+- Nova opção em Configurações (Auto/Ligado/Desligado) e `src/lib/performance.ts`; no modo leve: sem animações/transições, desfoque, mistura de camadas, chuva e confete; todo uso de `prefers-reduced-motion` passou a `reducedMotion()`; moradores da Lexovila andam a menos quadros por segundo; Mercado Encantado recebe `lite=1`.
+- Documentado em `docs/technical/PERFORMANCE_MODE.md`.
+
 ## 10/12/2026 — Lexovila: chuva ocasional
 - Chuva leve e rara (≈22% dos blocos de 20 min, determinística), com 22 gotas no celular e 42 no computador (só `transform`, sem canvas).
 - Modo leve automático: sem chuva com "reduzir movimento", economia de dados, aparelho com ≤3 GB de RAM ou ≤3 núcleos, ou `localStorage lexorune:effects = "off"` (gancho para uma opção futura de desempenho). Aba oculta pausa as animações.

@@ -35,6 +35,6 @@ test("world selection is a visible state separate from server-approved access",(
  assert.match(atlas,/aria-pressed=\{active\}/);
  assert.match(atlas,/active\?"selected":""/);
  assert.match(atlas,/here\?"Mundo atual":"Em prepara/);
- assert.match(atlas,/prefers-reduced-motion/);
+ assert.match(atlas,/prefers-reduced-motion|reducedMotion\(\)/);
  assert.ok(!atlas.includes("onStudy("),"atlas cannot open an unimplemented lesson");
 });

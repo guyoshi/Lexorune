@@ -6,6 +6,8 @@ import { App } from "./App";
 
 import "./styles.css";
 import {installSfx} from "./lib/sfx";
+import {applyPerf} from "./lib/performance";
+applyPerf();
 const lab=import.meta.env.DEV&&new URLSearchParams(location.search).get("lab")==="early-island";
 if(lab)document.getElementById("lexo-boot")?.remove();
 const EarlyIslandLab=lazy(()=>import("./EarlyIslandLab").then(m=>({default:m.EarlyIslandLab})));

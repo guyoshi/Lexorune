@@ -8,8 +8,8 @@ import {RuneIcon} from "./RuneIcon";
 import {Tip} from "./Tip";
 import {RoundAction} from "./RoundAction";
 import {useUi} from "./lib/i18n";
+import {reducedMotion} from "./lib/performance";
 type Mode={kind:"focus"}|{kind:"all"};
-const reducedMotion=()=>typeof window!=="undefined"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Small passive props belong to the land; the eligible secret glimmer sits on top of them.
 function OptionalProp({id}:{id:string}){
  if(id==="island.extra.01")return <g className="optional-map-prop" pointerEvents="none"><ellipse cy="16" rx="25" ry="5" fill="#8EA563" opacity=".4"/><path d="M-17 13V-14M17 13V-14M-17-12Q0-6 17-12" fill="none" stroke="#70434E" strokeWidth="3" strokeLinecap="round"/><path d="M-15-11l7 3-5 8ZM-3-9l7 2-4 9ZM9-10l7-2-2 10Z" fill="#F59A73" stroke="#70434E" strokeWidth="1.5"/><circle cx="-17" cy="-15" r="3" fill="#FBD68A"/><circle cx="17" cy="-15" r="3" fill="#FBD68A"/></g>;

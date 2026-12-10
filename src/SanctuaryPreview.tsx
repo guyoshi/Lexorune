@@ -8,14 +8,16 @@ import type {SanctuaryNpcAdapter} from "./lib/sanctuary/npc-adapter";
 import type {NpcState,NpcLocale,NpcContext,ResidentId} from "./lib/npc/model";
 import {assetPath,cameraZoom,clampCamera,layoutUrl,parseLayout,spriteStyle,patrolPosition,residentRoute,routePhase,visibleLayout} from "./lib/sanctuary/layout";
 import type {Atlas,Point,VillageLayout,VillageResident} from "./lib/sanctuary/layout";
-import {ambientTint,localAmbient,meetingAnchor,weatherAt,liteEffects} from "./lib/sanctuary/ambient";
+import {ambientTint,localAmbient,meetingAnchor,weatherAt} from "./lib/sanctuary/ambient";
+import {perfLite} from "./lib/performance";
 import type {TimeMode} from "./lib/sanctuary/ambient";
 import "./sanctuary-preview.css";
+import {reducedMotion} from "./lib/performance";
 type Props={npc:SanctuaryNpcAdapter;worldTitle:string;target:NpcLocale;state:NpcState;onState:(s:NpcState)=>void;introSeen:boolean;onIntroSeen:()=>void;onExit:()=>void;advanced:boolean;secondResident:boolean;timeMode:TimeMode;simulatedInterest:string;previewAll?:boolean};
 export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,onIntroSeen,onExit,advanced,secondResident,timeMode,simulatedInterest,previewAll=false}:Props){
  const {cat,albumView,availableDialogues,commitDialogue,dialogueView,residentProfile,residentCompanionship,optionalScenes}=npc;
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const lite=useMemo(liteEffects,[]);
+ const lite=useMemo(perfLite,[]);
  const [clock,setClock]=useState(()=>new Date());useEffect(()=>{const t=setInterval(()=>setClock(new Date()),20000);return()=>clearInterval(t);},[]);
  const rain=!lite&&weatherAt(clock)==="rain",drops=useMemo(()=>Array.from({length:typeof innerWidth==="number"&&innerWidth<700?22:42},(_,k)=>({k,x:(k*37+11)%100,d:-((k*13)%10)/10*1.1,s:.75+((k*7)%5)/10})),[]);
  const [layout,setLayout]=useState<VillageLayout|null>(null),[failed,setFailed]=useState(false),[retry,setRetry]=useState(0),[viewport,setViewport]=useState({width:1,height:1}),[center,setCenter]=useState<Point>({x:720,y:620}),[intro,setIntro]=useState(!introSeen),[arrived,setArrived]=useState(introSeen),[welcome,setWelcome]=useState(false),[menu,setMenu]=useState<"none"|"actions"|"profile"|"talk"|"album">("none"),[selected,setSelected]=useState(""),[exit,setExit]=useState(false),[picked,setPicked]=useState<ResidentId|null>(null),[activeResident,setActiveResident]=useState<ResidentId>("rabbit"),[ambient,setAmbient]=useState(()=>localAmbient(timeMode));
@@ -36,7 +38,7 @@ export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,
  useEffect(()=>{const c=new AbortController();let alive=true;setFailed(false);setLayout(null);void fetch(layoutUrl,{signal:c.signal}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(parseLayout).then(async m=>{if(!m)throw Error();const sprites=previewAll?m.residents.map(r=>r.sprite):secondResident?[m.residents.find(r=>r.id==="dog")!.sprite]:[];await Promise.all([...Object.values(m.assets),...sprites].map(async path=>{const img=new Image();img.src=assetPath(path)!;await img.decode();}));if(!alive)return;setLayout(m);setCenter(introFinished.current?m.spawn:{x:m.size.width/2,y:m.size.height*.28});}).catch(()=>{if(alive)setFailed(true);});return()=>{alive=false;c.abort();};},[retry,secondResident,previewAll]);
  useEffect(()=>{const el=stage.current;if(!el)return;const observer=new ResizeObserver(()=>setViewport({width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight)}));observer.observe(el);return()=>observer.disconnect();},[]);
  function finishIntro(){if(introTimer.current)clearTimeout(introTimer.current);introTimer.current=null;if(introFinished.current)return;introFinished.current=true;setIntro(false);setArrived(true);if(layout)setCenter(layout.spawn);setWelcome(true);onIntroSeen();}
- useEffect(()=>{if(!layout||introFinished.current)return;const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduced){finishIntro();return;}playSfx("worldDiscovery");const frame=requestAnimationFrame(()=>setCenter(layout.spawn));introTimer.current=setTimeout(finishIntro,2000);return()=>{cancelAnimationFrame(frame);if(introTimer.current)clearTimeout(introTimer.current);introTimer.current=null;};},[layout]);
+ useEffect(()=>{if(!layout||introFinished.current)return;const reduced=reducedMotion();if(reduced){finishIntro();return;}playSfx("worldDiscovery");const frame=requestAnimationFrame(()=>setCenter(layout.spawn));introTimer.current=setTimeout(finishIntro,2000);return()=>{cancelAnimationFrame(frame);if(introTimer.current)clearTimeout(introTimer.current);introTimer.current=null;};},[layout]);
  useEffect(()=>{const dialog=root.current;if(dialog&&!dialog.open)dialog.showModal();back.current?.focus();return()=>{if(dialog?.open)dialog.close();};},[]);
  useEffect(()=>{const el=exit?exitPanel.current:menu!=="none"||welcome?panel.current:null;if(el){const current=document.activeElement;if(current instanceof HTMLElement&&!el.contains(current))returnFocus.current=current;el.querySelector<HTMLElement>("button,summary,[tabindex=\"0\"]")?.focus();}else if(!intro){const current=returnFocus.current;if(current?.isConnected&&!current.closest("[inert]"))current.focus();else back.current?.focus();returnFocus.current=null;}},[exit,menu,welcome,intro]);
  function closeLayer(){if(exit){setExit(false);return false;}if(menu!=="none"){setMenu("none");setSelected("");return false;}if(welcome){setWelcome(false);return false;}if(intro){finishIntro();return false;}setExit(true);return false;}
@@ -90,7 +92,7 @@ function Actor({world,resident,atlas,src,paused,picked,zoom,label,relevant,onSel
  useEffect(()=>{const mq=matchMedia("(prefers-reduced-motion: reduce)");let raf=0,last=0;
   const first=patrolPosition(route,time.current);setPose(first);if(positionRef)positionRef.current={x:first.x,y:first.y};
   const stop=()=>{cancelAnimationFrame(raf);raf=0;last=0;};
-  const tick=(now:number)=>{raf=requestAnimationFrame(tick);if(!last){last=now;return;}if(now-last<40)return;time.current+=Math.min(.2,(now-last)/1000);last=now;const p=patrolPosition(route,time.current);if(positionRef)positionRef.current={x:p.x,y:p.y};setPose(p);};
+  const tick=(now:number)=>{raf=requestAnimationFrame(tick);if(!last){last=now;return;}if(now-last<(perfLite()?90:40))return;time.current+=Math.min(.2,(now-last)/1000);last=now;const p=patrolPosition(route,time.current);if(positionRef)positionRef.current={x:p.x,y:p.y};setPose(p);};
   const update=()=>{stop();if(paused||picked||document.hidden||mq.matches||route.length<2)return;raf=requestAnimationFrame(tick);};
   update();document.addEventListener("visibilitychange",update);mq.addEventListener("change",update);
   return()=>{stop();document.removeEventListener("visibilitychange",update);mq.removeEventListener("change",update);};
@@ -104,7 +106,7 @@ function Actor({world,resident,atlas,src,paused,picked,zoom,label,relevant,onSel
 type DView={id:string;phrase:string;support:string;glossary:{target:string;support:string}[];choices:{id:string;label:string}[]};
 function paginate(t:string,max:number):string[]{const out:string[]=[];let rest=t.trim();while(rest.length>max){let cut=Math.max(rest.lastIndexOf(". ",max),rest.lastIndexOf("? ",max),rest.lastIndexOf("! ",max));if(cut<max*.4)cut=rest.lastIndexOf(" ",max);if(cut<=0)cut=max;out.push(rest.slice(0,cut+1).trim());rest=rest.slice(cut+1).trim();}out.push(rest);return out;}
 function DialogueBubble({panelRef,inert,view,name,face,target,onConfirm,onChoose,onClose,gloss,qLabel,nextLabel}:{panelRef:{current:HTMLDivElement|null};inert:boolean;view:DView|null|undefined;name:string;face:Face;target:string;onConfirm:()=>void;onChoose:(id:string)=>void;onClose:()=>void;gloss:string;qLabel:string;nextLabel:string}){
- const full=view?.phrase??"…",pages=useMemo(()=>paginate(full,96),[full]),[page,setPage]=useState(0),text=pages[Math.min(page,pages.length-1)],last=page>=pages.length-1,reduced=useMemo(()=>matchMedia("(prefers-reduced-motion: reduce)").matches,[]),[n,setN]=useState(reduced?text.length:0),[support,setSupport]=useState(false),[word,setWord]=useState("");
+ const full=view?.phrase??"…",pages=useMemo(()=>paginate(full,96),[full]),[page,setPage]=useState(0),text=pages[Math.min(page,pages.length-1)],last=page>=pages.length-1,reduced=useMemo(()=>reducedMotion(),[]),[n,setN]=useState(reduced?text.length:0),[support,setSupport]=useState(false),[word,setWord]=useState("");
  const done=n>=text.length,blips=["lxSpeechLow","lxSpeechMid","lxSpeechHigh"] as const,base=useMemo(()=>[...name].reduce((a,c)=>a+c.charCodeAt(0),0)%3,[name]);
  useEffect(()=>{if(done)return;const id=setInterval(()=>setN(x=>{const m=Math.min(text.length,x+1);if(m%4===0&&text[m-1]!==" ")playSfx(blips[(base+(m/4)%2)%3]);return m;}),28);return()=>clearInterval(id);},[done,text]);
  const choices=view?.choices??[];

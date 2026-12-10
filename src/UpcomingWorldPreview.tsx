@@ -5,6 +5,7 @@ import {useUi} from "./lib/i18n";
 import {upcomingWorlds,upcomingRoute,upcomingTrailPaths,forestPortal,readPreviewFocus,savePreviewFocus,previewPortalCrossing} from "./lib/upcoming-world-maps";
 import type {UpcomingWorld,MapLocale} from "./lib/upcoming-world-maps";
 import "./upcoming-world-preview.css";
+import {reducedMotion} from "./lib/performance";
 export function UpcomingWorldPreview(){
  const {locale}=useUi(),en=locale==="en-GB",l=(pt:string,gb:string)=>en?gb:pt;
  const [world,setWorld]=useState<UpcomingWorld>("forest"),[variant,setVariant]=useState<MapLocale>("en-GB"),[index,setIndex]=useState(()=>readPreviewFocus("forest","en-GB")),[showExtras,setShowExtras]=useState(false),[extra,setExtra]=useState<string|null>(null),[room,setRoom]=useState<RoomKind|null>(null);
@@ -12,8 +13,8 @@ export function UpcomingWorldPreview(){
  const scroll=useRef<HTMLDivElement>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),entered=useRef(false);
  useEffect(()=>()=>{if(timer.current!==null)clearTimeout(timer.current);},[]);
  const config=upcomingWorlds[world],route=upcomingRoute(world,variant),current=route[index]??route[0];
- useEffect(()=>{const el=scroll.current;if(!el)return;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;el.scrollTo({left:Math.max(0,el.scrollWidth*current.xy[0]/100-el.clientWidth/2),top:Math.max(0,el.scrollHeight*current.xy[1]/100-el.clientHeight/2),behavior:reduced||!entered.current?"auto":"smooth"});entered.current=true;},[world,index,variant]);
- function move(action:()=>void,fade:boolean){if(timer.current!==null)return;if(!fade||window.matchMedia("(prefers-reduced-motion: reduce)").matches){action();return;}setTransition(true);timer.current=setTimeout(()=>{action();setTransition(false);timer.current=null;},420);}
+ useEffect(()=>{const el=scroll.current;if(!el)return;const reduced=reducedMotion();el.scrollTo({left:Math.max(0,el.scrollWidth*current.xy[0]/100-el.clientWidth/2),top:Math.max(0,el.scrollHeight*current.xy[1]/100-el.clientHeight/2),behavior:reduced||!entered.current?"auto":"smooth"});entered.current=true;},[world,index,variant]);
+ function move(action:()=>void,fade:boolean){if(timer.current!==null)return;if(!fade||reducedMotion()){action();return;}setTransition(true);timer.current=setTimeout(()=>{action();setTransition(false);timer.current=null;},420);}
  function selectPhase(i:number){if(!route[i])return;move(()=>{setIndex(i);savePreviewFocus(world,variant,i);setExtra(null);},previewPortalCrossing(world,index,i));}
  function pick(w:UpcomingWorld){if(w===world)return;move(()=>{entered.current=false;setWorld(w);setIndex(readPreviewFocus(w,variant));setMissing(false);setExtra(null);},true);}
  function pickVariant(v:MapLocale){if(v===variant||transition)return;entered.current=false;setVariant(v);setIndex(readPreviewFocus(world,v));setExtra(null);}

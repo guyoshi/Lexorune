@@ -54,6 +54,7 @@ import {useUi,normaliseUi} from "./lib/i18n";
 import type {UiLocale} from "./lib/i18n";
 import {languages,goals,levels,targets,selectableTargets,uiFlag,nativeChoices,defaultProfile,defaultAdventure,langLabel,chooseTarget,validAdventure,validProfile,validBirthDate,readDraft,saveDraft,clearDraft,prepareFirstProfileDraft,profileWizardOrder,readFirstTarget,saveFirstTarget,clearFirstTarget,markFirstTargetReset,initialTargetAfterReset,validFirstTarget,adventureWizardOrder,prepareAdventureDraft,suggestNativeLanguage,editableProfile,preferencePatch} from "./lib/onboarding";
 import type {Profile,Adventure,AdventureInput,FirstProfileDraft,AdventureDraft} from "./lib/onboarding";
+import {reducedMotion} from "./lib/performance";
 // Admin-only screens load only when selected, not by normal lessons or account menus.
 const Studio=lazy(()=>import("./Studio").then(m=>({default:m.Studio})));
 const WhatsLexo=lazy(()=>import("./WhatsLexo").then(m=>({default:m.WhatsLexo})));
@@ -72,7 +73,7 @@ function Wizard({step,total,title,lexo,lexoKey,face,children,canNext,busy,lastLa
  useLayoutEffect(()=>{if(previous.current!==step){previous.current=step;heading.current?.focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"});}},[step]);
  function navigate(action:()=>void,animate=true){
   if(busy||locked.current)return false;
-  if(!animate||window.matchMedia("(prefers-reduced-motion: reduce)").matches){action();return true;}
+  if(!animate||reducedMotion()){action();return true;}
   locked.current=true;setLeaving(true);
   timer.current=setTimeout(()=>{timer.current=null;setLeaving(false);locked.current=false;action();},160);
   return false;
@@ -177,7 +178,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied,init
  useEffect(()=>{
   if(!onboardingFade)return;
   if(view!=="memory-consent"){setOnboardingFade(false);return;}
-  const duration=matchMedia("(prefers-reduced-motion: reduce)").matches?0:ONBOARDING_FADE_MS;
+  const duration=reducedMotion()?0:ONBOARDING_FADE_MS;
   finishOnboardingMusic(duration/1000);
   const timer=setTimeout(()=>{finishOnboardingMusic(0);setAudioScene("world");setView("intro");setOnboardingFade(false);},duration);
   return()=>{clearTimeout(timer);finishOnboardingMusic(0);};

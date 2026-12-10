@@ -1,6 +1,7 @@
 import {createContext,useCallback,useContext,useLayoutEffect,useState} from "react";
 import type {ReactNode} from "react";
 import {useUi} from "./lib/i18n";
+import {reducedMotion} from "./lib/performance";
 type Register=()=>()=>void;
 const LoadingContext=createContext<Register|null>(null);
 type Phase="loading"|"fading"|"ready";
@@ -20,7 +21,7 @@ export function LexoTransitionProvider({children}:{children:ReactNode}){
   if(pending>0){setPhase("loading");return;}
   let finish:ReturnType<typeof setTimeout>|undefined;
   const handoff=setTimeout(()=>{
-   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){setPhase("ready");return;}
+   if(reducedMotion()){setPhase("ready");return;}
    setPhase("fading");finish=setTimeout(()=>setPhase("ready"),320);
   },80);
   return()=>{clearTimeout(handoff);if(finish!==undefined)clearTimeout(finish);};

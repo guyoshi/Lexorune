@@ -13,5 +13,4 @@ export function meetingAnchor(l:VillageLayout):Point{const a=guestAnchor(l);retu
 export type Weather="clear"|"rain";
 // Chuva ocasional e determinística: a cada bloco de 20 minutos ~22% de chance; o mesmo bloco dá o mesmo resultado em qualquer aparelho.
 export function weatherAt(date=new Date()):Weather{const block=Math.floor(date.getTime()/1200000);let h=2166136261;h=Math.imul(h^block,16777619);h=Math.imul(h^(h>>>15),2246822507);h^=h>>>13;return (h>>>0)%100<22?"rain":"clear";}
-// Aparelho fraco ou usuário poupando recursos: sem partículas.
-export function liteEffects():boolean{try{if(typeof navigator==="undefined")return true;const n=navigator as Navigator&{deviceMemory?:number;connection?:{saveData?:boolean}};if(localStorage.getItem("lexorune:effects")==="off")return true;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return true;if(n.connection?.saveData)return true;if(typeof n.deviceMemory==="number"&&n.deviceMemory<=3)return true;if(typeof n.hardwareConcurrency==="number"&&n.hardwareConcurrency<=3)return true;return false;}catch{return true;}}
+export {perfLite as liteEffects} from "../performance.ts";

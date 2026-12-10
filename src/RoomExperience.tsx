@@ -10,10 +10,11 @@ import type {RoomKind,CollectionItem} from "./lib/collections/model";
 import {roomPresentation} from "./lib/collections/presentation";
 import {getAudioScene,setAudioScene,playRoomEffect} from "./lib/sfx";
 import "./room-experience.css";
+import {reducedMotion} from "./lib/performance";
 type Phase="enter-close"|"enter-open"|"room"|"exit-close"|"exit-open";
 export function RoomExperience({kind,variant,adventureId,approved,preview=false,previewItems,onReviewPhase,onExit}:{kind:RoomKind;variant:string;adventureId?:string;approved:readonly string[];preview?:boolean;previewItems?:readonly CollectionItem[];onReviewPhase?:(phaseId:string)=>void;onExit:()=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,title=l(...roomNames[kind]);
- const [reduced]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches),[phase,setPhase]=useState<Phase>(reduced?"room":"enter-close"),[artFailed,setArtFailed]=useState(false),[reading,setReading]=useState(false),[gaming,setGaming]=useState(false);
+ const [reduced]=useState(()=>reducedMotion()),[phase,setPhase]=useState<Phase>(reduced?"room":"enter-close"),[artFailed,setArtFailed]=useState(false),[reading,setReading]=useState(false),[gaming,setGaming]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null),back=useRef<HTMLButtonElement>(null),done=useRef(onExit),originalScene=useRef(getAudioScene());done.current=onExit;
  const lastEffect=useRef<Phase|null>(null),readingRef=useRef(false);readingRef.current=reading||gaming;
  const scene=kind==="library"?"library":kind==="games"?"games":"cinema";

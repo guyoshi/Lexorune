@@ -1,7 +1,8 @@
 import {useEffect,useRef,useState} from "react";
+import {reducedMotion} from "./lib/performance";
 // Fala do Lexo "escrita" letra a letra. Com `seenKey`, só escreve na primeira vez (por aparelho); sem ele, sempre escreve.
 // Toque em qualquer lugar completa o texto. Movimento reduzido e leitores de tela recebem o texto inteiro.
-const reduced=()=>typeof window!=="undefined"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduced=()=>typeof window!=="undefined"&&reducedMotion();
 const storeKey=(k:string)=>"lexorune:said:"+k;
 const seen=(k?:string)=>{if(!k)return false;try{return localStorage.getItem(storeKey(k))==="1";}catch{return false;}};
 const mark=(k:string)=>{try{localStorage.setItem(storeKey(k),"1");}catch{/* sem armazenamento */}};

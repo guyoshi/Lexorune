@@ -24,7 +24,7 @@ test("opening ends at first-stage local map; cinematic world entry stays behind 
  const a=read("src/LearnerApp.tsx"),i=read("src/Intro.tsx"),w=read("src/WorldArrival.tsx"),v=read("src/AdventureView.tsx");
  assert.match(a,/view==='memory-consent'&&active/);assert.match(a,/id:"island.greet"\}\);setView\('map'\)/);assert.match(a,/startScope="local"/);
  assert.match(i,/vw-W\*s/);assert.match(i,/offset:\.77/);assert.match(i,/setPart\("fade"\)/);assert.match(i,/<WorldArrival world="island"/);
- assert.match(w,/Lexolândia/);assert.match(w,/islandLandmarks\["island.greet"\]/);assert.match(w,/playSfxOnce\("worldDiscovery"/);assert.match(w,/prefers-reduced-motion/);
+ assert.match(w,/Lexolândia/);assert.match(w,/islandLandmarks\["island.greet"\]/);assert.match(w,/playSfxOnce\("worldDiscovery"/);assert.match(w,/prefers-reduced-motion|reducedMotion\(\)/);
  assert.match(v,/localWorld==="village"&&canVillage&&arrival/);
  const file=readFileSync(new URL("../public/audio/sfx/world-discovery.mp3",import.meta.url));
  assert.equal(createHash("sha1").update("blob "+file.length+"\0").update(file).digest("hex"),"a5d7004e06019de58ad964ea64a9775e3155758c");

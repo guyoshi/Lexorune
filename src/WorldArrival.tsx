@@ -10,11 +10,12 @@ import {VillageLandscape} from "./VillageLandscape";
 import {villageRoute} from "./lib/village-preview";
 import type {TargetLocale} from "./lib/early-island";
 import "./world-arrival.css";
+import {reducedMotion} from "./lib/performance";
 export const atlasName=(locale:string)=>locale==="pt-BR"?"Lexolândia":locale.startsWith("es")?"Lexolandia":"Lexoland";
 export function arrivalSeen(key:string){try{return localStorage.getItem("lexorune:arrival:"+key)==="1";}catch{return false;}}
 export function markArrivalSeen(key:string){try{localStorage.setItem("lexorune:arrival:"+key,"1");}catch{}}
 export function WorldArrival({world,variant="en-GB",scope,onDone,preview=false}:{world:"island"|"village";variant?:TargetLocale;scope:string;onDone:()=>void;preview?:boolean}){
- const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,reduced=useState(()=>matchMedia("(prefers-reduced-motion: reduce)").matches)[0];
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,reduced=useState(()=>reducedMotion())[0];
  const [arrived,setArrived]=useState(false),[leaving,setLeaving]=useState(false),stage=useRef<HTMLDivElement>(null),done=useRef(onDone),timer=useRef<ReturnType<typeof setTimeout>|null>(null);done.current=onDone;
  const island=world==="island",title=island?l("Arquipélago das Primeiras Palavras","Archipelago of First Words"):l("Vila das Conexões","Village of Connections");
  const place=island?l("Praça das Boas-vindas","Welcome Square"):l("Portão dos Vizinhos","Neighbours’ Gate");
