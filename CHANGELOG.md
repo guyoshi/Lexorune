@@ -1,4 +1,7 @@
 # Changelog
+## 10/12/2026 — Mercado Encantado: ingredientes nunca acabam
+- `ensureStock()` repõe automaticamente o que faltar para os pedidos ainda abertos (ex.: ovo queimado/descartado), contando o que está na mão, na mesa e nas estações. Nunca mais falta ingrediente para completar uma receita.
+
 ## 10/12/2026 — Padrão de minigames
 - Novo `docs/game/MINIGAME_STANDARD.md`: contagem 3-2-1 (`cd-tick`), GO (`games-start`), "Fim!" (`games-end`), resultados (`games-results`) e voltar (`back`), mais checklist para jogos novos.
 - Mercado Encantado passa a usar o mesmo tick da Caça ao Som; o som próprio de início foi removido (o app toca o padrão).

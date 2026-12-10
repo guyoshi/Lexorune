@@ -251,7 +251,16 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     for(const n of need){ const b=ITEMS[n].base; if(b&&Object.values(state.st).some(s=>s?.item===b&&s.status==='working')) continue; const base=b||n,sto=Object.values(STORAGES).find(x=>x.items.includes(base));return ['Open the '+sto.en.toLowerCase()+' and take '+ITEMS[base].say+'.','Abra o '+sto.pt+' e pegue '+ITEMS[base].pt+'.'] }
     return ['Almost there — wait for the food!','Quase! Aguarde o preparo.']
   }
-  function renderAll(full){
+  /* Nunca falta ingrediente para os pedidos ainda abertos: repõe o que faltar (queimado, descartado ou devolvido). */
+  function ensureStock(){
+    const base=k=>ITEMS[k].base||k, need={}, have={};
+    for(const c of state.clients){ if(c.finished) continue; for(const n of remaining(c)) need[base(n)]=(need[base(n)]||0)+1 }
+    const inPlay=[state.held,...state.table,...Object.values(state.st).map(x=>x&&x.status!=='burnt'?(x.status==='ready'?STATIONS_OUT[x.item]||x.item:x.item):null)];
+    for(const k of inPlay) if(k) have[base(k)]=(have[base(k)]||0)+1;
+    for(const k of Object.keys(state.stock)){ const missing=(need[k]||0)-((have[k]||0)+state.stock[k]); if(missing>0) state.stock[k]+=missing }
+  }
+  const STATIONS_OUT={egg:'friedEgg',carrot:'choppedCarrot',milk:'coldMilk'};
+  function renderAll(full){ ensureStock();
     const h=state.held;
     /* clients */
     const row=$('clients');
