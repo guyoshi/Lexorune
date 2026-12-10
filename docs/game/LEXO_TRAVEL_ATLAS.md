@@ -244,6 +244,12 @@ As referências adicionais foram consultadas em 10/12/2026 e sustentam campos es
 | TV | Tuvalu | Funafuti | pulaka | Opetaia Foa'i (ascendência Tokelau/Tuvalu; não presumir nascimento) / música de fatele | Desenhou uma pequena ilha e aprendeu a perguntar onde ficava um lugar. |
 | VU | Vanuatu | Port Vila | laplap | Mantis / música de tamtam | Aprendeu a perguntar por um ingrediente e a descrever uma textura. |
 
+## Ganchos culturais e humor — exemplos editoriais com fonte
+- BR: referência brasileira "é verdade esse bilete", meme de 2018 estudado em https://www.scielo.br/j/bak/a/9VFkX7Bt5P8WyCsTXJrV4Sf/?lang=pt . Pode inspirar piada original sobre bilhete do Lexo ("O mapa diz que precisamos de uma pausa para bolo. Foi o mapa, juro!"); não copiar imagem, bilhete, identidade de criança nem apresentar grafia do meme como ortografia correta. A expressão 'eita' é interjeição informal, não meme; contexto regional e tradução opcional. 
+- PT: 'fixe', expressão informal de satisfação/concordância, https://dicionario.priberam.org/fixe . Lexo poderia brincar que desenhar o azulejo foi fixe, mas desenhar um pastel sem comê-lo foi muito difícil. Não presumir que todo português fala assim.
+- BS: Junkanoo e rake-and-scrape, https://www.bahamas.com/activity/junkanoo/home.html e fonte de cultura acima. Piada original: a bússola apontava para o ritmo, não para o norte. Não chamar isso de meme local.
+Cada país tem gancho cultural potencial na tabela; memes específicos restantes não foram pesquisados individualmente e ficam sem preenchimento até revisão. Não usar referência só por ser popular nem assumir familiaridade. Todos os exemplos ainda precisam de adaptação/validação por nível e locale.
+
 ## Etapa de revisão posterior (parte 3/4, antes de ativar)
 1. Conferir cobertura contra seletor real de países/territórios, IDs únicos, campos não vazios e tratamento de país desconhecido. Não alterar país de uma conta sem ação do aluno.
 2. Verificar cada campo por fonte local/oficial ou referência independente adequada, registrar URL/data e adaptar texto EN/ES/variantes. Acrescentar um meme/expressão realmente documentado apenas quando adequado, e artista identificado nas linhas com tradição genérica. Não preencher lacuna por alucinação. Revisão humana local quando possível.
