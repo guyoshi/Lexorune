@@ -554,7 +554,7 @@ jobs:
               await library.getByRole('button',{name:'Ouvir livro'}).click();
               await library.getByText('2/2',{exact:true}).waitFor();
               await library.getByRole('button',{name:'Concluir leitura'}).click();
-              await library.getByRole('button',{name:'Voltar à coleção'}).click();
+              await library.getByRole('button',{name:'Voltar à biblioteca'}).click();
               assert.equal(await library.getByRole('img',{name:'Novo',exact:true}).count(),0);
               await library.getByText('Concluído',{exact:true}).waitFor();
               await library.getByRole('button',{name:'Voltar ao mapa'}).click();await library.waitFor({state:'detached'});
