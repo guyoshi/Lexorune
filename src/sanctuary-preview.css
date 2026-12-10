@@ -19,7 +19,7 @@
 .sanctuary-loading{background:#193a45c9;color:white}
 .sanctuary-panel{position:absolute;z-index:6;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 24px));max-height:70dvh;overflow:auto;background:var(--panel,#fffdf3);color:var(--text,#28333a);border-radius:16px;padding:16px;box-shadow:0 4px 24px #0005}
 .sanctuary-panel button{margin:4px 0}.sanctuary-panel dl>div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.sanctuary-panel dd{margin:0;text-align:right}.sanctuary-actions{display:flex;gap:10px}.sanctuary-actions button{flex:1}
-.sanctuary-album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.sanctuary-album span{display:grid;place-items:center;border:1px solid currentColor;border-radius:8px;opacity:.65;padding:10px}
+.sanctuary-album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .sanctuary-confirm{position:absolute;inset:0;display:grid;place-items:center;background:#0007;z-index:10;padding:18px}.sanctuary-confirm>div{background:var(--panel,#fffdf3);color:var(--text,#28333a);border-radius:16px;padding:20px;max-width:340px;width:100%}.sanctuary-confirm button{width:100%;margin-top:8px}
 @media(prefers-reduced-motion:reduce){.sanctuary-travel{transition:none}}
 /* Ambient light changes only the map, never interface contrast or interaction eligibility. */
@@ -46,3 +46,12 @@
 .sanctuary-shell .sanctuary-next{margin-left:auto;border:0;background:none;animation:sanctuary-bob 1s ease-in-out infinite}
 .sanctuary-choices{display:flex;flex-direction:column;gap:8px;padding-left:64px}
 .sanctuary-shell .sanctuary-choices button{min-height:44px;border:3px solid #412b42;border-radius:14px;background:#fff4af;color:#28333a;font-size:1rem;box-shadow:0 3px 0 #412b42}
+.sanctuary-topright{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;align-items:center;gap:6px;z-index:5}
+.sanctuary-count{font:700 .72rem system-ui;color:#fff;background:#412b42cc;border-radius:999px;padding:2px 8px;letter-spacing:.03em}
+.sanctuary-topright button{min-width:44px;min-height:44px;display:grid;place-items:center;background:var(--panel,#fffdf3);color:var(--text,#28333a);border-radius:12px;padding:8px}
+.sanctuary-panel h3 small{font-size:.7em;opacity:.6;font-weight:600}
+.sanctuary-album{max-height:46dvh;overflow-y:auto;gap:10px;padding:2px;overscroll-behavior:contain}
+.sanctuary-shell .sanctuary-album button,.sanctuary-album-locked{display:grid;justify-items:center;gap:4px;padding:8px 4px;border:2px solid #d9c49a;border-radius:14px;background:#fff8e4;color:#412b42;font-size:.78rem;box-shadow:0 2px 0 #d9c49a;min-height:0}
+.sanctuary-album-locked{opacity:1;color:#8b7a66;border-style:dashed;background:#f1e6cf}
+.sanctuary-album-face{width:68px;height:68px;border-radius:12px;background-color:#f6e5bb;background-repeat:no-repeat;image-rendering:pixelated}
+.sanctuary-album-locked .sanctuary-album-face{filter:brightness(0) opacity(.28)}
