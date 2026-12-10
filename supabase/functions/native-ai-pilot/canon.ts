@@ -64,16 +64,29 @@ export function localCanonReply(input:PilotInput):PilotReply|null{
  const f=resolved(id,input.variant);if(!f)return null;
  // Reply in the question language when confidently identified; otherwise support locale.
  const q=normal(input.message);
- const lang=/^(?:lexo )?(?:what|who|where|how|do you|tell me)\b/.test(q)?input.variant.startsWith("en")?input.variant:"en-GB":/^(?:lexo )?(?:cual|que|quien|como se llama|como prefieres|como aprendiste|donde|tienes|hablame)\b/.test(q)?input.variant.startsWith("es")?input.variant:"es-ES": "pt-BR";
+ const lang=/^(?:lexo )?(?:what|who|where|how|do you|tell me)\b/.test(q)?input.variant.startsWith("en")?input.variant:"en-GB":/^(?:lexo )?(?:cual|que (?:te gusta|idiomas hablas|musica te gusta|libros te gustan)|quien|como se llama|como prefieres|como aprendiste|donde|tienes|hablame)\b/.test(q)?input.variant.startsWith("es")?input.variant:"es-ES": "pt-BR";
  return {feedback:render(f,lang),outcome:"explain",next:"",newExpression:null};
 }
 // Only a narrow explicit reference can bring a fact into a generated conversation.
 // Never use a user's ordinary statements about their own hobbies to retrieve fictional biography.
 export function relevantCanon(input:PilotInput):{id:string;text:string}[]{
- const id=exactCanonFact(input.message);if(!id)return [];
- const f=resolved(id,input.variant);if(!f)return [];
- const result={id,text:render(f,input.ui)};
- return new TextEncoder().encode(JSON.stringify(result)).length<=440?[result]:[];
+ const exact=exactCanonFact(input.message),q=normal(input.message);
+ // Explicit second-person references only. No personal data, no first-person learner interests, no semantic guessing.
+ const rules:readonly [RegExp,string][]=[
+ [/\b(?:seu pai|teu pai|your father|your dad|tu padre|tu papa)\b/,"lexo.father"],
+ [/\b(?:sua mae|tua mae|your mother|your mum|your mom|tu madre|tu mama)\b/,"lexo.mother"],
+ [/\b(?:sua irma|your sister|tu hermana)\b/,"lexo.sister"],
+ [/\b(?:seu cachorro|your dog|tu perro)\b/,"lexo.dog"],
+ [/\b(?:sua familia|your family|tu familia)\b/,"lexo.family"],
+ [/\b(?:seu melhor amigo|your best friend|tu mejor amigo)\b/,"lexo.best_friend.public"],
+ [/\b(?:sua comida favorita|your favou?rite food|tu comida favorita)\b/,"lexo.food"],
+ [/\b(?:sua cor favorita|your favou?rite colou?r|tu color favorito)\b/,"lexo.colour"],
+ [/\b(?:sua primeira aventura|your first adventure|tu primera aventura)\b/,"lexo.language.first"]
+ ];
+ const ids=exact?[exact]:rules.filter(([re])=>re.test(q)).map(([,id])=>id);
+ const out:{id:string;text:string}[]=[];
+ for(const id of [...new Set(ids)].slice(0,2)){const f=resolved(id,input.variant);if(!f)continue;const candidate={id,text:render(f,input.ui)};if(new TextEncoder().encode(JSON.stringify([...out,candidate])).length<=440)out.push(candidate);}
+ return out;
 }
 // Natural Portuguese prepositions are editorial data, not concatenation with "em".
 export const countryPt:Readonly<Record<string,string>>={BR:"no Brasil",PT:"em Portugal",BS:"nas Bahamas",US:"nos Estados Unidos",GB:"no Reino Unido",MX:"no México",ES:"na Espanha",JP:"no Japão",CV:"em Cabo Verde",FR:"na França",IT:"na Itália",DE:"na Alemanha",AR:"na Argentina"};

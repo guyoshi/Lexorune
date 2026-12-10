@@ -115,14 +115,14 @@ Deno.serve(async req=>{
   if(worldOptions.some(o=>typeof o.id!=="string"||!Array.isArray(o.phrases)||!o.phrases.length||o.phrases.some(p=>typeof p!=="string")))return reply({error:"invalid"},400);
   const goal=["travel","work","everyday","study","culture","other"].includes(adventure.data.goal)?adventure.data.goal:"other";
   const level=["beginner","some","intermediate","advanced","unsure"].includes(adventure.data.self_reported_level)?adventure.data.self_reported_level:"unsure";
-  const interest=memory.data?.personalisation_consent&&["games","films","travel","nature","food","sport","reading"].includes(memory.data.interest)?memory.data.interest:undefined;
+  const interest=b.useMemory===true&&b.confirm===true&&memory.data?.personalisation_consent&&["games","films","travel","nature","food","sport","reading"].includes(memory.data.interest)?memory.data.interest:undefined;
   messages=worldPackMessages(worldOptions,{variant:r.target_locale,ui:profile.data?.interface_locale==="en-GB"?"en-GB":"pt-BR",goal,level,interest});purpose="prepare_world";
  }else if(b.action==="companion_choice"){
   if(!uuid(b.adventureId)||!["daily_greeting","memory_question"].includes(b.purpose))return reply({error:"invalid"},400);
   const choices=parseCompanionChoices(b.choices);if(!choices)return reply({error:"invalid"},400);
   const [a,p,m]=await Promise.all([learnerDb.from("adventures").select("target_locale,goal,self_reported_level").eq("id",b.adventureId).eq("user_id",uid).maybeSingle(),learnerDb.from("profiles").select("interface_locale").eq("user_id",uid).maybeSingle(),learnerDb.from("learner_personal_memory").select("personalisation_consent,memory_questions_enabled,interest").eq("user_id",uid).maybeSingle()]);
   if(a.error||p.error||m.error||!a.data)return reply({error:"invalid"},400);
-  const consent=m.data?.personalisation_consent===true;
+  const consent=b.useMemory===true&&b.confirm===true&&m.data?.personalisation_consent===true;
   if(b.purpose==="memory_question"&&(!consent||!m.data?.memory_questions_enabled||choices.some(c=>c.category!=="question"||!["direct","curious","gentle"].includes(c.id))))return reply({error:"invalid"},400);
   if(b.purpose==="daily_greeting"&&choices.some(c=>c.category==="question"||c.category==="interest"&&!consent))return reply({error:"invalid"},400);
   const goal=["travel","work","everyday","study","culture","other"].includes(a.data.goal)?a.data.goal:"other";

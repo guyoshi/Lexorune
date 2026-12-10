@@ -1,7 +1,6 @@
 import {PageHeader} from "./PageHeader";
-import {memoryOption,styledMemoryQuestion,memoryQuestionStyles,memoryPresentation} from "./lib/memory-dialogues";
+import {memoryOption,styledMemoryQuestion,memoryPresentation} from "./lib/memory-dialogues";
 import type {MemoryQuestionStyle} from "./lib/memory-dialogues";
-import {chooseCompanion} from "./lib/native-companion";
 import {Tip} from "./Tip";
 import "./memory-dialogues.css";
 import {saveAccountMemory} from "./lib/account-memory";
@@ -25,9 +24,8 @@ export function LearningMemory({adventure,runId,onExit,eligible=true,owner=false
  useEffect(()=>{let alive=true;if(!runId||!ready||count===null||error||memoryError)return;
  const q=nextMemoryQuestion(prefs,count,runId);if(!q){setQuestion(null);return;}
  const key=q==="specific"?prefs.interest??"travel":q==="interest"?"interest":prefs.interest==="travel"?"travelDetail":"detail";
- if(!owner){setStyle("direct");setQuestion(q);return;}
- const choices=memoryQuestionStyles.map(id=>({id,category:"question",text:styledMemoryQuestion(key,locale,adventure.target_locale,id).support}));
- void chooseCompanion(adventure.id,"memory_question",runId+":"+key+":"+locale,choices).then(id=>{if(alive){setStyle(memoryQuestionStyles.includes(id as MemoryQuestionStyle)?id as MemoryQuestionStyle:"direct");setQuestion(q);}});
+ // The question style is authored and selected locally; no background AI spend.
+ setStyle("direct");setQuestion(q);
  return()=>{alive=false;};
  },[runId,ready,count,owner,locale,error,memoryError,adventure.id,adventure.target_locale,prefs.personalisation_consent,prefs.memory_questions_enabled]);
  const label=(k:string)=>interestLabels[k]?.[en?1:0]??k;
@@ -53,11 +51,11 @@ export function LearningMemory({adventure,runId,onExit,eligible=true,owner=false
  <p className="hint">{l("O que o Lexo aprendeu sobre você ao longo da aventura.","What Lexo has learnt about you along the way.")}</p>
  {prefs.personalisation_consent&&ready&&!memoryError&&!error&&<section className="notice memory-facts">
  <h3>{l("O que Lexo sabe sobre mim","What Lexo knows about me")}</h3>
- {!hasFacts?<RuneCompanion say={l("Ainda estamos nos conhecendo! De vez em quando, vou perguntar algo durante nossa aventura. Você só responde se quiser.","We're still getting to know each other! Every now and then, I'll ask you something along our adventure. Only answer if you want to.")}/>:editDraft?<div className="memory-fact-editor">
- {prefs.interest&&<label>{l("Interesse registrado","Recorded interest")}<select disabled={busy} value={editDraft.interest??""} onChange={e=>{const value=e.target.value as Interest|"";setEditDraft(p=>p?{...changeInterest(p,value||null),interest_question_state:value?"answered":"skipped"}:p);}}><option value="">{l("Remover interesse","Remove interest")}</option>{Object.keys(interestTree).map(k=><option key={k} value={k}>{label(k)}</option>)}</select></label>}
- {prefs.interest_detail&&editDraft.interest===prefs.interest&&editDraft.interest&&<label>{l("Detalhe registrado","Recorded detail")}<select disabled={busy} value={editDraft.interest_detail??""} onChange={e=>{const value=e.target.value||null;setEditDraft(p=>p?{...changeDetail(p,value),interest_question_state:"complete"}:p);}}><option value="">{l("Remover detalhe","Remove detail")}</option>{interestTree[editDraft.interest].map(k=><option key={k} value={k}>{label(k)}</option>)}</select></label>}
- {recordedKeys.map(key=><label key={key}>{fieldLabels[key]}<textarea rows={2} maxLength={200} disabled={busy} value={editDraft.personal_memory?.[key]??""} onChange={e=>{const value=e.target.value;setEditDraft(p=>p?{...p,personal_memory:{...p.personal_memory,[key]:value}}:p);}}/></label>)}
- <small>{l("Corrija os registros existentes ou deixe um campo vazio para apagá-lo.","Correct existing entries or clear a field to delete it.")}</small>
+ {!hasFacts&&!editDraft?<><RuneCompanion say={l("Ainda estamos nos conhecendo! De vez em quando, vou perguntar algo durante nossa aventura. Você só responde se quiser.","We're still getting to know each other! Every now and then, I'll ask you something along our adventure. Only answer if you want to.")}/><button type="button" className="secondary" disabled={unavailable} onClick={()=>setEditDraft({...prefs,personal_memory:{...prefs.personal_memory}})}>{l("Adicionar informações manualmente","Add information manually")}</button></>:editDraft?<div className="memory-fact-editor">
+ {<label>{l("Interesse registrado","Recorded interest")}<select disabled={busy} value={editDraft.interest??""} onChange={e=>{const value=e.target.value as Interest|"";setEditDraft(p=>p?{...changeInterest(p,value||null),interest_question_state:value?"answered":"skipped"}:p);}}><option value="">{l("Remover interesse","Remove interest")}</option>{Object.keys(interestTree).map(k=><option key={k} value={k}>{memoryOption(k,locale,targetLocale).distinct?memoryOption(k,locale,targetLocale).target+" · "+label(k):label(k)}</option>)}</select></label>}
+ {editDraft.interest&&<label>{l("Detalhe registrado","Recorded detail")}<select disabled={busy} value={editDraft.interest_detail??""} onChange={e=>{const value=e.target.value||null;setEditDraft(p=>p?{...changeDetail(p,value),interest_question_state:"complete"}:p);}}><option value="">{l("Remover detalhe","Remove detail")}</option>{interestTree[editDraft.interest].map(k=><option key={k} value={k}>{memoryOption(k,locale,targetLocale).distinct?memoryOption(k,locale,targetLocale).target+" · "+label(k):label(k)}</option>)}</select></label>}
+ {personalMemoryKeys.map(key=><label key={key}>{fieldLabels[key]}<textarea rows={2} maxLength={200} disabled={busy} value={editDraft.personal_memory?.[key]??""} onChange={e=>{const value=e.target.value;setEditDraft(p=>p?{...p,personal_memory:{...p.personal_memory,[key]:value}}:p);}}/></label>)}
+ <small>{l("Adicione ou corrija apenas informações que queira compartilhar. Deixe um campo vazio para apagá-lo.","Add or correct only what you want to share. Clear a field to delete it.")}</small>
  <div className="optional-pair"><button type="button" className="secondary" disabled={busy} onClick={()=>setEditDraft(null)}>{l("Cancelar","Cancel")}</button><button type="button" disabled={unavailable} onClick={()=>void save(editDraft)}>{l("Salvar correções","Save corrections")}</button></div>
  </div>:<>
  <dl className="memory-fact-list">{prefs.interest&&<><dt>{l("Interesse","Interest")}</dt><dd>{label(prefs.interest)}</dd></>}{prefs.interest_detail&&<><dt>{l("Detalhe","Detail")}</dt><dd>{label(prefs.interest_detail)}</dd></>}{recordedKeys.map(key=><div key={key}><dt>{fieldLabels[key]}</dt><dd>{prefs.personal_memory?.[key]}</dd></div>)}</dl>
