@@ -1,4 +1,7 @@
 # Changelog
+## 10/12/2026 — Lexovila: causa real do efeito "carrossel"
+- O botão global tinha `transition: background .16s`, que animava o `background-position` do sprite a cada troca de quadro (deslizava pelas células). O sprite agora tem `transition:none`.
+
 ## 10/12/2026 — Lexovila: voltar discreto e contador embaixo
 - Botão de voltar vira só um sinal "‹" no canto superior esquerdo, sem fundo (largura fixa de 44 px; antes esticava como barra).
 - Contador X/15 passou para o centro, embaixo, longe do botão do álbum.
