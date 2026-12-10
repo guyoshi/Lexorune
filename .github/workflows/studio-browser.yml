@@ -365,7 +365,10 @@ jobs:
                   await room.getByRole('heading',{name:'Tesouros encontrados!'}).waitFor();
                   await room.getByText('0 acertos de primeira sem texto',{exact:true}).waitFor();
                   await room.getByText('6 com apoio escrito',{exact:true}).waitFor();
-                  await room.getByRole('button',{name:'Voltar ao salão'}).click();
+                  await room.locator('.hunt-result').waitFor();
+                  assert.equal(await room.locator('.hunt-confetti i').count(),24);
+                  await p.screenshot({path:'studio-'+name+'-sound-hunt-results.png'});
+                  await room.locator('.hunt-result').getByRole('button',{name:'Voltar ao salão'}).click();
                   await room.getByRole('button',{name:/Mercado Encantado/}).click();
                   const market=room.frameLocator('iframe.market-game-frame');
                   await market.locator('#begin').waitFor();
@@ -374,7 +377,25 @@ jobs:
                   await market.locator('#count').waitFor({state:'hidden'});
                   await market.locator('.client[data-drop]').first().waitFor();
                   assert.equal(await room.locator('.room-background').isVisible(),false);
-                  await room.getByRole('button',{name:'Voltar ao salão'}).click();
+                  // Finish the first real order using the existing controls, then submit remaining orders.
+                  const order=market.locator('[data-drop="cart-0"] .need');
+                  const ingredients=await order.allTextContents();
+                  for(const label of ingredients){
+                    const item=label.includes('chopped carrot')?'choppedCarrot':label.includes('fried egg')?'friedEgg':label.includes('cold milk')?'coldMilk':label.includes('apple')?'apple':label.includes('carrot')?'carrot':label.includes('bread')?'bread':null;
+                    assert.ok(item,label);
+                    const prep={choppedCarrot:['carrot','board'],friedEgg:['egg','stove'],coldMilk:['milk','fridge']}[item];
+                    await market.locator('[data-item="'+(prep?prep[0]:item)+'"]').click();
+                    if(prep){const id=prep[1],action=market.locator('#'+id+'-action');await action.click();await action.click();await market.locator('#'+id+'.ready').waitFor({timeout:15000});await action.click();}
+                    await market.locator('[data-cart="0"]').click();
+                  }
+                  await market.locator('[data-deliver="0"]').click();
+                  for(const i of [1,2]){await market.locator('[data-deliver="'+i+'"]').waitFor({timeout:35000});await market.locator('[data-deliver="'+i+'"]').click();}
+                  await market.locator('#summary').waitFor();
+                  assert.equal(await market.locator('#served').innerText(),'1');
+                  assert.equal(await market.locator('#missed').innerText(),'2');
+                  assert.equal(await market.locator('#market-confetti i').count(),24);
+                  await p.screenshot({path:'studio-'+name+'-mercado-results.png'});
+                  await market.locator('#market-exit').click();
                   await room.locator('iframe.market-game-frame').waitFor({state:'detached'});
                 }else await room.locator('.room-empty').waitFor();
                 await p.screenshot({path:'studio-'+name+'-'+title.replaceAll(' ','-')+'.png'});
