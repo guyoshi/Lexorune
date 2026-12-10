@@ -10,3 +10,7 @@ Implementação 07/12: Lexo usa coleção cultural curada em src/lib/lexo-discov
 - [DESIGN_SYSTEM](DESIGN_SYSTEM.md)
 - [LEVEL_READINESS](../pedagogy/LEVEL_READINESS.md)
 - [LEXO_LANGUAGE_PROGRESSION](../pedagogy/LEXO_LANGUAGE_PROGRESSION.md)
+
+
+## Bíblia de personagem Lexo — direção aprovada 10/12/2026
+Criar cânone versionado antes de ampliar conversa livre: fatos imutáveis da identidade, história, aventuras passadas, gostos, hábitos, amizades/relacionamentos com habitantes, objetos, acontecimentos engraçados e limites de humor; IDs estáveis e traduções/trocadilhos naturais por idioma, sem reescrever fatos por locale. Lexo pode compartilhar curiosidades e comentários espontâneos oportunos e curtos, não só aula; humor absurdo leve (inspiração conceitual em simulação social, sem copiar franquias), family-friendly, sem ridicularizar características corporais, identidades ou aluno. Não inventar passado diferente a cada chamada; catálogo autoral com fatos recuperáveis pelo chat, falas locais e NPCs. Se fato não definido, Lexo pode admitir que não tem resposta ou brincar sem estabelecer cânone novo. Proposta de cachorro adotado, nome localizado, grande amigo e presença no Santuário são exemplos a decidir na bíblia, não fatos aprovados. Revelar história aos poucos, sem prólogo obrigatório nem obstruir aprendizagem. Ver [NPCs](NPC_CATALOG.md), [WhatsLexo](../technical/LEXO_CHAT_AND_MEMORY.md). Cânone detalhado e implementação pendentes.
