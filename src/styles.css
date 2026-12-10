@@ -790,3 +790,6 @@ html,body{overscroll-behavior-y:none}
 @keyframes wizard-question-out{from{opacity:1}to{opacity:0}}
 @media(min-width:850px){.wizard-question[data-transition=entering]{animation-duration:.20s}}
 @media(prefers-reduced-motion:reduce){.wizard-question[data-transition]{animation:none!important}}
+
+/* WhatsLexo: discoverable mascot target, no extra navigation label. */
+.lexo-portrait-button{display:grid;place-items:center;min-width:48px;min-height:48px;padding:0;margin:0;background:transparent;border:0;border-radius:12px;box-shadow:none;cursor:pointer;touch-action:manipulation}.lexo-portrait-button:active{transform:scale(.94)}.lexo-portrait-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(prefers-reduced-motion:no-preference){.lexo-portrait-button{transition:transform .12s ease}.whatslexo{animation:lexo-chat-open .18s ease-out}@keyframes lexo-chat-open{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}

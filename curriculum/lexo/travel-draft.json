@@ -1,0 +1,5076 @@
+{
+  "version": "1.0",
+  "status": "editorial-only-not-runtime",
+  "countries": {
+    "DZ": {
+      "country": "Argélia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Casbá de Argel",
+          "status": "draft"
+        },
+        "food": {
+          "value": "cuscuz",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Khaled / raï",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou uma rua em escadaria como se fosse uma escada musical; aprendeu a perguntar qual caminho sobe.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "AO": {
+      "country": "Angola",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Ilha de Luanda",
+          "status": "draft"
+        },
+        "food": {
+          "value": "muamba",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Bonga / semba",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Confundiu o compasso da música com o da bússola e pediu que repetissem os passos.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BJ": {
+      "country": "Benim",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Abomey",
+          "status": "draft"
+        },
+        "food": {
+          "value": "amiwo",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Angélique Kidjo",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou descrever os padrões de um tecido sem conhecer os nomes das cores.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BW": {
+      "country": "Botsuana",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "delta do Okavango",
+          "status": "draft"
+        },
+        "food": {
+          "value": "seswaa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Sereetsi & the Natives",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Num passeio guiado, aprendeu a diferenciar perto, longe e do outro lado da água.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BF": {
+      "country": "Burquina Faso",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Bobo-Dioulasso",
+          "status": "draft"
+        },
+        "food": {
+          "value": "riz gras",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Victor Démé",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Anotou o ritmo de uma melodia com pontos e descobriu como pedir para ouvir de novo.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BI": {
+      "country": "Burundi",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "lago Tanganica",
+          "status": "draft"
+        },
+        "food": {
+          "value": "ibiharage",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Khadja Nin / tambores tradicionais",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Contou as batidas de um tambor imaginando que eram sílabas e praticou números.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CV": {
+      "country": "Cabo Verde",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Mindelo",
+          "status": "draft"
+        },
+        "food": {
+          "value": "cachupa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Cesária Évora / morna",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou escrever uma canção sobre saudade e descobriu que uma palavra pode carregar muitas lembranças.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CM": {
+      "country": "Camarões",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Limbé",
+          "status": "draft"
+        },
+        "food": {
+          "value": "ndolé",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Manu Dibango / makossa",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Perguntou como se dizia folha e acabou desenhando uma página inteira de plantas.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CF": {
+      "country": "República Centro-Africana",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Bangui",
+          "status": "draft"
+        },
+        "food": {
+          "value": "folhas de mandioca",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Bibi Tanga / música de cordas e percussão",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir direções para voltar ao mercado sem depender do mapa.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "TD": {
+      "country": "Chade",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Ennedi",
+          "status": "draft"
+        },
+        "food": {
+          "value": "boule de cereais",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Mounira Mitchala",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou uma formação rochosa e praticou palavras para formas e tamanhos.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "KM": {
+      "country": "Comores",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Moroni",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pilau",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Nawal / música twarab",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a descrever aromas enquanto tentava escolher uma lembrança para a mãe.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CG": {
+      "country": "República do Congo",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Brazzaville",
+          "status": "draft"
+        },
+        "food": {
+          "value": "saka-saka",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Les Bantous de la Capitale",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Um ritmo de rumba fez sua cauda dançar antes de ele aprender os passos.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CD": {
+      "country": "República Democrática do Congo",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Kinshasa",
+          "status": "draft"
+        },
+        "food": {
+          "value": "fumbwa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Papa Wemba / rumba congolesa",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou contar uma história no ritmo da música e precisou aprender a organizar frases.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "DJ": {
+      "country": "Djibuti",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "lago Assal",
+          "status": "draft"
+        },
+        "food": {
+          "value": "skoudehkaris",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Nima Djama / música somali e afar",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Comparou tons da paisagem e aprendeu palavras para claro e escuro.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "EG": {
+      "country": "Egito",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Alexandria",
+          "status": "draft"
+        },
+        "food": {
+          "value": "koshari",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Umm Kulthum",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "No café, descobriu que conseguir pedir uma refeição sozinho valia mais que decorar o cardápio inteiro.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "GQ": {
+      "country": "Guiné Equatorial",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Malabo",
+          "status": "draft"
+        },
+        "food": {
+          "value": "peixe com banana-da-terra",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Las Hijas del Sol / música bubi e fang",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Encontrou expressões diferentes em conversas e anotou que um país pode ter muitas línguas.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "ER": {
+      "country": "Eritreia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Asmara",
+          "status": "draft"
+        },
+        "food": {
+          "value": "zigni com injera",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Helen Meles / música tigrínia",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou uma fachada e aprendeu a explicar onde uma janela ficava.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SZ": {
+      "country": "Essuatíni",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "vale de Ezulwini",
+          "status": "draft"
+        },
+        "food": {
+          "value": "sishwala",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Bholoja / música de dança suázi",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou seguir uma sequência de passos e praticou primeiro, depois e por último.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "ET": {
+      "country": "Etiópia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Lalibela",
+          "status": "draft"
+        },
+        "food": {
+          "value": "injera com lentilhas",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Mulatu Astatke / ethio-jazz",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Descobriu que repartir uma refeição podia ser uma ótima ocasião para aprender a oferecer e agradecer.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "GA": {
+      "country": "Gabão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Libreville",
+          "status": "draft"
+        },
+        "food": {
+          "value": "peixe com molho de amendoim",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Pierre-Claver Akendengué",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou como descrever a textura de uma folha e o som da chuva.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "GM": {
+      "country": "Gâmbia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "rio Gâmbia",
+          "status": "draft"
+        },
+        "food": {
+          "value": "domoda",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Sona Jobarteh / kora mandinga",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a fazer perguntas sobre uma história contada ao som de cordas.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "GH": {
+      "country": "Gana",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Kumasi",
+          "status": "draft"
+        },
+        "food": {
+          "value": "waakye",
+          "status": "draft"
+        },
+        "music": {
+          "value": "E. T. Mensah / highlife",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou descrever um padrão de tecido de olhos fechados e descobriu os limites do vocabulário de cores.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "GN": {
+      "country": "Guiné",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Conacri",
+          "status": "draft"
+        },
+        "food": {
+          "value": "arroz com molho de amendoim",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Mory Kanté",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Um músico fictício mostrou como a repetição ajudava tanto na música quanto nas palavras.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "GW": {
+      "country": "Guiné-Bissau",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "ilhas Bijagós",
+          "status": "draft"
+        },
+        "food": {
+          "value": "caldo de mancarra",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Super Mama Djombo",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Anotou diferentes cumprimentos e praticou despedidas durante uma visita fictícia.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CI": {
+      "country": "Costa do Marfim",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Grand-Bassam",
+          "status": "draft"
+        },
+        "food": {
+          "value": "attiéké",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Alpha Blondy",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Fez uma lista de compras tão comprida que aprendeu a pedir apenas o necessário.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "KE": {
+      "country": "Quênia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Lamu",
+          "status": "draft"
+        },
+        "food": {
+          "value": "ugali",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Sauti Sol",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Descobriu que uma palavra de boas-vindas pode iniciar uma conversa inteira.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "LS": {
+      "country": "Lesoto",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Thaba Bosiu",
+          "status": "draft"
+        },
+        "food": {
+          "value": "papa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Tsepo Tshola / música de lesiba",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou desenhar as colinas com régua e aprendeu comparativos quando desistiu.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "LR": {
+      "country": "Libéria",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Monróvia",
+          "status": "draft"
+        },
+        "food": {
+          "value": "arroz jollof",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Miatta Fahnbulleh / música de highlife liberiano",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou pedir uma porção menor e explicar que ainda queria experimentar outro prato.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "LY": {
+      "country": "Líbia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Trípoli",
+          "status": "draft"
+        },
+        "food": {
+          "value": "bazeen",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Ahmed Fakroun / música malouf",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Anotou uma história de mercado e aprendeu a distinguir o que viu do que ouviu.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MG": {
+      "country": "Madagascar",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "avenida dos Baobás",
+          "status": "draft"
+        },
+        "food": {
+          "value": "romazava",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Rossy",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou árvores enormes com uma caneta minúscula e praticou adjetivos.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MW": {
+      "country": "Malaui",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "lago Malaui",
+          "status": "draft"
+        },
+        "food": {
+          "value": "nsima",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Wambali Mkandawire / música de dança malauiana",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a comparar dois desenhos do lago sem confundir tamanho e distância.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "ML": {
+      "country": "Mali",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Djenné",
+          "status": "draft"
+        },
+        "food": {
+          "value": "tiguadege na",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Ali Farka Touré",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou imitar uma melodia no violão e aprendeu a dizer que precisava praticar mais.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MR": {
+      "country": "Mauritânia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Chinguetti",
+          "status": "draft"
+        },
+        "food": {
+          "value": "arroz com peixe",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Dimi Mint Abba",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Uma conversa sobre livros e caminhos inspirou sua lista de palavras para orientação.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MU": {
+      "country": "Maurício",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Port Louis",
+          "status": "draft"
+        },
+        "food": {
+          "value": "dholl puri",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Kaya / sega mauriciano",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar os ingredientes de um lanche e acabou pedindo uma segunda porção.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MA": {
+      "country": "Marrocos",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Fez",
+          "status": "draft"
+        },
+        "food": {
+          "value": "tajine de legumes",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Nass El Ghiwane",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Confundiu duas instruções de direção e descobriu a utilidade de confirmar o que ouviu.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MZ": {
+      "country": "Moçambique",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Ilha de Moçambique",
+          "status": "draft"
+        },
+        "food": {
+          "value": "matapa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Mingas / marrabenta",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou desenhar uma casa e aprendeu a perguntar o significado de uma palavra nova.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "NA": {
+      "country": "Namíbia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Sossusvlei",
+          "status": "draft"
+        },
+        "food": {
+          "value": "oshifima",
+          "status": "draft"
+        },
+        "music": {
+          "value": "The Dogg / música de damara punch",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Comparou o tamanho das dunas e aprendeu que seu desenho não precisava estar em escala.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "NE": {
+      "country": "Níger",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Agadez",
+          "status": "draft"
+        },
+        "food": {
+          "value": "arroz com molho",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Bombino",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Guardou um ritmo na memória ao praticar verbos de movimento.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "NG": {
+      "country": "Nigéria",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Lagos",
+          "status": "draft"
+        },
+        "food": {
+          "value": "arroz jollof",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Fela Kuti / afrobeat",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Pediu que explicassem uma expressão outra vez e aprendeu a diferença entre ouvir e entender.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "RW": {
+      "country": "Ruanda",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "lago Kivu",
+          "status": "draft"
+        },
+        "food": {
+          "value": "isombe",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Cécile Kayirebwa / música de inanga",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou contar o que tinha feito naquele dia olhando o pôr do sol.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "ST": {
+      "country": "São Tomé e Príncipe",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "São Tomé",
+          "status": "draft"
+        },
+        "food": {
+          "value": "calulu",
+          "status": "draft"
+        },
+        "music": {
+          "value": "África Negra",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a descrever ingredientes e fez uma lista de palavras para cozinhar.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SN": {
+      "country": "Senegal",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Saint-Louis",
+          "status": "draft"
+        },
+        "food": {
+          "value": "ceebu jën",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Youssou N'Dour / mbalax",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou acompanhar um ritmo e descobriu que precisava começar devagar.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SC": {
+      "country": "Seicheles",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Mahé",
+          "status": "draft"
+        },
+        "food": {
+          "value": "caril de legumes",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Patrick Victor / moutya",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Escreveu três palavras sobre o mar e depois aprendeu a transformá-las numa frase.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SL": {
+      "country": "Serra Leoa",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Freetown",
+          "status": "draft"
+        },
+        "food": {
+          "value": "ensopado de folhas de mandioca",
+          "status": "draft"
+        },
+        "music": {
+          "value": "S. E. Rogie / palm-wine",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Perguntou por uma canção e descobriu que a mesma melodia podia contar histórias diferentes.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SO": {
+      "country": "Somália",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Mogadíscio",
+          "status": "draft"
+        },
+        "food": {
+          "value": "canjeero",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Maryam Mursal / música de oud somali",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou perguntar como se pronuncia uma palavra num café fictício.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "ZA": {
+      "country": "África do Sul",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Cidade do Cabo",
+          "status": "draft"
+        },
+        "food": {
+          "value": "bobotie",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Miriam Makeba",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar qual idioma alguém prefere em vez de presumir pela aparência.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SS": {
+      "country": "Sudão do Sul",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Juba",
+          "status": "draft"
+        },
+        "food": {
+          "value": "kisra",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Emmanuel Jal / música de dança e percussão",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou nomes de objetos enquanto desenhava um mercado fictício.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SD": {
+      "country": "Sudão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "ilha de Tuti",
+          "status": "draft"
+        },
+        "food": {
+          "value": "ful medames",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Mohammed Wardi",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Uma conversa ficcional sobre o rio ajudou a praticar de onde vem e para onde vai.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "TZ": {
+      "country": "Tanzânia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Stone Town",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pilau",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Bi Kidude / taarab",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Anotou uma saudação e aprendeu a responder de maneira apropriada ao contexto.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "TG": {
+      "country": "Togo",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Kpalimé",
+          "status": "draft"
+        },
+        "food": {
+          "value": "fufu",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Bella Bellow",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou folhas e aprendeu a pedir que alguém descrevesse uma cor com outras palavras.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "TN": {
+      "country": "Tunísia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Sidi Bou Said",
+          "status": "draft"
+        },
+        "food": {
+          "value": "brik",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Anouar Brahem",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Confundiu o desenho de uma porta com o de uma janela e praticou descrições.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "UG": {
+      "country": "Uganda",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Jinja",
+          "status": "draft"
+        },
+        "food": {
+          "value": "matoke",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Philly Lutaaya / música de kadongo kamu",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou contar uma história do rio em ordem e aprendeu conectores.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "ZM": {
+      "country": "Zâmbia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Livingstone",
+          "status": "draft"
+        },
+        "food": {
+          "value": "nshima",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Amayenge",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Precisou perguntar duas vezes onde ficava a saída e ficou feliz ao conseguir voltar sozinho.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "ZW": {
+      "country": "Zimbábue",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Grande Zimbábue",
+          "status": "draft"
+        },
+        "food": {
+          "value": "sadza",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Oliver Mtukudzi",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a descrever pedras, formas e histórias sem adivinhar o significado delas.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "AG": {
+      "country": "Antígua e Barbuda",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "English Harbour",
+          "status": "draft"
+        },
+        "food": {
+          "value": "fungie e pepperpot",
+          "status": "draft"
+        },
+        "music": {
+          "value": "King Short Shirt / calipso e steelpan",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou desenhar um barco e praticou os nomes de suas partes.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "AR": {
+      "country": "Argentina",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Buenos Aires",
+          "status": "draft"
+        },
+        "food": {
+          "value": "empanadas",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Mercedes Sosa / tango como tradição distinta",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Quis aprender um passo de tango e descobriu que precisava compreender esquerda e direita.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BS": {
+      "country": "Bahamas",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Potter's Cay, Nassau",
+          "status": "draft"
+        },
+        "food": {
+          "value": "conch salad",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Stileet / rake-and-scrape",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir o prato e depois tentou desenhar o ritmo com setas; achou que o mapa estava dançando.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BB": {
+      "country": "Barbados",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Bridgetown",
+          "status": "draft"
+        },
+        "food": {
+          "value": "cou-cou",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Rihanna / spouge como tradição distinta",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou pedir comida para levar e descobriu como agradecer de várias maneiras.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BZ": {
+      "country": "Belize",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "San Ignacio",
+          "status": "draft"
+        },
+        "food": {
+          "value": "arroz e feijão com coco",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Andy Palacio / punta garífuna",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar qual língua seu interlocutor preferia antes de começar a conversa.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BO": {
+      "country": "Bolívia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Sucre",
+          "status": "draft"
+        },
+        "food": {
+          "value": "salteña",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Los Kjarkas",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Achou que tinha entendido as instruções de um instrumento e precisou pedir uma demonstração.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BR": {
+      "country": "Brasil",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Recife",
+          "status": "draft"
+        },
+        "food": {
+          "value": "bolo de rolo",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Luiz Gonzaga / baião",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou acompanhar o triângulo num forró, entrou fora do tempo e pediu que lhe ensinassem devagar; depois anotou a expressão informal 'eita'.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CA": {
+      "country": "Canadá",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Québec",
+          "status": "draft"
+        },
+        "food": {
+          "value": "poutine",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Céline Dion",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou fazer uma pergunta em francês e outra em inglês; aprendeu a pedir qual língua o interlocutor prefere.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CL": {
+      "country": "Chile",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Valparaíso",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pastel de choclo",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Violeta Parra",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Perdeu a conta das escadarias e descobriu como pedir uma direção mais simples.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CO": {
+      "country": "Colômbia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Cartagena",
+          "status": "draft"
+        },
+        "food": {
+          "value": "arepa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Carlos Vives / vallenato",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou descrever a cor das portas e acabou desenhando uma rua inteira no caderno.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CR": {
+      "country": "Costa Rica",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Monteverde",
+          "status": "draft"
+        },
+        "food": {
+          "value": "gallo pinto",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Debi Nova / música de marimba",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu que uma expressão como 'pura vida' depende do contexto; pediu exemplos.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CU": {
+      "country": "Cuba",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Havana",
+          "status": "draft"
+        },
+        "food": {
+          "value": "moros y cristianos",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Celia Cruz",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou acompanhar uma clave e descobriu como perguntar quando era sua vez.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "DM": {
+      "country": "Dominica",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Roseau",
+          "status": "draft"
+        },
+        "food": {
+          "value": "callaloo",
+          "status": "draft"
+        },
+        "music": {
+          "value": "WCK / bouyon",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou uma folha enorme e praticou a diferença entre folha de planta e folha de papel.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "DO": {
+      "country": "República Dominicana",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Santo Domingo",
+          "status": "draft"
+        },
+        "food": {
+          "value": "mangú",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Juan Luis Guerra / merengue",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Confundiu o passo de dança com uma instrução de direção e pediu para repetirem.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "EC": {
+      "country": "Equador",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Cuenca",
+          "status": "draft"
+        },
+        "food": {
+          "value": "locro de papa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Julio Jaramillo",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a explicar o tamanho de um chapéu sem apontar para ele.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SV": {
+      "country": "El Salvador",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Suchitoto",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pupusas",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Álvaro Torres",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Pediu uma pupusa e praticou como explicar o recheio que preferia.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "GD": {
+      "country": "Granada",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "St George's",
+          "status": "draft"
+        },
+        "food": {
+          "value": "oil down",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Black Wizard / calipso granadino",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou identificar aromas e aprendeu palavras para comparar sabores.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "GT": {
+      "country": "Guatemala",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Antigua Guatemala",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pepián",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Gaby Moreno / marimba como tradição distinta",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou fachadas e praticou como perguntar sobre cores.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "GY": {
+      "country": "Guiana",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Georgetown",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pepperpot",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Eddy Grant / música chutney e calipso",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar quanto tempo demora um preparo sem exigir receita completa.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "HT": {
+      "country": "Haiti",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Jacmel",
+          "status": "draft"
+        },
+        "food": {
+          "value": "diri ak djon djon",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Emeline Michel / música compas",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou explicar o desenho de uma máscara e descobriu a utilidade de adjetivos simples.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "HN": {
+      "country": "Honduras",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Copán",
+          "status": "draft"
+        },
+        "food": {
+          "value": "baleada",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Guillermo Anderson",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a contar o que tinha visto antes de perguntar por uma história.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "JM": {
+      "country": "Jamaica",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Kingston",
+          "status": "draft"
+        },
+        "food": {
+          "value": "ackee e saltfish",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Bob Marley / reggae",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Descobriu que aprender uma expressão de uma canção exige conhecer seu contexto, não só traduzir palavra por palavra.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MX": {
+      "country": "México",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Oaxaca",
+          "status": "draft"
+        },
+        "food": {
+          "value": "tlayuda",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Lila Downs",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou pedir uma porção de um prato e aprendeu a explicar que queria experimentar um pouco primeiro.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "NI": {
+      "country": "Nicarágua",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Granada",
+          "status": "draft"
+        },
+        "food": {
+          "value": "gallo pinto",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Carlos Mejía Godoy",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou a praça e praticou como descrever algo à esquerda ou à direita.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "PA": {
+      "country": "Panamá",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Casco Antiguo",
+          "status": "draft"
+        },
+        "food": {
+          "value": "sancocho",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Rubén Blades",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a distinguir um relato de viagem de uma opinião sobre ele.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "PY": {
+      "country": "Paraguai",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Areguá",
+          "status": "draft"
+        },
+        "food": {
+          "value": "sopa paraguaia",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Luis Alberto del Paraná / guarania",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Descobriu que o nome de um prato não descreve necessariamente sua consistência.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "PE": {
+      "country": "Peru",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Cusco",
+          "status": "draft"
+        },
+        "food": {
+          "value": "causa limeña",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Chabuca Granda",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar o significado de um topônimo em vez de tentar adivinhá-lo.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "KN": {
+      "country": "São Cristóvão e Névis",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Basseterre",
+          "status": "draft"
+        },
+        "food": {
+          "value": "goat water",
+          "status": "draft"
+        },
+        "music": {
+          "value": "King Ellie Matt / calipso de São Cristóvão e Névis",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Comparou dois mapas de ilhas e aprendeu palavras para travessias.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "LC": {
+      "country": "Santa Lúcia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Soufrière",
+          "status": "draft"
+        },
+        "food": {
+          "value": "green fig and saltfish",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Ronald 'Boo' Hinkson / música kwadril",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou os Pitons e praticou comparativos de altura.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "VC": {
+      "country": "São Vicente e Granadinas",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Kingstown",
+          "status": "draft"
+        },
+        "food": {
+          "value": "fruta-pão assada",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Kevin Lyttle / soca",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou descrever o sabor de uma comida nova usando três adjetivos.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SR": {
+      "country": "Suriname",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Paramaribo",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pom",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Lieve Hugo / música kaseko",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Descobriu que havia mais de uma língua na conversa e perguntou qual usar.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "TT": {
+      "country": "Trinidad e Tobago",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Port of Spain",
+          "status": "draft"
+        },
+        "food": {
+          "value": "doubles",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Mighty Sparrow / calipso",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar quantas porções queria enquanto contava batidas de steelpan.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "US": {
+      "country": "Estados Unidos",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Nova Orleans",
+          "status": "draft"
+        },
+        "food": {
+          "value": "beignets",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Louis Armstrong / jazz",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Pediu uma explicação sobre improvisação e tentou inventar uma frase com as palavras que já conhecia.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "UY": {
+      "country": "Uruguai",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Colônia do Sacramento",
+          "status": "draft"
+        },
+        "food": {
+          "value": "chivito",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Jorge Drexler / candombe como tradição distinta",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a explicar o que gostava numa música antes de tentar recomendar outra.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "VE": {
+      "country": "Venezuela",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Mérida",
+          "status": "draft"
+        },
+        "food": {
+          "value": "arepa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Simón Díaz",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou lembrar um verso inventado e acabou praticando palavras de paisagem.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "AF": {
+      "country": "Afeganistão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Herat",
+          "status": "draft"
+        },
+        "food": {
+          "value": "qabuli palaw",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Ahmad Zahir",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou um motivo geométrico e aprendeu a perguntar sobre a forma e a origem de um desenho.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "AM": {
+      "country": "Armênia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Garni",
+          "status": "draft"
+        },
+        "food": {
+          "value": "lavash",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Djivan Gasparyan / duduk",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a descrever o som suave de um instrumento sem precisar saber seu nome.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "AZ": {
+      "country": "Azerbaijão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "cidade antiga de Baku",
+          "status": "draft"
+        },
+        "food": {
+          "value": "plov",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Alim Qasimov / mugham",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou escutar uma melodia e explicar o que sentiu com frases simples.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BH": {
+      "country": "Bahrein",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Muharraq",
+          "status": "draft"
+        },
+        "food": {
+          "value": "machboos",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Khalid Al Shaikh / música de fidjeri",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Escreveu palavras sobre barcos e aprendeu a perguntar como uma tradição era praticada.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BD": {
+      "country": "Bangladesh",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Sonargaon",
+          "status": "draft"
+        },
+        "food": {
+          "value": "bhuna khichuri",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Runa Laila",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou perguntar as cores e os materiais de um tecido antes de desenhá-lo.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BT": {
+      "country": "Butão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Paro",
+          "status": "draft"
+        },
+        "food": {
+          "value": "ema datshi",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Jigme Drukpa / música de zhungdra",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir uma explicação para um símbolo que não compreendia.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BN": {
+      "country": "Brunei",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Kampong Ayer",
+          "status": "draft"
+        },
+        "food": {
+          "value": "ambuyat",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Aziz Harun / música de hadrah",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou descrever uma casa sobre a água e praticou preposições.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "KH": {
+      "country": "Camboja",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Siem Reap",
+          "status": "draft"
+        },
+        "food": {
+          "value": "amok",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Sinn Sisamouth",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou uma silhueta arquitetônica e aprendeu a fazer perguntas respeitosas sobre histórias.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CN": {
+      "country": "China",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Chengdu",
+          "status": "draft"
+        },
+        "food": {
+          "value": "mapo tofu",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Lang Lang / erhu como tradição distinta",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir que repetissem uma palavra e percebeu que a pronúncia muda o que se entende.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CY": {
+      "country": "Chipre",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Pafos",
+          "status": "draft"
+        },
+        "food": {
+          "value": "halloumi",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Michalis Hatzigiannis / música de laouto",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Comparou dois lanches e descobriu como dizer que gostava dos dois.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "GE": {
+      "country": "Geórgia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Tbilisi",
+          "status": "draft"
+        },
+        "food": {
+          "value": "khachapuri",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Nino Katamadze / canto polifônico georgiano",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou cantar uma parte de uma melodia e aprendeu a ouvir antes de responder.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "IN": {
+      "country": "Índia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Jaipur",
+          "status": "draft"
+        },
+        "food": {
+          "value": "dosa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "A. R. Rahman",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Perguntou qual língua alguém preferia e anotou que não existe uma única experiência linguística indiana.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "ID": {
+      "country": "Indonésia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Yogyakarta",
+          "status": "draft"
+        },
+        "food": {
+          "value": "nasi goreng",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Anggun / gamelão",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Descobriu que podia acompanhar um ritmo aos poucos e aprendeu a pedir uma demonstração.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "IR": {
+      "country": "Irã",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Isfahan",
+          "status": "draft"
+        },
+        "food": {
+          "value": "ghormeh sabzi",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Mohammad-Reza Shajarian",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou reproduzir um padrão de azulejo e praticou como descrever simetria.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "IQ": {
+      "country": "Iraque",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Bagdá",
+          "status": "draft"
+        },
+        "food": {
+          "value": "masgouf",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Munir Bashir / oud",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Anotou palavras sobre instrumentos e aprendeu a pedir exemplos de uso.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "IL": {
+      "country": "Israel",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Haifa",
+          "status": "draft"
+        },
+        "food": {
+          "value": "falafel",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Idan Raichel",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou perguntar que idioma usar e comparar sabores sem atribuir um prato a uma única cultura.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "JP": {
+      "country": "Japão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Kanazawa",
+          "status": "draft"
+        },
+        "food": {
+          "value": "onigiri",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Joe Hisaishi",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou dobrar um papel para fazer um marcador de páginas e aprendeu a seguir instruções em ordem.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "JO": {
+      "country": "Jordânia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Petra",
+          "status": "draft"
+        },
+        "food": {
+          "value": "mansaf",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Omar Al-Abdallat / música de rababa",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a descrever a cor de uma pedra e fazer perguntas sobre seu desenho.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "KZ": {
+      "country": "Cazaquistão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Almaty",
+          "status": "draft"
+        },
+        "food": {
+          "value": "baursak",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Dimash Qudaibergen / dombra",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou tocar duas notas e aprendeu a explicar o que sabia e o que ainda não sabia fazer.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "KW": {
+      "country": "Kuwait",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Cidade do Kuwait",
+          "status": "draft"
+        },
+        "food": {
+          "value": "machboos",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Nawal El Kuwaitia / música sawt",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou torres e praticou comparar alturas.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "KG": {
+      "country": "Quirguistão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "lago Issyk-Kul",
+          "status": "draft"
+        },
+        "food": {
+          "value": "beshbarmak",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Salamat Sadikova / música de komuz",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir para ouvir uma história mais devagar.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "LA": {
+      "country": "Laos",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Luang Prabang",
+          "status": "draft"
+        },
+        "food": {
+          "value": "larb",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Alexandra Bounxouei / música de khaen",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou explicar um prato e aprendeu palavras para sabores frescos e picantes.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "LB": {
+      "country": "Líbano",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Biblos",
+          "status": "draft"
+        },
+        "food": {
+          "value": "manakish",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Fairuz",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Descobriu que uma canção podia ser um bom ponto de partida para perguntar sobre lembranças.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MY": {
+      "country": "Malásia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "George Town",
+          "status": "draft"
+        },
+        "food": {
+          "value": "nasi lemak",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Siti Nurhaliza",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou explicar os ingredientes de que gostava e perguntar quais estavam no prato.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MV": {
+      "country": "Maldivas",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Malé",
+          "status": "draft"
+        },
+        "food": {
+          "value": "mas huni",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Unoosha / boduberu",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a contar batidas de tambor e a perguntar quando devia começar.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MN": {
+      "country": "Mongólia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Ulaanbaatar",
+          "status": "draft"
+        },
+        "food": {
+          "value": "buuz",
+          "status": "draft"
+        },
+        "music": {
+          "value": "The Hu / música de morin khuur",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou descrever um som com desenhos e depois aprendeu adjetivos.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MM": {
+      "country": "Mianmar",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Bagan",
+          "status": "draft"
+        },
+        "food": {
+          "value": "mohinga",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Sai Htee Saing / música de saung",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou distinguir o que queria comer daquilo que já tinha comido.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "NP": {
+      "country": "Nepal",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Bhaktapur",
+          "status": "draft"
+        },
+        "food": {
+          "value": "momo",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Narayan Gopal / música de madal",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a explicar quantas unidades queria sem recorrer a gestos.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "KP": {
+      "country": "Coreia do Norte",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Pyongyang",
+          "status": "draft"
+        },
+        "food": {
+          "value": "naengmyeon",
+          "status": "draft"
+        },
+        "music": {
+          "value": "música de kayagum",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Num cenário ficcional sem comentário político, praticou descrever se um prato era frio ou quente.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "OM": {
+      "country": "Omã",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Nizwa",
+          "status": "draft"
+        },
+        "food": {
+          "value": "shuwa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Salim Rashid Suri / música de al-razha",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir informações sobre o caminho num mercado fictício.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "PK": {
+      "country": "Paquistão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Lahore",
+          "status": "draft"
+        },
+        "food": {
+          "value": "biryani",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Nusrat Fateh Ali Khan / qawwali",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou pedir uma explicação respeitosa para uma expressão que ouviu.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "PS": {
+      "country": "Palestina",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Belém",
+          "status": "draft"
+        },
+        "food": {
+          "value": "musakhan",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Rim Banna / música de oud e dabke",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar sobre um padrão bordado e a descrever cores; relato ficcional sem alegação de situação atual.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "PH": {
+      "country": "Filipinas",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Vigan",
+          "status": "draft"
+        },
+        "food": {
+          "value": "adobo",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Lea Salonga",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Perguntou qual idioma seu interlocutor usava e praticou como oferecer ajuda.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "QA": {
+      "country": "Catar",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Souq Waqif, Doha",
+          "status": "draft"
+        },
+        "food": {
+          "value": "machboos",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Fahad Al Kubaisi / música de oud",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir uma quantidade pequena e descrever aromas.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SA": {
+      "country": "Arábia Saudita",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "AlUla",
+          "status": "draft"
+        },
+        "food": {
+          "value": "kabsa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Mohammed Abdu",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou as formas da paisagem e praticou comparações simples.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SG": {
+      "country": "Singapura",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Joo Chiat",
+          "status": "draft"
+        },
+        "food": {
+          "value": "arroz com frango hainanês",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Stefanie Sun",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Descobriu que não precisava presumir o idioma de alguém para conseguir pedir uma refeição.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "KR": {
+      "country": "Coreia do Sul",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Jeonju",
+          "status": "draft"
+        },
+        "food": {
+          "value": "bibimbap",
+          "status": "draft"
+        },
+        "music": {
+          "value": "IU",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir explicações sobre um cumprimento antes de usá-lo.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "LK": {
+      "country": "Sri Lanka",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Galle",
+          "status": "draft"
+        },
+        "food": {
+          "value": "hoppers",
+          "status": "draft"
+        },
+        "music": {
+          "value": "W. D. Amaradeva / música baila",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou explicar a diferença entre querer uma refeição e querer um lanche.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SY": {
+      "country": "Síria",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Damasco",
+          "status": "draft"
+        },
+        "food": {
+          "value": "muhammara",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Sabah Fakhri",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Num mercado fictício, praticou descrever um objeto decorativo sem presumir sua origem.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "TJ": {
+      "country": "Tajiquistão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Dushanbe",
+          "status": "draft"
+        },
+        "food": {
+          "value": "qurutob",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Daler Nazarov / música de shashmaqom",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar o nome de um instrumento e a comparar seu som com outro.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "TH": {
+      "country": "Tailândia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Chiang Mai",
+          "status": "draft"
+        },
+        "food": {
+          "value": "khao soi",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Thongchai McIntyre / música luk thung",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Pediu um prato menos picante e aprendeu a explicar o que queria.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "TL": {
+      "country": "Timor-Leste",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Díli",
+          "status": "draft"
+        },
+        "food": {
+          "value": "batar da'an",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Ego Lemos / tebedai como dança",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Perguntou por palavras em tétum e português sem presumir que todos usavam as duas línguas.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "TR": {
+      "country": "Turquia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "İzmir",
+          "status": "draft"
+        },
+        "food": {
+          "value": "gözleme",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Barış Manço",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou desenhar a forma de um pão e aprendeu a pedir instruções de preparo.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "TM": {
+      "country": "Turcomenistão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Merv",
+          "status": "draft"
+        },
+        "food": {
+          "value": "plov",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Sahy Jepbarov / música de dutar",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a descrever um desenho geométrico e a pedir outro exemplo.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "AE": {
+      "country": "Emirados Árabes Unidos",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Sharjah",
+          "status": "draft"
+        },
+        "food": {
+          "value": "harees",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Hussain Al Jassmi / música de oud",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou como perguntar de onde vinha um objeto sem presumir a origem do interlocutor.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "UZ": {
+      "country": "Uzbequistão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Samarcanda",
+          "status": "draft"
+        },
+        "food": {
+          "value": "plov",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Yulduz Usmonova / música de shashmaqom",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou um mosaico e praticou palavras para formas e cores.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "VN": {
+      "country": "Vietnã",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Hoi An",
+          "status": "draft"
+        },
+        "food": {
+          "value": "cao lầu",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Trịnh Công Sơn",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou desenhar lanternas e aprendeu a descrever diferenças de tamanho.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "YE": {
+      "country": "Iêmen",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Sana'a",
+          "status": "draft"
+        },
+        "food": {
+          "value": "saltah",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Ahmed Fathi / música de Sana'a",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Num cenário ficcional sem instrução de viagem real, desenhou janelas e aprendeu a descrevê-las.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "AL": {
+      "country": "Albânia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Berat",
+          "status": "draft"
+        },
+        "food": {
+          "value": "byrek",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Vaçe Zela / música iso-polifônica",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a comparar duas casas desenhadas no caderno.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "AD": {
+      "country": "Andorra",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Ordino",
+          "status": "draft"
+        },
+        "food": {
+          "value": "escudella",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Anonymous (banda andorrana) / música de sardana",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou perguntar qual caminho seguia para uma aldeia fictícia.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "AT": {
+      "country": "Áustria",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Salzburgo",
+          "status": "draft"
+        },
+        "food": {
+          "value": "apfelstrudel",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Wolfgang Amadeus Mozart",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou cantarolar uma melodia enquanto aprendia números e se perdeu no compasso.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BY": {
+      "country": "Belarus",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Nesvizh",
+          "status": "draft"
+        },
+        "food": {
+          "value": "draniki",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Pesniary / música de tsymbaly",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou uma torre e aprendeu a distinguir largo, alto e pequeno.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BE": {
+      "country": "Bélgica",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Gante",
+          "status": "draft"
+        },
+        "food": {
+          "value": "waffle",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Stromae",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Descobriu que perguntar qual língua alguém prefere é melhor do que adivinhar.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BA": {
+      "country": "Bósnia e Herzegovina",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Mostar",
+          "status": "draft"
+        },
+        "food": {
+          "value": "burek",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Amira Medunjanin / sevdalinka",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a descrever uma ponte e pedir orientação para chegar ao outro lado.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "BG": {
+      "country": "Bulgária",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Plovdiv",
+          "status": "draft"
+        },
+        "food": {
+          "value": "banitsa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Valya Balkanska / música de gaida",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou acompanhar uma dança e praticou números em grupos diferentes.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "HR": {
+      "country": "Croácia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Split",
+          "status": "draft"
+        },
+        "food": {
+          "value": "soparnik",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Oliver Dragojević / música klapa",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou distinguir cantar sozinho de cantar em grupo.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CZ": {
+      "country": "Chéquia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Brno",
+          "status": "draft"
+        },
+        "food": {
+          "value": "koláče",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Antonín Dvořák",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir um doce e perguntar o que havia dentro.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "DK": {
+      "country": "Dinamarca",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Odense",
+          "status": "draft"
+        },
+        "food": {
+          "value": "smørrebrød",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Agnes Obel",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou criar uma história curta a partir de três palavras conhecidas.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "EE": {
+      "country": "Estônia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Tallinn",
+          "status": "draft"
+        },
+        "food": {
+          "value": "kama",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Arvo Pärt",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Descobriu que pausas também ajudam a escutar e compreender uma frase.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "FI": {
+      "country": "Finlândia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Turku",
+          "status": "draft"
+        },
+        "food": {
+          "value": "karjalanpiirakka",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Jean Sibelius",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a descrever um lugar tranquilo e a comparar sons.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "FR": {
+      "country": "França",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Lyon",
+          "status": "draft"
+        },
+        "food": {
+          "value": "crêpe",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Édith Piaf",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Pediu uma crêpe e praticou como solicitar algo com cortesia sem decorar a conversa inteira.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "DE": {
+      "country": "Alemanha",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Lübeck",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pretzel",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Nena",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou dizer uma palavra composta e descobriu como separá-la em partes de sentido.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "GR": {
+      "country": "Grécia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Nafplio",
+          "status": "draft"
+        },
+        "food": {
+          "value": "spanakopita",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Mikis Theodorakis",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou palavras para formas ao desenhar uma coluna.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "VA": {
+      "country": "Santa Sé / Cidade do Vaticano",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Museus Vaticanos",
+          "status": "draft"
+        },
+        "food": {
+          "value": "gelato de tradição italiana, sem alegar prato nacional",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Coro da Capela Sistina (conjunto, não cantor individual) / canto gregoriano, tradição sacra",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a observar uma obra de arte e a perguntar seu significado sem interromper os outros.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "HU": {
+      "country": "Hungria",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Pécs",
+          "status": "draft"
+        },
+        "food": {
+          "value": "gulyás",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Béla Bartók",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou copiar um ritmo e descobriu que aprender aos poucos funciona melhor.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "IS": {
+      "country": "Islândia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Akureyri",
+          "status": "draft"
+        },
+        "food": {
+          "value": "skyr",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Björk",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou a paisagem e praticou adjetivos para frio, vento e luz.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "IE": {
+      "country": "Irlanda",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Galway",
+          "status": "draft"
+        },
+        "food": {
+          "value": "soda bread",
+          "status": "draft"
+        },
+        "music": {
+          "value": "The Chieftains",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir para ouvir uma história outra vez e a contar o que entendeu.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "IT": {
+      "country": "Itália",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Bolonha",
+          "status": "draft"
+        },
+        "food": {
+          "value": "tagliatelle al ragù",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Lucio Dalla",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar o que vinha no prato e tentou desenhar o formato da massa.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "LV": {
+      "country": "Letônia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Riga",
+          "status": "draft"
+        },
+        "food": {
+          "value": "ervilhas cinzentas com bacon",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Brainstorm / Prāta Vētra / música de kokle",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou como descrever um padrão numa luva.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "LI": {
+      "country": "Liechtenstein",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Vaduz",
+          "status": "draft"
+        },
+        "food": {
+          "value": "käsknöpfle",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Al Walser / música coral alpina",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou comparar dois caminhos num mapa pequeno e aprendeu a pedir confirmação.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "LT": {
+      "country": "Lituânia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Trakai",
+          "status": "draft"
+        },
+        "food": {
+          "value": "cepelinai",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Mikalojus Konstantinas Čiurlionis",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou formas e cores e descobriu como explicar uma impressão.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "LU": {
+      "country": "Luxemburgo",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Echternach",
+          "status": "draft"
+        },
+        "food": {
+          "value": "gromperekichelcher",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Camillo Felgen / música coral e bandas locais",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou perguntar em que língua devia fazer sua pergunta.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MT": {
+      "country": "Malta",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Mdina",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pastizzi",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Ira Losco / música għana",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir um lanche e depois tentou explicar seu sabor.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MD": {
+      "country": "Moldávia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Orheiul Vechi",
+          "status": "draft"
+        },
+        "food": {
+          "value": "mămăligă",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Zdob și Zdub / música de nai",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou imitar o som de um instrumento e aprendeu a pedir que tocassem mais devagar.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MC": {
+      "country": "Mônaco",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Monaco-Ville",
+          "status": "draft"
+        },
+        "food": {
+          "value": "barbagiuan",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Léo Ferré, nascido em Mônaco",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou uma escadaria e aprendeu a diferenciar subir e descer.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "ME": {
+      "country": "Montenegro",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Kotor",
+          "status": "draft"
+        },
+        "food": {
+          "value": "kačamak",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Sergej Ćetković / música de gusle",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou contar uma história na ordem em que as coisas aconteceram.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "NL": {
+      "country": "Países Baixos",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Delft",
+          "status": "draft"
+        },
+        "food": {
+          "value": "stroopwafel",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Caro Emerald",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou um azulejo e tentou explicar o desenho sem apontar.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MK": {
+      "country": "Macedônia do Norte",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Ohrid",
+          "status": "draft"
+        },
+        "food": {
+          "value": "tavče gravče",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Toše Proeski",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a descrever um lago e a perguntar sobre a música que ouviu.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "NO": {
+      "country": "Noruega",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Bergen",
+          "status": "draft"
+        },
+        "food": {
+          "value": "waffle norueguesa",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Edvard Grieg",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou desenhar montanhas em três tamanhos e praticou comparativos.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "PL": {
+      "country": "Polônia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Cracóvia",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pierogi",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Frédéric Chopin",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir uma porção e explicar de que recheio gostava.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "PT": {
+      "country": "Portugal",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Lisboa, Museu Nacional do Azulejo",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pastel de nata",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Amália Rodrigues / fado",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou um azulejo no caderno e aprendeu a perguntar por um pastel para levar; passou a distinguir levar e comer ali.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "RO": {
+      "country": "Romênia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Sibiu",
+          "status": "draft"
+        },
+        "food": {
+          "value": "sarmale",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Maria Tănase",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou descrever uma receita que ouviu sem inventar ingredientes.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "RU": {
+      "country": "Rússia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Kazan",
+          "status": "draft"
+        },
+        "food": {
+          "value": "blini",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Piotr Ilitch Tchaikovsky",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou contar uma história ao som de uma melodia e aprendeu conectores.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SM": {
+      "country": "San Marino",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Monte Titano",
+          "status": "draft"
+        },
+        "food": {
+          "value": "piadina",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Little Tony (cidadania san-marinesa; verificar associação) / música de banda e coral",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Contou torres num desenho e praticou números ordinais.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "RS": {
+      "country": "Sérvia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Novi Sad",
+          "status": "draft"
+        },
+        "food": {
+          "value": "gibanica",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Željko Joksimović / música de tamburica",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a pedir uma explicação de um ritmo que não conseguia acompanhar.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SK": {
+      "country": "Eslováquia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Banská Štiavnica",
+          "status": "draft"
+        },
+        "food": {
+          "value": "bryndzové halušky",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Marika Gombitová / música de fujara",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou um instrumento e praticou palavras para longo e curto.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SI": {
+      "country": "Eslovênia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Bled",
+          "status": "draft"
+        },
+        "food": {
+          "value": "potica",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Slavko Avsenik",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a descrever um caminho ao redor de um lago.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "ES": {
+      "country": "Espanha",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Córdoba",
+          "status": "draft"
+        },
+        "food": {
+          "value": "salmorejo",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Paco de Lucía / flamenco",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou acompanhar palmas e descobriu como pedir que demonstrassem mais devagar.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SE": {
+      "country": "Suécia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Uppsala",
+          "status": "draft"
+        },
+        "food": {
+          "value": "kanelbulle",
+          "status": "draft"
+        },
+        "music": {
+          "value": "ABBA",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar se alguém queria tomar uma pausa para um café.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "CH": {
+      "country": "Suíça",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Berna",
+          "status": "draft"
+        },
+        "food": {
+          "value": "rösti",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Stephan Eicher / música de alphorn",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Descobriu que podia perguntar qual idioma alguém prefere, mesmo dentro da mesma cidade.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "UA": {
+      "country": "Ucrânia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Lviv",
+          "status": "draft"
+        },
+        "food": {
+          "value": "varenyky",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Jamala / bandura como tradição distinta",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Num café ficcional, aprendeu a comparar recheios e agradecer uma explicação.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "GB": {
+      "country": "Reino Unido",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "York",
+          "status": "draft"
+        },
+        "food": {
+          "value": "scone",
+          "status": "draft"
+        },
+        "music": {
+          "value": "The Beatles",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu que uma mesma palavra pode ter mais de uma pronúncia legítima e pediu exemplos.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "AU": {
+      "country": "Austrália",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Hobart",
+          "status": "draft"
+        },
+        "food": {
+          "value": "lamington",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Kylie Minogue",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou explicar a textura de um doce e praticou como descrever preferências.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "FJ": {
+      "country": "Fiji",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Levuka",
+          "status": "draft"
+        },
+        "food": {
+          "value": "kokoda",
+          "status": "draft"
+        },
+        "music": {
+          "value": "George 'Fiji' Veikoso / música de meke",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar como se cumprimenta alguém com respeito.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "KI": {
+      "country": "Kiribati",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Tarawa",
+          "status": "draft"
+        },
+        "food": {
+          "value": "peixe com coco",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Juny B / música e dança kiribatianas",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou a linha do mar e praticou palavras para direção e distância.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "MH": {
+      "country": "Ilhas Marshall",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Majuro",
+          "status": "draft"
+        },
+        "food": {
+          "value": "fruta-pão",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Isaiah 'Zeah' Kramer / música vocal marshallesa",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou explicar o caminho entre dois pontos desenhados no caderno.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "FM": {
+      "country": "Micronésia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Pohnpei",
+          "status": "draft"
+        },
+        "food": {
+          "value": "taro com coco",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Veronica Jean Pangelinan (verificar vínculo de nascimento/residência) / música de canto comunitário",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a comparar materiais de dois objetos e pedir confirmação.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "NR": {
+      "country": "Nauru",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "lagoa Buada",
+          "status": "draft"
+        },
+        "food": {
+          "value": "peixe com coco",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Skylla (candidata, fonte inicial fraca) / música vocal nauruana",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou descrever uma paisagem sem conhecer todas as palavras e pediu ajuda.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "NZ": {
+      "country": "Nova Zelândia",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Rotorua",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pavlova, tradição partilhada com Austrália",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Lorde / waiata como tradição distinta",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar a pronúncia correta de um nome de lugar antes de repeti-lo.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "PW": {
+      "country": "Palau",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Koror",
+          "status": "draft"
+        },
+        "food": {
+          "value": "taro",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Kendall Titiml / música e dança palauanas",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou explicar a diferença entre uma ilha e um conjunto de ilhas.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "PG": {
+      "country": "Papua-Nova Guiné",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Goroka",
+          "status": "draft"
+        },
+        "food": {
+          "value": "mumu",
+          "status": "draft"
+        },
+        "music": {
+          "value": "George Telek / música de kundu",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Descobriu a importância de perguntar qual língua alguém prefere num lugar de grande diversidade linguística.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "WS": {
+      "country": "Samoa",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Apia",
+          "status": "draft"
+        },
+        "food": {
+          "value": "palusami",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Lole Usoalii / música de siva",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Tentou descrever uma sequência de movimentos e aprendeu primeiro e depois.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "SB": {
+      "country": "Ilhas Salomão",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Honiara",
+          "status": "draft"
+        },
+        "food": {
+          "value": "batata-doce com coco",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Sharzy / música de flautas de Pã",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a comparar sons graves e agudos com exemplos.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "TO": {
+      "country": "Tonga",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Nuku'alofa",
+          "status": "draft"
+        },
+        "food": {
+          "value": "lu pulu",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Queen Sālote (compositora histórica) / música de lakalaka",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Praticou contar uma história em etapas, sem esquecer o final.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "TV": {
+      "country": "Tuvalu",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Funafuti",
+          "status": "draft"
+        },
+        "food": {
+          "value": "pulaka",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Opetaia Foa'i (ascendência Tokelau/Tuvalu; não presumir nascimento) / música de fatele",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Desenhou uma pequena ilha e aprendeu a perguntar onde ficava um lugar.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    },
+    "VU": {
+      "country": "Vanuatu",
+      "status": "draft",
+      "fields": {
+        "place": {
+          "value": "Port Vila",
+          "status": "draft"
+        },
+        "food": {
+          "value": "laplap",
+          "status": "draft"
+        },
+        "music": {
+          "value": "Mantis / música de tamtam",
+          "status": "draft"
+        },
+        "adventure": {
+          "value": "Aprendeu a perguntar por um ingrediente e a descrever uma textura.",
+          "status": "draft"
+        }
+      },
+      "locales": [
+        "pt-BR"
+      ],
+      "source": "docs/game/LEXO_TRAVEL_ATLAS.md"
+    }
+  }
+}
