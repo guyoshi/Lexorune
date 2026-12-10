@@ -21,3 +21,6 @@ Lacuna concreta: 39 chunks centrais + 64 unidades suplementares + 100 formas fre
 
 ## Aula-modelo obrigatória para revisão
 10/12/2026 — Gui escolheu Cumprimentos como referência de experiência para todas as aulas e mundos. Consultar [Aula-modelo](REFERENCE_LESSON.md) antes de autorar/revisar uma fase; validar experiência com o criador e evidência humana, sem confundir candidato com referência final. Reutilizar padrão de qualidade, não contagem rígida de exercícios. Vídeos opcionais com direitos verificados e fallback local; não criar dependência nem novas etapas obrigatórias.
+
+## Frequência e expressões naturais (10/12/2026)
+Antes de definir vocabulário de toda fase, aplicar [Frequência e registro](FREQUENCY_AND_REGISTER.md) à intenção comunicativa e comparar sinônimos, sentidos, variantes e pré-requisitos. Em inglês, verificar o [inventário transversal de verbos de várias palavras e fórmulas](EN_MULTIWORD_VERBS.md); reconciliar por ID, sentido e evidência existente, nunca relegar essencial a minigame. Ensino contextual nas aulas, consolidação temática e recuperação nos jogos elegíveis/revisão; novo jogo exige aprovação individual. Os 100 prioritários e os 150 da referência PHaVE são metas editoriais de cobertura, não quantidade de exercícios por fase nem alteração automática de currículo/CEFR.
