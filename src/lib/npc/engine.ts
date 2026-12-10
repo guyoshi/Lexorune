@@ -31,7 +31,7 @@ function eligible(n:DialogueNode,s:NpcState,c:NpcContext){
  return scoped(s,c)&&n.residents.every(id=>c.residents.includes(id))&&n.requires.every(id=>c.evidence.includes(id))&&n.after.every(id=>s.seen.includes(id))&&(!n.conditions||n.conditions.every(x=>s.sceneChoices[x.sceneId]===x.choiceId))&&(n.permanent||!s.seen.includes(n.id))&&(n.kind!=="suggest"||!!n.fact&&!s.pending[n.fact]&&!s.decided[n.fact]&&allowedChoice(n,c).length>0)&&(n.kind!=="resolve"||!!n.fact&&!!s.pending[n.fact]&&!s.decided[n.fact])&&(n.kind!=="recall"||!!n.fact&&!!s.decided[n.fact]);
 }
 export function availableDialogues(cat:NpcCatalogue,s:NpcState,c:NpcContext,resident?:ResidentId){
- return cat.nodes.filter(n=>(!resident||n.resident===resident)&&eligible(n,s,c)).sort((a,b)=>Number(s.seen.includes(a.id))-Number(s.seen.includes(b.id))||Number(b.kind==="greeting")-Number(a.kind==="greeting"));
+ return cat.nodes.filter(n=>(!resident||n.resident===resident)&&eligible(n,s,c)).sort((a,b)=>Number(s.seen.includes(a.id))-Number(s.seen.includes(b.id))||Number(b.id.endsWith(".hello"))-Number(a.id.endsWith(".hello")));
 }
 export function dialogueView(cat:NpcCatalogue,id:string,s:NpcState,c:NpcContext,ui:"pt-BR"|"en-GB"="pt-BR"){
  const n=cat.nodes.find(x=>x.id===id);if(!n||!eligible(n,s,c))return null;
