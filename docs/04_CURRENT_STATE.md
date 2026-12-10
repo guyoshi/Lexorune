@@ -38,3 +38,5 @@ Próxima unidade em [handoff](06_HANDOFF.md). Evidência antiga: [histórico](hi
 10/12/2026 — Complemento Etapa 1 Lexovila: [cânone familiar e linguístico](game/COMPANION_PROPOSAL.md), [atlas editorial 195 países](game/LEXO_TRAVEL_ATLAS.md) e [preferências ficcionais influenciáveis](game/NPC_CATALOG.md). Conteúdo cultural em revisão, sem ativação, sem alteração de versão 0.2.0. Próxima unidade desta frente: Etapa 2.
 
 10/12/2026 — [Etapa 2 Guardiões](game/GUARDIAN_IMPLEMENTATION.md): motor comum, objetivo de chegada da Ilha, feedback/revisão direcionados no código e duas formas de prova escrita no Studio; resgate em staging desativado. Validação/ativação pendentes, sem mudança de gate, DB real ou versão.
+
+10/12/2026 — [Etapa 3 parcial](technical/PERSONALISATION_STAGE_3.md): cânone seletivo, atlas draft indexado, WhatsLexo textual por retrato, edição manual e catálogo Studio, planejamento de orçamento/cache. Sem alteração de produção, versão ou gates. 481/484 testes (falhas de mídia), build aprovado; validações e integração restantes no relatório.

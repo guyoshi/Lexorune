@@ -132,6 +132,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [technical/MOBILE_READINESS.md](technical/MOBILE_READINESS.md)
 - [technical/NATIVE_AI_PILOT.md](technical/NATIVE_AI_PILOT.md)
 - [technical/PERFORMANCE_AUDIT.md](technical/PERFORMANCE_AUDIT.md)
+- [technical/PERSONALISATION_STAGE_3.md](technical/PERSONALISATION_STAGE_3.md)
 - [technical/PERSONALISATION_WITHOUT_AI.md](technical/PERSONALISATION_WITHOUT_AI.md)
 - [technical/PRONUNCIADA_PILOT.md](technical/PRONUNCIADA_PILOT.md)
 - [technical/SECURITY.md](technical/SECURITY.md)
