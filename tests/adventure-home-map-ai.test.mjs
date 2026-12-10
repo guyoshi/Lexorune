@@ -7,7 +7,7 @@ test("daily plan shows a review and a lesson; pedagogical detail is on demand",(
  const home=read("src/AdventureView.tsx").split("export function AdventureMap")[0];
  assert.match(home,/Objetivo de hoje/);
  assert.match(home,/1 revisão \+ 1 aula/);
- assert.match(home,/<Tip kind="note"><strong>\{l\("Próximo objetivo"/);
+ assert.match(home,/<Tip kind="note" label=\{l\("Progresso e próximo objetivo","Progress and next goal"\)\}><strong>\{l\("Próximo objetivo"/);
  assert.match(home,/Fases com retenção confirmada após 24h/);
  assert.doesNotMatch(home,/className="journey-stat-row home-stats"/);
  assert.match(home,/Nenhuma revisão pendente/);
