@@ -52,3 +52,27 @@ export function greetingPrompt(locale:TargetLocale,mode:StudyMode,activity:Early
 export function gradeGreetingCandidate(activity:EarlyActivity,locale:TargetLocale,answer:string){
  return gradeActivity(activity,locale,answer);
 }
+
+
+// Editorial preview v2 only. Never compile this revision into server keys without
+// a separately reviewed migration. The existing candidate and legacy stay intact.
+export const compactGreetingPreviewRevision="greet-reference-preview-2";
+export function compactGreetingActivities(locale:TargetLocale,mode:StudyMode):EarlyActivity[]{
+ const old=greetingActivities(locale,mode),segments=greetingSegments(locale);
+ const chosen=new Set<string>();
+ if(mode==="practice")for(const segment of segments)for(const [i,u] of segment.entries()){
+  // Complement listening with contextual choice rather than duplicating both for every item.
+  chosen.add((i%2===0?"listen":"choose")+":"+u.chunk.id);
+ }
+ return old.filter(a=>mode!=="practice"||!["listen","choose"].includes(a.kind)||chosen.has(a.kind+":"+a.chunk.id)).map(a=>({...a,id:a.id.replace(greetingContentRevision,compactGreetingPreviewRevision)}));
+}
+export function compactGreetingPrompt(locale:TargetLocale,mode:StudyMode,a:EarlyActivity,ui:SupportLocale){
+ if(mode==="practice"&&a.chunk.id==="morning")return ui==="en-GB"?"At 8 am, greet someone using the time of day.":"Às 8h, cumprimente alguém de acordo com o horário.";
+ if(mode==="practice"&&a.chunk.id==="bye")return ui==="en-GB"?"You are leaving. Give a general farewell.":"Você está indo embora. Despeça-se sem desejar algo específico.";
+ return greetingPrompt(locale,mode,a,ui);
+}
+export function greetingNaturalVariants(locale:TargetLocale,chunk:string):readonly string[]{
+ if(chunk==="hello"&&locale.startsWith("en"))return ["Hi!"];
+ if(chunk==="bye")return locale.startsWith("es")?["¡Hasta luego!"]:["Bye!","See you!"];
+ return [];
+}
