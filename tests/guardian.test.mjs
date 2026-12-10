@@ -1,0 +1,45 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {guardianFeedback,guardianMessage,nextGuardianForm,gradeGuardianPreview,guardianRescueKey} from "../src/lib/study/guardian.ts";
+import {islandGuardian,islandGuardianForms,guardianSteps} from "../src/lib/worlds/island/guardian.ts";
+import {earlyPhases,studyActivities} from "../src/lib/early-island.ts";
+const forms=islandGuardianForms,def=islandGuardian,steps=guardianSteps(forms[0].activities),all=steps.map(s=>({step_id:s.id,result:"correct"}));
+test("guardian feedback is based on complete receipts, not an invented score",()=>{
+ assert.equal(guardianFeedback(def,steps,all).status,"strong");
+ assert.equal(guardianFeedback(def,steps,all.slice(1)).status,"incomplete");
+ assert.equal(guardianFeedback(def,steps,[...all.slice(1),all[1]]).status,"incomplete");
+ assert.equal(guardianFeedback(def,steps,all.map(x=>({...x,result:"ungraded"}))).status,"incomplete");
+ const one=guardianFeedback(def,steps,all.map((r,i)=>i===5?{...r,result:"incorrect"}:r));
+ assert.equal(one.status,"focused");assert.deepEqual(one.gaps.map(x=>x.phaseId),["island.help"]);
+ const none=guardianFeedback(def,steps,all.map(r=>({...r,result:"incorrect"})));
+ assert.equal(none.status,"broad");assert.equal(none.correct,0);assert.match(guardianMessage(none,false).pt,/Obrigado/);
+ assert.equal(guardianFeedback(def,steps,all.map((r,i)=>i===0?{...r,feedback_note:"spelling"}:r)).spelling[0].id,"greeting");
+});
+test("legacy transfer and retention items map to actual phases",()=>{
+ const boss=earlyPhases.find(p=>p.id===def.id);
+ for(const mode of ["transfer","retention"]){
+  const legacy=guardianSteps(studyActivities(boss,mode));
+  assert.equal(legacy.length,7);
+  assert.ok(legacy.every(s=>def.skills.some(k=>k.id===s.skill&&earlyPhases.some(p=>p.id===k.phaseId))));
+  assert.equal(guardianFeedback(def,legacy,legacy.map(s=>({step_id:s.id,result:"correct"}))).status,"strong");
+ }
+});
+test("distinct synthetic forms cover the same skills and can be graded in four variants",()=>{
+ assert.equal(new Set(forms.flatMap(f=>f.activities.map(a=>a.id))).size,14);
+ for(const f of forms){
+  assert.deepEqual(f.activities.map(a=>a.skill),def.skills.map(s=>s.id));
+  for(const locale of ["en-GB","en-US","es-ES","es-MX"])for(const a of f.activities){
+   const answer=locale.startsWith("es")?a.chunk.aliasesEs[0]:a.chunk.aliasesEn[0];
+   assert.equal(gradeGuardianPreview(a,locale,answer).result,"correct");
+   assert.equal(gradeGuardianPreview(a,locale,"__unknown__").result,"incorrect");
+  }
+ }
+ assert.equal(nextGuardianForm(forms,[forms[0].id]).id,forms[1].id);
+ assert.equal(nextGuardianForm(forms,forms.map(f=>f.id)),null);
+});
+test("rescue projection is scoped and idempotent and disabled unless authorized",()=>{
+ const scope={adventureId:"synthetic",locale:"en-GB",approvedPhaseId:def.id,serverConfirmed:true,rescueEnabled:true};
+ const key=guardianRescueKey(def,scope);assert.ok(key);assert.equal(key,guardianRescueKey(def,scope));
+ assert.notEqual(key,guardianRescueKey(def,{...scope,locale:"es-MX"}));
+ for(const patch of [{serverConfirmed:false},{rescueEnabled:false},{approvedPhaseId:"island.greet"},{adventureId:""}])assert.equal(guardianRescueKey(def,{...scope,...patch}),null);
+});

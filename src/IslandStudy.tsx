@@ -1,3 +1,5 @@
+import {GuardianFeedback} from "./GuardianFeedback";
+import {islandGuardian,guardianSteps} from "./lib/worlds/island/guardian";
 import {ProductFeedback} from "./ProductFeedback";
 import {LessonContextPhoto} from "./LessonContextPhoto";
 import {contextualPracticeScene} from "./lib/scenario-templates";
@@ -60,7 +62,7 @@ import type {TeachingSlot} from "./lib/locale-route";
 type Run={id:string;phase_id:string;mode:StudyMode;cursor:number;total:number;correct:number;completed_at:string|null;passed:boolean|null;target_locale:string;route_version:string;activity_policy:"fixed-v1"|"adaptive-v1";activity_order:number[]|null};
 type Approval={transfer_at:string;retained_at:string|null};
 const fields="id,phase_id,mode,cursor,total,correct,completed_at,passed,target_locale,route_version,activity_policy,activity_order";
-function LegacyIslandStudy({owner=false,adventure,phaseId,preferredAi,knownLanguages=[],onExit,onAdvance,onFinish,minutes=adventure.daily_minutes}:{owner?:boolean;adventure:Adventure;phaseId:string;preferredAi:Profile["preferred_ai"];knownLanguages?:readonly string[];onExit:()=>void;onAdvance?:()=>void;onFinish?:(approvedNow:boolean)=>void;minutes?:LessonMinutes}){
+function LegacyIslandStudy({owner=false,adventure,phaseId,preferredAi,knownLanguages=[],onExit,onAdvance,onFinish,onReviewPhase,minutes=adventure.daily_minutes}:{owner?:boolean;adventure:Adventure;phaseId:string;preferredAi:Profile["preferred_ai"];knownLanguages?:readonly string[];onExit:()=>void;onAdvance?:()=>void;onFinish?:(approvedNow:boolean)=>void;onReviewPhase?:(id:string)=>void;minutes?:LessonMinutes}){
  const learner=useLearnerName();
  const {locale,t}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale,exit=useConfirmExit(onExit);
  const village=phaseId.startsWith("village."),world=village?"village":"island";
@@ -152,7 +154,8 @@ function LegacyIslandStudy({owner=false,adventure,phaseId,preferredAi,knownLangu
  return <div className="practice stage-sound-celebration"><StageCelebration title={practice?l("Aula concluída!","Lesson complete!"):passed?addressLearner(l("Parabéns!","Congratulations!"),learner):l("Mais uma tentativa?","One more try?")} objective={objective} items={items} variant={variant} spelling={summary.some(x=>x.feedback_note==="spelling")} independent={passed} positive={success}>
  <PhaseChecklist steps={planned} current={practice?guided:passed?"map":"challenge"} finished={[...finished,...(passed&&run.mode==="transfer"?["challenge" as const]:[]),...(passed&&run.mode==="retention"?["retention" as const]:[])]}/>
  {practice?<><button disabled={busy||waitingForGuide&&!guideError} onClick={()=>waitingForGuide?setGuideRetry(x=>x+1):guidedAction()}>{waitingForGuide?(guideError?l("Tentar novamente","Try again"):l("Preparando…","Preparing…")):guidedLabel}</button><button className="secondary" onClick={()=>onFinish?onFinish(false):onExit()}>{l("Voltar à aventura","Back to adventure")}</button></>:passed?<><button onClick={onAdvance??onExit}>{run.mode==="transfer"&&nextDestination?l("Ir para a próxima fase","Go to the next stage"):l("Continuar aventura","Continue adventure")}</button><button className="secondary" onClick={()=>onFinish?onFinish(firstApproval):onExit()}>{l("Encerrar por hoje","Finish for today")}</button></>:<><button disabled={busy} onClick={()=>start("practice")}>{l("Reforçar a prática","Review practice")}</button><button className="secondary" disabled={busy} onClick={()=>start(run.mode)}>{l("Tentar novamente","Try again")}</button></>}
- {!practice&&summary.length>0&&!passed&&<details className="achievement-note"><summary>{l("O que revisar","What to review")}</summary>{summary.filter(x=>x.result==="incorrect"||x.feedback_note).map(x=>{const item=studyActivities(phase,run.mode).find(a=>a.id===x.step_id);return item?<p key={x.step_id} lang={variant}>{x.corrected_form??target(item.chunk,variant)}</p>:null;})}</details>}
+ {phaseId===islandGuardian.id&&!practice&&<GuardianFeedback definition={islandGuardian} steps={guardianSteps(studyActivities(phase,run.mode))} receipts={summary} passed={passed} onReviewPhase={onReviewPhase}/>}
+ {!practice&&phaseId!==islandGuardian.id&&summary.length>0&&!passed&&<details className="achievement-note"><summary>{l("O que revisar","What to review")}</summary>{summary.filter(x=>x.result==="incorrect"||x.feedback_note).map(x=>{const item=studyActivities(phase,run.mode).find(a=>a.id===x.step_id);return item?<p key={x.step_id} lang={variant}>{x.corrected_form??target(item.chunk,variant)}</p>:null;})}</details>}
  </StageCelebration><ProductFeedback phase={phaseId} variant={variant}/>{!village&&passed&&run.mode==="transfer"&&firstApproval&&practiceId&&<LearningMemory owner={owner} key={practiceId} adventure={adventure} runId={practiceId}/>}</div>;
  }
  if(!a)return <button onClick={menu}>{t("Recarregar progresso")}</button>;
