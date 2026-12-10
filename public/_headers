@@ -14,3 +14,15 @@
 /pronunciada/v2/models/*
   Cache-Control: public, max-age=31536000, immutable
   Content-Type: application/octet-stream
+
+# Only the isolated game document may be framed by Lexorune on the same origin.
+# Cloudflare Pages normalises index.html to the directory URL; cover both.
+/collections/games/mercado-encantado
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self'
+/collections/games/mercado-encantado/
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self'
+/collections/games/mercado-encantado/index.html
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self'

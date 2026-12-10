@@ -167,3 +167,13 @@ test("market prototype is real, sandboxed and editorial only; all engines use im
 
 
 test("themed shelves, animated results and arcade ambience keep optional content separate",()=>{const shelf=read("src/RoomShelf.tsx"),ui=read("src/RoomCollection.tsx"),css=read("src/room-experience.css"),hunt=read("src/SoundHunt.tsx"),market=read("public/collections/games/mercado-encantado/index.html");assert.match(ui,/RoomShelf key=/);assert.match(shelf,/scrollBy/);assert.match(shelf,/intent.current&&last.current!==first/);assert.match(css,/scroll-snap-type:x mandatory/);for(const kind of ["library","cinema","games"])assert.ok(css.includes(".shelf-"+kind));assert.match(hunt,/hunt-confetti/);assert.match(market,/if\(state.success>0\)/);assert.match(market,/textContent='Fim!'/);assert.match(market,/signal\('results'\)/);assert.ok(!existsSync(new URL("../public/audio/music/game-hall.mp3",import.meta.url)));assert.match(read("src/RoomExperience.tsx"),/setAudioScene\(gaming\?"silent":scene\)/);});
+
+
+test("deployed market frame has an exact same-origin exception without weakening the application",()=>{
+ const rules=read("public/_headers").split(/\r?\n/).filter(x=>x.trim()&&!x.startsWith("#"));
+ function effective(path){const result=new Map();let applies=false;for(const line of rules){if(!/^\s/.test(line)){applies=line==="/*"||line===path||line.endsWith("/*")&&path.startsWith(line.slice(0,-1));continue;}if(!applies)continue;const s=line.trim();if(s.startsWith("! "))result.delete(s.slice(2).toLowerCase());else{const colon=s.indexOf(":");const k=s.slice(0,colon).toLowerCase(),v=s.slice(colon+1).trim();result.set(k,result.has(k)?result.get(k)+", "+v:v);}}return result;}
+ const root="/collections/games/mercado-encantado";
+ for(const path of [root,root+"/",root+"/index.html"]){const h=effective(path);assert.equal(h.has("x-frame-options"),false);assert.equal(h.get("content-security-policy"),"frame-ancestors 'self'");assert.equal(h.get("x-content-type-options"),"nosniff");}
+ for(const path of ["/","/index.html","/studio","/settings",root+"/art/floor.svg","/collections/games/another/index.html"]){assert.equal(effective(path).get("x-frame-options"),"DENY");}
+ const frame=read("src/MercadoEncantado.tsx");assert.match(frame,/sandbox="allow-scripts"/);assert.match(frame,/event\.source!==frame\.current\?\.contentWindow\|\|event\.origin!=="null"/);
+});
