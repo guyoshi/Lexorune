@@ -50,3 +50,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 | G10-3 | pendente | — | Comprovar critérios do gate acima |
 
 09/12/2026 — G03-4/G04-2: [estrutura dos espaços](../game/OPTIONAL_ROOM_EXPERIENCE.md) em código; CI 48347428669 (358 testes + build) e smoke público 48347428748 passaram. Conteúdos, fundos, sons, teste físico, integração Fish e autorização de mundos não concluídos. Não promover versão com base nesta estrutura.
+
+10/12/2026 — G03-2: [inventário EN multiword](../pedagogy/EN_MULTIWORD_VERBS.md) com 100 prioridades, 150 formas PHaVE mapeadas, 202 formas/204 sentidos propostos e 30 fórmulas iniciais. Planejamento transversal; falta validar sentidos, frequência falada por variante, cobertura existente e integrar por versão, começando pela Ilha. Nenhum gate concluído. G03-4/planejamento posterior: prévias Floresta/Cidade/Deserto com curvas suaves e rede do Deserto corrigida ([relatório](../game/DESERT_MAP_ART.md)); não implica aulas ou mundos liberados.
