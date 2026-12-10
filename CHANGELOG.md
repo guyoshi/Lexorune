@@ -1,4 +1,7 @@
 # Changelog
+## 10/12/2026 — Lexovila: interface maior no computador
+- Telas ≥ 900 px: relógio, contador, botão voltar e álbum maiores; removido o contorno tracejado do voltar.
+
 ## 10/12/2026 — Lexovila: noite mais realista
 - Noite com equilíbrio de cores azulado (multiply), luz da lua (screen), vinheta escura nas bordas e brilho quente nas janelas das casas (também no entardecer, mais suave). No modo de desempenho usa mistura simples.
 

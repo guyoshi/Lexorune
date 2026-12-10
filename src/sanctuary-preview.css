@@ -94,3 +94,10 @@
 .sanctuary-vignette{position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 45%,transparent 38%,rgba(4,8,40,.55) 100%)}
 .sanctuary-glows{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;z-index:3;mix-blend-mode:screen}.sanctuary-glows i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,206,120,.75),rgba(255,160,70,.28) 38%,transparent 68%)}
 html[data-perf="lite"] .sanctuary-moon,html[data-perf="lite"] .sanctuary-glows{mix-blend-mode:normal}html[data-perf="lite"] .sanctuary-glows i{background:radial-gradient(circle,rgba(255,206,120,.4),transparent 62%)}
+.sanctuary-shell .sanctuary-back:focus{outline:none}.sanctuary-shell .sanctuary-back:focus-visible{outline:none;filter:drop-shadow(0 0 4px #fff)}
+@media(min-width:900px){
+.sanctuary-shell .sanctuary-clock{font-size:1.3rem;padding:7px 22px;top:18px;box-shadow:0 3px 0 #0003}
+.sanctuary-shell .sanctuary-count{font-size:1.15rem;padding:6px 20px;bottom:20px;box-shadow:0 3px 0 #0003}
+.sanctuary-shell .sanctuary-back{width:64px!important;max-width:64px;min-height:64px;top:12px;left:14px}.sanctuary-shell .sanctuary-back svg{width:44px;height:44px}
+.sanctuary-topright{top:16px;right:18px}.sanctuary-topright button{min-width:64px;min-height:64px;border-radius:16px;border:3px solid #412b42;box-shadow:0 4px 0 #412b42}.sanctuary-topright button svg{width:34px;height:34px}
+}
