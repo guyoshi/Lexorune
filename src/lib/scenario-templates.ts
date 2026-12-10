@@ -20,3 +20,6 @@ export function standardContext(goal:string,phase:string,seed=""):ScenarioContex
  const pool:readonly ScenarioContext[]=preferred?[preferred,preferred,"community","daily_life"]:scenarioContexts;
  return pool[stableScenarioIndex(seed+":"+phase,pool.length)];
 }
+
+// Reviewed optional illustrations follow the exact deterministic prompt, not the phase or answer.
+export function contextualPracticeScene(context:unknown,key=""):"market"|null{return scenarioPlace(context,key)[1]==="at a market"?"market":null;}
