@@ -117,5 +117,56 @@
       "Train departing the station"
     ],
     "fallback": "greeting-bye"
+  },
+  {
+    "id": "guardian-street-cc0",
+    "sceneId": "street",
+    "title": "Street scene with walkway and cars and buildings and trees",
+    "author": "Tomwsulcer",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Street_scene_with_walkway_and_cars_and_buildings_and_trees.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Street_scene_with_walkway_and_cars_and_buildings_and_trees.jpg/330px-Street_scene_with_walkway_and_cars_and_buildings_and_trees.jpg",
+    "licenseReviewedOn": "2026-12-11",
+    "status": "pilot",
+    "alt": [
+      "Vista de uma rua urbana",
+      "View of an urban street"
+    ],
+    "fallback": "street"
+  },
+  {
+    "id": "guardian-cafe-cc0",
+    "sceneId": "cafe",
+    "title": "Interior of old Cafe",
+    "author": "Alf van Beem",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Interior_of_old_Cafe.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Interior_of_old_Cafe.JPG/960px-Interior_of_old_Cafe.JPG",
+    "licenseReviewedOn": "2026-12-11",
+    "status": "pilot",
+    "alt": [
+      "Interior de um café",
+      "Café interior"
+    ],
+    "fallback": "cafe"
+  },
+  {
+    "id": "guardian-station-cc0",
+    "sceneId": "station",
+    "title": "At platform 4 at Geneva railway station",
+    "author": "Ypsilon from Finland",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:At_platform_4_at_Geneva_railway_station.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/At_platform_4_at_Geneva_railway_station.jpg/960px-At_platform_4_at_Geneva_railway_station.jpg",
+    "licenseReviewedOn": "2026-12-11",
+    "status": "pilot",
+    "alt": [
+      "Plataforma de uma estação",
+      "Railway station platform"
+    ],
+    "fallback": "station"
   }
 ]
