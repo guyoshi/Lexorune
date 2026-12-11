@@ -456,6 +456,41 @@
         150
       ],
       "placement": "stove-or-table"
+    },
+    {
+      "id": "goblet",
+      "file": "goblet.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        113,
+        143
+      ],
+      "bottom": [
+        100,
+        178
+      ],
+      "fillSocket": [
+        100,
+        81
+      ],
+      "placement": "table-or-hand"
+    },
+    {
+      "id": "goblet-liquid",
+      "file": "goblet-liquid.svg",
+      "pivot": [
+        100,
+        81
+      ],
+      "grip": null,
+      "mount": [
+        100,
+        81
+      ],
+      "compatibleWith": "goblet"
     }
   ],
   "note": "200×200 SVG; position, scale and rotate the whole object around pivot; align grip to a rig hand anchor."

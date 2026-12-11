@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "canvas": [
+    256,
+    256
+  ],
+  "coordinateSystem": "effect-local",
+  "frameSelection": "floor(clamp(elapsedMs/durationMs,0,0.999999)*frames.length); remove at elapsedMs>=durationMs",
+  "effects": [
+    {
+      "id": "puff",
+      "durationMs": 460,
+      "loop": false,
+      "pivot": [
+        128,
+        128
+      ],
+      "frames": [
+        "puff/frame-00.svg",
+        "puff/frame-01.svg",
+        "puff/frame-02.svg",
+        "puff/frame-03.svg",
+        "puff/frame-04.svg"
+      ],
+      "reducedMotionFrame": 2
+    },
+    {
+      "id": "smoke",
+      "durationMs": 900,
+      "loop": false,
+      "pivot": [
+        128,
+        190
+      ],
+      "frames": [
+        "smoke/frame-00.svg",
+        "smoke/frame-01.svg",
+        "smoke/frame-02.svg",
+        "smoke/frame-03.svg",
+        "smoke/frame-04.svg",
+        "smoke/frame-05.svg"
+      ],
+      "reducedMotionFrame": 2
+    },
+    {
+      "id": "impact",
+      "durationMs": 310,
+      "loop": false,
+      "pivot": [
+        128,
+        128
+      ],
+      "frames": [
+        "impact/frame-00.svg",
+        "impact/frame-01.svg",
+        "impact/frame-02.svg",
+        "impact/frame-03.svg"
+      ],
+      "reducedMotionFrame": 1
+    },
+    {
+      "id": "dust",
+      "durationMs": 620,
+      "loop": false,
+      "pivot": [
+        128,
+        128
+      ],
+      "frames": [
+        "dust/frame-00.svg",
+        "dust/frame-01.svg",
+        "dust/frame-02.svg",
+        "dust/frame-03.svg",
+        "dust/frame-04.svg"
+      ],
+      "reducedMotionFrame": 2
+    },
+    {
+      "id": "splash",
+      "durationMs": 500,
+      "loop": false,
+      "pivot": [
+        128,
+        128
+      ],
+      "frames": [
+        "splash/frame-00.svg",
+        "splash/frame-01.svg",
+        "splash/frame-02.svg",
+        "splash/frame-03.svg",
+        "splash/frame-04.svg"
+      ],
+      "reducedMotionFrame": 2
+    },
+    {
+      "id": "sparkle",
+      "durationMs": 560,
+      "loop": false,
+      "pivot": [
+        128,
+        128
+      ],
+      "frames": [
+        "sparkle/frame-00.svg",
+        "sparkle/frame-01.svg",
+        "sparkle/frame-02.svg",
+        "sparkle/frame-03.svg"
+      ],
+      "reducedMotionFrame": 1
+    },
+    {
+      "id": "swoosh",
+      "durationMs": 360,
+      "loop": false,
+      "pivot": [
+        128,
+        128
+      ],
+      "frames": [
+        "swoosh/frame-00.svg",
+        "swoosh/frame-01.svg",
+        "swoosh/frame-02.svg",
+        "swoosh/frame-03.svg"
+      ],
+      "reducedMotionFrame": 1
+    },
+    {
+      "id": "confetti",
+      "durationMs": 820,
+      "loop": false,
+      "pivot": [
+        128,
+        128
+      ],
+      "frames": [
+        "confetti/frame-00.svg",
+        "confetti/frame-01.svg",
+        "confetti/frame-02.svg",
+        "confetti/frame-03.svg",
+        "confetti/frame-04.svg"
+      ],
+      "reducedMotionFrame": 2
+    },
+    {
+      "id": "steam",
+      "durationMs": 1000,
+      "loop": false,
+      "pivot": [
+        128,
+        190
+      ],
+      "frames": [
+        "steam/frame-00.svg",
+        "steam/frame-01.svg",
+        "steam/frame-02.svg",
+        "steam/frame-03.svg",
+        "steam/frame-04.svg"
+      ],
+      "reducedMotionFrame": 2
+    }
+  ],
+  "note": "Transparent hand-drawn SVG frames. Place/scale actor effect at pivot, select frames by elapsed time, remove after duration. On reduced motion, show reducedMotionFrame statically for duration. Never embed text or sound words."
+}
