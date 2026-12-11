@@ -74,9 +74,9 @@ def dec(path):
     r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True)
     return np.frombuffer(r.stdout, np.int16).astype(np.float32) / 32768
 mix = np.zeros(N, np.float32); duck = np.full(N, 0.22, np.float32)
-amb_f = os.path.join(FILM, "audio/ambience")
-if os.path.isdir(amb_f) and os.listdir(amb_f):
-    amb = dec(os.path.join(amb_f, sorted(os.listdir(amb_f))[0])); amb = np.tile(amb, int(np.ceil(N / len(amb))))[:N]
+am = re.search(r'ambience:\s*(?:\{\s*file: )?"([^"]+)"', data)
+if am and os.path.exists(os.path.join(FILM, am.group(1))):
+    amb = dec(os.path.join(FILM, am.group(1))); amb = np.tile(amb, int(np.ceil(N / len(amb))))[:N]
 else:
     amb = np.zeros(N, np.float32)
 for lid, spk, s in LINES:

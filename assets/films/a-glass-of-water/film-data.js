@@ -68,17 +68,17 @@ window.FILM = {
     ]
   },
   sfx: [
-    { id: "door-bell",  file: "audio/sfx/door-bell.mp3",  at: 0.45,  gain: 0.55 },
-    { id: "steps-in",   file: "audio/sfx/steps.mp3",      at: 0.90,  gain: 0.35 },
-    { id: "pour",       file: "audio/sfx/pour.mp3",       at: 13.55, gain: 0.45 },
-    { id: "glass-set",  file: "audio/sfx/glass-set.mp3",  at: 14.55, gain: 0.5 },
-    { id: "glass-set2", file: "audio/sfx/glass-set.mp3",  at: 20.15, gain: 0.4 },
-    { id: "map-open",   file: "audio/sfx/paper.mp3",      at: 20.35, gain: 0.5 },
-    { id: "map-fold",   file: "audio/sfx/paper.mp3",      at: 30.70, gain: 0.4 },
-    { id: "steps-out",  file: "audio/sfx/steps.mp3",      at: 35.60, gain: 0.35 },
-    { id: "door-bell2", file: "audio/sfx/door-bell.mp3",  at: 37.55, gain: 0.5 }
+    { id: "door-bell",  file: "../_shared/audio/sfx/cafe-door-bell.webm",  at: 0.45,  gain: 0.55 },
+    { id: "steps-in",   file: "../_shared/audio/sfx/cafe-steps.webm",      at: 0.90,  gain: 0.35 },
+    { id: "pour",       file: "../_shared/audio/sfx/cafe-pour.webm",       at: 13.55, gain: 0.45 },
+    { id: "glass-set",  file: "../_shared/audio/sfx/cafe-glass-set.webm",  at: 14.55, gain: 0.5 },
+    { id: "glass-set2", file: "../_shared/audio/sfx/cafe-glass-set.webm",  at: 20.15, gain: 0.4 },
+    { id: "map-open",   file: "../_shared/audio/sfx/cafe-paper.webm",      at: 20.35, gain: 0.5 },
+    { id: "map-fold",   file: "../_shared/audio/sfx/cafe-paper.webm",      at: 30.70, gain: 0.4 },
+    { id: "steps-out",  file: "../_shared/audio/sfx/cafe-steps.webm",      at: 35.60, gain: 0.35 },
+    { id: "door-bell2", file: "../_shared/audio/sfx/cafe-door-bell.webm",  at: 37.55, gain: 0.5 }
   ],
-  ambience: { file: "audio/ambience/cafe-room.mp3", gain: 0.22, duckTo: 0.12 },
+  ambience: { file: "../_shared/audio/ambience/cafe-room.webm", gain: 0.22, duckTo: 0.12 },
   credits: {
     "pt-BR": "Um copo de água — curta original Lexoland. Animação, cenário, personagens e efeitos sonoros originais criados para o Lexorune. Vozes: a gravar (Fish Audio, escolha do criador).",
     en: "A Glass of Water — an original Lexoland short. Original animation, set, characters and sound effects made for Lexorune. Voices: pending (Fish Audio, creator's choice)."

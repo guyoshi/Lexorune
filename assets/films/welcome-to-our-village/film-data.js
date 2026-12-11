@@ -53,15 +53,15 @@ window.FILM = {
   ],
   interactive: { pauses: [], end: [] },
   sfx: [
-    { id: "steps-a",  file: "audio/sfx/steps.mp3",  at: 0.5,  gain: 0.30 },
-    { id: "steps-b",  file: "audio/sfx/steps.mp3",  at: 5.6,  gain: 0.25 },
-    { id: "steps-c",  file: "audio/sfx/steps.mp3",  at: 20.6, gain: 0.30 },
-    { id: "steps-d",  file: "audio/sfx/steps.mp3",  at: 29.0, gain: 0.28 },
-    { id: "paper-a",  file: "audio/sfx/paper.mp3",  at: 36.2, gain: 0.45 },
-    { id: "chime",    file: "audio/sfx/chime.mp3",  at: 41.0, gain: 0.35 },
-    { id: "paper-b",  file: "audio/sfx/paper.mp3",  at: 46.4, gain: 0.40 },
-    { id: "simmer",   file: "audio/sfx/simmer.mp3", at: 52.0, gain: 0.30 },
-    { id: "chime-b",  file: "audio/sfx/chime.mp3",  at: 66.0, gain: 0.30 }
+    { id: "steps-a",  file: "../_shared/audio/sfx/village-steps.webm",  at: 0.5,  gain: 0.30 },
+    { id: "steps-b",  file: "../_shared/audio/sfx/village-steps.webm",  at: 5.6,  gain: 0.25 },
+    { id: "steps-c",  file: "../_shared/audio/sfx/village-steps.webm",  at: 20.6, gain: 0.30 },
+    { id: "steps-d",  file: "../_shared/audio/sfx/village-steps.webm",  at: 29.0, gain: 0.28 },
+    { id: "paper-a",  file: "../_shared/audio/sfx/village-paper.webm",  at: 36.2, gain: 0.45 },
+    { id: "chime",    file: "../_shared/audio/sfx/village-chime.webm",  at: 41.0, gain: 0.35 },
+    { id: "paper-b",  file: "../_shared/audio/sfx/village-paper.webm",  at: 46.4, gain: 0.40 },
+    { id: "simmer",   file: "../_shared/audio/sfx/village-simmer.webm", at: 52.0, gain: 0.30 },
+    { id: "chime-b",  file: "../_shared/audio/sfx/village-chime.webm",  at: 66.0, gain: 0.30 }
   ],
-  ambience: "audio/ambience/village-day.mp3"
+  ambience: { file: "../_shared/audio/ambience/village-day.webm", gain: 0.22, duckTo: 0.12 }
 };

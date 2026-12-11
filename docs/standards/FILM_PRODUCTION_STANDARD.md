@@ -14,7 +14,7 @@ Status: vigente, pedido do criador em 10/12/2026. Vale para todo curta animado, 
 ## Curta: passo a passo
 1. **Roteiro** registrado como ideia em `docs/game/OPTIONAL_ROOM_EXPERIENCE.md` (ID I-xxx), com falas por idioma, intenção e cenas. Curta novo é escopo novo: aprovação do criador antes de produzir.
 2. **Fonte**: copiar `assets/films/a-glass-of-water/` para `assets/films/<slug>/` e editar `film-data.js` (cenas, falas EN/ES/PT, `speakers.<id>.cast`, `videos`, efeitos, glossário) e `film.js` (cenário, rigs, câmera). `film-data.js` é a fonte única.
-3. **Efeitos e ambiência**: `python3 tools/make-sfx.py` dentro da pasta do filme (sintetizados, sem amostras).
+3. **Efeitos e ambiência**: reutilizar o que já está em `assets/films/_shared/audio/{sfx,ambience}` (Opus/WebM mono 32 kbps). Sons novos: sintetizar (como `tools/make-sfx.py` do filme da vila) e gravar nessa pasta com prefixo do filme.
 4. **Vozes**: uma chamada Fish por fala e locale. Baixar o MP3 e tratar com `python3 tools/film/prep-voice.py take.mp3 assets/films/<slug>/audio/voices/<locale>/Lxx-<personagem>.wav`. Fora do Claude, `node tools/film/fish-generate.mjs assets/films/<slug> en-US es-MX` faz o mesmo com a chave do criador.
 5. **Tempos**: na pasta do filme, `node tools/sync-from-audio.mjs en en-US --apply` e `... es es-MX --apply`. Grava `timing/<idioma>.json` (a boca segue a duração real de cada voz) e põe em `film-data.js` o maior fim (legendas). Aviso de menos de 0,5 s entre falas: mover o `start` das falas seguintes; não acelerar a voz.
 6. **Conferir antes de exportar**: abrir `index.html` (servidor local) e olhar quadros grandes nos momentos mais cheios.
