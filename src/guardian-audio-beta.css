@@ -43,3 +43,5 @@
 .guardian-audio-beta .beta-lexo-feedback .rune-bubble{box-shadow:0 3px 14px #0002}
 @keyframes beta-lexo-fade{0%,100%{opacity:0}7%,90%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.guardian-audio-beta .beta-lexo-feedback{animation:none}}
+
+.guardian-audio-beta .beta-compare-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.guardian-audio-beta .beta-compare-results>div{min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px;overflow-wrap:anywhere}.guardian-audio-beta .beta-compare-results strong{font-size:.78rem}.guardian-audio-beta .beta-compare-results p{font-size:.88rem;margin:5px 0}.guardian-audio-beta .beta-compare-results small{font-size:.72rem}.guardian-audio-beta .beta-model .beta-tech{display:block;overflow-wrap:anywhere}
