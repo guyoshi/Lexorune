@@ -9,9 +9,11 @@ export function betaAsrModel(value:unknown):BetaAsrModel|null{return betaAsrMode
 export function betaNearSilence(bytes:Uint8Array):boolean{
  if(guardianWavDuration(bytes)===null)return false;
  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
- let peak=0,maxRms=0,sum=0,n=0,activeFrames=0;
- for(let i=44;i<bytes.length;i+=2){const x=view.getInt16(i,true)/32768;peak=Math.max(peak,Math.abs(x));sum+=x*x;n++;if(n===320||i+2===bytes.length){const rms=Math.sqrt(sum/n);maxRms=Math.max(maxRms,rms);if(n>=160&&rms>=.006)activeFrames++;sum=0;n=0;}}
- return (peak<0.015&&maxRms<0.003)||activeFrames<3;
+ let peak=0,maxRms=0,sum=0,n=0,activeFrames=0;const frameLevels:number[]=[];
+ for(let i=44;i<bytes.length;i+=2){const x=view.getInt16(i,true)/32768;peak=Math.max(peak,Math.abs(x));sum+=x*x;n++;if(n===320||i+2===bytes.length){const rms=Math.sqrt(sum/n);maxRms=Math.max(maxRms,rms);if(n>=160){frameLevels.push(rms);if(rms>=.006)activeFrames++;}sum=0;n=0;}}
+ const ordered=frameLevels.sort((a,b)=>a-b),floor=ordered[Math.floor(ordered.length*.2)]??0;
+ // A stationary, very quiet background can still have peaks. Do not equate this heuristic with calibrated VAD.
+ return (peak<0.015&&maxRms<0.003)||activeFrames<3||(maxRms<.018&&floor>0&&maxRms<floor*1.6);
 }
 const goals:Record<string,string>={name:"Introduce yourself as Ana (Anna is acceptable).","confirm-name":"Confirm that your name is Ana.","origin":"Say you are from Brazil.","repair":"Request repetition, clarification or slower speech, or state you did not understand.","water":"Explicitly ask for water or state that you want or need water. Merely saying you are thirsty is ambiguous.","map":"Ask for a map.","coffee":"Order exactly two coffees.","card":"Ask to pay by card or state that you are paying by card.","lost":"Say you are lost or ask for help.","doctor":"Request a doctor.","ambulance":"Request an ambulance in a fictional situation.","police":"Request the police in a fictional situation."};
 export function betaSemanticMessages(form:number,ordinal:number,locale:string,raw:unknown){
