@@ -19,12 +19,12 @@ def end_centroid(c,where,frac=.1):
     sel={"top":ys<h*frac,"bottom":ys>h*(1-frac),"left":xs<w*frac,"right":xs>w*(1-frac)}[where]
     return float(xs[sel].mean()),float(ys[sel].mean())
 P={ # parâmetros por personagem (unidades de palco)
- "oliver":dict(body_h=168,leg_h=118,arm_h=140,head_w=190,scarf_k=.8,tail_w=52,tail_joint="center",tail_at=(52,-96),eyeY=.60,browY=.46,mouthY=.82),
- "charlie":dict(body_h=168,leg_h=118,arm_h=140,head_w=215,scarf_k=.8,tail_w=118,tail_joint="left",tail_at=(28,-92),eyeY=.52,browY=.40,mouthY=.84)}
+ "oliver":dict(arm_x=.36,arm_rest=14,body_h=168,leg_h=118,arm_h=140,head_w=190,scarf_k=.8,tail_w=52,tail_joint="center",tail_at=(52,-96),eyeY=.60,browY=.46,mouthY=.82),
+ "charlie":dict(arm_x=.38,arm_rest=8,body_h=168,leg_h=118,arm_h=140,head_w=215,scarf_k=.8,tail_w=118,tail_joint="left",tail_at=(28,-92),eyeY=.52,browY=.40,mouthY=.84)}
 def build(cid):
     p=P[cid];d=ROOT/cid/"raster";rig=json.load(open(d/"rig.json"))
     fr,_=comps(d/"front.png",21);fr.sort(key=lambda c:(c["y"]//200,c["x"]));ref,body,armL,armR,legL,legR,tail,scarf=fr
-    legH=p["leg_h"];feetY=0;hipY=-(legH-18)
+    legH=p["leg_h"];feetY=0;hipY=-(legH-34)
     sB=p["body_h"]/body["h"];sA=p["arm_h"]/armL["h"];sL=legH/legL["h"]
     parts=[];layer=lambda **k:parts.append(k)
     def src(c,pad=3):return [c["x"]-pad,c["y"]-pad,c["w"]+2*pad,c["h"]+2*pad]
@@ -36,10 +36,10 @@ def build(cid):
     tj=(tail["w"]/2,tail["h"]/2) if p["tail_joint"]=="center" else end_centroid(tail,"left",.15)
     st=p["tail_w"]/tail["w"];layer(id="tail",atlas="front",src=src(tail),dst=place(tail,st,tj,p["tail_at"]),pivot=list(p["tail_at"]))
     for n,c,sx in(("legL",legL,-1),("legR",legR,1)):
-        j=end_centroid(c,"top",.08);at=(sx*bw*.22,hipY-4);layer(id=n,atlas="front",src=src(c),dst=place(c,sL,j,at),pivot=list(at))
+        j=end_centroid(c,"top",.08);at=(sx*bw*.2,hipY-10);layer(id=n,atlas="front",src=src(c),dst=place(c,sL,j,at),pivot=list(at))
     layer(id="body",atlas="front",src=src(body),dst=place(body,sB,(body["w"]/2,body["h"]),(0,hipY)),pivot=[0,hipY-p["body_h"]/2])
     for n,c,sx in(("armL",armL,-1),("armR",armR,1)):
-        j=end_centroid(c,"top",.1);at=(sx*bw*.46,neckY+p["body_h"]*.17);layer(id=n,atlas="front",src=src(c),dst=place(c,sA,j,at),pivot=list(at))
+        j=end_centroid(c,"top",.1);at=(sx*bw*p["arm_x"],neckY+p["body_h"]*.2);layer(id=n,atlas="front",src=src(c),dst=place(c,sA,j,at),pivot=list(at),rest=sx*p["arm_rest"])
     ss=p["scarf_k"]*bw/scarf["w"];layer(id="scarf",atlas="front",src=src(scarf),dst=place(scarf,ss,(scarf["w"]/2,scarf["h"]*.32),(0,neckY+14)),pivot=[0,neckY])
     # cabeça e rosto (face.png)
     fc,_=comps(d/"face.png",9);cells={}

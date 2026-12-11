@@ -120,6 +120,7 @@ function caption(t){
   ctx.fillStyle=sp.color;ctx.fillRect(W/2-wd/2,y+10,5,h-20);
   ctx.fillStyle="#fff";lines.forEach((s,i)=>ctx.fillText(s,W/2+4,y+36+i*38));ctx.restore();
 }
+const MO={ah:[.95,0],oh:[.7,-1],ee:[.35,1],closed:[0,0],smile:[.3,1]};
 const state={};
 function actor(sc,key,t){
   const x=X[key](t),dx=X[key](t+.05)-X[key](t-.05),speed=Math.abs(dx)/.1,moving=speed>12,view=moving?(dx<0?"left":"right"):FACE[key](t);
@@ -128,7 +129,7 @@ function actor(sc,key,t){
   const ex=EXPR[BASEEXPR[key](t)]||EXPR.neutral,line=activeLine(key,t);
   const blink=((t+key.length*.7)%3.8<.13)&&ex.eyes!=="wide";
   let mouth=ex.mouth;if(line){const seq=seqOf(line),i=Math.min(seq.length-1,Math.floor((t-line.start)/(line.end-line.start+.0001)*seq.length));mouth=seq[i];}
-  const pose={armL:p.armL+asw,armR:p.armR-asw,legL:lsw,legR:-lsw,head:p.head,tail:Math.sin(t*(key==="charlie"?9:4)+1)*(key==="charlie"?10:3),eyes:blink?"blink":ex.eyes,brows:ex.brows,mouth};
+  const pose={armL:p.armL+asw,armR:p.armR-asw,legL:lsw,legR:-lsw,head:p.head,tail:Math.sin(t*(key==="charlie"?9:4)+1)*(key==="charlie"?10:3),mouthOpen:line?MO[mouth][0]:null,mouthWide:line?MO[mouth][1]:0,eyes:blink?"blink":ex.eyes,brows:ex.brows,mouth};
   // braço levantado cobre o rosto? em gestos de aceno/aponta o braço fica atrás da cabeça
   const A=ACT[key],s=SCALE[key],y=sc.feet+bob*s,face=(view==="left"?-1:1);
   const hand=side=>{const h=A.hand(side,pose);return[x+h[0]*s,y+h[1]*s];};
