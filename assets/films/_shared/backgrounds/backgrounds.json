@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "canvas": [
+    1280,
+    720
+  ],
+  "order": [
+    "base",
+    "distant",
+    "middle",
+    "front"
+  ],
+  "scenes": [
+    {
+      "id": "bedroom",
+      "title": "Quarto",
+      "layers": [
+        {
+          "file": "bedroom/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "bedroom/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "bedroom/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "bedroom/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "kitchen",
+      "title": "Cozinha",
+      "layers": [
+        {
+          "file": "kitchen/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "kitchen/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "kitchen/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "kitchen/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "bathroom",
+      "title": "Casa de banho",
+      "layers": [
+        {
+          "file": "bathroom/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "bathroom/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "bathroom/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "bathroom/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "classroom",
+      "title": "Sala de estudo",
+      "layers": [
+        {
+          "file": "classroom/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "classroom/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "classroom/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "classroom/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "market",
+      "title": "Mercado",
+      "layers": [
+        {
+          "file": "market/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "market/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "market/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "market/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "village-square",
+      "title": "Praça da Lexovila",
+      "layers": [
+        {
+          "file": "village-square/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "village-square/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "village-square/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "village-square/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "garden",
+      "title": "Jardim",
+      "layers": [
+        {
+          "file": "garden/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "garden/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "garden/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "garden/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "beach",
+      "title": "Praia",
+      "layers": [
+        {
+          "file": "beach/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "beach/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "beach/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "beach/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "living-room",
+      "title": "Sala de estar",
+      "layers": [
+        {
+          "file": "living-room/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "living-room/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "living-room/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "living-room/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "village-street",
+      "title": "Rua da Lexovila",
+      "layers": [
+        {
+          "file": "village-street/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "village-street/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "village-street/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "village-street/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    }
+  ]
+}

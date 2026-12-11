@@ -4,7 +4,11 @@
     1280,
     720
   ],
-  "background": "../backgrounds/lexovila-garden.svg",
+  "background": {
+    "manifest": "../backgrounds/backgrounds.json",
+    "sceneId": "garden",
+    "actorDepth": "between middle and front"
+  },
   "actors": [
     {
       "id": "lexo",
@@ -40,7 +44,9 @@
       "speaker": "lexo",
       "expression": "curious",
       "dialogueId": "L01",
-      "mouthTiming": "timing/en.json"
+      "mouthTiming": "timing/en.json",
+      "action": "point",
+      "view": "front"
     }
   ],
   "note": "Example staging only. Author script and approved curriculum separately; keep captions and audio in the film-specific folder."

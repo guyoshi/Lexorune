@@ -37,6 +37,19 @@
         75,
         153
       ]
+    },
+    {
+      "id": "chair",
+      "file": "chair.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "seat": [
+        110,
+        124
+      ]
     }
   ],
   "note": "200×200 SVG; position, scale and rotate the whole object around pivot; align grip to a rig hand anchor."
