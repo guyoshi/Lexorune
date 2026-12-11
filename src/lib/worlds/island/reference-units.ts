@@ -1,3 +1,4 @@
+import {referenceContexts} from "./reference-context-prompts.ts";
 // Island reference authoring, not a production route. New chunks use distinct IDs.
 import type {CoreChunk,TargetLocale,Bilingual} from "../../study/core.ts";
 import {earlyPhases,assessment,variantOverrides} from "./content.ts";
@@ -83,6 +84,6 @@ const rows:readonly Row[]=[
 ];
 const numbers=[["one","uno","um"],["two","dos","dois"],["three","tres","três"],["four","cuatro","quatro"],["five","cinco","cinco"],["six","seis","seis"],["seven","siete","sete"],["eight","ocho","oito"],["nine","nueve","nove"],["ten","diez","dez"]] as const;
 export type ReferenceUnit={chunk:CoreChunk;transfer:Bilingual;retention:Bilingual;sourceIds:readonly string[];overlays?:Partial<Record<TargetLocale,string>>};
-export const referenceUnits:readonly ReferenceUnit[]=[...rows,...numbers.map(([en,es,pt],i):Row=>[en,en,es,pt,"Quantidade: "+(i+1),"Quantity: "+(i+1),[en]])].map(([id,en,es,pt,p,e,sourceIds,ae,as,overlays])=>({chunk:{id:"island-ref-"+id,en,es,meaning:b(pt,en),note:e,context:b(p,e),aliasesEn:[en,...(ae??[])],aliasesEs:[es,...(as??[])]},transfer:b(p,e),retention:b(p,e),sourceIds,overlays}));
+export const referenceUnits:readonly ReferenceUnit[]=[...rows,...numbers.map(([en,es,pt],i):Row=>[en,en,es,pt,"Quantidade: "+(i+1),"Quantity: "+(i+1),[en]])].map(([id,en,es,pt,p,e,sourceIds,ae,as,overlays])=>({chunk:{id:"island-ref-"+id,en,es,meaning:b(pt,en),note:e,context:b(p,e),aliasesEn:[en,...(ae??[])],aliasesEs:[es,...(as??[])]},...referenceContexts(id),sourceIds,overlays}));
 export function referenceUnit(id:string):ReferenceUnit{const fresh=referenceUnits.find(x=>x.chunk.id==="island-ref-"+id);if(fresh)return fresh;const chunk=earlyPhases.flatMap(p=>p.chunks).find(c=>c.id===id);if(!chunk)throw Error("unknown reference unit "+id);const a=assessment[id];return {chunk,transfer:a?b(a[0],a[1]):chunk.context,retention:a?b(a[2],a[3]):chunk.context,sourceIds:[id]};}
 export function regionalUnit(u:ReferenceUnit,locale:TargetLocale):CoreChunk{const c=u.chunk,form=u.overlays?.[locale]??variantOverrides[locale]?.[c.id];if(!form)return c;return locale.startsWith("es")?{...c,es:form,aliasesEs:[...new Set([form,...c.aliasesEs])]}:{...c,en:form,aliasesEn:[...new Set([form,...c.aliasesEn])]};}

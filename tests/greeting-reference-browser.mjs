@@ -54,7 +54,7 @@ try{
  assert.equal(await card.getByRole("button",{name:l("Já tentei","I've tried")}).isEnabled(),false);
  await click("Não posso gravar agora","I can't record right now");await card.getByRole("heading",{name:l("Crie frases","Make phrases"),exact:true}).waitFor();
  await click("Voltar","Back");await click("Sair","Leave");await click("Experimentar nova aula","Try new lesson");await card.getByRole("heading",{name:l("Crie frases","Make phrases"),exact:true}).waitFor();
- const creation=practice.find(x=>x.chunk.id==="greet-day");await card.getByLabel(l("Sua resposta","Your answer"),{exact:true}).fill(target(creation.chunk,variant));await click("Verificar","Check");await click("Continuar","Continue");
+ const creation=practice.find(x=>x.chunk.id==="greet-day");await card.getByLabel(l("Sua resposta","Your answer"),{exact:true}).fill(target(practice.find(x=>x.chunk.id==="morning").chunk,variant)+"\n"+target(creation.chunk,variant));await click("Verificar","Check");await click("Continuar","Continue");
  await click("Fazer desafio","Take challenge");
  for(const mode of ["transfer","retention"]){
   if(mode==="retention"){assert.equal(await card.getByRole("button",{name:l("Revisão de 24h","24-hour review"),exact:true}).count(),0);await click("Simular 24h (apenas teste)","Simulate 24h (test only)");await click("Revisão de 24h","24-hour review");}

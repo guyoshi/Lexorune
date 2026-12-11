@@ -1,0 +1,17 @@
+import {useState} from "react";
+import {ApplicationScene} from "./ApplicationScene";
+import {compositionFor,checkComposition} from "./lib/worlds/island/reference-compositions";
+import {dialogueChunk} from "./lib/worlds/island/reference-dialogues";
+import {referenceScene} from "./lib/worlds/island/reference-lessons";
+import {target} from "./lib/early-island";
+import {useUi} from "./lib/i18n";
+import {support} from "./lib/study/core";
+import type {TargetLocale} from "./lib/study/core";
+export function IslandReferenceCreation({lessonId,variant,onDone}:{lessonId:string;variant:TargetLocale;onDone:()=>void}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,spec=compositionFor(lessonId);
+ const [answer,setAnswer]=useState(""),[result,setResult]=useState<boolean|null>(null);
+ const lines=answer.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ const a=spec.first[0],b=spec.second.find(k=>!spec.distinct||k!==a)??spec.second[0];
+ return <><ApplicationScene id={lessonId==="island.greet"?"information":referenceScene(lessonId,"retention")}/><p>{support(spec.cue,locale)}</p><p className="hint">{l("Uma fala por linha, sem modelo.","One utterance per line, without a model.")}</p><textarea aria-label={l("Sua resposta","Your answer")} lang={variant} rows={3} maxLength={240} spellCheck={false} autoComplete="off" disabled={result!==null} value={answer} onChange={e=>setAnswer(e.target.value)}/>
+ {result===null?<button disabled={lines.length!==2} onClick={()=>setResult(checkComposition(lessonId,variant,lines))}>{l("Verificar","Check")}</button>:<><p role="status">{result?l("Combinação reconhecida!","Combination recognised!"):l("Não conseguimos confirmar automaticamente. Uma resposta diferente pode ser válida.","We could not confirm this automatically. A different answer may be valid.")}</p><p lang={variant}>{target(dialogueChunk(a,variant),variant)}<br/>{target(dialogueChunk(b,variant),variant)}</p>{!result&&<button className="secondary" onClick={()=>setResult(null)}>{l("Tentar novamente","Try again")}</button>}<button onClick={onDone}>{l("Continuar","Continue")}</button></>}</>;
+}

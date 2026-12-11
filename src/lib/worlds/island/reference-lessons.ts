@@ -48,7 +48,7 @@ export function referenceActivities(id:string,locale:TargetLocale,mode:StudyMode
   if(kind==="listen"||kind==="choose")options.splice((i+(mode==="retention"?1:0))%(options.length+1),0,c);
   return {id:id+"."+mode+"."+kind+"."+c.id,kind,chunk:c,options:kind==="listen"||kind==="choose"?options:[]};
  };
- if(mode==="practice")return [...chunks.flatMap((c,i)=>[build(c,"discover",i),build(c,"repeat",i)]),...chunks.map((c,i)=>build(c,i%2===0?"listen":"choose",i)),...chunks.map((c,i)=>build(c,"recall",i))];
+ if(mode==="practice")return [...chunks.flatMap((c,i)=>[build(c,"discover",i),build(c,"repeat",i)]),...chunks.map((c,i)=>build(c,"listen",i)),...chunks.map((c,i)=>build(c,"recall",i))];
  const kinds:ActivityKind[]=["repeat","listen","choose","recall"],ordered=mode==="transfer"?chunks.slice(1).concat(chunks.slice(0,1)):[...chunks].reverse();
  return ordered.map((c,i)=>build(c,kinds[(i+(mode==="retention"?2:0))%4],i));
 }
