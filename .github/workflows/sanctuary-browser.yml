@@ -89,7 +89,7 @@ jobs:
               await dialog.getByText('My favourite colour is blue.',{exact:true}).waitFor();
               await dialog.getByRole('button',{name:'Continuar',exact:true}).click({force:true});
               await dialog.getByRole('button',{name:'Álbum de habitantes'}).click();
-              assert.equal(await dialog.locator('.sanctuary-album span').count(),14);
+              assert.equal(await dialog.locator('.sanctuary-album span').count(),15);
               await dialog.locator('.sanctuary-album').getByRole('button',{name:'Oliver',exact:true}).click();
               assert.equal(await dialog.locator('dd').filter({hasText:'???'}).count(),6);
               await dialog.getByRole('button',{name:'Fechar',exact:true}).click();
