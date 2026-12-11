@@ -1,4 +1,6 @@
 # Marcos verificáveis — política aprovada 09/12/2026
+
+Arte Lexovila (11/12/2026): retratos dos 15 habitantes ligados às falas da prévia do Studio por ID; não altera gates de resgate, Vila ou versão.
 Versão de referência: 0.2.0 (package.json). Os critérios abaixo são decomposição operacional da direção aprovada, não prova de conclusão nem autorização de custos/escopo novo. Todos os gates listados são cumulativos; somente marcar comprovado com commit/teste/documento e data. Estado inicial conservador: pendente até verificação, ainda que haja implementação parcial. Revisar a cada entrega. Não exigir autorização separada para número quando todos os gates forem cumpridos. Se mudança de escopo, pedir aprovação e registrar ADR.
 | Marco | Gates obrigatórios | Estado inicial |
 |---|---|---|
