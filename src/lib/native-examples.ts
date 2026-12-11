@@ -1,3 +1,4 @@
+import {extraStages,extraItems,extraItemId} from "./expression-extras.ts";
 import {earlyPhases,target} from "./early-island.ts";
 import {greetingActivities,greetingContentRevision} from "./worlds/island/greet-next.ts";
 import {referencePhaseChunks,islandReferenceRevision} from "./worlds/island/reference-lessons.ts";
@@ -11,6 +12,8 @@ export const youGlishIntegration=Object.freeze({status:"permission-pending",enab
 const regional={ "en-GB":{language:"english",accent:"uk"}, "en-US":{language:"english",accent:"us"}, "es-ES":{language:"spanish",accent:"es"}, "es-MX":{language:"spanish",accent:"la"}} as const;
 const queryText=(s:string)=>s.normalize("NFC").replace(/[¡!¿?.;,]+/g,"").trim();
 export function researchQueries(variant:TargetLocale,phase:string,revision:"legacy"|"candidate"="legacy"):ResearchQuery[]{
+ const extra=extraStages.find(x=>x.id===phase);
+ if(extra)return extraItems(extra,variant).map((entry,index)=>{const phrase=entry.phrase,query=queryText(phrase),region=regional[variant];return {phase,chunk:extraItemId(extra,variant,index),variant,phrase,revision:"extra-media-v1",query,...region,url:"https://youglish.com/pronounce/"+encodeURIComponent(query)+"/"+region.language};});
  const p=earlyPhases.find(x=>x.id===phase);
  if(!p)return [];
  const chunks=revision==="candidate"?(phase==="island.greet"?greetingActivities(variant,"practice").filter(a=>a.kind==="discover").map(a=>a.chunk):referencePhaseChunks(phase,variant)):p.chunks;
