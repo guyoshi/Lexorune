@@ -1313,7 +1313,7 @@
     {
       "id": "octopus",
       "home": "home-13",
-      "sprite": "../npc/octopus.svg"
+      "sprite": "../npc/octopus.png"
     },
     {
       "id": "raven",
