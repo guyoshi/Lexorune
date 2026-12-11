@@ -1,3 +1,4 @@
+import {OfficialGuardian} from "./OfficialGuardian";
 import {IslandRevisedLessons,revisedIslandLessons} from "./IslandRevisedLessons";
 import {lessonOralBetaTask} from "./lib/lesson-oral-beta";
 import {GuardianFeedback} from "./GuardianFeedback";
@@ -185,6 +186,7 @@ function LegacyIslandStudy({revisedTeachingCompleted=false,oralBetaAllowed=false
 
 export function IslandStudy(props:Parameters<typeof LegacyIslandStudy>[0]){
  const fallback=<LegacyIslandStudy {...props}/>;
+ if(props.phaseId==="island.boss"&&["en-GB","en-US","es-ES","es-MX"].includes(props.adventure.target_locale))return <OfficialGuardian adventure={props.adventure} legacy={fallback} onExit={props.onExit} onRescue={props.onAdvance??props.onExit} onReviewPhase={props.onReviewPhase}/>;
  const legacy=props.phaseId==="island.greet"?<GreetingRevisionGate oralBetaAllowed={props.oralBetaAllowed} adventure={props.adventure} minutes={props.minutes??props.adventure.daily_minutes} onExit={props.onExit} onFinish={props.onFinish} onFirstLesson={props.onFirstLesson} fallback={fallback}/>:fallback;
  return revisedIslandLessons(props.phaseId).length>0&&["en-GB","en-US","es-ES","es-MX"].includes(props.adventure.target_locale)?<IslandRevisedLessons adventure={props.adventure} phase={props.phaseId} renderLegacy={revised=>revised?<LegacyIslandStudy {...props} revisedTeachingCompleted/>:legacy} onExit={props.onExit} onFirstLesson={props.onFirstLesson} minutes={props.minutes??props.adventure.daily_minutes} oralBetaAllowed={props.oralBetaAllowed}/>:legacy;
 }

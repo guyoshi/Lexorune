@@ -1,0 +1,58 @@
+import {useEffect,useRef,useState} from "react";
+import type {ReactNode} from "react";
+import type {Adventure} from "./lib/onboarding";
+import type {Bilingual,TargetLocale} from "./lib/study/core";
+import {support} from "./lib/study/core";
+import {supabase} from "./lib/supabase";
+import {useUi} from "./lib/i18n";
+import {beginSpeechDucking,coursePlaybackContext} from "./lib/sfx";
+import {GuardianIntentSpeech} from "./GuardianIntentSpeech";
+import {IslandGuardianCinematic} from "./IslandGuardianCinematic";
+import {PageHeader} from "./PageHeader";
+import {ApplicationScene} from "./ApplicationScene";
+import type {ComponentProps} from "react";
+type Task={ordinal:number;modality:"speaking"|"listening"|"writing"|"reading";scene:ComponentProps<typeof ApplicationScene>["id"];prompt:Bilingual;passage:string|null;options:Bilingual[]};
+type Status={state:"ready"|"calibrating"|"adult_only"|"preparation_required"|"unavailable"|"rescued"|"finished"|"task"|"retry"|"recorded";run?:string;task?:Task;results?:{ordinal:number;result:string;modality:string;phase:string}[]};
+export function OfficialGuardian({adventure,legacy,onExit,onRescue,onReviewPhase}:{adventure:Adventure;legacy:ReactNode;onExit:()=>void;onRescue:()=>void;onReviewPhase?:(phase:string)=>void}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
+ const [status,setStatus]=useState<Status|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false),[legacyOpen,setLegacyOpen]=useState(false),[arrival,setArrival]=useState(false),[answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"failed">("idle");
+ const live=useRef(false),lock=useRef(false),playId=useRef(0),source=useRef<AudioBufferSourceNode|null>(null),media=useRef<HTMLAudioElement|null>(null),mediaUrl=useRef<string|null>(null),release=useRef<(()=>void)|null>(null);
+ async function api(body:Record<string,unknown>|FormData):Promise<Status&{clips?:string[]}>{if(!supabase)throw Error("offline");const r=await supabase.functions.invoke("guardian-official",{body:body instanceof FormData?body:{...body,adventure:adventure.id}});if(r.error||!r.data)throw Error("request");return r.data;}
+ function stop(){playId.current++;if(source.current){source.current.onended=null;try{source.current.stop();}catch{}source.current.disconnect();source.current=null;}if(media.current){media.current.onended=null;media.current.onerror=null;media.current.pause();media.current=null;}if(mediaUrl.current)URL.revokeObjectURL(mediaUrl.current);mediaUrl.current=null;release.current?.();release.current=null;}
+ function apply(s:Status){if(!live.current)return;if(s.state==="rescued"){onRescue();return;}stop();setStatus(s);setAnswer("");setAudio("idle");}
+ useEffect(()=>{live.current=true;void api({action:"status"}).then(apply).catch(()=>{if(live.current)setError(true);});return()=>{live.current=false;stop();};},[adventure.id,variant]);
+ useEffect(()=>{const hidden=()=>{if(document.hidden){stop();setAudio("idle");}};document.addEventListener("visibilitychange",hidden);return()=>document.removeEventListener("visibilitychange",hidden);},[]);
+ async function request(action:string){if(lock.current)return;lock.current=true;setBusy(true);setError(false);try{apply(await api({action,run:status?.run}));}catch{if(live.current)setError(true);}finally{lock.current=false;if(live.current)setBusy(false);}}
+ async function play(){if(!status?.task||!status.run||audio==="playing"||busy)return;stop();const id=playId.current,context=coursePlaybackContext();release.current=beginSpeechDucking();setAudio("playing");setError(false);
+ try{const res=await api({action:"audio",run:status.run,ordinal:status.task.ordinal});if(id!==playId.current||!live.current)return;if(!Array.isArray(res.clips)||!res.clips.length)throw Error("missing audio");
+ for(const clip of res.clips){if(id!==playId.current)return;const bytes=Uint8Array.from(atob(clip),c=>c.charCodeAt(0));
+  if(context&&context.state==="running"){const decoded=await context.decodeAudioData(bytes.buffer);if(id!==playId.current)return;await new Promise<void>((resolve,reject)=>{const s=context.createBufferSource();source.current=s;s.buffer=decoded;s.connect(context.destination);s.onended=()=>{source.current=null;s.disconnect();resolve();};try{s.start();}catch(e){reject(e);}});}
+  else{await new Promise<void>((resolve,reject)=>{const u=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"})),a=new Audio(u);media.current=a;mediaUrl.current=u;a.onended=()=>{URL.revokeObjectURL(u);mediaUrl.current=null;media.current=null;resolve();};a.onerror=()=>reject(Error("audio"));void a.play().catch(reject);});}
+ }
+ if(id===playId.current){stop();setAudio("played");}
+ }catch{if(id===playId.current){stop();setAudio("failed");}}
+ }
+ async function refresh(run:string){const s=await api({action:"task",run});apply(s);}
+ async function textAnswer(value:string|number){if(lock.current||!status?.task||!status.run)return;const run=status.run;lock.current=true;setBusy(true);setError(false);try{const s=await api({action:"text",run,ordinal:status.task.ordinal,answer:value});if(s.state==="rescued")apply(s);else await refresh(run);}catch{if(live.current)setError(true);}finally{lock.current=false;if(live.current)setBusy(false);}}
+ async function speechAnswer(wav:Blob):Promise<"recorded"|"retry">{if(lock.current||!status?.task||!status.run||audio!=="played")return "retry";const run=status.run;lock.current=true;setBusy(true);setError(false);try{const body=new FormData();body.set("action","speech");body.set("adventure",adventure.id);body.set("run",run);body.set("ordinal",String(status.task.ordinal));body.set("request",crypto.randomUUID());body.set("confirm","true");body.set("audio",wav,"answer.wav");const s=await api(body);if(s.state==="retry")return "retry";if(s.state==="rescued"){apply(s);return "recorded";}if(s.state!=="recorded"){apply(s);return "retry";}await refresh(run);return "recorded";}catch{try{await refresh(run);}catch{}if(live.current)setError(true);return "retry";}finally{lock.current=false;if(live.current)setBusy(false);}}
+ if(legacyOpen)return <>{legacy}</>;
+ if(arrival)return <IslandGuardianCinematic variant={variant} kind="arrival" onDone={()=>{setArrival(false);void request("start");}}/>;
+ const t=status?.task;
+ return <section className="practice official-guardian"><PageHeader title={l("Guardião do Porto","Harbour Guardian")} onBack={onExit}/>
+ {error&&<><p role="alert">{l("Não conseguimos confirmar o estado. Seu progresso permanece salvo.","Could not confirm the state. Your progress remains saved.")}</p><button disabled={busy} className="secondary" onClick={()=>void request(status?.run?"task":"status")}>{l("Retomar","Resume")}</button></>}
+ {!status&&!error&&<p role="status">{l("Verificando…","Checking…")}</p>}
+ {status?.state==="calibrating"&&<p>{l("A avaliação oral oficial está em calibração. O resgate será liberado após a validação.","The official oral assessment is being calibrated. Rescue will be enabled after validation.")}</p>}
+ {status?.state==="adult_only"&&<p>{l("A avaliação online ainda está limitada a adultos.","Online assessment is currently limited to adults.")}</p>}
+ {status?.state==="unavailable"&&<p>{l("Avaliação temporariamente indisponível.","Assessment temporarily unavailable.")}</p>}
+ {status?.state==="preparation_required"&&<p>{l("Conclua as fases e a preparação escrita antes de iniciar.","Complete the stages and written preparation first.")}</p>}
+ {status?.state==="ready"&&<button disabled={busy} onClick={()=>setArrival(true)}>{l("Iniciar desafio","Start challenge")}</button>}
+ {status?.state==="finished"&&<><p>{l("Desafio concluído. Reforce os pontos indicados e tente outra versão.","Challenge complete. Revisit the indicated skills and try another form.")}</p><p>{status.results?.filter(x=>x.result==="correct").length??0}/13</p>{[...new Set(status.results?.filter(x=>x.result==="incorrect").map(x=>x.phase))].map(phase=><button key={phase} className="secondary" onClick={()=>onReviewPhase?.(phase)}>{l("Revisar","Review")} · {phase.split(".").at(-1)}</button>)}<button disabled={busy} onClick={()=>setArrival(true)}>{l("Tentar outra versão","Try another form")}</button></>}
+ {t&&status?.state==="task"&&<><p>{t.ordinal+1}/13</p><ApplicationScene id={t.scene}/>{t.passage&&<blockquote lang={variant} style={{whiteSpace:"pre-line"}}>{t.passage}</blockquote>}<p>{support(t.prompt,locale)}</p>
+ {["speaking","listening"].includes(t.modality)&&<><button className="secondary" disabled={busy||audio==="playing"} onClick={()=>void play()}>{audio==="played"?l("Ouvir novamente","Listen again"):l("Ouvir","Listen")}</button>{audio==="failed"&&<p role="status">{l("Áudio indisponível. Tente novamente ou retome depois. Sem penalização.","Audio unavailable. Try again or resume later. No penalty.")}</p>}</>}
+ {t.modality==="speaking"&&audio==="played"&&<GuardianIntentSpeech key={status.run+":"+t.ordinal} variant={variant} form={0} ordinal={t.ordinal} onBefore={stop} onResult={()=>{}} officialSubmit={speechAnswer}/>}
+ {t.modality==="listening"&&audio==="played"&&t.options.map((o,i)=><button className="secondary" key={i} disabled={busy} onClick={()=>void textAnswer(i)}>{support(o,locale)}</button>)}
+ {(t.modality==="reading"||t.modality==="writing")&&<form onSubmit={e=>{e.preventDefault();void textAnswer(answer);}}><input aria-label={l("Sua resposta","Your answer")} lang={variant} autoComplete="off" maxLength={240} value={answer} disabled={busy} onChange={e=>setAnswer(e.target.value)}/><button disabled={busy||!answer.trim()}>{l("Responder","Answer")}</button></form>}
+ <button type="button" className="text-button" disabled={busy} onClick={onExit}>{l("Retomar depois","Resume later")}</button></>}
+ {status?.state!=="task"&&<button type="button" className="secondary" disabled={busy} onClick={()=>setLegacyOpen(true)}>{l("Preparação escrita da fase","Written stage preparation")}</button>}
+ </section>;
+}
