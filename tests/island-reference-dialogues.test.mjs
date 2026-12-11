@@ -1,3 +1,4 @@
+import {referenceActivities} from "../src/lib/worlds/island/reference-lessons.ts";
 import {referenceCompositions,checkComposition} from "../src/lib/worlds/island/reference-compositions.ts";
 import {referenceUnits} from "../src/lib/worlds/island/reference-units.ts";
 import {target} from "../src/lib/early-island.ts";
@@ -22,5 +23,12 @@ for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("cumulative creation 
   const a=spec.first[0],b=spec.second.find(k=>!spec.distinct||k!==a);
   assert.ok(b,id);assert.ok(checkComposition(id,locale,[target(dialogueChunk(a,locale),locale),target(dialogueChunk(b,locale),locale)]),id);
   assert.equal(checkComposition(id,locale,["",""]),false);
+ }
+});
+
+for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("cumulative review only covers taught units "+locale,()=>{
+ for(const lesson of islandReferenceLessons){const taught=taughtDialogueIds(lesson.id,locale),local=new Set(lesson.units.map(u=>u.chunk.id));const review=referenceActivities(lesson.id,locale,"retention");
+  const prior=review.filter(a=>!local.has(a.chunk.id));assert.equal(prior.length,2,lesson.id);
+  for(const a of review){assert.ok(taught.has(a.chunk.id),lesson.id+":"+a.chunk.id);for(const option of a.options)assert.ok(taught.has(option.id));}
  }
 });

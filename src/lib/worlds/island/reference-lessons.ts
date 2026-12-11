@@ -38,18 +38,27 @@ export function referenceLessonFromRevision(revision:unknown){return typeof revi
 export function referenceChunks(id:string,locale:TargetLocale){return referenceLesson(id)?.units.map(u=>regionalUnit(u,locale))??[];}
 export function referencePhaseChunks(phase:string,locale:TargetLocale){return phase==="island.greet"?greetingSegments(locale).flat().map(x=>x.chunk):[...new Map(islandReferenceLessons.filter(l=>l.phase===phase).flatMap(l=>referenceChunks(l.id,locale)).map(c=>[c.id,c])).values()];}
 export function referenceScene(id:string,mode:StudyMode){const l=referenceLesson(id);return l?.scenes[mode==="practice"?0:mode==="transfer"?1:2]??"information";}
-export function referencePrompt(id:string,a:EarlyActivity,mode:StudyMode,ui:SupportLocale){const u=referenceLesson(id)?.units.find(u=>u.chunk.id===a.chunk.id);return support(u?mode==="practice"?u.chunk.context:mode==="transfer"?u.transfer:u.retention:a.chunk.context,ui);}
+export function referencePrompt(id:string,a:EarlyActivity,mode:StudyMode,ui:SupportLocale){const current=referenceLesson(id),earlier=islandReferenceLessons.slice(0,islandReferenceLessons.findIndex(l=>l.id===id));const u=current?.units.find(u=>u.chunk.id===a.chunk.id)??(mode==="retention"?earlier.flatMap(l=>l.units).find(u=>u.chunk.id===a.chunk.id):undefined);const greeting=mode==="retention"?greetingSegments("en-GB").flat().find(u=>u.chunk.id===a.chunk.id):undefined;return support(u?mode==="practice"?u.chunk.context:mode==="transfer"?u.transfer:u.retention:greeting?.prompts.retention??a.chunk.context,ui);}
 export function referenceActivities(id:string,locale:TargetLocale,mode:StudyMode):EarlyActivity[]{
  const l=referenceLesson(id);if(!l)throw Error("unknown reference lesson");
  const chunks=referenceChunks(id,locale),isEs=locale.startsWith("es"),norm=normaliseStudyAnswer;
- const build=(c:CoreChunk,kind:ActivityKind,i:number):EarlyActivity=>{
-  const aliases=new Set((isEs?c.aliasesEs:c.aliasesEn).map(norm)),alternatives=chunks.filter(o=>o.id!==c.id&&norm(o.meaning.pt)!==norm(c.meaning.pt)&&!(isEs?o.aliasesEs:o.aliasesEn).some(x=>aliases.has(norm(x))));
+ const build=(c:CoreChunk,kind:ActivityKind,i:number,pool:readonly CoreChunk[]=chunks):EarlyActivity=>{
+  const aliases=new Set((isEs?c.aliasesEs:c.aliasesEn).map(norm)),alternatives=pool.filter(o=>o.id!==c.id&&norm(o.meaning.pt)!==norm(c.meaning.pt)&&!(isEs?o.aliasesEs:o.aliasesEn).some(x=>aliases.has(norm(x))));
   const offset=i%Math.max(1,alternatives.length),options=alternatives.slice(offset).concat(alternatives.slice(0,offset)).slice(0,2);
   if(kind==="listen"||kind==="choose")options.splice((i+(mode==="retention"?1:0))%(options.length+1),0,c);
   return {id:id+"."+mode+"."+kind+"."+c.id,kind,chunk:c,options:kind==="listen"||kind==="choose"?options:[]};
  };
  if(mode==="practice")return [...chunks.flatMap((c,i)=>[build(c,"discover",i),build(c,"repeat",i)]),...chunks.map((c,i)=>build(c,"listen",i)),...chunks.map((c,i)=>build(c,"recall",i))];
  const kinds:ActivityKind[]=["repeat","listen","choose","recall"],ordered=mode==="transfer"?chunks.slice(1).concat(chunks.slice(0,1)):[...chunks].reverse();
- return ordered.map((c,i)=>build(c,kinds[(i+(mode==="retention"?2:0))%4],i));
+ const result=ordered.map((c,i)=>build(c,kinds[(i+(mode==="retention"?2:0))%4],i));
+ if(mode==="retention"){
+  // Studio ordered curriculum: the isolated preview assumes earlier lessons have been taught.
+  const index=islandReferenceLessons.findIndex(x=>x.id===id),current=new Set(chunks.map(c=>c.id));
+  const previous=[...new Map([...greetingSegments(locale).flat().map(x=>x.chunk),...islandReferenceLessons.slice(0,index).flatMap(x=>referenceChunks(x.id,locale))].map(c=>[c.id,c])).values()].filter(c=>!current.has(c.id));
+  if(previous.length>=2){const a=previous[(index*7)%previous.length],recent=previous.filter(c=>c.id!==a.id),b=recent[recent.length-1-(index%Math.min(3,recent.length))];
+   result.push(build(a,"listen",index,[...previous,...chunks]),build(b,"repeat",index+1,[...previous,...chunks]));
+  }
+ }
+ return result;
 }
 export function referenceApplications(id:string,locale:TargetLocale){const l=referenceLesson(id);if(!l)throw Error("unknown reference lesson");const get=(key:string)=>{const unit=l.units.find(u=>u.chunk.id===key);if(!unit)throw Error("unknown application "+key);return {chunk:regionalUnit(unit,locale),pt:unit.transfer.pt,en:unit.transfer.en};};return {oral:get(l.oralId),create:l.createIds.map(get)};}
