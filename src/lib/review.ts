@@ -113,17 +113,18 @@ export function cumulativeMastery(items:readonly {id:string;phase:string;optiona
  const worlds=[...new Set(rows.map(r=>r.world))].map(world=>{const group=rows.filter(r=>r.world===world);return {world,total:group.length,retained:group.filter(r=>r.complete).length,reinforce:group.filter(r=>r.state==="reinforce").length,undiscovered:group.filter(r=>r.state==="unobserved").length,due:group.filter(r=>r.due).length};});
  return {rows,worlds};
 }
-export function planLessonReview(known:readonly string[],events:readonly LessonEvent[],now:Date,minutes:LessonMinutes,seeds:readonly LegacySeed[]=[],oral=false,only?:string|readonly string[],options?:{quick?:boolean;dueOnly?:boolean;exclude?:ReadonlySet<string>;priorityItems?:ReadonlySet<string>}):LessonReviewKey[]{
+export function planLessonReview(known:readonly string[],events:readonly LessonEvent[],now:Date,minutes:LessonMinutes,seeds:readonly LegacySeed[]=[],oral=false,only?:string|readonly string[],options?:{quick?:boolean;dueOnly?:boolean;exclude?:ReadonlySet<string>;priorityItems?:ReadonlySet<string>;priorityKeys?:ReadonlySet<string>}):LessonReviewKey[]{
  const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=options?.quick?{seconds:300,cap:12}:lessonBudget(minutes),cost=calibratedReviewCost(events,now),episodes=mistakeEpisodes(events,now,seeds),grammar=grammarMemory(events,now);
  const modalities:LessonModality[]=ids.length>1?["writing","recognition","listening"]:["writing"];if(oral)modalities.push("speaking");
  const extraReady=extraReviewReadyAt(events,now),firstPending=new Set(ids.filter(id=>firstExtraRecallPending(id,events,extraReady.get(id)??Infinity,now)));
  const all:LessonReviewKey[]=ids.filter(id=>(!only||(typeof only==="string"?id===only:only.includes(id)))&&(!isExtraItemId(id)||!!only||(extraReady.get(id)??Infinity)<=now.getTime())).flatMap(item_id=>(!only&&firstPending.has(item_id)?["recognition"] as LessonModality[]:modalities).filter(modality=>!item_id.includes("-freq-")||modality==="writing"||modality==="recognition").map(modality=>({item_id,modality}))).filter(x=>!options?.exclude?.has(lessonKey(x)));
- let due=all.filter(x=>!!only||options?.priorityItems?.has(x.item_id)||firstPending.has(x.item_id)||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
+ const isPriority=(x:LessonReviewKey)=>!!(options?.priorityItems?.has(x.item_id)||options?.priorityKeys?.has(lessonKey(x)));
+ let due=all.filter(x=>!!only||isPriority(x)||firstPending.has(x.item_id)||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
  const priority=(x:LessonReviewKey)=>{const r=m.get(lessonKey(x));return r?.last_result==="incorrect"?3:firstPending.has(x.item_id)?2:!r?0:1;};
  const modalityOrder:LessonModality[]=["writing","speaking","listening","recognition"];
  const activeErrors=(x:LessonReviewKey)=>{const e=episodes.get(lessonKey(x));return e?.active?e.occurrences:0;};
  const grammarPriority=(x:LessonReviewKey)=>x.modality==="writing"?grammar.filter(g=>g.recurring&&g.items.includes(x.item_id)).length:0;
- const ranked=(a:LessonReviewKey,b:LessonReviewKey)=>priority(b)-priority(a)||(Number(!!options?.priorityItems?.has(b.item_id))-Number(!!options?.priorityItems?.has(a.item_id)))||grammarPriority(b)-grammarPriority(a)||activeErrors(b)-activeErrors(a)||(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)||modalityOrder.indexOf(a.modality)-modalityOrder.indexOf(b.modality)||lessonKey(a).localeCompare(lessonKey(b));
+ const ranked=(a:LessonReviewKey,b:LessonReviewKey)=>priority(b)-priority(a)||(Number(isPriority(b))-Number(isPriority(a)))||grammarPriority(b)-grammarPriority(a)||activeErrors(b)-activeErrors(a)||(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)||modalityOrder.indexOf(a.modality)-modalityOrder.indexOf(b.modality)||lessonKey(a).localeCompare(lessonKey(b));
  due.sort(ranked);
  // If no card is due, one early warm-up is enough. Never force clearing a backlog.
  if(!due.length&&options?.quick){due=all;due.sort(ranked);}

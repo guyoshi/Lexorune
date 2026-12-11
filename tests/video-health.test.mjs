@@ -50,3 +50,5 @@ test("missing or rate-limited preview can recover using an actual alternate rend
  for(const code of [404,410,429]){const result=await inspectVideo(c,async url=>url===alt?video():new Response(null,{status:code}));assert.equal(result.status,"alternative-available");assert.equal(result.replacementUrl,alt);assert.equal(result.primaryStatus,code===429?"temporary-failure":"missing");}
  assert.equal((await inspectVideo(c,async()=>new Response(null,{status:410}))).status,"missing");
 });
+
+test("Madrid preview permits only the declared public player resources",()=>{const c=videoHealthItems.find(x=>x.id==="review-educamadrid-adios");assert.ok(c);assert.ok(validVideoHealthItem(c));assert.ok(validVideoHealthItem({...c,src:c.alternates[0]}));assert.equal(validVideoHealthItem({...c,src:c.src+"&other=1"}),false);assert.equal(validVideoHealthItem({...c,id:"unrelated"}),false);});

@@ -10,6 +10,7 @@ export function validVideoHealthItem(c:VideoHealthItem){
  if(!Number.isFinite(c.start)||!Number.isFinite(c.end)||c.start<0||c.end<=c.start||c.end-c.start>12)return false;
  if(c.scope==="lesson")return /^\/media\/native\/[a-zA-Z0-9_-]+\.mp4$/.test(c.src)&&!!c.captions&&/^\/media\/native\/[a-zA-Z0-9_-]+\.vtt$/.test(c.captions);
  if(c.scope!=="preview")return false;
+ if(c.id==="review-educamadrid-adios"&&c.source==="https://mediateca.educa.madrid.org/video/fao8ovlwo5j6ep8e")return c.src==="https://mediateca.educa.madrid.org/streaming.php?id=fao8ovlwo5j6ep8e"||c.src==="https://mediateca.educa.madrid.org/streaming.php?id=fao8ovlwo5j6ep8e&r=org";
  try{const u=new URL(c.src);return u.protocol==="https:"&&u.hostname==="upload.wikimedia.org"&&!u.username&&!u.password&&!u.port&&!u.search&&!u.hash&&u.pathname.startsWith("/wikipedia/commons/")&&u.pathname.endsWith(".webm");}catch{return false;}
 }
 // A bounded device check of video metadata and a decoded frame at the excerpt start.
