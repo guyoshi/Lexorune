@@ -38,3 +38,5 @@ Sequências: balloon-dream, balloon-speech, balloon-thought, confetti, dust, imp
 ## Outros contratos sem novos SVGs
 
 `actions/presets.json`: apontar, pegar, entregar, caminhar e sentar; `scenes/`: modelos de composição; `audio/`, `captions/` e `timing/`: contratos de filme. Existir um arquivo SVG não prova qualidade final ou integração visual com o novo rig raster; verificar escala, encaixe e estilo antes de migrar cada grupo.
+
+Para a ordem de revisão dos recursos **usados no curta do Claude**, consulte [`FILM_USED_ASSET_PRIORITY.md`](FILM_USED_ASSET_PRIORITY.md).
