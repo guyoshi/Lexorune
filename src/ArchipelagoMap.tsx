@@ -48,7 +48,8 @@ export function ArchipelagoMap({route,visible,current,label,onSelect,opening,onW
     <g className="world-ripples"><ellipse cx="672" cy="206" rx="64" ry="9"/><ellipse cx="672" cy="206" rx="92" ry="13"/></g>
     <g className="world-cloud c1"><ellipse cx="300" cy="70" rx="120" ry="24"/><ellipse cx="370" cy="58" rx="70" ry="22"/></g>
     <g className="world-cloud c2"><ellipse cx="1000" cy="48" rx="110" ry="20"/><ellipse cx="1060" cy="38" rx="60" ry="18"/></g></g>
-   {[...extraStages,islandPhoneticSlot].map(s=><g key={s.id} transform={`translate(${s.position.x} ${s.position.y})`}><OptionalProp id={s.id}/></g>)}
+   {extraStages.map(s=><g key={s.id} transform={`translate(${s.position.x} ${s.position.y})`}><OptionalProp id={s.id}/></g>)}
+   <g transform={`translate(${islandPhoneticSlot.position.x} ${islandPhoneticSlot.position.y})`}><OptionalProp id={islandPhoneticSlot.id}/></g>
    {edges.map(e=>{const a=worldPoint(e.from),b=worldPoint(e.to),done=e.to.state==="approved",mx=(a.x+b.x)/2,my=(a.y+b.y)/2-Math.min(60,Math.hypot(a.x-b.x,a.y-b.y)*.12),d=`M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}`;
     return <g key={e.from.id+":"+e.to.id} className={justApproved===e.from.id&&isOpen(e.to)?"newly-open-path":undefined}><path d={d} fill="none" stroke="#2B2D42" strokeWidth="11" strokeLinecap="round" opacity=".35" vectorEffect="non-scaling-stroke"/><path d={d} fill="none" stroke={done?"#FFD166":"#FFFFFF"} strokeWidth="6" strokeLinecap="round" strokeDasharray={done?undefined:"2 12"} vectorEffect="non-scaling-stroke"/></g>;})}
    {discovered.map(s=>{const anchor=route.find(p=>p.id===s.anchor);if(!anchor)return null;const p=worldPoint(anchor);return <path key={s.id} className={freshExtra===s.id?"extra-reveal-path":undefined} d={`M${p.x} ${p.y} Q${(p.x+s.position.x)/2+22} ${(p.y+s.position.y)/2} ${s.position.x} ${s.position.y}`} fill="none" stroke="#FFF1AA" strokeWidth="4" strokeDasharray="4 7" vectorEffect="non-scaling-stroke"/>;})}
