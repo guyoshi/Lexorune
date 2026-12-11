@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: '22'
       - run: |
-          npm ci
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
           npm install --no-save --package-lock=false playwright@1.55.0
       - name: Verify categories, shortcuts and responsive tool entry
         run: |
