@@ -21,7 +21,7 @@ export function SanctuaryLearner({adventure,onExit}:{adventure:Adventure;onExit:
   const client=supabase;if(!client)throw Error("offline");
   const [route,stream]=await Promise.all([context?Promise.resolve(null):client.rpc("lexorune_locale_route",{p_adventure_id:adventure.id}),client.rpc("lexorune_sanctuary_read_v1",args)]);
   if(route?.error||stream.error||!stream.data||stream.data.locale!==adventure.target_locale||typeof stream.data.introSeen!=="boolean")throw Error("scope");
-  const current=context??{adventureId:adventure.id,locale:adventure.target_locale as NpcLocale,residents:["rabbit"],evidence:parseRoute(route?.data).filter(p=>p.state==="approved").map(p=>p.id)};
+  const current:Context=context??{adventureId:adventure.id,locale:adventure.target_locale as NpcLocale,residents:["rabbit"],evidence:parseRoute(route?.data).filter(p=>p.state==="approved").map(p=>p.id)};
   const replay=replayNpcEvents(npc.cat,{...current,time:"day"},stream.data);
   if(!replay.ok)throw Error("history");
   return {context:current,state:replay.state,introSeen:stream.data.introSeen};
