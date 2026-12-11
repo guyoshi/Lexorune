@@ -1,0 +1,60 @@
+// Server-owned practice contract. This is not a curriculum approval or Guardian contract.
+import {islandReferenceLessons,referenceLesson,referenceActivities,referenceRevisionFor,referenceChunks} from "../../../src/lib/worlds/island/reference-lessons.ts";
+import {contextualGreetingActivities,contextualGreetingRevision} from "../../../src/lib/worlds/island/greeting-context.ts";
+import {gradeCompactGreeting,greetingSegments} from "../../../src/lib/worlds/island/greet-next.ts";
+import type {TargetLocale,StudyMode,EarlyActivity} from "../../../src/lib/study/core.ts";
+export const contract="island-revised-learning-v1";
+export const lessonIds=["island.greet",...islandReferenceLessons.map(l=>l.id)];
+export function phaseFor(id:string){return id==="island.greet"?id:referenceLesson(id)?.phase;}
+export const localeOk=(v:unknown):v is TargetLocale=>typeof v==="string"&&["en-GB","en-US","es-ES","es-MX"].includes(v);
+export const modeOk=(v:unknown):v is StudyMode=>typeof v==="string"&&["practice","transfer","retention"].includes(v);
+export const uuid=(v:unknown):v is string=>typeof v==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
+export const bankFor=(id:string,v:TargetLocale,m:StudyMode)=>id==="island.greet"?contextualGreetingActivities(v,m):referenceActivities(id,v,m);
+export const revisionFor=(id:string)=>id==="island.greet"?contextualGreetingRevision:referenceRevisionFor(id);
+export type Run={id:string;phase_id:string;target_locale:TargetLocale;route_version:string;content_revision:string;mode:StudyMode;cursor:number;total:number;correct:number;completed_at:string|null;passed:boolean|null;activity_policy:"fixed-v1"|"adaptive-v1";activity_order:number[]|null;bank_hash:string};
+export type Receipt={id:string;run_id:string;ordinal:number;step_id:string;result:"correct"|"incorrect"|"ungraded";created_at:string;feedback_note?:string;corrected_form?:string;observed_modality?:"reading"|"listening"|"writing"|"speaking-attempt"|"speaking-skipped"};
+export type Evidence={transfer_run_id:string;transfer_at:string;retention_run_id:string|null;retained_at:string|null};
+export type State={runs:Run[];receipts:Receipt[];revision_evidence:Evidence|null};
+export const emptyState=():State=>({runs:[],receipts:[],revision_evidence:null});
+export const publicRun=(r:Run)=>{const {bank_hash:_,...run}=r;return run;};
+export const status=(s:State)=>({enabled:true,runs:s.runs.map(publicRun),revision_evidence:s.revision_evidence});
+export const detail=(s:State,r:Run)=>({run:publicRun(r),receipts:s.receipts.filter(x=>x.run_id===r.id),revision_evidence:s.revision_evidence});
+export const summary=(s:State)=>({practiced:s.runs.some(r=>r.mode==="practice"&&r.completed_at!==null),started:s.runs.some(r=>r.completed_at===null),transfer:!!s.revision_evidence,retained:!!s.revision_evidence?.retained_at});
+export async function hashBank(bank:EarlyActivity[]){const bytes=new TextEncoder().encode(JSON.stringify(bank));const hash=await crypto.subtle.digest("SHA-256",bytes);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+export function taughtChunks(id:string,locale:TargetLocale){return id==="island.greet"?greetingSegments(locale).flat().map(x=>x.chunk.id):referenceChunks(id,locale).map(x=>x.id);}
+export function retentionOrder(id:string,locale:TargetLocale,known:ReadonlySet<string>){
+ const bank=bankFor(id,locale,"retention"),own=new Set(taughtChunks(id,locale));
+ // Earlier material is included only when the corresponding revised lesson was actually completed.
+ // Do not infer teaching from a historical route approval.
+ return bank.flatMap((a,i)=>own.has(a.chunk.id)||(known.has(a.chunk.id)&&a.options.every(o=>own.has(o.id)||known.has(o.id)))?[i]:[]);
+}
+export async function startRun(s:State,id:string,locale:TargetLocale,mode:StudyMode,known:ReadonlySet<string>,now:string):Promise<Run>{
+ const open=s.runs.find(r=>r.mode===mode&&!r.completed_at);if(open)return open;
+ if(!phaseFor(id)||!localeOk(locale)||!modeOk(mode))throw Error("scope");
+ if(mode!=="practice"&&!s.runs.some(r=>r.mode==="practice"&&r.completed_at))throw Error("practice_required");
+ if(mode==="retention"&&(!s.revision_evidence||Date.parse(now)<Date.parse(s.revision_evidence.transfer_at)+86400000))throw Error("retention_not_due");
+ if(s.runs.length>=90)throw Error("practice_history_limit");
+ const bank=bankFor(id,locale,mode),order=mode==="practice"?bank.map((_,i)=>i):mode==="retention"&&id!=="island.greet"?retentionOrder(id,locale,known):null;
+ if(!bank.length||order?.length===0)throw Error("bank");
+ const r:Run={id:crypto.randomUUID(),phase_id:phaseFor(id)!,target_locale:locale,route_version:"0.1.0",content_revision:revisionFor(id),mode,cursor:0,total:order?.length??bank.length,correct:0,completed_at:null,passed:null,activity_policy:mode==="practice"?"adaptive-v1":"fixed-v1",activity_order:order,bank_hash:await hashBank(bank)};s.runs.unshift(r);return r;
+}
+export async function submit(s:State,id:string,r:Run,key:{id:string;run_id:string;ordinal:number;step_id:string;revision:string},answer:string,now:string):Promise<Receipt>{
+ if(!uuid(key.id)||key.run_id!==r.id||key.ordinal!==r.cursor||key.revision!==r.content_revision||r.completed_at||s.receipts.some(x=>x.id===key.id)||typeof answer!=="string"||!answer.trim()||answer.length>240)throw Error("stale_or_invalid");
+ const bank=bankFor(id,r.target_locale,r.mode);
+ if(r.bank_hash!==await hashBank(bank))throw Error("revision_changed");
+ const a=bank[r.activity_order?.[r.cursor]??r.cursor];if(!a||a.id!==key.step_id)throw Error("wrong_step");
+ const fallback=a.kind==="listen"&&answer.startsWith("read:"),raw=fallback?answer.slice(5):answer;
+ if((a.kind==="repeat"||a.kind==="discover")&&!["continue","skip"].includes(raw))throw Error("invalid_attempt");
+ if((a.kind==="listen"||a.kind==="choose")&&!a.options.some(x=>x.id===raw))throw Error("invalid_option");
+ const graded=gradeCompactGreeting(a,r.target_locale,raw),result=graded.result;
+ const observed:Receipt["observed_modality"]=a.kind==="discover"?undefined:a.kind==="repeat"?raw==="continue"?"speaking-attempt":"speaking-skipped":a.kind==="listen"?fallback?"reading":"listening":a.kind==="choose"?"reading":"writing";
+ const receipt:Receipt={id:key.id,run_id:r.id,ordinal:r.cursor,step_id:a.id,...graded,created_at:now,...(observed?{observed_modality:observed}:{})};
+ s.receipts.push(receipt);
+ if(r.mode==="practice"&&r.activity_order&&(result==="incorrect"||graded.feedback_note==="spelling")&&["listen","choose","recall"].includes(a.kind)){
+  const tail=r.activity_order.slice(bank.length),reinforced=new Set(tail.map(i=>bank[i].chunk.id));
+  if(!reinforced.has(a.chunk.id)&&reinforced.size<2){const extra=bank.flatMap((step,i)=>step.chunk.id===a.chunk.id&&["listen","choose","recall"].includes(step.kind)?[i]:[]);r.activity_order.push(...extra.slice(0,4-tail.length));r.total=r.activity_order.length;}
+ }
+ r.cursor++;if(result==="correct")r.correct++;
+ if(r.cursor===r.total){r.completed_at=now;r.passed=r.mode!=="practice"&&s.receipts.filter(x=>x.run_id===r.id).every(x=>x.result==="correct"||x.result==="ungraded");if(r.passed&&r.mode==="transfer"&&!s.revision_evidence)s.revision_evidence={transfer_run_id:r.id,transfer_at:now,retention_run_id:null,retained_at:null};if(r.passed&&r.mode==="retention"&&s.revision_evidence&&!s.revision_evidence.retained_at)s.revision_evidence={...s.revision_evidence,retention_run_id:r.id,retained_at:now};}
+ return receipt;
+}
