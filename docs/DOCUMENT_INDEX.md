@@ -98,6 +98,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [pedagogy/LEVEL_READINESS.md](pedagogy/LEVEL_READINESS.md)
 - [pedagogy/LEXO_LANGUAGE_PROGRESSION.md](pedagogy/LEXO_LANGUAGE_PROGRESSION.md)
 - [pedagogy/MASTER_CURRICULUM.md](pedagogy/MASTER_CURRICULUM.md)
+- [Revisão de fluência funcional](pedagogy/FUNCTIONAL_FLUENCY_ROADMAP.md)
 - [pedagogy/METHODOLOGY.md](pedagogy/METHODOLOGY.md)
 - [pedagogy/PHASE_CONTENT_EN.md](pedagogy/PHASE_CONTENT_EN.md)
 - [pedagogy/PHASE_CONTENT_ES.md](pedagogy/PHASE_CONTENT_ES.md)
