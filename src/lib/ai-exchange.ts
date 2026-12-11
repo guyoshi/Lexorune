@@ -12,7 +12,7 @@ function parseCopiedSessionJson(raw:string):unknown{
 }
 export const transports=["manual","mcp","drive","github"] as const;
 export type Transport=typeof transports[number];
-export const interestTree={games:["fantasy","adventure","strategy"],films:["fantasy","adventure"],travel:["cities","parks","local_food"],nature:["parks"],food:["local_food"],sport:["team_sport"],reading:["fantasy","stories"]} as const;
+export const interestTree={games:["fantasy","adventure","strategy"],films:["fantasy","adventure"],travel:["cities","parks","local_food"],nature:["parks"],food:["local_food"],sport:["team_sport"],reading:["fantasy","stories"],study:["languages","technology","art"],music:["instruments","singing"]} as const;
 export type Interest=keyof typeof interestTree;
 export type MemoryQuestionState="unasked"|"answered"|"skipped"|"complete";
 export type Preferences={transport:Transport;interest:Interest|null;interest_detail:string|null;share_interest:boolean;github_repository:string|null;memory_questions_enabled:boolean;interest_question_state:MemoryQuestionState;interest_prompt_run_id:string|null;personal_memory?:PersonalMemory;personalisation_consent?:boolean;specific_question_asked?:boolean};
