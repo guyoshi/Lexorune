@@ -30,3 +30,16 @@ export function createRevisedIslandTransport(scope:Scope,lesson:string):Revision
   submit:async(r,key,answer)=>result(await invoke("submit",{...runScope(r),key,answer}),r,key)
  };
 }
+
+import type {LessonEvent} from "../review";
+export async function revisedIslandHistory(scope:Scope):Promise<{known:string[];events:LessonEvent[];lastActivity:number|null}>{
+ const known=new Set<string>(),events=new Map<string,LessonEvent>();let offset=0,lastActivity:number|null=null;
+ for(;;){const d=await call(scope,{action:"history",offset});
+  if(d.contract!==revisedIslandContract||!Array.isArray(d.known)||!Array.isArray(d.events)||d.events.length>1000||!(d.next===null||d.next===offset+1000))throw Error("invalid revised history");
+  for(const id of d.known)if(typeof id==="string"&&/^[a-z0-9][a-z0-9-]{0,119}$/.test(id))known.add(id);
+  for(const e of d.events)if(e&&typeof e.id==="string"&&typeof e.item_id==="string"&&["writing","recognition","listening"].includes(e.modality)&&["correct","incorrect"].includes(e.result)&&Number.isFinite(Date.parse(e.created_at)))events.set(e.id,{id:e.id,item_id:e.item_id,modality:e.modality,result:e.result,created_at:e.created_at,error_kind:e.error_kind==="spelling"||e.error_kind==="unclassified"?e.error_kind:undefined});
+  if(typeof d.lastActivity==="number"&&Number.isFinite(d.lastActivity))lastActivity=Math.max(lastActivity??d.lastActivity,d.lastActivity);
+  if(d.next===null)break;offset=d.next;
+ }
+ return {known:[...known],events:[...events.values()],lastActivity};
+}
