@@ -1,5 +1,4 @@
-import {lexoVoiceIds,lexoVoicePage} from "../supabase/functions/native-ai-pilot/lexo-voice-cast";
-import {lexoVoiceSamples} from "./lib/lexo-fixed-audio";
+import {lexoVoiceIds,lexoVoicePage,lexoVoiceSamples} from "./lib/lexo-fixed-audio";
 import {LexoFixedVoice} from "./LexoFixedVoice";
 import {useMemo,useState} from "react";
 import {useUi} from "./lib/i18n";

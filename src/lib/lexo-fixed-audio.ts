@@ -27,3 +27,5 @@ export async function lexoFixedAsset(locale:string,text:string){
  // Logical character + exact locale + exact text. Keep existing assets when model changes.
  return "/audio/lexo/v1/"+locale+"/"+await sha256(JSON.stringify(["lexo",locale,value]))+".mp3";
 }
+
+export {lexoVoiceIds,lexoVoicePage} from "../../supabase/functions/native-ai-pilot/lexo-voice-cast.ts";
