@@ -129,6 +129,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [technical/AI_PROTOCOL.md](technical/AI_PROTOCOL.md)
 - [technical/ANALYTICS.md](technical/ANALYTICS.md)
 - [technical/ARCHITECTURE.md](technical/ARCHITECTURE.md)
+- [technical/CANDIDATOS_VIDEO_COMMONS_2026-12-11.md](technical/CANDIDATOS_VIDEO_COMMONS_2026-12-11.md)
 - [technical/DATA_MODEL.md](technical/DATA_MODEL.md)
 - [technical/DEPLOYMENT.md](technical/DEPLOYMENT.md)
 - [technical/DRIVE_SETUP.md](technical/DRIVE_SETUP.md)
