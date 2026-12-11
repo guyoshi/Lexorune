@@ -5,6 +5,7 @@
 Versão de planejamento 2026-12-06.2. Escopo: 15 mundos existentes, 46 macrocompetências do catálogo universal, 134 fases EN e 136 ES, duas variantes por língua. C1/C2: seis mundos preservados para expansão depois da etapa 16. **Planejamento, não lançamento, nem prova de equivalência CEFR.** Não alterar as 12 fases ativas da Ilha nem seus IDs/rotas/avaliações atuais; lacunas identificadas viram trabalho de autoramento versionado.
 
 ## 1. Documentos e fontes de verdade
+- [Revisão de fluência funcional de 11/12/2026](FUNCTIONAL_FLUENCY_ROADMAP.md): antecipação de sobrevivência comunicativa e ajustes editoriais dos 15 mundos; reconciliar com inventário antes de ativar.
 - [Inglês — fases e tarefas](CURRICULUM_EN_PREA1_B2.md)
 - [Espanhol — fases e tarefas](CURRICULUM_ES_PREA1_B2.md)
 - [Auditoria transversal](CURRICULUM_COVERAGE.md)
