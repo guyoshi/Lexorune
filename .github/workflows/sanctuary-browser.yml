@@ -81,7 +81,7 @@ jobs:
               await dialog.getByRole('button',{name:'Continuar',exact:true}).click({force:true});
               await focus.click();await dialog.getByRole('button',{name:'Conversar',exact:true}).click({force:true});
               await dialog.getByText('My favourite colour is blue.',{exact:true}).waitFor();
-              await dialog.getByRole('button',{name:'Fechar',exact:true}).click();
+              await dialog.press('Escape');
               await focus.click();await dialog.getByRole('button',{name:'Informações',exact:true}).click({force:true});
               assert.equal(await dialog.locator('dd').filter({hasText:'???'}).count(),7);
               await dialog.getByRole('button',{name:'Fechar',exact:true}).click();
