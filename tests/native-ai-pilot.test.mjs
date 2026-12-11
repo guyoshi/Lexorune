@@ -19,7 +19,7 @@ test("disabled-by-default pilot, real admin authentication, reservation before o
  assert.match(s,/admin.auth.getUser\(token\)/);assert.match(s,/user.data.user.id!==uid/);assert.match(s,/LEXORUNE_AI_PILOT_ENABLED.*==="true".*LEXORUNE_AI_FREE_ACCOUNT_CONFIRMED/);
  assert.ok(s.indexOf('rpc("lexorune_ai_pilot_reserve"')<s.indexOf('fetch("https://api.groq.com/'));
  assert.match(s,/if\(reservation.data!=="reserved"\)return/);assert.match(sql,/pg_advisory_xact_lock/);assert.match(sql,/month_limit/);assert.match(sql,/revoke all on function.*from public,anon,authenticated/);assert.doesNotMatch(s,/from\("(?:locale_phase_approvals|world_approvals|island_study_receipts)"\)\s*\.(?:insert|update|upsert|delete)\(/);assert.match(s,/from\("locale_phase_approvals"\)\.select\(/);
- assert.match(studio,/<StudioNativeAi\/><StudioAiLab\/>/);
+ assert.match(studio,/section==="ai"&&<StudioNativeAi mode="lab"\/>/);assert.match(studio,/section==="ai-lab"&&<StudioAiLab\/>/);assert.match(studio,/section==="quotas"&&<><StudioGroqQuota\/><StudioNativeAi mode="usage"\/>/);
 });
 
 test("bounded previous chat turn and invalid history rejected",()=>{const base={purpose:"question",variant:"en-GB",ui:"en-GB",message:"Why?"};assert.equal(parsePilotInput({...base,history:"private"}),null);assert.equal(parsePilotInput({...base,history:{learner:"x".repeat(241),lexo:"hi"}}),null);const x=parsePilotInput({...base,history:{learner:"Hi",lexo:"Hello"}});assert.equal(pilotMessages(x).length,4);assert.ok(pilotReservation(pilotMessages(x))<=3500);});

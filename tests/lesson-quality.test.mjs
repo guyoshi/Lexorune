@@ -25,7 +25,7 @@ test("quality is opt-in, server-only sampling with expiry and restricted studio 
  assert.ok(edge.indexOf("user.data.user.id!==uid")<edge.indexOf('if(b.action==="quality_snapshot")'));
  assert.match(settings,/p_enabled:null/);
  assert.match(settings,/change\(false\)/);
- assert.match(read("src/Studio.tsx"),/section==="quality"&&<><StudioLessonQuality\/><StudioProductFeedback\/>/);
+ assert.match(read("src/Studio.tsx"),/section==="quality"&&<StudioLessonQuality\/>/);assert.match(read("src/Studio.tsx"),/section==="feedback"&&<StudioProductFeedback\/>/);
  assert.doesNotMatch(read("src/StudioLessonQuality.tsx"),/island_study_receipts|service_role|learner_personal_memory/);
 });
 
