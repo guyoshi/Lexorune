@@ -44,6 +44,7 @@ jobs:
                 const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
                 if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
                 const url=route.request().url();
+                if(url.includes('/rest/v1/rpc/lexorune_feedback_available'))return route.fulfill({status:200,headers,json:false});
                 if(url.includes('/auth/v1/user'))return route.fulfill({status:200,headers,json:{id:'synthetic-user',aud:'authenticated',role:'authenticated',app_metadata:{},user_metadata:{},created_at:'2026-01-01T00:00:00Z'}});
                 const b=route.request().postDataJSON();
                 assert.ok(b?.action==='access'||b?.action==='snapshot',url+' '+JSON.stringify(b));
