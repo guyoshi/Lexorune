@@ -58,3 +58,23 @@ export async function submit(s:State,id:string,r:Run,key:{id:string;run_id:strin
  if(r.cursor===r.total){r.completed_at=now;r.passed=r.mode!=="practice"&&s.receipts.filter(x=>x.run_id===r.id).every(x=>x.result==="correct"||x.result==="ungraded");if(r.passed&&r.mode==="transfer"&&!s.revision_evidence)s.revision_evidence={transfer_run_id:r.id,transfer_at:now,retention_run_id:null,retained_at:null};if(r.passed&&r.mode==="retention"&&s.revision_evidence&&!s.revision_evidence.retained_at)s.revision_evidence={...s.revision_evidence,retention_run_id:r.id,retained_at:now};}
  return receipt;
 }
+
+// Memory projection, not official proof; never scores spoken attempts.
+export type MemoryEvent={id:string;item_id:string;modality:"writing"|"recognition"|"listening";result:"correct"|"incorrect";error_kind?:"spelling"|"unclassified";created_at:string};
+export function memoryProjection(lesson:string,locale:TargetLocale,state:State){
+ const known=new Set<string>(),events:MemoryEvent[]=[];let lastActivity:number|null=null;
+ for(const run of state.runs){
+  if(run.target_locale!==locale||run.content_revision!==revisionFor(lesson)||run.phase_id!==phaseFor(lesson))continue;
+  const bank=bankFor(lesson,locale,run.mode);
+  for(const receipt of state.receipts.filter(r=>r.run_id===run.id)){
+   const a=bank[run.activity_order?.[receipt.ordinal]??receipt.ordinal];if(!a||receipt.step_id!==a.id||receipt.ordinal>=run.cursor)continue;
+   const time=Date.parse(receipt.created_at);if(!Number.isFinite(time))continue;lastActivity=Math.max(lastActivity??time,time);
+   if(a.kind==="discover"&&run.mode==="practice"||receipt.result==="correct")known.add(a.chunk.id);
+   if(receipt.result==="ungraded"||a.kind==="discover"||a.kind==="repeat")continue;
+   const modality=a.kind==="recall"?"writing":a.kind==="listen"&&receipt.observed_modality==="listening"?"listening":"recognition";
+   const spelling=receipt.feedback_note==="spelling"&&modality==="writing",result=spelling?"incorrect":receipt.result;
+   events.push({id:receipt.id,item_id:a.chunk.id,modality,result,created_at:receipt.created_at,...(spelling?{error_kind:"spelling" as const}:result==="incorrect"?{error_kind:"unclassified" as const}:{})});
+  }
+ }
+ return {known:[...known],events,lastActivity};
+}

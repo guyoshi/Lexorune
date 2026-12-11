@@ -1,5 +1,5 @@
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
-import {contract,lessonIds,phaseFor,localeOk,modeOk,uuid,emptyState,status,detail,summary,publicRun,startRun,submit,taughtChunks} from "../_shared/island-revised-learning.ts";
+import {contract,lessonIds,phaseFor,localeOk,modeOk,uuid,emptyState,status,detail,summary,publicRun,startRun,submit,taughtChunks,memoryProjection} from "../_shared/island-revised-learning.ts";
 import type {State} from "../_shared/island-revised-learning.ts";
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
 const table="island_revised_learning";
@@ -20,15 +20,21 @@ Deno.serve(async req=>{
   const reader=req.body?.getReader();if(!reader)return reply({error:"invalid"},400);
   const decoder=new TextDecoder();let raw="",size=0;while(true){const p=await reader.read();if(p.done)break;size+=p.value.byteLength;if(size>8192){await reader.cancel();return reply({error:"size"},413);}raw+=decoder.decode(p.value,{stream:true});}raw+=decoder.decode();
   let b;try{b=JSON.parse(raw);}catch{return reply({error:"invalid"},400);}
-  if(!b||b.contract!==contract||!uuid(b.adventure)||!localeOk(b.locale)||!["overview","status","start","get","recover","submit"].includes(b.action))return reply({error:"invalid"},400);
+  if(!b||b.contract!==contract||!uuid(b.adventure)||!localeOk(b.locale)||!["overview","status","start","get","recover","submit","history"].includes(b.action))return reply({error:"invalid"},400);
   const locale=b.locale,lesson=b.lesson,phase=b.action==="overview"?b.phase:typeof lesson==="string"?phaseFor(lesson):undefined;
-  if(typeof phase!=="string"||!lessonIds.some(id=>phaseFor(id)===phase))return reply({error:"invalid_phase"},400);
+  if(b.action!=="history"&&(typeof phase!=="string"||!lessonIds.some(id=>phaseFor(id)===phase)))return reply({error:"invalid_phase"},400);
   const a=await learner.from("adventures").select("id,target_locale").eq("id",b.adventure).eq("user_id",uid).maybeSingle();
   if(a.error||!a.data||a.data.target_locale!==locale)return reply({error:"scope"},403);
-  const route=await learner.rpc("lexorune_locale_route",{p_adventure_id:b.adventure});
-  if(route.error||!Array.isArray(route.data)||!route.data.some(r=>r.phase_id===phase&&["available","approved"].includes(r.state)))return reply({error:"phase_locked"},403);
   const scope={adventure_id:b.adventure,user_id:uid,target_locale:locale,contract};
   const query=()=>admin.from(table).select("lesson_id,state,version").match(scope);
+  if(b.action==="history"){
+   const offset=b.offset??0;if(!Number.isInteger(offset)||offset<0||offset>100000)return reply({error:"invalid_offset"},400);
+   const rows=await query();if(rows.error)return reply({error:"unavailable"},503);
+   const parts=(rows.data??[]).filter(r=>lessonIds.includes(r.lesson_id)).map(r=>memoryProjection(r.lesson_id,locale,r.state as State)),known=[...new Set(parts.flatMap(p=>p.known))],events=parts.flatMap(p=>p.events).sort((a,b)=>a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id)),lastActivity=parts.reduce<number|null>((n,p)=>p.lastActivity===null?n:Math.max(n??p.lastActivity,p.lastActivity),null);
+   return reply({contract,known,events:events.slice(offset,offset+1000),lastActivity,next:offset+1000<events.length?offset+1000:null});
+  }
+  const route=await learner.rpc("lexorune_locale_route",{p_adventure_id:b.adventure});
+  if(route.error||!Array.isArray(route.data)||!route.data.some(r=>r.phase_id===phase&&["available","approved"].includes(r.state)))return reply({error:"phase_locked"},403);
   if(b.action==="overview"){const rs=await query().in("lesson_id",lessonIds.filter(id=>phaseFor(id)===phase));if(rs.error)return reply({error:"unavailable"},503);return reply({contract,lessons:lessonIds.filter(id=>phaseFor(id)===phase).map(id=>({id,...summary((rs.data??[]).find(x=>x.lesson_id===id)?.state??emptyState())}))});}
   const scoped={...scope,lesson_id:lesson};
   let row=await query().eq("lesson_id",lesson).maybeSingle();if(row.error)return reply({error:"unavailable"},503);
