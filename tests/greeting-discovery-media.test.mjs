@@ -14,7 +14,7 @@ test("all greeting discoveries in both revisions and four variants have contextu
    if(mode==="candidate"){count++;if(referenceReviewClip(q))video++;else if(visual.photo)photo++;}
   }
  }
- assert.equal(count,26);assert.equal(video,8);assert.equal(photo,18);
+ assert.equal(count,26);assert.equal(video,22);assert.equal(photo,4);
  assert.equal(greetingVisualFor("island.greet","__proto__"),undefined);
  assert.equal(greetingVisualFor("island.courtesy","hello"),undefined);
 });
