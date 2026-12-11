@@ -4,6 +4,7 @@ export type MemoryPresentation="bilingual"|"target";
 export const memoryOptions:Readonly<Record<string,Text>>={
  games:["Jogar","Playing games","Jugar"],films:["Cinema","Films","Cine"],travel:["Viajar","Travelling","Viajar"],nature:["Natureza","Nature","Naturaleza"],food:["Gastronomia","Food","Gastronomía"],sport:["Esportes","Sports","Deportes"],reading:["Ler","Reading","Leer"],
  fantasy:["Fantasia","Fantasy","Fantasía"],adventure:["Aventura","Adventure","Aventura"],strategy:["Estratégia","Strategy","Estrategia"],cities:["Cidades","Cities","Ciudades"],parks:["Parques","Parks","Parques"],local_food:["Comida local","Local food","Comida local"],team_sport:["Esportes coletivos","Team sports","Deportes de equipo"],stories:["Histórias","Stories","Historias"],
+ study:["Estudar","Studying","Estudiar"],music:["Ouvir música","Listening to music","Escuchar música"],languages:["Idiomas","Languages","Idiomas"],technology:["Tecnologia","Technology","Tecnología"],art:["Arte","Art","Arte"],instruments:["Instrumentos","Instruments","Instrumentos"],singing:["Cantar","Singing","Cantar"],
  car:["Carro","Car","Coche"],train:["Trem","Train","Tren"],plane:["Avião","Plane","Avión"],boat:["Barco","Boat","Barco"],walk:["A pé","On foot","A pie"]
 };
 const texts:Readonly<Record<string,Text>>={
@@ -17,6 +18,7 @@ const texts:Readonly<Record<string,Text>>={
  sport:["Que esporte ou equipe você acompanha?","Which sport or team do you follow?","¿Qué deporte o equipo sigues?"],
  food:["Que prato você adora?","Which dish do you love?","¿Qué plato te encanta?"],
  nature:["Que lugar na natureza você gostaria de conhecer?","Which place in nature would you like to visit?","¿Qué lugar en la naturaleza te gustaría visitar?"],
+ study:["O que você gosta de estudar?","What do you enjoy studying?","¿Qué te gusta estudiar?"],music:["Qual música ou instrumento você adora?","Which music or instrument do you love?","¿Qué música o instrumento te encanta?"],
  transport:["Eu adoro viajar de trem. Dá tempo de pensar no próximo lanche. E você, como prefere viajar?","I love travelling by train. There's time to think about the next snack. How do you prefer to travel?","Me encanta viajar en tren. Hay tiempo para pensar en la próxima merienda. ¿Cómo prefieres viajar?"]
 };
 function translated(pair:Text,ui:string,target:string,override?:string){const support=pair[ui==="en-GB"?1:0],value=override??(target.startsWith("es")?pair[2]:pair[1]);return {support,target:value,distinct:support.toLocaleLowerCase()!==value.toLocaleLowerCase()};}
@@ -26,6 +28,7 @@ export function memoryQuestion(key:string,ui:string,target:string){const pair=te
 export function memoryPresentation(verifiedLevel?:string|null,comprehensionEstablished=false):MemoryPresentation{return comprehensionEstablished&&["B1","B2","C1","C2"].includes(verifiedLevel??"")?"target":"bilingual";}
 type Pair=readonly [string,string];
 export const detailDialogues:Readonly<Record<string,Pair>>={
+ languages:["Você gosta de estudar idiomas. Que tal descobrir uma expressão nova?","You enjoy studying languages. Fancy discovering a new expression?"],technology:["Você gosta de tecnologia. Podemos praticar com situações do cotidiano digital.","You enjoy technology. We can practise everyday digital situations."],art:["Você gosta de arte. Um museu seria um bom cenário para praticar.","You enjoy art. A museum would make a lovely practice setting."],instruments:["Você gosta de instrumentos. Música e idiomas têm muito ritmo!","You enjoy musical instruments. Music and languages both have rhythm!"],singing:["Você gosta de cantar. Que tal experimentar o ritmo de uma frase?","You enjoy singing. Fancy trying the rhythm of a phrase?"],
  fantasy:["Você gosta de fantasia, não é? Toda boa aventura precisa de um mapa. E de uma raposa, obviamente.","You like fantasy, don't you? Every good adventure needs a map. And a fox, obviously."],
  adventure:["Você gosta de aventuras. Temos algo em comum! Espero que a próxima tenha um bom lugar para lanchar.","You enjoy adventures. We've got something in common! I hope the next one has a good place for a snack."],
  strategy:["Você gosta de estratégia. Até uma raposa precisa de um plano de vez em quando.","You enjoy strategy. Even a fox needs a plan from time to time."],
