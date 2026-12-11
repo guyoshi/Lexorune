@@ -116,7 +116,7 @@ Deno.serve(async req=>{
   if(worldOptions.some(o=>typeof o.id!=="string"||!Array.isArray(o.phrases)||!o.phrases.length||o.phrases.some(p=>typeof p!=="string")))return reply({error:"invalid"},400);
   const goal=["travel","work","everyday","study","culture","other"].includes(adventure.data.goal)?adventure.data.goal:"other";
   const level=["beginner","some","intermediate","advanced","unsure"].includes(adventure.data.self_reported_level)?adventure.data.self_reported_level:"unsure";
-  const interest=b.useMemory===true&&b.confirm===true&&memory.data?.personalisation_consent&&["games","films","travel","nature","food","sport","reading"].includes(memory.data.interest)?memory.data.interest:undefined;
+  const interest=b.useMemory===true&&b.confirm===true&&memory.data?.personalisation_consent&&["games","films","travel","nature","food","sport","reading","study","music"].includes(memory.data.interest)?memory.data.interest:undefined;
   messages=worldPackMessages(worldOptions,{variant:r.target_locale,ui:profile.data?.interface_locale==="en-GB"?"en-GB":"pt-BR",goal,level,interest});purpose="prepare_world";
  }else if(b.action==="companion_choice"){
   if(!uuid(b.adventureId)||!["daily_greeting","memory_question"].includes(b.purpose))return reply({error:"invalid"},400);
@@ -128,7 +128,7 @@ Deno.serve(async req=>{
   if(b.purpose==="daily_greeting"&&choices.some(c=>c.category==="question"||c.category==="interest"&&!consent))return reply({error:"invalid"},400);
   const goal=["travel","work","everyday","study","culture","other"].includes(a.data.goal)?a.data.goal:"other";
   const level=["beginner","some","intermediate","advanced","unsure"].includes(a.data.self_reported_level)?a.data.self_reported_level:"unsure";
-  const interest=consent&&["games","films","travel","nature","food","sport","reading"].includes(m.data?.interest)?m.data?.interest:undefined;
+  const interest=consent&&["games","films","travel","nature","food","sport","reading","study","music"].includes(m.data?.interest)?m.data?.interest:undefined;
   companionOptions=choices;purpose=b.purpose;messages=companionMessages(choices,{purpose,variant:a.data.target_locale,ui:p.data?.interface_locale==="en-GB"?"en-GB":"pt-BR",goal,level,interest});
  }else if(["whatslexo","lesson_help","oral_feedback","phrase_feedback"].includes(b.action)){
   if(b.confirm!==true||!uuid(b.adventureId))return reply({error:"invalid"},400);
@@ -176,7 +176,7 @@ Deno.serve(async req=>{
   const examples=(options.data??[]).filter(r=>ids.includes(r.phase_id)).flatMap(r=>Array.isArray(r.phrase_options)?r.phrase_options.filter((v:unknown)=>typeof v==="string"&&v.length<=80).slice(0,1):[]).slice(-6);
   const today=new Date();today.setUTCFullYear(today.getUTCFullYear()-18);
   const consent=m.data?.personalisation_consent===true&&typeof p.data.birth_date==="string"&&p.data.birth_date<=today.toISOString().slice(0,10)&&b.useMemory===true;
-  const interest=consent&&["games","films","travel","nature","food","sport","reading"].includes(m.data?.interest)?m.data?.interest:undefined;
+  const interest=consent&&["games","films","travel","nature","food","sport","reading","study","music"].includes(m.data?.interest)?m.data?.interest:undefined;
   const allowMemory=consent,allowInterest=consent&&m.data?.interest===null&&m.data?.interest_question_state==="unasked";
   if(consent){const forget=explicitForget(input.message,m.data?.personal_memory,m.data?.interest);if(forget){let changed=false;if(forget.changed){const patch={personal_memory:forget.memory,...(forget.clearInterest?{interest:null,interest_detail:null,interest_question_state:"skipped",specific_question_asked:false}:{})};const saved=await learnerDb.from("learner_personal_memory").update(patch).eq("user_id",uid).eq("revision",m.data?.revision).eq("personalisation_consent",true).select("revision").maybeSingle();if(saved.error||!saved.data)return reply({error:"memory_conflict"},409);changed=true;}return reply({result:{feedback:changed?(ui==="en-GB"?"I will not keep that in memory.":"Não vou mais guardar essa informação."):(ui==="en-GB"?"I do not have that fact saved.":"Não encontrei esse fato na memória."),outcome:"explain",next:"",newExpression:null},usage:{inputTokens:0,outputTokens:0,reserved:0,elapsed:0},speechRequestId:null,local:true});}}
   course={variant:input.variant,ui,goal:["travel","work","everyday","study","culture","other"].includes(a.data.goal)?a.data.goal:"other",declaredLevel:["beginner","some","intermediate","advanced","unsure"].includes(a.data.self_reported_level)?a.data.self_reported_level:"unsure",approvedPhases:ids.slice(0,8),reviewedExamples:examples,interest,allowMemory,allowInterest,facts:consent?relevantMemoryFacts(m.data?.personal_memory,input.message,a.data.goal):[],activity};
