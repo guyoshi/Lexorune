@@ -47,7 +47,7 @@ export function readingReference(form:number,locale:TargetLocale):CheckTask[]{
 }
 const chosen=(locale:TargetLocale,phase:string,id:string)=>{const c=referencePhaseChunks(phase,locale).find(x=>x.id===id);if(!c)throw Error("missing taught checkpoint unit "+phase+":"+id);return c;};
 export function guardianReference(form:number,locale:TargetLocale):CheckTask[]{
- const formIndex=form%4,f=formIndex%2,task=(phase:string,id:string,modality:CheckTask["modality"],pt:string,en:string,scene:string):CheckTask=>{const p="island."+phase,chunk=chosen(locale,p,id);const options=modality==="listening"?referencePhaseChunks(p,locale).filter(c=>c.id!==id&&c.meaning.pt!==chunk.meaning.pt).slice(0,2):undefined;return {id:"guardian."+formIndex+"."+phase,phase:p,chunk,modality,prompt:b(pt,en),scene,options:options?[...options.slice(0,f),chunk,...options.slice(f)]:undefined};};
+ const formIndex=form%4,f=formIndex%2,optionSlot=formIndex%3,task=(phase:string,id:string,modality:CheckTask["modality"],pt:string,en:string,scene:string):CheckTask=>{const p="island."+phase,chunk=chosen(locale,p,id);const options=modality==="listening"?referencePhaseChunks(p,locale).filter(c=>c.id!==id&&c.meaning.pt!==chunk.meaning.pt).slice(0,2):undefined;return {id:"guardian."+formIndex+"."+phase,phase:p,chunk,modality,prompt:b(pt,en),scene,options:options?[...options.slice(0,optionSlot),chunk,...options.slice(optionSlot)]:undefined};};
  const exchange=(phase:string,id:string,promptId:string,promptPhase:string,pt:string,en:string,scene:string,extraEn:readonly string[]=[],extraEs:readonly string[]=[]):CheckTask=>{
   const t=task(phase,id,"speaking",pt,en,scene),q=chosen(locale,"island."+promptPhase,promptId);
   return {...t,chunk:{...t.chunk,aliasesEn:[...t.chunk.aliasesEn,...extraEn],aliasesEs:[...t.chunk.aliasesEs,...extraEs]},interaction:{audio:{en:q.en,es:q.es},cue:b(pt,en)}};
@@ -67,7 +67,15 @@ export function guardianReference(form:number,locale:TargetLocale):CheckTask[]{
  ];
  const visual=(phase:string,key:string,options:readonly [string,string][],pt:string,en:string,scene:string):CheckTask=>{
   const t=task(phase,key,"listening",pt,en,scene),ordered=options.map(([id])=>chosen(locale,"island."+phase,id));
-  return {...t,options:ordered,visualChoices:Object.fromEntries(options.map(([id,label])=>[id,label]))};
+  // Keep the stimulus and answer key stable; distribute correct-option positions
+  // across parallel forms instead of exposing a predictable first choice.
+  const correct=ordered.find(c=>c.id===key);
+  if(!correct)throw Error("missing visual answer "+key);
+  const distractors=ordered.filter(c=>c.id!==key);
+  const shift=phase==="identify"?1:phase==="location"?2:0;
+  const slot=(formIndex+shift)%ordered.length;
+  distractors.splice(slot,0,correct);
+  return {...t,options:distractors,visualChoices:Object.fromEntries(options.map(([id,label])=>[id,label]))};
  };
  base[4]=formIndex===0?visual("state","island-ref-thirsty",[["island-ref-hungry","🍽️"],["island-ref-thirsty","💧"],["island-ref-cold","🥶"]],"Escolha a imagem correspondente.","Choose the matching image.","walk"):formIndex===1?visual("state","island-ref-hungry",[["island-ref-hungry","🍽️"],["island-ref-thirsty","💧"],["island-ref-hot","🥵"]],"Escolha a imagem correspondente.","Choose the matching image.","walk"):formIndex===2?visual("state","island-ref-cold",[["island-ref-hot","🥵"],["island-ref-cold","🥶"],["island-ref-hungry","🍽️"]],"Escolha a imagem correspondente.","Choose the matching image.","walk"):visual("state","island-ref-hot",[["island-ref-cold","🥶"],["island-ref-thirsty","💧"],["island-ref-hot","🥵"]],"Escolha a imagem correspondente.","Choose the matching image.","walk");
  const objects:readonly [string,string][]=[["ticket","🎫"],["island-ref-key","🔑"],["island-ref-phone","📱"],["island-ref-bag","👜"]];
