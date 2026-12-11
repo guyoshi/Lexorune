@@ -75,7 +75,7 @@ export async function chatReplyHash(variant:string,text:string){return chatHash(
 export async function chatAudioKey(owner:string,variant:string,text:string){return chatHash(JSON.stringify(["lexo-chat-v1",owner,variant,text]));}
 
 export type ContextualCourse={variant:PilotVariant;ui:PilotInput["ui"];goal:string;declaredLevel:string;approvedPhases:string[];reviewedExamples:string[];interest?:string;allowMemory:boolean;allowInterest?:boolean;facts?:string[];activity?:{kind:"lesson_help"|"oral_feedback"|"phrase_feedback";phase:string;examples:string[];prompt?:string;model?:string;observed?:string}};
-const personalInterests=["games","films","travel","nature","food","sport","reading"] as const;
+const personalInterests=["games","films","travel","nature","food","sport","reading","study","music"] as const;
 type PersonalInterest=typeof personalInterests[number];
 // High-confidence local guardrails, not a comprehensive semantic classifier.
 export function lexoGuard(text:string):"redirect"|"private"|"unsafe"|null{
@@ -94,7 +94,7 @@ export function explicitInterest(message:string):PersonalInterest|null{
  const s=message.normalize("NFKC").trim().toLowerCase().replace(/[.!]$/,"").trim();
  const m=s.match(/^(?:i (?:like|love|enjoy) |(?:eu )?(?:gosto de|adoro) |me gusta |me encanta )(.+)$/u);
  if(!m)return null;
- const words:Record<string,PersonalInterest>={"reading":"reading","ler":"reading","leer":"reading","books":"reading","livros":"reading","libros":"reading","video games":"games","videogames":"games","jogos":"games","videojuegos":"games","films":"films","movies":"films","filmes":"films","películas":"films","travelling":"travel","traveling":"travel","viajar":"travel","nature":"nature","natureza":"nature","naturaleza":"nature","cooking":"food","cozinhar":"food","cocinar":"food","sports":"sport","esportes":"sport","deportes":"sport"};
+ const words:Record<string,PersonalInterest>={"reading":"reading","ler":"reading","leer":"reading","books":"reading","livros":"reading","libros":"reading","video games":"games","videogames":"games","jogos":"games","videojuegos":"games","films":"films","movies":"films","filmes":"films","películas":"films","travelling":"travel","traveling":"travel","viajar":"travel","nature":"nature","natureza":"nature","naturaleza":"nature","cooking":"food","cozinhar":"food","cocinar":"food","sports":"sport","esportes":"sport","deportes":"sport","studying":"study","estudar":"study","estudiar":"study","learning languages":"study","estudar idiomas":"study","estudiar idiomas":"study","listening to music":"music","ouvir música":"music","escuchar música":"music"};
  return words[m[1]]??explicitInterestDetail(message)?.interest??null;
 }
 export function contextualLexoMessages(x:PilotInput,c:ContextualCourse){
