@@ -1,3 +1,7 @@
+import {personalActivityLines,localActivityFragment} from "./lib/personal-activity";
+import type {ActivityFragment} from "./lib/personal-activity";
+import {eraLines} from "./lib/lexo-era-references";
+import {supabase} from "./lib/supabase";
 import {Tip} from "./Tip";
 import {addressLearner} from "./lib/learner-voice";
 import {useEffect,useState} from "react";
@@ -12,16 +16,26 @@ import type {LexoLine,LexoContext} from "./lib/lexo-lines";
 import {RuneCompanion} from "./RuneCompanion";
 import {synchroniseGreeting} from "./lib/lexo-sync";
 export function LexoGreeting({profile,adventure,data,worldId,owner=false,action,onChat}:{onChat?:()=>void;action?:ReactNode;profile:Profile;adventure:Adventure;data:JourneyOverview|null;worldId?:string;owner?:boolean}){
- const {locale}=useUi(),{prefs,ready,error}=useExchangePreferences(adventure),[line,setLine]=useState<LexoLine|null>(null),[date,setDate]=useState(()=>new Date());
+ const {locale}=useUi(),{prefs,ready,error,memoryError,revision}=useExchangePreferences(adventure),[line,setLine]=useState<LexoLine|null>(null),[date,setDate]=useState(()=>new Date());
  const scope=adventure.id+":"+adventure.target_locale,day=date.toDateString(),interest=ready&&prefs.personalisation_consent?prefs.interest:null,interestDetail=ready&&prefs.personalisation_consent?prefs.interest_detail:null;
- const ctx:LexoContext={worldId,dueCount:data?.dueCount??0,locale,country:countryCode(profile.residence_country||profile.origin_country),birthDate:profile.birth_date,interest,interestDetail,practised:data?.practised??[],completed:data?.completed??0,target:adventure.target_locale,immersionIds:data?.immersionIds??[]};
+ const [slotCache,setSlotCache]=useState<{user:string;revision:number;rows:ActivityFragment[]}|null>(null);
+ const consent=ready&&!error&&!memoryError&&!!prefs.personalisation_consent;
+ useEffect(()=>{let alive=true;setSlotCache(null);if(!consent||revision===null||!supabase)return;void supabase.from("learner_personal_slots").select("fact,locale,fragment,fact_revision").eq("user_id",adventure.user_id).eq("fact_revision",revision).then(r=>{if(alive&&!r.error)setSlotCache({user:adventure.user_id,revision,rows:(r.data??[]) as ActivityFragment[]});});return()=>{alive=false;};},[consent,revision,adventure.user_id]);
+ const specific=prefs.personal_memory?.interests;
+ const activities=personalActivityLines({consent,revision,interests:specific,ui:locale,target:adventure.target_locale,cache:slotCache?.user===adventure.user_id&&slotCache.revision===revision?slotCache.rows:[]});
+ const eraInterest=interest??(specific?.split("; ").some(f=>localActivityFragment(f,"pt-BR")==="ouvir música")?"music":specific?.split("; ").some(f=>localActivityFragment(f,"pt-BR")==="estudar")?"study":null);
+ const personalLines=[...activities,...eraLines(profile.birth_date,consent,eraInterest,locale,adventure.target_locale,date)];
+ const personalKey=JSON.stringify(personalLines.map(x=>[x.id,x.text,x.targetText]));
+ const ctx:LexoContext={worldId,dueCount:data?.dueCount??0,locale,country:countryCode(profile.residence_country||profile.origin_country),birthDate:profile.birth_date,interest,interestDetail,practised:data?.practised??[],completed:data?.completed??0,target:adventure.target_locale,immersionIds:data?.immersionIds??[],personalLines};
  useEffect(()=>{const refresh=()=>setDate(new Date());const t=setInterval(refresh,60000);window.addEventListener("focus",refresh);document.addEventListener("visibilitychange",refresh);return()=>{clearInterval(t);window.removeEventListener("focus",refresh);document.removeEventListener("visibilitychange",refresh);};},[]);
  useEffect(()=>{if(!data||!ready&&!error){const fallbackScope=scope+":fallback";const picked=selectLine(ctx,date,scope,readLineState(fallbackScope,locale));saveLineState(fallbackScope,locale,picked.state);setLine(picked.line);return;}
   let alive=true;const local=()=>{const imports=readImportedLines(scope,locale).filter(x=>x.category!=="interest"||!!prefs.personalisation_consent);const picked=selectLine(ctx,date,scope,readLineState(scope,locale),imports);saveLineState(scope,locale,picked.state);if(alive)setLine(picked.line);};
   const sync=()=>{void synchroniseGreeting(adventure,ctx,new Date(),!!prefs.personalisation_consent,owner&&ready&&!error).then(line=>{if(alive)setLine(line);}).catch(()=>{if(alive)local();});};sync();window.addEventListener("focus",sync);return()=>{alive=false;window.removeEventListener("focus",sync);};
- },[scope,worldId,locale,day,owner,profile.birth_date,profile.residence_country,profile.origin_country,interest,interestDetail,!!prefs.personalisation_consent,ready,error,data?.completed,data?.dueCount,data?.practised.map(x=>x.id+":"+x.practisedAt).join(","),data?.immersionIds?.join(",")]);
+ },[scope,worldId,locale,day,owner,profile.birth_date,profile.residence_country,profile.origin_country,interest,interestDetail,!!prefs.personalisation_consent,ready,error,data?.completed,data?.dueCount,data?.practised.map(x=>x.id+":"+x.practisedAt).join(","),data?.immersionIds?.join(","),personalKey]);
  // Keep language discoveries, immersion, important occasions and owner controls intact.
  // Only compact long ordinary greetings on small screens; the original remains one tap away.
+ if(line?.id.startsWith("personal:")&&!personalLines.some(x=>x.id===line.id&&x.text===line.text))return <RuneCompanion action={action} say={addressLearner(locale==="en-GB"?"Ready to explore?":"Vamos explorar?",profile.display_name)}/>;
+ if(line?.personalTargetText)return <RuneCompanion onPortraitClick={owner?onChat:undefined} action={action} face="happy"><p>{addressLearner(line.text,profile.display_name,date.getDate()%3===0)} {line.personalTargetText!==line.text&&<Tip label={locale==="en-GB"?"In your target language":"No idioma estudado"}><span lang={adventure.target_locale}>{line.personalTargetText}</span></Tip>}</p></RuneCompanion>;
  if(line&&!line.phrase&&!line.immersion&&!["birthday","holiday","discovery"].includes(line.category)&&line.text.length>100){
   const message=addressLearner(line.text,profile.display_name,date.getDate()%3===0);
   return <RuneCompanion onPortraitClick={owner?onChat:undefined} action={action} face="happy"><p className="home-lexo-full-message">{message}</p><p className="home-lexo-short-message"><span>{addressLearner(locale==="en-GB"?"Ready to explore?":"Vamos explorar?",profile.display_name)}</span><Tip label={locale==="en-GB"?"Lexo's full message":"Mensagem completa do Lexo"}>{message}</Tip></p></RuneCompanion>;
