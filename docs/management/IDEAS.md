@@ -119,3 +119,5 @@ Lexovila e história opcionais; resgate conquista significativa. Convite volunt�
 | I-071 | 11/12/2026 | Gui: implementar domínio cumulativo, completar vídeos da aula 1; tolerar sotaque temporário com marcação explícita | incremento de domínio e inventário implementado; validação e lacunas de vídeo pendentes | [Revisão](../pedagogy/REVIEW_ENGINE.md), [Mídia](../technical/EXTERNAL_MEDIA.md) |
 
 | I-072 | 11/12/2026 | Gui: fila Studio de vídeos externos com link e aprovação humana simples, incorporar após validação | fila de links implementada; persistência e incorporação automática pendentes | [mídia](../technical/EXTERNAL_MEDIA.md) |
+
+| I-073 | 11/12/2026 | Gui: Guardiões com áudio→áudio, narrativa e resgate breve, zoom out, desbloqueio visual; Lexo personalizado por fatos e perguntas no alvo com resposta livre; histórico de feedback sem expiração | contratos e prévias/ajustes implementados; servidor/resgate/slots de IA pendentes; extras aguardam aprovação | [Guardião](../game/GUARDIAN_CONVERSATION_AND_CINEMATICS.md), [personalização](../technical/PERSONALISATION_STAGE_3.md) |
