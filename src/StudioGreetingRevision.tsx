@@ -15,7 +15,7 @@ export function StudioGreetingRevision(){
  const [lessonId,setLessonId]=useState("island.greet");
  const referenceId=lessonId==="island.greet"?undefined:lessonId;
  const cache=useRef(new Map<string,ReturnType<typeof createRevisionPreview>>()),navCache=useRef(new Map<string,RevisionNavigation>());
- const key=variant+":"+lessonId;const preview=useMemo(()=>{let p=cache.current.get(key);if(!p){p=createRevisionPreview(variant,()=>Date.now(),"contextual",undefined,referenceId);cache.current.set(key,p);}return p;},[key,reset]);
+ const key=variant+":"+lessonId;const preview=useMemo(()=>{let p=cache.current.get(key);if(!p){p=referenceId?createRevisionPreview(variant,()=>Date.now(),"contextual",undefined,referenceId):createRevisionPreview(variant,()=>Date.now(),"contextual");cache.current.set(key,p);}return p;},[key,reset]);
  function selectLesson(id:string){navCache.current.set(key,navigation);setLessonId(id);setNavigation(navCache.current.get(variant+":"+id)??emptyNavigation);setReplay(null);}
  function selectVariant(v:TargetLocale){navCache.current.set(key,navigation);setVariant(v);setNavigation(navCache.current.get(v+":"+lessonId)??emptyNavigation);setReplay(null);}
  const repeat=useMemo(()=>replay?createRevisionPreview(variant,()=>Date.now(),"contextual",replay==="challenge"?"transfer":replay==="retention"?"retention":"practice",referenceId):null,[variant,replay,reset,referenceId]);
