@@ -61,3 +61,10 @@ for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("productive slots use
  assert.ok(!compositionVariants("island.have.1",locale,"have-map").includes(es?"Tengo un café":"I have a coffee"));
  assert.ok(!checkComposition("island.need.1",locale,es?["No necesito agua","Quisiera un mapa"]:["I don't need water","I'd like a map"]));
 });
+
+for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("every lesson after greetings explicitly reuses a previous expression in dialogue or composition "+locale,()=>{
+ for(const lesson of islandReferenceLessons){const local=new Set(lesson.units.map(u=>u.chunk.id)),known=taughtDialogueIds(lesson.id,locale),prior=new Set([...known].filter(k=>!local.has(k))),turns=islandDialogues[lesson.id],composition=referenceCompositions[lesson.id];
+ const refs=[...turns.flatMap(t=>[...t.audio,...(t.kind==="speak"?t.answers:[])]),...composition.first,...composition.second].map(k=>dialogueChunk(k,locale).id);
+ assert.ok(refs.some(k=>prior.has(k)),lesson.id);
+ }
+});
