@@ -1,3 +1,5 @@
+import {referenceInventory} from "../src/lib/worlds/island/reference-inventory.ts";
+import {readFileSync} from "node:fs";
 import {referenceActivities} from "../src/lib/worlds/island/reference-lessons.ts";
 import {referenceCompositions,checkComposition} from "../src/lib/worlds/island/reference-compositions.ts";
 import {referenceUnits} from "../src/lib/worlds/island/reference-units.ts";
@@ -31,4 +33,12 @@ for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("cumulative review on
   const prior=review.filter(a=>!local.has(a.chunk.id));assert.equal(prior.length,2,lesson.id);
   for(const a of review){assert.ok(taught.has(a.chunk.id),lesson.id+":"+a.chunk.id);for(const option of a.options)assert.ok(taught.has(option.id));}
  }
+});
+
+for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("linked source audit "+locale,()=>{
+ const inventory=referenceInventory(locale),audit=JSON.parse(readFileSync(new URL("../curriculum/worlds/01-island/audit-"+locale.slice(0,2)+".json",import.meta.url),"utf8"));
+ assert.equal(audit.entries.length,203);assert.equal(inventory.lessons,24);
+ const essential=audit.entries.filter(e=>e.decision==="nucleo-existente"||e.decision==="nucleo-ilha-proposto");
+ const missing=essential.filter(e=>!inventory.sources.includes(e.id));
+ assert.deepEqual(missing.map(e=>e.id),[],"unlinked proposed core (link is not sense/mastery)");
 });
