@@ -11,3 +11,5 @@
 @media(max-width:350px){.chunk-switcher{padding:.4rem}.chunk-switcher-options button{font-size:.85rem}}
 
 .language-shortcut{margin:.35rem 0}.language-shortcut summary{cursor:pointer;min-height:44px;align-content:center}.language-shortcut>div{display:grid;gap:.15rem;padding:.4rem 0}.language-shortcut small{line-height:1.4}
+
+.shortcut-line{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.shortcut-listen{min-width:44px;min-height:44px;padding:.3rem;display:grid;place-items:center}

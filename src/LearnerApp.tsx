@@ -148,7 +148,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied,init
  useJourneySync(active,view);
  const activeKey=active?active.id+":"+active.target_locale:"";
  const [rescueStatus,setRescueStatus]=useState<{key:string;verified:boolean}|null>(null);
- useEffect(()=>{let alive=true;if(!active||!supabase||!["home","map","sanctuary"].includes(view))return;const key=activeKey;void supabase.rpc("lexorune_guardian_rescues",{p_adventure_id:active.id}).then(r=>{if(alive)setRescueStatus({key,verified:!r.error&&hasVerifiedFirstRescue(r.data,active.target_locale)});});return()=>{alive=false;};},[activeKey,view]);
+ useEffect(()=>{let alive=true;if(!active||!supabase||!["home","map","sanctuary"].includes(view))return;const key=activeKey;void supabase.rpc("lexorune_guardian_rescues",{p_adventure_id:active.id}).then(r=>{if(alive)setRescueStatus({key,verified:!r.error&&hasVerifiedFirstRescue(r.data,active.target_locale)});}).catch(()=>{if(alive)setRescueStatus({key,verified:false});});return()=>{alive=false;};},[activeKey,view]);
  const [dailyGuideScope,setDailyGuideScope]=useState("");const dailyReviewOrigin=useRef<"home"|"map">("home");
  const guideVisible=view==="home"&&dailyGuideScope===activeKey&&!!activeKey;
  useEffect(()=>{if(view!=="home"&&view!=="study")setDailyGuideScope("");},[view]);
