@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 1,
+  "id": "dog",
+  "canvas": [
+    400,
+    500
+  ],
+  "coordinateSystem": "character-local",
+  "view": "front",
+  "layers": [
+    {
+      "part": "tail",
+      "file": "parts/tail.svg",
+      "pivot": [
+        260,
+        370
+      ]
+    },
+    {
+      "part": "legL",
+      "file": "parts/legL.svg",
+      "pivot": [
+        170,
+        390
+      ]
+    },
+    {
+      "part": "legR",
+      "file": "parts/legR.svg",
+      "pivot": [
+        230,
+        390
+      ]
+    },
+    {
+      "part": "earL",
+      "file": "parts/earL.svg",
+      "pivot": [
+        165,
+        108
+      ]
+    },
+    {
+      "part": "earR",
+      "file": "parts/earR.svg",
+      "pivot": [
+        235,
+        108
+      ]
+    },
+    {
+      "part": "armL",
+      "file": "parts/armL.svg",
+      "pivot": [
+        135,
+        273
+      ]
+    },
+    {
+      "part": "armR",
+      "file": "parts/armR.svg",
+      "pivot": [
+        265,
+        273
+      ]
+    },
+    {
+      "part": "body",
+      "file": "parts/body.svg",
+      "pivot": [
+        200,
+        285
+      ]
+    },
+    {
+      "part": "head",
+      "file": "parts/head.svg",
+      "pivot": [
+        200,
+        229
+      ]
+    },
+    {
+      "part": "eyesOpen",
+      "file": "parts/eyesOpen.svg",
+      "pivot": [
+        200,
+        158
+      ]
+    },
+    {
+      "part": "brows-neutral",
+      "file": "parts/brows-neutral.svg",
+      "pivot": [
+        200,
+        128
+      ]
+    },
+    {
+      "part": "mouth-closed",
+      "file": "parts/mouth-closed.svg",
+      "pivot": [
+        200,
+        212
+      ]
+    },
+    {
+      "part": "scarf",
+      "file": "parts/scarf.svg",
+      "pivot": [
+        200,
+        245
+      ]
+    }
+  ],
+  "variants": {
+    "eyes": [
+      "eyesOpen",
+      "eyesBlink",
+      "eyesWide",
+      "eyesNarrow"
+    ],
+    "brows": [
+      "brows-neutral",
+      "brows-happy",
+      "brows-concerned",
+      "brows-scared",
+      "brows-angry"
+    ],
+    "mouth": [
+      "mouth-closed",
+      "mouth-smile",
+      "mouth-ah",
+      "mouth-oh",
+      "mouth-ee",
+      "mouth-frown",
+      "mouth-grimace"
+    ]
+  },
+  "expressions": {
+    "neutral": {
+      "eyes": "open",
+      "brows": "neutral",
+      "mouth": "closed"
+    },
+    "happy": {
+      "eyes": "open",
+      "brows": "happy",
+      "mouth": "smile"
+    },
+    "curious": {
+      "eyes": "open",
+      "brows": "concerned",
+      "mouth": "oh"
+    },
+    "surprised": {
+      "eyes": "wide",
+      "brows": "happy",
+      "mouth": "oh"
+    },
+    "thinking": {
+      "eyes": "open",
+      "brows": "concerned",
+      "mouth": "closed"
+    },
+    "blink": {
+      "eyes": "blink",
+      "brows": "neutral",
+      "mouth": "closed"
+    },
+    "scared": {
+      "eyes": "wide",
+      "brows": "scared",
+      "mouth": "grimace"
+    },
+    "angry": {
+      "eyes": "narrow",
+      "brows": "angry",
+      "mouth": "frown"
+    }
+  },
+  "visemes": {
+    "rest": "closed",
+    "A": "ah",
+    "E": "ee",
+    "O": "oh",
+    "M": "closed"
+  },
+  "limitsDegrees": {
+    "head": [
+      -20,
+      20
+    ],
+    "earL": [
+      -15,
+      15
+    ],
+    "earR": [
+      -15,
+      15
+    ],
+    "armL": [
+      -55,
+      55
+    ],
+    "armR": [
+      -55,
+      55
+    ],
+    "legL": [
+      -55,
+      55
+    ],
+    "legR": [
+      -55,
+      55
+    ],
+    "tail": [
+      -30,
+      30
+    ]
+  },
+  "anchor": {
+    "feet": [
+      200,
+      477
+    ],
+    "hands": {
+      "left": [
+        87,
+        380
+      ],
+      "right": [
+        313,
+        380
+      ]
+    },
+    "mouth": [
+      200,
+      212
+    ]
+  },
+  "note": "Independent transparent 400×500 layers, pivots, four views; draft character art requiring visual review before final video.",
+  "views": {
+    "front": {
+      "layers": [
+        {
+          "part": "tail",
+          "file": "parts/tail.svg",
+          "pivot": [
+            260,
+            370
+          ]
+        },
+        {
+          "part": "legL",
+          "file": "parts/legL.svg",
+          "pivot": [
+            170,
+            390
+          ]
+        },
+        {
+          "part": "legR",
+          "file": "parts/legR.svg",
+          "pivot": [
+            230,
+            390
+          ]
+        },
+        {
+          "part": "earL",
+          "file": "parts/earL.svg",
+          "pivot": [
+            165,
+            108
+          ]
+        },
+        {
+          "part": "earR",
+          "file": "parts/earR.svg",
+          "pivot": [
+            235,
+            108
+          ]
+        },
+        {
+          "part": "armL",
+          "file": "parts/armL.svg",
+          "pivot": [
+            135,
+            273
+          ]
+        },
+        {
+          "part": "armR",
+          "file": "parts/armR.svg",
+          "pivot": [
+            265,
+            273
+          ]
+        },
+        {
+          "part": "body",
+          "file": "parts/body.svg",
+          "pivot": [
+            200,
+            285
+          ]
+        },
+        {
+          "part": "head",
+          "file": "parts/head.svg",
+          "pivot": [
+            200,
+            229
+          ]
+        },
+        {
+          "part": "eyesOpen",
+          "file": "parts/eyesOpen.svg",
+          "pivot": [
+            200,
+            158
+          ]
+        },
+        {
+          "part": "brows-neutral",
+          "file": "parts/brows-neutral.svg",
+          "pivot": [
+            200,
+            128
+          ]
+        },
+        {
+          "part": "mouth-closed",
+          "file": "parts/mouth-closed.svg",
+          "pivot": [
+            200,
+            212
+          ]
+        },
+        {
+          "part": "scarf",
+          "file": "parts/scarf.svg",
+          "pivot": [
+            200,
+            245
+          ]
+        }
+      ],
+      "headPivot": [
+        200,
+        229
+      ],
+      "face": true
+    },
+    "left": {
+      "layers": [
+        {
+          "part": "tail",
+          "file": "views/left/parts/tail.svg",
+          "pivot": [
+            245,
+            370
+          ]
+        },
+        {
+          "part": "legL",
+          "file": "views/left/parts/legL.svg",
+          "pivot": [
+            190,
+            390
+          ]
+        },
+        {
+          "part": "legR",
+          "file": "views/left/parts/legR.svg",
+          "pivot": [
+            235,
+            390
+          ]
+        },
+        {
+          "part": "earL",
+          "file": "views/left/parts/earL.svg",
+          "pivot": [
+            195,
+            108
+          ]
+        },
+        {
+          "part": "earR",
+          "file": "views/left/parts/earR.svg",
+          "pivot": [
+            238,
+            108
+          ]
+        },
+        {
+          "part": "armL",
+          "file": "views/left/parts/armL.svg",
+          "pivot": [
+            183,
+            273
+          ]
+        },
+        {
+          "part": "armR",
+          "file": "views/left/parts/armR.svg",
+          "pivot": [
+            239,
+            273
+          ]
+        },
+        {
+          "part": "body",
+          "file": "views/left/parts/body.svg",
+          "pivot": [
+            200,
+            285
+          ]
+        },
+        {
+          "part": "head",
+          "file": "views/left/parts/head.svg",
+          "pivot": [
+            200,
+            229
+          ]
+        },
+        {
+          "part": "eyesOpen",
+          "file": "views/left/parts/eyesOpen.svg",
+          "pivot": [
+            200,
+            158
+          ]
+        },
+        {
+          "part": "brows-neutral",
+          "file": "views/left/parts/brows-neutral.svg",
+          "pivot": [
+            200,
+            128
+          ]
+        },
+        {
+          "part": "mouth-closed",
+          "file": "views/left/parts/mouth-closed.svg",
+          "pivot": [
+            200,
+            212
+          ]
+        },
+        {
+          "part": "scarf",
+          "file": "views/left/parts/scarf.svg",
+          "pivot": [
+            200,
+            245
+          ]
+        }
+      ],
+      "headPivot": [
+        200,
+        229
+      ],
+      "face": true
+    },
+    "right": {
+      "layers": [
+        {
+          "part": "tail",
+          "file": "views/right/parts/tail.svg",
+          "pivot": [
+            155,
+            370
+          ]
+        },
+        {
+          "part": "legL",
+          "file": "views/right/parts/legL.svg",
+          "pivot": [
+            210,
+            390
+          ]
+        },
+        {
+          "part": "legR",
+          "file": "views/right/parts/legR.svg",
+          "pivot": [
+            165,
+            390
+          ]
+        },
+        {
+          "part": "earL",
+          "file": "views/right/parts/earL.svg",
+          "pivot": [
+            205,
+            108
+          ]
+        },
+        {
+          "part": "earR",
+          "file": "views/right/parts/earR.svg",
+          "pivot": [
+            162,
+            108
+          ]
+        },
+        {
+          "part": "armL",
+          "file": "views/right/parts/armL.svg",
+          "pivot": [
+            217,
+            273
+          ]
+        },
+        {
+          "part": "armR",
+          "file": "views/right/parts/armR.svg",
+          "pivot": [
+            161,
+            273
+          ]
+        },
+        {
+          "part": "body",
+          "file": "views/right/parts/body.svg",
+          "pivot": [
+            200,
+            285
+          ]
+        },
+        {
+          "part": "head",
+          "file": "views/right/parts/head.svg",
+          "pivot": [
+            200,
+            229
+          ]
+        },
+        {
+          "part": "eyesOpen",
+          "file": "views/right/parts/eyesOpen.svg",
+          "pivot": [
+            200,
+            158
+          ]
+        },
+        {
+          "part": "brows-neutral",
+          "file": "views/right/parts/brows-neutral.svg",
+          "pivot": [
+            200,
+            128
+          ]
+        },
+        {
+          "part": "mouth-closed",
+          "file": "views/right/parts/mouth-closed.svg",
+          "pivot": [
+            200,
+            212
+          ]
+        },
+        {
+          "part": "scarf",
+          "file": "views/right/parts/scarf.svg",
+          "pivot": [
+            200,
+            245
+          ]
+        }
+      ],
+      "headPivot": [
+        200,
+        229
+      ],
+      "face": true
+    },
+    "back": {
+      "layers": [
+        {
+          "part": "tail",
+          "file": "views/back/parts/tail.svg",
+          "pivot": [
+            260,
+            370
+          ]
+        },
+        {
+          "part": "legL",
+          "file": "views/back/parts/legL.svg",
+          "pivot": [
+            170,
+            390
+          ]
+        },
+        {
+          "part": "legR",
+          "file": "views/back/parts/legR.svg",
+          "pivot": [
+            230,
+            390
+          ]
+        },
+        {
+          "part": "earL",
+          "file": "views/back/parts/earL.svg",
+          "pivot": [
+            165,
+            108
+          ]
+        },
+        {
+          "part": "earR",
+          "file": "views/back/parts/earR.svg",
+          "pivot": [
+            235,
+            108
+          ]
+        },
+        {
+          "part": "armL",
+          "file": "views/back/parts/armL.svg",
+          "pivot": [
+            135,
+            273
+          ]
+        },
+        {
+          "part": "armR",
+          "file": "views/back/parts/armR.svg",
+          "pivot": [
+            265,
+            273
+          ]
+        },
+        {
+          "part": "body",
+          "file": "views/back/parts/body.svg",
+          "pivot": [
+            200,
+            285
+          ]
+        },
+        {
+          "part": "head",
+          "file": "views/back/parts/head.svg",
+          "pivot": [
+            200,
+            229
+          ]
+        },
+        {
+          "part": "scarf",
+          "file": "views/back/parts/scarf.svg",
+          "pivot": [
+            200,
+            245
+          ]
+        }
+      ],
+      "headPivot": [
+        200,
+        229
+      ],
+      "face": false
+    }
+  },
+  "anchorByView": {
+    "front": {
+      "feet": [
+        200,
+        477
+      ],
+      "hands": {
+        "left": [
+          87,
+          380
+        ],
+        "right": [
+          313,
+          380
+        ]
+      },
+      "mouth": [
+        200,
+        212
+      ]
+    },
+    "left": {
+      "feet": [
+        205,
+        478
+      ],
+      "hands": {
+        "left": [
+          165,
+          380
+        ],
+        "right": [
+          257,
+          380
+        ]
+      },
+      "mouth": [
+        151,
+        212
+      ]
+    },
+    "right": {
+      "feet": [
+        195,
+        478
+      ],
+      "hands": {
+        "left": [
+          235,
+          380
+        ],
+        "right": [
+          143,
+          380
+        ]
+      },
+      "mouth": [
+        249,
+        212
+      ]
+    },
+    "back": {
+      "feet": [
+        200,
+        478
+      ],
+      "hands": {
+        "left": [
+          100,
+          380
+        ],
+        "right": [
+          300,
+          380
+        ]
+      },
+      "mouth": null
+    }
+  }
+}

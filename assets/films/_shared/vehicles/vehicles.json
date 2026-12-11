@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "vehicle-local",
+  "vehicles": [
+    {
+      "id": "car",
+      "canvas": [
+        460,
+        240
+      ],
+      "layers": [
+        {
+          "part": "body",
+          "file": "car/body.svg",
+          "pivot": [
+            230,
+            120
+          ]
+        },
+        {
+          "part": "wheelRear",
+          "file": "car/wheel-rear.svg",
+          "pivot": [
+            106,
+            190
+          ]
+        },
+        {
+          "part": "wheelFront",
+          "file": "car/wheel-front.svg",
+          "pivot": [
+            356,
+            190
+          ]
+        }
+      ],
+      "anchor": {
+        "ground": [
+          230,
+          217
+        ],
+        "rider": null
+      },
+      "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+    },
+    {
+      "id": "taxi",
+      "canvas": [
+        460,
+        240
+      ],
+      "layers": [
+        {
+          "part": "body",
+          "file": "taxi/body.svg",
+          "pivot": [
+            230,
+            120
+          ]
+        },
+        {
+          "part": "wheelRear",
+          "file": "taxi/wheel-rear.svg",
+          "pivot": [
+            106,
+            190
+          ]
+        },
+        {
+          "part": "wheelFront",
+          "file": "taxi/wheel-front.svg",
+          "pivot": [
+            356,
+            190
+          ]
+        }
+      ],
+      "anchor": {
+        "ground": [
+          230,
+          217
+        ],
+        "rider": null
+      },
+      "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+    },
+    {
+      "id": "bus",
+      "canvas": [
+        620,
+        240
+      ],
+      "layers": [
+        {
+          "part": "body",
+          "file": "bus/body.svg",
+          "pivot": [
+            310,
+            120
+          ]
+        },
+        {
+          "part": "wheelRear",
+          "file": "bus/wheel-rear.svg",
+          "pivot": [
+            113,
+            190
+          ]
+        },
+        {
+          "part": "wheelFront",
+          "file": "bus/wheel-front.svg",
+          "pivot": [
+            510,
+            190
+          ]
+        }
+      ],
+      "anchor": {
+        "ground": [
+          310,
+          217
+        ],
+        "rider": null
+      },
+      "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+    },
+    {
+      "id": "motorcycle",
+      "canvas": [
+        360,
+        240
+      ],
+      "layers": [
+        {
+          "part": "body",
+          "file": "motorcycle/body.svg",
+          "pivot": [
+            180,
+            120
+          ]
+        },
+        {
+          "part": "wheelRear",
+          "file": "motorcycle/wheel-rear.svg",
+          "pivot": [
+            85,
+            190
+          ]
+        },
+        {
+          "part": "wheelFront",
+          "file": "motorcycle/wheel-front.svg",
+          "pivot": [
+            275,
+            190
+          ]
+        }
+      ],
+      "anchor": {
+        "ground": [
+          180,
+          224
+        ],
+        "rider": [
+          180,
+          90
+        ]
+      },
+      "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+    },
+    {
+      "id": "bicycle",
+      "canvas": [
+        360,
+        240
+      ],
+      "layers": [
+        {
+          "part": "body",
+          "file": "bicycle/body.svg",
+          "pivot": [
+            180,
+            120
+          ]
+        },
+        {
+          "part": "wheelRear",
+          "file": "bicycle/wheel-rear.svg",
+          "pivot": [
+            85,
+            190
+          ]
+        },
+        {
+          "part": "wheelFront",
+          "file": "bicycle/wheel-front.svg",
+          "pivot": [
+            275,
+            190
+          ]
+        }
+      ],
+      "anchor": {
+        "ground": [
+          180,
+          224
+        ],
+        "rider": [
+          180,
+          90
+        ]
+      },
+      "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+    },
+    {
+      "id": "ambulance",
+      "canvas": [
+        460,
+        240
+      ],
+      "layers": [
+        {
+          "part": "body",
+          "file": "ambulance/body.svg",
+          "pivot": [
+            230,
+            120
+          ]
+        },
+        {
+          "part": "wheelRear",
+          "file": "ambulance/wheel-rear.svg",
+          "pivot": [
+            106,
+            190
+          ]
+        },
+        {
+          "part": "wheelFront",
+          "file": "ambulance/wheel-front.svg",
+          "pivot": [
+            356,
+            190
+          ]
+        }
+      ],
+      "anchor": {
+        "ground": [
+          230,
+          217
+        ],
+        "rider": null
+      },
+      "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+    },
+    {
+      "id": "fire-engine",
+      "canvas": [
+        620,
+        240
+      ],
+      "layers": [
+        {
+          "part": "body",
+          "file": "fire-engine/body.svg",
+          "pivot": [
+            310,
+            120
+          ]
+        },
+        {
+          "part": "wheelRear",
+          "file": "fire-engine/wheel-rear.svg",
+          "pivot": [
+            113,
+            190
+          ]
+        },
+        {
+          "part": "wheelFront",
+          "file": "fire-engine/wheel-front.svg",
+          "pivot": [
+            510,
+            190
+          ]
+        }
+      ],
+      "anchor": {
+        "ground": [
+          310,
+          217
+        ],
+        "rider": null
+      },
+      "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+    }
+  ]
+}

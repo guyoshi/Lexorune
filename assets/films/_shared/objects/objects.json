@@ -110,6 +110,270 @@
         100,
         60
       ]
+    },
+    {
+      "id": "water-glass",
+      "file": "water-glass.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        133,
+        88
+      ]
+    },
+    {
+      "id": "milk-glass",
+      "file": "milk-glass.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        133,
+        87
+      ]
+    },
+    {
+      "id": "water-bottle",
+      "file": "water-bottle.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        119,
+        89
+      ]
+    },
+    {
+      "id": "apple",
+      "file": "apple.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        73,
+        105
+      ]
+    },
+    {
+      "id": "bread",
+      "file": "bread.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        66,
+        113
+      ]
+    },
+    {
+      "id": "sandwich",
+      "file": "sandwich.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        55,
+        111
+      ]
+    },
+    {
+      "id": "pizza-slice",
+      "file": "pizza-slice.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        64,
+        59
+      ]
+    },
+    {
+      "id": "carrot",
+      "file": "carrot.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        97,
+        54
+      ]
+    },
+    {
+      "id": "banana",
+      "file": "banana.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        102,
+        140
+      ]
+    },
+    {
+      "id": "soup-bowl",
+      "file": "soup-bowl.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "placement": "table",
+      "bottom": [
+        100,
+        160
+      ]
+    },
+    {
+      "id": "plate",
+      "file": "plate.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "placement": "table",
+      "bottom": [
+        100,
+        145
+      ]
+    },
+    {
+      "id": "suitcase",
+      "file": "suitcase.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        49
+      ],
+      "bottom": [
+        100,
+        176
+      ]
+    },
+    {
+      "id": "phone",
+      "file": "phone.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        127,
+        111
+      ]
+    },
+    {
+      "id": "ticket",
+      "file": "ticket.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        44,
+        100
+      ]
+    },
+    {
+      "id": "keys",
+      "file": "keys.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        78,
+        75
+      ]
+    },
+    {
+      "id": "traffic-light",
+      "file": "traffic-light.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "bottom": [
+        100,
+        187
+      ]
+    },
+    {
+      "id": "street-sign",
+      "file": "street-sign.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "bottom": [
+        100,
+        186
+      ]
+    },
+    {
+      "id": "shopping-basket",
+      "file": "shopping-basket.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        98,
+        43
+      ]
+    },
+    {
+      "id": "laptop",
+      "file": "laptop.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "placement": "table",
+      "bottom": [
+        100,
+        154
+      ]
+    },
+    {
+      "id": "stethoscope",
+      "file": "stethoscope.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        143,
+        166
+      ]
+    },
+    {
+      "id": "ball",
+      "file": "ball.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        40
+      ]
     }
   ],
   "note": "200×200 SVG; position, scale and rotate the whole object around pivot; align grip to a rig hand anchor."
