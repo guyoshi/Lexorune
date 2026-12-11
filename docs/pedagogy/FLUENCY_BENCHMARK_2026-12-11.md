@@ -1,0 +1,16 @@
+# Benchmark Fluency Academy — 11/12/2026
+
+Pesquisa de fontes públicas, não acesso a curso pago; descrição de método não comprova eficácia. Adaptação original, sem copiar texto, áudio, vídeos, marcas, sequência proprietária ou promessas de fluência.
+
+- [Chunks](https://fluency.io/br/blog/chunks-of-language/): ensinar unidades de uso antes de decompor; no Lexorune, combinar moldes produtivos com repertório já ensinado. Ex.: I need + water / a map; ¿Dónde está…?; preservar contexto e não aceitar tradução literal incorreta.
+- [Pronúncia](https://fluency.io/br/blog/como-pronunciar-qualquer-palavra-em-ingles/): comparar fala isolada e conectada, sílaba forte e ritmo; apresentar IPA só quando útil. Escutar, imitar em fala controlada, retirar modelo e aplicar em cenário novo. O treino de imitação não comprova interação espontânea.
+- [Wanna](https://fluency.io/br/blog/wanna-em-ingles/): ensinar reconhecimento de reduções informais após a forma completa; distinguir registro e contexto. Não ensinar gonna antes de going to; não substituir toda ocorrência de going to por gonna, nem tratar informal como obrigatório.
+- [Memhack](https://fluency.io/br/memhack/): recuperação espaçada com frases; Lexorune já possui FSRS, usar a fila existente, não criar outra nem duplicar cartões.
+- [Conversação](https://pro.fluency.io/br/fluency-pocket/conversacao-12meses): prática contextual e retorno específico; preservar evidência por modalidade, não alegar equivalência a feedback humano.
+- [Curso](https://pro.fluency.io/br/fluency-pocket/curso-de-ingles): currículo anuncia treino de aprendizagem e habilidades específicas. Aplicar microdicas opcionais, não mais menus, e não impor técnica particular.
+
+## Grade de autoria
+Ilha: blocos de sobrevivência, moldes de pedido/localização, ouvir e repetir ritmo. Vila: substituição de descritores, soletração, contraste de vogais. Floresta: alternar pessoa/horário e schwa, não apenas conjugar listas. Cidade: pedidos naturais, contraste de registro. Deserto: escutar fala conectada e reparar incompreensão. Montanhas: narrar ontem/hoje e sons de -ed. Portal: formas completas e reduções informais de planos. Oceano: reações, comparação e turnos. Reino: reformular pedidos e instruções. Vale: reparar problemas com moldes condicionais. Ruínas: conectar eventos. Porto: adaptar registro. Invenções: explicar processos e possibilidades. Debate: organizar argumento e escutar posições. Observatório: sintetizar e apresentar com pausas significativas. Espanhol e futuras línguas usam mecanismos equivalentes, não transposição literal de sons/reduções inglesas.
+
+## Entrega inicial
+Atualizadas dicas de descoberta EN/ES em src/lib/discovery-language-notes.ts (moldes reutilizáveis, unidades e imitação). Descoberta fonética piloto opcional no mapa real da Ilha, após Cortesia e pack, com discriminação e prática local de 3 contrastes por idioma, quatro variantes, independente de interface. Evidência de percepção local (não certificação), produção sempre disponível, sem exigir gravação. Mídia aprovada, validação acústica humana, sincronização multi-dispositivo e integração FSRS de habilidade específica ainda pendentes; não contar como domínio nem como aprovação oficial. Posição candidata sujeita a revisão visual. Não alterar gate Guardião/Lexovila por causa do piloto. 
