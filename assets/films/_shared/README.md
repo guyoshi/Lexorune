@@ -1,6 +1,6 @@
 # Biblioteca partilhada de animação 2D
 
-Fonte de arte reutilizável para os curtas desenhados ao vivo do Lexorune, em `assets/films/_shared`. Não publica um curta nem altera a jornada. Os rigs iniciais são Lexo, Oliver (rabbit), Charlie (dog) e Hazel (squirrel). São vetores originais de produção, com identidade coerente com o cânone; conferir visualmente com o criador contra as artes oficiais antes de usar em vídeo final.
+Fonte de arte reutilizável para os curtas desenhados ao vivo do Lexorune, em `assets/films/_shared`. Não publica um curta nem altera a jornada. Os rigs iniciais são Lexo, Oliver (rabbit), Charlie (dog) e Hazel (squirrel). São vetores originais de produção, com identidade coerente com o cânone. Lexo, Oliver e Charlie receberam contorno, bochechas, pelos, olhos, patas e sombreado mais definidos nas vistas de frente e perfil; ainda precisam de comparação visual com a arte de referência antes de um vídeo final.
 
 ## Estrutura
 
