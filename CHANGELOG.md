@@ -1,5 +1,6 @@
 # Changelog
 ## 11/12/2026 — Feedback, voltar padrão, vídeos no app
+- Docs: candidatos de vídeo em espanhol do Commons, com método de busca nas legendas (`docs/technical/CANDIDATOS_VIDEO_COMMONS_2026-12-11.md`). Nada entrou no app.
 - Início: enquanto não houver aula concluída antes de hoje (primeiro dia), a meta diária passa a ser "2 aulas" em vez de revisão + aula; a revisão some do mapa nesse caso.
 - Início: revisão diária deixava o ícone de play no meio e quebrava o título em 3 linhas (flex:1 no ícone); corrigido. O cabeçalho "Lexorune" voltou a ter fundo, para o texto não aparecer por trás ao rolar.
 - Som da fala do Lexo: o sonzinho de fala da Lexovila agora toca em toda fala escrita do Lexo (Typed/RuneCompanion), com opção "Som da fala do Lexo" em Configurações (aparece com os efeitos sonoros ligados).
