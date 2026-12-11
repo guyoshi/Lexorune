@@ -30,7 +30,9 @@ Só a mesma voz com o mesmo texto não custa de novo (o arquivo é copiado). Var
 | 10/12/2026 | Testes de sotaque es-ES ("Casa. Caza.") | 6 vozes | 66 | escolhidas as 3 com distinción |
 | 10/12/2026 | Livro — en-GB com vozes britânicas | 14 falas | 235 | substitui cópia das vozes US |
 | 10/12/2026 | Livro — es-ES com vozes de Espanha | 14 falas | 257 | substitui cópia das vozes MX |
-| | **Total acumulado** | **81 gerações** | **1.301** | ver saldo com `get_credit_balance` |
+| 11/12/2026 | Filme I-060 Welcome to our village — en-US | 16 falas | 580 | Lexo=Rune, Charlie=man-1, Oliver=Verity (a validar) |
+| 11/12/2026 | Filme I-060 Bienvenido a nuestro pueblo — es-MX | 16 falas + testes | 596 | Lexo=Rune, Chispín=man-1, Saltín=Gilberto Mora (a validar) |
+| | **Total acumulado** | **115 gerações** | **2.477** | ver saldo com `get_credit_balance` |
 
 ## Elenco usado (IDs Fish)
 | Papel | EN (en-US) | ES (es-MX) |

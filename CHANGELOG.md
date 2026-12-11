@@ -1,5 +1,6 @@
 # Changelog
 ## 11/12/2026 — Feedback, voltar padrão, vídeos no app
+- Cinema: novo filme I-060 "Welcome to our village / Bienvenido a nuestro pueblo" (Mundo 2), desenhado ao vivo com a biblioteca `_shared`, 69 s, áudio Opus por idioma (≈335 KB) e legendas EN/ES/PT. Disponível em en-GB, en-US e es-MX (en-GB usa o áudio en-US; es-ES depois). Vozes de Oliver/Saltín a validar. Registro de canon em `docs/game/FILM_CANON_REGISTER.md`.
 - Docs: candidatos de vídeo em espanhol e inglês (en-US) do Commons, com método de busca nas legendas (`docs/technical/CANDIDATOS_VIDEO_COMMONS_2026-12-11.md`). Nada entrou no app.
 - Início: enquanto não houver aula concluída antes de hoje (primeiro dia), a meta diária passa a ser "2 aulas" em vez de revisão + aula; a revisão some do mapa nesse caso.
 - Início: revisão diária deixava o ícone de play no meio e quebrava o título em 3 linhas (flex:1 no ícone); corrigido. O cabeçalho "Lexorune" voltou a ter fundo, para o texto não aparecer por trás ao rolar.

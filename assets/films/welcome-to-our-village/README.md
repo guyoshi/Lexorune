@@ -1,0 +1,2 @@
+# Welcome to our village (I-060)
+Filme ao vivo (SVG) do Mundo 2. Fonte: `film.src.js` + `film-data.js`; `node tools/build-film.mjs` gera `film.js`. Áudio por idioma em `audio/voices/<locale>`, sincronia com `tools/sync-from-audio.mjs`, exportação com `python3 tools/film/export.py assets/films/welcome-to-our-village --lang en --voices en-US` (e `--lang es --voices es-MX`). Sons: `tools/make-sfx.py`.

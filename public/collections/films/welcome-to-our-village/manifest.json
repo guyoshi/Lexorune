@@ -1,0 +1,409 @@
+{
+  "id": "lexoland-film-002-welcome-to-our-village",
+  "version": 1,
+  "title": {
+    "en": "Welcome to our village",
+    "es": "Bienvenido a nuestro pueblo",
+    "pt-BR": "Bem-vindo à nossa vila"
+  },
+  "durationSeconds": 69,
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "audience": "A1, após o Mundo 2 (Vila das Conexões)",
+  "media": {
+    "live": {
+      "script": "film.js",
+      "data": "film-data.js",
+      "timing": {
+        "en": "timing/en.json",
+        "es": "timing/es.json"
+      }
+    },
+    "audio": {
+      "en": "welcome-to-our-village.en.webm",
+      "es": "welcome-to-our-village.es.webm"
+    },
+    "poster": "poster.webp",
+    "subtitles": [
+      {
+        "srclang": "en",
+        "kind": "subtitles",
+        "file": "welcome-to-our-village.en.vtt"
+      },
+      {
+        "srclang": "es",
+        "kind": "subtitles",
+        "file": "welcome-to-our-village.es.vtt"
+      },
+      {
+        "srclang": "pt-BR",
+        "kind": "captions-support",
+        "file": "welcome-to-our-village.pt-BR.vtt"
+      }
+    ]
+  },
+  "voiceLocales": [
+    "en-US",
+    "es-MX"
+  ],
+  "scenes": [
+    {
+      "id": "S01-square",
+      "start": 0,
+      "end": 20.4,
+      "shot": "wide→two-shot",
+      "note": "Lexo e Oliver chegam à praça; Charlie vem de casa; apresentação e origem"
+    },
+    {
+      "id": "S02-street",
+      "start": 20.4,
+      "end": 32,
+      "shot": "travelling",
+      "note": "Rua da vila: Oliver pergunta por lojas; Charlie não tem lojas aqui"
+    },
+    {
+      "id": "S03-room",
+      "start": 32,
+      "end": 51,
+      "shot": "medium",
+      "note": "Sala: mesa, livro, cadeira e mochila"
+    },
+    {
+      "id": "S04-kitchen",
+      "start": 51,
+      "end": 62.5,
+      "shot": "medium",
+      "note": "Cozinha: cozinhar, não dirigir, Charlie ajuda"
+    },
+    {
+      "id": "S05-final",
+      "start": 62.5,
+      "end": 69,
+      "shot": "wide-golden",
+      "note": "Praça ao entardecer: amigos"
+    }
+  ],
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "lexo",
+      "start": 3.9,
+      "end": 5.48,
+      "en": "Welcome to our village!",
+      "es": "¡Bienvenido a nuestro pueblo!",
+      "pt": "Bem-vindo à nossa vila!",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L01-lexo.wav",
+        "es-MX": "audio/voices/es-MX/L01-lexo.wav"
+      }
+    },
+    {
+      "id": "L02",
+      "speaker": "charlie",
+      "start": 8.4,
+      "end": 10.17,
+      "en": "My name is Charlie and I live here.",
+      "es": "Me llamo Chispín y vivo aquí.",
+      "pt": "Meu nome é Charlie e eu moro aqui.",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L02-charlie.wav",
+        "es-MX": "audio/voices/es-MX/L02-charlie.wav"
+      }
+    },
+    {
+      "id": "L03",
+      "speaker": "charlie",
+      "start": 11.4,
+      "end": 12.28,
+      "en": "Where are you from?",
+      "es": "¿De dónde eres?",
+      "pt": "De onde você é?",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L03-charlie.wav",
+        "es-MX": "audio/voices/es-MX/L03-charlie.wav"
+      }
+    },
+    {
+      "id": "L04",
+      "speaker": "oliver",
+      "start": 13.9,
+      "end": 14.93,
+      "en": "I'm from Brazil.",
+      "es": "Soy de Brasil.",
+      "pt": "Sou do Brasil.",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L04-oliver.wav",
+        "es-MX": "audio/voices/es-MX/L04-oliver.wav"
+      }
+    },
+    {
+      "id": "L05",
+      "speaker": "oliver",
+      "start": 16.5,
+      "end": 17.68,
+      "en": "I speak English.",
+      "es": "Hablo inglés.",
+      "pt": "Falo inglês.",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L05-oliver.wav",
+        "es-MX": "audio/voices/es-MX/L05-oliver.wav"
+      }
+    },
+    {
+      "id": "L06",
+      "speaker": "oliver",
+      "start": 23.8,
+      "end": 25.08,
+      "en": "Are there any shops near here?",
+      "es": "¿Hay tiendas cerca de aquí?",
+      "pt": "Há lojas perto daqui?",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L06-oliver.wav",
+        "es-MX": "audio/voices/es-MX/L06-oliver.wav"
+      }
+    },
+    {
+      "id": "L07",
+      "speaker": "charlie",
+      "start": 26.6,
+      "end": 28.02,
+      "en": "There aren't any shops here.",
+      "es": "No hay tiendas aquí.",
+      "pt": "Não há lojas aqui.",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L07-charlie.wav",
+        "es-MX": "audio/voices/es-MX/L07-charlie.wav"
+      }
+    },
+    {
+      "id": "L08",
+      "speaker": "charlie",
+      "start": 34,
+      "end": 35.36,
+      "en": "There's a table in the room.",
+      "es": "Hay una mesa en la habitación.",
+      "pt": "Há uma mesa na sala.",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L08-charlie.wav",
+        "es-MX": "audio/voices/es-MX/L08-charlie.wav"
+      }
+    },
+    {
+      "id": "L09",
+      "speaker": "oliver",
+      "start": 37.8,
+      "end": 39.04,
+      "en": "Whose book is this?",
+      "es": "¿De quién es este libro?",
+      "pt": "De quem é este livro?",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L09-oliver.wav",
+        "es-MX": "audio/voices/es-MX/L09-oliver.wav"
+      }
+    },
+    {
+      "id": "L10",
+      "speaker": "charlie",
+      "start": 40.8,
+      "end": 42.32,
+      "en": "It's yours.",
+      "es": "Es tuyo.",
+      "pt": "É seu.",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L10-charlie.wav",
+        "es-MX": "audio/voices/es-MX/L10-charlie.wav"
+      }
+    },
+    {
+      "id": "L11",
+      "speaker": "charlie",
+      "start": 43.8,
+      "end": 45.24,
+      "en": "The bag is under the chair.",
+      "es": "La mochila está debajo de la silla.",
+      "pt": "A mochila está debaixo da cadeira.",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L11-charlie.wav",
+        "es-MX": "audio/voices/es-MX/L11-charlie.wav"
+      }
+    },
+    {
+      "id": "L12",
+      "speaker": "charlie",
+      "start": 47.2,
+      "end": 48.45,
+      "en": "The book is on the table.",
+      "es": "El libro está sobre la mesa.",
+      "pt": "O livro está sobre a mesa.",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L12-charlie.wav",
+        "es-MX": "audio/voices/es-MX/L12-charlie.wav"
+      }
+    },
+    {
+      "id": "L13",
+      "speaker": "charlie",
+      "start": 53.2,
+      "end": 54.01,
+      "en": "Can you cook?",
+      "es": "¿Sabes cocinar?",
+      "pt": "Você sabe cozinhar?",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L13-charlie.wav",
+        "es-MX": "audio/voices/es-MX/L13-charlie.wav"
+      }
+    },
+    {
+      "id": "L14",
+      "speaker": "oliver",
+      "start": 55.8,
+      "end": 58.05,
+      "en": "I can cook but I can't drive.",
+      "es": "Sé cocinar, pero no sé manejar.",
+      "pt": "Sei cozinhar, mas não sei dirigir.",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L14-oliver.wav",
+        "es-MX": "audio/voices/es-MX/L14-oliver.wav"
+      }
+    },
+    {
+      "id": "L15",
+      "speaker": "charlie",
+      "start": 59.6,
+      "end": 60.58,
+      "en": "I can help you.",
+      "es": "Puedo ayudarte.",
+      "pt": "Posso ajudar você.",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L15-charlie.wav",
+        "es-MX": "audio/voices/es-MX/L15-charlie.wav"
+      }
+    },
+    {
+      "id": "L16",
+      "speaker": "lexo",
+      "start": 64.2,
+      "end": 65.54,
+      "en": "They're our friends.",
+      "es": "Son nuestros amigos.",
+      "pt": "São nossos amigos.",
+      "novelty": false,
+      "files": {
+        "en-US": "audio/voices/en-US/L16-lexo.wav",
+        "es-MX": "audio/voices/es-MX/L16-lexo.wav"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "en": "Where are you from?",
+      "es": "¿De dónde eres?",
+      "pt": "De onde você é?",
+      "en_gloss": "Asks about someone's country or city."
+    },
+    {
+      "en": "There aren't any shops here.",
+      "es": "No hay tiendas aquí.",
+      "pt": "Não há lojas aqui."
+    },
+    {
+      "en": "under",
+      "es": "debajo de",
+      "pt": "debaixo de"
+    },
+    {
+      "en": "on",
+      "es": "sobre",
+      "pt": "sobre"
+    },
+    {
+      "en": "It's yours.",
+      "es": "Es tuyo.",
+      "pt": "É seu."
+    }
+  ],
+  "interactive": {
+    "pauses": [],
+    "end": []
+  },
+  "sfx": [
+    {
+      "id": "steps-a",
+      "file": "audio/sfx/steps.mp3",
+      "at": 0.5,
+      "gain": 0.3
+    },
+    {
+      "id": "steps-b",
+      "file": "audio/sfx/steps.mp3",
+      "at": 5.6,
+      "gain": 0.25
+    },
+    {
+      "id": "steps-c",
+      "file": "audio/sfx/steps.mp3",
+      "at": 20.6,
+      "gain": 0.3
+    },
+    {
+      "id": "steps-d",
+      "file": "audio/sfx/steps.mp3",
+      "at": 29,
+      "gain": 0.28
+    },
+    {
+      "id": "paper-a",
+      "file": "audio/sfx/paper.mp3",
+      "at": 36.2,
+      "gain": 0.45
+    },
+    {
+      "id": "chime",
+      "file": "audio/sfx/chime.mp3",
+      "at": 41,
+      "gain": 0.35
+    },
+    {
+      "id": "paper-b",
+      "file": "audio/sfx/paper.mp3",
+      "at": 46.4,
+      "gain": 0.4
+    },
+    {
+      "id": "simmer",
+      "file": "audio/sfx/simmer.mp3",
+      "at": 52,
+      "gain": 0.3
+    },
+    {
+      "id": "chime-b",
+      "file": "audio/sfx/chime.mp3",
+      "at": 66,
+      "gain": 0.3
+    }
+  ],
+  "ambience": "audio/ambience/village-day.mp3",
+  "rights": {
+    "origin": "Original Lexorune (animação, cenário, personagens e efeitos sintetizados)",
+    "thirdParty": "nenhum",
+    "font": "Fredoka (SIL OFL 1.1) apenas no player",
+    "voices": "Fish Audio, elenco fixo em assets/voices/voice-cast.json"
+  },
+  "status": "Vozes Fish (elenco fixo; Oliver/Saltín a validar). Assistir não conta como domínio."
+}

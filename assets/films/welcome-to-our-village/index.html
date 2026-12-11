@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bem-vindo à nossa vila — Lexoland</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<main class="lx-wrap">
+  <header class="lx-head">
+    <h1 id="lx-title">A Welcome to our village</h1>
+    <p class="lx-sub" id="lx-subtitle">Um copo de água · Lexoland</p>
+  </header>
+
+  <section class="lx-player" id="lx-player" aria-label="Curta animado">
+    <div class="lx-stage" id="lx-stage" role="img" aria-label="Animação: Lexo, Charlie e Oliver se apresentam na vila, falam da sala e do que sabem fazer."></div>
+    <div class="lx-cc" id="lx-cc" aria-live="polite"></div>
+    <div class="lx-gloss" id="lx-gloss" hidden></div>
+    <button class="lx-bigplay" id="lx-bigplay" aria-label="Reproduzir">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M26 20 L46 32 L26 44Z"/></svg>
+    </button>
+    <div class="lx-modal" id="lx-modal" hidden role="dialog" aria-modal="true" aria-labelledby="lx-q">
+      <div class="lx-card">
+        <p class="lx-q" id="lx-q"></p>
+        <div class="lx-opts" id="lx-opts"></div>
+        <p class="lx-fb" id="lx-fb" aria-live="polite"></p>
+        <button class="lx-continue" id="lx-continue">Continuar</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="lx-controls" role="group" aria-label="Controles">
+    <button id="lx-play" class="lx-btn" aria-label="Reproduzir"><span aria-hidden="true">▶</span></button>
+    <button id="lx-replay" class="lx-btn" aria-label="Repetir do início"><span aria-hidden="true">↺</span></button>
+    <input id="lx-seek" type="range" min="0" max="42" step="0.01" value="0" aria-label="Posição">
+    <span id="lx-time" class="lx-time">0:00 / 0:42</span>
+    <button id="lx-fs" class="lx-btn" aria-label="Tela cheia"><span aria-hidden="true">⛶</span></button>
+  </div>
+
+  <div class="lx-options">
+    <label>Voz / idioma
+      <select id="lx-voice">
+        <option value="en-GB">English (UK)</option>
+        <option value="en-US">English (US)</option>
+        <option value="es-ES">Español (España)</option>
+        <option value="es-MX">Español (México)</option>
+      </select>
+    </label>
+    <label>Legendas
+      <select id="lx-ccmode">
+        <option value="target">Idioma-alvo</option>
+        <option value="both">Alvo + apoio</option>
+        <option value="support">Apoio (PT)</option>
+        <option value="off">Sem legenda</option>
+      </select>
+    </label>
+    <label>Apoio
+      <select id="lx-support">
+        <option value="pt">Português</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+    <label class="lx-switch"><input type="checkbox" id="lx-interactive"> Modo interativo</label>
+    <button id="lx-transcript-btn" class="lx-link" aria-expanded="false" aria-controls="lx-transcript">Transcrição</button>
+  </div>
+  <ol class="lx-transcript" id="lx-transcript" hidden></ol>
+  <p class="lx-note" id="lx-voice-note" hidden>Vozes ainda não gravadas: os arquivos de fala são marcadores silenciosos. Substitua em <code>audio/voices/&lt;locale&gt;/</code>.</p>
+  <p class="lx-credits" id="lx-credits"></p>
+</main>
+<script src="film-data.js"></script>
+<script src="film.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

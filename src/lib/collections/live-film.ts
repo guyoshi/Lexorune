@@ -3,7 +3,7 @@
 // O timing do idioma ajusta o fim de cada fala, e a boca segue esse timing.
 import type {LiveFilm} from "./model.ts";
 type Line={id:string;end:number};
-type Runtime={mount(el:HTMLElement):void;render(t:number):void;duration():number};
+type Runtime={mount(el:HTMLElement):void;render(t:number):void;duration():number;setLang?:(lang:string)=>void};
 type FilmWindow=Window&{FILM?:{lines:Line[]};LexoFilm?:Runtime};
 let loaded:string|null=null,pending:Promise<void>|null=null;
 function script(src:string){return new Promise<void>((ok,fail)=>{const s=document.createElement("script");s.src=src;s.async=false;s.dataset.liveFilm="1";s.onload=()=>ok();s.onerror=()=>fail(new Error("film script "+src));document.head.appendChild(s);});}
@@ -18,5 +18,5 @@ async function runtime(live:LiveFilm){
 export async function mountLiveFilm(live:LiveFilm,el:HTMLElement){
  const [{film,player},ends]=await Promise.all([runtime(live),fetch(live.timing).then(r=>{if(!r.ok)throw new Error("timing");return r.json() as Promise<Record<string,number>>;})]);
  for(const line of film.lines)if(typeof ends[line.id]==="number")line.end=ends[line.id];
- player.mount(el);return player;
+ player.setLang?.(/\/([a-z]{2})\.json$/.exec(live.timing)?.[1]??"en");player.mount(el);return player;
 }
