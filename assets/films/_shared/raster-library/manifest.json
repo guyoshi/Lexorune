@@ -703,6 +703,66 @@
       ],
       "grip": null,
       "placement": "table"
+    },
+    "laptop": {
+      "file": "../objects/raster/office-tech.png",
+      "sourceRect": [
+        0,
+        0,
+        900,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "laptop.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "placement": "table"
+    },
+    "closed-notebook": {
+      "file": "../objects/raster/office-tech.png",
+      "sourceRect": [
+        900,
+        0,
+        800,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": null,
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "placement": "table"
+    },
+    "computer-mouse": {
+      "file": "../objects/raster/office-tech.png",
+      "sourceRect": [
+        1700,
+        0,
+        472,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": null,
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "placement": "table"
     }
   },
   "vehicles": {

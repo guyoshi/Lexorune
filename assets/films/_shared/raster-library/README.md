@@ -4,4 +4,4 @@ Estes PNGs transparentes complementam os SVGs originais. `manifest.json` traz o 
 
 Os sete veículos têm carroceria sem rodas e duas rodas soltas. Reposicione as rodas nos arcos da carroceria e gire em torno de seus centros. Mesa de jantar: montar perna traseira, tampo e perna dianteira na ordem de profundidade. Os pivôs do SVG são referência de encenação e não coordenadas pixel a pixel destas novas imagens; ajustar montagem no editor.
 
-O notebook continua disponível como SVG em `objects/laptop.svg`, pois a pintura gerada ainda apresentou halo em vez de um recorte limpo. Esses PNGs não estão ligados ao `film.js`; Claude deve importar os recortes conforme a cena. O piloto da vila está em `../raster-village/`.
+O notebook, um caderno fechado e um rato de computador aparecem em `objects/raster/office-tech.png`; o notebook também permanece disponível como SVG em `objects/laptop.svg`. Esses PNGs não estão ligados ao `film.js`; Claude deve importar os recortes conforme a cena. O piloto da vila está em `../raster-village/`.

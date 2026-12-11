@@ -25,4 +25,4 @@ Para vídeos de rotina e ensino, sugiro uma biblioteca de **ações reutilizáve
 
 **Estado:** rigs vetoriais multivista de Lexo, Oliver, Charlie e Hazel são arte de produção em revisão; prévia manual incluída. Ainda faltam revisão visual humana dos cenários, roupas partilhadas, acessórios, expressões e ações, integração com um filme específico e teste de render com áudio real. Estes movimentos são bases editáveis e não um curta final.
 
-Os demais objetos rasterizados e a mesa de jantar recortada estão em `raster-library/manifest.json`. O notebook continua apenas em SVG enquanto a arte PNG não tiver transparência limpa.
+Os demais objetos rasterizados e a mesa de jantar recortada estão em `raster-library/manifest.json`. O notebook também está em PNG transparente no atlas `objects/raster/office-tech.png`.
