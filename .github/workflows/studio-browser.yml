@@ -6,6 +6,11 @@ on:
     paths:
       - '.github/workflows/studio-browser.yml'
       - 'src/Studio.tsx'
+      - 'src/studio-navigation.css'
+      - 'src/lib/studio-navigation.ts'
+      - 'src/StudioNativeAi.tsx'
+      - 'src/StudioGroqQuota.tsx'
+      - 'src/GuardianAudioBeta.tsx'
       - 'src/MemoryConsent.tsx'
       - 'src/lib/back-history.ts'
       - 'src/lib/use-back-history.tsx'
@@ -170,38 +175,52 @@ jobs:
               await c.route('**/pronunciada/v2/targets/en.json',r=>r.fulfill({json:{'Good morning!':{words:[{}]}}}));
               await p.goto(origin+'/tests/studio-preview.html');
               await p.getByRole('heading',{name:'Saúde do produto'}).waitFor();
-              assert.ok(await p.getByRole('heading',{name:'Neste aparelho'}).isVisible());
+              assert.ok(await p.getByRole('heading',{name:'Atalhos',exact:true}).isVisible());
               await p.screenshot({path:'studio-'+name+'.png',fullPage:true});
               const fit=async()=>{const d=await p.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.w+2,JSON.stringify(d));};
               await fit();
-              const sectionPicker=p.getByRole('combobox',{name:'Seção do Studio'});
               const studioNav=p.locator('.studio-nav');
+              const {studioGroups,studioTools,studioGroupFor}=await import('./src/lib/studio-navigation.ts');
               const goSection=async(id,label)=>{
-                if(name==='mobile'){await sectionPicker.selectOption(id);assert.equal(await sectionPicker.inputValue(),id);}
-                else await studioNav.getByRole('button',{name:label,exact:true}).click();
+                await studioNav.locator('[data-studio-group="'+studioGroupFor(id)+'"]').click();
+                if(id!=='overview'){
+                  const group=studioGroups.find(g=>g.id===studioGroupFor(id));
+                  if(id!==group.landing)await p.locator('.studio-content [data-studio-tool="'+id+'"]').click();
+                }
+                await p.locator('.studio-content[data-studio-page="'+id+'"]').waitFor();
               };
+              assert.ok(await studioNav.isVisible());
+              assert.equal(await studioNav.locator('[data-studio-group]').count(),4);
+              assert.equal(await p.locator('.studio-shortcuts [data-studio-tool]').count(),6);
+              // Every tool is discoverable under exactly one visible category.
+              for(const g of studioGroups.filter(x=>x.id!=='home')){
+                await studioNav.locator('[data-studio-group="'+g.id+'"]').click();
+                assert.equal(await p.locator('.studio-content [data-studio-tool]').count(),studioTools.filter(t=>t.group===g.id).length);
+                await fit();
+              }
+              await goSection('diagnostics','Diagnóstico');
+              await p.getByRole('heading',{name:'Neste aparelho'}).waitFor();
+              await goSection('overview','Início');
               if(name==='mobile'){
-                assert.ok(await sectionPicker.isVisible());
-                assert.equal(await studioNav.isVisible(),false);
-                assert.equal(await sectionPicker.locator('option').count(),12);
-                assert.equal(await sectionPicker.locator('optgroup').count(),4);
                 const oldViewport=p.viewportSize();
                 await p.setViewportSize({width:360,height:640});
                 await fit();
-                assert.ok(await sectionPicker.isVisible());
-                const top=await p.getByRole('heading',{name:'Saúde do produto'}).boundingBox();
-                assert.ok(top&&top.y<200,'mobile navigation must leave content visible near the top');
+                const top=await p.getByRole('heading',{name:'Atalhos',exact:true}).boundingBox();
+                assert.ok(top&&top.y<200,'mobile shortcuts must be visible near the top');
                 await goSection('curriculum','Currículo');
                 await p.getByRole('heading',{name:'Cobertura do primeiro mundo'}).waitFor();
-                await goSection('overview','Visão geral');
-                await p.getByRole('heading',{name:'Saúde do produto'}).waitFor();
+                await goSection('overview','Início');
                 await p.screenshot({path:'studio-mobile-360-navigation.png'});
                 if(oldViewport)await p.setViewportSize(oldViewport);
-              }else{
-                assert.ok(await studioNav.isVisible());
-                assert.equal(await sectionPicker.isVisible(),false);
-                assert.equal(await studioNav.getByRole('button').count(),12);
               }
+              // Frequent tasks have one-click shortcuts from home.
+              await p.locator('.studio-shortcuts [data-studio-tool="quotas"]').click();
+              await p.getByRole('heading',{name:'Cotas Groq',exact:false}).waitFor();
+              await fit();
+              await goSection('overview','Início');
+              await p.locator('.studio-shortcuts [data-studio-tool="oral"]').click();
+              await p.getByRole('heading',{name:'Avaliação oral',exact:true}).waitFor();
+              await fit();
               await goSection('validation','Validação');
               await p.getByLabel('Resultado manual').selectOption('passed');
               await p.getByLabel('Observações (sem dados pessoais)').fill('Synthetic validation only');
@@ -218,6 +237,7 @@ jobs:
               await goSection('lessons','Aulas');
               await p.getByLabel('Modo',{exact:true}).selectOption('retention');
               await fit();
+              await goSection('greetings','Cumprimentos');
               const revised=p.locator('.studio-card').filter({has:p.getByRole('heading',{name:'Nova aula de Cumprimentos',exact:true})});
               await revised.getByLabel('Variante da nova aula').selectOption(name==='mobile'?'es-MX':'en-GB');
               await revised.getByRole('button',{name:'Experimentar nova aula'}).click();
@@ -433,7 +453,7 @@ jobs:
               await goSection('review','Revisão');
               await p.getByLabel('Dias simulados').selectOption('30');
               await fit();
-              await goSection('ai','IA e personalização');
+              await goSection('ai-lab','Laboratório de IA');
               await p.getByRole('heading',{name:'Laboratório de IA e personalização'}).waitFor();
               await p.getByLabel('Interesse',{exact:true}).selectOption('travel');
               await p.getByRole('button',{name:'Carregar exemplo local (não é resposta de IA)'}).click();
@@ -456,7 +476,7 @@ jobs:
               await fit();
               assert.deepEqual(errors,[]);
               console.log(name,'synthetic component UI, validation scope and release preview passed');
-              await goSection('ai','IA e personalização');
+              await goSection('ai-lab','Laboratório de IA');
               await p.getByRole('heading',{name:'Laboratório de IA e personalização'}).waitFor();
               await p.getByLabel('Interesse',{exact:true}).selectOption('travel');
               await p.getByLabel('Detalhe fictício (opcional)').fill('camping e cidades');
