@@ -255,7 +255,7 @@ jobs:
                   }
                   await revised.getByRole('button',{name:mode==='practice'?'Verificar':'Continuar',exact:true}).click();
                   if(mode==='practice'){
-                    await revised.getByRole('status').filter({hasText:'Combinação reconhecida!'}).waitFor();
+                    await revised.getByRole('status').filter({hasText:'Correto!'}).waitFor();
                     await revised.getByRole('button',{name:'Continuar',exact:true}).click();
                   }
                 }
@@ -270,7 +270,7 @@ jobs:
                 const chunk=greetingActivities(targetLocale,'practice').find(a=>a.chunk.id===id).chunk;
                 await revised.getByLabel('Sua resposta',{exact:true}).fill(target(greetingActivities(targetLocale,'practice').find(a=>a.chunk.id==='morning').chunk,targetLocale)+'\n'+target(chunk,targetLocale));
                 await revised.getByRole('button',{name:'Verificar',exact:true}).click();
-                await revised.getByRole('status').filter({hasText:'Correto!'}).waitFor();
+                await revised.getByRole('status').filter({hasText:'Combinação reconhecida!'}).waitFor();
                 await revised.getByRole('button',{name:'Continuar',exact:true}).click();
               }
               await revised.getByRole('heading',{name:'Aula concluída!'}).waitFor();
