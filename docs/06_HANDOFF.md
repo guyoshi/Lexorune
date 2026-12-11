@@ -1,4 +1,5 @@
 # Handoff — próxima unidade autorizada
+Biblioteca 2D (11/12/2026): três balões de sete quadros (fala, pensamento e sonho) com caixa de conteúdo e posicionamento sobre a cabeça; `impact` documenta palavra/emoji em camada de cena, sem gravar texto no SVG. Cinco molduras opcionais 1280×720 com área segura para imagem/legendas. Testes estruturais acrescentados; revisão visual e composição em curta real pendentes.
 Biblioteca 2D (11/12/2026): nove efeitos em 43 quadros SVG transparentes com duração, pivô, quadro estático e seleção pelo relógio; impacto sem letras/onomatopeias. Taça transparente e líquido opcional em objetos separados, com encaixe. Revisão visual e teste em filme real pendentes.
 Biblioteca 2D (11/12/2026): panela, tampa independente e frigideira SVG 200×200 com pontos de pegada, encaixe e apoio; teste estrutural e catálogo atualizados. Revisão visual e filme final pendentes.
 Biblioteca 2D (11/12/2026): mesas de jantar e de madeira simples em três camadas com âncoras de superfície e piso; tábua de cortar em objeto 200×200 com pegada. Testes estruturais acrescentados; revisão visual e cena final pendentes.

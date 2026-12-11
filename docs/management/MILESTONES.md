@@ -1,5 +1,7 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 
+Biblioteca 2D (11/12/2026): balões de fala/pensamento/sonho em 21 frames, conteúdo externo localizado, impacto com texto opcional por cena e cinco molduras 16:9; sem novo gate.
+
 Biblioteca 2D (11/12/2026): nove sequências de efeitos com 43 frames SVG e taça com líquido opcional; teste de seleção de quadro e manifesto, sem mudança de gate.
 
 Biblioteca 2D (11/12/2026): panela, tampa e frigideira como objetos de cozinha independentes, com pontos de pega e encaixe; sem mudança de gate.

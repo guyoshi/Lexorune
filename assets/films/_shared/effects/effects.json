@@ -56,7 +56,18 @@
         "impact/frame-02.svg",
         "impact/frame-03.svg"
       ],
-      "reducedMotionFrame": 1
+      "reducedMotionFrame": 1,
+      "contentBox": [
+        48,
+        91,
+        160,
+        75
+      ],
+      "contentAllowed": [
+        "localized-text",
+        "emoji"
+      ],
+      "note": "Optional runtime onomatopoeia, e.g. BANG, is composited over the impact frame at contentBox with the same pivot/transform; author per locale and scene. No baked-in text."
     },
     {
       "id": "dust",
@@ -157,7 +168,202 @@
         "steam/frame-04.svg"
       ],
       "reducedMotionFrame": 2
+    },
+    {
+      "id": "balloon-speech",
+      "durationMs": 2100,
+      "loop": false,
+      "pivot": [
+        128,
+        230
+      ],
+      "frames": [
+        "balloon-speech/frame-00.svg",
+        "balloon-speech/frame-01.svg",
+        "balloon-speech/frame-02.svg",
+        "balloon-speech/frame-03.svg",
+        "balloon-speech/frame-04.svg",
+        "balloon-speech/frame-05.svg",
+        "balloon-speech/frame-06.svg"
+      ],
+      "reducedMotionFrame": 3,
+      "headAnchorOffset": [
+        0,
+        -135
+      ],
+      "contentBox": [
+        48,
+        55,
+        158,
+        91
+      ],
+      "contentAllowed": [
+        "localized-text",
+        "emoji",
+        "illustration"
+      ],
+      "poseByFrame": [
+        {
+          "scale": 0.34,
+          "opacity": 0.2
+        },
+        {
+          "scale": 0.72,
+          "opacity": 0.75
+        },
+        {
+          "scale": 1.04,
+          "opacity": 1
+        },
+        {
+          "scale": 1,
+          "opacity": 1
+        },
+        {
+          "scale": 1,
+          "opacity": 1
+        },
+        {
+          "scale": 0.72,
+          "opacity": 0.68
+        },
+        {
+          "scale": 0.32,
+          "opacity": 0.18
+        }
+      ],
+      "note": "The payload is composed at runtime as a separate layer with the same poseByFrame transform around pivot; never embed it in frame SVG."
+    },
+    {
+      "id": "balloon-thought",
+      "durationMs": 2100,
+      "loop": false,
+      "pivot": [
+        128,
+        230
+      ],
+      "frames": [
+        "balloon-thought/frame-00.svg",
+        "balloon-thought/frame-01.svg",
+        "balloon-thought/frame-02.svg",
+        "balloon-thought/frame-03.svg",
+        "balloon-thought/frame-04.svg",
+        "balloon-thought/frame-05.svg",
+        "balloon-thought/frame-06.svg"
+      ],
+      "reducedMotionFrame": 3,
+      "headAnchorOffset": [
+        0,
+        -135
+      ],
+      "contentBox": [
+        57,
+        62,
+        147,
+        83
+      ],
+      "contentAllowed": [
+        "localized-text",
+        "emoji",
+        "illustration"
+      ],
+      "poseByFrame": [
+        {
+          "scale": 0.34,
+          "opacity": 0.2
+        },
+        {
+          "scale": 0.72,
+          "opacity": 0.75
+        },
+        {
+          "scale": 1.04,
+          "opacity": 1
+        },
+        {
+          "scale": 1,
+          "opacity": 1
+        },
+        {
+          "scale": 1,
+          "opacity": 1
+        },
+        {
+          "scale": 0.72,
+          "opacity": 0.68
+        },
+        {
+          "scale": 0.32,
+          "opacity": 0.18
+        }
+      ],
+      "note": "The payload is composed at runtime as a separate layer with the same poseByFrame transform around pivot; never embed it in frame SVG."
+    },
+    {
+      "id": "balloon-dream",
+      "durationMs": 2100,
+      "loop": false,
+      "pivot": [
+        128,
+        230
+      ],
+      "frames": [
+        "balloon-dream/frame-00.svg",
+        "balloon-dream/frame-01.svg",
+        "balloon-dream/frame-02.svg",
+        "balloon-dream/frame-03.svg",
+        "balloon-dream/frame-04.svg",
+        "balloon-dream/frame-05.svg",
+        "balloon-dream/frame-06.svg"
+      ],
+      "reducedMotionFrame": 3,
+      "headAnchorOffset": [
+        0,
+        -135
+      ],
+      "contentBox": [
+        81,
+        67,
+        103,
+        75
+      ],
+      "contentAllowed": [
+        "localized-text",
+        "emoji",
+        "illustration"
+      ],
+      "poseByFrame": [
+        {
+          "scale": 0.34,
+          "opacity": 0.2
+        },
+        {
+          "scale": 0.72,
+          "opacity": 0.75
+        },
+        {
+          "scale": 1.04,
+          "opacity": 1
+        },
+        {
+          "scale": 1,
+          "opacity": 1
+        },
+        {
+          "scale": 1,
+          "opacity": 1
+        },
+        {
+          "scale": 0.72,
+          "opacity": 0.68
+        },
+        {
+          "scale": 0.32,
+          "opacity": 0.18
+        }
+      ],
+      "note": "The payload is composed at runtime as a separate layer with the same poseByFrame transform around pivot; never embed it in frame SVG."
     }
   ],
-  "note": "Transparent hand-drawn SVG frames. Place/scale actor effect at pivot, select frames by elapsed time, remove after duration. On reduced motion, show reducedMotionFrame statically for duration. Never embed text or sound words."
+  "note": "Transparent hand-drawn SVG frames. Place/scale actor effect at pivot, select frames by elapsed time, remove after duration. On reduced motion, show reducedMotionFrame statically for duration. Never embed text or sound words. Balloons have independent contentBox and poseByFrame; place over an actor head, clamp inside 1280×720. Impact text is runtime localized content, not baked in SVG."
 }

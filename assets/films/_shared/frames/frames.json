@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "canvas": [
+    1280,
+    720
+  ],
+  "coordinateSystem": "screen-overlay",
+  "frames": [
+    {
+      "id": "wood",
+      "file": "wood.svg",
+      "safeRect": [
+        64,
+        72,
+        1152,
+        576
+      ],
+      "zIndex": "above-scene-below-captions",
+      "optional": true,
+      "notes": "Place transparent SVG over full 1280×720 stage. Keep faces, lesson content and captions inside safeRect; captions render above frame."
+    },
+    {
+      "id": "garden",
+      "file": "garden.svg",
+      "safeRect": [
+        64,
+        72,
+        1152,
+        576
+      ],
+      "zIndex": "above-scene-below-captions",
+      "optional": true,
+      "notes": "Place transparent SVG over full 1280×720 stage. Keep faces, lesson content and captions inside safeRect; captions render above frame."
+    },
+    {
+      "id": "night",
+      "file": "night.svg",
+      "safeRect": [
+        64,
+        72,
+        1152,
+        576
+      ],
+      "zIndex": "above-scene-below-captions",
+      "optional": true,
+      "notes": "Place transparent SVG over full 1280×720 stage. Keep faces, lesson content and captions inside safeRect; captions render above frame."
+    },
+    {
+      "id": "studio",
+      "file": "studio.svg",
+      "safeRect": [
+        64,
+        72,
+        1152,
+        576
+      ],
+      "zIndex": "above-scene-below-captions",
+      "optional": true,
+      "notes": "Place transparent SVG over full 1280×720 stage. Keep faces, lesson content and captions inside safeRect; captions render above frame."
+    },
+    {
+      "id": "celebration",
+      "file": "celebration.svg",
+      "safeRect": [
+        64,
+        72,
+        1152,
+        576
+      ],
+      "zIndex": "above-scene-below-captions",
+      "optional": true,
+      "notes": "Place transparent SVG over full 1280×720 stage. Keep faces, lesson content and captions inside safeRect; captions render above frame."
+    }
+  ],
+  "note": "Exactly one optional frame per video, or none. No baked-in text; artwork confined to perimeter. Respect reduced motion because these overlays are static."
+}
