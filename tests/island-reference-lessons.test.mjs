@@ -35,5 +35,5 @@ for(const locale of greetingLocales)test("all Island units and checkpoint forms:
   }
   assert.ok((await t.status()).revision_evidence.retained_at);
  }
- for(let f=0;f<2;f++){const tasks=guardianReference(f,locale);assert.equal(tasks.length,13);assert.equal(new Set(tasks.map(a=>a.phase)).size,11);for(const m of ["reading","listening","speaking","writing"])assert.ok(tasks.some(a=>a.modality===m));assert.equal(readingReference(f,locale).length,3);for(const a of tasks)assert.ok(applicationScene(a.scene));}
+ for(let f=0;f<4;f++){const tasks=guardianReference(f,locale);assert.equal(tasks.length,13);assert.equal(tasks.filter(t=>t.modality==="speaking"||t.modality==="listening").length,9);assert.ok(tasks.some(t=>t.audioSequence?.length===2));assert.equal(new Set(tasks.map(a=>a.phase)).size,11);for(const m of ["reading","listening","speaking","writing"])assert.ok(tasks.some(a=>a.modality===m));assert.equal(readingReference(f,locale).length,3);for(const a of tasks)assert.ok(applicationScene(a.scene));}
 });
