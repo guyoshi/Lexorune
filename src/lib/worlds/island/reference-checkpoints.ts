@@ -53,16 +53,16 @@ export function guardianReference(form:number,locale:TargetLocale):CheckTask[]{
   return {...t,chunk:{...t.chunk,aliasesEn:[...t.chunk.aliasesEn,...extraEn],aliasesEs:[...t.chunk.aliasesEs,...extraEs]},interaction:{audio:{en:q.en,es:q.es},cue:b(pt,en)}};
  };
  const base:CheckTask[]=[
- exchange("greet",f?"greet-afternoon":"morning","hello","greet",f?"15h · Responda à saudação.":"9h · Responda à saudação.",f?"3 pm · Reply to the greeting.":"9 am · Reply to the greeting.","information",["Hello","Hi"],["Hola"]),
- task("courtesy",f?"island-ref-welcome":"thanks","listening","Ouça a expressão e escolha o significado.","Listen and choose the meaning.","street"),
+ exchange("greet",f?"greet-afternoon":"morning","hello","greet",f?"Balcão · 15h":"Balcão · 9h",f?"Reception · 3 pm":"Reception · 9 am","information",["Hello","Hi"],["Hola"]),
+ task("courtesy",f?"island-ref-welcome":"thanks","listening","Ouça e escolha.","Listen and choose.","street"),
  exchange("name",f?"island-ref-yes-ana":"my-name",f?"island-ref-are-ana":"your-name","name","Você é Ana.","You are Ana.","meetup"),
- exchange("repair",f?"meaning":"repeat",f?"island-ref-price":"where-station",f?"need":"location",f?"Imagine que não entendeu uma expressão.":"Imagine que não ouviu bem.",f?"Imagine you did not understand a phrase.":"Imagine you did not hear clearly.","station",["I don’t understand","Can you repeat that please","More slowly please"],["No entiendo","Puedes repetirlo por favor","Más despacio por favor"]),
+ exchange("repair",f?"meaning":"repeat",f?"island-ref-price":"where-station",f?"need":"location",f?"Uma expressão desconhecida.":"Você não ouviu bem.",f?"An unfamiliar expression.":"You did not hear clearly.","station",["I don’t understand","Can you repeat that please","More slowly please"],["No entiendo","Puedes repetirlo por favor","Más despacio por favor"]),
  task("state",f?"island-ref-hungry":"island-ref-thirsty","listening","Ouça como a pessoa se sente.","Listen to how the person feels.","walk"),
  task("identify",f?"island-ref-key":"ticket","listening","Identifique o objeto mencionado.","Identify the object mentioned.","map"),
  task("have",f?"island-ref-no-ticket":"have-map","writing",f?"Explique que não tem passagem.":"Explique que tem um mapa.",f?"Explain that you have no ticket.":"Explain that you have a map.","station"),
- exchange("need",f?"want-map":"like-water","need-help-question","need",f?"Você quer um mapa.":"Você quer água.",f?"You want a map.":"You want water.",f?"map":"cafe",f?["I need a map","A map please"]:["I need water","Water please"],f?["Necesito un mapa","Un mapa por favor"]:["Necesito agua","Agua por favor"]),
+ exchange("need",f?"want-map":"like-water","need-help-question","need",f?"Você está sem mapa.":"Você está com sede.",f?"You have no map.":"You’re thirsty.",f?"map":"cafe",f?["I need a map","A map please"]:["I need water","Water please"],f?["Necesito un mapa","Un mapa por favor"]:["Necesito agua","Agua por favor"]),
  task("location",f?"island-ref-left":"island-ref-right","listening","Ouça a direção e escolha o significado.","Listen to the direction and choose the meaning.","map"),
- exchange("help",f?"island-ref-doctor":"lost","need-help-question","need",f?"Você precisa de um médico.":"Você está perdido.",f?"You need a doctor.":"You are lost.","help"),
+ exchange("help",f?"island-ref-doctor":"lost","need-help-question","need",f?"Você está passando mal.":"Você não sabe onde está.",f?"You’re feeling unwell.":"You don’t know where you are.","help"),
  ...readingReference(formIndex+1,locale).map(x=>({...x,id:"guardian."+x.id}))
  ];
  const visual=(phase:string,key:string,options:readonly [string,string][],pt:string,en:string,scene:string):CheckTask=>{
@@ -77,23 +77,23 @@ export function guardianReference(form:number,locale:TargetLocale):CheckTask[]{
   distractors.splice(slot,0,correct);
   return {...t,options:distractors,visualChoices:Object.fromEntries(options.map(([id,label])=>[id,label]))};
  };
- base[4]=formIndex===0?visual("state","island-ref-thirsty",[["island-ref-hungry","🍽️"],["island-ref-thirsty","💧"],["island-ref-cold","🥶"]],"Escolha a imagem correspondente.","Choose the matching image.","walk"):formIndex===1?visual("state","island-ref-hungry",[["island-ref-hungry","🍽️"],["island-ref-thirsty","💧"],["island-ref-hot","🥵"]],"Escolha a imagem correspondente.","Choose the matching image.","walk"):formIndex===2?visual("state","island-ref-cold",[["island-ref-hot","🥵"],["island-ref-cold","🥶"],["island-ref-hungry","🍽️"]],"Escolha a imagem correspondente.","Choose the matching image.","walk"):visual("state","island-ref-hot",[["island-ref-cold","🥶"],["island-ref-thirsty","💧"],["island-ref-hot","🥵"]],"Escolha a imagem correspondente.","Choose the matching image.","walk");
+ base[4]=formIndex===0?visual("state","island-ref-thirsty",[["island-ref-hungry","🍽️"],["island-ref-thirsty","💧"],["island-ref-cold","🥶"]],"Qual imagem?","Which image?","walk"):formIndex===1?visual("state","island-ref-hungry",[["island-ref-hungry","🍽️"],["island-ref-thirsty","💧"],["island-ref-hot","🥵"]],"Qual imagem?","Which image?","walk"):formIndex===2?visual("state","island-ref-cold",[["island-ref-hot","🥵"],["island-ref-cold","🥶"],["island-ref-hungry","🍽️"]],"Qual imagem?","Which image?","walk"):visual("state","island-ref-hot",[["island-ref-cold","🥶"],["island-ref-thirsty","💧"],["island-ref-hot","🥵"]],"Qual imagem?","Which image?","walk");
  const objects:readonly [string,string][]=[["ticket","🎫"],["island-ref-key","🔑"],["island-ref-phone","📱"],["island-ref-bag","👜"]];
- base[5]=visual("identify",objects[formIndex][0],[objects[formIndex],objects[(formIndex+1)%4],objects[(formIndex+2)%4]],"Escolha o objeto que ouviu.","Choose the object you heard.","map");
+ base[5]=visual("identify",objects[formIndex][0],[objects[formIndex],objects[(formIndex+1)%4],objects[(formIndex+2)%4]],"Qual objeto?","Which object?","map");
  const dirs:readonly [string,string][]=[["island-ref-left","←"],["island-ref-right","→"],["island-ref-straight","↑"]];
  const first=dirs[formIndex%3],second=dirs[(formIndex+1)%3],third=dirs[(formIndex+2)%3];
- const dir=visual("location",first[0],[[second[0],second[1]+" "+first[1]],[first[0],first[1]+" "+second[1]],[third[0],first[1]+" "+third[1]]],"Escolha a sequência ouvida.","Choose the sequence you heard.","street");
+ const dir=visual("location",first[0],[[second[0],second[1]+" "+first[1]],[first[0],first[1]+" "+second[1]],[third[0],first[1]+" "+third[1]]],"Qual caminho?","Which route?","street");
  base[8]={...dir,audioSequence:[chosen(locale,"island.location",first[0]),chosen(locale,"island.location",second[0])].map(c=>({en:c.en,es:c.es}))};
  if(formIndex===2){
   base[2]=exchange("name","island-ref-from","island-ref-where-from","name","🇧🇷","🇧🇷","meetup");
   base[6]=task("have","island-ref-seven","writing","Número do assento: 7. Escreva por extenso.","Seat number: 7. Write it in words.","station");
-  base[7]=exchange("need","island-ref-two-coffees","morning","greet","Você e seu amigo querem café.","You and your friend want coffee.","cafe");
-  base[9]=exchange("help","island-ref-ambulance","need-help-question","need","Emergência médica. Peça transporte de emergência.","Medical emergency. Ask for emergency transport.","street");
+  base[7]=exchange("need","island-ref-two-coffees","morning","greet","Dois amigos, um café para cada.","Two friends, one coffee each.","cafe");
+  base[9]=exchange("help","island-ref-ambulance","need-help-question","need","Emergência médica; não há transporte.","Medical emergency; no transport.","street");
  }
  if(formIndex===3){
   base[6]=task("have","island-ref-ten","writing","Quantidade: 10. Escreva por extenso.","Quantity: 10. Write it in words.","station");
-  base[7]=exchange("need","island-ref-card","island-ref-five-euros","need","Você só tem cartão.","You only have a card.","cafe");
-  base[9]=exchange("help","island-ref-police","can-help","help","Você precisa de assistência policial.","You need police assistance.","street");
+  base[7]=exchange("need","island-ref-card","island-ref-five-euros","need","Só tem cartão.","Card only.","cafe");
+  base[9]=exchange("help","island-ref-police","can-help","help","Roubaram sua bolsa. Você precisa denunciar.","Your bag was stolen. You need to report it.","street");
  }
  return base;
 }
