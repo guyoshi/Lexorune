@@ -1,5 +1,6 @@
 # Changelog
 ## 11/12/2026 — Feedback, voltar padrão, vídeos no app
+- Início: enquanto não houver aula concluída antes de hoje (primeiro dia), a meta diária passa a ser "2 aulas" em vez de revisão + aula; a revisão some do mapa nesse caso.
 - Início: revisão diária deixava o ícone de play no meio e quebrava o título em 3 linhas (flex:1 no ícone); corrigido. O cabeçalho "Lexorune" voltou a ter fundo, para o texto não aparecer por trás ao rolar.
 - Som da fala do Lexo: o sonzinho de fala da Lexovila agora toca em toda fala escrita do Lexo (Typed/RuneCompanion), com opção "Som da fala do Lexo" em Configurações (aparece com os efeitos sonoros ligados).
 - Feedback: botão discreto (ícone de balão, 38% de opacidade) no cabeçalho das salas e na Lexovila; folha com nota (5 carinhas), categoria e texto opcional; fim de aula pede só uma carinha (1 toque) e oferece "Quer contar mais?". Configurações mantém o link. Studio > Qualidade lista nota, contexto, fase e idioma.

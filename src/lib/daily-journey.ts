@@ -42,5 +42,7 @@ export function dailyReviewDisplay(review:DailyState["review"],dueCount:number):
 
 export function dailyLessonDone(completedAt:string|null|undefined,now=new Date()){return !!completedAt&&sameLocalDay(completedAt,now)&&Date.parse(completedAt)<=now.getTime();}
 export function dailyReviewObjective(review:DailyState["review"],dueCount:number|null):"done"|"pending"|"skipped"|"none"|"loading"{return review==="done"?"done":review==="skipped"?"skipped":dueCount===null?"loading":dueCount>0?"pending":"none";}
+// Primeiro dia: sem aula concluída antes de hoje não há o que revisar; a meta passa a ser 2 aulas.
+export function firstDayGoal(completed:number|undefined,lessonsToday:number|undefined){return completed!==undefined&&completed-(lessonsToday??0)<=0;}
 const dailyGuideMemory=new Set<string>();
 export function claimDailyGuide(a:JourneyScope){const key="lexorune:daily-guide:v1:"+a.id+":"+a.target_locale;if(dailyGuideMemory.has(key))return false;try{if(localStorage.getItem(key)==="seen")return false;localStorage.setItem(key,"seen");}catch{}dailyGuideMemory.add(key);return true;}
