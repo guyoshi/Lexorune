@@ -1,3 +1,5 @@
+import {gradeGuardianProviderAudio} from "../_shared/guardian-audio.ts";
+import {oralIntent} from "../_shared/guardian-intent.ts";
 import {localTravelReply} from "./travel-canon.ts";
 import {localCanonReply} from "./canon.ts";
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
@@ -34,7 +36,7 @@ Deno.serve(async req=>{
  const reader=req.body?.getReader();if(!reader)return reply({error:"invalid"},400);let length=0;const chunks:Uint8Array[]=[];while(true){const part=await reader.read();if(part.done)break;length+=part.value.byteLength;if(length>sizeLimit){await reader.cancel();return reply({error:"size"},413);}chunks.push(part.value);}
  const bytes=new Uint8Array(length);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.byteLength;}
  const form=multipart?await new Response(bytes,{headers:{"Content-Type":req.headers.get("content-type")!}}).formData():null;
- const b=form?{action:form.get("action"),requestId:form.get("requestId"),adventureId:form.get("adventureId"),confirm:form.get("confirm")==="true"}:JSON.parse(new TextDecoder().decode(bytes));
+ const b=form?{action:form.get("action"),requestId:form.get("requestId"),adventureId:form.get("adventureId"),confirm:form.get("confirm")==="true",guardianForm:form.get("guardianForm"),guardianOrdinal:form.get("guardianOrdinal"),guardianLocale:form.get("guardianLocale")}:JSON.parse(new TextDecoder().decode(bytes));
  const key=Deno.env.get("LEXORUNE_GROQ_API_KEY")?.trim();
  // A human must verify a dedicated free-only organisation first. No billing upgrade or automatic enable.
  const enabled=Deno.env.get("LEXORUNE_AI_PILOT_ENABLED")==="true"&&Deno.env.get("LEXORUNE_AI_FREE_ACCOUNT_CONFIRMED")==="true"&&!!key;
@@ -48,25 +50,31 @@ Deno.serve(async req=>{
   if(summary.error||recent.error||history.error||chatAudio.error||asr.error||!summary.data||!history.data)return reply({error:"ledger_unavailable"},503);
   return reply({enabled,keyConfigured:!!key,fishKeyConfigured:!!fishKey,fishVoiceConfigured,fishChatEnabled,realVoiceEnabled,asrEnabled,asrHistory:asr.data??[],chatAudioHistory:chatAudio.data??[],model:pilotModel,ownerDevelopment:true,limits:{completion:pilotMaxCompletion},...summary.data,costHistory:history.data,recent:recent.data??[]});
  }
- if(b.action==="transcribe"){
+ if(b.action==="transcribe"||b.action==="guardian-transcribe"){
+  const guardian=b.action==="guardian-transcribe";
+  const guardianForm=typeof b.guardianForm==="string"&&/^[0-3]$/.test(b.guardianForm)?Number(b.guardianForm):-1;
+  const guardianOrdinal=typeof b.guardianOrdinal==="string"&&/^(0|2|3|7|9)$/.test(b.guardianOrdinal)?Number(b.guardianOrdinal):-1;
+  const guardianLocale=b.guardianLocale;
+  if(guardian&&(!oralIntent(guardianForm,guardianOrdinal)||!["en-GB","en-US","es-ES","es-MX"].includes(guardianLocale)))return reply({error:"invalid_guardian_task"},400);
   if(!asrEnabled)return reply({error:"asr_disabled"},409);
-  if(!form||b.confirm!==true||!uuid(b.requestId)||!uuid(b.adventureId))return reply({error:"invalid"},400);
-  const a=await learnerDb.from("adventures").select("id").eq("id",b.adventureId).eq("user_id",uid).maybeSingle();
-  if(a.error)return reply({error:"adventure_unavailable"},503);if(!a.data)return reply({error:"adventure_forbidden"},403);
+  if(!form||b.confirm!==true||!uuid(b.requestId)||(!guardian&&!uuid(b.adventureId)))return reply({error:"invalid"},400);
+  // Guardian lab is owner-only and synthetic; it does not read or modify learner progress.
+  if(!guardian){const a=await learnerDb.from("adventures").select("id").eq("id",b.adventureId).eq("user_id",uid).maybeSingle();
+  if(a.error)return reply({error:"adventure_unavailable"},503);if(!a.data)return reply({error:"adventure_forbidden"},403);}
   const audio=form.get("audio");if(!(audio instanceof File)||audio.size<64||audio.size>1000000)return reply({error:"invalid_audio"},400);
   const ext=asrFileExtension(audio.type);if(!ext)return reply({error:"invalid_audio"},400);
   const reservation=await admin.rpc("lexorune_ai_pilot_reserve",{p_user:uid,p_request:b.requestId,p_purpose:"transcription",p_tokens:1});
   if(reservation.error||reservation.data!=="reserved")return reply({error:reservation.data??"ledger_unavailable"},429);
   const start=Date.now();const configured=await admin.from("lexorune_ai_pilot_usage").update({model:asrModel,input_usd_per_million:0,output_usd_per_million:0,audio_usd_per_hour:0.04}).eq("request_id",b.requestId).eq("user_id",uid).select("request_id").maybeSingle();
   if(configured.error||!configured.data)return reply({error:"ledger_unavailable"},503);
-  let text:string|null=null,seconds:number|null=null,ok=false;
-  try{const upload=new FormData();upload.set("file",audio,"recording."+ext);upload.set("model",asrModel);upload.set("response_format","verbose_json");upload.set("temperature","0");
+  let text:string|null=null,seconds:number|null=null,ok=false,guardianResult:ReturnType<typeof gradeGuardianProviderAudio>|null=null;
+  try{const upload=new FormData();upload.set("file",audio,"recording."+ext);upload.set("model",asrModel);upload.set("response_format","verbose_json");upload.set("temperature","0");if(guardian)upload.set("language",guardianLocale.startsWith("es")?"es":"en");
    const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
-   if(response.ok){const data=await response.json();seconds=typeof data.duration==="number"&&Number.isFinite(data.duration)&&data.duration>=0?data.duration:null;text=cleanTranscript(data.text);ok=!!text;}
+   if(response.ok){const data=await response.json();seconds=typeof data.duration==="number"&&Number.isFinite(data.duration)&&data.duration>=0?data.duration:null;if(guardian){guardianResult=gradeGuardianProviderAudio(guardianForm,guardianOrdinal,guardianLocale,data);ok=true;}else{text=cleanTranscript(data.text);ok=!!text;}}
   }catch{/* no automatic retry, no audio persistence */}
   const settled=await admin.from("lexorune_ai_pilot_usage").update({status:ok?"ok":"failed",input_tokens:0,output_tokens:0,audio_seconds:seconds,elapsed_ms:Math.min(120000,Date.now()-start)}).eq("request_id",b.requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
   if(settled.error||!settled.data)return reply({error:"ledger_unavailable"},503);
-  return ok?reply({text}):reply({error:"transcription_unavailable"},503);
+  return ok?reply(guardian?{...guardianResult,official:false,rubric:"island-pre-a1-intent-v1"}:{text}):reply({error:"transcription_unavailable"},503);
  }
  if(b.action==="speak"){
   if(b.confirm!==true||!uuid(b.requestId)||!["en-GB","en-US","es-ES","es-MX"].includes(b.variant))return reply({error:"invalid"},400);

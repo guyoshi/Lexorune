@@ -11,6 +11,11 @@ on:
       - 'src/LessonReview.tsx'
       - 'src/lib/review.ts'
       - 'tests/guardian.test.mjs'
+      - 'tests/guardian-intent.test.mjs'
+      - 'supabase/functions/_shared/guardian-*.ts'
+      - 'supabase/functions/native-ai-pilot/**'
+      - 'src/GuardianIntentSpeech.tsx'
+      - 'src/IslandCheckpointPreview.tsx'
       - 'supabase/staging/guardian*.sql'
       - 'supabase/staging/npc_event*.sql'
       - 'scripts/npc-preview-rules-sql.mjs'
@@ -45,7 +50,7 @@ jobs:
           if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
       - name: Guardian logic and TypeScript
         run: |
-          node --experimental-strip-types --test tests/guardian.test.mjs tests/lesson-review.test.mjs tests/village-preview.test.mjs
+          node --experimental-strip-types --test tests/guardian.test.mjs tests/guardian-intent.test.mjs tests/lesson-review.test.mjs tests/village-preview.test.mjs
           npm run typecheck
       - name: Disposable SQL rescue fixture (no production connection)
         env:
