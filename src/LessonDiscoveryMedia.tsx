@@ -3,6 +3,7 @@ import {useUi} from "./lib/i18n";
 import {photoForScene} from "./lib/external-media";
 import {greetingVisualFor} from "./lib/greeting-visuals";
 import {islandSceneImages} from "./lib/worlds/island/scenes";
+import {sceneForPhase} from "./lib/application-scenes";
 import {ApplicationScene} from "./ApplicationScene";
 import {LessonNativeExample} from "./LessonNativeExample";
 import {ReferenceVideoReview} from "./ReferenceVideoReview";
@@ -29,5 +30,6 @@ export function LessonDiscoveryMedia({example,preview=false,onPlay}:{example:Nat
  const [failed,setFailed]=useState(false);
  if(!failed&&nativeClipFor(example))return <LessonNativeExample example={example} onOpen={onPlay} onUnavailable={()=>setFailed(true)}/>;
  if(!failed&&preview&&referenceReviewClip(example))return <ReferenceVideoReview example={example} onOpen={onPlay} onUnavailable={()=>setFailed(true)}/>;
+ if(preview&&example.phase!=="island.greet")return <ApplicationScene id={sceneForPhase(example.phase)??"information"}/>;
  return <GreetingDiscoveryPhoto example={example}/>;
 }
