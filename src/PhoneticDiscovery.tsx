@@ -11,6 +11,7 @@ import {islandPhoneticSlot,phoneticContrasts,phoneticRoute,savePerception} from 
 import type {Perception} from "./lib/phonetic-discovery";
 import {useActiveStudy} from "./lib/use-daily-journey";
 import {syncDaily} from "./lib/journey-sync";
+import {syncPhonetics} from "./lib/phonetic-sync";
 
 // Real optional learner exercise; local observations are not official phonetic evidence.
 export function PhoneticDiscovery({adventure,onExit}:{adventure:Adventure;onExit:()=>void}){
@@ -22,8 +23,9 @@ export function PhoneticDiscovery({adventure,onExit}:{adventure:Adventure;onExit
  useActiveStudy(adventure,mode==="probe"||mode==="practice");
  useEffect(()=>()=>{player.current.stop();void syncDaily(adventure).catch(()=>{});},[adventure.id,adventure.target_locale]);
  const c=contrasts[index];
- function advanceProbe(result:Perception){if(!c||locked.current||mode!=="probe"||(result!=="unavailable"&&audio!=="played"))return;locked.current=true;player.current.stop();setAudio("idle");savePerception(adventure,c.id,result);const next=[...results,result];setResults(next);
- if(index+1===contrasts.length){setGuided(phoneticRoute(next,contrasts.length)==="guided");setIndex(0);setMode("practice");}else setIndex(i=>i+1);locked.current=false;}
+ function advanceProbe(result:Perception){if(!c||locked.current||mode!=="probe"||(result!=="unavailable"&&audio!=="played"))return;locked.current=true;player.current.stop();setAudio("idle");savePerception(adventure,c.id,result);void syncPhonetics(adventure);const next=[...results,result];setResults(next);
+ if(index+1===contrasts.length){setGuided(phoneticRoute(next,contrasts.length)==="guided");setIndex(0);setMode("practice");}else setIndex(i=>i+1);}
+ useEffect(()=>{locked.current=false;},[index,mode]);
  function advancePractice(){player.current.stop();setAudio("idle");if(index+1===contrasts.length)setMode("done");else setIndex(i=>i+1);}
  if(!contrasts.length)return <button onClick={onExit}>{l("Voltar","Back")}</button>;
  return <section className="expression-discovery practice"><button className="corner-exit back-chevron" aria-label={l("Voltar ao mapa","Back to map")} onClick={onExit}><BackIcon/></button><span className="eyebrow">{l("Descoberta de sons","Sound discovery")}</span><h2 id="heading">{islandPhoneticSlot.title[n]}</h2>

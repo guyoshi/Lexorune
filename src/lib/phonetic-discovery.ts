@@ -18,14 +18,21 @@ type Scope={id:string;target_locale:string};
 export function phoneticKey(a:Scope){return "lexorune:phonetics:v1:"+a.id+":"+a.target_locale;}
 export function phoneticEligible(route:readonly {id:string;state:string}[],pack:boolean,locale:string){return pack&&phoneticContrasts(locale).length>0&&route.some(p=>p.id===islandPhoneticSlot.anchor&&p.state==="approved");}
 export type Perception="correct"|"incorrect"|"unavailable";
-type Observation={skill:string;result:Perception;at:string};
-type Profile={revealed:boolean;perception:Observation[]};
+export type Observation={skill:string;result:Perception;at:string;id?:string;synced?:boolean};
+export type PhoneticProfile={revealed:boolean;perception:Observation[]};
+type Profile=PhoneticProfile;
 export function readPhoneticProfile(a:Scope):Profile{
  try{const x=JSON.parse(localStorage.getItem(phoneticKey(a))??"null");if(!x||typeof x!=="object")return {revealed:false,perception:[]};
  const skills=phoneticContrasts(a.target_locale).map(c=>c.id);
  return {revealed:x.revealed===true,perception:Array.isArray(x.perception)?x.perception.filter((v:Observation)=>v&&skills.includes(v.skill)&&["correct","incorrect","unavailable"].includes(v.result)&&typeof v.at==="string"&&Number.isFinite(Date.parse(v.at))).slice(-30):[]};}catch{return {revealed:false,perception:[]};}
 }
+export function mergePhoneticProfile(local:PhoneticProfile,remote:PhoneticProfile):PhoneticProfile{
+ const observations=new Map<string,Observation>();
+ for(const o of [...local.perception,...remote.perception]){const k=o.id??[o.skill,o.result,o.at].join(":");observations.set(k,o);}
+ return {revealed:local.revealed||remote.revealed,perception:[...observations.values()].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)).slice(-30)};
+}
+export function writePhoneticProfile(a:Scope,p:PhoneticProfile){try{localStorage.setItem(phoneticKey(a),JSON.stringify(p));return true;}catch{return false;}}
 export function revealPhonetics(a:Scope){try{localStorage.setItem(phoneticKey(a),JSON.stringify({...readPhoneticProfile(a),revealed:true}));return true;}catch{return false;}}
-export function savePerception(a:Scope,skill:string,result:Perception){if(!phoneticContrasts(a.target_locale).some(c=>c.id===skill)||!["correct","incorrect","unavailable"].includes(result))return false;try{const p=readPhoneticProfile(a);localStorage.setItem(phoneticKey(a),JSON.stringify({revealed:p.revealed,perception:[...p.perception,{skill,result,at:new Date().toISOString()}].slice(-30)}));return true;}catch{return false;}}
+export function savePerception(a:Scope,skill:string,result:Perception){if(!phoneticContrasts(a.target_locale).some(c=>c.id===skill)||!["correct","incorrect","unavailable"].includes(result))return false;try{const p=readPhoneticProfile(a);localStorage.setItem(phoneticKey(a),JSON.stringify({revealed:p.revealed,perception:[...p.perception,{skill,result,at:new Date().toISOString(),...(typeof crypto!=="undefined"&&crypto.randomUUID?{id:crypto.randomUUID()}:{}),synced:false}].slice(-30)}));return true;}catch{return false;}}
 // A correct perception probe can abbreviate explanation, never establish production or mastery.
 export function phoneticRoute(results:readonly Perception[],count:number){return count>0&&results.length===count&&results.every(r=>r==="correct")?"brief":"guided";}
