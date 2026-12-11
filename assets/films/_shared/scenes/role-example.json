@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "background": {
+    "manifest": "../backgrounds/backgrounds.json",
+    "sceneId": "office-interview"
+  },
+  "actors": [
+    {
+      "id": "lexo",
+      "rig": "../characters/lexo/rig.json",
+      "role": "police",
+      "x": 460,
+      "y": 600,
+      "scale": 0.65
+    },
+    {
+      "id": "rabbit",
+      "rig": "../characters/rabbit/rig.json",
+      "role": null,
+      "x": 800,
+      "y": 600,
+      "scale": 0.65
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "action": "point",
+      "speaker": "lexo",
+      "expression": "curious",
+      "dialogueId": "DRAFT-ONLY"
+    }
+  ],
+  "editorialNote": "Apenas exemplo técnico de figurino para cena fictícia. Não define Lexo como policial nem cria roteiro, fala, profissão, avaliação ou vídeo publicado."
+}

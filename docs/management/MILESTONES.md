@@ -1,5 +1,7 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 
+Biblioteca 2D (11/12/2026): dezoito cenários em camadas, dois figurinos opcionais e expressões de susto/braveza; não altera gate ou cânone editorial.
+
 Biblioteca 2D de curtas (11/12/2026): rigs reutilizáveis de Lexo e Oliver em `assets/films/_shared/`, sem mudança de gate/versionamento. Dez cenários em camadas e cinco movimentos base incluídos; revisão visual e filme específico pendentes.
 
 Ilha Studio (11/12/2026): [fechamento editorial e protocolo de piloto](../pedagogy/ISLAND_STUDIO_FINAL_REVIEW.md); prévia ampliada, metas lexicais por sentido, eficácia humana e integração oficial continuam pendentes.

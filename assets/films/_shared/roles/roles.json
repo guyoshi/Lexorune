@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "canvas": [
+    400,
+    500
+  ],
+  "roles": [
+    {
+      "id": "police",
+      "label": "Policial (figurino)",
+      "parts": {
+        "body": "{role}/{view}/body.svg",
+        "head": "{role}/{view}/head-{character}.svg"
+      },
+      "bodyPivot": [
+        200,
+        285
+      ],
+      "headPivot": [
+        200,
+        229
+      ],
+      "canonical": false
+    },
+    {
+      "id": "firefighter",
+      "label": "Bombeiro (figurino)",
+      "parts": {
+        "body": "{role}/{view}/body.svg",
+        "head": "{role}/{view}/head-{character}.svg"
+      },
+      "bodyPivot": [
+        200,
+        285
+      ],
+      "headPivot": [
+        200,
+        229
+      ],
+      "canonical": false
+    }
+  ],
+  "note": "Costumes de cena opcionais, não profissões canônicas de Lexo ou Oliver. Nunca acrescentar arma, distintivo real, autoridade de serviço ou fala profissional sem roteiro autorado."
+}

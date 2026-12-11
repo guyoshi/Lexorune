@@ -116,12 +116,16 @@
   "variants": {
     "eyes": [
       "eyesOpen",
-      "eyesBlink"
+      "eyesBlink",
+      "eyesWide",
+      "eyesNarrow"
     ],
     "brows": [
       "brows-neutral",
       "brows-happy",
-      "brows-concerned"
+      "brows-concerned",
+      "brows-scared",
+      "brows-angry"
     ],
     "mouth": [
       "mouth-closed",
@@ -129,7 +133,8 @@
       "mouth-ah",
       "mouth-oh",
       "mouth-ee",
-      "mouth-frown"
+      "mouth-frown",
+      "mouth-grimace"
     ]
   },
   "expressions": {
@@ -149,7 +154,7 @@
       "mouth": "oh"
     },
     "surprised": {
-      "eyes": "open",
+      "eyes": "wide",
       "brows": "happy",
       "mouth": "oh"
     },
@@ -158,15 +163,20 @@
       "brows": "concerned",
       "mouth": "closed"
     },
-    "sad": {
-      "eyes": "open",
-      "brows": "concerned",
-      "mouth": "frown"
-    },
     "blink": {
       "eyes": "blink",
       "brows": "neutral",
       "mouth": "closed"
+    },
+    "scared": {
+      "eyes": "wide",
+      "brows": "scared",
+      "mouth": "grimace"
+    },
+    "angry": {
+      "eyes": "narrow",
+      "brows": "angry",
+      "mouth": "frown"
     }
   },
   "visemes": {

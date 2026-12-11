@@ -280,6 +280,222 @@
         }
       ],
       "actorDepth": "between middle and front"
+    },
+    {
+      "id": "office-interview",
+      "title": "Escritório de entrevista",
+      "layers": [
+        {
+          "file": "office-interview/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "office-interview/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "office-interview/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "office-interview/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "supermarket",
+      "title": "Supermercado",
+      "layers": [
+        {
+          "file": "supermarket/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "supermarket/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "supermarket/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "supermarket/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "shopping-mall",
+      "title": "Shopping",
+      "layers": [
+        {
+          "file": "shopping-mall/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "shopping-mall/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "shopping-mall/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "shopping-mall/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "school-hall",
+      "title": "Corredor da escola",
+      "layers": [
+        {
+          "file": "school-hall/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "school-hall/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "school-hall/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "school-hall/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "school-exterior",
+      "title": "Entrada da escola",
+      "layers": [
+        {
+          "file": "school-exterior/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "school-exterior/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "school-exterior/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "school-exterior/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "street-crossing",
+      "title": "Rua com travessia",
+      "layers": [
+        {
+          "file": "street-crossing/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "street-crossing/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "street-crossing/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "street-crossing/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "bus-stop",
+      "title": "Paragem de autocarro",
+      "layers": [
+        {
+          "file": "bus-stop/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "bus-stop/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "bus-stop/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "bus-stop/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
+    },
+    {
+      "id": "cafe",
+      "title": "Café",
+      "layers": [
+        {
+          "file": "cafe/base.svg",
+          "parallax": 0,
+          "depth": 0
+        },
+        {
+          "file": "cafe/distant.svg",
+          "parallax": 0.12,
+          "depth": 1
+        },
+        {
+          "file": "cafe/middle.svg",
+          "parallax": 0.35,
+          "depth": 2
+        },
+        {
+          "file": "cafe/front.svg",
+          "parallax": 0.7,
+          "depth": 3
+        }
+      ],
+      "actorDepth": "between middle and front"
     }
   ]
 }
