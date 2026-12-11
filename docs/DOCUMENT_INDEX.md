@@ -40,6 +40,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [game/DESERT_MAP_ART.md](game/DESERT_MAP_ART.md)
 - [game/DESIGN_SYSTEM.md](game/DESIGN_SYSTEM.md)
 - [game/EVENTS_CATALOG.md](game/EVENTS_CATALOG.md)
+- [game/FILM_CANON_REGISTER.md](game/FILM_CANON_REGISTER.md)
 - [game/FIRST_USE_AUDIT.md](game/FIRST_USE_AUDIT.md)
 - [game/FOREST_CITY_MAP_PREVIEW.md](game/FOREST_CITY_MAP_PREVIEW.md)
 - [game/GAME_DESIGN.md](game/GAME_DESIGN.md)
