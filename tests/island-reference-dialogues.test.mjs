@@ -6,12 +6,12 @@ import {referenceUnits} from "../src/lib/worlds/island/reference-units.ts";
 import {target} from "../src/lib/early-island.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
-import {islandDialogues,dialogueChunk,taughtDialogueIds} from "../src/lib/worlds/island/reference-dialogues.ts";
+import {islandDialogues,dialogueChunk,dialogueTurn,taughtDialogueIds} from "../src/lib/worlds/island/reference-dialogues.ts";
 import {islandReferenceLessons} from "../src/lib/worlds/island/reference-lessons.ts";
 for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("dialogue coverage and prior teaching "+locale,()=>{
  const ids=["island.greet",...islandReferenceLessons.map(l=>l.id)];
  assert.equal(Object.keys(islandDialogues).length,24);
- for(const id of ids){const known=taughtDialogueIds(id,locale),turns=islandDialogues[id];assert.equal(turns.length,2,id);
+ for(const id of ids){const known=taughtDialogueIds(id,locale),turns=islandDialogues[id];assert.ok(turns.length>=2&&turns.length<=3,id);
   for(const t of turns){for(const key of [...t.audio,...(t.kind==="speak"?t.answers:[])])assert.ok(known.has(dialogueChunk(key,locale).id),id+":"+key);
    if(t.kind==="listen")assert.ok(t.correct>=0&&t.correct<t.choices.length);
   }
@@ -41,4 +41,14 @@ for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("linked source audit 
  const essential=audit.entries.filter(e=>e.decision==="nucleo-existente"||e.decision==="nucleo-ilha-proposto");
  const missing=essential.filter(e=>!inventory.sources.includes(e.id));
  assert.deepEqual(missing.map(e=>e.id),[],"unlinked proposed core (link is not sense/mastery)");
+});
+
+for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("dialogue responds to a verified prior intention "+locale,()=>{
+ const utterance=key=>target(dialogueChunk(key,locale),locale);
+ assert.deepEqual(dialogueTurn("island.state.1",1,locale,utterance("sad")).audio,["sorry"]);
+ assert.deepEqual(dialogueTurn("island.state.1",1,locale,utterance("happy")).audio,["okay"]);
+ assert.deepEqual(dialogueTurn("island.state.1",1,locale,"unrecognised").audio,["okay"]);
+ assert.deepEqual(dialogueTurn("island.location.1",1,locale,utterance("where-station")).audio,["here"]);
+ assert.deepEqual(dialogueTurn("island.location.1",1,locale,utterance("toilet")).audio,["there"]);
+ for(const id of ["island.state.1","island.location.1"]){const known=taughtDialogueIds(id,locale);for(const key of islandDialogues[id][0].answers){const turn=dialogueTurn(id,1,locale,utterance(key));for(const word of [...turn.audio,...turn.answers])assert.ok(known.has(dialogueChunk(word,locale).id),id+":"+word);}}
 });
