@@ -117,7 +117,7 @@ jobs:
               await focus.waitFor();
               assert.equal(await dialog.locator('.sanctuary-viewport').getAttribute('data-ambient'),'night');
               await dialog.getByRole('button',{name:'Álbum de habitantes'}).click();
-              assert.equal(await dialog.locator('.sanctuary-album span').count(),13);
+              assert.equal(await dialog.locator('.sanctuary-album span').count(),15);
               await dialog.locator('.sanctuary-album').getByRole('button',{name:'Charlie',exact:true}).click();
               await dialog.getByRole('button',{name:'Conversar',exact:true}).click({force:true});
               await dialog.getByText('Good evening! My name is Charlie.',{exact:true}).waitFor();
