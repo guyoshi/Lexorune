@@ -55,7 +55,7 @@ function drawPup(R,ctx,p){const P=R.pup,ps={};for(const q of P.parts)ps[q.id]=q;
  if(!p.armLFront)part("armL",p.armL);if(!p.armRFront)part("armR",p.armR);
  part("scarf");
  const hp=P.headPivot;ctx.save();ctx.translate(hp[0],hp[1]);ctx.rotate((p.head||0)*Math.PI/180);ctx.translate(-hp[0],-hp[1]);
- img({atlas:"face"},ps.head);face("eyes",p.eyes||"open");face("brows",p.brows||"neutral");if(p.mouthOpen!=null)vecMouthPup(ctx,P,p.mouthOpen,p.mouthWide||0);else face("mouth",p.mouth||"closed");ctx.restore();
+ img({atlas:"face"},ps.head);face("eyes",p.eyes||"open");face("brows",p.brows||"neutral");if(p.mouthOpen!=null)vecMouthPup(ctx,P,p.mouthOpen,p.mouthWide||0);else face("mouth",p.mouth||"closed");{const n=P.nose,[sx,sy,sw,sh]=n.src,[x,y,w,h]=n.dst;ctx.drawImage(R.at.nose,sx,sy,sw,sh,x,y,w,h);}ctx.restore();
  if(p.armLFront)part("armL",p.armL);if(p.armRFront)part("armR",p.armR);ctx.restore();}
 const rotv=(x,y,d)=>{const a=d*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [x*c-y*s,x*s+y*c];};
 function handOf(R,side,p){const deg=side==="R"?(p.armR||0):(p.armL||0),id=side==="R"?"armR":"armL";

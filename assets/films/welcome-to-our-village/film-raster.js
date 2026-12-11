@@ -106,7 +106,7 @@ function obj(name,cx,by,h,rot=0){ // base-centro em (cx,by), altura h
 }
 function objC(name,cx,cy,h,rot=0){const [,,[,,w,hh]]=OBJ[name];obj(name,cx,cy+h/2,h,rot);}
 const TS=.48,TOX=486,TOY=379; // mesa: origem da célula em tela
-function tablePart(k){const [sx,sy,sw,sh]=TABLE[k];ctx.drawImage(IM.table,sx,sy,sw,sh,TOX,TOY,sw*TS,sh*TS);}
+const TOPUP=90*TS;function tablePart(k,dy=0){const [sx,sy,sw,sh]=TABLE[k];ctx.drawImage(IM.table,sx,sy,sw,sh,TOX,TOY+dy,sw*TS,sh*TS);}
 function star(x,y,r,a){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle="rgba(255,236,150,.95)";ctx.beginPath();for(let i=0;i<8;i++){const rr=i%2?r*.3:r;const th=i*Math.PI/4;ctx.lineTo(Math.cos(th)*rr,Math.sin(th)*rr);}ctx.closePath();ctx.fill();ctx.restore();}
 function sparkle(ms,x,y,s){if(ms<0||ms>560)return;const k=ms/560;for(let i=0;i<5;i++){const a=i*1.26+k*2,d=18+k*34;star(x+Math.cos(a)*d*s,y+Math.sin(a)*d*s-k*10,(9-k*6)*s*(1-k*.4),a);}}
 function puff(ms,x,y,s){if(ms<0||ms>700)return;const k=ms/700;ctx.save();ctx.fillStyle=`rgba(255,250,240,${.7*(1-k)})`;for(let i=0;i<6;i++){const a=i*1.05;ctx.beginPath();ctx.arc(x+Math.cos(a)*(10+k*40)*s,y+Math.sin(a)*(5+k*14)*s-k*14,(10+k*14)*s,0,7);ctx.fill();}ctx.restore();}
@@ -129,7 +129,7 @@ function actor(sc,key,t){
   const ex=EXPR[BASEEXPR[key](t)]||EXPR.neutral,line=activeLine(key,t);
   const blink=((t+key.length*.7)%3.8<.13)&&ex.eyes!=="wide";
   let mouth=ex.mouth;if(line){const seq=seqOf(line),i=Math.min(seq.length-1,Math.floor((t-line.start)/(line.end-line.start+.0001)*seq.length));mouth=seq[i];}
-  const pose={armL:p.armL+asw,armR:p.armR-asw,legL:lsw,legR:-lsw,head:p.head,tail:Math.sin(t*(key==="charlie"?9:4)+1)*(key==="charlie"?10:3),mouthOpen:line?MO[mouth][0]:null,mouthWide:line?MO[mouth][1]:0,eyes:blink?"blink":ex.eyes,brows:ex.brows,mouth};
+  const pose={armL:p.armL+asw,armR:p.armR-asw,legL:lsw,legR:-lsw,head:p.head,tail:Math.sin(t*(key==="charlie"?9:4)+1)*(key==="charlie"?10:3),armLFront:Math.abs(p.armL+asw)>25,armRFront:Math.abs(p.armR-asw)>25,mouthOpen:line?MO[mouth][0]:null,mouthWide:line?MO[mouth][1]:0,eyes:blink?"blink":ex.eyes,brows:ex.brows,mouth};
   // braço levantado cobre o rosto? em gestos de aceno/aponta o braço fica atrás da cabeça
   const A=ACT[key],s=SCALE[key],y=sc.feet+bob*s,face=(view==="left"?-1:1);
   const hand=side=>{const h=A.hand(side,pose);return[x+h[0]*s,y+h[1]*s];};
@@ -155,15 +155,14 @@ function render(t){
   }else if(sc.key==="S02"){drawActors();}
   else if(sc.key==="S03"){
     obj("chair",190,658,235);obj("backpack",262,654,92);
-    tablePart("backLegs");tablePart("top");
-    const tb={x:TOX+362*TS,y:TOY+382*TS},held=t>=37.0&&t<46.2,lift=clamp((t-36.3)/.8,0,1);
+    tablePart("backLegs");tablePart("frontLegs");tablePart("top",-TOPUP);
+    const tb={x:TOX+362*TS,y:TOY+382*TS-TOPUP},held=t>=37.0&&t<46.2,lift=clamp((t-36.3)/.8,0,1);
     const drawBook=()=>{let bx=tb.x,by=tb.y-6*Math.sin(lift*Math.PI);if(held||t>=37){}
       const hand=state.oliver.hand("R");
       if(held){const w=clamp((t-37.0)/.5,0,1);bx=lerp(tb.x,hand[0]-6,EASE.o(w));by=lerp(tb.y,hand[1]-8,EASE.o(w));if(t>45.6){const u=clamp((t-45.6)/.6,0,1);bx=lerp(hand[0]-6,tb.x,EASE.io(u));by=lerp(hand[1]-8,tb.y,EASE.io(u));}}
       objC("book",bx,by,held?78:64);};
     if(held){drawActors();drawBook();}else{drawBook2();drawActors();}
     function drawBook2(){objC("book",tb.x,tb.y-6*Math.sin(lift*Math.PI),64);}
-    tablePart("frontLegs");
     sparkle((t-40.9)*1000,state.oliver.x-20,sc.feet-330,1);
   }else if(sc.key==="S04"){
     drawActors();
