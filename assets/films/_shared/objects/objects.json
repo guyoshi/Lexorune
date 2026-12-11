@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "object-local",
+  "objects": [
+    {
+      "id": "mug",
+      "file": "mug.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        145,
+        111
+      ]
+    },
+    {
+      "id": "book",
+      "file": "book.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        159
+      ]
+    },
+    {
+      "id": "map",
+      "file": "map.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        75,
+        153
+      ]
+    }
+  ],
+  "note": "200×200 SVG; position, scale and rotate the whole object around pivot; align grip to a rig hand anchor."
+}

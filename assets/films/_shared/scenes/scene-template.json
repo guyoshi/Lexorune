@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "canvas": [
+    1280,
+    720
+  ],
+  "background": "../backgrounds/lexovila-garden.svg",
+  "actors": [
+    {
+      "id": "lexo",
+      "rig": "../characters/lexo/rig.json",
+      "x": 480,
+      "y": 590,
+      "scale": 0.65
+    },
+    {
+      "id": "rabbit",
+      "rig": "../characters/rabbit/rig.json",
+      "x": 800,
+      "y": 590,
+      "scale": 0.65
+    }
+  ],
+  "props": [
+    {
+      "id": "book",
+      "asset": "../objects/book.svg",
+      "x": 630,
+      "y": 500,
+      "scale": 0.5,
+      "rotation": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0,
+      "end": 4,
+      "camera": "wide",
+      "speaker": "lexo",
+      "expression": "curious",
+      "dialogueId": "L01",
+      "mouthTiming": "timing/en.json"
+    }
+  ],
+  "note": "Example staging only. Author script and approved curriculum separately; keep captions and audio in the film-specific folder."
+}

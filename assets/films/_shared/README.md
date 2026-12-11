@@ -1,0 +1,22 @@
+# Biblioteca partilhada de animação 2D
+
+Fonte de arte reutilizável para os curtas desenhados ao vivo do Lexorune, em `assets/films/_shared`. Não publica um curta nem altera a jornada. O primeiro par é Lexo + Oliver (rabbit). São vetores originais de produção, com identidade coerente com o cânone; conferir visualmente com o criador contra as artes oficiais antes de usar em vídeo final.
+
+## Estrutura
+
+- `characters/<id>/parts/*.svg`: partes transparentes e independentes em tela comum 400×500; `rig.json`: ordem, pivôs, limites, âncoras, expressões e bocas. Lexo e rabbit estão completos; os outros 14 diretórios são reservas explícitas, sem arte fictícia.
+- `backgrounds/`: fundos 16:9 sem texto; exemplo Lexovila. Separe céu, meio e primeiro plano em cenas futuras para parallax, sem transformar fundo em bitmap único.
+- `objects/`: objetos SVG 200×200, pivô e ponto de pegada em `objects.json`; girar o objeto no palco, não o fundo.
+- `scenes/`: exemplo de composição e tomadas. `effects/`, `audio/`, `captions/`, `timing/`: contratos para filme individual.
+
+## Uso no Claude
+
+1. Abrir `preview.html` por um servidor local e testar a peça, giro e expressão. Cada SVG usa coordenadas globais de 400×500; o grupo externo gira em torno do pivô em `rig.json`. A cabeça e seus olhos/boca/orelhas giram juntos em torno do pescoço [200,229].
+2. Importar os SVGs como camadas no `film.js` do curta; agrupar as peças na ordem de `rig.json`. Não girar um PNG de corpo inteiro nem rotacionar o braço em torno do centro da imagem. Espelhar o ator como grupo apenas quando a cena pedir; preservar a heterocromia do Lexo ao definir esquerda/direita em cena.
+3. Escolher expressão por fala/tom; substituir `eyesOpen` por `eyesBlink` por 90–140 ms em piscadas naturais. Trocar a boca pelos visemas `rest/A/E/O/M` no timing real do áudio. A prévia testa estados manualmente, não é sincronizador de fala.
+4. Alinhar a `grip` do objeto à âncora de uma mão, com rotação independente. Personagens de costas ou perfis requerem peças próprias; espelhar a vista frontal não cria uma vista traseira real.
+5. Seguir `docs/standards/FILM_PRODUCTION_STANDARD.md`: um render SVG ao vivo e áudio Opus/WebM por idioma, VTT separado, sem MP4 por idioma. Roteiro/curta novo exige aprovação editorial antes de produzir e voz paga exige orçamento.
+
+Para vídeos de rotina e ensino, sugiro uma biblioteca de **ações reutilizáveis** (apontar, pegar, entregar, caminhar, sentar), **palcos por mundo** com camadas de profundidade, **objetos com pegada**, **câmera com enquadramentos** e **acessibilidade** (legendas, transcrição, movimento reduzido). Cada vídeo deve ter objetivo didático e fala autorada antes da animação; assistir não conta como domínio.
+
+**Estado:** rigs vetoriais frontais de Lexo e Oliver são primeira entrega de arte; prévia manual incluída. Ainda faltam revisão visual humana, vistas laterais/traseiras, ações prontas, integração com um filme específico e teste de render com áudio real.

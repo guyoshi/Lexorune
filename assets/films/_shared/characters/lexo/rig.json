@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "id": "lexo",
+  "canvas": [
+    400,
+    500
+  ],
+  "coordinateSystem": "character-local",
+  "view": "front",
+  "layers": [
+    {
+      "part": "tail",
+      "file": "parts/tail.svg",
+      "pivot": [
+        260,
+        370
+      ]
+    },
+    {
+      "part": "legL",
+      "file": "parts/legL.svg",
+      "pivot": [
+        170,
+        390
+      ]
+    },
+    {
+      "part": "legR",
+      "file": "parts/legR.svg",
+      "pivot": [
+        230,
+        390
+      ]
+    },
+    {
+      "part": "earL",
+      "file": "parts/earL.svg",
+      "pivot": [
+        165,
+        108
+      ]
+    },
+    {
+      "part": "earR",
+      "file": "parts/earR.svg",
+      "pivot": [
+        235,
+        108
+      ]
+    },
+    {
+      "part": "armL",
+      "file": "parts/armL.svg",
+      "pivot": [
+        135,
+        273
+      ]
+    },
+    {
+      "part": "armR",
+      "file": "parts/armR.svg",
+      "pivot": [
+        265,
+        273
+      ]
+    },
+    {
+      "part": "body",
+      "file": "parts/body.svg",
+      "pivot": [
+        200,
+        285
+      ]
+    },
+    {
+      "part": "head",
+      "file": "parts/head.svg",
+      "pivot": [
+        200,
+        229
+      ]
+    },
+    {
+      "part": "eyesOpen",
+      "file": "parts/eyesOpen.svg",
+      "pivot": [
+        200,
+        158
+      ]
+    },
+    {
+      "part": "brows-neutral",
+      "file": "parts/brows-neutral.svg",
+      "pivot": [
+        200,
+        128
+      ]
+    },
+    {
+      "part": "mouth-closed",
+      "file": "parts/mouth-closed.svg",
+      "pivot": [
+        200,
+        212
+      ]
+    },
+    {
+      "part": "scarf",
+      "file": "parts/scarf.svg",
+      "pivot": [
+        200,
+        245
+      ]
+    }
+  ],
+  "variants": {
+    "eyes": [
+      "eyesOpen",
+      "eyesBlink"
+    ],
+    "brows": [
+      "brows-neutral",
+      "brows-happy",
+      "brows-concerned"
+    ],
+    "mouth": [
+      "mouth-closed",
+      "mouth-smile",
+      "mouth-ah",
+      "mouth-oh",
+      "mouth-ee",
+      "mouth-frown"
+    ]
+  },
+  "expressions": {
+    "neutral": {
+      "eyes": "open",
+      "brows": "neutral",
+      "mouth": "closed"
+    },
+    "happy": {
+      "eyes": "open",
+      "brows": "happy",
+      "mouth": "smile"
+    },
+    "curious": {
+      "eyes": "open",
+      "brows": "concerned",
+      "mouth": "oh"
+    },
+    "surprised": {
+      "eyes": "open",
+      "brows": "happy",
+      "mouth": "oh"
+    },
+    "thinking": {
+      "eyes": "open",
+      "brows": "concerned",
+      "mouth": "closed"
+    },
+    "sad": {
+      "eyes": "open",
+      "brows": "concerned",
+      "mouth": "frown"
+    },
+    "blink": {
+      "eyes": "blink",
+      "brows": "neutral",
+      "mouth": "closed"
+    }
+  },
+  "visemes": {
+    "rest": "closed",
+    "A": "ah",
+    "E": "ee",
+    "O": "oh",
+    "M": "closed"
+  },
+  "limitsDegrees": {
+    "head": [
+      -20,
+      20
+    ],
+    "earL": [
+      -15,
+      15
+    ],
+    "earR": [
+      -15,
+      15
+    ],
+    "armL": [
+      -55,
+      55
+    ],
+    "armR": [
+      -55,
+      55
+    ],
+    "legL": [
+      -25,
+      25
+    ],
+    "legR": [
+      -25,
+      25
+    ],
+    "tail": [
+      -30,
+      30
+    ]
+  },
+  "anchor": {
+    "feet": [
+      200,
+      477
+    ],
+    "hands": {
+      "left": [
+        87,
+        380
+      ],
+      "right": [
+        313,
+        380
+      ]
+    },
+    "mouth": [
+      200,
+      212
+    ]
+  },
+  "note": "Every part is an independent transparent SVG on the same 400x500 canvas. Rotate each layer around its pivot. Replace eyes/brows/mouth variants by matching expression; viseme overrides mouth while speaking."
+}

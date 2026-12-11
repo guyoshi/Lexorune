@@ -1,5 +1,7 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 
+Biblioteca 2D de curtas (11/12/2026): rigs reutilizáveis de Lexo e Oliver em `assets/films/_shared/`, sem mudança de gate/versionamento. Revisão visual, vistas adicionais e filme específico pendentes.
+
 Ilha Studio (11/12/2026): [fechamento editorial e protocolo de piloto](../pedagogy/ISLAND_STUDIO_FINAL_REVIEW.md); prévia ampliada, metas lexicais por sentido, eficácia humana e integração oficial continuam pendentes.
 
 Arte Lexovila (11/12/2026): retratos dos 15 habitantes ligados às falas da prévia do Studio por ID; não altera gates de resgate, Vila ou versão.
