@@ -1,3 +1,5 @@
+import {LessonOralBeta} from "./LessonOralBeta";
+import type {LessonOralBetaTask} from "./lib/lesson-oral-beta";
 import {createPronunciationEngine,localPronunciationSupported,pronunciationFeedback} from "./lib/local-pronunciation";
 import type {LocalPronunciationResult} from "./lib/local-pronunciation";
 import type {VoiceHistorySink,VoiceMode} from "./lib/studio-voice-types";
@@ -11,7 +13,7 @@ import {createCourseAudioPlayer} from "./lib/course-audio";
 import {useAutoPlayback} from "./lib/use-auto-playback";
 import {beginSpeechDucking,playSfx} from "./lib/sfx";
 import {recordingQuality,acousticFrame,pronunciationTip,recordingAttemptReady} from "./lib/pronunciation-practice";
-export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=false,independent=false,assessmentTask=false,lab,onRecordingReady}:{phrase:string;variant:TargetLocale;itemId:string;onBefore?:()=>void;disabled?:boolean;independent?:boolean;assessmentTask?:boolean;onRecordingReady?:(ready:boolean)=>void;lab?:{strictness:number;threshold:number;references?:readonly string[];onTest?:VoiceHistorySink}}){
+export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=false,independent=false,assessmentTask=false,lab,onRecordingReady,oralBetaTask}:{phrase:string;variant:TargetLocale;itemId:string;onBefore?:()=>void;disabled?:boolean;independent?:boolean;assessmentTask?:boolean;oralBetaTask?:LessonOralBetaTask;onRecordingReady?:(ready:boolean)=>void;lab?:{strictness:number;threshold:number;references?:readonly string[];onTest?:VoiceHistorySink}}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [state,setState]=useState<"idle"|"permission"|"recording"|"ready"|"unavailable">("idle"),[url,setUrl]=useState(""),[quality,setQuality]=useState<ReturnType<typeof recordingQuality>>("unknown"),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
  const [recordedMs,setRecordedMs]=useState(0);
@@ -117,6 +119,7 @@ export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=f
  {feedback.kind!=="no-signal"&&<p>{feedback.kind==="practice"&&focus!==null?<>{l("Pratique: ","Practise: ")}<strong className="pronunciation-focus" lang={variant}>{report.words[focus].text}</strong></>:feedback.kind==="natural-variation"?l("Ouça e compare o ritmo.","Listen and compare the rhythm."):feedback.kind==="coverage"?l("Repita a frase completa.","Repeat the whole phrase."):l("Não consegui avaliar o áudio.","I couldn't assess the audio.")}</p>}</div>}
  {(assessment==="unavailable"||assessment==="reference"||assessment==="quiet")&&<p role="status" className="hint">{assessment==="reference"?l("Ainda não há análise para este modelo. Continue ouvindo e comparando.","Assessment is not available for this model yet. Keep listening and comparing."):assessment==="quiet"?l("A gravação ficou baixa. Tente novamente.","The recording was quiet. Try again."):assessmentError==="recording"?l("Não conseguimos preparar este áudio. Grave novamente, falando por pelo menos um segundo.","We could not prepare this audio. Record again, speaking for at least one second."):l("A avaliação local falhou. Você pode tentar reiniciar o motor ou continuar normalmente.","Local assessment failed. You can restart the engine or continue normally.")}</p>}
  </div>}
+ {oralBetaTask&&!assessmentTask&&!lab&&state==="ready"&&url&&captured.current&&<LessonOralBeta key={url} recording={captured.current} task={oralBetaTask} variant={variant} disabled={disabled} onBefore={()=>{cancelAuto();player.current.stop();stopPlayback();setAudio("idle");}}/>}
  {state==="permission"&&<p className="hint" role="status">{l("Aguardando microfone…","Waiting for microphone…")}</p>}
  {state==="recording"&&<p className="pronunciation-recording" role="status"><span aria-hidden="true"/> {l("Gravando…","Recording…")}</p>}
  {url&&<audio ref={element} preload="metadata" src={url} onPlay={()=>{onBefore?.();player.current.stop();setAudio("idle");setOwnPlaying(true);playRelease.current?.();playRelease.current=beginSpeechDucking();}} onPause={()=>{setOwnPlaying(false);playRelease.current?.();playRelease.current=null;}} onEnded={()=>{setOwnPlaying(false);playRelease.current?.();playRelease.current=null;}} onError={()=>{setOwnPlaying(false);setPlayError(true);playRelease.current?.();playRelease.current=null;}}/>}
