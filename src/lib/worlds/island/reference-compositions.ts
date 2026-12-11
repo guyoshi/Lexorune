@@ -1,6 +1,6 @@
 import type {TargetLocale,Bilingual} from "../../study/core.ts";
 import {normaliseStudyAnswer} from "../../study/core.ts";
-import {dialogueChunk} from "./reference-dialogues.ts";
+import {dialogueChunk,taughtDialogueIds} from "./reference-dialogues.ts";
 type Composition={cue:Bilingual;first:string[];second:string[];distinct?:boolean};
 const c=(pt:string,en:string,first:string[],second:string[],distinct=false):Composition=>({cue:{pt,en},first,second,distinct});
 const arrival=["hello","morning","greet-afternoon"],farewell=["bye","greet-day"],clarify=["repeat","slowly","again","understand"],states=["fine","tired","happy","sad","not-well"];
@@ -32,9 +32,45 @@ export const referenceCompositions:Record<string,Composition>={
  "island.help.3":c("Dê duas instruções diferentes a um viajante.","Give two different instructions to a traveller.",commands,commands,true)
 };
 export function compositionFor(id:string){return referenceCompositions[id];}
+// Productive slots: use only nouns already introduced in this lesson or an
+// earlier one. This is bounded semantic practice, not an unrestricted judge.
+const nounSlots=[
+ ["water","water","agua"],["map","a map","un mapa"],["ticket","a ticket","un billete"],
+ ["phone","a phone","un teléfono"],["bag","a bag","una bolsa"],["book","a book","un libro"],
+ ["key","a key","una llave"],["coffee","a coffee","un café"],["bread","some bread","pan"]
+] as const;
+export function compositionVariants(lessonId:string,variant:TargetLocale,key:string):string[]{
+ const chunk=dialogueChunk(key,variant),es=variant.startsWith("es"),known=taughtDialogueIds(lessonId,variant);
+ const base=es?[chunk.es,...chunk.aliasesEs]:[chunk.en,...chunk.aliasesEn];
+ if(!["have-map","no-ticket","need-water","like-water","want-map","coffee","bread","two-coffees","more-water","only-water"].includes(key))return base;
+ const generate=(enNoun:string,esNoun:string)=>{
+  const noun=es?esNoun:enNoun;
+  if(key==="have-map")return es?["Tengo "+noun,"Yo tengo "+noun]:["I have "+noun,"I've got "+noun,"I have got "+noun];
+  if(key==="no-ticket")return es?["No tengo "+noun,"No tengo "+noun.replace(/^(?:un|una) /,"")]:["I don't have "+noun,"I do not have "+noun,"I haven't got "+noun];
+  if(key==="need-water")return es?["Necesito "+noun,"Yo necesito "+noun]:["I need "+noun];
+  if(key==="want-map")return es?["Quiero "+noun,"Yo quiero "+noun]:["I want "+noun];
+  return es?[noun+", por favor","Quisiera "+noun,"Quisiera "+noun+", por favor","Me gustaría "+noun,"Me da "+noun+", por favor"]: [noun+", please","I'd like "+noun,"I'd like "+noun+", please","I would like "+noun,"Can I have "+noun,"Can I have "+noun+", please","Could I have "+noun+", please"];
+ };
+ const allowed=key==="coffee"?["coffee"]:key==="bread"?["bread"]:key==="two-coffees"?["two-coffees"]:key==="more-water"?["more-water"]:key==="only-water"?["only-water"]:null;
+ const slots=allowed?[
+ ["coffee","a coffee","un café"],["bread","some bread","pan"],["two-coffees","two coffees","dos cafés"],["more-water","more water","más agua"],["only-water","only water","solo agua"]
+ ]:nounSlots;
+ const forms=slots.filter(([id])=>(!allowed||allowed.includes(id))&&known.has(dialogueChunk(id,variant).id)).flatMap(([id,enNoun,esNoun])=>{
+  const regional=id==="ticket"&&variant==="es-MX"?"un boleto":id==="phone"&&variant==="es-MX"?"un celular":esNoun;
+  return generate(enNoun,regional);
+ });
+ return [...new Set([...base,...forms])];
+}
+export function compositionPattern(id:string,variant:TargetLocale):string|undefined{
+ const es=variant.startsWith("es");
+ if(id==="island.have.1")return es?"Tengo / No tengo + …":"I have / I don't have + …";
+ if(id==="island.need.1")return es?"Necesito / Quisiera / Quiero + …":"I need / I'd like / I want + …";
+ if(id==="island.need.2")return es?"Quisiera + … / …, por favor":"I'd like + … / …, please";
+ return undefined;
+}
 export function checkComposition(id:string,variant:TargetLocale,lines:string[]):boolean{
  const spec=compositionFor(id);if(!spec||lines.length!==2)return false;
- const matches=(keys:string[],line:string)=>keys.filter(k=>{const ch=dialogueChunk(k,variant);return (variant.startsWith("es")?[ch.es,...ch.aliasesEs]:[ch.en,...ch.aliasesEn]).some(a=>normaliseStudyAnswer(a)===normaliseStudyAnswer(line));});
+ const matches=(keys:string[],line:string)=>keys.filter(k=>{return compositionVariants(id,variant,k).some(a=>normaliseStudyAnswer(a)===normaliseStudyAnswer(line));});
  const first=matches(spec.first,lines[0]),second=matches(spec.second,lines[1]);
  return first.some(a=>second.some(b=>!spec.distinct||a!==b));
 }
