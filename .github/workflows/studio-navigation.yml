@@ -1,0 +1,106 @@
+name: Studio navigation responsive checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/studio-navigation.yml'
+      - 'src/Studio.tsx'
+      - 'src/studio-navigation.css'
+      - 'src/styles.css'
+      - 'src/lib/studio-navigation.ts'
+      - 'src/StudioNativeAi.tsx'
+      - 'src/StudioGroqQuota.tsx'
+      - 'src/GuardianAudioBeta.tsx'
+      - 'src/LearnerApp.tsx'
+      - 'tests/studio-preview.*'
+permissions:
+  contents: read
+jobs:
+  responsive-navigation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm ci
+          npm install --no-save --package-lock=false playwright@1.55.0
+      - name: Verify categories, shortcuts and responsive tool entry
+        run: |
+          VITE_SUPABASE_URL=https://studio-fixture.supabase.co VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_studio_fixture npm run dev -- --host 127.0.0.1 >/tmp/studio-nav.log 2>&1 &
+          node --experimental-strip-types --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium,devices} from 'playwright';
+          import {studioGroups,studioTools,studioShortcuts} from './src/lib/studio-navigation.ts';
+          const origin='http://127.0.0.1:5173';
+          for(let i=0;i<30;i++){try{if((await fetch(origin+'/tests/studio-preview.html')).ok)break;}catch{}await new Promise(r=>setTimeout(r,500));}
+          const browser=await chromium.launch({channel:'chrome',headless:true});
+          const metrics={profiles:4,onboarded:3,active7:2,started7:8,completed7:5,review7:12,daily:Array.from({length:7},(_,i)=>({day:'2026-01-0'+(i+1),active:i%3,reviews:i}))};
+          try{
+            for(const [name,opts] of [['desktop',{viewport:{width:1366,height:768}}],['mobile',{...devices['Pixel 7']}],['small',{...devices['Pixel 7'],viewport:{width:360,height:640}}]]){
+              const c=await browser.newContext({...opts,locale:'pt-BR'});
+              await c.addInitScript(()=>{if(window.top!==window)return;const now=Math.floor(Date.now()/1000),user={id:'synthetic-user',aud:'authenticated',role:'authenticated',app_metadata:{},user_metadata:{},created_at:'2026-01-01T00:00:00Z'};const token=btoa(JSON.stringify({alg:'HS256',typ:'JWT'}))+'.'+btoa(JSON.stringify({sub:user.id,exp:now+3600,role:'authenticated'}))+'.fixture';try{localStorage.setItem('sb-studio-fixture-auth-token',JSON.stringify({access_token:token,refresh_token:'fixture-refresh',token_type:'bearer',expires_in:3600,expires_at:now+3600,user}));}catch{}});
+              const p=await c.newPage(),errors=[],providerCalls=[];
+              p.on('pageerror',e=>errors.push(e.message));
+              await c.route('https://studio-fixture.supabase.co/**',async route=>{
+                const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
+                if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+                let b=null;try{b=route.request().postDataJSON();}catch{}
+                if(b?.action==='snapshot')return route.fulfill({status:200,headers,json:{admin:true,metrics,validations:[],asOf:'2026-01-07T12:00:00Z'}});
+                if(b?.action==='access')return route.fulfill({status:200,headers,json:{admin:true}});
+                if(b?.action==='quota-status')return route.fulfill({status:200,headers,json:{ownerDevelopment:true,enabled:true,quotas:[{model:'whisper-large-v3',observed_at:'2026-01-07T12:00:00Z',http_status:200,requests_limit:2000,requests_remaining:1700,tokens_limit:null,tokens_remaining:null,requests_reset:null,tokens_reset:null,retry_after:null}],betaToday:[]}});
+                if(b?.action==='status')return route.fulfill({status:200,headers,json:{enabled:true,keyConfigured:true,model:'openai/gpt-oss-20b',limits:{completion:512},dailyCalls:3,dayReserved:20,monthCalls:3,monthReserved:20,monthInput:10,monthOutput:10,unknownUsage:0,recent:[]}});
+                if(['guardian-transcribe','test','speak','transcribe'].includes(b?.action))providerCalls.push(b.action);
+                return route.fulfill({status:403,headers,json:{admin:false}});
+              });
+              await p.goto(origin+'/tests/studio-preview.html?oral-beta=1');
+              const nav=p.locator('.studio-goal-nav'),main=p.locator('.studio-content');
+              const fit=async()=>{const d=await p.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.w+2,name+' '+JSON.stringify(d));};
+              await main.locator('.studio-shortcuts').waitFor();
+              assert.equal(await nav.locator('[data-studio-group]').count(),4);
+              assert.equal(await main.locator('.studio-shortcuts [data-studio-tool]').count(),studioShortcuts.length);
+              for(const g of studioGroups)assert.equal(await nav.locator('[data-studio-group="'+g.id+'"]').isVisible(),true);
+              await fit();await p.screenshot({path:'studio-nav-'+name+'-home.png',fullPage:true});
+              const group=async id=>{await nav.locator('[data-studio-group="'+id+'"]').click();const g=studioGroups.find(x=>x.id===id);await p.locator('.studio-content[data-studio-page="'+g.landing+'"]').waitFor();};
+              for(const g of studioGroups.filter(x=>x.id!=='home')){
+                await group(g.id);
+                assert.equal(await main.locator('[data-studio-tool]').count(),studioTools.filter(t=>t.group===g.id).length);
+                for(const t of studioTools.filter(t=>t.group===g.id))assert.ok(await main.locator('[data-studio-tool="'+t.id+'"]').isVisible());
+                await fit();await p.screenshot({path:'studio-nav-'+name+'-'+g.id+'.png',fullPage:true});
+              }
+              await group('home');
+              const shortcuts=main.locator('.studio-shortcuts');
+              await shortcuts.locator('[data-studio-tool="oral"]').click();
+              await main.getByRole('heading',{name:'Avaliação oral',exact:true}).waitFor();
+              await main.locator('.beta-record').waitFor();await fit();
+              assert.equal(await main.locator('h2#heading').count(),0);
+              await p.screenshot({path:'studio-nav-'+name+'-oral.png',fullPage:true});
+              await main.locator('.studio-tool-trail button').click();
+              await p.locator('.studio-content[data-studio-page="learning-home"]').waitFor();
+              await group('home');
+              await shortcuts.locator('[data-studio-tool="quotas"]').click();
+              await main.getByRole('heading',{name:'Cotas Groq',exact:false}).waitFor();
+              await main.getByRole('progressbar',{name:'Chamadas/dia'}).waitFor();
+              await main.getByRole('heading',{name:'Consumo de IA'}).waitFor();await fit();
+              await p.screenshot({path:'studio-nav-'+name+'-quotas.png',fullPage:true});
+              if(name==='desktop'){
+                await nav.locator('[data-studio-tool="ai"]').click();
+                await main.getByRole('heading',{name:'IA integrada · piloto'}).waitFor();
+                assert.equal(await main.getByRole('heading',{name:'Cotas Groq',exact:false}).count(),0);
+              }
+              assert.deepEqual(errors,[]);assert.deepEqual(providerCalls,[]);
+              console.log(name,'four categories, all tool entries, oral and quota shortcuts, no overflow or AI calls passed');
+              await c.close();
+            }
+          }finally{await browser.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-navigation-screenshots
+          path: studio-nav-*.png
+          retention-days: 7
+          if-no-files-found: warn
