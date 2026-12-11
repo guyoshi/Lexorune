@@ -1,5 +1,5 @@
 line_id,character,locale,text,intent,file,start_s,end_s,slot_s,notes
-L01,lexo,en-US,"Welcome to our village!","Caloroso, braços abertos para a vila.",audio/voices/en-US/L01-lexo.wav,3.90,5.48,1.58,"Pausa de 0,5–1 s entre falantes; não acelerar."
+L01,lexo,en-US,"Welcome to our village!","Caloroso, braços abertos para a vila.",audio/voices/en-US/L01-lexo.wav,3.90,5.52,1.62,"Pausa de 0,5–1 s entre falantes; não acelerar."
 L02,charlie,en-US,"My name is Charlie and I live here.","Simpático, mão no peito.",audio/voices/en-US/L02-charlie.wav,8.40,10.17,1.77,"Pausa de 0,5–1 s entre falantes; não acelerar."
 L03,charlie,en-US,"Where are you from?","Curioso, cabeça inclinada.",audio/voices/en-US/L03-charlie.wav,11.40,12.28,0.88,"Pausa de 0,5–1 s entre falantes; não acelerar."
 L04,oliver,en-US,"I'm from Brazil.","Tímido, orgulhoso, mostra o mapa.",audio/voices/en-US/L04-oliver.wav,13.90,14.93,1.03,"Pausa de 0,5–1 s entre falantes; não acelerar."
@@ -14,8 +14,8 @@ L12,charlie,en-US,"The book is on the table.","Aponta o livro na mesa.",audio/vo
 L13,charlie,en-US,"Can you cook?","Curioso, ao lado da panela.",audio/voices/en-US/L13-charlie.wav,53.20,54.01,0.81,"Pausa de 0,5–1 s entre falantes; não acelerar."
 L14,oliver,en-US,"I can cook but I can't drive.","Honesto, mexe a colher e finge volante.",audio/voices/en-US/L14-oliver.wav,55.80,58.05,2.25,"Pausa de 0,5–1 s entre falantes; não acelerar."
 L15,charlie,en-US,"I can help you.","Gentil, mão no ombro.",audio/voices/en-US/L15-charlie.wav,59.60,60.58,0.98,"Pausa de 0,5–1 s entre falantes; não acelerar."
-L16,lexo,en-US,"They're our friends.","Feliz, aponta para os dois.",audio/voices/en-US/L16-lexo.wav,64.20,65.54,1.34,"Pausa de 0,5–1 s entre falantes; não acelerar."
-L01,lexo,es-MX,"¡Bienvenido a nuestro pueblo!","Caloroso, braços abertos para a vila.",audio/voices/es-MX/L01-lexo.wav,3.90,5.48,1.58,"ES formal (usted); Ana feminino (perdida). Pausa de 0,5–1 s entre falantes; não acelerar."
+L16,lexo,en-US,"They're our friends.","Feliz, aponta para os dois.",audio/voices/en-US/L16-lexo.wav,64.20,65.45,1.25,"Pausa de 0,5–1 s entre falantes; não acelerar."
+L01,lexo,es-MX,"¡Bienvenido a nuestro pueblo!","Caloroso, braços abertos para a vila.",audio/voices/es-MX/L01-lexo.wav,3.90,5.52,1.62,"ES formal (usted); Ana feminino (perdida). Pausa de 0,5–1 s entre falantes; não acelerar."
 L02,charlie,es-MX,"Me llamo Chispín y vivo aquí.","Simpático, mão no peito.",audio/voices/es-MX/L02-charlie.wav,8.40,10.17,1.77,"ES formal (usted); Ana feminino (perdida). Pausa de 0,5–1 s entre falantes; não acelerar."
 L03,charlie,es-MX,"¿De dónde eres?","Curioso, cabeça inclinada.",audio/voices/es-MX/L03-charlie.wav,11.40,12.28,0.88,"ES formal (usted); Ana feminino (perdida). Pausa de 0,5–1 s entre falantes; não acelerar."
 L04,oliver,es-MX,"Soy de Brasil.","Tímido, orgulhoso, mostra o mapa.",audio/voices/es-MX/L04-oliver.wav,13.90,14.93,1.03,"ES formal (usted); Ana feminino (perdida). Pausa de 0,5–1 s entre falantes; não acelerar."
@@ -30,4 +30,4 @@ L12,charlie,es-MX,"El libro está sobre la mesa.","Aponta o livro na mesa.",audi
 L13,charlie,es-MX,"¿Sabes cocinar?","Curioso, ao lado da panela.",audio/voices/es-MX/L13-charlie.wav,53.20,54.01,0.81,"ES formal (usted); Ana feminino (perdida). Pausa de 0,5–1 s entre falantes; não acelerar."
 L14,oliver,es-MX,"Sé cocinar, pero no sé manejar.","Honesto, mexe a colher e finge volante.",audio/voices/es-MX/L14-oliver.wav,55.80,58.05,2.25,"ES formal (usted); Ana feminino (perdida). Pausa de 0,5–1 s entre falantes; não acelerar."
 L15,charlie,es-MX,"Puedo ayudarte.","Gentil, mão no ombro.",audio/voices/es-MX/L15-charlie.wav,59.60,60.58,0.98,"ES formal (usted); Ana feminino (perdida). Pausa de 0,5–1 s entre falantes; não acelerar."
-L16,lexo,es-MX,"Son nuestros amigos.","Feliz, aponta para os dois.",audio/voices/es-MX/L16-lexo.wav,64.20,65.54,1.34,"ES formal (usted); Ana feminino (perdida). Pausa de 0,5–1 s entre falantes; não acelerar."
+L16,lexo,es-MX,"Son nuestros amigos.","Feliz, aponta para os dois.",audio/voices/es-MX/L16-lexo.wav,64.20,65.45,1.25,"ES formal (usted); Ana feminino (perdida). Pausa de 0,5–1 s entre falantes; não acelerar."

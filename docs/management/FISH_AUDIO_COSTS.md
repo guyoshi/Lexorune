@@ -32,7 +32,8 @@ Só a mesma voz com o mesmo texto não custa de novo (o arquivo é copiado). Var
 | 10/12/2026 | Livro — es-ES com vozes de Espanha | 14 falas | 257 | substitui cópia das vozes MX |
 | 11/12/2026 | Filme I-060 Welcome to our village — en-US | 16 falas | 580 | Lexo=Rune, Charlie=man-1, Oliver=Verity (a validar) |
 | 11/12/2026 | Filme I-060 Bienvenido a nuestro pueblo — es-MX | 16 falas + testes | 596 | Lexo=Rune, Chispín=man-1, Saltín=Gilberto Mora (a validar) |
-| | **Total acumulado** | **115 gerações** | **2.477** | ver saldo com `get_credit_balance` |
+| 11/12/2026 | Filme I-060 — Lexo (L01, L16) com a voz oficial do Lexo, en-US e57e63ff… e es-MX com a voz es-ES e1188eae… | 4 falas | 93 | substitui Rune nessas falas |
+| | **Total acumulado** | **119 gerações** | **2.570** | ver saldo com `get_credit_balance` |
 
 ## Elenco usado (IDs Fish)
 | Papel | EN (en-US) | ES (es-MX) |

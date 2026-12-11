@@ -89,7 +89,7 @@
       "id": "L01",
       "speaker": "lexo",
       "start": 3.9,
-      "end": 5.48,
+      "end": 5.52,
       "en": "Welcome to our village!",
       "es": "¡Bienvenido a nuestro pueblo!",
       "pt": "Bem-vindo à nossa vila!",
@@ -299,7 +299,7 @@
       "id": "L16",
       "speaker": "lexo",
       "start": 64.2,
-      "end": 65.54,
+      "end": 65.45,
       "en": "They're our friends.",
       "es": "Son nuestros amigos.",
       "pt": "São nossos amigos.",
@@ -345,60 +345,64 @@
   "sfx": [
     {
       "id": "steps-a",
-      "file": "audio/sfx/steps.mp3",
+      "file": "../_shared/audio/sfx/village-steps.webm",
       "at": 0.5,
       "gain": 0.3
     },
     {
       "id": "steps-b",
-      "file": "audio/sfx/steps.mp3",
+      "file": "../_shared/audio/sfx/village-steps.webm",
       "at": 5.6,
       "gain": 0.25
     },
     {
       "id": "steps-c",
-      "file": "audio/sfx/steps.mp3",
+      "file": "../_shared/audio/sfx/village-steps.webm",
       "at": 20.6,
       "gain": 0.3
     },
     {
       "id": "steps-d",
-      "file": "audio/sfx/steps.mp3",
+      "file": "../_shared/audio/sfx/village-steps.webm",
       "at": 29,
       "gain": 0.28
     },
     {
       "id": "paper-a",
-      "file": "audio/sfx/paper.mp3",
+      "file": "../_shared/audio/sfx/village-paper.webm",
       "at": 36.2,
       "gain": 0.45
     },
     {
       "id": "chime",
-      "file": "audio/sfx/chime.mp3",
+      "file": "../_shared/audio/sfx/village-chime.webm",
       "at": 41,
       "gain": 0.35
     },
     {
       "id": "paper-b",
-      "file": "audio/sfx/paper.mp3",
+      "file": "../_shared/audio/sfx/village-paper.webm",
       "at": 46.4,
       "gain": 0.4
     },
     {
       "id": "simmer",
-      "file": "audio/sfx/simmer.mp3",
+      "file": "../_shared/audio/sfx/village-simmer.webm",
       "at": 52,
       "gain": 0.3
     },
     {
       "id": "chime-b",
-      "file": "audio/sfx/chime.mp3",
+      "file": "../_shared/audio/sfx/village-chime.webm",
       "at": 66,
       "gain": 0.3
     }
   ],
-  "ambience": "audio/ambience/village-day.mp3",
+  "ambience": {
+    "file": "../_shared/audio/ambience/village-day.webm",
+    "gain": 0.22,
+    "duckTo": 0.12
+  },
   "rights": {
     "origin": "Original Lexorune (animação, cenário, personagens e efeitos sintetizados)",
     "thirdParty": "nenhum",

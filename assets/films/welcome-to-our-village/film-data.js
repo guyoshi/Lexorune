@@ -27,7 +27,7 @@ window.FILM = {
   videos: { en: "en-US", es: "es-MX" },
   status: "Vozes Fish (elenco fixo; Oliver/Saltín a validar). Assistir não conta como domínio.",
   lines: [
-    { id: "L01", speaker: "lexo",    start: 3.9,  end: 5.48,  en: "Welcome to our village!",           es: "¡Bienvenido a nuestro pueblo!",       pt: "Bem-vindo à nossa vila!",            intent: "Caloroso, braços abertos para a vila." },
+    { id: "L01", speaker: "lexo",    start: 3.9,  end: 5.52,  en: "Welcome to our village!",           es: "¡Bienvenido a nuestro pueblo!",       pt: "Bem-vindo à nossa vila!",            intent: "Caloroso, braços abertos para a vila." },
     { id: "L02", speaker: "charlie", start: 8.4,  end: 10.17, en: "My name is Charlie and I live here.", es: "Me llamo Chispín y vivo aquí.",       pt: "Meu nome é Charlie e eu moro aqui.", intent: "Simpático, mão no peito." },
     { id: "L03", speaker: "charlie", start: 11.4, end: 12.28, en: "Where are you from?",               es: "¿De dónde eres?",                     pt: "De onde você é?",                    intent: "Curioso, cabeça inclinada." },
     { id: "L04", speaker: "oliver",  start: 13.9, end: 14.93, en: "I'm from Brazil.",                  es: "Soy de Brasil.",                      pt: "Sou do Brasil.",                     intent: "Tímido, orgulhoso, mostra o mapa." },
@@ -42,7 +42,7 @@ window.FILM = {
     { id: "L13", speaker: "charlie", start: 53.2, end: 54.01, en: "Can you cook?",                     es: "¿Sabes cocinar?",                     pt: "Você sabe cozinhar?",                intent: "Curioso, ao lado da panela." },
     { id: "L14", speaker: "oliver",  start: 55.8, end: 58.05, en: "I can cook but I can't drive.",     es: "Sé cocinar, pero no sé manejar.",     pt: "Sei cozinhar, mas não sei dirigir.", intent: "Honesto, mexe a colher e finge volante." },
     { id: "L15", speaker: "charlie", start: 59.6, end: 60.58, en: "I can help you.",                   es: "Puedo ayudarte.",                     pt: "Posso ajudar você.",                 intent: "Gentil, mão no ombro." },
-    { id: "L16", speaker: "lexo",    start: 64.2, end: 65.54, en: "They're our friends.",              es: "Son nuestros amigos.",                pt: "São nossos amigos.",                 intent: "Feliz, aponta para os dois." }
+    { id: "L16", speaker: "lexo",    start: 64.2, end: 65.45, en: "They're our friends.",              es: "Son nuestros amigos.",                pt: "São nossos amigos.",                 intent: "Feliz, aponta para os dois." }
   ],
   glossary: [
     { en: "Where are you from?", es: "¿De dónde eres?", pt: "De onde você é?", en_gloss: "Asks about someone's country or city." },
