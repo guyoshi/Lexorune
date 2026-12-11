@@ -12,6 +12,10 @@ on:
       - 'src/lib/review.ts'
       - 'tests/guardian.test.mjs'
       - 'tests/guardian-intent.test.mjs'
+      - 'tests/guardian-beta.test.mjs'
+      - 'supabase/functions/guardian-audio-beta/**'
+      - 'src/GuardianAudioBeta.tsx'
+      - 'src/lib/guardian-recording.ts'
       - 'supabase/functions/_shared/guardian-*.ts'
       - 'supabase/functions/guardian-audio-pilot/**'
       - 'src/GuardianIntentSpeech.tsx'
@@ -50,7 +54,7 @@ jobs:
           if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
       - name: Guardian logic and TypeScript
         run: |
-          node --experimental-strip-types --test tests/guardian.test.mjs tests/guardian-intent.test.mjs tests/lesson-review.test.mjs tests/village-preview.test.mjs
+          node --experimental-strip-types --test tests/guardian.test.mjs tests/guardian-intent.test.mjs tests/guardian-beta.test.mjs tests/lesson-review.test.mjs tests/village-preview.test.mjs
           npm run typecheck
       - name: Disposable SQL rescue fixture (no production connection)
         env:
