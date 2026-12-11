@@ -1,4 +1,5 @@
 import {localTravelReply} from "./travel-canon.ts";
+import {observeGroqQuota} from "../_shared/groq-quota.ts";
 import {localCanonReply} from "./canon.ts";
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {parsePilotInput,pilotMessages,pilotReservation,parsePilotReply,pilotModel,pilotMaxCompletion,worldPackMessages,parseWorldPackReply,parseCompanionChoices,companionMessages,parseCompanionReply,chatFreeEnds,chatSpeechText,chatReplyHash,chatAudioKey,lexoGuard,localLexoRedirect,contextualLexoMessages,parseContextualLexoReply,safeguardModel,moderationMessages,moderationAllows,asrModel,asrFileExtension,cleanTranscript,mergeMemoryFacts,relevantMemoryFacts,explicitInterestDetail,explicitForget} from "./protocol.ts";
@@ -22,6 +23,7 @@ Deno.serve(async req=>{
  const admin=createClient(Deno.env.get("SUPABASE_URL")!,secret,{auth:{persistSession:false,autoRefreshToken:false}});
  const user=await admin.auth.getUser(token);if(user.error||!user.data.user)return reply({error:"auth"},401);
  if(user.data.user.id!==uid||!user.data.user.email_confirmed_at)return reply({error:"forbidden"},403);
+ const observe=(model:string,response:Response)=>observeGroqQuota(model,response,row=>admin.from("lexorune_groq_quota_latest").upsert(row,{onConflict:"model"}));
  // Curriculum and learner data are deliberately not granted to service_role.
  // Use the verified learner JWT and existing ownership RLS; keep billing/ledger privileged.
  let publicKey=Deno.env.get("SUPABASE_ANON_KEY")??"";
@@ -62,6 +64,7 @@ Deno.serve(async req=>{
   let text:string|null=null,seconds:number|null=null,ok=false;
   try{const upload=new FormData();upload.set("file",audio,"recording."+ext);upload.set("model",asrModel);upload.set("response_format","verbose_json");upload.set("temperature","0");
    const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
+   await observe(asrModel,response);
    if(response.ok){const data=await response.json();seconds=typeof data.duration==="number"&&Number.isFinite(data.duration)&&data.duration>=0?data.duration:null;text=cleanTranscript(data.text);ok=!!text;}
   }catch{/* no automatic retry, no audio persistence */}
   const settled=await admin.from("lexorune_ai_pilot_usage").update({status:ok?"ok":"failed",input_tokens:0,output_tokens:0,audio_seconds:seconds,elapsed_ms:Math.min(120000,Date.now()-start)}).eq("request_id",b.requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
@@ -203,6 +206,7 @@ Deno.serve(async req=>{
   if(row.error)return "unavailable";
   const started=Date.now();let allowed=false,measured=false,inp:number|null=null,out:number|null=null;
   try{const response=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:safeguardModel,messages,max_completion_tokens:256,reasoning_effort:"low",response_format:{type:"json_object"},temperature:0}),signal:AbortSignal.timeout(12000)});
+   await observe(safeguardModel,response);
    if(response.ok){const data=await response.json();inp=safeCount(data.usage?.prompt_tokens);out=safeCount(data.usage?.completion_tokens);measured=inp!==null&&out!==null;allowed=measured&&moderationAllows(data.choices?.[0]?.message?.content);}
   }catch{}
   const saved=await admin.from("lexorune_ai_pilot_usage").update({status:measured?"ok":"failed",input_tokens:inp,output_tokens:out,elapsed_ms:Math.min(120000,Date.now()-started)}).eq("request_id",checkId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
@@ -218,6 +222,7 @@ Deno.serve(async req=>{
  let inputTokens:number|null=null,outputTokens:number|null=null,status="failed",result=null;
  try{
   const response=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:pilotModel,messages,max_completion_tokens:pilotMaxCompletion,reasoning_effort:"low",response_format:{type:"json_object"},temperature:0.2}),signal:AbortSignal.timeout(25000)});
+  await observe(pilotModel,response);
   if(response.ok){const data=await response.json();inputTokens=safeCount(data.usage?.prompt_tokens);outputTokens=safeCount(data.usage?.completion_tokens);result=worldOptions?parseWorldPackReply(data.choices?.[0]?.message?.content,worldOptions):companionOptions?parseCompanionReply(data.choices?.[0]?.message?.content,companionOptions):course&&chatInput?parseContextualLexoReply(data.choices?.[0]?.message?.content,chatInput,course):parsePilotReply(data.choices?.[0]?.message?.content);if(result&&inputTokens!==null&&outputTokens!==null)status="ok";}
  }catch{/* No retry; uncertain provider usage remains reserved. */}
  if(status==="ok"&&moderateChat&&result&&"feedback" in result&&typeof result.feedback==="string"){const decision=await moderate([result.feedback,result.next,"memoryFacts" in result?JSON.stringify(result.memoryFacts):"","activitySlot" in result?JSON.stringify(result.activitySlot):""].filter(Boolean).join(" "),"output");if(decision==="unavailable")result={feedback:chatInput?.ui==="en-GB"?"I couldn’t prepare a reply just now. Try again later.":"Não consegui preparar uma resposta agora. Tente novamente mais tarde.",outcome:"uncertain",next:"",newExpression:null,memoryInterest:null,memoryFacts:[]};else if(decision==="block")result={...localLexoRedirect(chatInput?.ui??"pt-BR","redirect"),memoryInterest:null,memoryFacts:[]};}

@@ -4,6 +4,8 @@ import {guardianIntentRevision,oralIntent} from "../_shared/guardian-intent.ts";
 import {guardianWavDuration} from "../_shared/guardian-wav.ts";
 import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,betaSemanticModel} from "../_shared/guardian-beta-hybrid.ts";
 import type {BetaSemanticVerdict} from "../_shared/guardian-beta-hybrid.ts";
+import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
+const creator="8952017f-b1a7-4bd0-91f2-c6bd83e7299c";
 // Voluntary adult beta outside lessons. Never creates official receipts, runs, approvals or rescues.
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
 const uuid=(x:unknown):x is string=>typeof x==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
@@ -23,7 +25,9 @@ Deno.serve(async(req)=>{
  const user=await admin.auth.getUser(token);
  if(user.error||!user.data.user)return reply({error:"auth"},401);
  if(!user.data.user.email_confirmed_at||user.data.user.is_anonymous)return reply({error:"forbidden"},403);
- const uid=user.data.user.id;
+ const uid=user.data.user.id,owner=uid===creator;
+ const observe=(model:string,response:Response)=>observeGroqQuota(model,response,row=>admin.from("lexorune_groq_quota_latest").upsert(row,{onConflict:"model"}));
+ async function retry(model:string){try{const q=await admin.from("lexorune_groq_quota_latest").select("http_status,retry_after,observed_at").eq("model",model).maybeSingle();return q.error?0:quotaRetrySeconds(q.data);}catch{return 0;}}
  let publicKey=Deno.env.get("SUPABASE_ANON_KEY")??"";const pk=Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");if(pk){const keys=JSON.parse(pk);if(typeof keys.default==="string")publicKey=keys.default;}
  if(!publicKey)return reply({error:"unavailable"},503);
  const learner=createClient(Deno.env.get("SUPABASE_URL")!,publicKey,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
@@ -32,12 +36,14 @@ Deno.serve(async(req)=>{
  if(profile.error||!profile.data?.onboarding_complete||typeof profile.data.birth_date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(profile.data.birth_date)||profile.data.birth_date>cutoff.toISOString().slice(0,10))return reply({error:"adult_beta_only"},403);
  const key=Deno.env.get("LEXORUNE_GROQ_API_KEY")?.trim();
  const enabled=Deno.env.get("LEXORUNE_AI_PILOT_ENABLED")==="true"&&Deno.env.get("LEXORUNE_AI_FREE_ACCOUNT_CONFIRMED")==="true"&&Deno.env.get("LEXORUNE_ASR_ENABLED")!=="false"&&!!key;
- if(!enabled)return reply({error:"asr_disabled"},409);
- const contentType=req.headers.get("content-type")??"";
- if(!contentType.startsWith("multipart/form-data")||Number(req.headers.get("content-length")??0)>510000)return reply({error:"invalid"},400);
+ const contentType=req.headers.get("content-type")??"",isJson=contentType.startsWith("application/json"),maxBody=isJson?1024:510000;
+ if(isJson&&!owner)return reply({error:"forbidden"},403);
+ if(!isJson&&!contentType.startsWith("multipart/form-data")||Number(req.headers.get("content-length")??0)>maxBody)return reply({error:"invalid"},400);
  const reader=req.body?.getReader();if(!reader)return reply({error:"invalid"},400);
- const chunks:Uint8Array[]=[];let size=0;while(true){const part=await reader.read();if(part.done)break;size+=part.value.byteLength;if(size>510000){await reader.cancel();return reply({error:"size"},413);}chunks.push(part.value);}
+ const chunks:Uint8Array[]=[];let size=0;while(true){const part=await reader.read();if(part.done)break;size+=part.value.byteLength;if(size>maxBody){await reader.cancel();return reply({error:"size"},413);}chunks.push(part.value);}
  const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.byteLength;}
+ if(isJson){const body=JSON.parse(new TextDecoder().decode(bytes));if(body?.action!=="quota-status")return reply({error:"invalid"},400);const [quota,usage]=await Promise.all([admin.from("lexorune_groq_quota_latest").select("*").order("model"),admin.rpc("lexorune_guardian_beta_usage_today")]);if(quota.error||usage.error)return reply({error:"ledger_unavailable"},503);return reply({quotas:quota.data??[],betaToday:usage.data??[],enabled,ownerDevelopment:true});}
+ if(!enabled)return reply({error:"asr_disabled"},409);
  const form=await new Response(bytes,{headers:{"Content-Type":contentType}}).formData();
  const requestId=form.get("requestId"),f=form.get("guardianForm"),o=form.get("guardianOrdinal"),locale=form.get("guardianLocale"),audio=form.get("audio");
  const guardianForm=typeof f==="string"&&/^[0-3]$/.test(f)?Number(f):-1,ordinal=typeof o==="string"&&/^(0|2|3|7|9)$/.test(o)?Number(o):-1;
@@ -46,21 +52,25 @@ Deno.serve(async(req)=>{
  const hybrid=form.get("betaMode")==="hybrid",model=hybrid?betaAsrModel(form.get("asrModel")):"whisper-large-v3-turbo";if(!model)return reply({error:"invalid_model"},400);
  // No provider call and no quota reservation for near-silent audio.
  if(hybrid&&betaNearSilence(wav))return reply({result:"uncertain",reason:"no_speech",transcript:null,elapsedMs:0,official:false,rubric:guardianIntentRevision,model,source:"local"});
- // Atomic per-account/day and global lifetime budget, including failed provider calls.
- const reserved=await admin.rpc("lexorune_guardian_beta_reserve",{p_user:uid,p_request:requestId,p_locale:locale,p_form:guardianForm,p_ordinal:ordinal,p_audio_ms:ms});
+ // Only the confirmed creator in the settings hybrid beta bypasses internal volume counters.
+ const wait=await retry(model);if(wait>0)return reply({error:"provider_rate_limit",retryAfter:wait},429);
+ const reserved=await admin.rpc(owner&&hybrid?"lexorune_guardian_beta_owner_reserve":"lexorune_guardian_beta_reserve",{p_user:uid,p_request:requestId,p_locale:locale,p_form:guardianForm,p_ordinal:ordinal,p_audio_ms:ms});
  if(reserved.error||reserved.data!=="reserved")return reply({error:["daily_limit","global_limit","busy","duplicate"].includes(reserved.data)?reserved.data:"not_reserved"},429);
  const started=Date.now();
- let result:ReturnType<typeof gradeGuardianProviderAudio>|BetaSemanticVerdict|null=null,transcript:string|null=null,source="rules",semanticInput:number|null=null,semanticOutput:number|null=null;
+ let result:ReturnType<typeof gradeGuardianProviderAudio>|BetaSemanticVerdict|null=null,transcript:string|null=null,source="rules",semanticInput:number|null=null,semanticOutput:number|null=null,semanticAttempted=false,providerLimited=false,retryAfter:number|null=null;
  try{
+  const configured=await admin.from("guardian_beta_attempts").update({asr_model:model}).eq("request_id",requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();if(configured.error||!configured.data)throw Error("ledger");
   const upload=new FormData();upload.set("file",audio,"recording.wav");upload.set("model",model);upload.set("response_format","verbose_json");upload.set("temperature","0");if(!hybrid)upload.set("language",locale.startsWith("es")?"es":"en");
   const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
+  const snapshot=await observe(model,response);if(response.status===429){providerLimited=true;retryAfter=snapshot?.retry_after??null;}
   if(response.ok){const data=await response.json();result=gradeGuardianProviderAudio(guardianForm,ordinal,locale,data);if(typeof data.text==="string"&&data.text.length<=240&&!/[<>\u0000-\u001f]/u.test(data.text))transcript=data.text.trim()||null;
-   if(hybrid&&result.reason==="meaning_uncertain"&&transcript){const messages=betaSemanticMessages(guardianForm,ordinal,locale,transcript);if(messages){source="semantic_unavailable";try{const verdict=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:betaSemanticModel,messages,max_completion_tokens:256,reasoning_effort:"low",response_format:{type:"json_object"},temperature:0}),signal:AbortSignal.timeout(12000)});if(verdict.ok){const d=await verdict.json();const count=(n:unknown)=>typeof n==="number"&&Number.isInteger(n)&&n>=0&&n<=10000?n:null;semanticInput=count(d.usage?.prompt_tokens);semanticOutput=count(d.usage?.completion_tokens);const judged=parseBetaSemantic(d.choices?.[0]?.message?.content);if(judged&&semanticInput!==null&&semanticOutput!==null){result=judged;source="semantic";}}}catch{/* preserve uncertain result; no retry */}}}
+   if(hybrid&&result.reason==="meaning_uncertain"&&transcript){const messages=betaSemanticMessages(guardianForm,ordinal,locale,transcript);if(messages){source="semantic_unavailable";if(await retry(betaSemanticModel)>0){source="semantic_rate_limit";}else try{semanticAttempted=true;const verdict=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:betaSemanticModel,messages,max_completion_tokens:256,reasoning_effort:"low",response_format:{type:"json_object"},temperature:0}),signal:AbortSignal.timeout(12000)});await observe(betaSemanticModel,verdict);if(verdict.status===429)source="semantic_rate_limit";if(verdict.ok){const d=await verdict.json();const count=(n:unknown)=>typeof n==="number"&&Number.isInteger(n)&&n>=0&&n<=10000?n:null;semanticInput=count(d.usage?.prompt_tokens);semanticOutput=count(d.usage?.completion_tokens);const judged=parseBetaSemantic(d.choices?.[0]?.message?.content);if(judged&&semanticInput!==null&&semanticOutput!==null){result=judged;source="semantic";}}}catch{/* preserve uncertain result; no retry */}}}
   }
  }catch{/* No automatic retry, no transcript or audio stored. */}
  const elapsedMs=Math.min(120000,Date.now()-started);
- const settled=await admin.from("guardian_beta_attempts").update({status:result?.result??"unavailable",reason:result?.reason==="other_language"?"checked":result?.reason??"provider_unavailable",elapsed_ms:elapsedMs}).eq("request_id",requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
+ const settled=await admin.from("guardian_beta_attempts").update({status:result?.result??"unavailable",reason:result?.reason==="other_language"?"checked":result?.reason??"provider_unavailable",elapsed_ms:elapsedMs,semantic_attempted:semanticAttempted,semantic_input_tokens:semanticInput,semantic_output_tokens:semanticOutput}).eq("request_id",requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
  if(settled.error||!settled.data)return reply({error:"ledger_unavailable"},503);
+ if(providerLimited)return reply({error:"provider_rate_limit",retryAfter},429);
  return result?reply({...result,transcript,elapsedMs,official:false,rubric:guardianIntentRevision,...(hybrid?{model,source,semanticInput,semanticOutput}:{})}):reply({error:"transcription_unavailable"},503);
  }catch{return reply({error:"unavailable"},503);}
 });
