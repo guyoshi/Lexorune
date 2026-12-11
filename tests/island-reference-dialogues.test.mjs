@@ -1,7 +1,7 @@
 import {referenceInventory} from "../src/lib/worlds/island/reference-inventory.ts";
 import {readFileSync} from "node:fs";
 import {referenceActivities} from "../src/lib/worlds/island/reference-lessons.ts";
-import {referenceCompositions,checkComposition} from "../src/lib/worlds/island/reference-compositions.ts";
+import {referenceCompositions,checkComposition,compositionVariants} from "../src/lib/worlds/island/reference-compositions.ts";
 import {referenceUnits} from "../src/lib/worlds/island/reference-units.ts";
 import {target} from "../src/lib/early-island.ts";
 import test from "node:test";
@@ -51,4 +51,13 @@ for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("dialogue responds to
  assert.deepEqual(dialogueTurn("island.location.1",1,locale,utterance("where-station")).audio,["here"]);
  assert.deepEqual(dialogueTurn("island.location.1",1,locale,utterance("toilet")).audio,["there"]);
  for(const id of ["island.state.1","island.location.1"]){const known=taughtDialogueIds(id,locale);for(const key of islandDialogues[id][0].answers){const turn=dialogueTurn(id,1,locale,utterance(key));for(const word of [...turn.audio,...turn.answers])assert.ok(known.has(dialogueChunk(word,locale).id),id+":"+word);}}
+});
+
+for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("productive slots use taught nouns and reject future vocabulary "+locale,()=>{
+ const es=locale.startsWith("es");
+ assert.ok(checkComposition("island.have.1",locale,es?["Tengo un mapa","No"]:["I have a phone","No"]));
+ assert.ok(checkComposition("island.need.1",locale,es?["Necesito una llave","Quisiera un mapa"]:["I need a key","I'd like a map"]));
+ assert.ok(checkComposition("island.need.2",locale,es?["Quisiera pan","Dos cafés, por favor"]:["Can I have some bread","I'd like two coffees"]));
+ assert.ok(!compositionVariants("island.have.1",locale,"have-map").includes(es?"Tengo un café":"I have a coffee"));
+ assert.ok(!checkComposition("island.need.1",locale,es?["No necesito agua","Quisiera un mapa"]:["I don't need water","I'd like a map"]));
 });
