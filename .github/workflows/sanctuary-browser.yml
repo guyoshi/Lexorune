@@ -70,7 +70,7 @@ jobs:
               if(name==='desktop'){await dialog.getByRole('heading',{name:'Lexoville',exact:true}).waitFor();await dialog.getByRole('button',{name:'Pular',exact:true}).click();}
               await dialog.getByText('Este é o nosso lar!',{exact:false}).waitFor();
               await dialog.getByRole('button',{name:'Continuar',exact:true}).click();
-              const focus=dialog.getByRole('button',{name:'Encontrar morador'});
+              const focus=dialog.locator('.sanctuary-resident').first();
               await focus.click();
               await dialog.getByRole('button',{name:'Informações',exact:true}).click();
               assert.equal(await dialog.locator('dd').filter({hasText:'???'}).count(),7);
