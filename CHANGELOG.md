@@ -1,5 +1,6 @@
 # Changelog
 ## 11/12/2026 — Feedback, voltar padrão, vídeos no app
+- Som da fala do Lexo: o sonzinho de fala da Lexovila agora toca em toda fala escrita do Lexo (Typed/RuneCompanion), com opção "Som da fala do Lexo" em Configurações (aparece com os efeitos sonoros ligados).
 - Feedback: botão discreto (ícone de balão, 38% de opacidade) no cabeçalho das salas e na Lexovila; folha com nota (5 carinhas), categoria e texto opcional; fim de aula pede só uma carinha (1 toque) e oferece "Quer contar mais?". Configurações mantém o link. Studio > Qualidade lista nota, contexto, fase e idioma.
 - Backend: migração `20261211000100_product_feedback.sql` (idempotente; só adultos; 20 envios/dia). **Precisa ser aplicada no Supabase**; até lá os botões ficam ocultos.
 - Voltar padronizado: chevron sem moldura (44 px) no canto superior esquerdo em salas, leitor, jogos, filmes, Meu conhecimento e telas de prática.

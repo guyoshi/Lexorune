@@ -1,3 +1,4 @@
+import {speechBlip} from "./lib/speech-blip";
 import {FeedbackDot} from "./FeedbackSheet";
 import {Fragment,useEffect,useMemo,useRef,useState} from "react";
 import type {CSSProperties,PointerEvent as ReactPointerEvent} from "react";
@@ -113,7 +114,7 @@ function paginate(t:string,max:number):string[]{const out:string[]=[];let rest=t
 function DialogueBubble({panelRef,inert,view,name,face,target,onConfirm,onChoose,onClose,gloss,qLabel,nextLabel}:{panelRef:{current:HTMLDivElement|null};inert:boolean;view:DView|null|undefined;name:string;face:Face;target:string;onConfirm:()=>void;onChoose:(id:string)=>void;onClose:()=>void;gloss:string;qLabel:string;nextLabel:string}){
  const full=view?.phrase??"…",pages=useMemo(()=>paginate(full,96),[full]),[page,setPage]=useState(0),text=pages[Math.min(page,pages.length-1)],last=page>=pages.length-1,reduced=useMemo(()=>reducedMotion(),[]),[n,setN]=useState(reduced?text.length:0),[support,setSupport]=useState(false),[word,setWord]=useState("");
  const done=n>=text.length,blips=["lxSpeechLow","lxSpeechMid","lxSpeechHigh"] as const,base=useMemo(()=>[...name].reduce((a,c)=>a+c.charCodeAt(0),0)%3,[name]);
- useEffect(()=>{if(done)return;const id=setInterval(()=>setN(x=>{const m=Math.min(text.length,x+1);if(m%4===0&&text[m-1]!==" ")playSfx(blips[(base+(m/4)%2)%3]);return m;}),28);return()=>clearInterval(id);},[done,text]);
+ useEffect(()=>{if(done)return;const id=setInterval(()=>setN(x=>{const m=Math.min(text.length,x+1);if(m%4===0&&text[m-1]!==" ")speechBlip(m/4,base);return m;}),28);return()=>clearInterval(id);},[done,text]);
  const choices=view?.choices??[];
  function advance(){if(!done){setN(text.length);return;}if(!last){playSfx("lxOpen");setPage(page+1);setN(reduced?pages[page+1].length:0);setWord("");return;}if(!choices.length){playSfx("lxClose");view?onConfirm():onClose();}}
  const shown=text.slice(0,n),terms=(view?.glossary??[]).filter(g=>g.target).sort((a,b)=>b.target.length-a.target.length);
