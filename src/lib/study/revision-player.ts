@@ -5,6 +5,7 @@ import {spokenMatch} from "../oral-review.ts";
 import {resumeGreetingActivities,legacyGreetingRevision,greetingLocales,greetingRouteVersion} from "./greeting-revision.ts";
 import {greetingContentRevision,greetingActivities,greetingSegments,greetingPrompt,compactGreetingPreviewRevision,compactGreetingActivities,compactGreetingPrompt,gradeCompactGreeting} from "../worlds/island/greet-next.ts";
 import {studyPrompt,target} from "../early-island.ts";
+import {referenceLessonFromRevision,referenceLesson,referenceRevisionFor,referenceActivities,referencePrompt} from "../worlds/island/reference-lessons.ts";
 import {contextualGreetingRevision,contextualGreetingActivities,contextualGreetingPrompt} from "../worlds/island/greeting-context.ts";
 export const revisionContract="greeting-revision-v1";
 export type RevisionRun={id:string;phase_id:string;target_locale:TargetLocale;route_version:string;content_revision:string;mode:StudyMode;cursor:number;total:number;correct:number;completed_at:string|null;passed:boolean|null;activity_policy:"fixed-v1"|"adaptive-v1";activity_order:number[]|null};
@@ -15,7 +16,7 @@ export type RevisionResult={run:RevisionRun;receipt:RevisionReceipt};
 export type RevisionDetail={run:RevisionRun;receipts:RevisionReceipt[];revision_evidence:RevisionEvidence|null};
 export type PendingReceipt={id:string;run_id:string;ordinal:number;step_id:string;revision:string};
 export type RevisionTransport={status:()=>Promise<RevisionStatus>;start:(mode:StudyMode)=>Promise<RevisionRun>;get:(run:RevisionRun)=>Promise<RevisionDetail>;recover:(run:RevisionRun,key:PendingReceipt)=>Promise<RevisionResult|null>;submit:(run:RevisionRun,key:PendingReceipt,answer:string)=>Promise<RevisionResult>};
-export const isCandidate=(r:RevisionRun)=>r.content_revision===greetingContentRevision||r.content_revision===compactGreetingPreviewRevision||r.content_revision===contextualGreetingRevision;
+export const isCandidate=(r:RevisionRun)=>r.content_revision===greetingContentRevision||r.content_revision===compactGreetingPreviewRevision||r.content_revision===contextualGreetingRevision||!!referenceLessonFromRevision(r.content_revision);
 const record=(x:unknown):Record<string,unknown>=>{if(!x||typeof x!=="object"||Array.isArray(x))throw Error("invalid revision payload");return x as Record<string,unknown>;};
 const date=(x:unknown)=>typeof x==="string"&&Number.isFinite(Date.parse(x));
 export function parseRevisionRun(raw:unknown,locale:TargetLocale):RevisionRun{
@@ -93,7 +94,7 @@ export function revisionNext(status:RevisionStatus,done:RevisionNavigation,now=D
  if(!done.create)return "create";
  return "challenge";
 }
-export function revisionPrompt(run:RevisionRun,a:EarlyActivity,ui:SupportLocale){return run.content_revision===contextualGreetingRevision?contextualGreetingPrompt(run.target_locale,run.mode,a,ui):run.content_revision===compactGreetingPreviewRevision?compactGreetingPrompt(run.target_locale,run.mode,a,ui):isCandidate(run)?greetingPrompt(run.target_locale,run.mode,a,ui):studyPrompt(a,run.mode,ui);}
+export function revisionPrompt(run:RevisionRun,a:EarlyActivity,ui:SupportLocale){const lesson=referenceLessonFromRevision(run.content_revision);if(lesson)return referencePrompt(lesson.id,a,run.mode,ui);return run.content_revision===contextualGreetingRevision?contextualGreetingPrompt(run.target_locale,run.mode,a,ui):run.content_revision===compactGreetingPreviewRevision?compactGreetingPrompt(run.target_locale,run.mode,a,ui):isCandidate(run)?greetingPrompt(run.target_locale,run.mode,a,ui):studyPrompt(a,run.mode,ui);}
 export function revisionApplications(locale:TargetLocale){
  const units=greetingSegments(locale).flat().map(x=>x.chunk),get=(id:string)=>units.find(x=>x.id===id)!;
  // Two different turns, not two incompatible greetings in a single sentence.
@@ -113,9 +114,10 @@ export function revisionObservations(detail:RevisionDetail):RevisionObservation[
  const bank=resumeGreetingActivities(detail.run);return detail.receipts.flatMap(r=>{const a=bank[r.ordinal];if(!a||a.id!==r.step_id||r.result==="ungraded")return [];const modality=r.observed_modality==="speaking"?"speaking":r.observed_modality==="listening"?"listening":r.observed_modality==="reading"||a.kind==="choose"?"recognition":a.kind==="recall"?"writing":null;if(!modality)return [];return [{id:r.id,item_id:a.chunk.id,modality,result:r.result,created_at:r.created_at}];});
 }
 // Studio-only in-memory transport. No account data, no production evidence.
-export function createRevisionPreview(locale:TargetLocale,clock=()=>Date.now(),compact:boolean|"contextual"=false,replayMode?:StudyMode){
- const contextual=compact==="contextual";
- const bank=contextual?contextualGreetingActivities:compact?compactGreetingActivities:greetingActivities;
+export function createRevisionPreview(locale:TargetLocale,clock=()=>Date.now(),compact:boolean|"contextual"=false,replayMode?:StudyMode,referenceId?:string){
+ const lesson=referenceId?referenceLesson(referenceId):undefined;if(referenceId&&!lesson)throw Error("unknown reference lesson");
+ const contextual=!!lesson||compact==="contextual";
+ const bank=lesson?(locale:TargetLocale,mode:StudyMode)=>referenceActivities(lesson.id,locale,mode):contextual?contextualGreetingActivities:compact?compactGreetingActivities:greetingActivities;
  let runs:RevisionRun[]=[],receipts:RevisionReceipt[]=[],evidence:RevisionEvidence|null=null,offset=0;
  const now=()=>new Date(clock()+offset).toISOString();
  const copy=<T>(value:T):T=>JSON.parse(JSON.stringify(value));
@@ -123,7 +125,7 @@ export function createRevisionPreview(locale:TargetLocale,clock=()=>Date.now(),c
  const find=(r:RevisionRun)=>{const x=runs.find(x=>x.id===r.id);if(!x)throw Error("unknown preview run");return x;};
  const transport:RevisionTransport={
  status:async()=>status(),
- start:async(mode)=>{const open=runs.find(r=>r.mode===mode&&!r.completed_at);if(open)return copy(open);if(replayMode&&mode!==replayMode)throw Error("wrong replay mode");if(!replayMode&&mode!=="practice"&&!runs.some(r=>r.mode==="practice"&&r.completed_at))throw Error("practice required");if(!replayMode&&mode==="retention"&&(!evidence||clock()+offset<Date.parse(evidence.transfer_at)+86400000))throw Error("retention not due");const r:RevisionRun={id:crypto.randomUUID(),phase_id:"island.greet",target_locale:locale,route_version:greetingRouteVersion,content_revision:contextual?contextualGreetingRevision:compact?compactGreetingPreviewRevision:greetingContentRevision,mode,cursor:0,total:bank(locale,mode).length,correct:0,completed_at:null,passed:null,activity_policy:contextual&&mode==="practice"?"adaptive-v1":"fixed-v1",activity_order:contextual&&mode==="practice"?bank(locale,mode).map((_,i)=>i):null};runs.unshift(r);return copy(r);},
+ start:async(mode)=>{const open=runs.find(r=>r.mode===mode&&!r.completed_at);if(open)return copy(open);if(replayMode&&mode!==replayMode)throw Error("wrong replay mode");if(!replayMode&&mode!=="practice"&&!runs.some(r=>r.mode==="practice"&&r.completed_at))throw Error("practice required");if(!replayMode&&mode==="retention"&&(!evidence||clock()+offset<Date.parse(evidence.transfer_at)+86400000))throw Error("retention not due");const r:RevisionRun={id:crypto.randomUUID(),phase_id:lesson?.phase??"island.greet",target_locale:locale,route_version:greetingRouteVersion,content_revision:lesson?referenceRevisionFor(lesson.id):contextual?contextualGreetingRevision:compact?compactGreetingPreviewRevision:greetingContentRevision,mode,cursor:0,total:bank(locale,mode).length,correct:0,completed_at:null,passed:null,activity_policy:contextual&&mode==="practice"?"adaptive-v1":"fixed-v1",activity_order:contextual&&mode==="practice"?bank(locale,mode).map((_,i)=>i):null};runs.unshift(r);return copy(r);},
  get:async(run)=>{const r=find(run);return copy({run:r,receipts:receipts.filter(x=>x.run_id===r.id),revision_evidence:evidence});},
  recover:async(run,key)=>{const r=find(run),receipt=receipts.find(x=>x.id===key.id&&x.run_id===r.id&&x.ordinal===key.ordinal&&x.step_id===key.step_id);return receipt?copy({run:r,receipt}):null;},
  submit:async(run,key,answer)=>{const r=find(run),a=resumeGreetingActivities(r)[r.cursor];if(!a||key.run_id!==r.id||key.revision!==r.content_revision||key.ordinal!==r.cursor||key.step_id!==a.id||receipts.some(x=>x.id===key.id))throw Error("stale or duplicate preview receipt");const fallback=contextual&&a.kind==="listen"&&answer.startsWith("read:");const raw=fallback?answer.slice(5):answer;const speech=contextual&&r.mode!=="practice"&&a.kind==="repeat"&&answer.startsWith("speech:");const aliases=locale.startsWith("es")?a.chunk.aliasesEs:a.chunk.aliasesEn;const checked=speech?(answer==="speech:unknown"?"incorrect":spokenMatch(answer.slice(7),[...aliases,target(a.chunk,locale)])?"correct":"ungraded"):null;const graded=checked?{result:checked as "correct"|"incorrect"|"ungraded"}:compact?gradeCompactGreeting(a,locale,raw):{result:gradeActivity(a,locale,raw)},result=graded.result;const observed:RevisionReceipt["observed_modality"]=contextual&&a.kind!=="discover"?a.kind==="repeat"?(speech&&checked!=="ungraded"?"speaking":answer==="continue"?"speaking-attempt":"speaking-skipped"):a.kind==="listen"?(fallback?"reading":"listening"):a.kind==="choose"?"reading":"writing":undefined;const receipt:RevisionReceipt={id:key.id,run_id:r.id,ordinal:r.cursor,step_id:a.id,...graded,created_at:now(),...(observed?{observed_modality:observed}:{})};receipts.push(receipt);
