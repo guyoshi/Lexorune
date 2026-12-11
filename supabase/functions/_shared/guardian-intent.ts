@@ -52,7 +52,7 @@ const es:Bank={
  lost:/^(?:(?:estoy|soy) perdid[oa]|me (?:he perdido|perdi)|perdid[oa]|necesito ayuda|ayuda(?:me)?|(?:puedes|puede) ayudarme|me (?:puedes|puede) ayudar)$/,
  doctor:/^(?:(?:yo )?(?:necesito|quiero|quisiera|llama|llame|puedes llamar a|puede llamar a) )?(?:un |una |el |la )?(?:medic[oa]|doctor[a]?)$/,
  ambulance:/^(?:(?:necesito|necesitamos|quiero|llama|llame|puedes llamar a|puede llamar a) )?(?:una |la )?ambulancia$/,
- police:/^(?:(?:necesito|necesitamos|quiero|llama|llame|puedes llamar a|puede llamar a) )?(?:la )?policia$/
+ police:/^(?:(?:necesito|necesitamos|quiero|llama a|llame a|puedes llamar a|puede llamar a) )?(?:la )?policia$/
 };
 function core(s:string,locale:GuardianLocale){
  // Strip only conventional politeness markers, not arbitrary words or negation.
