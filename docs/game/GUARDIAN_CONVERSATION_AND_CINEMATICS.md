@@ -21,3 +21,5 @@ Nome de sistema: Guardiões das Runas; nome visível da ação: Desafio do Guard
 
 ## Estado atual
 Prévia de 13 tarefas no Studio, diálogo áudio→fala e protótipo visual independentes não são aprovação de produção. Contrato servidor e integração do resgate, transições de produção, sincronização, áudio humano e gate da Vila permanecem separados. Validar todas as variantes, áudio real, sem microfone/rede, acessibilidade, idempotência e tentativa falha. Não ativar a Vila ou Lexovila com clique de teste.
+
+11/12/2026 — Gui autorizou fotografias de sites para simular situações. Preferir fotografias licenciadas de ambiente real (rua, estação, café, recepção), catálogo com fonte/autor/direitos, fallback local, sem revelar conteúdo da resposta por legenda/objeto/direção. Prévia usa fotos CC0 já adicionadas ao catálogo; tarefas de mapa/caminho/estado usam fundo neutro de rua. Outros cenários mantêm ilustração original enquanto curadoria não concluída. Validar visualmente e medir carregamento; sem mudança do gate de resgate.
