@@ -4,6 +4,7 @@ import {normaliseStudyAnswer,support} from "./lib/study/core";
 import {guardianReference,readingReference} from "./lib/worlds/island/reference-checkpoints";
 import {createCourseAudioPlayer} from "./lib/course-audio";
 import {ApplicationScene} from "./ApplicationScene";
+import {IslandGuardianCinematic} from "./IslandGuardianCinematic";
 import {GreetingSpeechCheck} from "./GreetingSpeechCheck";
 import {useUi} from "./lib/i18n";
 import {target} from "./lib/early-island";
@@ -12,18 +13,20 @@ export function IslandCheckpointPreview({variant}:{variant:TargetLocale}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [mode,setMode]=useState<"reading"|"guardian"|null>(null),[form,setForm]=useState(0),[index,setIndex]=useState(0),[value,setValue]=useState(""),[results,setResults]=useState<Result[]>([]),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
  const player=useRef(createCourseAudioPlayer()),locked=useRef(false);
+ const [cinematic,setCinematic]=useState<"arrival"|"rescue"|null>(null);
  const tasks=useMemo(()=>mode==="guardian"?guardianReference(form,variant):readingReference(form,variant),[mode,form,variant]);
  const task=tasks[index],es=variant.startsWith("es");
  useEffect(()=>()=>player.current.stop(),[]);
- useEffect(()=>{player.current.stop();setMode(null);setIndex(0);setResults([]);setValue("");setAudio("idle");locked.current=false;},[variant]);
+ useEffect(()=>{player.current.stop();setMode(null);setCinematic(null);setIndex(0);setResults([]);setValue("");setAudio("idle");locked.current=false;},[variant]);
  useEffect(()=>{locked.current=false;},[index,mode,form]);
  const start=(m:"reading"|"guardian")=>{player.current.stop();setMode(m);setIndex(0);setValue("");setResults([]);setAudio("idle");locked.current=false;};
  const advance=(correct:boolean|null,modality=task.modality)=>{if(locked.current)return;locked.current=true;player.current.stop();setResults(r=>[...r,{phase:task.phase,modality,correct,audioTurn:!!task.interaction&&audio==="played"}]);setValue("");setAudio("idle");setIndex(i=>i+1);};
  const aliases=task?(es?task.chunk.aliasesEs:task.chunk.aliasesEn):[];
  const count=results.filter(r=>r.correct===true).length,graded=results.filter(r=>r.correct!==null).length;
+ if(cinematic)return <IslandGuardianCinematic key={variant+":"+cinematic} variant={variant} kind={cinematic} onDone={()=>{const was=cinematic;setCinematic(null);if(was==="arrival")start("guardian");}}/>;
  return <div className="studio-card"><h4>{l("Leitura e guardião do porto","Reading and harbour guardian")}</h4>
  <p className="hint">{l("Prévia independente. Não desbloqueia fases nem grava evidência na conta.","Independent preview. Does not unlock phases or save account evidence.")}</p>
- {!mode?<><label>{l("Versão","Form")}<select value={form} onChange={e=>setForm(Number(e.target.value))}><option value={0}>A</option><option value={1}>B</option></select></label><button onClick={()=>start("reading")}>{l("Praticar leitura","Practise reading")}</button><button className="secondary" onClick={()=>start("guardian")}>{l("Testar guardião","Test guardian")}</button></>:task?<div>
+ {!mode?<><label>{l("Versão","Form")}<select value={form} onChange={e=>setForm(Number(e.target.value))}><option value={0}>A</option><option value={1}>B</option></select></label><button onClick={()=>start("reading")}>{l("Praticar leitura","Practise reading")}</button><button className="secondary" onClick={()=>setCinematic("arrival")}>{l("Testar guardião","Test guardian")}</button><button type="button" className="secondary" onClick={()=>setCinematic("rescue")}>{l("Simular resgate e próximo mundo","Simulate rescue and next world")}</button></>:task?<div>
  <p>{index+1}/{tasks.length}</p><ApplicationScene id={task.scene}/>
  {task.passage&&<blockquote lang={variant}>{es?task.passage.es:task.passage.en}</blockquote>}
  <p>{task.interaction?support(task.interaction.cue,locale):task.question?(es?task.question.es:task.question.en):support(task.prompt,locale)}</p>
