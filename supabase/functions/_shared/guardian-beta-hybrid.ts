@@ -31,9 +31,9 @@ export function parseBetaSemantic(raw:unknown):BetaSemanticVerdict|null{
  }catch{}return null;
 }
 
-export type BetaAsrDiagnostic={model:BetaAsrModel;transcript:string|null;quality:"usable"|"uncertain"|"unavailable";avgLogprob:number|null;noSpeech:number|null;compression:number|null;elapsedMs:number;language:string|null};
+export type BetaAsrDiagnostic={model:BetaAsrModel;transcript:string|null;quality:"usable"|"uncertain"|"unavailable";avgLogprob:number|null;noSpeech:number|null;compression:number|null;elapsedMs:number;language:string|null;coherence?:"plausible"|"suspect"};
 export function betaOtherModel(model:BetaAsrModel):BetaAsrModel{return model==="whisper-large-v3"?"whisper-large-v3-turbo":"whisper-large-v3";}
-export function betaAsrDiagnostic(model:BetaAsrModel,payload:unknown,elapsedMs:number):BetaAsrDiagnostic{
+export function betaAsrDiagnostic(model:BetaAsrModel,payload:unknown,elapsedMs:number,locale?:string):BetaAsrDiagnostic{
  const d=payload&&typeof payload==="object"?payload as Record<string,unknown>:null;
  const transcript=typeof d?.text==="string"&&normalizeIntent(d.text)?d.text.trim():null;
  const segments=Array.isArray(d?.segments)?d.segments:[];
@@ -44,8 +44,9 @@ export function betaAsrDiagnostic(model:BetaAsrModel,payload:unknown,elapsedMs:n
  const language=typeof d?.language==="string"&&/^[a-zA-Z -]{2,30}$/.test(d.language)?d.language:null;
  // English and Spanish are Latin-script targets. Foreign script is not reliable proof of spoken language.
  const mixed=transcript!==null&&Array.from(transcript).some(c=>/\p{L}/u.test(c)&&! /\p{Script=Latin}/u.test(c));
- const usable=!!transcript&&!mixed&&typeof d?.duration==="number"&&Number.isFinite(d.duration)&&d.duration>=.35&&d.duration<=15&&avgLogprob!==null&&avgLogprob>=-.65&&avgLogprob<=0&&noSpeech!==null&&noSpeech>=0&&noSpeech<=.30&&compression!==null&&compression>0&&compression<=2.4&&valid(logs)&&logs.every(x=>x<=0)&&valid(silence)&&silence.every(x=>x>=0&&x<=1)&&valid(ratios)&&ratios.every(x=>x>0&&x<=2.4);
- return {model,transcript,quality:d?(usable?"usable":"uncertain"):"unavailable",avgLogprob,noSpeech,compression,elapsedMs,language};
+ const suspect=mixed||!!transcript&&/[þð]/iu.test(transcript)||!!locale&&!!language&&!([locale.startsWith("es")?"spanish":"english",locale.slice(0,2)].includes(language.toLowerCase()));
+ const usable=!!transcript&&!suspect&&typeof d?.duration==="number"&&Number.isFinite(d.duration)&&d.duration>=.35&&d.duration<=15&&avgLogprob!==null&&avgLogprob>=-.75&&avgLogprob<=0&&noSpeech!==null&&noSpeech>=0&&noSpeech<=.30&&compression!==null&&compression>0&&compression<=2.4&&valid(logs)&&logs.every(x=>x<=0)&&valid(silence)&&silence.every(x=>x>=0&&x<=1)&&valid(ratios)&&ratios.every(x=>x>0&&x<=2.4);
+ return {model,transcript,quality:d?(usable?"usable":"uncertain"):"unavailable",avgLogprob,noSpeech,compression,elapsedMs,language,coherence:suspect?"suspect":"plausible"};
 }
 export function betaAsrAgreement(a:BetaAsrDiagnostic,b:BetaAsrDiagnostic):boolean{
  return a.quality==="usable"&&b.quality==="usable"&&normalizeIntent(a.transcript)!==null&&normalizeIntent(a.transcript)===normalizeIntent(b.transcript);
@@ -54,4 +55,14 @@ export function betaNeedsSecond(compare:boolean,quality:BetaAsrDiagnostic["quali
 export function betaIndirectWater(form:number,ordinal:number,locale:string,raw:unknown):boolean{
  if(oralIntent(form,ordinal)!=="water")return false;const s=normalizeIntent(raw);
  return !!s&&(locale.startsWith("es")?/^(?:yo )?(?:tengo|estoy con) sed$/:/^(?:i am|i'm|im) (?:very |really |so )?thirsty$/).test(s);
+}
+
+export function betaStrongRecognition(d:BetaAsrDiagnostic):boolean{return d.quality==="usable"&&d.coherence!=="suspect"&&d.avgLogprob!==null&&d.avgLogprob>=-.45&&d.noSpeech!==null&&d.noSpeech<=.15;}
+export function betaChooseRecognition(a:BetaAsrDiagnostic,grade:IntentVerdict,b:BetaAsrDiagnostic,other:IntentVerdict):"primary"|"alternate"|"uncertain"{
+ if(betaAsrAgreement(a,b))return "primary";
+ if(a.quality==="usable"&&b.quality==="usable"&&grade==="correct"&&other==="correct")return "primary";
+ if(a.quality==="usable"&&b.quality==="usable")return "uncertain";
+ if(a.quality==="usable"&&a.coherence!=="suspect"&&(betaStrongRecognition(a)||grade==="correct"&&a.noSpeech!==null&&a.noSpeech<=.15))return grade==="incorrect"?"uncertain":"primary";
+ if(b.quality==="usable"&&b.coherence!=="suspect"&&other==="correct")return "alternate";
+ return "uncertain";
 }

@@ -2,7 +2,7 @@ import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {gradeGuardianProviderAudio} from "../_shared/guardian-audio.ts";
 import {guardianIntentRevision,oralIntent} from "../_shared/guardian-intent.ts";
 import {guardianWavDuration} from "../_shared/guardian-wav.ts";
-import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,betaSemanticModel,betaAsrDiagnostic,betaAsrAgreement,betaNeedsSecond,betaOtherModel,betaIndirectWater} from "../_shared/guardian-beta-hybrid.ts";
+import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,betaSemanticModel,betaAsrDiagnostic,betaAsrAgreement,betaNeedsSecond,betaOtherModel,betaIndirectWater,betaChooseRecognition} from "../_shared/guardian-beta-hybrid.ts";
 import type {BetaSemanticVerdict,BetaAsrDiagnostic,BetaAsrModel} from "../_shared/guardian-beta-hybrid.ts";
 import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
 const creator="8952017f-b1a7-4bd0-91f2-c6bd83e7299c";
@@ -69,13 +69,13 @@ Deno.serve(async(req)=>{
    if(!hybrid||!automatic)upload.set("language",locale.startsWith("es")?"es":"en");
    const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(hybrid?15000:25000)});
    const snapshot=await observe(which,response);const data=response.ok?await response.json():null;
-   const diagnostic=betaAsrDiagnostic(which,data,Date.now()-start);diagnostics.push(diagnostic);
+   const diagnostic=betaAsrDiagnostic(which,data,Date.now()-start,locale);diagnostics.push(diagnostic);
    return {diagnostic,grade:data?gradeGuardianProviderAudio(guardianForm,ordinal,locale,data):null,limited:response.status===429,retryAfter:snapshot?.retry_after??null};
   }
   const first=await recognise(model);providerLimited=first.limited;retryAfter=first.retryAfter;
   if(first.grade){result=first.grade;transcript=first.diagnostic.transcript;
    if(hybrid&&first.diagnostic.quality!=="usable")result=uncertain;
-   if(hybrid&&owner&&!providerLimited&&betaNeedsSecond(compare,first.diagnostic.quality,result.result)){
+   if(hybrid&&owner&&!providerLimited&&(betaNeedsSecond(compare,first.diagnostic.quality,result.result)||first.diagnostic.avgLogprob!==null&&first.diagnostic.avgLogprob<-.65)){
     const alternate=betaOtherModel(model);
     // Each additional provider attempt has its own metadata row, under the authenticated creator's original reservation.
     // No additional learner quota or retries; bound both calls to 15s each and one semantic call to 12s.
@@ -89,9 +89,11 @@ Deno.serve(async(req)=>{
       const settledExtra=await admin.from("guardian_beta_attempts").update({status:secondGrade?.result??"unavailable",reason:secondGrade?.reason??"provider_unavailable",elapsed_ms:second?.diagnostic.elapsedMs??null}).eq("request_id",secondId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
       if(settledExtra.error||!settledExtra.data){result=uncertain;source="comparison_ledger_unavailable";}
       else if(second&&betaAsrAgreement(first.diagnostic,second.diagnostic)){corroborated=true;source=compare?"comparison_agreed":"asr_agreed";}
-      else if(secondGrade&&second?.diagnostic.quality==="usable"&&first.diagnostic.quality!=="usable"&&secondGrade.result==="correct"){result=secondGrade;transcript=second.diagnostic.transcript;selectedModel=alternate;source="asr_fallback";}
-      else if(second?.diagnostic.quality==="usable"&&first.diagnostic.quality==="usable"){result=uncertain;source="asr_disagreement";}
-      else if(first.diagnostic.quality!=="usable"||result.result!=="correct"||compare){result=uncertain;source="asr_unconfirmed";}
+      else if(second&&secondGrade){const choice=betaChooseRecognition(first.diagnostic,result.result,second.diagnostic,secondGrade.result);
+       if(choice==="primary"){source="asr_primary_retained";}
+       else if(choice==="alternate"){result=secondGrade;transcript=second.diagnostic.transcript;selectedModel=alternate;source="asr_fallback";}
+       else {result=uncertain;source=first.diagnostic.quality==="usable"&&second.diagnostic.quality==="usable"?"asr_disagreement":"asr_unconfirmed";}
+      }else if(first.diagnostic.quality!=="usable"||result.result!=="correct"||compare){result=uncertain;source="asr_unconfirmed";}
      }else if(compare||result.result!=="correct"){result=uncertain;source="comparison_ledger_unavailable";}
     }else if(compare||result.result!=="correct"){result=uncertain;source="asr_rate_limit";}
    }
