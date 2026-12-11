@@ -1,0 +1,37 @@
+/* Oral assessment beta only: direct action, compact review, existing theme tokens. */
+.guardian-audio-beta{display:grid;gap:8px;min-width:0;max-width:560px;margin-inline:auto}
+.guardian-audio-beta .page-heading{margin:0 0 2px;gap:4px}
+.guardian-audio-beta .page-heading h2{font-size:clamp(1.15rem,4.6vw,1.65rem);line-height:1.2}
+.guardian-audio-beta .page-heading-actions{gap:4px}
+.guardian-audio-beta .page-heading-actions .tip{flex:none}
+.guardian-audio-beta label{display:block;font-size:.88rem;margin:0!important;line-height:1.3}
+.guardian-audio-beta label select,.guardian-audio-beta label input:not([type=checkbox]){margin:4px 0 0;min-height:44px;padding:8px 12px;font-size:1rem}
+.guardian-audio-beta .beta-cue{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--soft);border-radius:14px}
+.guardian-audio-beta .beta-cue p{margin:0;color:var(--ink);font-weight:700;min-width:0}
+.guardian-audio-beta button.beta-listen{width:auto;flex:none;min-height:44px;padding:8px 12px;margin:0;display:inline-flex;align-items:center;gap:6px;box-shadow:none}
+.guardian-audio-beta .beta-recorder{display:grid;gap:6px;min-width:0}
+.guardian-audio-beta label.beta-consent{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:.84rem}
+.guardian-audio-beta .beta-consent input{width:24px;min-height:24px;flex:none;margin:0;accent-color:var(--accent)}
+.guardian-audio-beta small.beta-privacy{margin:0;text-align:left;font-size:.75rem;line-height:1.4}
+.guardian-audio-beta .beta-privacy a{color:var(--accent)}
+.guardian-audio-beta button.beta-record{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin:2px 0 0;background:var(--accent);color:var(--on-accent);font-size:1.1rem;box-shadow:var(--pop)}
+.guardian-audio-beta button.beta-record:not(:disabled):hover{background:var(--accent-hover)}
+.guardian-audio-beta .beta-record .rune-icon{width:24px;height:24px}
+.guardian-audio-beta .beta-record-actions{display:grid;gap:4px}
+.guardian-audio-beta .beta-record-actions button.secondary{margin:4px 0 0;min-height:44px}
+.guardian-audio-beta .beta-results{display:grid;gap:8px;min-width:0}
+.guardian-audio-beta .beta-results h3{margin:6px 0 0;font-size:1.1rem}
+.guardian-audio-beta .guardian-beta-result{display:grid;gap:8px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:16px;min-width:0}
+.guardian-audio-beta .beta-result-heading,.guardian-audio-beta .beta-result-status{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.guardian-audio-beta .beta-result-heading small,.guardian-audio-beta .beta-result-status small{margin:0}
+.guardian-audio-beta .beta-result-status{padding:6px 10px;background:var(--soft);border-radius:8px}
+.guardian-audio-beta .beta-result-status[data-result=correct]{color:var(--good);background:var(--good-bg)}
+.guardian-audio-beta .beta-result-status[data-result=incorrect]{color:var(--bad);background:var(--bad-bg)}
+.guardian-audio-beta p.beta-transcript,.guardian-audio-beta p.beta-reason{margin:0;overflow-wrap:anywhere}
+.guardian-audio-beta .beta-transcript small{margin:0;text-align:left}
+.guardian-audio-beta .beta-transcript span{color:var(--ink)}
+.guardian-audio-beta .beta-reason{font-size:.85rem}
+.guardian-audio-beta .beta-history summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-weight:700}
+.guardian-audio-beta .beta-history .guardian-beta-result{margin-bottom:8px}
+.guardian-audio-beta .beta-results>button,.guardian-audio-beta .beta-results>small{margin:0}
+@media(max-width:360px){.guardian-audio-beta .beta-cue{flex-wrap:wrap}.guardian-audio-beta .page-heading-actions .eyebrow{font-size:.65rem}}
