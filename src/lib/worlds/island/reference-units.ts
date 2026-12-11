@@ -4,6 +4,25 @@ import {earlyPhases,assessment,variantOverrides} from "./content.ts";
 const b=(pt:string,en:string):Bilingual=>({pt,en});
 type Row=readonly [string,string,string,string,string,string,readonly string[],(readonly string[])?,(readonly string[])?,Partial<Record<TargetLocale,string>>?];
 const rows:readonly Row[]=[
+["water-please","Water, please.","Agua, por favor.","Água, por favor","Peça água.","Ask for water.",[]],
+["help-please","Help, please.","Ayuda, por favor.","Ajuda, por favor","Peça ajuda rapidamente.","Ask for help quickly.",[]],
+["slow-down","Slow down, please.","Más despacio, por favor.","Mais devagar, por favor","Peça que reduzam a velocidade da fala.","Ask them to slow down.",["en.mwv.slow-down.1"],["Please slow down"],["Hable más despacio por favor"]],
+["speak-up","Speak up, please.","Hable más alto, por favor.","Fale mais alto, por favor","Peça que falem mais alto.","Ask them to speak up.",["en.mwv.speak-up.1"],["Please speak up"],["Habla más alto por favor"]],
+["go-back","Go back.","Vuelva.","Volte","Oriente a voltar.","Tell someone to go back.",["en.mwv.go-back.1"],["Go back please"],["Vuelve","Regrese"],{"es-MX":"Regrese."}],
+["come-in","Come in.","Pase.","Entre","Convide a entrar.","Invite someone in.",["en.mwv.come-in.1"],["Please come in"],["Pasa","Entre"]],
+["come-on","Come on!","¡Vamos!","Vamos!","Encoraje a seguir.","Encourage someone to get going.",["en.mwv.come-on.1"]],
+["look-out","Look out!","¡Cuidado!","Cuidado!","Avise de um perigo próximo.","Warn someone of a nearby hazard.",["en.mwv.look-out.1","en.mwv.watch-out.1"],["Watch out!","Be careful!"]],
+["sit-down","Sit down, please.","Siéntese, por favor.","Sente-se, por favor","Convide a sentar.","Ask someone to sit down.",["en.mwv.sit-down.1"],["Please sit down"],["Siéntate por favor"]],
+["stand-up","Stand up, please.","Levántese, por favor.","Levante-se, por favor","Peça que se levante.","Ask someone to stand up.",["en.mwv.stand-up.1"],["Please stand up"],["Levántate por favor"]],
+["who-name","What's her name?","¿Cómo se llama ella?","Qual é o nome dela?","Pergunte o nome de outra pessoa.","Ask another person's name.",[],["What is her name"],["Cómo se llama"]],
+["what-have","What does she have?","¿Qué tiene ella?","O que ela tem?","Pergunte o que ela possui.","Ask what she has.",[],["What has she got"],["Qué tiene"]],
+["what-need","What does she need?","¿Qué necesita ella?","Do que ela precisa?","Pergunte do que ela precisa.","Ask what she needs.",[],[],["Qué necesita"]],
+["two-euros","Two euros.","Dos euros.","Dois euros","Informe o preço: 2 €.","State the price: €2.",[]],
+["five-euros","Five euros.","Cinco euros.","Cinco euros","Informe o preço: 5 €.","State the price: €5.",[]],
+["no-problem","No problem.","No hay problema.","Sem problema","Tranquilize quem pediu desculpas.","Reassure someone who apologised.",[],["No worries"],["No pasa nada"]],
+["from","I'm from Brazil.","Soy de Brasil.","Sou do Brasil","Represente uma pessoa do Brasil.","Play someone from Brazil.",[],["I am from Brazil"],["Vengo de Brasil"]],
+["where-from","Where are you from?","¿De dónde eres?","De onde você é?","Pergunte de onde a pessoa é.","Ask where someone is from.",[],[],["De dónde es usted","De dónde es"]],
+
 ["welcome","You're welcome.","De nada.","De nada","Responda ao agradecimento.","Respond to thanks.",[]],
 ["favour","A favour, please.","Un favor, por favor.","Um favor, por favor","Peça um favor.","Ask for a favour.",["favour"],["A favor please"],[],{"en-US":"A favor, please."}],
 ["moment","One moment, please.","Un momento, por favor.","Um momento, por favor","Peça um instante.","Ask for a moment.",["moment"],["Just a moment please"]],
