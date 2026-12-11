@@ -1,6 +1,6 @@
 # Lexovila — protótipo modular de arte e colisão
 
-**Estado (10/12/2026):** coelho aprovado pelo Gui; 14 folhas adicionais produzidas e ligadas à prévia opcional do Studio para inspeção. Não há entrada na jornada real, resgate, progresso ou publicação de habitantes. A Etapa 5 continua dependente dos gates de Guardião e persistência. Ver [entrega artística](LEXOVILA_ART_DELIVERY.md).
+**Estado (10/12/2026):** coelho aprovado pelo Gui; 13 folhas SVG e uma folha PNG do polvo produzidas e ligadas à prévia opcional do Studio para inspeção. Não há entrada na jornada real, resgate, progresso ou publicação de habitantes. A Etapa 5 continua dependente dos gates de Guardião e persistência. Ver [entrega artística](LEXOVILA_ART_DELIVERY.md).
 
 ## Escolha de composição
 
