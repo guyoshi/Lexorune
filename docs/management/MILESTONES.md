@@ -1,5 +1,7 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 
+Biblioteca 2D (11/12/2026): duas mesas modulares de cena e tábua de cortar; manifesto de pivôs/âncoras e teste estrutural, sem mudança de gate.
+
 Biblioteca 2D (11/12/2026): dois novos rigs (dog e squirrel), 21 objetos cotidianos e sete veículos modulares SVG; validação estrutural automatizada, revisão visual e filme final pendentes. Sem mudança de gate/versionamento.
 
 Guarda-roupa 2D (11/12/2026): 13 looks e 9 acessórios combináveis nas quatro vistas, mais cinco objetos de rotina. Figurino de atuação sem novo gate, profissão canônica ou vídeo publicado.

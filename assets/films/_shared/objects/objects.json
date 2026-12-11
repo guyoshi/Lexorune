@@ -374,6 +374,23 @@
         100,
         40
       ]
+    },
+    {
+      "id": "cutting-board",
+      "file": "cutting-board.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        168,
+        97
+      ],
+      "placement": "table",
+      "bottom": [
+        95,
+        160
+      ]
     }
   ],
   "note": "200×200 SVG; position, scale and rotate the whole object around pivot; align grip to a rig hand anchor."

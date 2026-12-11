@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "furniture-local",
+  "furniture": [
+    {
+      "id": "dining-table",
+      "canvas": [
+        520,
+        360
+      ],
+      "layers": [
+        {
+          "part": "back-legs",
+          "file": "dining-table/back-legs.svg",
+          "pivot": [
+            260,
+            204
+          ]
+        },
+        {
+          "part": "top",
+          "file": "dining-table/top.svg",
+          "pivot": [
+            260,
+            150
+          ]
+        },
+        {
+          "part": "front-legs",
+          "file": "dining-table/front-legs.svg",
+          "pivot": [
+            260,
+            204
+          ]
+        }
+      ],
+      "pivot": [
+        260,
+        150
+      ],
+      "anchor": {
+        "surface": [
+          260,
+          150
+        ],
+        "leftPlace": [
+          192.4,
+          140
+        ],
+        "rightPlace": [
+          338,
+          118
+        ],
+        "floor": [
+          260,
+          335
+        ]
+      },
+      "note": "Stage-scale furniture. Rotate/scale as a group around pivot; layer actors between back legs and front legs for occlusion. Place tabletop objects at surface anchors, adjusting object bottom."
+    },
+    {
+      "id": "wooden-table",
+      "canvas": [
+        460,
+        330
+      ],
+      "layers": [
+        {
+          "part": "back-legs",
+          "file": "wooden-table/back-legs.svg",
+          "pivot": [
+            230,
+            182
+          ]
+        },
+        {
+          "part": "top",
+          "file": "wooden-table/top.svg",
+          "pivot": [
+            230,
+            130
+          ]
+        },
+        {
+          "part": "front-legs",
+          "file": "wooden-table/front-legs.svg",
+          "pivot": [
+            230,
+            182
+          ]
+        }
+      ],
+      "pivot": [
+        230,
+        130
+      ],
+      "anchor": {
+        "surface": [
+          230,
+          130
+        ],
+        "leftPlace": [
+          170.2,
+          120
+        ],
+        "rightPlace": [
+          299,
+          98
+        ],
+        "floor": [
+          230,
+          307
+        ]
+      },
+      "note": "Stage-scale furniture. Rotate/scale as a group around pivot; layer actors between back legs and front legs for occlusion. Place tabletop objects at surface anchors, adjusting object bottom."
+    }
+  ],
+  "note": "Tables are independent transparent layers; use full-size scene scale, not 200×200 hand-prop scale."
+}
