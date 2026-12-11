@@ -858,3 +858,10 @@ html[data-perf="lite"] .sanctuary-rain,html[data-perf="lite"] .hunt-confetti,htm
 .corner-exit.back-chevron{top:0;left:0;right:auto;width:44px;height:44px}
 .room-playing .game-exit.back-chevron,.film-back.back-chevron{color:#fff;filter:drop-shadow(0 1px 2px #000a) drop-shadow(0 0 1px #0007)}
 .room-playing .game-exit.back-chevron:hover{background:#0003!important}
+
+/* Shared departure from a local map to the atlas, not a progression event. */
+.map-screen[data-world-leaving=true] .dashboard-body{animation:world-departure-zoom .52s ease-in both;pointer-events:none;transform-origin:center center}
+.world-departure-fade{position:fixed;inset:0;z-index:90;background:#fff;animation:world-departure-white .52s ease-in both;pointer-events:auto}
+@keyframes world-departure-zoom{0%{transform:scale(1)}100%{transform:scale(.88)}}
+@keyframes world-departure-white{0%,30%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.map-screen[data-world-leaving=true] .dashboard-body,.world-departure-fade{animation:none}}
