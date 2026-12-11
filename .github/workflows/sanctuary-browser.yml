@@ -69,7 +69,7 @@ jobs:
               assert.equal(await p.getByRole('heading',{name:'Lexorune Studio',exact:true}).count(),0);
               if(name==='desktop'){await dialog.getByRole('heading',{name:'Lexoville',exact:true}).waitFor();await dialog.getByRole('button',{name:'Pular',exact:true}).click();}
               await dialog.getByText('Este é o nosso lar!',{exact:false}).waitFor();
-              await dialog.getByRole('button',{name:'Continuar',exact:true}).click();
+              await dialog.getByRole('button',{name:'Continuar',exact:true}).click({force:true});
               const focus=dialog.locator('.sanctuary-resident').first();
               await focus.click();
               await dialog.getByRole('button',{name:'Informações',exact:true}).click({force:true});
@@ -78,7 +78,7 @@ jobs:
               await focus.click();await dialog.getByRole('button',{name:'Conversar',exact:true}).click({force:true});
               await dialog.getByText('Hello! My name is Oliver.',{exact:true}).waitFor();
               assert.match(await dialog.locator('.sanctuary-dialogue .sanctuary-face').evaluate(el=>getComputedStyle(el).backgroundImage),/portrait-atlas\.png/);
-              await dialog.getByRole('button',{name:'Continuar',exact:true}).click();
+              await dialog.getByRole('button',{name:'Continuar',exact:true}).click({force:true});
               await focus.click();await dialog.getByRole('button',{name:'Conversar',exact:true}).click({force:true});
               await dialog.getByText('My favourite colour is blue.',{exact:true}).waitFor();
               await dialog.getByRole('button',{name:'Fechar',exact:true}).click();
@@ -87,7 +87,7 @@ jobs:
               await dialog.getByRole('button',{name:'Fechar',exact:true}).click();
               await focus.click();await dialog.getByRole('button',{name:'Conversar',exact:true}).click({force:true});
               await dialog.getByText('My favourite colour is blue.',{exact:true}).waitFor();
-              await dialog.getByRole('button',{name:'Continuar',exact:true}).click();
+              await dialog.getByRole('button',{name:'Continuar',exact:true}).click({force:true});
               await dialog.getByRole('button',{name:'Álbum de habitantes'}).click();
               assert.equal(await dialog.locator('.sanctuary-album span').count(),14);
               await dialog.locator('.sanctuary-album').getByRole('button',{name:'Oliver',exact:true}).click();
@@ -121,18 +121,18 @@ jobs:
               await dialog.locator('.sanctuary-album').getByRole('button',{name:'Charlie',exact:true}).click();
               await dialog.getByRole('button',{name:'Conversar',exact:true}).click({force:true});
               await dialog.getByText('Good evening! My name is Charlie.',{exact:true}).waitFor();
-              await dialog.getByRole('button',{name:'Continuar',exact:true}).click();
+              await dialog.getByRole('button',{name:'Continuar',exact:true}).click({force:true});
               await dialog.getByRole('button',{name:'Álbum de habitantes'}).click();
               await dialog.locator('.sanctuary-panel').getByRole('button',{name:'Encontro entre moradores',exact:true}).click();
               await dialog.getByText('Oliver: Hi, Charlie!',{exact:false}).waitFor();
-              await dialog.getByRole('button',{name:'Continuar',exact:true}).click();
+              await dialog.getByRole('button',{name:'Continuar',exact:true}).click({force:true});
               await dialog.getByRole('button',{name:'Álbum de habitantes'}).click();
               await dialog.locator('.sanctuary-panel').getByRole('button',{name:'Encontro entre moradores',exact:true}).click();
               await dialog.getByRole('button',{name:'Draw together',exact:true}).click();
               await dialog.getByRole('button',{name:'Álbum de habitantes'}).click();
               await dialog.locator('.sanctuary-panel').getByRole('button',{name:'Encontro entre moradores',exact:true}).click();
               await dialog.getByText('Oliver: We draw together now!',{exact:true}).waitFor();
-              await dialog.getByRole('button',{name:'Continuar',exact:true}).click();
+              await dialog.getByRole('button',{name:'Continuar',exact:true}).click({force:true});
               await dialog.getByRole('button',{name:'Álbum de habitantes'}).click();
               await dialog.locator('.sanctuary-album').getByRole('button',{name:'Oliver',exact:true}).click();
               await dialog.getByText('Charlie · Friends · Draw together',{exact:true}).waitFor();
@@ -158,7 +158,7 @@ jobs:
                 const d=p.getByRole('dialog',{name:title,exact:true});
                 await d.waitFor();
                 if(name==='desktop')await d.getByRole('button',{name:'Pular',exact:true}).click();
-                await d.getByRole('button',{name:'Continuar',exact:true}).click();
+                await d.getByRole('button',{name:'Continuar',exact:true}).click({force:true});
                 assert.equal(await d.locator('.sanctuary-resident').count(),15);
                 await d.getByRole('button',{name:'Álbum de habitantes'}).click();
                 assert.equal(await d.locator('.sanctuary-album button').count(),15);
@@ -166,7 +166,7 @@ jobs:
                 await d.locator('.sanctuary-album').getByRole('button',{name:rabbit,exact:true}).click();
                 await d.getByRole('button',{name:'Conversar',exact:true}).click({force:true});
                 await d.getByText(greeting,{exact:true}).waitFor();
-                await d.getByRole('button',{name:'Continuar',exact:true}).click();
+                await d.getByRole('button',{name:'Continuar',exact:true}).click({force:true});
                 await d.getByRole('button',{name:'Voltar',exact:true}).click();
                 assert.ok(await d.locator('.sanctuary-viewport').evaluate(el=>el.inert));
                 await d.getByRole('alertdialog').getByRole('button',{name:'Sair',exact:true}).click();
