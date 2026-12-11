@@ -1,3 +1,3 @@
-# squirrel
+# Hazel · squirrel
 
-Reserva de pasta para o rig 2D deste morador. Sem peças aprovadas ainda. Use o contrato `../_template/README.md` ao produzir; não copie o visual de outro animal nem use este placeholder em filmes.
+O rig vetorial de quatro vistas continua em `rig.json`, `parts/` e `views/`. O piloto de imagem em peças, com olhos e boca separados da cabeça e pernas articuláveis, está em [`raster/`](raster/README.md). Verificar encaixes e arte antes de usar em filme final.

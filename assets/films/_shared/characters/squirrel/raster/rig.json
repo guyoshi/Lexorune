@@ -1,0 +1,1685 @@
+{
+  "schemaVersion": 1,
+  "id": "hazel-raster",
+  "type": "raster-cutout-atlas",
+  "canvas": [
+    400,
+    500
+  ],
+  "headPivot": [
+    200,
+    232
+  ],
+  "atlases": {
+    "front": {
+      "file": "front.png",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    "face": {
+      "file": "face.png",
+      "size": [
+        1261,
+        1247
+      ]
+    },
+    "torso": {
+      "file": "torso.png",
+      "size": [
+        1774,
+        887
+      ]
+    }
+  },
+  "animation": {
+    "blinkMs": 120,
+    "limitsDegrees": {
+      "head": [
+        -20,
+        20
+      ],
+      "armL": [
+        -55,
+        55
+      ],
+      "armR": [
+        -55,
+        55
+      ],
+      "legL": [
+        -55,
+        55
+      ],
+      "legR": [
+        -55,
+        55
+      ],
+      "tail": [
+        -30,
+        30
+      ]
+    },
+    "expressions": {
+      "neutral": {
+        "eyes": "open",
+        "brows": "neutral",
+        "mouth": "closed"
+      },
+      "happy": {
+        "eyes": "open",
+        "brows": "happy",
+        "mouth": "smile"
+      },
+      "curious": {
+        "eyes": "open",
+        "brows": "concerned",
+        "mouth": "oh"
+      },
+      "surprised": {
+        "eyes": "wide",
+        "brows": "scared",
+        "mouth": "oh"
+      },
+      "thinking": {
+        "eyes": "open",
+        "brows": "concerned",
+        "mouth": "closed"
+      },
+      "blink": {
+        "eyes": "blink",
+        "brows": "neutral",
+        "mouth": "closed"
+      },
+      "scared": {
+        "eyes": "wide",
+        "brows": "scared",
+        "mouth": "grimace"
+      },
+      "angry": {
+        "eyes": "narrow",
+        "brows": "angry",
+        "mouth": "frown"
+      }
+    },
+    "visemes": {
+      "rest": "closed",
+      "A": "ah",
+      "E": "ee",
+      "O": "oh",
+      "M": "closed"
+    }
+  },
+  "views": {
+    "front": {
+      "parts": {
+        "tail": {
+          "atlas": "front",
+          "sourceRect": [
+            887,
+            444,
+            444,
+            444
+          ],
+          "targetRect": [
+            251,
+            293,
+            145,
+            185
+          ],
+          "pivot": [
+            263,
+            377
+          ]
+        },
+        "legL": {
+          "atlas": "front",
+          "sourceRect": [
+            0,
+            444,
+            444,
+            444
+          ],
+          "targetRect": [
+            137,
+            370,
+            78,
+            111
+          ],
+          "pivot": [
+            172,
+            388
+          ]
+        },
+        "legR": {
+          "atlas": "front",
+          "sourceRect": [
+            444,
+            444,
+            444,
+            444
+          ],
+          "targetRect": [
+            199,
+            370,
+            78,
+            111
+          ],
+          "pivot": [
+            230,
+            388
+          ]
+        },
+        "armL": {
+          "atlas": "front",
+          "sourceRect": [
+            887,
+            0,
+            444,
+            444
+          ],
+          "targetRect": [
+            72,
+            258,
+            94,
+            145
+          ],
+          "pivot": [
+            137,
+            274
+          ]
+        },
+        "armR": {
+          "atlas": "front",
+          "sourceRect": [
+            1331,
+            0,
+            444,
+            444
+          ],
+          "targetRect": [
+            234,
+            258,
+            94,
+            145
+          ],
+          "pivot": [
+            263,
+            274
+          ]
+        },
+        "body": {
+          "atlas": "front",
+          "sourceRect": [
+            444,
+            0,
+            444,
+            444
+          ],
+          "targetRect": [
+            132,
+            235,
+            136,
+            172
+          ],
+          "pivot": [
+            200,
+            286
+          ]
+        },
+        "head": {
+          "atlas": "face",
+          "sourceRect": [
+            0,
+            0,
+            315,
+            312
+          ],
+          "targetRect": [
+            82,
+            38,
+            236,
+            230
+          ],
+          "pivot": [
+            200,
+            229
+          ]
+        }
+      },
+      "face": {
+        "eyesOpen": {
+          "eyeL": {
+            "atlas": "face",
+            "sourceRect": [
+              946,
+              0,
+              157,
+              312
+            ],
+            "targetRect": [
+              150,
+              147,
+              50,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          },
+          "eyeR": {
+            "atlas": "face",
+            "sourceRect": [
+              1103,
+              0,
+              158,
+              312
+            ],
+            "targetRect": [
+              200,
+              147,
+              50,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          }
+        },
+        "eyesBlink": {
+          "eyeL": {
+            "atlas": "face",
+            "sourceRect": [
+              0,
+              312,
+              157,
+              312
+            ],
+            "targetRect": [
+              150,
+              147,
+              50,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          },
+          "eyeR": {
+            "atlas": "face",
+            "sourceRect": [
+              157,
+              312,
+              158,
+              312
+            ],
+            "targetRect": [
+              200,
+              147,
+              50,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          }
+        },
+        "eyesWide": {
+          "eyeL": {
+            "atlas": "face",
+            "sourceRect": [
+              315,
+              312,
+              157,
+              312
+            ],
+            "targetRect": [
+              150,
+              147,
+              50,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          },
+          "eyeR": {
+            "atlas": "face",
+            "sourceRect": [
+              472,
+              312,
+              158,
+              312
+            ],
+            "targetRect": [
+              200,
+              147,
+              50,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          }
+        },
+        "eyesNarrow": {
+          "eyeL": {
+            "atlas": "face",
+            "sourceRect": [
+              631,
+              312,
+              157,
+              312
+            ],
+            "targetRect": [
+              150,
+              147,
+              50,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          },
+          "eyeR": {
+            "atlas": "face",
+            "sourceRect": [
+              788,
+              312,
+              158,
+              312
+            ],
+            "targetRect": [
+              200,
+              147,
+              50,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          }
+        },
+        "brows-neutral": {
+          "atlas": "face",
+          "sourceRect": [
+            946,
+            312,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            123,
+            110,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "brows-happy": {
+          "atlas": "face",
+          "sourceRect": [
+            0,
+            624,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            123,
+            110,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "brows-concerned": {
+          "atlas": "face",
+          "sourceRect": [
+            315,
+            624,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            123,
+            110,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "brows-scared": {
+          "atlas": "face",
+          "sourceRect": [
+            631,
+            624,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            123,
+            110,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "brows-angry": {
+          "atlas": "face",
+          "sourceRect": [
+            946,
+            624,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            123,
+            110,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-closed": {
+          "atlas": "face",
+          "sourceRect": [
+            0,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            173,
+            201,
+            54,
+            38
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-smile": {
+          "atlas": "face",
+          "sourceRect": [
+            315,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            173,
+            201,
+            54,
+            38
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-ah": {
+          "atlas": "face",
+          "sourceRect": [
+            631,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            173,
+            201,
+            54,
+            38
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-oh": {
+          "atlas": "face",
+          "sourceRect": [
+            946,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            173,
+            201,
+            54,
+            38
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-ee": {
+          "atlas": "face",
+          "sourceRect": [
+            315,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            173,
+            201,
+            54,
+            38
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-frown": {
+          "atlas": "face",
+          "sourceRect": [
+            0,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            173,
+            201,
+            54,
+            38
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-grimace": {
+          "atlas": "face",
+          "sourceRect": [
+            946,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            173,
+            201,
+            54,
+            38
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        }
+      }
+    },
+    "left": {
+      "parts": {
+        "tail": {
+          "atlas": "front",
+          "sourceRect": [
+            887,
+            444,
+            444,
+            444
+          ],
+          "targetRect": [
+            251,
+            293,
+            145,
+            185
+          ],
+          "pivot": [
+            263,
+            377
+          ]
+        },
+        "legL": {
+          "atlas": "front",
+          "sourceRect": [
+            0,
+            444,
+            444,
+            444
+          ],
+          "targetRect": [
+            137,
+            370,
+            78,
+            111
+          ],
+          "pivot": [
+            172,
+            388
+          ]
+        },
+        "legR": {
+          "atlas": "front",
+          "sourceRect": [
+            444,
+            444,
+            444,
+            444
+          ],
+          "targetRect": [
+            199,
+            370,
+            78,
+            111
+          ],
+          "pivot": [
+            230,
+            388
+          ]
+        },
+        "armL": {
+          "atlas": "front",
+          "sourceRect": [
+            887,
+            0,
+            444,
+            444
+          ],
+          "targetRect": [
+            72,
+            258,
+            94,
+            145
+          ],
+          "pivot": [
+            137,
+            274
+          ]
+        },
+        "armR": {
+          "atlas": "front",
+          "sourceRect": [
+            1331,
+            0,
+            444,
+            444
+          ],
+          "targetRect": [
+            234,
+            258,
+            94,
+            145
+          ],
+          "pivot": [
+            263,
+            274
+          ]
+        },
+        "body": {
+          "atlas": "torso",
+          "sourceRect": [
+            0,
+            0,
+            887,
+            887
+          ],
+          "targetRect": [
+            132,
+            235,
+            136,
+            172
+          ],
+          "pivot": [
+            200,
+            286
+          ]
+        },
+        "head": {
+          "atlas": "face",
+          "sourceRect": [
+            315,
+            0,
+            315,
+            312
+          ],
+          "targetRect": [
+            88,
+            43,
+            222,
+            225
+          ],
+          "pivot": [
+            200,
+            229
+          ]
+        }
+      },
+      "face": {
+        "eyesOpen": {
+          "eyeL": {
+            "atlas": "face",
+            "sourceRect": [
+              946,
+              0,
+              79,
+              312
+            ],
+            "targetRect": [
+              165,
+              147,
+              45,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          }
+        },
+        "eyesBlink": {
+          "eyeL": {
+            "atlas": "face",
+            "sourceRect": [
+              0,
+              312,
+              79,
+              312
+            ],
+            "targetRect": [
+              165,
+              147,
+              45,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          }
+        },
+        "eyesWide": {
+          "eyeL": {
+            "atlas": "face",
+            "sourceRect": [
+              315,
+              312,
+              79,
+              312
+            ],
+            "targetRect": [
+              165,
+              147,
+              45,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          }
+        },
+        "eyesNarrow": {
+          "eyeL": {
+            "atlas": "face",
+            "sourceRect": [
+              631,
+              312,
+              79,
+              312
+            ],
+            "targetRect": [
+              165,
+              147,
+              45,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          }
+        },
+        "brows-neutral": {
+          "atlas": "face",
+          "sourceRect": [
+            946,
+            312,
+            315,
+            312
+          ],
+          "targetRect": [
+            160,
+            123,
+            53,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "brows-happy": {
+          "atlas": "face",
+          "sourceRect": [
+            0,
+            624,
+            315,
+            312
+          ],
+          "targetRect": [
+            160,
+            123,
+            53,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "brows-concerned": {
+          "atlas": "face",
+          "sourceRect": [
+            315,
+            624,
+            315,
+            312
+          ],
+          "targetRect": [
+            160,
+            123,
+            53,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "brows-scared": {
+          "atlas": "face",
+          "sourceRect": [
+            631,
+            624,
+            315,
+            312
+          ],
+          "targetRect": [
+            160,
+            123,
+            53,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "brows-angry": {
+          "atlas": "face",
+          "sourceRect": [
+            946,
+            624,
+            315,
+            312
+          ],
+          "targetRect": [
+            160,
+            123,
+            53,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-closed": {
+          "atlas": "face",
+          "sourceRect": [
+            0,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-smile": {
+          "atlas": "face",
+          "sourceRect": [
+            315,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-ah": {
+          "atlas": "face",
+          "sourceRect": [
+            631,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-oh": {
+          "atlas": "face",
+          "sourceRect": [
+            946,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-ee": {
+          "atlas": "face",
+          "sourceRect": [
+            315,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-frown": {
+          "atlas": "face",
+          "sourceRect": [
+            0,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-grimace": {
+          "atlas": "face",
+          "sourceRect": [
+            946,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        }
+      }
+    },
+    "right": {
+      "parts": {
+        "tail": {
+          "atlas": "front",
+          "sourceRect": [
+            887,
+            444,
+            444,
+            444
+          ],
+          "targetRect": [
+            251,
+            293,
+            145,
+            185
+          ],
+          "pivot": [
+            263,
+            377
+          ]
+        },
+        "legL": {
+          "atlas": "front",
+          "sourceRect": [
+            0,
+            444,
+            444,
+            444
+          ],
+          "targetRect": [
+            137,
+            370,
+            78,
+            111
+          ],
+          "pivot": [
+            172,
+            388
+          ]
+        },
+        "legR": {
+          "atlas": "front",
+          "sourceRect": [
+            444,
+            444,
+            444,
+            444
+          ],
+          "targetRect": [
+            199,
+            370,
+            78,
+            111
+          ],
+          "pivot": [
+            230,
+            388
+          ]
+        },
+        "armL": {
+          "atlas": "front",
+          "sourceRect": [
+            887,
+            0,
+            444,
+            444
+          ],
+          "targetRect": [
+            72,
+            258,
+            94,
+            145
+          ],
+          "pivot": [
+            137,
+            274
+          ]
+        },
+        "armR": {
+          "atlas": "front",
+          "sourceRect": [
+            1331,
+            0,
+            444,
+            444
+          ],
+          "targetRect": [
+            234,
+            258,
+            94,
+            145
+          ],
+          "pivot": [
+            263,
+            274
+          ]
+        },
+        "body": {
+          "atlas": "torso",
+          "sourceRect": [
+            0,
+            0,
+            887,
+            887
+          ],
+          "targetRect": [
+            132,
+            235,
+            136,
+            172
+          ],
+          "pivot": [
+            200,
+            286
+          ]
+        },
+        "head": {
+          "atlas": "face",
+          "sourceRect": [
+            315,
+            0,
+            315,
+            312
+          ],
+          "targetRect": [
+            88,
+            43,
+            222,
+            225
+          ],
+          "pivot": [
+            200,
+            229
+          ]
+        }
+      },
+      "face": {
+        "eyesOpen": {
+          "eyeL": {
+            "atlas": "face",
+            "sourceRect": [
+              946,
+              0,
+              79,
+              312
+            ],
+            "targetRect": [
+              165,
+              147,
+              45,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          }
+        },
+        "eyesBlink": {
+          "eyeL": {
+            "atlas": "face",
+            "sourceRect": [
+              0,
+              312,
+              79,
+              312
+            ],
+            "targetRect": [
+              165,
+              147,
+              45,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          }
+        },
+        "eyesWide": {
+          "eyeL": {
+            "atlas": "face",
+            "sourceRect": [
+              315,
+              312,
+              79,
+              312
+            ],
+            "targetRect": [
+              165,
+              147,
+              45,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          }
+        },
+        "eyesNarrow": {
+          "eyeL": {
+            "atlas": "face",
+            "sourceRect": [
+              631,
+              312,
+              79,
+              312
+            ],
+            "targetRect": [
+              165,
+              147,
+              45,
+              51
+            ],
+            "pivot": [
+              200,
+              160
+            ]
+          }
+        },
+        "brows-neutral": {
+          "atlas": "face",
+          "sourceRect": [
+            946,
+            312,
+            315,
+            312
+          ],
+          "targetRect": [
+            160,
+            123,
+            53,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "brows-happy": {
+          "atlas": "face",
+          "sourceRect": [
+            0,
+            624,
+            315,
+            312
+          ],
+          "targetRect": [
+            160,
+            123,
+            53,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "brows-concerned": {
+          "atlas": "face",
+          "sourceRect": [
+            315,
+            624,
+            315,
+            312
+          ],
+          "targetRect": [
+            160,
+            123,
+            53,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "brows-scared": {
+          "atlas": "face",
+          "sourceRect": [
+            631,
+            624,
+            315,
+            312
+          ],
+          "targetRect": [
+            160,
+            123,
+            53,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "brows-angry": {
+          "atlas": "face",
+          "sourceRect": [
+            946,
+            624,
+            315,
+            312
+          ],
+          "targetRect": [
+            160,
+            123,
+            53,
+            28
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-closed": {
+          "atlas": "face",
+          "sourceRect": [
+            0,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-smile": {
+          "atlas": "face",
+          "sourceRect": [
+            315,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-ah": {
+          "atlas": "face",
+          "sourceRect": [
+            631,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-oh": {
+          "atlas": "face",
+          "sourceRect": [
+            946,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-ee": {
+          "atlas": "face",
+          "sourceRect": [
+            315,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-frown": {
+          "atlas": "face",
+          "sourceRect": [
+            0,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        },
+        "mouth-grimace": {
+          "atlas": "face",
+          "sourceRect": [
+            946,
+            935,
+            315,
+            312
+          ],
+          "targetRect": [
+            145,
+            201,
+            45,
+            35
+          ],
+          "pivot": [
+            200,
+            160
+          ]
+        }
+      },
+      "mirror": true
+    },
+    "back": {
+      "parts": {
+        "tail": {
+          "atlas": "front",
+          "sourceRect": [
+            887,
+            444,
+            444,
+            444
+          ],
+          "targetRect": [
+            251,
+            293,
+            145,
+            185
+          ],
+          "pivot": [
+            263,
+            377
+          ]
+        },
+        "legL": {
+          "atlas": "front",
+          "sourceRect": [
+            0,
+            444,
+            444,
+            444
+          ],
+          "targetRect": [
+            137,
+            370,
+            78,
+            111
+          ],
+          "pivot": [
+            172,
+            388
+          ]
+        },
+        "legR": {
+          "atlas": "front",
+          "sourceRect": [
+            444,
+            444,
+            444,
+            444
+          ],
+          "targetRect": [
+            199,
+            370,
+            78,
+            111
+          ],
+          "pivot": [
+            230,
+            388
+          ]
+        },
+        "armL": {
+          "atlas": "front",
+          "sourceRect": [
+            887,
+            0,
+            444,
+            444
+          ],
+          "targetRect": [
+            72,
+            258,
+            94,
+            145
+          ],
+          "pivot": [
+            137,
+            274
+          ]
+        },
+        "armR": {
+          "atlas": "front",
+          "sourceRect": [
+            1331,
+            0,
+            444,
+            444
+          ],
+          "targetRect": [
+            234,
+            258,
+            94,
+            145
+          ],
+          "pivot": [
+            263,
+            274
+          ]
+        },
+        "body": {
+          "atlas": "torso",
+          "sourceRect": [
+            887,
+            0,
+            887,
+            887
+          ],
+          "targetRect": [
+            132,
+            235,
+            136,
+            172
+          ],
+          "pivot": [
+            200,
+            286
+          ]
+        },
+        "head": {
+          "atlas": "face",
+          "sourceRect": [
+            631,
+            0,
+            315,
+            312
+          ],
+          "targetRect": [
+            82,
+            38,
+            236,
+            230
+          ],
+          "pivot": [
+            200,
+            229
+          ]
+        }
+      },
+      "face": null
+    }
+  },
+  "notes": "Hazel: cabeça limpa e olhos esquerdo/direito independentes, sobrancelhas e boca em face.png; troncos e pernas separados, inclusive costas. A cabeça facial contém o lenço roxo nesta etapa. Membros frontais reutilizados nos perfis e costas; revisão visual pendente."
+}
