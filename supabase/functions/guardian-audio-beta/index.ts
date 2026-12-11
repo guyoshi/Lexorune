@@ -2,6 +2,8 @@ import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {gradeGuardianProviderAudio} from "../_shared/guardian-audio.ts";
 import {guardianIntentRevision,oralIntent} from "../_shared/guardian-intent.ts";
 import {guardianWavDuration} from "../_shared/guardian-wav.ts";
+import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,betaSemanticModel} from "../_shared/guardian-beta-hybrid.ts";
+import type {BetaSemanticVerdict} from "../_shared/guardian-beta-hybrid.ts";
 // Voluntary adult beta outside lessons. Never creates official receipts, runs, approvals or rescues.
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
 const uuid=(x:unknown):x is string=>typeof x==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
@@ -40,20 +42,25 @@ Deno.serve(async(req)=>{
  const requestId=form.get("requestId"),f=form.get("guardianForm"),o=form.get("guardianOrdinal"),locale=form.get("guardianLocale"),audio=form.get("audio");
  const guardianForm=typeof f==="string"&&/^[0-3]$/.test(f)?Number(f):-1,ordinal=typeof o==="string"&&/^(0|2|3|7|9)$/.test(o)?Number(o):-1;
  if(form.get("action")!=="guardian-transcribe"||form.get("confirm")!=="true"||!uuid(requestId)||!oralIntent(guardianForm,ordinal)||typeof locale!=="string"||!["en-GB","en-US","es-ES","es-MX"].includes(locale)||!(audio instanceof File)||audio.size<64||audio.size>480044)return reply({error:"invalid"},400);
- const ms=audio.type==="audio/wav"?guardianWavDuration(new Uint8Array(await audio.arrayBuffer())):null;if(ms===null)return reply({error:"invalid_audio"},400);
+ const wav=new Uint8Array(await audio.arrayBuffer()),ms=audio.type==="audio/wav"?guardianWavDuration(wav):null;if(ms===null)return reply({error:"invalid_audio"},400);
+ const hybrid=form.get("betaMode")==="hybrid",model=hybrid?betaAsrModel(form.get("asrModel")):"whisper-large-v3-turbo";if(!model)return reply({error:"invalid_model"},400);
+ // No provider call and no quota reservation for near-silent audio.
+ if(hybrid&&betaNearSilence(wav))return reply({result:"uncertain",reason:"no_speech",transcript:null,elapsedMs:0,official:false,rubric:guardianIntentRevision,model,source:"local"});
  // Atomic per-account/day and global lifetime budget, including failed provider calls.
  const reserved=await admin.rpc("lexorune_guardian_beta_reserve",{p_user:uid,p_request:requestId,p_locale:locale,p_form:guardianForm,p_ordinal:ordinal,p_audio_ms:ms});
  if(reserved.error||reserved.data!=="reserved")return reply({error:["daily_limit","global_limit","busy","duplicate"].includes(reserved.data)?reserved.data:"not_reserved"},429);
- const started=Date.now(),model="whisper-large-v3-turbo";
- let result:ReturnType<typeof gradeGuardianProviderAudio>|null=null,transcript:string|null=null;
+ const started=Date.now();
+ let result:ReturnType<typeof gradeGuardianProviderAudio>|BetaSemanticVerdict|null=null,transcript:string|null=null,source="rules",semanticInput:number|null=null,semanticOutput:number|null=null;
  try{
-  const upload=new FormData();upload.set("file",audio,"recording.wav");upload.set("model",model);upload.set("response_format","verbose_json");upload.set("temperature","0");upload.set("language",locale.startsWith("es")?"es":"en");
+  const upload=new FormData();upload.set("file",audio,"recording.wav");upload.set("model",model);upload.set("response_format","verbose_json");upload.set("temperature","0");if(!hybrid)upload.set("language",locale.startsWith("es")?"es":"en");
   const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
-  if(response.ok){const data=await response.json();result=gradeGuardianProviderAudio(guardianForm,ordinal,locale,data);if(typeof data.text==="string"&&data.text.length<=240&&!/[<>\u0000-\u001f]/u.test(data.text))transcript=data.text.trim()||null;}
+  if(response.ok){const data=await response.json();result=gradeGuardianProviderAudio(guardianForm,ordinal,locale,data);if(typeof data.text==="string"&&data.text.length<=240&&!/[<>\u0000-\u001f]/u.test(data.text))transcript=data.text.trim()||null;
+   if(hybrid&&result.reason==="meaning_uncertain"&&transcript){const messages=betaSemanticMessages(guardianForm,ordinal,locale,transcript);if(messages){source="semantic_unavailable";try{const verdict=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:betaSemanticModel,messages,max_completion_tokens:256,reasoning_effort:"low",response_format:{type:"json_object"},temperature:0}),signal:AbortSignal.timeout(12000)});if(verdict.ok){const d=await verdict.json();const count=(n:unknown)=>typeof n==="number"&&Number.isInteger(n)&&n>=0&&n<=10000?n:null;semanticInput=count(d.usage?.prompt_tokens);semanticOutput=count(d.usage?.completion_tokens);const judged=parseBetaSemantic(d.choices?.[0]?.message?.content);if(judged&&semanticInput!==null&&semanticOutput!==null){result=judged;source="semantic";}}}catch{/* preserve uncertain result; no retry */}}}
+  }
  }catch{/* No automatic retry, no transcript or audio stored. */}
  const elapsedMs=Math.min(120000,Date.now()-started);
- const settled=await admin.from("guardian_beta_attempts").update({status:result?.result??"unavailable",reason:result?.reason??"provider_unavailable",elapsed_ms:elapsedMs}).eq("request_id",requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
+ const settled=await admin.from("guardian_beta_attempts").update({status:result?.result??"unavailable",reason:result?.reason==="other_language"?"checked":result?.reason??"provider_unavailable",elapsed_ms:elapsedMs}).eq("request_id",requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
  if(settled.error||!settled.data)return reply({error:"ledger_unavailable"},503);
- return result?reply({...result,transcript,elapsedMs,official:false,rubric:guardianIntentRevision}):reply({error:"transcription_unavailable"},503);
+ return result?reply({...result,transcript,elapsedMs,official:false,rubric:guardianIntentRevision,...(hybrid?{model,source,semanticInput,semanticOutput}:{})}):reply({error:"transcription_unavailable"},503);
  }catch{return reply({error:"unavailable"},503);}
 });

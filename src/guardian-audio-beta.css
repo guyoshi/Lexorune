@@ -35,3 +35,11 @@
 .guardian-audio-beta .beta-history .guardian-beta-result{margin-bottom:8px}
 .guardian-audio-beta .beta-results>button,.guardian-audio-beta .beta-results>small{margin:0}
 @media(max-width:360px){.guardian-audio-beta .beta-cue{flex-wrap:wrap}.guardian-audio-beta .page-heading-actions .eyebrow{font-size:.65rem}}
+
+.guardian-audio-beta .beta-model summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;color:var(--muted);font-size:.84rem}
+.guardian-audio-beta .beta-tech{margin:0;font-size:.7rem;text-align:left}
+.guardian-audio-beta .beta-lexo-feedback{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),440px);z-index:20;pointer-events:none;animation:beta-lexo-fade 5.5s ease both}
+.guardian-audio-beta .beta-lexo-feedback .rune-dialogue{margin:0}
+.guardian-audio-beta .beta-lexo-feedback .rune-bubble{box-shadow:0 3px 14px #0002}
+@keyframes beta-lexo-fade{0%,100%{opacity:0}7%,90%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.guardian-audio-beta .beta-lexo-feedback{animation:none}}
