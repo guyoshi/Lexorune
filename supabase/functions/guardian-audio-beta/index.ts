@@ -5,6 +5,7 @@ import {guardianWavDuration} from "../_shared/guardian-wav.ts";
 import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,betaSemanticModel,betaAsrDiagnostic,betaAsrAgreement,betaNeedsSecond,betaOtherModel,betaIndirectWater,betaChooseRecognition} from "../_shared/guardian-beta-hybrid.ts";
 import type {BetaSemanticVerdict,BetaAsrDiagnostic,BetaAsrModel} from "../_shared/guardian-beta-hybrid.ts";
 import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
+import {betaReferenceFixture,betaReferenceKey,betaReferenceFreeAllowed} from "../_shared/guardian-beta-reference.ts";
 const creator="8952017f-b1a7-4bd0-91f2-c6bd83e7299c";
 // Voluntary adult beta outside lessons. Never creates official receipts, runs, approvals or rescues.
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
@@ -42,7 +43,32 @@ Deno.serve(async(req)=>{
  const reader=req.body?.getReader();if(!reader)return reply({error:"invalid"},400);
  const chunks:Uint8Array[]=[];let size=0;while(true){const part=await reader.read();if(part.done)break;size+=part.value.byteLength;if(size>maxBody){await reader.cancel();return reply({error:"size"},413);}chunks.push(part.value);}
  const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.byteLength;}
- if(isJson){const body=JSON.parse(new TextDecoder().decode(bytes));if(body?.action!=="quota-status")return reply({error:"invalid"},400);const [quota,usage]=await Promise.all([admin.from("lexorune_groq_quota_latest").select("*").order("model"),admin.rpc("lexorune_guardian_beta_usage_today")]);if(quota.error||usage.error)return reply({error:"ledger_unavailable"},503);return reply({quotas:quota.data??[],betaToday:usage.data??[],enabled,ownerDevelopment:true});}
+ if(isJson){const body=JSON.parse(new TextDecoder().decode(bytes));
+ if(body?.action==="reference-generate"){
+  const fixture=betaReferenceFixture(body.form,body.ordinal,body.locale);if(!owner||body.confirm!==true||!fixture)return reply({error:"invalid_reference"},400);
+  const assetKey=await betaReferenceKey(fixture.form,fixture.ordinal,fixture.locale),bucket="lexorune-course-audio";
+  const prior=await admin.from("audio_generation_ledger").select("state").eq("asset_key",assetKey).maybeSingle();
+  if(prior.error)return reply({error:"reference_ledger"},503);if(prior.data)return prior.data.state==="ready"?reply({status:"ready"}):reply({error:"reference_review_required"},409);
+  // Read the existing approved, server-side Fish plan. Never activate or bypass its gates.
+  const plan=await learner.functions.invoke("course-audio",{body:{action:"plan"},headers:{Authorization:"Bearer "+token}});
+  if(plan.error||plan.data?.admin!==true||plan.data?.enabled!==true)return reply({error:"reference_fish_locked"},409);
+  if(!betaReferenceFreeAllowed(plan.data.model)||plan.data.pricePerMillion!==0)return reply({error:"reference_free_only"},409);
+  const fishKey=Deno.env.get("FISH_AUDIO_API_KEY"),voiceConfig=Deno.env.get("FISH_AUDIO_VOICES_JSON"),budget=Number(plan.data.maxBytes);let voice:string|undefined;
+  try{const parsed=JSON.parse(voiceConfig??"{}");if(typeof parsed["en-GB"]==="string"&&/^[a-zA-Z0-9_-]{1,128}$/.test(parsed["en-GB"]))voice=parsed["en-GB"];}catch{}
+  if(!fishKey||!voice||Deno.env.get("FISH_AUDIO_GENERATION_ENABLED")!=="true"||!Number.isSafeInteger(budget)||budget<1||budget>10000000)return reply({error:"reference_fish_locked"},409);
+  const reservation=await admin.rpc("reserve_course_audio",{p_key:assetKey,p_locale:fixture.locale,p_bytes:new TextEncoder().encode(fixture.text).length,p_model:"s3-pro-free",p_voice:voice,p_budget:budget});
+  if(reservation.error||reservation.data!=="reserved")return reply({error:"reference_review_required"},409);
+  try{
+   if(!betaReferenceFreeAllowed("s3-pro-free"))throw Error("expired");
+   const fish=await fetch("https://api.fish.audio/v1/tts",{method:"POST",headers:{Authorization:"Bearer "+fishKey,"Content-Type":"application/json",model:"s3-pro-free"},body:JSON.stringify({text:fixture.text,reference_id:voice,format:"mp3",mp3_bitrate:64}),signal:AbortSignal.timeout(45000)});
+   if(!fish.ok||!/^audio\\/(mpeg|mp3|x-mpeg)/i.test(fish.headers.get("content-type")??""))throw Error("provider");
+   const audio=await fish.arrayBuffer(),v=new Uint8Array(audio);if(v.length<16||v.length>1000000||!(v[0]===73&&v[1]===68&&v[2]===51)&&!(v[0]===255&&(v[1]&224)===224))throw Error("format");
+   const upload=await admin.storage.from(bucket).upload(assetKey,audio,{contentType:"audio/mpeg",upsert:false,cacheControl:"31536000"});if(upload.error)throw Error("storage");
+   const mark=await admin.from("audio_generation_ledger").update({state:"ready"}).eq("asset_key",assetKey).eq("state","reserved").select("asset_key").maybeSingle();if(mark.error||!mark.data)return reply({error:"reference_review_required"},503);
+   return reply({status:"ready"});
+  }catch{await admin.from("audio_generation_ledger").update({state:"failed"}).eq("asset_key",assetKey).eq("state","reserved");return reply({error:"reference_generation_failed"},502);}
+ }
+ if(body?.action!=="quota-status")return reply({error:"invalid"},400);const [quota,usage]=await Promise.all([admin.from("lexorune_groq_quota_latest").select("*").order("model"),admin.rpc("lexorune_guardian_beta_usage_today")]);if(quota.error||usage.error)return reply({error:"ledger_unavailable"},503);return reply({quotas:quota.data??[],betaToday:usage.data??[],enabled,ownerDevelopment:true});}
  if(!enabled)return reply({error:"asr_disabled"},409);
  const form=await new Response(bytes,{headers:{"Content-Type":contentType}}).formData();
  const requestId=form.get("requestId"),f=form.get("guardianForm"),o=form.get("guardianOrdinal"),locale=form.get("guardianLocale"),audio=form.get("audio");

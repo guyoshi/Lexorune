@@ -8,7 +8,8 @@ import {guardianIntentRevision} from "../supabase/functions/_shared/guardian-int
 type Result="correct"|"incorrect"|"uncertain";
 export type BetaObservation={result:Result|"unavailable";reason:string;transcript:string|null;elapsedMs:number|null;model?:string;source?:string;semanticInput?:number|null;semanticOutput?:number|null;retryAfter?:number|null;asrLanguage?:string;diagnostics?:BetaAsrDiagnostic[];inputSource?:"microphone"|"reference"};
 import {toGuardianWav} from "./lib/guardian-recording";
-import {courseAudioKey,courseAudioBucket} from "./lib/audio-key";
+import {courseAudioBucket} from "./lib/audio-key";
+import {betaReferenceKey} from "../supabase/functions/_shared/guardian-beta-reference";
 import {betaNearSilence} from "../supabase/functions/_shared/guardian-beta-hybrid";
 import type {BetaAsrModel,BetaAsrDiagnostic} from "../supabase/functions/_shared/guardian-beta-hybrid";
 // Owner-only server transcription pilot. Audio is sent only after explicit consent.
@@ -36,8 +37,15 @@ export function GuardianIntentSpeech({variant,form,ordinal,onBefore,onResult,bet
   discard();setPreviewUrl(null);inputSource.current="reference";onBefore();const mine=epoch.current;busy.current=true;setState("permission");
   let failure="reference_unavailable";
   try{
-   const key=await courseAudioKey(variant,betaReference),r=await supabase.storage.from(courseAudioBucket).download(key);
+   const key=await betaReferenceKey(form,ordinal,variant);let r=await supabase.storage.from(courseAudioBucket).download(key);
    if(mine!==epoch.current)return;
+   if(r.error||!r.data){
+    const generated=await supabase.functions.invoke("guardian-audio-beta",{body:{action:"reference-generate",form,ordinal,locale:variant,confirm:true}});
+    if(mine!==epoch.current)return;
+    if(generated.error||generated.data?.status!=="ready"){failure="reference_fish_locked";try{const e=await generated.error?.context?.json();if(["reference_fish_locked","reference_free_only","reference_review_required","reference_generation_failed","reference_ledger"].includes(e?.error))failure=e.error;}catch{}throw Error("reference");}
+    r=await supabase.storage.from(courseAudioBucket).download(key);
+    if(mine!==epoch.current)return;
+   }
    if(r.error||!r.data)throw Error("reference");
    failure="reference_invalid";
    if(r.data.size>1000000)throw Error("reference");
@@ -55,9 +63,9 @@ export function GuardianIntentSpeech({variant,form,ordinal,onBefore,onResult,bet
  if(beta)return <div className="beta-recorder">
  <label className="beta-consent"><input type="checkbox" checked={consent} disabled={state==="checking"} onChange={e=>{setConsent(e.target.checked);if(!e.target.checked){discard();setPreviewUrl(null);setState("idle");}}}/><span>{l("Autorizo o envio do áudio e texto à Groq.","I allow sending audio and text to Groq.")}</span></label>
  <small className="beta-privacy">{l("Não diga dados pessoais reais. O Lexorune não guarda áudio nem transcrição no servidor.","Do not speak real personal details. Lexorune stores no audio or transcript on the server.")} <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener noreferrer">{l("Privacidade","Privacy")}</a></small>
- {state==="recording"?<button type="button" className="beta-record" onClick={stop}><RuneIcon name="mic"/>{l("Parar gravação","Stop recording")}</button>:state==="ready"?<div className="beta-record-actions"><button type="button" className="beta-record" onClick={()=>void check()}>{l("Enviar e avaliar","Send and check")}</button><button type="button" className="secondary" onClick={()=>{discard();setPreviewUrl(null);setState("idle");}}>{l("Descartar","Discard")}</button></div>:<button type="button" className="beta-record" disabled={!consent||state==="permission"||state==="checking"||!supabase} onClick={()=>void record()}><RuneIcon name="mic"/>{state==="permission"?(inputSource.current==="reference"?l("Carregando áudio do curso…","Loading course audio…"):l("Aguardando microfone…","Waiting for microphone…")):state==="checking"?l("Avaliando…","Checking…"):l("Gravar","Record")}</button>}
+ {state==="recording"?<button type="button" className="beta-record" onClick={stop}><RuneIcon name="mic"/>{l("Parar gravação","Stop recording")}</button>:state==="ready"?<div className="beta-record-actions"><button type="button" className="beta-record" onClick={()=>void check()}>{l("Enviar e avaliar","Send and check")}</button><button type="button" className="secondary" onClick={()=>{discard();setPreviewUrl(null);setState("idle");}}>{l("Descartar","Discard")}</button></div>:<button type="button" className="beta-record" disabled={!consent||state==="permission"||state==="checking"||!supabase} onClick={()=>void record()}><RuneIcon name="mic"/>{state==="permission"?(inputSource.current==="reference"?l("Preparando referência…","Preparing reference…"):l("Aguardando microfone…","Waiting for microphone…")):state==="checking"?l("Avaliando…","Checking…"):l("Gravar","Record")}</button>}
  {previewUrl&&state!=="recording"&&state!=="permission"&&<div className="beta-local-preview"><small>{inputSource.current==="reference"?l("Áudio do curso","Course audio"):l("Sua gravação","Your recording")}</small><audio controls preload="metadata" src={previewUrl} aria-label={l("Ouvir gravação local","Listen to local recording")}/></div>}
- {betaReference&&<button type="button" className="secondary beta-reference" disabled={!consent||state==="recording"||state==="permission"||state==="checking"} onClick={()=>void loadReference()}>{l("Testar áudio do curso","Test course audio")}</button>}
+ {betaReference&&<><small className="beta-privacy">{l("Referência de teste: gera uma vez, somente modelo Fish gratuito; não altera aulas.","Test reference: generated once, free Fish model only; no lesson changes.")}</small><button type="button" className="secondary beta-reference" disabled={!consent||state==="recording"||state==="permission"||state==="checking"} onClick={()=>void loadReference()}>{l("Testar referência Fish","Test Fish reference")}</button></>}
  {state==="checking"&&<small role="status">{l("Avaliando…","Checking…")}</small>}
  {(state==="uncertain"||state==="unavailable")&&!betaModel&&<p role="status" className="beta-reason">{l("Não foi possível confirmar. Tente novamente.","Could not confirm. Try again.")}</p>}
  {betaModel&&(state==="uncertain"||state==="unavailable")&&<small role="status">{l("Tente novamente se necessário.","Try again if needed.")}</small>}
