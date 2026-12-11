@@ -5,7 +5,7 @@ import {discoveriesFor,discoveryText} from "./lexo-discoveries.ts";
 import {calendarOccasion,calendarLines,occasionAlternatives,fixedOccasions,movingOccasions} from "./lexo-calendar.ts";
 // Original bilingual lines, no external service required.
 export type LineCategory="general"|"interest"|"practice"|"birthday"|"holiday"|"discovery";
-export type LexoLine={id:string;category:LineCategory;binding:string;text:string;phrase?:string;region?:string;immersion?:{support:string;translation:string};worldId?:string};
+export type LexoLine={id:string;category:LineCategory;binding:string;text:string;phrase?:string;region?:string;immersion?:{support:string;translation:string};worldId?:string;personalTargetText?:string};
 type Pair=readonly [string,string];
 const general:readonly Pair[]=[
  [
@@ -379,7 +379,7 @@ const holidays:Record<string,readonly Pair[]>={
  ]
 };
 export type PractisedPhrase={id:string;phrase:string;practisedAt?:string};
-export type LexoContext={dueCount?:number;worldId?:string;locale:string;country:string;birthDate?:string|null;interest?:string|null;interestDetail?:string|null;practised:readonly PractisedPhrase[];completed:number;target?:string;immersionIds?:readonly string[]};
+export type LexoContext={dueCount?:number;worldId?:string;locale:string;country:string;birthDate?:string|null;interest?:string|null;interestDetail?:string|null;practised:readonly PractisedPhrase[];completed:number;target?:string;immersionIds?:readonly string[];personalLines?:readonly {id:string;text:string;targetText:string}[]};
 const lang=(locale:string)=>locale==="en-GB"?1:0;
 const day=(now:Date)=>[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
 export function occasion(ctx:LexoContext,now:Date){const md=day(now).slice(5);const birthday=ctx.birthDate?.slice(5);if(birthday===md||birthday==="02-29"&&md==="02-28"&&new Date(now.getFullYear(),1,29).getMonth()!==1)return "birthday";return holidays[ctx.country+":"+md]?ctx.country+":"+md:calendarOccasion(ctx.country,now)??(holidays[md]?md:null);}
@@ -422,6 +422,7 @@ function contextualLines(items:readonly PractisedPhrase[],locale:string):LexoLin
 export function linePool(ctx:LexoContext,now:Date,imported:readonly LexoLine[]=[]):LexoLine[]{
  const special=occasion(ctx,now);if(special==="birthday")return lines("birthday","birthday",birthdays,ctx.locale).filter(x=>matchesWorld(x,ctx.worldId));if(special){const base=holidays[special]??calendarLines(special)??[];return lines("holiday",special,[...base,...occasionAlternatives(special)].slice(0,3),ctx.locale).filter(x=>matchesWorld(x,ctx.worldId));}
  const pool=retained(lines("general","",generalPairs,ctx.locale),activeGeneral);
+ for(const line of ctx.personalLines??[])pool.push({id:line.id,category:"interest",binding:"personal-confirmed",text:line.text,personalTargetText:line.targetText});
  for(const entry of discoveriesFor(ctx.target??"",ctx.completed))pool.push({id:"discovery:"+entry.id,category:"discovery",binding:entry.id,text:discoveryText(entry,ctx.locale),phrase:entry.phrase,region:entry.region});
  if(ctx.interest&&Object.hasOwn(interests,ctx.interest))pool.push(...interestLines(ctx.interest,ctx.locale));
  if(ctx.interest&&ctx.interestDetail&&Object.hasOwn(detailDialogues,ctx.interestDetail)){const key=ctx.interestDetail;pool.push({id:"interest:detail:"+key,category:"interest",binding:ctx.interest,text:detailDialogues[key][lang(ctx.locale)]});}
