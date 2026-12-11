@@ -28,7 +28,7 @@ export function compileGreetingKeys(locale:TargetLocale,revision:GreetingRevisio
   return {target_locale:locale,route_version:greetingRouteVersion,phase_id:"island.greet",content_revision:revision,mode,ordinal,step_id:a.id,chunk_id:a.chunk.id,kind:a.kind,answers};
  });
 }
-export type GreetingRunScope={target_locale:TargetLocale;route_version:string;phase_id:string;content_revision:unknown;mode:StudyMode;cursor:number;total:number;activity_order:readonly number[]|null};
+export type GreetingRunScope={target_locale:TargetLocale;route_version:string;phase_id:string;content_revision:unknown;mode:StudyMode;cursor:number;total:number;activity_order:readonly number[]|null;activity_policy?:"fixed-v1"|"adaptive-v1"};
 // Reconstruct exact persisted order, including repeated legacy remediation steps. Unknown scope fails closed.
 export function resumeGreetingActivities(run:GreetingRunScope):EarlyActivity[]{
  const lesson=referenceLessonFromRevision(run.content_revision);
@@ -36,7 +36,12 @@ export function resumeGreetingActivities(run:GreetingRunScope):EarlyActivity[]{
  const bank=lesson?referenceActivities(lesson.id,run.target_locale,run.mode):run.content_revision===contextualGreetingRevision?contextualGreetingActivities(run.target_locale,run.mode):run.content_revision===compactGreetingPreviewRevision?compactGreetingActivities(run.target_locale,run.mode):resolveGreetingActivities(run.target_locale,run.content_revision,run.mode);
  if((run.content_revision===greetingContentRevision||run.content_revision===compactGreetingPreviewRevision )&&run.activity_order!==null)throw Error("candidate uses fixed segmented order");
  const order=run.activity_order??bank.map((_,i)=>i);
- if((lesson||run.content_revision===contextualGreetingRevision)&&run.activity_order!==null&&(run.mode!=="practice"||order.length<bank.length||order.length>bank.length+4||bank.some((_,i)=>order[i]!==i)||order.slice(bank.length).some(i=>!bank[i]||!["listen","choose","recall"].includes(bank[i].kind))))throw Error("invalid contextual practice order");
+ if((lesson||run.content_revision===contextualGreetingRevision)&&run.activity_order!==null){
+ if(lesson&&run.mode==="retention"&&run.activity_policy==="fixed-v1"){
+  const required=new Set(lesson.units.map(u=>u.chunk.id)),base=bank.flatMap((a,i)=>required.has(a.chunk.id)?[i]:[]);
+  if(order.length<base.length||order.length>bank.length||base.some(i=>!order.includes(i))||order.some((i,j)=>j>0&&i<=order[j-1]))throw Error("invalid scoped retention order");
+ }else if(run.mode!=="practice"||order.length<bank.length||order.length>bank.length+4||bank.some((_,i)=>order[i]!==i)||order.slice(bank.length).some(i=>!bank[i]||!["listen","choose","recall"].includes(bank[i].kind)))throw Error("invalid contextual practice order");
+ }
  if(!Number.isInteger(run.cursor)||run.cursor<0||run.cursor>run.total||!Number.isInteger(run.total)||run.total!==order.length||!order.length)throw Error("invalid run position");
  if(order.some(i=>!Number.isInteger(i)||i<0||i>=bank.length))throw Error("invalid activity ordinal");
  return order.map(i=>bank[i]);
