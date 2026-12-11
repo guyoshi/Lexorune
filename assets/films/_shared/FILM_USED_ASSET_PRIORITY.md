@@ -31,3 +31,7 @@ Manter o palco 16:9 e os quatro planos separados para câmera/parallax e oclusã
 ## Critério de conclusão
 
 Uma imagem concept ou atlas no repositório não equivale a uso no curta. Validar um quadro de cada cena e transições na saída 1280×720; manter objetos animáveis em camadas, exportação sem dependência de base64 embutido, fala/legenda sincronizadas e movimento reduzido. Só então alterar `build-film.mjs`, `film.src.js` e gerar `film.js`. Fazer esta conversão em lotes curtos por causa do custo de geração de imagem.
+
+## Entrega raster experimental
+
+Quatro pinturas de fundo, dois atlas de objetos transparentes e uma mesa em três peças foram criados em `raster-village/` (consulte README e prévia). Ainda não estão ligados ao filme; os fundos são placas únicas e requerem separação de profundidade antes de afirmar parallax real. Os efeitos continuam SVG em frames.
