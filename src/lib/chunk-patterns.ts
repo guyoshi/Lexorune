@@ -189,7 +189,8 @@ const examples:PatternFamily[]=[
     "help",
     "ayuda",
     "ajuda"
-   ]
+   ],
+   ["a ticket","un billete","uma passagem"]
   ],
   "end": ".",
   "pt": "Preciso de "
@@ -287,7 +288,8 @@ const examples:PatternFamily[]=[
   "pt": "Onde está "
  }
 ];
-export function chunkExamples(id:string,locale:string,ui:string){
+export type ChunkExample={fixed:string;variable:string;suffix:string;gloss:string};
+export function chunkExamples(id:string,locale:string,ui:string):ChunkExample[]{
  const f=examples.find(x=>x.ids.includes(id));if(!f)return [];
  const es=locale.startsWith("es"),english=ui==="en-GB";
  const prefix=id==="have-water"&&locale==="en-GB"?"Have you got ":f.en;

@@ -1,0 +1,7 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {taughtChunkExamples} from "../src/lib/chunk-patterns.ts";
+import {shortcutsFor,shortcutsForChunk} from "../src/lib/language-shortcuts.ts";
+import {readFileSync} from "node:fs";
+test("interactive slots are restricted to introduced words and target variety",()=>{const known=new Set(["need-water","map","ticket","need-help"]);const en=taughtChunkExamples("need-water","en-GB","pt-BR",known);assert.deepEqual(en.map(x=>x.variable),["water","a map","help","a ticket"]);const es=taughtChunkExamples("need-water","es-MX","pt-BR",known);assert.ok(es.some(x=>x.variable==="un boleto"));assert.equal(taughtChunkExamples("need-water","en-GB","pt-BR",new Set(["need-water"])).length,1);});
+test("shortcuts depend on known target chunks, not support language",()=>{assert.equal(shortcutsFor("en-GB",new Set()).length,0);assert.deepEqual(shortcutsForChunk("en-GB","how").map(t=>t.id),["en-how"]);assert.equal(shortcutsForChunk("es-MX","how").length,0);assert.equal(shortcutsForChunk("es-MX","need-water")[0].id,"es-water");});
+test("switcher and collapsed library are connected to learner route and revision lessons",()=>{const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");assert.match(read("src/IslandStudy.tsx"),/<ChunkSwitcher key=\{a.chunk.id\}/);assert.match(read("src/GreetingRevisionFlow.tsx"),/<ChunkSwitcher key=\{a.chunk.id\}/);assert.match(read("src/Review.tsx"),/<ShortcutLibrary variant=\{variant\}/);assert.match(read("src/ChunkSwitcher.tsx"),/aria-pressed=\{i===selected\}/);});

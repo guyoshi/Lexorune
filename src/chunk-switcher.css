@@ -1,0 +1,13 @@
+.chunk-switcher{display:grid;gap:.45rem;margin:.5rem 0;padding:.65rem;border:1px solid currentColor;border-radius:1rem}
+.chunk-switcher-title{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.chunk-switcher-title small{font-weight:600}
+.chunk-switcher-listen{min-width:44px;min-height:44px;padding:.3rem;display:grid;place-items:center}
+.chunk-switcher-model{display:grid;gap:.25rem;text-align:center;padding:.65rem .35rem;border-radius:.7rem;background:var(--card-bg,var(--bg));overflow-wrap:anywhere}
+.chunk-switcher-model strong{font-size:clamp(1.05rem,3.8vw,1.55rem);line-height:1.35}
+.chunk-switcher-model mark{color:inherit;background:#f8d777;border-radius:.2em;padding:0 .12em;color:#222}
+.chunk-switcher-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+.chunk-switcher-options button{min-height:44px;padding:.3rem .4rem;white-space:normal;overflow-wrap:anywhere}
+.chunk-switcher-options button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-3px;font-weight:700}
+@media(max-width:350px){.chunk-switcher{padding:.4rem}.chunk-switcher-options button{font-size:.85rem}}
+
+.language-shortcut{margin:.35rem 0}.language-shortcut summary{cursor:pointer;min-height:44px;align-content:center}.language-shortcut>div{display:grid;gap:.15rem;padding:.4rem 0}.language-shortcut small{line-height:1.4}
