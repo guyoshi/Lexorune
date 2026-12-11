@@ -66,7 +66,7 @@ import type {TeachingSlot} from "./lib/locale-route";
 type Run={id:string;phase_id:string;mode:StudyMode;cursor:number;total:number;correct:number;completed_at:string|null;passed:boolean|null;target_locale:string;route_version:string;activity_policy:"fixed-v1"|"adaptive-v1";activity_order:number[]|null};
 type Approval={transfer_at:string;retained_at:string|null};
 const fields="id,phase_id,mode,cursor,total,correct,completed_at,passed,target_locale,route_version,activity_policy,activity_order";
-function LegacyIslandStudy({oralBetaAllowed=false,owner=false,adventure,phaseId,preferredAi,knownLanguages=[],onExit,onAdvance,onFinish,onReviewPhase,onFirstLesson,minutes=adventure.daily_minutes}:{oralBetaAllowed?:boolean;owner?:boolean;adventure:Adventure;phaseId:string;preferredAi:Profile["preferred_ai"];knownLanguages?:readonly string[];onExit:()=>void;onAdvance?:()=>void;onFinish?:(approvedNow:boolean)=>void;onReviewPhase?:(id:string)=>void;onFirstLesson?:()=>void;minutes?:LessonMinutes}){
+function LegacyIslandStudy({revisedTeachingCompleted=false,oralBetaAllowed=false,owner=false,adventure,phaseId,preferredAi,knownLanguages=[],onExit,onAdvance,onFinish,onReviewPhase,onFirstLesson,minutes=adventure.daily_minutes}:{revisedTeachingCompleted?:boolean;oralBetaAllowed?:boolean;owner?:boolean;adventure:Adventure;phaseId:string;preferredAi:Profile["preferred_ai"];knownLanguages?:readonly string[];onExit:()=>void;onAdvance?:()=>void;onFinish?:(approvedNow:boolean)=>void;onReviewPhase?:(id:string)=>void;onFirstLesson?:()=>void;minutes?:LessonMinutes}){
  const learner=useLearnerName();
  const {locale,t}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale,exit=useConfirmExit(onExit);
  const village=phaseId.startsWith("village."),world=village?"village":"island";
@@ -92,7 +92,7 @@ function LegacyIslandStudy({oralBetaAllowed=false,owner=false,adventure,phaseId,
  const lock=useRef(false),speech=useRef(createCourseAudioPlayer()),receipt=useRef<{id:string;run:string;ordinal:number;answer:string}|null>(null);
  const err=l("Não conseguimos salvar ou carregar. Recarregue o progresso.","We could not save or load. Reload your progress.");
  useEffect(()=>{let alive=true;const client=supabase;setBusy(true);setRun(null);setFeedback(null);setAnswer("");setError("");void (async()=>{try{if(!client||!phase)throw Error();const a=await client.rpc("lexorune_locale_route",{p_adventure_id:adventure.id});if(a.error||!parseRoute(a.data).some(p=>p.id===phaseId&&["available","approved"].includes(p.state)))throw Error("locked");const p=await client.from("world_teaching_packs").select("slots").eq("adventure_id",adventure.id).eq("target_locale",variant).eq("world_id",world).eq("curriculum_version","0.1.0").single();if(p.error||!p.data?.slots?.[phaseId])throw Error();const rs=await client.from("island_study_runs").select(fields).eq("adventure_id",adventure.id).eq("target_locale",variant).eq("phase_id",phaseId).eq("route_version","0.1.0").order("created_at",{ascending:false});const ap=await client.from("locale_phase_approvals").select("transfer_at,retained_at").eq("adventure_id",adventure.id).eq("phase_id",phaseId).eq("target_locale",variant).eq("route_version","0.1.0").maybeSingle();if(rs.error||ap.error)throw Error();if(alive){const approved=new Set(parseRoute(a.data).filter(x=>x.state==="approved").map(x=>x.id));setApprovedChunks(coursePhases.filter(x=>approved.has(x.id)).flatMap(x=>x.chunks.map(c=>c.id)));setSlot(p.data.slots[phaseId]);setRuns(rs.data as Run[]);setApproval(ap.data as Approval|null);}}catch{if(alive){setSlot(null);setError(err);}}finally{if(alive)setBusy(false);}})();return()=>{alive=false;speech.current.stop();};},[adventure.id,variant,phaseId,retry]);
- const practiced=runs.some(r=>r.mode==="practice"&&r.completed_at),vocabulary=lexicalSetsForLocale(variant).filter(s=>s.phase===phaseId);
+ const practiced=revisedTeachingCompleted||runs.some(r=>r.mode==="practice"&&r.completed_at),vocabulary=lexicalSetsForLocale(variant).filter(s=>s.phase===phaseId);
  const due=!!approval&&!approval.retained_at&&Date.now()-Date.parse(approval.transfer_at)>=86400000;
  const practiceId=runs.find(r=>r.mode==="practice"&&r.completed_at)?.id??"";
  const guideKey=phaseStepKey(adventure.id,variant,phaseId,practiceId);
@@ -112,12 +112,12 @@ function LegacyIslandStudy({oralBetaAllowed=false,owner=false,adventure,phaseId,
  }catch{if(alive)setGuide({key:guideKey,known:[],oral:false,create:false,failed:true});}})();return()=>{alive=false;};
  },[guideKey,slot,phase,variant,approval?.transfer_at,approvedChunks,guideRetry]);
  const readyGuide=guide?.key===guideKey&&!guide.failed?guide:null;
- const guided=nextGuidedStep({practiced,approved:!!approval,due,oral:!!readyGuide?.oral,create:!!readyGuide?.create,done});
+ const guided=nextGuidedStep({practiced,approved:!!approval,due,oral:!revisedTeachingCompleted&&!!readyGuide?.oral,create:!revisedTeachingCompleted&&!!readyGuide?.create,done});
  const nextAction=guided==="retention"?"retention":guided;
- const planned:GuidedStep[]=["lesson",...(!approval&&readyGuide?.oral||done.oral?["oral" as const]:[]),...(!approval&&readyGuide?.create||done.create?["create" as const]:[]),"challenge","retention"];
+ const planned:GuidedStep[]=["lesson",...(!revisedTeachingCompleted&&(!approval&&readyGuide?.oral||done.oral)?["oral" as const]:[]),...(!revisedTeachingCompleted&&(!approval&&readyGuide?.create||done.create)?["create" as const]:[]),"challenge","retention"];
  const finished:GuidedStep[]=[...(practiced?["lesson" as const]:[]),...(done.oral?["oral" as const]:[]),...(done.create?["create" as const]:[]),...(approval?["challenge" as const]:[]),...(approval?.retained_at?["retention" as const]:[])];
  function finishGuided(step:"oral"|"create"){const updated={...done,[step]:true};savePhaseSteps(guideKey,updated);setCheckpoint({key:guideKey,steps:updated});setOralOpen(false);setBlockOpen(false);}
- const waitingForGuide=practiced&&!approval&&!readyGuide;
+ const waitingForGuide=practiced&&!revisedTeachingCompleted&&!approval&&!readyGuide;
  const guideError=guide?.key===guideKey&&guide.failed;
  function guidedAction(){if(guided==="oral")setOralOpen(true);else if(guided==="create")setBlockOpen(true);else if(guided==="challenge")void start("transfer");else if(guided==="retention")void start("retention");else if(guided==="map")onExit();else void start("practice");}
  const guidedLabel=guided==="oral"?l("Na vida real","Real life"):guided==="create"?l("Crie frases","Make phrases"):guided==="challenge"?l("Fazer desafio e avançar","Take challenge and progress"):guided==="retention"?l("Revisão de 24h","24-hour review"):guided==="map"?l("Continuar no mapa","Continue on the map"):l("Iniciar missão","Start mission");
@@ -186,5 +186,5 @@ function LegacyIslandStudy({oralBetaAllowed=false,owner=false,adventure,phaseId,
 export function IslandStudy(props:Parameters<typeof LegacyIslandStudy>[0]){
  const fallback=<LegacyIslandStudy {...props}/>;
  const legacy=props.phaseId==="island.greet"?<GreetingRevisionGate oralBetaAllowed={props.oralBetaAllowed} adventure={props.adventure} minutes={props.minutes??props.adventure.daily_minutes} onExit={props.onExit} onFinish={props.onFinish} onFirstLesson={props.onFirstLesson} fallback={fallback}/>:fallback;
- return revisedIslandLessons(props.phaseId).length>0&&["en-GB","en-US","es-ES","es-MX"].includes(props.adventure.target_locale)?<IslandRevisedLessons adventure={props.adventure} phase={props.phaseId} legacy={legacy} onExit={props.onExit} onFirstLesson={props.onFirstLesson} minutes={props.minutes??props.adventure.daily_minutes} oralBetaAllowed={props.oralBetaAllowed}/>:legacy;
+ return revisedIslandLessons(props.phaseId).length>0&&["en-GB","en-US","es-ES","es-MX"].includes(props.adventure.target_locale)?<IslandRevisedLessons adventure={props.adventure} phase={props.phaseId} renderLegacy={revised=>revised?<LegacyIslandStudy {...props} revisedTeachingCompleted/>:legacy} onExit={props.onExit} onFirstLesson={props.onFirstLesson} minutes={props.minutes??props.adventure.daily_minutes} oralBetaAllowed={props.oralBetaAllowed}/>:legacy;
 }
