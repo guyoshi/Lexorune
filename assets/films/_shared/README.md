@@ -4,6 +4,7 @@ Fonte de arte reutilizável para os curtas desenhados ao vivo do Lexorune, em `a
 
 ## Estrutura
 
+- `characters/lexo/raster/`: piloto em cinco atlas PNG RGBA, quatro vistas e rosto montado com olhos, sobrancelhas e boca independentes. Prévia animável; ainda não substitui os SVGs do filme. Consulte `characters/lexo/raster/README.md`.
 - `characters/<id>/parts/*.svg`: partes transparentes e independentes em tela comum 400×500; `rig.json`: ordem, pivôs, limites, âncoras, expressões e bocas. Lexo, rabbit, dog e squirrel têm vista frontal, dois perfis e costas; os outros 12 diretórios são reservas explícitas, sem arte fictícia.
 - `backgrounds/`: dezoito cenários 16:9, cada um com quatro SVGs independentes e manifesto de profundidade para parallax. Consulte `backgrounds/README.md`.
 - `objects/`: 36 objetos SVG 200×200, pivô e ponto de pegada em `objects.json`; inclui comida, água, leite, maleta, telefone, bilhete, bolsa, mochila e peças de cena. Os itens de mesa têm `grip: null` e âncora inferior. Girar o objeto no palco, não o fundo.
