@@ -1,5 +1,6 @@
 import {earlyPhases,target} from "./early-island.ts";
 import {greetingActivities,greetingContentRevision} from "./worlds/island/greet-next.ts";
+import {referencePhaseChunks,islandReferenceRevision} from "./worlds/island/reference-lessons.ts";
 import type {TargetLocale} from "./study/core.ts";
 
 // Provider-independent curriculum identity. Only authored phrases enter research.
@@ -11,15 +12,15 @@ const regional={ "en-GB":{language:"english",accent:"uk"}, "en-US":{language:"en
 const queryText=(s:string)=>s.normalize("NFC").replace(/[¡!¿?.;,]+/g,"").trim();
 export function researchQueries(variant:TargetLocale,phase:string,revision:"legacy"|"candidate"="legacy"):ResearchQuery[]{
  const p=earlyPhases.find(x=>x.id===phase);
- if(!p||revision==="candidate"&&phase!=="island.greet")return [];
- const chunks=revision==="candidate"?greetingActivities(variant,"practice").filter(a=>a.kind==="discover").map(a=>a.chunk):p.chunks;
+ if(!p)return [];
+ const chunks=revision==="candidate"?(phase==="island.greet"?greetingActivities(variant,"practice").filter(a=>a.kind==="discover").map(a=>a.chunk):referencePhaseChunks(phase,variant)):p.chunks;
  const seen=new Set<string>();
  return chunks.flatMap(chunk=>{
   if(seen.has(chunk.id))return [];seen.add(chunk.id);
   const phrase=target(chunk,variant),query=queryText(phrase),region=regional[variant];
   if(!query||query.length>160)return [];
   // Ordinary external research link; no widget, script, API call or automatic loading.
-  return [{phase,chunk:chunk.id,variant,phrase,revision:revision==="candidate"?greetingContentRevision:"legacy",query,...region,url:"https://youglish.com/pronounce/"+encodeURIComponent(query)+"/"+region.language}];
+  return [{phase,chunk:chunk.id,variant,phrase,revision:revision==="candidate"?(phase==="island.greet"?greetingContentRevision:islandReferenceRevision):"legacy",query,...region,url:"https://youglish.com/pronounce/"+encodeURIComponent(query)+"/"+region.language}];
  });
 }
 // A reviewed, self-hosted example needs no external provider or cookies.
