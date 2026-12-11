@@ -24,3 +24,9 @@ test("official evidence and rescue presentation are distinct from beta and legac
  assert.match(edge,/lexorune_guardian_commit_v2/);assert.match(edge,/guardian_audio_deliveries/);assert.match(sql,/lexorune_finalize_guardian\(p_run\)/);assert.match(sql,/n<>p_ordinal/);assert.match(sql,/false from unnest/);assert.match(presentation,/references public.guardian_rescues/);
  assert.match(read("src/IslandStudy.tsx"),/<OfficialGuardian/);assert.match(read("src/LearnerApp.tsx"),/verifiedRescue onDone/);assert.doesNotMatch(read("supabase/functions/guardian-audio-beta/index.ts"),/lexorune_guardian_commit_v2/);
 });
+
+import {guardianMediaCatalogue,guardianMediaPhrases} from "../supabase/functions/_shared/guardian-media.ts";
+test("media manifest covers every assessment stimulus and deduplicates per variant",async()=>{
+ const rows=await guardianMediaCatalogue();assert.equal(new Set(rows.map(r=>r.key)).size,rows.length);
+ for(const locale of locales){const actual=new Set(rows.filter(r=>r.locale===locale&&r.assessment).map(r=>r.text));for(let f=0;f<4;f++)for(let i=0;i<13;i++)for(const p of audioPhrases(f,i,locale))assert.ok(actual.has(p.normalize("NFC").trim()));assert.equal(guardianMediaPhrases(locale).narrative.length,3);}
+});
