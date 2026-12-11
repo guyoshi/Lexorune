@@ -1,7 +1,6 @@
 // Final reading and independent Guardian preview: never writes account evidence.
-import type {EarlyActivity,CoreChunk,TargetLocale,Bilingual} from "../../study/core.ts";
+import type {CoreChunk,TargetLocale,Bilingual} from "../../study/core.ts";
 import {referencePhaseChunks} from "./reference-lessons.ts";
-import {earlyPhases} from "./content.ts";
 const b=(pt:string,en:string):Bilingual=>({pt,en});
 type CheckTask={id:string;phase:string;modality:"reading"|"listening"|"speaking"|"writing";chunk:CoreChunk;prompt:Bilingual;passage?:{en:string;es:string};question?:{en:string;es:string};options?:readonly CoreChunk[];scene:string};
 const forms=[
