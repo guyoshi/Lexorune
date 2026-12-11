@@ -13,7 +13,7 @@ on:
       - 'tests/guardian.test.mjs'
       - 'tests/guardian-intent.test.mjs'
       - 'supabase/functions/_shared/guardian-*.ts'
-      - 'supabase/functions/native-ai-pilot/**'
+      - 'supabase/functions/guardian-audio-pilot/**'
       - 'src/GuardianIntentSpeech.tsx'
       - 'src/IslandCheckpointPreview.tsx'
       - 'supabase/staging/guardian*.sql'

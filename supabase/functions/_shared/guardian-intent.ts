@@ -29,8 +29,8 @@ const en:Bank={
  name:/^(?:ana|anna|(?:my name is|my name's|i am|i'm|im|i) (?:ana|anna))$/,
  "confirm-name":/^(?:yes(?: (?:i am|i'm|im)(?: (?:ana|anna))?| (?:ana|anna))?|(?:i am|i'm|im|my name is) (?:ana|anna)|(?:ana|anna))$/,
  origin:/^(?:brazil|from brazil|(?:i am|i'm|im|i come|i) from brazil)$/,
- repair:/^(?:sorry|(?:i )?(?:don't|dont|do not|didn't|didnt|did not) (?:understand|hear)(?: (?:that|you|it))?|(?:could|can|would) you (?:repeat|say)(?: (?:that|it))?(?: again)?|(?:repeat|say that)(?: (?:that|it))?(?: again)?|(?:speak|say it|talk) (?:more )?slowly|more slowly|slowly|again|(?:what does (?:that|this|it) mean|what do you mean|what's the meaning|what is the meaning))$/,
- water:/^(?:(?:i (?:need|want|would like|like)|i'd like|id like|(?:can|could|may) i (?:have|get)|give me|need|want) )?(?:(?:some|a glass of|a bottle of|the) )?water$/,
+ repair:/^(?:(?:i )?(?:don't|dont|do not|didn't|didnt|did not) (?:understand|hear)(?: (?:that|you|it))?|(?:could|can|would) you (?:repeat|say)(?: (?:that|it))?(?: again)?|(?:repeat|say that)(?: (?:that|it))?(?: again)?|(?:speak|say it|talk) (?:more )?slowly|more slowly|slowly|again|(?:what does (?:that|this|it) mean|what do you mean|what's the meaning|what is the meaning))$/,
+ water:/^(?:(?:i (?:need|want|would like)|i'd like|id like|(?:can|could|may) i (?:have|get)|give me|need|want) )?(?:(?:some|a glass of|a bottle of|the) )?water$/,
  map:/^(?:(?:i (?:need|want|would like)|i'd like|id like|(?:can|could|may) i (?:have|get)|give me|need|want) )?(?:a |the )?map$/,
  coffee:/^(?:(?:i|we) (?:need|want|would like) |i'd like |we'd like |id like |wed like |(?:can|could|may) (?:i|we) (?:have|get) |give (?:me|us) )?(?:two|2) (?:coffees|cups of coffee|coffee)$/,
  card:/^(?:card|(?:by|with) card|(?:i (?:have|only have)|i've got|i have got) (?:only )?(?:a |my )?card|(?:can|could|may) i pay (?:by|with) card|i (?:can|will|want to) pay (?:by|with) card|pay (?:by|with) card)$/,
@@ -44,7 +44,7 @@ const es:Bank={
  name:/^(?:ana|(?:me llamo|soy|mi nombre es) ana)$/,
  "confirm-name":/^(?:si(?: (?:soy|me llamo) ana| soy yo| ana)?|(?:soy|me llamo|mi nombre es) ana|ana)$/,
  origin:/^(?:brasil|de brasil|(?:soy|vengo) de brasil)$/,
- repair:/^(?:perdon|disculpe|disculpa|no (?:entiendo|entendi|escuche|oigo)(?: (?:eso|lo))?|(?:puedes|puede|podrias|podria) (?:repetir|repetirlo|decirlo)(?: otra vez)?|(?:repite|repita|repetir|repetirlo)(?: otra vez)?|(?:habla|hable) (?:mas )?despacio|mas despacio|despacio|otra vez|que significa(?: (?:esto|eso|aquello))?|que quiere decir(?: (?:esto|eso))?)$/,
+ repair:/^(?:no (?:entiendo|entendi|escuche|oigo)(?: (?:eso|lo))?|(?:puedes|puede|podrias|podria) (?:repetir|repetirlo|decirlo)(?: otra vez)?|(?:repite|repita|repetir|repetirlo)(?: otra vez)?|(?:habla|hable) (?:mas )?despacio|mas despacio|despacio|otra vez|que significa(?: (?:esto|eso|aquello))?|que quiere decir(?: (?:esto|eso))?)$/,
  water:/^(?:(?:yo )?(?:necesito|quiero|quisiera|me gustaria|dame|deme|me da|me das|puedo tomar|puedo tener) )?(?:(?:un vaso de|una botella de|un poco de|el) )?agua$/,
  map:/^(?:(?:yo )?(?:necesito|quiero|quisiera|me gustaria|dame|deme|me da|me das) )?(?:un |el )?mapa$/,
  coffee:/^(?:(?:yo )?(?:necesito|quiero|quisiera|queremos|necesitamos|me gustaria|nos gustaria|dame|deme|me da|nos da) )?(?:dos|2) (?:cafes|tazas de cafe|cafe)$/,
@@ -63,6 +63,7 @@ export function gradeGuardianIntent(form:unknown,ordinal:unknown,locale:unknown,
  if(!intent||!s||!["en-GB","en-US","es-ES","es-MX"].includes(String(locale)))return "uncertain";
  const variant=locale as GuardianLocale,bank=variant.startsWith("es")?es:en;
  const utterance=core(s,variant)||s;
+ if(intent==="greet"&&((Number(form)%2===0&&/^(?:good afternoon|buenas tardes)(?: (?:sir|ma\x27am|there))?$/.test(utterance))||(Number(form)%2===1&&/^(?:good morning|buenos dias|buen dia)(?: (?:sir|ma\x27am|there))?$/.test(utterance))))return "incorrect";
  if(bank[intent].test(utterance))return "correct";
  // A different known communicative act is a clear mismatch, not a transcription failure.
  if(Object.entries(bank).some(([key,pattern])=>key!==intent&&pattern.test(utterance)))return "incorrect";

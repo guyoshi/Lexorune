@@ -93,6 +93,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [pedagogy/HIGH_FREQUENCY_100.md](pedagogy/HIGH_FREQUENCY_100.md)
 - [pedagogy/ISLAND_ALPHA_AUDIT.md](pedagogy/ISLAND_ALPHA_AUDIT.md)
 - [pedagogy/ISLAND_COMPLETION.md](pedagogy/ISLAND_COMPLETION.md)
+- [pedagogy/ISLAND_STUDIO_FINAL_REVIEW.md](pedagogy/ISLAND_STUDIO_FINAL_REVIEW.md)
 - [pedagogy/ISLAND_VALIDATION_2026-12-08.md](pedagogy/ISLAND_VALIDATION_2026-12-08.md)
 - [pedagogy/LANGUAGE_ADAPTATION.md](pedagogy/LANGUAGE_ADAPTATION.md)
 - [pedagogy/LEARNING_LAB.md](pedagogy/LEARNING_LAB.md)
