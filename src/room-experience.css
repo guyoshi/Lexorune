@@ -323,3 +323,6 @@
 
 /* Sair da tela cheia: chevron fixo no canto superior esquerdo, também com o aparelho deitado */
 .room-film .film-stage button.film-fs-exit{position:absolute;z-index:8;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:auto;color:#fff;background:#0006!important;border-radius:50%!important;filter:none}
+
+/* Celular em pé: tela cheia simulada (iOS) gira o filme para ficar deitado */
+@media (orientation:portrait) and (max-width:700px){.film-stage.film-pseudo-fs{inset:auto;top:0;left:100%;width:100dvh;height:100vw;transform-origin:top left;transform:rotate(90deg)}}
