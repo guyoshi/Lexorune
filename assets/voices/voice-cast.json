@@ -443,6 +443,47 @@
           "url": ""
         }
       }
+    },
+    "lexo": {
+      "label": "Lexo (mascote / companheiro)",
+      "profile": "masculino jovem, aventureiro, expressivo, humor leve, acolhedor; distinto do narrador Rune",
+      "voices": {
+        "pt-BR": {
+          "id": "e6dde40a5640497ca2b21d684293f8db",
+          "url": "https://fish.audio/app/m/e6dde40a5640497ca2b21d684293f8db/",
+          "status": "escolhido pelo criador em 11/12/2026; licença comercial e geração a verificar"
+        },
+        "es-ES": {
+          "id": "e1188eaee4034d50b290fe5f97bf7afd",
+          "url": "https://fish.audio/app/m/e1188eaee4034d50b290fe5f97bf7afd/",
+          "status": "escolhido pelo criador em 11/12/2026; licença comercial e geração a verificar"
+        },
+        "en-GB": {
+          "id": "06e9789cf3a04abab8a140dbfcf3de02",
+          "url": "https://fish.audio/app/m/06e9789cf3a04abab8a140dbfcf3de02/",
+          "status": "escolhido pelo criador em 11/12/2026; licença comercial e geração a verificar"
+        },
+        "en-US": {
+          "id": "e57e63ffbd0e4be389df0acdae152a10",
+          "url": "https://fish.audio/app/m/e57e63ffbd0e4be389df0acdae152a10/",
+          "status": "escolhido pelo criador em 11/12/2026; licença comercial e geração a verificar"
+        },
+        "es-MX": {
+          "id": "",
+          "url": "",
+          "status": "pendente — não substituir sotaque"
+        },
+        "pt-PT": {
+          "id": "",
+          "url": "",
+          "status": "pendente — não substituir sotaque"
+        },
+        "default": {
+          "id": "",
+          "url": "",
+          "status": "sem fallback Fish entre variantes"
+        }
+      }
     }
   }
 }

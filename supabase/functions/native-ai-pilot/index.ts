@@ -1,3 +1,4 @@
+import {lexoFishVoice} from "./lexo-voice-cast.ts";
 import {localTravelReply} from "./travel-canon.ts";
 import {observeGroqQuota} from "../_shared/groq-quota.ts";
 import {localCanonReply} from "./canon.ts";
@@ -41,8 +42,8 @@ Deno.serve(async req=>{
  // A human must verify a dedicated free-only organisation first. No billing upgrade or automatic enable.
  const enabled=Deno.env.get("LEXORUNE_AI_PILOT_ENABLED")==="true"&&Deno.env.get("LEXORUNE_AI_FREE_ACCOUNT_CONFIRMED")==="true"&&!!key;
  const asrEnabled=enabled&&Deno.env.get("LEXORUNE_ASR_ENABLED")!=="false";
- const fishKey=Deno.env.get("FISH_AUDIO_API_KEY")?.trim(),fishVoice=Deno.env.get("LEXORUNE_FISH_CHAT_VOICE_ID")?.trim()??"";
- const fishVoiceConfigured=/^[a-zA-Z0-9_-]{1,128}$/.test(fishVoice);
+ const fishKey=Deno.env.get("FISH_AUDIO_API_KEY")?.trim();
+ const fishVoiceConfigured=!!lexoFishVoice("en-GB");
  const fishChatEnabled=enabled&&!!fishKey&&fishVoiceConfigured&&Deno.env.get("LEXORUNE_FISH_CHAT_ENABLED")==="true"&&Deno.env.get("LEXORUNE_FISH_CHAT_FREE_CONFIRMED")==="true"&&Date.now()<chatFreeEnds;
  const realVoiceEnabled=fishChatEnabled&&Deno.env.get("LEXORUNE_FISH_CHAT_REAL_CONFIRMED")==="true";
  if(b.action==="status"){
@@ -86,6 +87,7 @@ Deno.serve(async req=>{
    return reply({url:url.data.signedUrl,cached:true});
   }
   if(!fishChatEnabled)return reply({error:"fish_chat_disabled"},409);
+  const fishVoice=lexoFishVoice(b.variant);if(!fishVoice)return reply({error:"lexo_voice_pending"},409);
   const reserved=await admin.from("lexorune_chat_audio").insert({asset_key:asset,user_id:uid,model:"s3-pro-free",voice_id:fishVoice,locale:b.variant,bytes:new TextEncoder().encode(text).length,price_per_million:0});
   if(reserved.error)return reply({error:"audio_reserved_or_unavailable"},409);
   try{
