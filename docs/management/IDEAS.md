@@ -117,3 +117,5 @@ Lexovila e história opcionais; resgate conquista significativa. Convite volunt�
 | I-070 | 10/12/2026 | Gui: vídeo por palavra/frase nova, fallback temporário rastreável, aula inicial mais leve conforme evidência, auditoria do motor e revisão cumulativa | cobertura e adaptação preview implementadas; curadoria/validação e domínio cumulativo formal pendentes | [mídia](../technical/EXTERNAL_MEDIA.md), [aula](../pedagogy/REFERENCE_LESSON.md), [revisão](../pedagogy/REVIEW_ENGINE.md) |
 
 | I-071 | 11/12/2026 | Gui: implementar domínio cumulativo, completar vídeos da aula 1; tolerar sotaque temporário com marcação explícita | incremento de domínio e inventário implementado; validação e lacunas de vídeo pendentes | [Revisão](../pedagogy/REVIEW_ENGINE.md), [Mídia](../technical/EXTERNAL_MEDIA.md) |
+
+| I-072 | 11/12/2026 | Gui: fila Studio de vídeos externos com link e aprovação humana simples, incorporar após validação | fila de links implementada; persistência e incorporação automática pendentes | [mídia](../technical/EXTERNAL_MEDIA.md) |
