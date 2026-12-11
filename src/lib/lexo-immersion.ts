@@ -1,4 +1,7 @@
 // Authored first-world micro-dialogue. Display only; never a grade or gate.
+import {islandReferenceLessons} from "./worlds/island/reference-lessons.ts";
+import {regionalUnit} from "./worlds/island/reference-units.ts";
+import type {TargetLocale} from "./study/core.ts";
 import type {LessonEvent} from "./review";
 import type {LexoLine} from "./lexo-lines";
 type Pair=readonly [string,string];
@@ -13,13 +16,16 @@ export const greetingImmersionEntries:readonly Entry[]=[
  {id:"bye",phase:"island.greet",en:"Goodbye!",es:"¡Adiós!",meaning:["Tchau!","Goodbye!"],support:["Só um ensaio. A aventura continua!","Just a rehearsal. The adventure continues!"]},
  {id:"greet-day",phase:"island.greet",en:"Have a good day!",es:"¡Que tengas un buen día!",meaning:["Tenha um bom dia!","Have a good day!"],support:["Treino de despedida durante o dia.","A daytime farewell rehearsal."]}
 ];
-export const immersionEntries:readonly Entry[]=[
+const baseImmersionEntries:readonly Entry[]=[
  ...greetingImmersionEntries,
  {id:"thanks",en:"Thank you.",es:"Gracias.",meaning:["Obrigado!","Thank you."],support:["Por voltar para mais uma aventura.","For coming back for another adventure."]},
  {id:"help-thanks",en:"Thank you very much.",es:"Muchas gracias.",meaning:["Muito obrigado!","Thank you very much."],support:["Explorar fica mais divertido com companhia.","Exploring is more fun with company."]},
  {id:"fine",en:"I'm fine.",es:"Estoy bien.",meaning:["Estou bem.","I'm fine."],support:["Minha cauda só ficou presa na mochila de novo!","My tail just got caught in the bag again!"]},
  {id:"please",en:"Please.",es:"Por favor.",meaning:["Por favor.","Please."],support:["Não me deixe guardar biscoitos junto do mapa.","Don't let me keep biscuits next to the map."]}
 ];
+// Only previously recognised expressions are eligible; no new unlocks.
+const referenceEntries=new Map(islandReferenceLessons.flatMap(lesson=>lesson.units.map(unit=>[unit.chunk.id,{lesson,unit}] as const)));
+export const immersionEntries:readonly Entry[]=[...baseImmersionEntries,...[...referenceEntries.values()].filter(({unit})=>!baseImmersionEntries.some(e=>e.id===unit.chunk.id)).map(({lesson,unit}):Entry=>({id:unit.chunk.id,phase:lesson.phase,en:unit.chunk.en,es:unit.chunk.es,meaning:[unit.chunk.meaning.pt,unit.chunk.meaning.en],support:[unit.chunk.context.pt,unit.chunk.context.en]}))];
 // Exact chunks; not inferred from a completed phase, XP, exposure or other modalities.
 export function lexoRecognitionIds(events:readonly LessonEvent[],now:Date):string[]{
  const latest=new Map<string,LessonEvent>(),at=now.getTime();
@@ -29,5 +35,5 @@ export function lexoRecognitionIds(events:readonly LessonEvent[],now:Date):strin
 export function islandImmersionLines(target:string|undefined,locale:string,eligible:readonly string[]):LexoLine[]{
  if(!target||!["en-GB","en-US","es-ES","es-MX"].includes(target)||target.startsWith("en-")&&locale==="en-GB")return [];
  const i=locale==="en-GB"?1:0;
- return immersionEntries.filter(x=>eligible.includes(x.id)&&(!x.englishOnly||target.startsWith("en-"))).map(x=>{const phrase=target.startsWith("es-")?x.es:x.en,support=x.support[i],translation=x.meaning[i];return {id:"practice:"+x.id+":immersion-v1",category:"practice",binding:x.id,text:phrase+" "+support,phrase,immersion:{support,translation}};});
+ return immersionEntries.filter(x=>eligible.includes(x.id)&&(!x.englishOnly||target.startsWith("en-"))).map(x=>{const ref=referenceEntries.get(x.id),regional=ref?regionalUnit(ref.unit,target as TargetLocale):null;const phrase=target.startsWith("es-")?regional?.es??x.es:regional?.en??x.en,support=x.support[i],translation=x.meaning[i];return {id:"practice:"+x.id+":immersion-v1",category:"practice",binding:x.id,text:phrase+" "+support,phrase,immersion:{support,translation}};});
 }
