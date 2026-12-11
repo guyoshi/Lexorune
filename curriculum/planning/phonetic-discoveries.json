@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "status": "editorial-planning-only",
+  "date": "2026-12-11",
+  "scope": "Pre-A1–B2; complement to catalog.json and per-world language plans; not active phases or unlock authority",
+  "rules": {
+    "optional": true,
+    "profileKey": [
+      "adventureId",
+      "targetLocale",
+      "phoneticSkillId"
+    ],
+    "interfaceLocaleAffectsProgress": false,
+    "placement": "provisional; parent exists in both plans; require taught vocabulary/structures, approved parent and valid pack",
+    "completion": "evidence; no click or native-language exemption",
+    "media": "short authored discovery; original or licensed video mandatory for authoring; audio, discrimination, production, review; explicit fallback without false evidence"
+  },
+  "worlds": [
+    {
+      "worldId": "island",
+      "phaseParent": "island.courtesy",
+      "slotId": "island.secret.phonetics.01",
+      "prop": "concha sonora",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "TH /θ, ð/ em fórmulas conhecidas; contraste /ɪ, iː/ em extensão curta"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Cinco vogais estáveis e h muda; distinción/seseo como reconhecimento"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "village",
+      "phaseParent": "village.description",
+      "slotId": "village.secret.phonetics.01",
+      "prop": "janela de ecos",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "/ɪ, iː/, /ʊ, uː/; qualidade e duração; /h/"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "/ɾ, r/, ñ /ɲ/ e b/v; variantes legítimas"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "forest",
+      "phaseParent": "forest.time",
+      "slotId": "forest.secret.phonetics.01",
+      "prop": "relógio de madeira",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "Schwa /ə/, sílabas átonas, /æ, ʌ/; -teen/-ty"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Acento lexical, vogais sem redução forte, hiato/ditongo"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "city",
+      "phaseParent": "city.requests",
+      "slotId": "city.secret.phonetics.01",
+      "prop": "sino de balcão",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "/ʃ, tʃ/, /v, b/ e entoação de pedidos"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "g/j, ll/y e variantes; entoação de pedidos"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "desert",
+      "phaseParent": "desert.transport",
+      "slotId": "desert.secret.phonetics.01",
+      "prop": "placa de estação",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "Ligação consonante-vogal, segmentação e /r/ regional"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Encadeamento entre palavras e grupos fônicos; perguntas"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "mountains",
+      "phaseParent": "mountains.pastregular",
+      "slotId": "mountains.secret.phonetics.01",
+      "prop": "pedra inscrita",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "-ed /t, d, ɪd/ e grupos finais"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Contraste de acento nas formas de passado; /d/ aproximante receptiva"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "future",
+      "phaseParent": "future.invitations",
+      "slotId": "future.secret.phonetics.01",
+      "prop": "lanterna",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "Formas fracas e contrações de planos e convites"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Grupos fônicos em perífrases e melodia de convites"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "ocean",
+      "phaseParent": "ocean.conversation",
+      "slotId": "ocean.secret.phonetics.01",
+      "prop": "instrumento de cais",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "Ritmo, palavras fortes/fracas e reações"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Prosódia de reações, turnos e yeísmo receptivo"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "kingdom",
+      "phaseParent": "kingdom.instructions",
+      "slotId": "kingdom.secret.phonetics.01",
+      "prop": "folheto dobrado",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "Consoantes finais, modais reduzidos e clareza de instruções"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Grupos fônicos e acento com clíticos após ensino"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "crossroads",
+      "phaseParent": "crossroads.solutions",
+      "slotId": "crossroads.secret.phonetics.01",
+      "prop": "bússola",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "Ênfase contrastiva, reduções e pedidos de reparo"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Pausas de reparo e entoação de hipóteses após ensino"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "ruins",
+      "phaseParent": "ruins.stories",
+      "slotId": "ruins.secret.phonetics.01",
+      "prop": "pergaminho",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "Ritmo narrativo, weak forms, segmentação"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Acento dos pretéritos e entoação narrativa"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "harbour",
+      "phaseParent": "harbour.agreement",
+      "slotId": "harbour.secret.phonetics.01",
+      "prop": "corda de sino",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "Acordo/desacordo, entoação e sotaques receptivos"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Marcadores de turno e entoação cortês"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "workshop",
+      "phaseParent": "workshop.deduction",
+      "slotId": "workshop.secret.phonetics.01",
+      "prop": "engrenagem",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "Modais perfeitos reduzidos após ensino; ênfase focal"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Grupos fônicos e entoação de cautela"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "debate",
+      "phaseParent": "debate.argument",
+      "slotId": "debate.secret.phonetics.01",
+      "prop": "púlpito lateral",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "Ênfase contrastiva, pausas e variantes receptivas"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Atenuação, contraste e diversidade regional"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    },
+    {
+      "worldId": "observatory",
+      "phaseParent": "observatory.presentation",
+      "slotId": "observatory.secret.phonetics.01",
+      "prop": "lente acústica",
+      "status": "planned-not-playable",
+      "targets": {
+        "en": {
+          "locales": [
+            "en-GB",
+            "en-US"
+          ],
+          "focus": "Prosódia de apresentação, segmentação e inteligibilidade"
+        },
+        "es": {
+          "locales": [
+            "es-ES",
+            "es-MX"
+          ],
+          "focus": "Prosódia de exposição e segmentação"
+        }
+      },
+      "additionalSlots": "Split individual contrasts when needed; no fixed quota; anchor after actual taught items and verify placement."
+    }
+  ]
+}
