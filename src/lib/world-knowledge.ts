@@ -4,7 +4,7 @@ import type {TargetLocale,SupportLocale} from "./early-island.ts";
 import {lexicalCatalogue} from "./island-lexical.ts";
 import {extraCatalogue} from "./expression-extras.ts";
 import type {LessonEvent,LegacySeed} from "./review.ts";
-import {lessonMemory,mistakeEpisodes,lessonKey} from "./review.ts";
+import {lessonMemory,mistakeEpisodes,masteryFromMemory} from "./review.ts";
 export type KnowledgeItem={id:string;phase:string;title:string;phrase:string;meaning:string;context:string;aliases:readonly string[];example?:string;translation?:string;note?:string;cloze?:string;optional?:boolean};
 export function coreKnowledgeIds(){return new Set(earlyPhases.flatMap(p=>p.chunks.map(c=>c.id)));}
 export function worldKnowledge(world:string,variant:TargetLocale,ui:SupportLocale,known:readonly string[]=[]):KnowledgeItem[]{
@@ -19,8 +19,8 @@ export function worldKnowledge(world:string,variant:TargetLocale,ui:SupportLocal
  return out;
 }
 export function knowledgeStatus(items:readonly KnowledgeItem[],known:readonly string[],events:readonly LessonEvent[],seeds:readonly LegacySeed[]=[],now=new Date(),pendingLearning:readonly string[]=[]){
- const k=new Set(known),memory=lessonMemory(events,now,seeds),errors=mistakeEpisodes(events,now,seeds),out=new Map<string,"unobserved"|"learn"|"encountered"|"practised"|"reinforce"|"retained">();
- for(const item of items){const keys=(["writing","recognition","listening","speaking"] as const).map(modality=>lessonKey({item_id:item.id,modality}));const observed=keys.map(x=>memory.get(x)).filter(x=>!!x);out.set(item.id,!k.has(item.id)?pendingLearning.includes(item.id)||events.some(e=>e.item_id===item.id&&e.result==="incorrect")?"learn":"unobserved":keys.some(x=>errors.get(x)?.active)?"reinforce":observed.some(x=>x.consecutive_delayed>=2)?"retained":observed.length?"practised":"encountered");}
+ const k=new Set(known),memory=lessonMemory(events,now,seeds),errors=mistakeEpisodes(events,now,seeds),out=new Map<string,"unobserved"|"learn"|"encountered"|"practised"|"consolidating"|"reinforce"|"retained">();
+ for(const item of items){const status=masteryFromMemory(item.id,k.has(item.id),memory,errors,now);out.set(item.id,!k.has(item.id)&&(pendingLearning.includes(item.id)||events.some(e=>e.item_id===item.id&&e.result==="incorrect"))?"learn":status.state);}
  return out;
 }
 // Exact observed recognition of a deliberately presented core/lexical unit admits it to independent review, never to phase gates.

@@ -1,0 +1,20 @@
+name: Greeting media editorial research
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/research-greeting-gaps.mjs'
+      - '.github/workflows/greeting-media-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/research-greeting-gaps.mjs

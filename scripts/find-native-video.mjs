@@ -39,3 +39,11 @@ export async function research(lang,phrase,request=fetch){
  return hits.map(h=>({...h,media:media.find(v=>v.file.replace(/_/g," ")===h.file.replace(/_/g," "))??null}));
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){try{console.log(JSON.stringify(process.argv[2]==="--files"?await resolveVideos(process.argv.slice(3)):await research(process.argv[2],process.argv.slice(3).join(" ")),null,2));}catch(e){console.error(e.message);process.exitCode=1;}}
+
+// Targeted original-caption lookup when the public search index surfaces a known file.
+export async function researchTitles(lang,phrase,titles,request=fetch){
+ const names=[...new Set(titles)].filter(t=>/^TimedText:.*\.(srt|vtt)$/i.test(t)).slice(0,20);
+ const captions=await query({prop:"revisions",titles:names.join("|"),rvprop:"content",rvslots:"main"},request),hits=[];
+ for(const page of captions.pages??[]){const raw=page.revisions?.[0]?.slots?.main?.content;if(typeof raw!=="string")continue;const file="File:"+page.title.replace(/^TimedText:/,"").replace(/\.[a-z-]+\.(srt|vtt)$/i,"");for(const cue of findCues(raw,phrase).slice(0,3))hits.push({file,language:lang,phrase,...cue,source:pageUrl(file),timedText:pageUrl(page.title),status:"research-only",approved:false});}
+ const media=await resolveVideos(hits.map(h=>h.file),request);return hits.map(h=>({...h,media:media.find(v=>v.file.replace(/_/g," ")===h.file.replace(/_/g," "))??null}));
+}

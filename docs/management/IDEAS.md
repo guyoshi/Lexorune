@@ -115,3 +115,5 @@ Lexovila e história opcionais; resgate conquista significativa. Convite volunt�
 | I-069 | 10/12/2026 | Gui: dois objetivos diários guiados e sincronizados, atalho de revisão no mapa, orientação única do Lexo após primeira aula, sem tutorial | implementado em código, validação pendente; integração de retenção por evidência ainda parcial | [Jornada diária](../game/GUIDED_DAILY_JOURNEY.md); G03-3; não modificar gates |
 
 | I-070 | 10/12/2026 | Gui: vídeo por palavra/frase nova, fallback temporário rastreável, aula inicial mais leve conforme evidência, auditoria do motor e revisão cumulativa | cobertura e adaptação preview implementadas; curadoria/validação e domínio cumulativo formal pendentes | [mídia](../technical/EXTERNAL_MEDIA.md), [aula](../pedagogy/REFERENCE_LESSON.md), [revisão](../pedagogy/REVIEW_ENGINE.md) |
+
+| I-071 | 11/12/2026 | Gui: implementar domínio cumulativo, completar vídeos da aula 1; tolerar sotaque temporário com marcação explícita | incremento de domínio e inventário implementado; validação e lacunas de vídeo pendentes | [Revisão](../pedagogy/REVIEW_ENGINE.md), [Mídia](../technical/EXTERNAL_MEDIA.md) |

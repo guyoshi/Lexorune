@@ -97,6 +97,22 @@ export function mistakeEpisodes(events:readonly LessonEvent[],now:Date,seeds:rea
  }
  return map;
 }
+// Assessment contract: lexical frequency scaffolds currently assess text only;
+ // ordinary communicative expressions require all four modalities, even on a
+ // device without speech recognition. Unavailable is not mastered.
+export function requiredMasteryModalities(itemId:string):readonly LessonModality[]{return itemId.includes("-freq-")?["recognition","writing"]:["recognition","writing","listening","speaking"];}
+export type MasteryState="unobserved"|"encountered"|"practised"|"consolidating"|"reinforce"|"retained";
+export function masteryFromMemory(itemId:string,known:boolean,memory:ReadonlyMap<string,LessonMemory>,episodes:ReadonlyMap<string,MistakeEpisode>,now:Date){
+ const required=requiredMasteryModalities(itemId),modalities=required.map(modality=>{const key=lessonKey({item_id:itemId,modality}),r=memory.get(key),error=episodes.get(key)?.active===true;return {modality,observed:!!r,retained:!!r&&r.last_result==="correct"&&r.consecutive_delayed>=2&&!error,weak:error||r?.last_result==="incorrect",due:!!r&&Date.parse(r.due_at)<=now.getTime()};});
+ const state:MasteryState=!known?"unobserved":modalities.some(x=>x.weak)?"reinforce":modalities.every(x=>x.retained)?"retained":modalities.some(x=>x.retained)?"consolidating":modalities.some(x=>x.observed)?"practised":"encountered";
+ return {itemId,state,modalities,due:modalities.some(x=>x.due),complete:state==="retained"};
+}
+export function cumulativeMastery(items:readonly {id:string;phase:string;optional?:boolean}[],known:readonly string[],events:readonly LessonEvent[],now:Date,seeds:readonly LegacySeed[]=[]){
+ const memory=lessonMemory(events,now,seeds),episodes=mistakeEpisodes(events,now,seeds),seen=new Set(known),unique=new Map(items.filter(x=>!x.optional).map(x=>[x.id,x]));
+ const rows=[...unique.values()].map(item=>({...masteryFromMemory(item.id,seen.has(item.id),memory,episodes,now),world:item.phase.split(".")[0],phase:item.phase}));
+ const worlds=[...new Set(rows.map(r=>r.world))].map(world=>{const group=rows.filter(r=>r.world===world);return {world,total:group.length,retained:group.filter(r=>r.complete).length,reinforce:group.filter(r=>r.state==="reinforce").length,undiscovered:group.filter(r=>r.state==="unobserved").length,due:group.filter(r=>r.due).length};});
+ return {rows,worlds};
+}
 export function planLessonReview(known:readonly string[],events:readonly LessonEvent[],now:Date,minutes:LessonMinutes,seeds:readonly LegacySeed[]=[],oral=false,only?:string|readonly string[],options?:{quick?:boolean;dueOnly?:boolean;exclude?:ReadonlySet<string>;priorityItems?:ReadonlySet<string>}):LessonReviewKey[]{
  const ids=[...new Set(known)],m=lessonMemory(events,now,seeds),budget=options?.quick?{seconds:300,cap:12}:lessonBudget(minutes),cost=calibratedReviewCost(events,now),episodes=mistakeEpisodes(events,now,seeds),grammar=grammarMemory(events,now);
  const modalities:LessonModality[]=ids.length>1?["writing","recognition","listening"]:["writing"];if(oral)modalities.push("speaking");
@@ -114,10 +130,14 @@ export function planLessonReview(known:readonly string[],events:readonly LessonE
  if(!due.length&&options?.dueOnly&&!options.quick)return [];
  if(!due.length)return all.sort((a,b)=>(Date.parse(m.get(lessonKey(a))?.due_at??"")||0)-(Date.parse(m.get(lessonKey(b))?.due_at??"")||0)).slice(0,1);
  const result:LessonReviewKey[]=[],used=new Set<string>();let seconds=0;
+ // Reserve one fitting place after the most urgent card for a genuinely old,
+ // overdue memory. Never pull stable cards early or exceed the daily budget.
+ const oldDue=!only?due.filter(x=>{const r=m.get(lessonKey(x));return !!r&&Date.parse(r.due_at)<=now.getTime()&&now.getTime()-Date.parse(r.reviewed_at)>=30*day;}).sort((a,b)=>Date.parse(m.get(lessonKey(a))!.due_at)-Date.parse(m.get(lessonKey(b))!.due_at)):[];
+ const add=(x:LessonReviewKey)=>{if(result.length>=budget.cap||((!only||Array.isArray(only))&&used.has(x.item_id))||result.some(y=>lessonKey(y)===lessonKey(x))||seconds+cost[x.modality]>budget.seconds)return false;result.push(x);used.add(x.item_id);seconds+=cost[x.modality];return true;};
  for(const x of due){
   if(result.length>=budget.cap)break;
-  if(((!only||Array.isArray(only))&&used.has(x.item_id))||seconds+cost[x.modality]>budget.seconds)continue;
-  result.push(x);used.add(x.item_id);seconds+=cost[x.modality];
+  if(!add(x))continue;
+  if(result.length===1&&budget.cap>1){const oldest=oldDue.find(y=>!used.has(y.item_id)&&seconds+cost[y.modality]<=budget.seconds);if(oldest)add(oldest);}
  }
  return result;
 }
