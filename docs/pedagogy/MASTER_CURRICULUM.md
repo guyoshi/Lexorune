@@ -115,3 +115,6 @@ Verificação do plano: CI 47592489710 / job 145901841269, commit 5b1a78cbbbcc62
 
 ## Referências complementares
 - [CORE_FLUENCY](CORE_FLUENCY.md)
+
+### Complemento de planejamento — descobertas fonéticas (11/12/2026)
+[Grade complementar de fases secretas fonéticas](../../curriculum/planning/phonetic-discoveries.json): 15 famílias editoriais EN/ES, cada uma associada a fase-pai existente nos dois currículos. [Contrato de adaptação](../game/PHONETIC_DISCOVERIES.md). Complementa a trilha fonológica do núcleo, não altera as 134/136 fases principais ou sua autoridade, e deve ser autorada com cada mundo. Variante e evidência individual, nunca idioma de interface, determinam percurso; sem gate obrigatório. Posições, conteúdo, subdivisões e mídia ainda sujeitos a autoria/validação.
