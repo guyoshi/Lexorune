@@ -13,10 +13,10 @@ Deno.serve(async req=>{
  try{
  const token=req.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];if(!token)return reply({error:"auth"},401);
  const envKey=(legacy:string,modern:string)=>{const raw=Deno.env.get(modern);if(raw){const k=JSON.parse(raw);if(typeof k.default==="string")return k.default;}return Deno.env.get(legacy)??"";};
- const secret=envKey("SUPABASE_SERVICE_ROLE_KEY","SUPABASE_SECRET_KEYS"),url=Deno.env.get("SUPABASE_URL");if(!secret||!url)return reply({error:"unavailable"},503);
+ const secret=envKey("SUPABASE_SERVICE_ROLE_KEY","SUPABASE_SECRET_KEYS"),pub=envKey("SUPABASE_ANON_KEY","SUPABASE_PUBLISHABLE_KEYS"),url=Deno.env.get("SUPABASE_URL");if(!secret||!pub||!url)return reply({error:"unavailable"},503);
  const admin=createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}}),user=await admin.auth.getUser(token);
  if(user.error||!user.data.user||!user.data.user.email_confirmed_at||user.data.user.is_anonymous)return reply({error:"auth"},401);
- const uid=user.data.user.id;
+ const uid=user.data.user.id,learner=createClient(url,pub,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
  const type=req.headers.get("content-type")??"",multipart=type.startsWith("multipart/form-data"),limit=multipart?510000:8192,reader=req.body?.getReader();
  if(!reader||Number(req.headers.get("content-length")??0)>limit)return reply({error:"invalid"},400);
  const parts:Uint8Array[]=[];let size=0;while(true){const p=await reader.read();if(p.done)break;size+=p.value.byteLength;if(size>limit){await reader.cancel();return reply({error:"size"},413);}parts.push(p.value);}
@@ -25,13 +25,13 @@ Deno.serve(async req=>{
  if(multipart){form=await new Response(bytes,{headers:{"Content-Type":type}}).formData();b={action:form.get("action"),adventure:form.get("adventure"),run:form.get("run"),ordinal:Number(form.get("ordinal")),request:form.get("request"),confirm:form.get("confirm")==="true"};}
  else b=JSON.parse(new TextDecoder().decode(bytes));
  if(!b||!uuid(b.adventure)||!["status","start","task","audio","text","speech"].includes(b.action))return reply({error:"invalid"},400);
- const a=await admin.from("adventures").select("id,target_locale").eq("id",b.adventure).eq("user_id",uid).maybeSingle();
+ const a=await learner.from("adventures").select("id,target_locale").eq("id",b.adventure).eq("user_id",uid).maybeSingle();
  if(a.error||!a.data||!officialLocale(a.data.target_locale))return reply({error:"scope"},403);const locale=a.data.target_locale;
  const rescue=await admin.from("guardian_rescues").select("run_id").eq("adventure_id",b.adventure).eq("user_id",uid).eq("target_locale",locale).eq("world_id","island").eq("resident_id","rabbit").maybeSingle();
  if(rescue.error)return reply({error:"unavailable"},503);if(rescue.data)return reply({state:"rescued"});
  const contract=await admin.from("guardian_assessment_contracts").select("enabled").eq("world_id","island").eq("target_locale",locale).eq("content_revision",officialRevision).maybeSingle();
  if(contract.error)return reply({error:"unavailable"},503);
- const profile=await admin.from("profiles").select("birth_date,onboarding_complete").eq("user_id",uid).maybeSingle(),cutoff=new Date();cutoff.setUTCFullYear(cutoff.getUTCFullYear()-18);
+ const profile=await learner.from("profiles").select("birth_date,onboarding_complete").eq("user_id",uid).maybeSingle(),cutoff=new Date();cutoff.setUTCFullYear(cutoff.getUTCFullYear()-18);
  const adult=!profile.error&&profile.data?.onboarding_complete===true&&typeof profile.data.birth_date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(profile.data.birth_date)&&profile.data.birth_date<=cutoff.toISOString().slice(0,10);
  const key=Deno.env.get("LEXORUNE_GROQ_API_KEY")?.trim(),provider=Deno.env.get("LEXORUNE_AI_PILOT_ENABLED")==="true"&&Deno.env.get("LEXORUNE_AI_FREE_ACCOUNT_CONFIRMED")==="true"&&Deno.env.get("LEXORUNE_ASR_ENABLED")!=="false"&&!!key;
  if(!contract.data?.enabled||!adult||!provider)return reply({state:!contract.data?.enabled?"calibrating":!adult?"adult_only":"unavailable"});
