@@ -1,5 +1,7 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 
+Guarda-roupa 2D (11/12/2026): 13 looks e 9 acessórios combináveis nas quatro vistas, mais cinco objetos de rotina. Figurino de atuação sem novo gate, profissão canônica ou vídeo publicado.
+
 Biblioteca 2D (11/12/2026): dezoito cenários em camadas, dois figurinos opcionais e expressões de susto/braveza; não altera gate ou cânone editorial.
 
 Biblioteca 2D de curtas (11/12/2026): rigs reutilizáveis de Lexo e Oliver em `assets/films/_shared/`, sem mudança de gate/versionamento. Dez cenários em camadas e cinco movimentos base incluídos; revisão visual e filme específico pendentes.

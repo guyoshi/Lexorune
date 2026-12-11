@@ -6,8 +6,8 @@ Fonte de arte reutilizável para os curtas desenhados ao vivo do Lexorune, em `a
 
 - `characters/<id>/parts/*.svg`: partes transparentes e independentes em tela comum 400×500; `rig.json`: ordem, pivôs, limites, âncoras, expressões e bocas. Lexo e rabbit têm vista frontal, dois perfis e costas; os outros 14 diretórios são reservas explícitas, sem arte fictícia.
 - `backgrounds/`: dezoito cenários 16:9, cada um com quatro SVGs independentes e manifesto de profundidade para parallax. Consulte `backgrounds/README.md`.
-- `objects/`: objetos SVG 200×200, pivô e ponto de pegada em `objects.json`; girar o objeto no palco, não o fundo.
-- `roles/`: figurinos opcionais de policial e bombeiro por vista, com peças para corpo e cabeça; não alteram o cânone do personagem. `actions/`: cinco movimentos por curvas de junta e tempo (apontar, pegar, entregar, caminhar, sentar); `evaluate.mjs` calcula pose e estados de objeto. `scenes/`: exemplo de composição e tomadas. `effects/`, `audio/`, `captions/`, `timing/`: contratos para filme individual.
+- `objects/`: objetos SVG 200×200, pivô e ponto de pegada em `objects.json`; inclui bolsa de compras, mochila, tabuleiro, pasta e prancheta. Girar o objeto no palco, não o fundo.
+- `wardrobe/`: guarda-roupa partilhado com 13 looks (trabalho, escola, festa, chuva e casual) e acessórios combináveis como óculos escuros e chapéus. `roles/` conserva os figurinos iniciais de policial e bombeiro, referenciados pelo guarda-roupa sem copiar as peças; vestir um papel não altera o cânone do personagem. `actions/`: cinco movimentos por curvas de junta e tempo (apontar, pegar, entregar, caminhar, sentar); `evaluate.mjs` calcula pose e estados de objeto. `scenes/`: exemplo de composição e tomadas. `effects/`, `audio/`, `captions/`, `timing/`: contratos para filme individual.
 
 ## Uso no Claude
 
@@ -19,4 +19,4 @@ Fonte de arte reutilizável para os curtas desenhados ao vivo do Lexorune, em `a
 
 Para vídeos de rotina e ensino, sugiro uma biblioteca de **ações reutilizáveis** (apontar, pegar, entregar, caminhar, sentar), **palcos por mundo** com camadas de profundidade, **objetos com pegada**, **câmera com enquadramentos** e **acessibilidade** (legendas, transcrição, movimento reduzido). Cada vídeo deve ter objetivo didático e fala autorada antes da animação; assistir não conta como domínio.
 
-**Estado:** rigs vetoriais multivista de Lexo e Oliver são primeira entrega de arte; prévia manual incluída. Ainda faltam revisão visual humana dos cenários, figurinos, expressões e ações, integração com um filme específico e teste de render com áudio real. Estes movimentos são bases editáveis e não um curta final.
+**Estado:** rigs vetoriais multivista de Lexo e Oliver são primeira entrega de arte; prévia manual incluída. Ainda faltam revisão visual humana dos cenários, roupas partilhadas, acessórios, expressões e ações, integração com um filme específico e teste de render com áudio real. Estes movimentos são bases editáveis e não um curta final.

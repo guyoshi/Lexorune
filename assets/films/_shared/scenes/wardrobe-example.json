@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "background": {
+    "manifest": "../backgrounds/backgrounds.json",
+    "sceneId": "supermarket"
+  },
+  "actors": [
+    {
+      "id": "lexo",
+      "rig": "../characters/lexo/rig.json",
+      "look": "casual",
+      "accessory": "sunglasses",
+      "x": 450,
+      "y": 605
+    },
+    {
+      "id": "rabbit",
+      "rig": "../characters/rabbit/rig.json",
+      "look": "server",
+      "accessory": "none",
+      "x": 815,
+      "y": 605
+    }
+  ],
+  "props": [
+    {
+      "id": "shopping-bag",
+      "asset": "../objects/shopping-bag.svg",
+      "hand": "right"
+    },
+    {
+      "id": "tray",
+      "asset": "../objects/tray.svg",
+      "hand": "right"
+    }
+  ],
+  "note": "Exemplo técnico de figurino de cena; roupa não é profissão canônica. Diálogo e objetivo didático devem ser autorados separadamente."
+}

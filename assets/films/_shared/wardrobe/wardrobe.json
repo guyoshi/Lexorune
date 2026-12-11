@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "canvas": [
+    400,
+    500
+  ],
+  "looks": [
+    {
+      "id": "casual",
+      "label": "Casual",
+      "top": "casual",
+      "defaultAccessory": null,
+      "canonical": false
+    },
+    {
+      "id": "student",
+      "label": "Estudante",
+      "top": "student",
+      "defaultAccessory": null,
+      "canonical": false
+    },
+    {
+      "id": "doctor",
+      "label": "Médico",
+      "top": "doctor",
+      "defaultAccessory": null,
+      "canonical": false
+    },
+    {
+      "id": "chef",
+      "label": "Cozinheiro",
+      "top": "chef",
+      "defaultAccessory": "chefHat",
+      "canonical": false
+    },
+    {
+      "id": "server",
+      "label": "Empregado de mesa",
+      "top": "server",
+      "defaultAccessory": null,
+      "canonical": false
+    },
+    {
+      "id": "teacher",
+      "label": "Professor",
+      "top": "teacher",
+      "defaultAccessory": null,
+      "canonical": false
+    },
+    {
+      "id": "office",
+      "label": "Escritório",
+      "top": "office",
+      "defaultAccessory": null,
+      "canonical": false
+    },
+    {
+      "id": "formal",
+      "label": "Elegante",
+      "top": "formal",
+      "defaultAccessory": null,
+      "canonical": false
+    },
+    {
+      "id": "party",
+      "label": "Festa",
+      "top": "party",
+      "defaultAccessory": "partyHat",
+      "canonical": false
+    },
+    {
+      "id": "rain",
+      "label": "Chuva",
+      "top": "rain",
+      "defaultAccessory": null,
+      "canonical": false
+    },
+    {
+      "id": "construction",
+      "label": "Obra",
+      "top": "construction",
+      "defaultAccessory": "hardHat",
+      "canonical": false
+    },
+    {
+      "id": "police",
+      "label": "Policial",
+      "top": "legacy:police",
+      "defaultAccessory": null,
+      "canonical": false
+    },
+    {
+      "id": "firefighter",
+      "label": "Bombeiro",
+      "top": "legacy:firefighter",
+      "defaultAccessory": null,
+      "canonical": false
+    }
+  ],
+  "accessories": [
+    {
+      "id": "none",
+      "label": "Sem acessório"
+    },
+    {
+      "id": "sunglasses",
+      "label": "Óculos escuros"
+    },
+    {
+      "id": "glasses",
+      "label": "Óculos"
+    },
+    {
+      "id": "cap",
+      "label": "Boné"
+    },
+    {
+      "id": "beanie",
+      "label": "Gorro"
+    },
+    {
+      "id": "chefHat",
+      "label": "Chapéu de cozinheiro"
+    },
+    {
+      "id": "hardHat",
+      "label": "Capacete de obra"
+    },
+    {
+      "id": "partyHat",
+      "label": "Chapéu de festa"
+    },
+    {
+      "id": "sunHat",
+      "label": "Chapéu de sol"
+    },
+    {
+      "id": "headphones",
+      "label": "Auscultadores"
+    }
+  ],
+  "paths": {
+    "top": "tops/{top}/{view}.svg",
+    "accessory": "accessories/{accessory}/{view}.svg",
+    "legacyBody": "../roles/{role}/{view}/body.svg",
+    "legacyHead": "../roles/{role}/{view}/head-{character}.svg"
+  },
+  "note": "Looks são figurinos de atuação, não profissão canônica. Peças genéricas compartilhadas entre os personagens; apenas os capacetes legados têm encaixe por espécie."
+}

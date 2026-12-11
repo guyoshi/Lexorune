@@ -50,6 +50,66 @@
         110,
         124
       ]
+    },
+    {
+      "id": "shopping-bag",
+      "file": "shopping-bag.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        60
+      ]
+    },
+    {
+      "id": "tray",
+      "file": "tray.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        125
+      ]
+    },
+    {
+      "id": "briefcase",
+      "file": "briefcase.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        63
+      ]
+    },
+    {
+      "id": "clipboard",
+      "file": "clipboard.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        30
+      ]
+    },
+    {
+      "id": "backpack",
+      "file": "backpack.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        60
+      ]
     }
   ],
   "note": "200×200 SVG; position, scale and rotate the whole object around pivot; align grip to a rig hand anchor."
