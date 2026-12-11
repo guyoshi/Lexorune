@@ -50,10 +50,11 @@ Deno.serve(async req=>{
  if(!Number.isInteger(b.ordinal)||b.ordinal!==ordinal)return reply({error:"stale_step"},409);
  if(b.action==="audio"){
   const phrases=audioPhrases(f,ordinal,locale);if(!phrases.length)return reply({error:"no_audio"},400);
-  const clips:string[]=[];let total=0;
-  for(const phrase of phrases){const item=await admin.storage.from(courseAudioBucket).download(await courseAudioKey(locale,phrase));if(item.error||!item.data||item.data.size<128||item.data.size>1000000||total+item.data.size>2000000)return reply({error:"audio_unavailable"},503);total+=item.data.size;clips.push(b64(new Uint8Array(await item.data.arrayBuffer())));}
-  const recorded=await admin.from("guardian_audio_deliveries").upsert({run_id:b.run,ordinal},{onConflict:"run_id,ordinal",ignoreDuplicates:true});if(recorded.error)return reply({error:"audio_unavailable"},503);
-  return reply({clips});
+  const clips:string[]=[];let total=0,deviceVoice=false;
+  for(const phrase of phrases){try{const item=await admin.storage.from(courseAudioBucket).download(await courseAudioKey(locale,phrase));if(item.error||!item.data||item.data.size<128||item.data.size>1000000||total+item.data.size>2000000){deviceVoice=true;break;}total+=item.data.size;clips.push(b64(new Uint8Array(await item.data.arrayBuffer())));}catch{deviceVoice=true;break;}}
+  // Beta accepts device speech for the authored stimulus. Delivery is not proof of actual playback.
+  const recorded=await admin.from("guardian_audio_deliveries").upsert({run_id:b.run,ordinal,source:deviceVoice?"device_tts":"stored_audio"},{onConflict:"run_id,ordinal",ignoreDuplicates:true});if(recorded.error)return reply({error:"audio_unavailable"},503);
+  return deviceVoice?reply({source:"device_tts",phrases}):reply({source:"stored_audio",clips});
  }
  let result:"correct"|"incorrect"|"uncertain",evidence:string;
  if(b.action==="text"){

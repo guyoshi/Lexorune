@@ -11,7 +11,7 @@ export function stopSpeech(){if(typeof window!=="undefined"&&"speechSynthesis" i
 
 export type AudioState="idle"|"playing"|"played"|"fallback";
 // Keep the utterance alive and ignore late callbacks after cancel, timeout or navigation.
-export function createSpeechPlayer(timeoutMs=12000){
+export function createSpeechPlayer(timeoutMs=12000,allowSameLanguage=false,onVoice?:(locale:string)=>void){
  let active:{utterance:SpeechSynthesisUtterance;engine:SpeechSynthesis;timer:ReturnType<typeof setTimeout>;release:()=>void}|null=null;
  let seq=0;
  function stop(){
@@ -35,7 +35,8 @@ export function createSpeechPlayer(timeoutMs=12000){
   if(typeof window==="undefined"||!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){notify("fallback");return;}
   try{
    const engine=window.speechSynthesis,selected=findVoice(engine.getVoices(),locale);
-   if(!selected?.exact){notify("fallback");return;}
+   if(!selected||!selected.exact&&!allowSameLanguage){notify("fallback");return;}
+   onVoice?.(selected.voice.lang);
    engine.cancel();
    if(engine.paused)engine.resume();
    const utterance=new SpeechSynthesisUtterance(text);
