@@ -1,6 +1,6 @@
-// Production gate remains deliberately closed until independent guardian evidence and persistence are authorized.
+// Learner entry requires a real server-owned first rescue; no Studio or legacy approval can grant it.
 export const sanctuaryId="sanctuary";
-export const sanctuaryLearnerEnabled=false;
+export const sanctuaryLearnerEnabled=true;
 export function sanctuaryAccess(input:{ownerStudio:boolean;mode:"studio-preview"|"learner";verifiedFirstRescue:boolean}):"preview"|"locked"|"available"{
  if(input.mode==="studio-preview")return input.ownerStudio?"preview":"locked";
  return sanctuaryLearnerEnabled&&input.verifiedFirstRescue?"available":"locked";
@@ -15,3 +15,5 @@ export function eligibleSanctuaryLayers(count:number,layers:readonly SanctuaryLa
  const approved=layers.filter(l=>l.reviewed&&/^\/audio\/music\/lexovila\/[a-z0-9-]+\.(?:mp3|webm|ogg)$/.test(l.url)&&l.minimum<=count);
  return approved.some(l=>l.id==="base"&&l.minimum===1)?approved:[];
 }
+
+export function hasVerifiedFirstRescue(rows:unknown,locale:string){return Array.isArray(rows)&&rows.some(r=>r&&typeof r==="object"&&r.world_id==="island"&&r.resident_id==="rabbit"&&r.target_locale===locale&&r.next_world_id==="village"&&typeof r.rescued_at==="string"&&Number.isFinite(Date.parse(r.rescued_at)));}
