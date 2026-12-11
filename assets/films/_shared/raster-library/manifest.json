@@ -1,0 +1,1278 @@
+{
+  "schemaVersion": 1,
+  "stage": [
+    1280,
+    720
+  ],
+  "status": "raster cutouts; not wired to film.js",
+  "objects": {
+    "mug": {
+      "file": "../objects/raster/drinks.png",
+      "sourceRect": [
+        0,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "mug.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        145,
+        111
+      ],
+      "placement": null
+    },
+    "water-glass": {
+      "file": "../objects/raster/drinks.png",
+      "sourceRect": [
+        543,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "water-glass.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        133,
+        88
+      ],
+      "placement": null
+    },
+    "milk-glass": {
+      "file": "../objects/raster/drinks.png",
+      "sourceRect": [
+        1086,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "milk-glass.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        133,
+        87
+      ],
+      "placement": null
+    },
+    "water-bottle": {
+      "file": "../objects/raster/drinks.png",
+      "sourceRect": [
+        1629,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "water-bottle.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        119,
+        89
+      ],
+      "placement": null
+    },
+    "apple": {
+      "file": "../objects/raster/food-fruit.png",
+      "sourceRect": [
+        0,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "apple.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        73,
+        105
+      ],
+      "placement": null
+    },
+    "banana": {
+      "file": "../objects/raster/food-fruit.png",
+      "sourceRect": [
+        543,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "banana.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        102,
+        140
+      ],
+      "placement": null
+    },
+    "carrot": {
+      "file": "../objects/raster/food-fruit.png",
+      "sourceRect": [
+        1086,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "carrot.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        97,
+        54
+      ],
+      "placement": null
+    },
+    "bread": {
+      "file": "../objects/raster/food-fruit.png",
+      "sourceRect": [
+        1629,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "bread.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        66,
+        113
+      ],
+      "placement": null
+    },
+    "shopping-bag": {
+      "file": "../objects/raster/work-bags.png",
+      "sourceRect": [
+        0,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "shopping-bag.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        60
+      ],
+      "placement": null
+    },
+    "tray": {
+      "file": "../objects/raster/work-bags.png",
+      "sourceRect": [
+        543,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "tray.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        125
+      ],
+      "placement": null
+    },
+    "briefcase": {
+      "file": "../objects/raster/work-bags.png",
+      "sourceRect": [
+        1086,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "briefcase.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        63
+      ],
+      "placement": null
+    },
+    "clipboard": {
+      "file": "../objects/raster/work-bags.png",
+      "sourceRect": [
+        1629,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "clipboard.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        30
+      ],
+      "placement": null
+    },
+    "stethoscope": {
+      "file": "../objects/raster/care-home.png",
+      "sourceRect": [
+        0,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "stethoscope.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        143,
+        166
+      ],
+      "placement": null
+    },
+    "ball": {
+      "file": "../objects/raster/care-home.png",
+      "sourceRect": [
+        543,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "ball.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        40
+      ],
+      "placement": null
+    },
+    "cutting-board": {
+      "file": "../objects/raster/care-home.png",
+      "sourceRect": [
+        1086,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "cutting-board.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        168,
+        97
+      ],
+      "placement": "table"
+    },
+    "cooking-pot-lid": {
+      "file": "../objects/raster/care-home.png",
+      "sourceRect": [
+        1629,
+        0,
+        543,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "cooking-pot-lid.svg",
+      "pivot": [
+        100,
+        92
+      ],
+      "grip": [
+        100,
+        48
+      ],
+      "placement": null
+    },
+    "frying-pan": {
+      "file": "../objects/raster/cook-goblet.png",
+      "sourceRect": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "frying-pan.svg",
+      "pivot": [
+        83,
+        111
+      ],
+      "grip": [
+        178,
+        56
+      ],
+      "placement": "stove-or-table"
+    },
+    "goblet": {
+      "file": "../objects/raster/cook-goblet.png",
+      "sourceRect": [
+        724,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "goblet.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        113,
+        143
+      ],
+      "placement": "table-or-hand"
+    },
+    "goblet-liquid": {
+      "file": "../objects/raster/cook-goblet.png",
+      "sourceRect": [
+        1448,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "goblet-liquid.svg",
+      "pivot": [
+        100,
+        81
+      ],
+      "grip": null,
+      "placement": null
+    },
+    "plate": {
+      "file": "../objects/raster/plate-glass-keys.png",
+      "sourceRect": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "plate.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "placement": "table"
+    },
+    "empty-glass": {
+      "file": "../objects/raster/plate-glass-keys.png",
+      "sourceRect": [
+        724,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": null,
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        132,
+        92
+      ],
+      "placement": null
+    },
+    "keys": {
+      "file": "../objects/raster/plate-glass-keys.png",
+      "sourceRect": [
+        1448,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "keys.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        78,
+        75
+      ],
+      "placement": null
+    },
+    "suitcase": {
+      "file": "../objects/raster/travel-three.png",
+      "sourceRect": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "suitcase.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        100,
+        49
+      ],
+      "placement": null
+    },
+    "phone": {
+      "file": "../objects/raster/travel-three.png",
+      "sourceRect": [
+        724,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "phone.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        127,
+        111
+      ],
+      "placement": null
+    },
+    "ticket": {
+      "file": "../objects/raster/travel-three.png",
+      "sourceRect": [
+        1448,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "ticket.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        44,
+        100
+      ],
+      "placement": null
+    },
+    "traffic-light": {
+      "file": "../objects/raster/street-three.png",
+      "sourceRect": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "traffic-light.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "placement": null
+    },
+    "street-sign": {
+      "file": "../objects/raster/street-three.png",
+      "sourceRect": [
+        724,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "street-sign.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "placement": null
+    },
+    "shopping-basket": {
+      "file": "../objects/raster/street-three.png",
+      "sourceRect": [
+        1448,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "shopping-basket.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        98,
+        43
+      ],
+      "placement": null
+    },
+    "sandwich": {
+      "file": "../objects/raster/meals.png",
+      "sourceRect": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "sandwich.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        55,
+        111
+      ],
+      "placement": null
+    },
+    "pizza-slice": {
+      "file": "../objects/raster/meals.png",
+      "sourceRect": [
+        724,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "pizza-slice.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": [
+        64,
+        59
+      ],
+      "placement": null
+    },
+    "soup-bowl": {
+      "file": "../objects/raster/meals.png",
+      "sourceRect": [
+        1448,
+        0,
+        724,
+        724
+      ],
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "svgMetadata": "soup-bowl.svg",
+      "pivot": [
+        100,
+        100
+      ],
+      "grip": null,
+      "placement": "table"
+    }
+  },
+  "vehicles": {
+    "car": {
+      "file": "../vehicles/car/raster/parts.png",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "parts": {
+        "body": {
+          "sourceRect": [
+            0,
+            0,
+            900,
+            724
+          ]
+        },
+        "wheelRear": {
+          "sourceRect": [
+            900,
+            0,
+            600,
+            724
+          ]
+        },
+        "wheelFront": {
+          "sourceRect": [
+            1500,
+            0,
+            672,
+            724
+          ]
+        }
+      },
+      "svgRig": {
+        "id": "car",
+        "canvas": [
+          460,
+          240
+        ],
+        "layers": [
+          {
+            "part": "body",
+            "file": "car/body.svg",
+            "pivot": [
+              230,
+              120
+            ]
+          },
+          {
+            "part": "wheelRear",
+            "file": "car/wheel-rear.svg",
+            "pivot": [
+              106,
+              190
+            ]
+          },
+          {
+            "part": "wheelFront",
+            "file": "car/wheel-front.svg",
+            "pivot": [
+              356,
+              190
+            ]
+          }
+        ],
+        "anchor": {
+          "ground": [
+            230,
+            217
+          ],
+          "rider": null
+        },
+        "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+      },
+      "usage": "Position wheels at the empty arches in body-local space; rotate each wheel about its visual centre. The PNG sheet does not share the SVG coordinate system."
+    },
+    "taxi": {
+      "file": "../vehicles/taxi/raster/parts.png",
+      "sourceSize": [
+        2146,
+        733
+      ],
+      "parts": {
+        "body": {
+          "sourceRect": [
+            0,
+            0,
+            1420,
+            733
+          ]
+        },
+        "wheelRear": {
+          "sourceRect": [
+            1420,
+            0,
+            370,
+            733
+          ]
+        },
+        "wheelFront": {
+          "sourceRect": [
+            1790,
+            0,
+            356,
+            733
+          ]
+        }
+      },
+      "svgRig": {
+        "id": "taxi",
+        "canvas": [
+          460,
+          240
+        ],
+        "layers": [
+          {
+            "part": "body",
+            "file": "taxi/body.svg",
+            "pivot": [
+              230,
+              120
+            ]
+          },
+          {
+            "part": "wheelRear",
+            "file": "taxi/wheel-rear.svg",
+            "pivot": [
+              106,
+              190
+            ]
+          },
+          {
+            "part": "wheelFront",
+            "file": "taxi/wheel-front.svg",
+            "pivot": [
+              356,
+              190
+            ]
+          }
+        ],
+        "anchor": {
+          "ground": [
+            230,
+            217
+          ],
+          "rider": null
+        },
+        "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+      },
+      "usage": "Position wheels at the empty arches in body-local space; rotate each wheel about its visual centre. The PNG sheet does not share the SVG coordinate system."
+    },
+    "bus": {
+      "file": "../vehicles/bus/raster/parts.png",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "parts": {
+        "body": {
+          "sourceRect": [
+            0,
+            0,
+            1300,
+            724
+          ]
+        },
+        "wheelRear": {
+          "sourceRect": [
+            1300,
+            0,
+            440,
+            724
+          ]
+        },
+        "wheelFront": {
+          "sourceRect": [
+            1740,
+            0,
+            432,
+            724
+          ]
+        }
+      },
+      "svgRig": {
+        "id": "bus",
+        "canvas": [
+          620,
+          240
+        ],
+        "layers": [
+          {
+            "part": "body",
+            "file": "bus/body.svg",
+            "pivot": [
+              310,
+              120
+            ]
+          },
+          {
+            "part": "wheelRear",
+            "file": "bus/wheel-rear.svg",
+            "pivot": [
+              113,
+              190
+            ]
+          },
+          {
+            "part": "wheelFront",
+            "file": "bus/wheel-front.svg",
+            "pivot": [
+              510,
+              190
+            ]
+          }
+        ],
+        "anchor": {
+          "ground": [
+            310,
+            217
+          ],
+          "rider": null
+        },
+        "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+      },
+      "usage": "Position wheels at the empty arches in body-local space; rotate each wheel about its visual centre. The PNG sheet does not share the SVG coordinate system."
+    },
+    "motorcycle": {
+      "file": "../vehicles/motorcycle/raster/parts.png",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "parts": {
+        "body": {
+          "sourceRect": [
+            0,
+            0,
+            1020,
+            724
+          ]
+        },
+        "wheelRear": {
+          "sourceRect": [
+            1020,
+            0,
+            580,
+            724
+          ]
+        },
+        "wheelFront": {
+          "sourceRect": [
+            1600,
+            0,
+            572,
+            724
+          ]
+        }
+      },
+      "svgRig": {
+        "id": "motorcycle",
+        "canvas": [
+          360,
+          240
+        ],
+        "layers": [
+          {
+            "part": "body",
+            "file": "motorcycle/body.svg",
+            "pivot": [
+              180,
+              120
+            ]
+          },
+          {
+            "part": "wheelRear",
+            "file": "motorcycle/wheel-rear.svg",
+            "pivot": [
+              85,
+              190
+            ]
+          },
+          {
+            "part": "wheelFront",
+            "file": "motorcycle/wheel-front.svg",
+            "pivot": [
+              275,
+              190
+            ]
+          }
+        ],
+        "anchor": {
+          "ground": [
+            180,
+            224
+          ],
+          "rider": [
+            180,
+            90
+          ]
+        },
+        "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+      },
+      "usage": "Position wheels at the empty arches in body-local space; rotate each wheel about its visual centre. The PNG sheet does not share the SVG coordinate system."
+    },
+    "bicycle": {
+      "file": "../vehicles/bicycle/raster/parts.png",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "parts": {
+        "body": {
+          "sourceRect": [
+            0,
+            0,
+            1010,
+            724
+          ]
+        },
+        "wheelRear": {
+          "sourceRect": [
+            1010,
+            0,
+            580,
+            724
+          ]
+        },
+        "wheelFront": {
+          "sourceRect": [
+            1590,
+            0,
+            582,
+            724
+          ]
+        }
+      },
+      "svgRig": {
+        "id": "bicycle",
+        "canvas": [
+          360,
+          240
+        ],
+        "layers": [
+          {
+            "part": "body",
+            "file": "bicycle/body.svg",
+            "pivot": [
+              180,
+              120
+            ]
+          },
+          {
+            "part": "wheelRear",
+            "file": "bicycle/wheel-rear.svg",
+            "pivot": [
+              85,
+              190
+            ]
+          },
+          {
+            "part": "wheelFront",
+            "file": "bicycle/wheel-front.svg",
+            "pivot": [
+              275,
+              190
+            ]
+          }
+        ],
+        "anchor": {
+          "ground": [
+            180,
+            224
+          ],
+          "rider": [
+            180,
+            90
+          ]
+        },
+        "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+      },
+      "usage": "Position wheels at the empty arches in body-local space; rotate each wheel about its visual centre. The PNG sheet does not share the SVG coordinate system."
+    },
+    "ambulance": {
+      "file": "../vehicles/ambulance/raster/parts.png",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "parts": {
+        "body": {
+          "sourceRect": [
+            0,
+            0,
+            930,
+            724
+          ]
+        },
+        "wheelRear": {
+          "sourceRect": [
+            930,
+            0,
+            580,
+            724
+          ]
+        },
+        "wheelFront": {
+          "sourceRect": [
+            1510,
+            0,
+            662,
+            724
+          ]
+        }
+      },
+      "svgRig": {
+        "id": "ambulance",
+        "canvas": [
+          460,
+          240
+        ],
+        "layers": [
+          {
+            "part": "body",
+            "file": "ambulance/body.svg",
+            "pivot": [
+              230,
+              120
+            ]
+          },
+          {
+            "part": "wheelRear",
+            "file": "ambulance/wheel-rear.svg",
+            "pivot": [
+              106,
+              190
+            ]
+          },
+          {
+            "part": "wheelFront",
+            "file": "ambulance/wheel-front.svg",
+            "pivot": [
+              356,
+              190
+            ]
+          }
+        ],
+        "anchor": {
+          "ground": [
+            230,
+            217
+          ],
+          "rider": null
+        },
+        "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+      },
+      "usage": "Position wheels at the empty arches in body-local space; rotate each wheel about its visual centre. The PNG sheet does not share the SVG coordinate system."
+    },
+    "fire-engine": {
+      "file": "../vehicles/fire-engine/raster/parts.png",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "parts": {
+        "body": {
+          "sourceRect": [
+            0,
+            0,
+            1330,
+            724
+          ]
+        },
+        "wheelRear": {
+          "sourceRect": [
+            1330,
+            0,
+            450,
+            724
+          ]
+        },
+        "wheelFront": {
+          "sourceRect": [
+            1780,
+            0,
+            392,
+            724
+          ]
+        }
+      },
+      "svgRig": {
+        "id": "fire-engine",
+        "canvas": [
+          620,
+          240
+        ],
+        "layers": [
+          {
+            "part": "body",
+            "file": "fire-engine/body.svg",
+            "pivot": [
+              310,
+              120
+            ]
+          },
+          {
+            "part": "wheelRear",
+            "file": "fire-engine/wheel-rear.svg",
+            "pivot": [
+              113,
+              190
+            ]
+          },
+          {
+            "part": "wheelFront",
+            "file": "fire-engine/wheel-front.svg",
+            "pivot": [
+              510,
+              190
+            ]
+          }
+        ],
+        "anchor": {
+          "ground": [
+            310,
+            217
+          ],
+          "rider": null
+        },
+        "note": "Translate/scale/rotate vehicle as a group around ground; rotate wheel layers around their pivots. Orient left by mirroring whole group."
+      },
+      "usage": "Position wheels at the empty arches in body-local space; rotate each wheel about its visual centre. The PNG sheet does not share the SVG coordinate system."
+    }
+  },
+  "furniture": {
+    "dining-table": {
+      "file": "../furniture/dining-table/raster/parts.png",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "parts": {
+        "top": {
+          "sourceRect": [
+            0,
+            0,
+            900,
+            724
+          ]
+        },
+        "legRear": {
+          "sourceRect": [
+            900,
+            0,
+            550,
+            724
+          ]
+        },
+        "legFront": {
+          "sourceRect": [
+            1450,
+            0,
+            722,
+            724
+          ]
+        }
+      },
+      "usage": "Composite rear leg, top, front leg in depth order. Position legs by eye under top; the PNG sheet is independent of SVG furniture coordinates."
+    }
+  },
+  "note": "Source rectangles are pixels within their sheets. Crop to sourceRect before scaling or rotating. These are illustrated cutouts; metadata from SVG rigs is for staging reference, not a pixel-perfect PNG pivot."
+}
