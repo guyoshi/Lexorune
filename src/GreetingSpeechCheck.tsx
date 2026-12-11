@@ -1,0 +1,17 @@
+import {useEffect,useRef,useState} from "react";
+import {useUi} from "./lib/i18n";
+import {createOralCapture,oralAvailable,spokenMatch} from "./lib/oral-review";
+import {useHoldRecording} from "./lib/use-hold-recording";
+import {RuneIcon} from "./RuneIcon";
+import {Tip} from "./Tip";
+export function GreetingSpeechCheck({variant,aliases,onAnswer,onBefore,disabled=false}:{variant:string;aliases:readonly string[];onAnswer:(answer:string)=>void;onBefore:()=>void;disabled?:boolean}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
+ const engine=useRef(createOralCapture()),[state,setState]=useState<"idle"|"recording"|"uncertain"|"unavailable">("idle"),[opened,setOpened]=useState(false);
+ const active=useRef(true);
+ useEffect(()=>{active.current=true;return()=>{active.current=false;engine.current.stop();};},[]);
+ function cancel(){engine.current.stop();setState("idle");}
+ function begin(){if(disabled)return;onBefore();setState("recording");engine.current.start(variant,(status,text)=>{if(!active.current)return;if(status==="unavailable"||!text){setState("unavailable");return;}if(spokenMatch(text,aliases)){setState("idle");onAnswer("speech:"+text);}else setState("uncertain");});}
+ const hold=useHoldRecording(begin,()=>engine.current.finishCapture(),state==="recording",disabled,cancel);
+ if(!oralAvailable())return null;
+ return <div className="greeting-speech-check">{!opened?<button type="button" className="secondary text-button" onClick={()=>setOpened(true)} disabled={disabled}>{l("Verificar minha resposta oral","Check my spoken answer")}</button>:<><p className="hint">{l("O reconhecimento de fala do navegador pode enviar áudio ao próprio serviço. Lexorune não guarda áudio nem transcrição.","Browser speech recognition may send audio to its service. Lexorune stores neither audio nor transcript.")}</p><button type="button" className="secondary hold-record" disabled={disabled} {...hold}><RuneIcon name="mic"/>{state==="recording"?l("Solte para parar","Release to stop"):l("Segure para responder","Hold to answer")}</button>{state==="uncertain"||state==="unavailable"?<p role="status">{l("Não conseguimos confirmar sua fala. Tente novamente ou continue sem nota.","We could not confirm your speech. Try again or continue without a score.")}</p>:null}<Tip>{l("Verifica se a expressão foi recuperada, não a pronúncia. Não reconhecer a fala não conta como erro.","Checks phrase recall, not pronunciation. Unrecognised speech does not count as an error.")}</Tip><button className="text-button" disabled={disabled||state==="recording"} onClick={()=>{cancel();onAnswer("speech:unknown");}}>{l("Não lembro","I can't remember")}</button><button className="text-button" onClick={()=>{cancel();setOpened(false);}}>{l("Voltar","Back")}</button></>}</div>;
+}
