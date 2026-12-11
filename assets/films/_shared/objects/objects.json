@@ -391,6 +391,71 @@
         95,
         160
       ]
+    },
+    {
+      "id": "cooking-pot",
+      "file": "cooking-pot.svg",
+      "pivot": [
+        100,
+        110
+      ],
+      "grip": [
+        39,
+        104
+      ],
+      "grips": {
+        "left": [
+          39,
+          104
+        ],
+        "right": [
+          163,
+          104
+        ]
+      },
+      "lidSocket": [
+        100,
+        92
+      ],
+      "bottom": [
+        100,
+        168
+      ],
+      "placement": "stove-or-table"
+    },
+    {
+      "id": "cooking-pot-lid",
+      "file": "cooking-pot-lid.svg",
+      "pivot": [
+        100,
+        92
+      ],
+      "grip": [
+        100,
+        48
+      ],
+      "mount": [
+        100,
+        92
+      ],
+      "compatibleWith": "cooking-pot"
+    },
+    {
+      "id": "frying-pan",
+      "file": "frying-pan.svg",
+      "pivot": [
+        83,
+        111
+      ],
+      "grip": [
+        178,
+        56
+      ],
+      "bottom": [
+        83,
+        150
+      ],
+      "placement": "stove-or-table"
     }
   ],
   "note": "200×200 SVG; position, scale and rotate the whole object around pivot; align grip to a rig hand anchor."
