@@ -318,7 +318,7 @@ progress{height:14px;border:2px solid var(--line)}
 @keyframes scene-card-up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.scene-title.scene-wait-title{animation-duration:.01s!important;animation-delay:0s!important}}
 /* Barra superior sem retângulo azul: só o degradê da página aparece atrás do logo */
-.signed-in .brand{background:transparent}
+.signed-in .brand{background:var(--bg,#fff)}
 
 /* Short non-blocking celebration, only on the first server-confirmed stage approval. */
 .stage-sound-celebration{position:relative;isolation:isolate}.stage-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}.stage-confetti i{position:absolute;top:-12px;width:7px;height:12px;border-radius:2px;animation:stage-confetti-fall 1.65s ease-in both;opacity:0}@keyframes stage-confetti-fall{0%{opacity:0;transform:translateY(-12px) rotate(0)}12%{opacity:1}90%{opacity:.9}100%{opacity:0;transform:translateY(min(65vh,480px)) rotate(330deg)}}@media(prefers-reduced-motion:reduce){.stage-confetti{display:none}}
@@ -357,7 +357,7 @@ progress{height:14px;border:2px solid var(--line)}
 .scene-title small,.scene-intro small,.scene-intro span{color:inherit}
 .scene-title strong,.scene-title small{text-shadow:0 1px 3px #241b35,0 2px 8px #241b35}
 
-.recommended-review{position:relative;gap:8px}.recommended-review>span:not(.review-done-check){flex:1;text-align:left}.recommended-review.review-done{background:var(--good-bg);color:var(--good);border-color:var(--good)}.recommended-review.review-done:not(:disabled):hover{background:var(--good-bg)}.review-done-check{display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid currentColor;border-radius:50%}.review-done-check .rune-icon{width:17px;height:17px}
+.recommended-review{position:relative;gap:8px}.recommended-review>span:not(.review-done-check):not(.daily-objective-dot){flex:1;min-width:0;text-align:left}.recommended-review.review-done{background:var(--good-bg);color:var(--good);border-color:var(--good)}.recommended-review.review-done:not(:disabled):hover{background:var(--good-bg)}.review-done-check{display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid currentColor;border-radius:50%}.review-done-check .rune-icon{width:17px;height:17px}
 
 /* Approved desktop shell; phone layout remains unchanged. */
 .desktop-only{display:none!important}.settings-layout,.settings-content,.settings-section{display:contents}
