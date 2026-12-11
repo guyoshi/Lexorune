@@ -6,7 +6,7 @@ type Row=readonly [string,string,string,string,string,string,readonly string[],(
 const rows:readonly Row[]=[
 ["water-please","Water, please.","Agua, por favor.","Água, por favor","Peça água.","Ask for water.",[]],
 ["help-please","Help, please.","Ayuda, por favor.","Ajuda, por favor","Peça ajuda rapidamente.","Ask for help quickly.",[]],
-["slow-down","Slow down, please.","Más despacio, por favor.","Mais devagar, por favor","Peça que reduzam a velocidade da fala.","Ask them to slow down.",["en.mwv.slow-down.1"],["Please slow down"],["Hable más despacio por favor"]],
+["slow-down","Slow down, please.","Hable más despacio, por favor.","Mais devagar, por favor","Peça que reduzam a velocidade da fala.","Ask them to slow down.",["en.mwv.slow-down.1"],["Please slow down"],["Hable más despacio por favor"]],
 ["speak-up","Speak up, please.","Hable más alto, por favor.","Fale mais alto, por favor","Peça que falem mais alto.","Ask them to speak up.",["en.mwv.speak-up.1"],["Please speak up"],["Habla más alto por favor"]],
 ["go-back","Go back.","Vuelva.","Volte","Oriente a voltar.","Tell someone to go back.",["en.mwv.go-back.1"],["Go back please"],["Vuelve","Regrese"],{"es-MX":"Regrese."}],
 ["come-in","Come in.","Pase.","Entre","Convide a entrar.","Invite someone in.",["en.mwv.come-in.1"],["Please come in"],["Pasa","Entre"]],
@@ -74,7 +74,7 @@ const rows:readonly Row[]=[
 ["near","It's near.","Está cerca.","É perto","Diga que fica perto.","Say it is near.",["near"],["It is near","It's nearby","It's close"]],
 ["far","It's far.","Está lejos.","É longe","Diga que fica longe.","Say it is far away.",["far"],["It is far","It's far away"]],
 ["street","street","calle","rua","Nomeie a rua.","Name the street.",["street"]],
-["look-for","I'm looking for the station.","Busco la estación.","Estou procurando a estação","Diga que procura a estação.","Say you're looking for the station.",[],["I am looking for the station"],["Estoy buscando la estación"]],
+["look-for","I'm looking for the station.","Busco la estación.","Estou procurando a estação","Diga que procura a estação.","Say you're looking for the station.",["en.mwv.look-for.1"],["I am looking for the station"],["Estoy buscando la estación"]],
 ["doctor","I need a doctor.","Necesito un médico.","Preciso de um médico","Peça um médico.","Ask for a doctor.",["doctor"],[],["Necesito una médica"]],
 ["police","Call the police.","Llame a la policía.","Chame a polícia","Peça para chamar a polícia.","Ask someone to call the police.",["police"],["Please call the police"],["Llama a la policía"]],
 ["emergency","It's an emergency.","Es una emergencia.","É uma emergência","Diga que é uma emergência.","Say it is an emergency.",["emergency"],["It is an emergency"]],
