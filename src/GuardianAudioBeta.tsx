@@ -11,9 +11,9 @@ import {BackIcon} from "./BackIcon";
 import {RuneIcon} from "./RuneIcon";
 const scenarios=[{f:0,o:7,pt:"Pedir água",en:"Ask for water"},{f:0,o:0,pt:"Cumprimentar de manhã",en:"Morning greeting"},{f:0,o:2,pt:"Apresentar-se como Ana",en:"Introduce yourself as Ana"},{f:0,o:3,pt:"Pedir repetição",en:"Ask for repetition"},{f:0,o:9,pt:"Estar perdido",en:"Being lost"},{f:1,o:0,pt:"Cumprimentar à tarde",en:"Afternoon greeting"},{f:1,o:2,pt:"Confirmar o nome",en:"Confirm your name"},{f:1,o:3,pt:"Pedir esclarecimento",en:"Ask for clarification"},{f:1,o:7,pt:"Pedir um mapa",en:"Ask for a map"},{f:1,o:9,pt:"Pedir um médico",en:"Ask for a doctor"},{f:2,o:2,pt:"Representar pessoa do Brasil",en:"Role-play someone from Brazil"},{f:2,o:7,pt:"Pedir dois cafés",en:"Order two coffees"},{f:2,o:9,pt:"Pedir ambulância (ficção)",en:"Ask for an ambulance (fiction)"},{f:3,o:7,pt:"Pagar com cartão",en:"Pay by card"},{f:3,o:9,pt:"Pedir polícia (ficção)",en:"Ask for police (fiction)"}] as const;
 type Entry=BetaObservation&{scenario:string;variant:TargetLocale;expected:string;spoken:string};
-export function GuardianAudioBeta({initialVariant,onExit}:{initialVariant:TargetLocale;onExit:()=>void}){
+export function GuardianAudioBeta({initialVariant,onExit}:{initialVariant:string;onExit:()=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const [variant,setVariant]=useState(initialVariant),[index,setIndex]=useState(0),[audio,setAudio]=useState<AudioState>("idle"),[rows,setRows]=useState<Entry[]>([]),[copied,setCopied]=useState(false),player=useRef(createCourseAudioPlayer());
+ const [variant,setVariant]=useState<TargetLocale>(["en-GB","en-US","es-ES","es-MX"].includes(initialVariant)?initialVariant as TargetLocale:"en-GB"),[index,setIndex]=useState(0),[audio,setAudio]=useState<AudioState>("idle"),[rows,setRows]=useState<Entry[]>([]),[copied,setCopied]=useState(false),player=useRef(createCourseAudioPlayer());
  const s=scenarios[index],task=guardianReference(s.f,variant)[s.o],key=variant+":"+index;
  useEffect(()=>()=>player.current.stop(),[]);
  function select(i:number){player.current.stop();setAudio("idle");setIndex(i);}
