@@ -24,7 +24,7 @@ const rows:readonly Row[]=[
 ["where-from","Where are you from?","¿De dónde eres?","De onde você é?","Pergunte de onde a pessoa é.","Ask where someone is from.",[],[],["De dónde es usted","De dónde es"]],
 
 ["welcome","You're welcome.","De nada.","De nada","Responda ao agradecimento.","Respond to thanks.",[]],
-["favour","A favour, please.","Un favor, por favor.","Um favor, por favor","Peça um favor.","Ask for a favour.",["favour"],["A favor please"],[],{"en-US":"A favor, please."}],
+["favour","Could you do me a favour?","¿Me puede hacer un favor?","Pode me fazer um favor?","Peça um favor.","Ask for a favour.",["favour"],["Can you do me a favour","Could you do me a favor","Can you do me a favor"],["Me puedes hacer un favor","Un favor por favor"],{"en-US":"Could you do me a favor?"}],
 ["moment","One moment, please.","Un momento, por favor.","Um momento, por favor","Peça um instante.","Ask for a moment.",["moment"],["Just a moment please"]],
 ["wait","Wait, please.","Espere, por favor.","Espere, por favor","Peça que espere.","Ask someone to wait.",["wait"],["Please wait"],["Espera por favor"]],
 ["okay","Okay.","De acuerdo.","Tudo bem / combinado","Aceite a proposta.","Agree to the suggestion.",["freq-075"],["OK","All right"],["Vale","Está bien"]],
