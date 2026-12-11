@@ -1,8 +1,8 @@
-// Explicit outbound sessions, not local Film items or licensed copies.
+// Third-party videos played inside the app (official YouTube embeds or public MP4 files); never an outbound link.
 // A phase marks thematic readiness, NOT mastery of the complete external video.
 import type {CollectionLocale,Pair} from "./model.ts";
 import type {CinemaCategory} from "./cinema-categories.ts";
-export type ExternalSource={thumbnail?:string;category:CinemaCategory;id:string;title:string;locale:CollectionLocale;source:string;credit:string;phase:string;phaseNumber:number;requiredPhases:readonly string[];label:Pair;selection:Pair;newLanguage:readonly string[];provider:"voa"|"bc"|"videoele"|"youtube";status:"external-link";reviewedOn:string};
+export type ExternalSource={thumbnail?:string;category:CinemaCategory;id:string;title:string;locale:CollectionLocale;source:string;credit:string;phase:string;phaseNumber:number;requiredPhases:readonly string[];label:Pair;selection:Pair;newLanguage:readonly string[];provider:"voa"|"bc"|"videoele"|"youtube";embed?:{kind:"youtube";id:string}|{kind:"mp4";url:string};status:"in-app"|"no-embed";reviewedOn:string};
 export const cinemaSources:readonly ExternalSource[]=[
   {
     "id": "voa-welcome",
@@ -33,7 +33,8 @@ export const cinemaSources:readonly ExternalSource[]=[
       "Are you [name]?"
     ],
     "provider": "voa",
-    "status": "external-link",
+    "embed": {"kind":"mp4","url":"https://voa-video-ns.akamaized.net/pangeavideo/2021/02/5/5f/5f00c78a-0f84-41e6-949d-bd808bcadf50_720p.mp4?cb=edc3e5eec"},
+    "status": "in-app",
     "reviewedOn": "2026-12-10"
   },
   {
@@ -70,7 +71,8 @@ export const cinemaSources:readonly ExternalSource[]=[
       "why"
     ],
     "provider": "voa",
-    "status": "external-link",
+    "embed": {"kind":"mp4","url":"https://voa-video-ns.akamaized.net/pangeavideo/2016/05/c/c8/c829a13b-9764-4b89-ad70-1edbdc3d8013_hq.mp4?cb=ecfb9e17b"},
+    "status": "in-app",
     "reviewedOn": "2026-12-10"
   },
   {
@@ -104,7 +106,7 @@ export const cinemaSources:readonly ExternalSource[]=[
       "past tense"
     ],
     "provider": "bc",
-    "status": "external-link",
+    "status": "no-embed",
     "reviewedOn": "2026-12-10"
   },
   {
@@ -138,7 +140,7 @@ export const cinemaSources:readonly ExternalSource[]=[
       "under"
     ],
     "provider": "bc",
-    "status": "external-link",
+    "status": "no-embed",
     "reviewedOn": "2026-12-10"
   },
   {
@@ -169,7 +171,8 @@ export const cinemaSources:readonly ExternalSource[]=[
       "apellidos"
     ],
     "provider": "videoele",
-    "status": "external-link",
+    "embed": {"kind":"youtube","id":"weR8swjYNRs"},
+    "status": "in-app",
     "reviewedOn": "2026-12-10"
   },
   {
@@ -204,7 +207,8 @@ export const cinemaSources:readonly ExternalSource[]=[
       "plural"
     ],
     "provider": "videoele",
-    "status": "external-link",
+    "embed": {"kind":"youtube","id":"a676ebBvtCs"},
+    "status": "in-app",
     "reviewedOn": "2026-12-10"
   },
   {
@@ -237,7 +241,8 @@ export const cinemaSources:readonly ExternalSource[]=[
       "me gusta"
     ],
     "provider": "youtube",
-    "status": "external-link",
+    "embed": {"kind":"youtube","id":"Dji9oiC8c3k"},
+    "status": "in-app",
     "reviewedOn": "2026-12-10"
   },
   {
@@ -272,9 +277,11 @@ export const cinemaSources:readonly ExternalSource[]=[
       "present-tense conversation"
     ],
     "provider": "youtube",
-    "status": "external-link",
+    "embed": {"kind":"youtube","id":"LtCorVH5ukU"},
+    "status": "in-app",
     "reviewedOn": "2026-12-10"
   }
 ];
-export const cinemaSourcesFor=(locale:string)=>cinemaSources.filter(x=>x.locale===locale);
+// Only sources that can be played inside the app are offered; learners never leave Lexorune.
+export const cinemaSourcesFor=(locale:string)=>cinemaSources.filter(x=>x.locale===locale&&x.status==="in-app"&&!!x.embed);
 export function eligibleCinemaSources(locale:string,approved:readonly string[],preview=false){const set=new Set(approved);return cinemaSourcesFor(locale).filter(x=>preview||x.requiredPhases.every(p=>set.has(p)));}

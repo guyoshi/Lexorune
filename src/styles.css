@@ -836,3 +836,25 @@ html[data-perf="lite"] .sanctuary-rain,html[data-perf="lite"] .hunt-confetti,htm
 @media(max-width:999px){.map-screen .map-heading{gap:6px}.map-heading .map-daily-review{flex-direction:column;justify-content:center;min-width:48px;min-height:44px;padding:3px 4px;gap:1px}.map-heading .map-daily-review .daily-objective-label{font-size:.65rem;max-width:65px}.map-heading .target-display .target-text{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.map-heading .knowledge-open{flex-shrink:0}.map-heading .map-daily-review .review-done-check{top:0;right:0}.adventure-dashboard .home-daily-plan .home-review-area{display:grid;grid-template-columns:1fr}}
 
 .map-heading .map-daily-review[data-status=pending]{border-color:var(--lesson-accent,#D7A53E)}
+
+/* Feedback: botão discreto, folha inferior e nota rápida */
+.feedback-dot{position:absolute;z-index:6;width:30px;height:30px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;box-shadow:none;color:var(--muted,#7a7a8c);opacity:.38;transition:opacity .15s}
+.feedback-dot:hover,.feedback-dot:focus-visible{opacity:.9;background:color-mix(in srgb,var(--surface,#fff) 80%,transparent)}
+.feedback-dot.corner{right:8px;bottom:8px}.feedback-dot.inline{position:static}
+.feedback-overlay{position:fixed;inset:0;z-index:2147483000;display:grid;align-items:end;justify-items:center;background:#1c1530a6;padding:0}
+.feedback-sheet{width:min(460px,100%);max-height:92dvh;overflow:auto;display:grid;gap:10px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:var(--surface,#fff);color:var(--ink,#222);box-shadow:0 -10px 40px #0005}
+.feedback-head{display:flex;align-items:center;justify-content:space-between}.feedback-x{width:36px;min-height:36px;margin:0;padding:0;border:0;background:transparent;box-shadow:none;color:inherit}
+.feedback-faces{display:flex;justify-content:space-between;gap:6px}.feedback-faces button{flex:1;min-height:48px;margin:0;padding:0;font-size:1.7rem;border:2px solid transparent;border-radius:14px;background:var(--surface-2,#f1eff6);box-shadow:none}.feedback-faces button.on{border-color:var(--accent,#7a5bd0);background:color-mix(in srgb,var(--accent,#7a5bd0) 16%,transparent)}
+.feedback-faces.small button{min-height:40px;font-size:1.4rem;flex:none;width:44px}
+.feedback-chips{display:flex;flex-wrap:wrap;gap:6px}.feedback-chips button{width:auto;min-height:34px;margin:0;padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:600;border:1px solid var(--border,#ccc);background:transparent;color:inherit;box-shadow:none}.feedback-chips button.on{background:var(--accent,#7a5bd0);border-color:var(--accent,#7a5bd0);color:#fff}
+.feedback-sheet textarea{min-height:76px;margin:0;resize:vertical}.feedback-sheet small{color:var(--muted,#777);font-size:.76rem}.feedback-sheet p{margin:0}
+.feedback-thanks{text-align:center;font-weight:700;padding:18px 0}
+.lesson-rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted,#777);font-size:.85rem}
+
+/* Botão de voltar padrão: chevron sem moldura, sempre no canto superior esquerdo */
+.back-chevron{width:44px!important;min-width:44px;max-width:44px;height:44px;min-height:44px!important;margin:0!important;padding:0!important;flex:none;display:inline-grid!important;place-items:center;border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;color:var(--ink,#28333a)}
+.back-chevron:hover,.back-chevron:focus-visible{background:color-mix(in srgb,var(--ink,#28333a) 10%,transparent)!important}
+.back-chevron svg{width:28px;height:28px}
+.corner-exit.back-chevron{top:0;left:0;right:auto;width:44px;height:44px}
+.room-playing .game-exit.back-chevron,.film-back.back-chevron{color:#fff;filter:drop-shadow(0 1px 2px #000a) drop-shadow(0 0 1px #0007)}
+.room-playing .game-exit.back-chevron:hover{background:#0003!important}

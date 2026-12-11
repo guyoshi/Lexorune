@@ -87,10 +87,10 @@ test("game sounds follow actual round lifecycle once and use creator-selected fi
 import {cinemaSources,cinemaSourcesFor,eligibleCinemaSources} from "../src/lib/collections/cinema-sources.ts";
 test("external screenings are locale-scoped, outbound links and phase gated, never local Films",()=>{
  assert.equal(cinemaSources.length,8);
- for(const locale of ["en-GB","en-US","es-ES","es-MX"]){const sources=cinemaSourcesFor(locale);assert.equal(sources.length,2);assert.equal(eligibleCinemaSources(locale,[],true).length,2);assert.equal(eligibleCinemaSources(locale,[]).length,0);
- for(const source of sources){assert.ok(source.requiredPhases.includes("village.objects"));assert.ok(source.requiredPhases.includes("island.boss"));assert.ok(source.requiredPhases.includes(source.phase));assert.equal(source.status,"external-link");assert.equal(new URL(source.source).protocol,"https:");assert.ok(!collectionCatalogue.some(x=>x.id===source.id));assert.ok(eligibleCinemaSources(locale,source.requiredPhases).includes(source));assert.ok(!eligibleCinemaSources(locale,source.requiredPhases.filter(x=>x!=="village.objects")).includes(source));}}
- assert.equal(new Set(cinemaSources.map(x=>x.source)).size,8);
- const ui=read("src/RoomCollection.tsx");assert.match(ui,/eligibleCinemaSources\(variant,approved,preview\)/);assert.match(ui,/href=\{item.source\} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer"/);assert.doesNotMatch(ui,/Sessões externas/);assert.match(ui,/groupCinema\(/);assert.match(ui,/cinema-category/);
+ for(const locale of ["en-GB","en-US","es-ES","es-MX"]){const want=locale==="en-GB"?0:2,sources=cinemaSourcesFor(locale);assert.equal(sources.length,want);assert.equal(eligibleCinemaSources(locale,[],true).length,want);assert.equal(eligibleCinemaSources(locale,[]).length,0);
+ for(const source of sources){assert.ok(source.requiredPhases.includes("village.objects"));assert.ok(source.requiredPhases.includes("island.boss"));assert.ok(source.requiredPhases.includes(source.phase));assert.equal(source.status,"in-app");assert.ok(source.embed);assert.equal(new URL(source.source).protocol,"https:");assert.ok(!collectionCatalogue.some(x=>x.id===source.id));assert.ok(eligibleCinemaSources(locale,source.requiredPhases).includes(source));assert.ok(!eligibleCinemaSources(locale,source.requiredPhases.filter(x=>x!=="village.objects")).includes(source));}}
+ assert.equal(new Set(cinemaSources.map(x=>x.source)).size,8);assert.deepEqual(cinemaSources.filter(x=>x.status==="no-embed").map(x=>x.provider),["bc","bc"]);
+ const ui=read("src/RoomCollection.tsx");assert.match(ui,/eligibleCinemaSources\(variant,approved,preview\)/);assert.match(read("src/RoomCollection.tsx"),/setExt\(item\)/);assert.doesNotMatch(read("src/RoomCollection.tsx"),/target="_blank"/);assert.match(read("src/ExternalVideoPlayer.tsx"),/youtube-nocookie/);assert.doesNotMatch(ui,/Sessões externas/);assert.match(ui,/groupCinema\(/);assert.match(ui,/cinema-category/);
 });
 
 import {huntRound,huntObjects,huntPhrase,soundHuntGames,huntLocales} from "../src/lib/collections/sound-hunt.ts";
@@ -180,7 +180,7 @@ test("deployed market frame has an exact same-origin exception without weakening
 
 import {groupCinema} from "../src/lib/collections/cinema-categories.ts";
 test("Cinema mixes originals and official links in the same thematic shelves",()=>{
- for(const locale of ["en-GB","en-US","es-ES","es-MX"]){const films=collectionCatalogue.filter(x=>x.kind==="cinema"&&x.locale===locale),external=cinemaSourcesFor(locale),groups=groupCinema(films,external);const entries=groups.flatMap(g=>g.entries);assert.equal(entries.length,films.length+2);assert.ok(entries.every(e=>e.item.locale===locale));assert.ok(groups.every(g=>g.entries.length));assert.equal(entries.filter(e=>e.type==="external").length,2);}
+ for(const locale of ["en-GB","en-US","es-ES","es-MX"]){const films=collectionCatalogue.filter(x=>x.kind==="cinema"&&x.locale===locale),external=cinemaSourcesFor(locale),groups=groupCinema(films,external);const entries=groups.flatMap(g=>g.entries);const want=locale==="en-GB"?0:2;assert.equal(entries.length,films.length+want);assert.ok(entries.every(e=>e.item.locale===locale));assert.ok(groups.every(g=>g.entries.length));assert.equal(entries.filter(e=>e.type==="external").length,want);}
  const mexican=groupCinema(collectionCatalogue.filter(x=>x.kind==="cinema"&&x.locale==="es-MX"),cinemaSourcesFor("es-MX")).find(x=>x.id==="daily-life");assert.ok(mexican.entries.some(x=>x.type==="film"));assert.ok(mexican.entries.some(x=>x.type==="external"));
 });
 

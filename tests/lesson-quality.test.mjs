@@ -35,7 +35,7 @@ test("app suppresses pull-to-refresh, preserves subtle phase art and separates s
  assert.match(css,/rgba\(245,242,233,\.92\)/);assert.match(css,/rgba\(23,33,43,\.92\)/);
  assert.match(css,/var\(--scene-light,none\)/);assert.match(css,/var\(--scene-dark,none\)/);
  assert.match(aid,/kind==="lesson_help"\?"tip-button":"aid-link"/);
- assert.match(feedback,/if\(!available\)return null/);assert.match(feedback,/lexorune_send_feedback/);
+ assert.match(feedback,/if\(!available\)return null/);assert.match(read("src/lib/feedback.ts"),/lexorune_send_feedback/);
  assert.doesNotMatch(feedback,/invokeNativeAi|Groq|MediaRecorder/);
  assert.match(sql,/insert into lexorune_feedback_private.config values\(true,false\)/);
  assert.match(sql,/on delete cascade/);assert.match(sql,/pg_advisory_xact_lock/);

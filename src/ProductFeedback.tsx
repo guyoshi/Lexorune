@@ -1,15 +1,12 @@
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useState} from "react";
 import {useUi} from "./lib/i18n";
-import {useBackLayer} from "./lib/use-back-history";
-import {supabase} from "./lib/supabase";
-const categories=["bug","exercise","grading","suggestion"] as const;
-export function ProductFeedback({phase,variant}:{phase?:string;variant?:string}){
+import {useFeedbackAvailable} from "./lib/feedback";
+import {FeedbackSheet,LessonRating} from "./FeedbackSheet";
+/** Settings link: opens the shared feedback sheet. */
+export function ProductFeedback({phase,variant,lesson=false}:{phase?:string;variant?:string;lesson?:boolean}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const [available,setAvailable]=useState(false),[open,setOpen]=useState(false),[category,setCategory]=useState<typeof categories[number]>("suggestion"),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[status,setStatus]=useState<"idle"|"sent"|"error">("idle");
- const lock=useRef(false),request=useRef<string|null>(null);
- useEffect(()=>{let alive=true;if(supabase)void Promise.resolve(supabase.rpc("lexorune_feedback_available")).then(r=>{if(alive&&!r.error)setAvailable(r.data===true);}).catch(()=>{});return()=>{alive=false;};},[]);
- useBackLayer(open?1:0,()=>{if(busy)return false;setOpen(false);return true;},90);
- async function send(){if(!supabase||lock.current||!message.trim())return;lock.current=true;setBusy(true);setStatus("idle");request.current??=crypto.randomUUID();try{const r=await supabase.rpc("lexorune_send_feedback",{p_id:request.current,p_category:category,p_message:message.trim(),p_phase:phase??null,p_variant:variant??null});if(r.error||r.data!==true)throw Error();setStatus("sent");setMessage("");request.current=null;}catch{setStatus("error");}finally{lock.current=false;setBusy(false);}}
+ const [available,setAvailable]=useState(false),[open,setOpen]=useState(false);
+ useEffect(()=>useFeedbackAvailable(setAvailable),[]);
  if(!available)return null;
- return <div className="product-feedback" data-no-page-swipe>{!open?<button type="button" className="product-feedback-link" onClick={()=>{setOpen(true);setStatus("idle");}}>{l("Enviar feedback","Send feedback")}</button>:<section className="product-feedback-form" aria-label={l("Feedback para a equipe","Feedback for the team")}><div className="aid-heading"><strong>{l("Feedback para a equipe","Feedback for the team")}</strong><button type="button" className="product-feedback-link" disabled={busy} onClick={()=>setOpen(false)}>{l("Fechar","Close")}</button></div>{status==="sent"?<p role="status">{l("Obrigado pelo feedback!","Thanks for your feedback!")}</p>:<><label>{l("Sobre o quê?","What about?")}<select value={category} disabled={busy} onChange={e=>{setCategory(e.currentTarget.value as typeof category);request.current=null;}}>{categories.map(x=><option key={x} value={x}>{({bug:l("Problema técnico","Technical issue"),exercise:l("Exercício","Exercise"),grading:l("Correção","Grading"),suggestion:l("Sugestão","Suggestion")})[x]}</option>)}</select></label><textarea rows={2} maxLength={500} value={message} disabled={busy} aria-label={l("Seu feedback","Your feedback")} placeholder={l("O que podemos melhorar?","What could we improve?")} onChange={e=>{setMessage(e.currentTarget.value);request.current=null;}}/><small>{l("Enviado à equipe, não à IA. Não inclua dados pessoais.","Sent to the team, not AI. Avoid personal details.")}</small><button type="button" disabled={busy||!message.trim()} onClick={()=>void send()}>{busy?l("Enviando…","Sending…"):l("Enviar","Send")}</button>{status==="error"&&<p role="alert">{l("Não foi enviado. Tente novamente.","Not sent. Please try again.")}</p>}</>}</section>}</div>;
+ return <div className="product-feedback" data-no-page-swipe>{lesson&&<LessonRating phase={phase} variant={variant}/>}{!lesson&&<button type="button" className="product-feedback-link" onClick={()=>setOpen(true)}>{l("Enviar feedback","Send feedback")}</button>}{open&&<FeedbackSheet context={phase?"lesson":"settings"} phase={phase} variant={variant} onClose={()=>setOpen(false)}/>}</div>;
 }

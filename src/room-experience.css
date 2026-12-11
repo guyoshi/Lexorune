@@ -316,3 +316,10 @@
 .film-stage.film-live:fullscreen .film-live-frame,.film-stage.film-pseudo-fs .film-live-frame{width:min(100%,calc((100dvh - 64px)*16/9));border-radius:0;box-shadow:none}
 .film-stage.film-live:fullscreen audio,.film-stage.film-pseudo-fs audio{width:min(100%,calc((100dvh - 64px)*16/9))}
 .room-film .film-stage button.film-fs-exit{position:absolute;top:10px;right:10px;left:auto;z-index:2;width:44px;height:44px;min-height:44px;padding:0;margin:0;display:grid;place-items:center;border-radius:999px;background:#000a;color:#fff;border:1px solid #fff4;box-shadow:none}
+
+/* Vídeo externo tocado dentro do app + botões discretos de ±5 s */
+.external-film .film-stage{aspect-ratio:16/9;width:100%;background:#000;border-radius:12px;overflow:hidden}.external-film .film-stage video,.external-film .external-frame{width:100%;height:100%;border:0;display:block}
+.film-seek{min-width:44px;padding-inline:10px;font-variant-numeric:tabular-nums;opacity:.85}
+
+/* Sair da tela cheia: chevron fixo no canto superior esquerdo, também com o aparelho deitado */
+.room-film .film-stage button.film-fs-exit{position:absolute;z-index:8;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:auto;color:#fff;background:#0006!important;border-radius:50%!important;filter:none}

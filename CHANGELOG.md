@@ -1,4 +1,11 @@
 # Changelog
+## 11/12/2026 — Feedback, voltar padrão, vídeos no app
+- Feedback: botão discreto (ícone de balão, 38% de opacidade) no cabeçalho das salas e na Lexovila; folha com nota (5 carinhas), categoria e texto opcional; fim de aula pede só uma carinha (1 toque) e oferece "Quer contar mais?". Configurações mantém o link. Studio > Qualidade lista nota, contexto, fase e idioma.
+- Backend: migração `20261211000100_product_feedback.sql` (idempotente; só adultos; 20 envios/dia). **Precisa ser aplicada no Supabase**; até lá os botões ficam ocultos.
+- Voltar padronizado: chevron sem moldura (44 px) no canto superior esquerdo em salas, leitor, jogos, filmes, Meu conhecimento e telas de prática.
+- Cinema: vídeos externos tocam dentro do app (YouTube nocookie e MP4 do VOA), sem sair. British Council ficou oculto (sem fonte incorporável); en-GB só tem o filme local por enquanto.
+- Cinema: botões −5 s/+5 s (filmes locais e externos); sair da tela cheia com chevron no canto superior esquerdo, inclusive deitado.
+
 ## 10/12/2026 — Áudio: novas tentativas silenciosas
 - Áudio do curso: download do Supabase tenta até 3 vezes (com espera crescente) antes de cair na voz do aparelho.
 - Audiolivro: falha de carga/reprodução tenta mais 2 vezes antes de avisar.

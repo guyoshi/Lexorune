@@ -1,3 +1,4 @@
+import {FeedbackDot} from "./FeedbackSheet";
 import {Fragment,useEffect,useMemo,useRef,useState} from "react";
 import type {CSSProperties,PointerEvent as ReactPointerEvent} from "react";
 import {useUi} from "./lib/i18n";
@@ -78,6 +79,7 @@ export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,
   {welcome&&<div ref={panel} inert={exit} className="sanctuary-panel"><img src="/mascot/lexo-head-128.webp" alt="Lexo" width="56" height="56"/><p>{l("Este é o nosso lar! Aos poucos, vamos reencontrar os nossos amigos.","This is our home! Little by little, we'll find our friends again.")}</p><button onClick={()=>setWelcome(false)}>{l("Continuar","Continue")}</button></div>}
   {arrived&&!intro&&!welcome&&<div className="sanctuary-topright" inert={exit||menu!=="none"}><button aria-label={l("Álbum de habitantes","Resident album")} onClick={()=>{setPicked(null);setMenu("album");}}><RuneIcon name="book"/></button></div>}
   {arrived&&!intro&&!welcome&&<span className="sanctuary-clock" aria-label={l("Hora atual","Current time")}>{clock.toLocaleTimeString(locale==="en-GB"?"en-GB":"pt-PT",{hour:"2-digit",minute:"2-digit"})}</span>}
+  {arrived&&!intro&&!welcome&&<FeedbackDot className="corner" context="lexovila" variant={target}/>}
   {arrived&&!intro&&!welcome&&<span className="sanctuary-count" role="status" aria-label={l("Moradores encontrados","Residents found")}>{ctx.residents.length}/{cat.albumOrder.length}</span>}
   {menu==="talk"&&<DialogueBubble key={view?.id??"end"} panelRef={panel} inert={exit} view={view} name={name} face={faceOf(layout!,activeResident)} target={target} onConfirm={()=>confirm("confirm")} onChoose={id=>confirm("choose",id)} onClose={()=>{setMenu("none");setSelected("");}} gloss={l("Toque numa palavra destacada","Tap a highlighted word")} qLabel={l("Tradução","Translation")} nextLabel={l("Continuar","Continue")}/>}
   {menu!=="none"&&menu!=="talk"&&<div ref={panel} inert={exit} className="sanctuary-panel" role="region" aria-label={menu==="album"?l("Álbum","Album"):name}>
