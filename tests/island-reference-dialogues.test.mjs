@@ -68,3 +68,5 @@ for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("every lesson after g
  assert.ok(refs.some(k=>prior.has(k)),lesson.id);
  }
 });
+
+test("situational dialogue cues are short and do not instruct a translation",()=>{for(const [id,turns] of Object.entries(islandDialogues))for(const t of turns){for(const cue of [t.cue.pt,t.cue.en]){assert.ok(cue.trim().length>0&&cue.length<=85,id+":"+cue);if(t.kind==="speak")assert.doesNotMatch(cue,/^(?:pergunte|peça|diga|responda|agradeça|traduza|ask|say|reply|respond|thank|translate)\b/i,id);}}assert.match(islandDialogues["island.need.3"][0].cue.pt,/pão.*preço/);});
