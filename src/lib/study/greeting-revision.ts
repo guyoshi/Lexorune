@@ -5,6 +5,7 @@ import {normaliseStudyAnswer} from "./core.ts";
 import {earlyPhases,studyActivities} from "../early-island.ts";
 import {greetingContentRevision,greetingActivities,compactGreetingPreviewRevision,compactGreetingActivities} from "../worlds/island/greet-next.ts";
 
+import {referenceLessonFromRevision,referenceActivities} from "../worlds/island/reference-lessons.ts";
 import {contextualGreetingRevision,contextualGreetingActivities} from "../worlds/island/greeting-context.ts";
 
 export const legacyGreetingRevision="legacy-0.1.0";
@@ -30,11 +31,12 @@ export function compileGreetingKeys(locale:TargetLocale,revision:GreetingRevisio
 export type GreetingRunScope={target_locale:TargetLocale;route_version:string;phase_id:string;content_revision:unknown;mode:StudyMode;cursor:number;total:number;activity_order:readonly number[]|null};
 // Reconstruct exact persisted order, including repeated legacy remediation steps. Unknown scope fails closed.
 export function resumeGreetingActivities(run:GreetingRunScope):EarlyActivity[]{
- if(run.route_version!==greetingRouteVersion||run.phase_id!=="island.greet")throw Error("wrong route");
- const bank=run.content_revision===contextualGreetingRevision?contextualGreetingActivities(run.target_locale,run.mode):run.content_revision===compactGreetingPreviewRevision?compactGreetingActivities(run.target_locale,run.mode):resolveGreetingActivities(run.target_locale,run.content_revision,run.mode);
+ const lesson=referenceLessonFromRevision(run.content_revision);
+ if(run.route_version!==greetingRouteVersion||run.phase_id!==(lesson?.phase??"island.greet"))throw Error("wrong route");
+ const bank=lesson?referenceActivities(lesson.id,run.target_locale,run.mode):run.content_revision===contextualGreetingRevision?contextualGreetingActivities(run.target_locale,run.mode):run.content_revision===compactGreetingPreviewRevision?compactGreetingActivities(run.target_locale,run.mode):resolveGreetingActivities(run.target_locale,run.content_revision,run.mode);
  if((run.content_revision===greetingContentRevision||run.content_revision===compactGreetingPreviewRevision )&&run.activity_order!==null)throw Error("candidate uses fixed segmented order");
  const order=run.activity_order??bank.map((_,i)=>i);
- if(run.content_revision===contextualGreetingRevision&&run.activity_order!==null&&(run.mode!=="practice"||order.length<bank.length||order.length>bank.length+4||bank.some((_,i)=>order[i]!==i)||order.slice(bank.length).some(i=>!bank[i]||!["listen","choose","recall"].includes(bank[i].kind))))throw Error("invalid contextual practice order");
+ if((lesson||run.content_revision===contextualGreetingRevision)&&run.activity_order!==null&&(run.mode!=="practice"||order.length<bank.length||order.length>bank.length+4||bank.some((_,i)=>order[i]!==i)||order.slice(bank.length).some(i=>!bank[i]||!["listen","choose","recall"].includes(bank[i].kind))))throw Error("invalid contextual practice order");
  if(!Number.isInteger(run.cursor)||run.cursor<0||run.cursor>run.total||!Number.isInteger(run.total)||run.total!==order.length||!order.length)throw Error("invalid run position");
  if(order.some(i=>!Number.isInteger(i)||i<0||i>=bank.length))throw Error("invalid activity ordinal");
  return order.map(i=>bank[i]);
