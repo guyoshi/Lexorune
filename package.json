@@ -19,12 +19,17 @@
     "@supabase/supabase-js": "2.108.1",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "ts-fsrs": "5.4.2"
+    "ts-fsrs": "5.4.2",
+    "@ricky0123/vad-web": "0.0.30",
+    "onnxruntime-web": "1.22.0"
   },
   "devDependencies": {
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "typescript": "5.9.3",
     "vite": "7.3.7"
+  },
+  "overrides": {
+    "onnxruntime-web": "1.22.0"
   }
 }
