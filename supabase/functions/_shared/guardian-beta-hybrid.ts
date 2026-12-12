@@ -31,7 +31,7 @@ export function parseBetaSemantic(raw:unknown):BetaSemanticVerdict|null{
  }catch{}return null;
 }
 
-export type BetaAsrDiagnostic={model:BetaAsrModel;transcript:string|null;quality:"usable"|"uncertain"|"unavailable";avgLogprob:number|null;noSpeech:number|null;compression:number|null;elapsedMs:number;language:string|null;coherence?:"plausible"|"suspect"};
+export type BetaAsrDiagnostic={model:BetaAsrModel|"fish-audio/transcribe-2-pro:free";providerCostUsd?:number|null;transcript:string|null;quality:"usable"|"uncertain"|"unavailable";avgLogprob:number|null;noSpeech:number|null;compression:number|null;elapsedMs:number;language:string|null;coherence?:"plausible"|"suspect"};
 export function betaOtherModel(model:BetaAsrModel):BetaAsrModel{return model==="whisper-large-v3"?"whisper-large-v3-turbo":"whisper-large-v3";}
 export function betaAsrDiagnostic(model:BetaAsrModel,payload:unknown,elapsedMs:number,locale?:string):BetaAsrDiagnostic{
  const d=payload&&typeof payload==="object"?payload as Record<string,unknown>:null;

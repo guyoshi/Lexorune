@@ -6,6 +6,7 @@ import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,beta
 import type {BetaSemanticVerdict,BetaAsrDiagnostic,BetaAsrModel} from "../_shared/guardian-beta-hybrid.ts";
 import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
 import {betaReferenceFixture,betaReferenceKey,betaReferenceFreeAllowed} from "../_shared/guardian-beta-reference.ts";
+import {fishFreeModel,fishTrialAllowed,fishCatalogIsFree,fishReportedCost,fishRequest} from "../_shared/guardian-beta-fish.ts";
 const creator="8952017f-b1a7-4bd0-91f2-c6bd83e7299c";
 // Voluntary adult beta outside lessons. Never creates official receipts, runs, approvals or rescues.
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
@@ -78,6 +79,12 @@ Deno.serve(async(req)=>{
  const hybrid=form.get("betaMode")==="hybrid",model=hybrid?betaAsrModel(form.get("asrModel")):"whisper-large-v3-turbo";if(!model)return reply({error:"invalid_model"},400);
  const compare=form.get("compareModels")==="true",automatic=form.get("asrLanguage")==="auto";
  if((compare||automatic)&&!(owner&&hybrid))return reply({error:"forbidden"},403);
+ const fishCompare=form.get("compareFish")==="true";
+ if(fishCompare&&(!owner||!hybrid||compare||form.get("fishConsent")!=="true"))return reply({error:"forbidden"},403);
+ const fishKey=fishCompare?Deno.env.get("LEXORUNE_OPENROUTER_API_KEY")?.trim():null;
+ if(fishCompare){if(!fishTrialAllowed()||Deno.env.get("LEXORUNE_OPENROUTER_FREE_CONFIRMED")!=="true"||!fishKey)return reply({error:"fish_free_locked"},409);
+  const previous=await admin.from("guardian_beta_attempts").select("provider_cost_usd").eq("asr_model",fishFreeModel).gt("provider_cost_usd",0).limit(1);if(previous.error||previous.data?.length)return reply({error:"fish_cost_review"},409);
+ }
  // No provider call and no quota reservation for near-silent audio.
  if(hybrid&&betaNearSilence(wav))return reply({result:"uncertain",reason:"no_speech",transcript:null,elapsedMs:0,official:false,rubric:guardianIntentRevision,model,source:"local"});
  // Only the confirmed creator in the settings hybrid beta bypasses internal volume counters.
@@ -101,7 +108,7 @@ Deno.serve(async(req)=>{
   const first=await recognise(model);providerLimited=first.limited;retryAfter=first.retryAfter;
   if(first.grade){result=first.grade;transcript=first.diagnostic.transcript;
    if(hybrid&&first.diagnostic.quality!=="usable")result=uncertain;
-   if(hybrid&&owner&&!providerLimited&&(betaNeedsSecond(compare,first.diagnostic.quality,result.result)||first.diagnostic.avgLogprob!==null&&first.diagnostic.avgLogprob<-.65)){
+   if(hybrid&&owner&&!fishCompare&&!providerLimited&&(betaNeedsSecond(compare,first.diagnostic.quality,result.result)||first.diagnostic.avgLogprob!==null&&first.diagnostic.avgLogprob<-.65)){
     const alternate=betaOtherModel(model);
     // Each additional provider attempt has its own metadata row, under the authenticated creator's original reservation.
     // No additional learner quota or retries; bound both calls to 15s each and one semantic call to 12s.
@@ -123,7 +130,25 @@ Deno.serve(async(req)=>{
      }else if(compare||result.result!=="correct"){result=uncertain;source="comparison_ledger_unavailable";}
     }else if(compare||result.result!=="correct"){result=uncertain;source="asr_rate_limit";}
    }
-   if(hybrid&&betaIndirectWater(guardianForm,ordinal,locale,transcript)&&result.reason!=="audio_uncertain")result={result:"uncertain",reason:"meaning_uncertain"};
+   if(fishCompare){
+    // Fish is diagnostic only until calibrated. No semantic call or third ASR in this mode.
+    result=uncertain;source="fish_comparison";
+    const fishId=crypto.randomUUID();let fishCost:number|null=null,fishText:string|null=null,fishStatus="unavailable",fishStart=Date.now();
+    try{
+     const price=await fetch("https://openrouter.ai/api/v1/models?output_modalities=all",{headers:{Authorization:"Bearer "+fishKey},signal:AbortSignal.timeout(6000)});
+     if(!price.ok||!fishCatalogIsFree(await price.json())||!fishTrialAllowed())throw Error("free_catalog_unconfirmed");
+     const extra=await admin.from("guardian_beta_attempts").insert({request_id:fishId,user_id:uid,target_locale:locale,form:guardianForm,ordinal,audio_ms:ms,development:true,asr_model:fishFreeModel}).select("request_id").maybeSingle();
+     if(extra.error||!extra.data)throw Error("ledger");
+     try{
+      if(!fishTrialAllowed())throw Error("expired");
+      const response=await fetch("https://openrouter.ai/api/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+fishKey,"Content-Type":"application/json"},body:JSON.stringify(fishRequest(wav,locale,automatic)),signal:AbortSignal.timeout(15000)});
+      if(response.ok){const data=await response.json();fishCost=fishReportedCost(data?.usage);if(fishCost!==null&&fishCost>0){source="fish_cost_review";}else if(typeof data?.text==="string"&&data.text.trim()&&data.text.length<=240){fishText=data.text.trim();fishStatus="uncertain";}}
+      else if(response.status===429)source="fish_rate_limit";
+     }finally{const saved=await admin.from("guardian_beta_attempts").update({status:fishStatus,reason:fishStatus==="uncertain"?"audio_uncertain":"provider_unavailable",elapsed_ms:Math.min(120000,Date.now()-fishStart),provider_cost_usd:fishCost}).eq("request_id",fishId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();if(saved.error||!saved.data){source="fish_ledger_unavailable";fishText=null;}}
+    }catch{if(source==="fish_comparison")source="fish_unavailable";}
+    diagnostics.push({model:fishFreeModel,transcript:fishText,quality:fishText?"uncertain":"unavailable",avgLogprob:null,noSpeech:null,compression:null,elapsedMs:Date.now()-fishStart,language:null,providerCostUsd:fishCost});
+    if(!fishText&&source==="fish_comparison")source="fish_unavailable";
+   }else if(hybrid&&betaIndirectWater(guardianForm,ordinal,locale,transcript)&&result.reason!=="audio_uncertain")result={result:"uncertain",reason:"meaning_uncertain"};
    else if(hybrid&&result.reason==="meaning_uncertain"&&transcript){const messages=betaSemanticMessages(guardianForm,ordinal,locale,transcript);if(messages){source="semantic_unavailable";if(await retry(betaSemanticModel)>0){source="semantic_rate_limit";}else try{semanticAttempted=true;const verdict=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:betaSemanticModel,messages,max_completion_tokens:256,reasoning_effort:"low",response_format:{type:"json_object"},temperature:0}),signal:AbortSignal.timeout(12000)});await observe(betaSemanticModel,verdict);if(verdict.status===429)source="semantic_rate_limit";if(verdict.ok){const d=await verdict.json();const count=(n:unknown)=>typeof n==="number"&&Number.isInteger(n)&&n>=0&&n<=10000?n:null;semanticInput=count(d.usage?.prompt_tokens);semanticOutput=count(d.usage?.completion_tokens);const judged=parseBetaSemantic(d.choices?.[0]?.message?.content);if(judged&&semanticInput!==null&&semanticOutput!==null){result=judged;source="semantic";if(judged.result==="incorrect"&&(!corroborated||judged.reason==="other_language")){result={result:"uncertain",reason:judged.reason==="other_language"?"audio_uncertain":"meaning_uncertain"};}}}}catch{/* preserve uncertain result; no retry */}}}
   }
  }catch{/* No automatic retry after transport failures; no transcript or audio stored. */}
