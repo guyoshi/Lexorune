@@ -29,9 +29,9 @@ export async function betaDetectVoice(bytes:Uint8Array):Promise<BetaVadResult>{
   for(let i=0;i<samples.length;i+=512){
    const frame=new Float32Array(576);frame.set(context);frame.set(samples.subarray(i,i+512),64);
    const input=new ort.Tensor("float32",frame,[1,576]);let out:ort.InferenceSession.ReturnType|undefined;
-   try{out=await engine.run({input,state,sr});const next=out.stateN,p=out.output?.data[0];
+   try{if(!state||!sr)throw Error("VAD state");const current:ort.Tensor=state;out=await engine.run({input,state:current,sr});const next:ort.Tensor|undefined=out.stateN;const p=out.output?.data[0];
     if(!next||typeof p!=="number"||!Number.isFinite(p)||p<0||p>1)throw Error("VAD result");
-    probs.push(p);state.dispose();state=next;context.set(frame.subarray(512,576));
+    probs.push(p);current.dispose();state=next;context.set(frame.subarray(512,576));
    }finally{input.dispose();out?.output?.dispose();if(out?.stateN&&out.stateN!==state)out.stateN.dispose();frame.fill(0);}
   }
   const detail=betaVadSummary(probs,samples.length);return {state:betaVadSpeech(detail)?"speech":"no_speech",detail};

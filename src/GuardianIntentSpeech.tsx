@@ -9,6 +9,7 @@ type Result="correct"|"incorrect"|"uncertain";
 export type BetaObservation={result:Result|"unavailable";reason:string;transcript:string|null;elapsedMs:number|null;model?:string;source?:string;semanticInput?:number|null;semanticOutput?:number|null;retryAfter?:number|null;asrLanguage?:string;diagnostics?:BetaAsrDiagnostic[];inputSource?:"microphone"|"reference"|"fixture";vad?:string;vadDetail?:BetaVadSummary};
 import type {BetaVadSummary} from "./lib/beta-vad-policy";
 import {toGuardianWav} from "./lib/guardian-recording";
+import {guardianWavDuration} from "../supabase/functions/_shared/guardian-wav";
 import {courseAudioBucket} from "./lib/audio-key";
 import {betaReferenceKey} from "../supabase/functions/_shared/guardian-beta-reference";
 import {betaNearSilence} from "../supabase/functions/_shared/guardian-beta-hybrid";
@@ -60,7 +61,7 @@ export function GuardianIntentSpeech({variant,form,ordinal,onBefore,onResult,bet
  async function loadFixture(file:File){
   if(!beta||!betaFixtures||!consent||busy.current||state==="recording"||state==="checking")return;
   discard();setPreviewUrl(null);inputSource.current="fixture";onBefore();const mine=epoch.current;busy.current=true;setState("permission");
-  try{if(file.size<44||file.size>1000000)throw Error("size");const wav=await toGuardianWav(file);if(mine!==epoch.current)return;blob.current=wav;setPreview(wav);setState("ready");}
+  try{if(file.size<44||file.size>1000000)throw Error("size");const bytes=new Uint8Array(await file.arrayBuffer());if(mine!==epoch.current)return;const wav=guardianWavDuration(bytes)!==null?new Blob([file],{type:"audio/wav"}):await toGuardianWav(file);if(mine!==epoch.current)return;blob.current=wav;setPreview(wav);setState("ready");}
   catch{if(mine===epoch.current){setState("unavailable");onObservation?.({result:"unavailable",reason:"fixture_invalid",transcript:null,elapsedMs:null,source:"local",inputSource:"fixture"});}}
   finally{if(mine===epoch.current)busy.current=false;}
  }
