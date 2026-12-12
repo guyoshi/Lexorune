@@ -6,7 +6,7 @@ import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,beta
 import type {BetaSemanticVerdict,BetaAsrDiagnostic,BetaAsrModel} from "../_shared/guardian-beta-hybrid.ts";
 import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
 import {betaReferenceFixture,betaReferenceKey,betaReferenceFreeAllowed} from "../_shared/guardian-beta-reference.ts";
-import {fishFreeModel,fishTrialAllowed,fishCatalogIsFree,fishReportedCost,fishRequest} from "../_shared/guardian-beta-fish.ts";
+import {fishFreeModel,fishTrialAllowed,fishCatalogIsFree,fishReportedCost,fishRequest,fishHttpFailure} from "../_shared/guardian-beta-fish.ts";
 const creator="8952017f-b1a7-4bd0-91f2-c6bd83e7299c";
 // Voluntary adult beta outside lessons. Never creates official receipts, runs, approvals or rescues.
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
@@ -133,20 +133,24 @@ Deno.serve(async(req)=>{
    if(fishCompare){
     // Fish is diagnostic only until calibrated. No semantic call or third ASR in this mode.
     result=uncertain;source="fish_comparison";
-    const fishId=crypto.randomUUID();let fishCost:number|null=null,fishText:string|null=null,fishStatus="unavailable",fishStart=Date.now();
+    const fishId=crypto.randomUUID();let fishCost:number|null=null,fishText:string|null=null,fishStatus="unavailable",fishStart=Date.now(),fishHttpStatus:number|null=null,fishStage="catalogue";
     try{
      const price=await fetch("https://openrouter.ai/api/v1/models?output_modalities=all",{headers:{Authorization:"Bearer "+fishKey},signal:AbortSignal.timeout(6000)});
-     if(!price.ok||!fishCatalogIsFree(await price.json())||!fishTrialAllowed())throw Error("free_catalog_unconfirmed");
+     if(!price.ok){fishHttpStatus=price.status;source=fishHttpFailure(price.status);throw Error("catalogue_http");}
+     if(!fishCatalogIsFree(await price.json())||!fishTrialAllowed()){source="fish_catalogue_locked";throw Error("free_catalog_unconfirmed");}
+     fishStage="reservation";
      const extra=await admin.from("guardian_beta_attempts").insert({request_id:fishId,user_id:uid,target_locale:locale,form:guardianForm,ordinal,audio_ms:ms,development:true,asr_model:fishFreeModel}).select("request_id").maybeSingle();
      if(extra.error||!extra.data)throw Error("ledger");
      try{
       if(!fishTrialAllowed())throw Error("expired");
-      const response=await fetch("https://openrouter.ai/api/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+fishKey,"Content-Type":"application/json"},body:JSON.stringify(fishRequest(wav,locale,automatic)),signal:AbortSignal.timeout(15000)});
-      if(response.ok){const data=await response.json();fishCost=fishReportedCost(data?.usage);if(fishCost!==null&&fishCost>0){source="fish_cost_review";}else if(typeof data?.text==="string"&&data.text.trim()&&data.text.length<=240){fishText=data.text.trim();fishStatus="uncertain";}}
-      else if(response.status===429)source="fish_rate_limit";
+      fishStage="transcription";
+      const response=await fetch("https://openrouter.ai/api/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+fishKey,"Content-Type":"application/json","HTTP-Referer":"https://lexorune.pages.dev","X-OpenRouter-Title":"Lexorune"},body:JSON.stringify(fishRequest(wav,locale,automatic)),signal:AbortSignal.timeout(15000)});
+      fishHttpStatus=response.status;
+      if(response.ok){const data=await response.json();fishCost=fishReportedCost(data?.usage);if(fishCost!==null&&fishCost>0){source="fish_cost_review";}else if(typeof data?.text==="string"&&data.text.trim()&&data.text.length<=240){fishText=data.text.trim();fishStatus="uncertain";}else{source="fish_empty_response";}}
+      else source=fishHttpFailure(response.status);
      }finally{const saved=await admin.from("guardian_beta_attempts").update({status:fishStatus,reason:fishStatus==="uncertain"?"audio_uncertain":"provider_unavailable",elapsed_ms:Math.min(120000,Date.now()-fishStart),provider_cost_usd:fishCost}).eq("request_id",fishId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();if(saved.error||!saved.data){source="fish_ledger_unavailable";fishText=null;}}
-    }catch{if(source==="fish_comparison")source="fish_unavailable";}
-    diagnostics.push({model:fishFreeModel,transcript:fishText,quality:fishText?"uncertain":"unavailable",avgLogprob:null,noSpeech:null,compression:null,elapsedMs:Date.now()-fishStart,language:null,providerCostUsd:fishCost});
+    }catch{if(source==="fish_comparison")source=fishStage==="reservation"?"fish_ledger_unavailable":"fish_unavailable";}
+    diagnostics.push({model:fishFreeModel,transcript:fishText,quality:fishText?"uncertain":"unavailable",avgLogprob:null,noSpeech:null,compression:null,elapsedMs:Date.now()-fishStart,language:null,providerCostUsd:fishCost,providerHttpStatus:fishHttpStatus,providerStage:fishStage});
     if(!fishText&&source==="fish_comparison")source="fish_unavailable";
    }else if(hybrid&&betaIndirectWater(guardianForm,ordinal,locale,transcript)&&result.reason!=="audio_uncertain")result={result:"uncertain",reason:"meaning_uncertain"};
    else if(hybrid&&result.reason==="meaning_uncertain"&&transcript){const messages=betaSemanticMessages(guardianForm,ordinal,locale,transcript);if(messages){source="semantic_unavailable";if(await retry(betaSemanticModel)>0){source="semantic_rate_limit";}else try{semanticAttempted=true;const verdict=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:betaSemanticModel,messages,max_completion_tokens:256,reasoning_effort:"low",response_format:{type:"json_object"},temperature:0}),signal:AbortSignal.timeout(12000)});await observe(betaSemanticModel,verdict);if(verdict.status===429)source="semantic_rate_limit";if(verdict.ok){const d=await verdict.json();const count=(n:unknown)=>typeof n==="number"&&Number.isInteger(n)&&n>=0&&n<=10000?n:null;semanticInput=count(d.usage?.prompt_tokens);semanticOutput=count(d.usage?.completion_tokens);const judged=parseBetaSemantic(d.choices?.[0]?.message?.content);if(judged&&semanticInput!==null&&semanticOutput!==null){result=judged;source="semantic";if(judged.result==="incorrect"&&(!corroborated||judged.reason==="other_language")){result={result:"uncertain",reason:judged.reason==="other_language"?"audio_uncertain":"meaning_uncertain"};}}}}catch{/* preserve uncertain result; no retry */}}}

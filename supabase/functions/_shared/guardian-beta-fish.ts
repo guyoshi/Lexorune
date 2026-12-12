@@ -16,3 +16,8 @@ export function fishRequest(wav:Uint8Array,locale:string,automatic:boolean){
  let binary="";for(let i=0;i<wav.length;i+=8192)binary+=String.fromCharCode(...wav.subarray(i,i+8192));
  return {model:fishFreeModel,input_audio:{data:btoa(binary),format:"wav"},...(automatic?{}:{language:locale.startsWith("es")?"es":"en"})};
 }
+
+// Fixed error categories, never echo upstream messages (may include private data).
+export function fishHttpFailure(status:number):string{
+ return status===401?"fish_auth":status===402?"fish_credit_limit":status===403?"fish_access_denied":status===429?"fish_rate_limit":status===400||status===422?"fish_invalid_request":status===404?"fish_no_endpoint":status>=500&&status<=599?"fish_upstream":"fish_http_error";
+}
