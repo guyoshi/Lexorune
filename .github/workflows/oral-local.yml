@@ -1,0 +1,36 @@
+name: Oral local WASM checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/oral-local.yml'
+      - 'src/lib/beta-vad*.ts'
+      - 'tests/oral-local-preview.html'
+      - 'tests/oral-local-browser.mjs'
+      - 'package.json'
+permissions:
+  contents: read
+jobs:
+  real-silero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          npm install --no-save --package-lock=false playwright@1.55.0
+      - name: Generate speech fixtures locally (no speech service)
+        run: |
+          command -v espeak-ng >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng)
+          mkdir -p tests/generated-oral
+          espeak-ng -v en-gb -w tests/generated-oral/en.wav "Could I have a cup of water please?"
+          espeak-ng -v pt-br -w tests/generated-oral/pt.wav "Eu gostaria de um copo de água, por favor."
+          espeak-ng -v es -w tests/generated-oral/es.wav "Quisiera un vaso de agua, por favor."
+      - name: Real browser inference, local only
+        run: |
+          npm run dev -- --host 127.0.0.1 >/tmp/oral-local.log 2>&1 &
+          node tests/oral-local-browser.mjs

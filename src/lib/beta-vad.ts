@@ -21,11 +21,11 @@ export async function betaDetectVoice(bytes:Uint8Array):Promise<BetaVadResult>{
  const samples=new Float32Array((bytes.length-44)/2),view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
  for(let i=0;i<samples.length;i++)samples[i]=view.getInt16(44+2*i,true)/32768;
  // Reset both recurrent state and 64-sample context on every recording.
- let state=new ort.Tensor("float32",new Float32Array(256),[2,1,128]);
- const sr=new ort.Tensor("int64",new BigInt64Array([16000n]),[]);
+ let state:ort.Tensor|undefined,sr:ort.Tensor|undefined;
  const context=new Float32Array(64),probs:number[]=[];
  try{
   detector??=load();const engine=await detector;
+  state=new ort.Tensor("float32",new Float32Array(256),[2,1,128]);sr=new ort.Tensor("int64",new BigInt64Array([16000n]),[]);
   for(let i=0;i<samples.length;i+=512){
    const frame=new Float32Array(576);frame.set(context);frame.set(samples.subarray(i,i+512),64);
    const input=new ort.Tensor("float32",frame,[1,576]);let out:ort.InferenceSession.ReturnType|undefined;
@@ -36,5 +36,5 @@ export async function betaDetectVoice(bytes:Uint8Array):Promise<BetaVadResult>{
   }
   const detail=betaVadSummary(probs,samples.length);return {state:betaVadSpeech(detail)?"speech":"no_speech",detail};
  }catch{const broken=detector;detector=null;if(broken)void broken.then(s=>s.release()).catch(()=>{});return {state:"unavailable"};}
- finally{state.dispose();sr.dispose();context.fill(0);samples.fill(0);active=false;}
+ finally{state?.dispose();sr?.dispose();context.fill(0);samples.fill(0);active=false;}
 }
