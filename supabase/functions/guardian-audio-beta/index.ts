@@ -2,7 +2,7 @@ import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {gradeGuardianProviderAudio} from "../_shared/guardian-audio.ts";
 import {guardianIntentRevision,oralIntent} from "../_shared/guardian-intent.ts";
 import {guardianWavDuration} from "../_shared/guardian-wav.ts";
-import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,betaSemanticModel,betaAsrDiagnostic,betaAsrAgreement,betaNeedsSecond,betaOtherModel,betaIndirectWater,betaChooseRecognition} from "../_shared/guardian-beta-hybrid.ts";
+import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,betaSemanticModel,betaAsrDiagnostic,betaAsrAgreement,betaNeedsSecond,betaOtherModel,betaIndirectWater,betaChooseRecognition,betaLanguageGate,betaLanguageEvidence} from "../_shared/guardian-beta-hybrid.ts";
 import type {BetaSemanticVerdict,BetaAsrDiagnostic,BetaAsrModel} from "../_shared/guardian-beta-hybrid.ts";
 import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
 import {betaReferenceFixture,betaReferenceKey,betaReferenceFreeAllowed} from "../_shared/guardian-beta-reference.ts";
@@ -77,11 +77,15 @@ Deno.serve(async(req)=>{
  if(form.get("action")!=="guardian-transcribe"||form.get("confirm")!=="true"||!uuid(requestId)||!oralIntent(guardianForm,ordinal)||typeof locale!=="string"||!["en-GB","en-US","es-ES","es-MX"].includes(locale)||!(audio instanceof File)||audio.size<64||audio.size>480044)return reply({error:"invalid"},400);
  const wav=new Uint8Array(await audio.arrayBuffer()),ms=audio.type==="audio/wav"?guardianWavDuration(wav):null;if(ms===null)return reply({error:"invalid_audio"},400);
  const hybrid=form.get("betaMode")==="hybrid",model=hybrid?betaAsrModel(form.get("asrModel")):"whisper-large-v3-turbo";if(!model)return reply({error:"invalid_model"},400);
- const compare=form.get("compareModels")==="true",automatic=form.get("asrLanguage")==="auto";
- if((compare||automatic)&&!(owner&&hybrid))return reply({error:"forbidden"},403);
+ const compare=form.get("compareModels")==="true",requestedLanguage=form.get("asrLanguage");
+ if((compare||requestedLanguage!==null)&&!(owner&&hybrid))return reply({error:"forbidden"},403);
+ if(requestedLanguage!==null&&requestedLanguage!=="auto"&&requestedLanguage!=="guided")return reply({error:"invalid"},400);
+ // No forced language for ordinary hybrid assessment. The guided setting is creator-only diagnostic.
+ const automatic=hybrid&&requestedLanguage!=="guided";
  const fishCompare=form.get("compareFish")==="true";
  if(fishCompare&&(!owner||!hybrid||compare||form.get("fishConsent")!=="true"))return reply({error:"forbidden"},403);
  const fishKey=fishCompare?Deno.env.get("LEXORUNE_OPENROUTER_API_KEY")?.trim():null;
+ if(fishCompare&&Deno.env.get("LEXORUNE_FISH_TRIAL_RESUMED")!=="true")return reply({error:"fish_paused"},409);
  if(fishCompare){if(!fishTrialAllowed()||Deno.env.get("LEXORUNE_OPENROUTER_FREE_CONFIRMED")!=="true"||!fishKey)return reply({error:"fish_free_locked"},409);
   const previous=await admin.from("guardian_beta_attempts").select("provider_cost_usd").eq("asr_model",fishFreeModel).gt("provider_cost_usd",0).limit(1);if(previous.error||previous.data?.length)return reply({error:"fish_cost_review"},409);
  }
@@ -108,7 +112,7 @@ Deno.serve(async(req)=>{
   const first=await recognise(model);providerLimited=first.limited;retryAfter=first.retryAfter;
   if(first.grade){result=first.grade;transcript=first.diagnostic.transcript;
    if(hybrid&&first.diagnostic.quality!=="usable")result=uncertain;
-   if(hybrid&&owner&&!fishCompare&&!providerLimited&&(betaNeedsSecond(compare,first.diagnostic.quality,result.result)||first.diagnostic.avgLogprob!==null&&first.diagnostic.avgLogprob<-.65)){
+   if(hybrid&&owner&&!fishCompare&&!providerLimited&&(compare||automatic&&betaLanguageEvidence(first.diagnostic,locale)!=="other")&&(betaNeedsSecond(compare,first.diagnostic.quality,result.result)||first.diagnostic.avgLogprob!==null&&first.diagnostic.avgLogprob<-.65)){
     const alternate=betaOtherModel(model);
     // Each additional provider attempt has its own metadata row, under the authenticated creator's original reservation.
     // No additional learner quota or retries; bound both calls to 15s each and one semantic call to 12s.
@@ -152,7 +156,8 @@ Deno.serve(async(req)=>{
     }catch{if(source==="fish_comparison")source=fishStage==="reservation"?"fish_ledger_unavailable":"fish_unavailable";}
     diagnostics.push({model:fishFreeModel,transcript:fishText,quality:fishText?"uncertain":"unavailable",avgLogprob:null,noSpeech:null,compression:null,elapsedMs:Date.now()-fishStart,language:null,providerCostUsd:fishCost,providerHttpStatus:fishHttpStatus,providerStage:fishStage});
     if(!fishText&&source==="fish_comparison")source="fish_unavailable";
-   }else if(hybrid&&betaIndirectWater(guardianForm,ordinal,locale,transcript)&&result.reason!=="audio_uncertain")result={result:"uncertain",reason:"meaning_uncertain"};
+   }else if(hybrid&&betaLanguageGate(automatic,diagnostics,selectedModel,locale)!=="confirmed"){result=uncertain;source=betaLanguageGate(automatic,diagnostics,selectedModel,locale);}
+   else if(hybrid&&betaIndirectWater(guardianForm,ordinal,locale,transcript)&&result.reason!=="audio_uncertain")result={result:"uncertain",reason:"meaning_uncertain"};
    else if(hybrid&&result.reason==="meaning_uncertain"&&transcript){const messages=betaSemanticMessages(guardianForm,ordinal,locale,transcript);if(messages){source="semantic_unavailable";if(await retry(betaSemanticModel)>0){source="semantic_rate_limit";}else try{semanticAttempted=true;const verdict=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:betaSemanticModel,messages,max_completion_tokens:256,reasoning_effort:"low",response_format:{type:"json_object"},temperature:0}),signal:AbortSignal.timeout(12000)});await observe(betaSemanticModel,verdict);if(verdict.status===429)source="semantic_rate_limit";if(verdict.ok){const d=await verdict.json();const count=(n:unknown)=>typeof n==="number"&&Number.isInteger(n)&&n>=0&&n<=10000?n:null;semanticInput=count(d.usage?.prompt_tokens);semanticOutput=count(d.usage?.completion_tokens);const judged=parseBetaSemantic(d.choices?.[0]?.message?.content);if(judged&&semanticInput!==null&&semanticOutput!==null){result=judged;source="semantic";if(judged.result==="incorrect"&&(!corroborated||judged.reason==="other_language")){result={result:"uncertain",reason:judged.reason==="other_language"?"audio_uncertain":"meaning_uncertain"};}}}}catch{/* preserve uncertain result; no retry */}}}
   }
  }catch{/* No automatic retry after transport failures; no transcript or audio stored. */}

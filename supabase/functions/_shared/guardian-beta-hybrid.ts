@@ -66,3 +66,20 @@ export function betaChooseRecognition(a:BetaAsrDiagnostic,grade:IntentVerdict,b:
  if(b.quality==="usable"&&b.coherence!=="suspect"&&other==="correct")return "alternate";
  return "uncertain";
 }
+
+// Language evidence from unforced recognition is not independent acoustic LID.
+// A language hint is not evidence that the speaker used that language.
+export function betaLanguageEvidence(d:BetaAsrDiagnostic,locale:string):"target"|"other"|"unknown"{
+ const label=d.language?.trim().toLowerCase();if(!label)return "unknown";
+ return [locale.startsWith("es")?"spanish":"english",locale.slice(0,2)].includes(label)?"target":"other";
+}
+export function betaLanguageGate(automatic:boolean,diagnostics:readonly BetaAsrDiagnostic[],selected:BetaAsrModel,locale:string):"confirmed"|"guided_diagnostic"|"language_uncertain"{
+ if(!automatic)return "guided_diagnostic";
+ const rows=diagnostics.filter(d=>d.model==="whisper-large-v3"||d.model==="whisper-large-v3-turbo");
+ const chosen=rows.find(d=>d.model===selected);
+ if(!chosen||betaLanguageEvidence(chosen,locale)!=="target"||chosen.coherence==="suspect"||rows.some(d=>d.quality!=="unavailable"&&betaLanguageEvidence(d,locale)==="other"))return "language_uncertain";
+ // Known regression: Portuguese/Spanish water request returned with a guided English label.
+ // Exact narrow guard, not a general language classifier.
+ if(locale.startsWith("en")&&rows.some(d=>/^(?:agua|agua por favor|por favor agua|agua por favor agua|quiero agua|quero agua|eu quero agua)$/.test(normalizeIntent(d.transcript)??"")))return "language_uncertain";
+ return "confirmed";
+}
