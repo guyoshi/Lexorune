@@ -4,8 +4,7 @@ import {createSpeechPlayer} from "./lib/speech";
 import {beginSpeechDucking,coursePlaybackContext} from "./lib/sfx";
 import {lexoFixedAsset} from "./lib/lexo-fixed-audio";
 import {useUi} from "./lib/i18n";
-import {RuneIcon} from "./RuneIcon";
-export function LexoFixedVoice({text,variant}:{text:string;variant:string}){
+export function LexoFixedVoice({text,variant,compact=false}:{text:string;variant:string;compact?:boolean}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [state,setState]=useState<"idle"|"loading"|"playing"|"device"|"unavailable">("idle");
  const player=useRef(createSpeechPlayer(12000,true)),request=useRef<AbortController|null>(null),generation=useRef(0),source=useRef<AudioBufferSourceNode|null>(null),release=useRef<(()=>void)|null>(null);
@@ -20,5 +19,5 @@ export function LexoFixedVoice({text,variant}:{text:string;variant:string}){
   try{const response=await fetch(await lexoFixedAsset(variant,text),{signal:controller.signal,credentials:"same-origin"});if(!response.ok||!/^audio\//i.test(response.headers.get("content-type")??"")||!ctx||ctx.state!=="running")throw Error("missing clip");const blob=await response.blob();if(!blob.size||blob.size>5242880)throw Error("invalid clip");const buffer=await ctx.decodeAudioData(await blob.arrayBuffer());if(generation.current!==mine||document.hidden)return;const s=ctx.createBufferSource();source.current=s;s.buffer=buffer;s.connect(ctx.destination);release.current=beginSpeechDucking();s.onended=()=>{if(generation.current===mine){stop();setState("idle");}};setState("playing");s.start();}catch{fallback();}finally{clearTimeout(timer);if(request.current===controller)request.current=null;}
  }
  const busy=["loading","playing","device"].includes(state);
- return <span className="lexo-fixed-voice"><RoundAudioButton kind="play" active={state==="playing"||state==="device"} pending={state==="loading"} label={busy?l("Parar áudio","Stop audio"):l("Ouvir fala do Lexo","Listen to Lexo's line")} onClick={()=>void listen()}/>{state==="device"&&<small role="status">{l("Voz do navegador","Browser voice")}</small>}{state==="unavailable"&&<small role="status">{l("Áudio indisponível","Audio unavailable")}</small>}</span>;
+ return <span className={"lexo-fixed-voice"+(compact?" lexo-fixed-voice--compact":"")}><RoundAudioButton kind="play" active={state==="playing"||state==="device"} pending={state==="loading"} label={busy?l("Parar áudio","Stop audio"):l("Ouvir fala do Lexo","Listen to Lexo's line")} onClick={()=>void listen()}/>{state==="device"&&<small role="status" className={compact?"lexo-voice-sr-only":undefined}>{l("Voz do navegador","Browser voice")}</small>}{state==="unavailable"&&<small role="status">{l("Áudio indisponível","Audio unavailable")}</small>}</span>;
 }
