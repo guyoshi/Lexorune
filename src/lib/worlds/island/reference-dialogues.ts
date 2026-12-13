@@ -37,7 +37,7 @@ export const islandDialogues:Record<string,DialogueTurn[]>={
  "island.help.3":[l(["sit-down","stand-up"],["🧍 🪑","🪑 🧍","🚶 🪑"],1,"Escolha a sequência de ações.","Choose the sequence of actions."),l(["come-in","look-out"],["⚠️ 🚪","🚪 ⚠️","🪑 🚪"],1,"Escolha a sequência de ações.","Choose the sequence of actions."),s(["look-out"],["repeat","slowly","again"],"Você não ouviu bem o aviso.","You didn't hear the warning clearly.")]
 };
 export function dialogueChunk(id:string,locale:TargetLocale):CoreChunk{
- return greetingSegments(locale).flat().find(u=>u.chunk.id===id)?.chunk??regionalUnit(referenceUnit(id),locale);
+ return greetingSegments(locale).flat().find(u=>u.chunk.id===id)?.chunk??regionalUnit(referenceUnit(id.startsWith("island-ref-")?id.slice("island-ref-".length):id),locale);
 }
 export function dialogueTurns(id:string){return islandDialogues[id]??[];}
 // The next prompt may react to a recognised previous answer, never to an
@@ -74,14 +74,15 @@ export function dialogueAliases(id:string,locale:TargetLocale){
 }
 export function dialogueIntent(turn:DialogueTurn,locale:TargetLocale,text:unknown,known:ReadonlySet<string>){
  if(turn.kind!=="speak")return "inconclusive" as const;
- const accepted=turn.answers.filter(id=>known.has(id)).flatMap(id=>dialogueAliases(id,locale));
- const incompatible=[...known].filter(id=>!turn.answers.includes(id)).flatMap(id=>dialogueAliases(id,locale));
+ const acceptedIds=new Set(turn.answers.map(id=>dialogueChunk(id,locale).id));
+ const accepted=turn.answers.filter(id=>known.has(dialogueChunk(id,locale).id)).flatMap(id=>dialogueAliases(id,locale));
+ const incompatible=[...known].filter(id=>!acceptedIds.has(id)).flatMap(id=>dialogueAliases(id,locale));
  return gradeClosedOral(text,accepted,incompatible);
 }
 export function dialoguePlan(id:string,locale:TargetLocale){
  const known=taughtDialogueIds(id,locale),turns=dialogueTurns(id);
  const local=id==="island.greet"?known:new Set(islandReferenceLessons.find(l=>l.id===id)?.units.map(u=>u.chunk.id)??[]);
- const references=new Set(turns.flatMap(t=>[...t.audio,...(t.kind==="speak"?t.answers:[])]));
+ const references=new Set(turns.flatMap(t=>[...t.audio,...(t.kind==="speak"?t.answers:[])]).map(id=>dialogueChunk(id,locale).id));
  return {known,turns,prior:[...references].filter(k=>!local.has(k)&&known.has(k)),unlearned:[...references].filter(k=>!known.has(k)),responseTurns:turns.filter(t=>t.kind==="speak"&&t.audio.length>0).length,initiativeTurns:turns.filter(t=>t.kind==="speak"&&!t.audio.length).length,comprehensionTurns:turns.filter(t=>t.kind==="listen").length};
 }
 export function conversationObservation(answer:string,heard:boolean,initiative:boolean,verdict:"correct"|"incorrect"|"inconclusive"|"unassessed"){

@@ -201,12 +201,12 @@ jobs:
               const fit=async()=>{const d=await p.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.w+2,JSON.stringify(d));};
               await fit();
               const studioNav=p.locator('.studio-nav');
-              const {studioGroups,studioTools,studioGroupFor}=await import('./src/lib/studio-navigation.ts');
+              const {studioGroups,studioTools,studioGroupFor,studioModuleFor,studioPrimaryTools}=await import('./src/lib/studio-navigation.ts');
               const goSection=async(id,label)=>{
                 await studioNav.locator('[data-studio-group="'+studioGroupFor(id)+'"]').click();
                 if(id!=='overview'){
                   const group=studioGroups.find(g=>g.id===studioGroupFor(id));
-                  if(id!==group.landing)await p.locator('.studio-content [data-studio-tool="'+id+'"]').click();
+                  if(id!==group.landing){const primary=studioModuleFor(id);await p.locator('.studio-content [data-studio-tool="'+primary+'"]').click();if(primary!==id)await p.locator('.studio-content [data-studio-subtool="'+id+'"]').click();}
                 }
                 await p.locator('.studio-content[data-studio-page="'+id+'"]').waitFor();
               };
@@ -216,7 +216,7 @@ jobs:
               // Every tool is discoverable under exactly one visible category.
               for(const g of studioGroups.filter(x=>x.id!=='home')){
                 await studioNav.locator('[data-studio-group="'+g.id+'"]').click();
-                assert.equal(await p.locator('.studio-content [data-studio-tool]').count(),studioTools.filter(t=>t.group===g.id).length);
+                assert.equal(await p.locator('.studio-content [data-studio-tool]').count(),studioPrimaryTools(g.id).length);
                 await fit();
               }
               await goSection('diagnostics','Diagnóstico');
