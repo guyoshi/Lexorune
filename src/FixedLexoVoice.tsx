@@ -1,3 +1,4 @@
+import {RoundAudioButton} from "./RoundAudioButton";
 import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {supabase} from "./lib/supabase";
@@ -19,5 +20,5 @@ export function FixedLexoVoice({line,onBefore}:{line:Bilingual;onBefore:()=>void
   }catch{if(token===serial.current){stop();setState("unavailable");}}
  }
  if(!asset||!supabase)return null;
- return <><button type="button" className="text-button fixed-lexo-voice" aria-label={state==="playing"||state==="loading"?l("Parar voz do Lexo","Stop Lexo voice"):l("Ouvir Lexo","Listen to Lexo")} onClick={()=>void play()}><RuneIcon name={state==="playing"||state==="loading"?"stop":"sound"}/>{state==="loading"?l("Carregando…","Loading…"):null}</button>{state==="unavailable"&&<small role="status">{l("Voz indisponível. A mensagem continua em texto.","Voice unavailable. The message remains in text.")}</small>}</>;
+ return <><RoundAudioButton kind="play" active={state==="playing"} pending={state==="loading"} label={state==="playing"||state==="loading"?l("Parar voz do Lexo","Stop Lexo voice"):l("Ouvir Lexo","Listen to Lexo")} onClick={()=>void play()}/>{state==="unavailable"&&<small role="status">{l("Voz indisponível. A mensagem continua em texto.","Voice unavailable. The message remains in text.")}</small>}</>;
 }

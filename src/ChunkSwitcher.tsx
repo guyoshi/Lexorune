@@ -1,3 +1,4 @@
+import {RoundAudioButton} from "./RoundAudioButton";
 import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {createCourseAudioPlayer} from "./lib/course-audio";
@@ -16,7 +17,7 @@ export function ChunkSwitcher({examples,variant,onBefore}:{examples:readonly Chu
  function choose(i:number){player.current.stop();setAudio("idle");setSelected(i);}
  function listen(){onBefore?.();if(audio==="playing"){player.current.stop();setAudio("idle");}else player.current.play(active.fixed+active.variable+active.suffix,variant,setAudio);}
  return <section className="chunk-switcher" aria-label={en?"Reusable chunk":"Bloco reutilizável"}>
- <div className="chunk-switcher-title"><small>{en?"One pattern, many phrases":"Uma estrutura, várias frases"}</small><button type="button" className="secondary chunk-switcher-listen" onClick={listen} aria-label={en?"Listen to phrase":"Ouvir frase"}><RuneIcon name={audio==="playing"?"pause":"sound"}/></button></div>
+ <div className="chunk-switcher-title"><small>{en?"One pattern, many phrases":"Uma estrutura, várias frases"}</small><RoundAudioButton kind="play" active={audio==="playing"} onClick={listen} label={audio==="playing"?(en?"Stop audio":"Parar áudio"):(en?"Listen to phrase":"Ouvir frase")}/></div>
  <div className="chunk-switcher-model" aria-live="polite"><strong lang={variant}>{active.fixed}<mark>{active.variable}</mark>{active.suffix}</strong>{!(en&&variant.startsWith("en"))&&<small>{active.gloss}</small>}</div>
  <div className="chunk-switcher-options" role="group" aria-label={en?"Change the highlighted part":"Troque a parte destacada"}>{examples.map((x,i)=><button type="button" className="secondary" key={x.variable} lang={variant} aria-pressed={i===selected} onClick={()=>choose(i)}>{x.variable}</button>)}</div>
  {audio==="fallback"&&<small role="status">{en?"Audio unavailable.":"Áudio indisponível."}</small>}
