@@ -1,0 +1,7 @@
+/* A single compact, accessible control, visible before playback. */
+select.media-speed-control{box-sizing:border-box;display:inline-block;width:64px;min-width:64px;max-width:64px;min-height:44px;height:44px;padding:0 3px;margin:0;border:1px solid currentColor;border-radius:8px;box-shadow:none;background:transparent;color:inherit;font:inherit;font-size:.78rem;text-align:center;flex:none}
+select.media-speed-control:disabled{opacity:.55}
+select.media-speed-control option{background:var(--paper,#fff);color:var(--ink,#252338)}
+.room-film select.media-speed-control{color:#f6eee6;background:#ffffff14;border-color:#ffffff33;border-radius:999px}
+.room-film select.media-speed-control option{color:#252338;background:#fff}
+.inline-native-example .media-speed-control{margin:4px 0}
