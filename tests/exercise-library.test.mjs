@@ -34,5 +34,16 @@ test("Studio mounts shared components without an adventure or learner write",()=
  const src=readFileSync(new URL("../src/StudioExerciseLibrary.tsx",import.meta.url),"utf8");
  for(const name of ["IslandReferenceCreation","IslandReferenceDialogue","GreetingSpeechCheck","PronunciationPractice","LessonExpression"])assert.ok(src.includes("<"+name));
  assert.doesNotMatch(src,/supabase|syncDaily|savePhaseSteps|adventure=/);
+ assert.match(src,/exercise_review_save/);
  assert.match(readFileSync(new URL("../src/Studio.tsx",import.meta.url),"utf8"),/section==="exercises"&&<StudioExerciseLibrary/);
+});
+
+test("central approval is scoped to model version, not learner or device",()=>{
+ const src=readFileSync(new URL("../supabase/functions/studio/index.ts",import.meta.url),"utf8");
+ const sql=readFileSync(new URL("../supabase/migrations/20261213014233_studio_exercise_reviews.sql",import.meta.url),"utf8");
+ assert.ok(src.indexOf("user.data.user.id!==uid")<src.indexOf('b.action==="exercise_review_save"'));
+ for(const t of exerciseTemplates)assert.ok(src.includes(JSON.stringify([t.id,t.version])));
+ assert.match(sql,/primary key\(admin_id,template_id,template_version\)/);
+ assert.match(sql,/enable row level security/);
+ assert.match(sql,/revoke all on public.studio_exercise_reviews from public, anon, authenticated/);
 });
