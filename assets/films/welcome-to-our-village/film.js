@@ -173,7 +173,7 @@ function renderActor(sc, key, t, state) {
   setT(P.legL, rot("legL", lsw)); setT(P.legR, rot("legR", -lsw));
   setT(P.armL, rot("armL", p.armL + asw)); setT(P.armR, rot("armR", p.armR - asw));
   setT(P.tail, rot("tail", Math.sin(t * (key === "charlie" ? 9 : 4) + 1) * (key === "charlie" ? 10 : 3)));
-  setT(P.head, `rotate(${f2(p.head)},200,229)`);
+  setT(P.head, rot("head", p.head));
   setT(P.earL, rot("earL", Math.sin(t * 1.7) * 2)); setT(P.earR, rot("earR", -Math.sin(t * 1.9) * 2));
   // expressão, fala, piscar
   const ex = exprOf(key, t), line = activeLine(key, t);
@@ -260,6 +260,7 @@ function renderFilm(t) {
 }
 
 window.LexoFilm = {
+  setRasterCharacters(characters) { for (const id of ["lexo", "rabbit", "dog"]) { if (!characters[id]) throw new Error("missing raster character " + id); ASSETS.char[id] = characters[id]; } },
   mount(container) { container.innerHTML = ""; root = null; actors = {}; scenesG = {}; propEls = {}; build(); container.appendChild(root); renderFilm(0); },
   render: renderFilm,
   duration: () => FILM.duration,
