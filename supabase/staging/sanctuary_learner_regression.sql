@@ -54,7 +54,7 @@ insert into public.locale_phase_approvals(adventure_id,user_id,phase_id,target_l
 values('d1000000-0000-4000-8000-000000000001','d2000000-0000-4000-8000-000000000001','city.menu','en-GB','0.1.0');
 set local role authenticated;
 select set_config('request.jwt.claim.sub','d2000000-0000-4000-8000-000000000001',true);
-do $
+do $$
 declare a uuid:='d1000000-0000-4000-8000-000000000001';j jsonb;
 begin
  j:=public.lexorune_sanctuary_append_v1(a,2,1,gen_random_uuid(),'npc.rabbit.favorite_food.reveal');
@@ -62,7 +62,7 @@ begin
  j:=public.lexorune_sanctuary_read_v1(a,2);
  if jsonb_array_length(j->'events')<>2 or j->'events'->1->>'nodeId'<>'npc.rabbit.favorite_food.reveal' then raise exception 'discovery not persisted';end if;
  begin perform public.lexorune_sanctuary_append_v1('d1000000-0000-4000-8000-000000000003',2,1,gen_random_uuid(),'npc.rabbit.favorite_food.reveal');raise exception 'evidence crossed locales';exception when insufficient_privilege then null;end;
-end $;
+end $$;
 reset role;
 set local role anon;
 do $$ begin
