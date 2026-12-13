@@ -1,3 +1,4 @@
+import {RoundAudioButton} from "./RoundAudioButton";
 import {useBackLayer} from "./lib/use-back-history";
 import {writingFeedback} from "./lib/writing-feedback";
 import {playFeedback,playSfxOnce} from "./lib/sfx";
@@ -83,7 +84,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
  <RuneCompanion><h2 id="heading">{step.kind==="listen"&&fallback?text.read:text[step.kind]}</h2>{step.situation&&<p>{text[step.situation]}</p>}
  {(step.kind==="discover"||step.kind==="repeat")&&<><div className="phrase" lang={adventure.target_locale}>{target}</div><p>{translation}</p><p className="hint">{step.kind==="repeat"?text.repeatNote:[text.noteHello,text.noteMorning,text.noteBye][step.chunk]}</p></>}
  </RuneCompanion>
- {(step.kind==="discover"||step.kind==="repeat"||step.kind==="listen")&&<><button className="secondary icon-action" disabled={speaking||busy} onClick={()=>play()}><RuneIcon name="sound"/>{speaking?t("Reproduzindo…"):t("Ouvir")}</button>{speaking&&<button className="text-button" onClick={pauseAudio}>{locale==="en-GB"?"Stop audio":"Parar áudio"}</button>}{voiceLabel&&<p className="hint">{t("Voz alternativa")}: {voiceLabel}</p>}{fallback&&<p role="status" className="hint">{text.listenUnavailable}</p>}</>}
+ {(step.kind==="discover"||step.kind==="repeat"||step.kind==="listen")&&<><RoundAudioButton kind="play" active={speaking} label={speaking?locale==="en-GB"?"Stop audio":"Parar áudio":t("Ouvir")} disabled={busy} onClick={()=>speaking?pauseAudio():play()}/>{voiceLabel&&<p className="hint">{t("Voz alternativa")}: {voiceLabel}</p>}{fallback&&<p role="status" className="hint">{text.listenUnavailable}</p>}</>}
  {step.kind==="listen"&&fallback&&<p className="phrase" lang={adventure.target_locale}>{target}</p>}
  {step.options&&(step.kind!=="listen"||audioPlayed||fallback)&&<div className="choices">{step.options.map(n=><button key={n} className={"choice "+(answer===String(n)?"selected":"")} aria-pressed={answer===String(n)} disabled={!!feedback||busy} onClick={()=>setAnswer(String(n))}>{step.kind==="listen"?meaning(n,locale,adventure.target_locale):phrase(n,adventure.target_locale)}</button>)}</div>}
  {step.kind==="listen"&&!audioPlayed&&!fallback&&<button className="text-button" onClick={useText}>{t("Usar alternativa em texto")}</button>}
