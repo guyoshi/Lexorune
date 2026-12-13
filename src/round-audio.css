@@ -1,0 +1,12 @@
+/* Single audio control vocabulary. */
+button.round-audio.round-audio{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 56px;align-self:center;width:56px;min-width:56px;max-width:56px;height:56px;min-height:56px;max-height:56px;padding:0;margin:0 auto;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--accent);box-shadow:none;line-height:1;gap:0;position:relative;transition:background-color .15s,color .15s,border-color .15s;vertical-align:middle}
+button.round-audio.round-audio .rune-icon{width:26px;height:26px;flex:none}
+button.round-audio.round-audio[data-active="true"]{background:#17694e;border-color:#17694e;color:white}
+button.round-audio.round-audio[data-pending="true"]{outline:2px solid var(--focus);outline-offset:3px}
+button.round-audio.round-audio:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button.round-audio.round-audio:disabled{opacity:.55;cursor:not-allowed}
+button.round-audio.round-audio-record{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pronunciation-actions button.round-audio,.lexo-compose button.round-audio,.knowledge-item button.round-audio,.chunk-switcher-title button.round-audio{margin:0}
+.round-local-audio{display:inline-flex;align-items:center;gap:8px}.round-local-audio audio{display:none}
+.round-audio-hint{margin:4px 0;text-align:center;font-size:.78rem;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){button.round-audio.round-audio{transition:none}}

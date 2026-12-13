@@ -1,10 +1,13 @@
+import {RoundAudioButton} from "./RoundAudioButton";
 import {useEffect,useRef,useState} from "react";
 import {ApplicationScene} from "./ApplicationScene";
 import {Tip} from "./Tip";
+import {LessonPrompt} from "./LessonPrompt";
+import "./lesson-guidance.css";
 import {RuneIcon} from "./RuneIcon";
 import {GreetingSpeechCheck} from "./GreetingSpeechCheck";
 import {createCourseAudioPlayer} from "./lib/course-audio";
-import {dialogueChunk,dialogueTurns,dialogueTurn} from "./lib/worlds/island/reference-dialogues";
+import {dialogueChunk,dialoguePlan,dialogueTurn,dialogueAliases,dialogueIntent,conversationObservation} from "./lib/worlds/island/reference-dialogues";
 import {referenceScene} from "./lib/worlds/island/reference-lessons";
 import {useUi} from "./lib/i18n";
 import {support} from "./lib/study/core";
@@ -12,20 +15,21 @@ import type {TargetLocale} from "./lib/study/core";
 import {target} from "./lib/early-island";
 type Observation={kind:"speaking"|"listening"|"reading";result:"correct"|"incorrect"|"unassessed"};
 export function IslandReferenceDialogue({lessonId,variant,onDone}:{lessonId:string;variant:TargetLocale;onDone:()=>void}){
- const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,turns=dialogueTurns(lessonId);
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,plan=dialoguePlan(lessonId,variant),turns=plan.turns;
  const [index,setIndex]=useState(0),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle"),[results,setResults]=useState<Observation[]>([]),[previousAnswer,setPreviousAnswer]=useState<string|undefined>();
  const player=useRef(createCourseAudioPlayer()),locked=useRef(false);
  useEffect(()=>()=>player.current.stop(),[]);
  useEffect(()=>{locked.current=false;},[index]);
  const turn=dialogueTurn(lessonId,index,variant,previousAnswer),scene=lessonId==="island.greet"?"information":lessonId==="island.need.3"?"bakery":referenceScene(lessonId,"transfer");
+ const initiative=turn?.kind==="speak"&&turn.audio.length===0;
  const phrases=turn?.audio.map(id=>target(dialogueChunk(id,variant),variant))??[];
- const aliases=turn?.kind==="speak"?turn.answers.flatMap(id=>{const c=dialogueChunk(id,variant);return [...(variant.startsWith("es")?c.aliasesEs:c.aliasesEn),target(c,variant)];}):[];
- function play(){setAudio("playing");const next=(i:number)=>player.current.play(phrases[i],variant,state=>{if(state==="played"&&i+1<phrases.length)next(i+1);else setAudio(state);});if(phrases.length)next(0);}
+ const aliases=turn?.kind==="speak"?turn.answers.flatMap(id=>[...dialogueAliases(id,variant),target(dialogueChunk(id,variant),variant)]):[];
+ function play(){if(audio==="playing"){player.current.stop();setAudio("idle");return;}setAudio("playing");const next=(i:number)=>player.current.play(phrases[i],variant,state=>{if(state==="played"&&i+1<phrases.length)next(i+1);else setAudio(state);});if(phrases.length)next(0);}
  function advance(result:Observation["result"],kind:Observation["kind"],answer?:string){if(locked.current)return;locked.current=true;player.current.stop();if(index===0&&result==="correct"&&kind==="speaking"&&answer)setPreviousAnswer(answer);setResults(old=>[...old,{kind,result}]);setAudio("idle");setIndex(i=>i+1);}
  if(!turn)return <><p role="status">{l("Interações verificadas","Verified interactions")}: {results.filter(r=>r.result==="correct"&&r.kind!=="reading").length}/{turns.length}</p><Tip>{l("Sem avaliação oral","Without oral assessment")}: {results.filter(r=>r.result==="unassessed"||r.kind==="reading").length}. {l("Reconhecimento de fala não é uma nota de pronúncia.","Speech recognition is not a pronunciation score.")}</Tip><button onClick={onDone}>{l("Continuar","Continue")}</button></>;
- return <><ApplicationScene id={scene} compact/><progress value={index} max={turns.length} aria-label={l("Progresso da conversa","Conversation progress")}/><p>{support(turn.cue,locale)} <Tip>{turn.kind==="speak"?l("Ouça e responda no idioma. Pense na situação, não numa tradução. Você pode ouvir novamente.","Listen and reply in the language. Think about the situation, not a translation. You can listen again."):l("Ouça e escolha a opção correspondente.","Listen and choose the matching option.")}</Tip></p>
- <button type="button" className={audio==="played"||audio==="fallback"?"secondary audio-toggle compact-listen":undefined} aria-label={audio==="played"?l("Ouvir novamente","Listen again"):l("Ouvir interlocutor","Listen to speaker")} onClick={play} disabled={audio==="playing"}><RuneIcon name="sound"/>{audio==="played"||audio==="fallback"?null:l("Ouvir interlocutor","Listen to speaker")}</button>
+ return <><ApplicationScene id={scene} compact/><progress value={index} max={turns.length} aria-label={l("Progresso da conversa","Conversation progress")}/><LessonPrompt><p>{support(turn.cue,locale)} <Tip>{turn.kind==="speak"?initiative?l("Inicie a fala no idioma, sem modelo.","Start speaking in the language, without a model."):l("Ouça e responda no idioma. Pense na situação, não numa tradução. Você pode ouvir novamente.","Listen and reply in the language. Think about the situation, not a translation. You can listen again."):l("Ouça e escolha a opção correspondente.","Listen and choose the matching option.")}</Tip></p></LessonPrompt>
+ {!initiative&&<><div className="lesson-interlocutor"><RuneIcon name="user"/><strong>{l("Interlocutor","Speaker")}</strong></div><RoundAudioButton kind="play" active={audio==="playing"} label={audio==="playing"?l("Parar áudio","Stop audio"):audio==="played"?l("Ouvir novamente","Listen again"):l("Ouvir interlocutor","Listen to speaker")} onClick={play}/></>}
  {audio==="fallback"&&<p role="status">{l("Sem áudio: conta apenas como leitura.","No audio: counts as reading only.")} <span lang={variant}>{phrases.join(" ")}</span></p>}
- {(audio==="played"||audio==="fallback")&&(turn.kind==="listen"?<div className="choices">{turn.choices.map((choice,i)=><button className="secondary" key={i} onClick={()=>advance(i===turn.correct?"correct":"incorrect",audio==="played"?"listening":"reading")}>{choice}</button>)}</div>:<GreetingSpeechCheck compact key={index} variant={variant} aliases={aliases} onBefore={()=>player.current.stop()} onAnswer={a=>advance(a==="speech:unknown"?"incorrect":"correct",audio==="played"?"speaking":"reading",a==="speech:unknown"?undefined:a.slice("speech:".length))}/>)}
+ {(initiative||audio==="played"||audio==="fallback")&&(turn.kind==="listen"?<div className="choices">{turn.choices.map((choice,i)=><button className="secondary" key={i} onClick={()=>advance(i===turn.correct?"correct":"incorrect",audio==="played"?"listening":"reading")}>{choice}</button>)}</div>:<GreetingSpeechCheck compact key={index} variant={variant} aliases={aliases} onBefore={()=>player.current.stop()} judge={text=>dialogueIntent(turn,variant,text,plan.known)} onAnswer={a=>{const text=a.slice("speech:".length),checked=conversationObservation(a,audio==="played",initiative,dialogueIntent(turn,variant,text,plan.known));advance(checked.result,checked.kind,checked.result==="correct"?text:undefined);}}/>)}
  <button className="text-button speech-skip-link" onClick={()=>advance("unassessed",turn.kind==="listen"?"listening":"speaking")}>{turn.kind==="speak"?l("Não posso gravar agora","I can't record right now"):l("Pular sem avaliar","Skip without assessment")}</button></>;
 }

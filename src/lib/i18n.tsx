@@ -11,4 +11,8 @@ export function UiProvider({children}:{children:ReactNode}){
  useEffect(()=>{document.documentElement.lang=locale;try{localStorage.setItem("lexorune:ui-locale",locale);}catch{}},[locale]);
  return <UiContext.Provider value={{locale,setLocale,t:key=>translate(locale,key)}}>{children}</UiContext.Provider>;
 }
+// Studio-only scoped language preview: does not change account, document or browser preference.
+export function UiPreviewScope({locale,children}:{locale:UiLocale;children:ReactNode}){
+ return <UiContext.Provider value={{locale,setLocale:()=>{},t:key=>translate(locale,key)}}>{children}</UiContext.Provider>;
+}
 export const useUi=()=>useContext(UiContext);

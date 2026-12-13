@@ -1,3 +1,5 @@
+import {IslandCheckpointPreview} from "./IslandCheckpointPreview";
+import {StudioAuthoringReadiness} from "./StudioAuthoringReadiness";
 import {referenceInventory} from "./lib/worlds/island/reference-inventory";
 import {StudioNpcLab} from "./StudioNpcLab";
 import {StudioPersonalisationCatalogue} from "./StudioPersonalisationCatalogue";
@@ -8,7 +10,7 @@ import {StudioLessonQuality} from "./StudioLessonQuality";
 import {StudioGreetingRevision} from "./StudioGreetingRevision";
 import {StudioNativeAi} from "./StudioNativeAi";
 import {StudioGroqQuota} from "./StudioGroqQuota";
-import {studioGroups,studioTools,studioShortcuts,studioGroupFor} from "./lib/studio-navigation";
+import {studioGroups,studioTools,studioShortcuts,studioGroupFor,studioModuleFor,studioPrimaryTools,studioModuleTabs,studioTabLabel} from "./lib/studio-navigation";
 import {useBackLayer} from "./lib/use-back-history";
 import type {StudioPage,StudioTool} from "./lib/studio-navigation";
 import "./studio-navigation.css";
@@ -36,6 +38,8 @@ import {RuneIcon} from "./RuneIcon";
 import {AudioAdmin} from "./AudioAdmin";
 import {StudioLexoCatalogue} from "./StudioLexoCatalogue";
 import {StudioAiLab} from "./StudioAiLab";
+import {StudioLessonAuthoring} from "./StudioLessonAuthoring";
+import {StudioExerciseLibrary} from "./StudioExerciseLibrary";
 import {EarlyIslandLab} from "./EarlyIslandLab";
 import {PronunciationPractice} from "./PronunciationPractice";
 import {localPronunciationSupported} from "./lib/local-pronunciation";
@@ -57,7 +61,7 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  const update=(v:Validation)=>setSnapshot(s=>s?{...s,validations:[v,...s.validations.filter(x=>!(x.build_id===v.build_id&&x.test_key===v.test_key&&x.device===v.device&&x.variant===v.variant))]}:s);
  const startLocale:NpcLocale=initialSanctuaryLocale==="en-US"||initialSanctuaryLocale==="es-ES"||initialSanctuaryLocale==="es-MX"?initialSanctuaryLocale:"en-GB";
  const [sanctuary,setSanctuary]=useState(initialSanctuary),[sanctuaryLocale,setSanctuaryLocale]=useState<NpcLocale>(startLocale),[sanctuaryState,setSanctuaryState]=useState(()=>newNpcState("studio-sanctuary-preview",startLocale)),[sanctuaryIntro,setSanctuaryIntro]=useState(false),[sanctuaryAdvanced,setSanctuaryAdvanced]=useState(false),[sanctuaryRescue,setSanctuaryRescue]=useState(true),[sanctuarySecond,setSanctuarySecond]=useState(false),[sanctuaryTime,setSanctuaryTime]=useState<TimeMode>("auto"),[sanctuaryInterest,setSanctuaryInterest]=useState(""),[sanctuaryAll,setSanctuaryAll]=useState(false);
- const group=studioGroupFor(section),activeGroup=studioGroups.find(g=>g.id===group)!,activeModule=studioTools.find(m=>m.id===section);
+ const group=studioGroupFor(section),activeGroup=studioGroups.find(g=>g.id===group)!,activeModule=studioTools.find(m=>m.id===studioModuleFor(section)),moduleTabs=studioModuleTabs(section);
  function go(page:StudioPage){setSection(page);window.scrollTo({top:0,behavior:"instant"});}
  useBackLayer(snapshot&&!sanctuary&&!replay?(activeModule?2:group==="home"?0:1):0,()=>{go(activeModule?activeGroup.landing:"overview");return true;},8);
  function toolButton(id:StudioTool){const t=studioTools.find(x=>x.id===id)!;return <button key={id} type="button" className="secondary studio-tool" data-studio-tool={id} onClick={()=>go(id)}><RuneIcon name={t.icon}/><span><strong>{l(t.pt,t.en)}</strong><small>{l(t.hintPt,t.hintEn)}</small></span><span className="studio-tool-chevron" aria-hidden="true">›</span></button>;}
@@ -65,21 +69,24 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  if(snapshot&&sanctuary&&sanctuaryAccess({ownerStudio:true,mode:"studio-preview",verifiedFirstRescue:false})==="preview")return <Suspense fallback={<LexoLoading/>}><SanctuaryPreview npc={sanctuaryNpcAdapter} worldTitle={sanctuaryName(sanctuaryLocale)} target={sanctuaryLocale} state={sanctuaryState} onState={setSanctuaryState} introSeen={sanctuaryIntro} onIntroSeen={()=>setSanctuaryIntro(true)} advanced={sanctuaryAdvanced} previewAll={sanctuaryAll} secondResident={sanctuarySecond} timeMode={sanctuaryTime} simulatedInterest={sanctuaryInterest} onExit={()=>{if(initialSanctuary)onExit();else setSanctuary(false);}}/></Suspense>;
  if(!snapshot&&!error)return <LexoLoading/>;
  return <section className="studio"><header className="studio-header"><div><h2 id="heading">Lexorune Studio</h2><small>v{appVersion}</small></div><div className="studio-header-actions">{snapshot&&<button type="button" className="secondary icon-action" aria-label={l("Abrir Lexovila","Open Lexoville")} title={l("Abrir Lexovila (prévia)","Open Lexoville (preview)")} onClick={()=>{setSanctuaryRescue(true);setSanctuary(true);}}><RuneIcon name="town"/><span>{l("Lexovila","Lexoville")}</span></button>}<button className="secondary icon-action" aria-label={l("Jogo","Game")} title={l("Voltar ao jogo","Back to game")} onClick={onExit}><RuneIcon name="map"/><span>{l("Jogo","Game")}</span></button>{onLogout&&<button className="secondary icon-action" aria-label={l("Sair","Sign out")} title={l("Sair","Sign out")} onClick={()=>void onLogout()}><RuneIcon name="exit"/><span>{l("Sair","Sign out")}</span></button>}</div></header>
- {!snapshot?<div role="alert" className="notice">{l("Acesso não autorizado ou painel indisponível.","Access denied or Studio unavailable.")}<button className="secondary" onClick={()=>{setError(false);setReload(n=>n+1);}}>{l("Tentar novamente","Retry")}</button></div>:<div className="studio-layout"><nav className="studio-nav studio-goal-nav" aria-label="Studio"><div className="studio-group-nav">{studioGroups.map(g=><button type="button" key={g.id} data-studio-group={g.id} className={"secondary studio-group-button "+(group===g.id?"selected":"")} aria-current={group===g.id?(activeModule?"location":"page"):undefined} onClick={()=>go(g.landing)}><RuneIcon name={g.icon}/><span>{l(g.pt,g.en)}</span></button>)}</div>{activeModule&&<div className="studio-rail-tools">{studioTools.filter(t=>t.group===group).map(t=><button type="button" key={t.id} data-studio-tool={t.id} className={"secondary studio-tab "+(section===t.id?"selected":"")} aria-current={section===t.id?"page":undefined} onClick={()=>go(t.id)}><RuneIcon name={t.icon}/>{l(t.pt,t.en)}</button>)}</div>}</nav><div className="studio-content" data-studio-page={section}>
+ {!snapshot?<div role="alert" className="notice">{l("Acesso não autorizado ou painel indisponível.","Access denied or Studio unavailable.")}<button className="secondary" onClick={()=>{setError(false);setReload(n=>n+1);}}>{l("Tentar novamente","Retry")}</button></div>:<div className="studio-layout"><nav className="studio-nav studio-goal-nav" aria-label="Studio"><div className="studio-group-nav">{studioGroups.map(g=><button type="button" key={g.id} data-studio-group={g.id} className={"secondary studio-group-button "+(group===g.id?"selected":"")} aria-current={group===g.id?(activeModule?"location":"page"):undefined} onClick={()=>go(g.landing)}><RuneIcon name={g.icon}/><span>{l(g.pt,g.en)}</span></button>)}</div>{activeModule&&<div className="studio-rail-tools">{studioPrimaryTools(group).map(t=><button type="button" key={t.id} data-studio-tool={t.id} className={"secondary studio-tab "+(studioModuleFor(section)===t.id?"selected":"")} aria-current={studioModuleFor(section)===t.id?"page":undefined} onClick={()=>go(t.id)}><RuneIcon name={t.icon}/>{l(t.pt,t.en)}</button>)}</div>}</nav><div className="studio-content" data-studio-page={section}>
  {activeModule&&<div className="studio-tool-trail"><button type="button" className="text-button" onClick={()=>go(activeGroup.landing)}><RuneIcon name="chevronback"/>{l(activeGroup.pt,activeGroup.en)}</button><strong>{l(activeModule.pt,activeModule.en)}</strong></div>}
+ {moduleTabs.length>0&&<nav className="studio-module-tabs" aria-label={l("Ferramentas do módulo","Module tools")}>{moduleTabs.map(id=>{const title=studioTabLabel(id);return <button type="button" className={"secondary "+(section===id?"selected":"")} key={id} data-studio-subtool={id} aria-current={section===id?"page":undefined} onClick={()=>go(id)}>{l(title.pt,title.en)}</button>;})}</nav>}
  {section==="overview"&&<><section className="studio-shortcuts"><h3>{l("Atalhos","Shortcuts")}</h3><div className="studio-tool-grid">{studioShortcuts.map(toolButton)}</div></section><Overview snapshot={snapshot} onRefresh={()=>setReload(n=>n+1)} onValidate={()=>go("validation")}/></>}
  {section===activeGroup.landing&&group!=="home"&&<section className="studio-group-page"><h3>{l(activeGroup.pt,activeGroup.en)}</h3>{group==="worlds"&&previewVariant}<div className="studio-tool-grid">{studioTools.filter(t=>t.group===group).map(t=>toolButton(t.id))}</div></section>}
  {section==="oral"&&<>{oralBetaAllowed?<Suspense fallback={<LexoLoading/>}><GuardianAudioBeta initialVariant={oralVariant??"en-GB"} owner embedded onExit={()=>go("learning-home")}/></Suspense>:<div className="studio-card"><h3>{l("Avaliação oral","Oral assessment")}</h3><p role="status">{l("Requer conta adulta com cadastro completo e uma aventura ativa.","Requires an adult account with completed onboarding and an active adventure.")}</p><button type="button" className="secondary" onClick={onExit}>{l("Abrir jogo","Open game")}</button></div>}</>}
  {section==="diagnostics"&&<><DeviceDiagnostics/><small>{l("Build","Build")}: {buildId}</small></>}
  {section==="validation"&&<><div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div><ValidationPanel rows={snapshot.validations} onSave={update}/></>}
  {section==="voice"&&<VoiceLab/>}
- {section==="quality"&&<StudioLessonQuality/>}
+ {section==="quality"&&<><StudioAuthoringReadiness/><StudioLessonQuality/></>}
+ {section==="authoring"&&<StudioLessonAuthoring/>}
  {section==="feedback"&&<StudioProductFeedback/>}
  {section==="greetings"&&<StudioGreetingRevision/>}
  {section==="lessons"&&<EarlyIslandLab embedded/>}
+ {section==="exercises"&&<StudioExerciseLibrary/>}
  {section==="world-two"&&<VillagePreview/>}
  {section==="world-previews"&&<UpcomingWorldPreview/>}
- {section==="guardian"&&<StudioGuardian/>}
+ {section==="guardian"&&<><IslandCheckpointPreview variant={sanctuaryLocale}/><details className="studio-card"><summary>{l("Laboratório escrito anterior","Previous written lab")}</summary><StudioGuardian/></details></>}
  {section==="spaces"&&<StudioSpaces onAudio={()=>go("media")} variant={sanctuaryLocale} onVariant={v=>{setSanctuaryLocale(v);setSanctuaryState(newNpcState("studio-sanctuary-preview",v));setSanctuaryIntro(false);}}/>}
  {section==="lexo"&&<StudioLexoCatalogue/>}
  {section==="npc"&&<StudioNpcLab/>}
@@ -103,7 +110,7 @@ function Overview({snapshot,onRefresh,onValidate}:{snapshot:Snapshot;onRefresh:(
  const max=Math.max(1,...m.daily.map(d=>d.active));
  return <><div className="studio-section-heading"><h3>{l("Saúde do produto","Product health")}</h3><button className="secondary icon-action" onClick={onRefresh}><RuneIcon name="repeat"/>{l("Atualizar","Refresh")}</button></div><div className="studio-stats">{stats.map(([labels,n])=><div key={labels[0]} className="studio-card"><small>{l(...labels)}</small><strong>{n.toLocaleString(locale)}</strong></div>)}</div>
  <div className="studio-card"><h3>{l("Alunos ativos por dia","Active learners per day")}</h3><div className="studio-chart" role="img" aria-label={m.daily.map(d=>d.day+": "+d.active).join(", ")}>{m.daily.map(d=><div key={d.day}><strong>{d.active}</strong><div className="studio-bar-track"><span style={{height:(d.active/max*100)+"%"}}/></div><small>{d.day.slice(5)}</small></div>)}</div><small>{l("UTC · contas distintas com início de estudo ou tentativa de revisão. Não inclui esta conta administradora; pode incluir outras contas de teste.","UTC · distinct accounts with a study start or review attempt. Excludes this administrator; other test accounts may be included.")}</small></div>
- <div className="studio-card"><h3>{l("Validação do alpha","Alpha validation")}</h3><p>{l("Versão de desenvolvimento 0.2.0. Testes humanos são separados de CI; aprovação em um aparelho/variante não aprova todos.","Development version 0.2.0. Human checks are separate from CI; passing on one device/variety does not pass all.")}</p><button onClick={onValidate}>{l("Abrir checklist","Open checklist")}</button><a href="https://github.com/guyoshi/Lexorune/actions" target="_blank" rel="noopener noreferrer">{l("Testes automatizados e builds no GitHub","Automated checks and builds on GitHub")}</a></div>
+ <div className="studio-card"><h3>{l("Validação do alpha","Alpha validation")}</h3><p>{l("Versão de desenvolvimento ","Development version ")+appVersion+". "+l("Testes humanos são separados de CI; aprovação em um aparelho/variante não aprova todos.","Human checks are separate from CI; passing on one device/variety does not pass all.")}</p><button onClick={onValidate}>{l("Abrir checklist","Open checklist")}</button><a href="https://github.com/guyoshi/Lexorune/actions" target="_blank" rel="noopener noreferrer">{l("Testes automatizados e builds no GitHub","Automated checks and builds on GitHub")}</a></div>
  <small>{l("Dados reais agregados; não incluem áudio, respostas ou nomes. Sessões concluídas são contagens no período, não taxa de conclusão da mesma coorte.","Real aggregate data; no voice, responses or names. Completed sessions are period counts, not a same-cohort completion rate.")} · {new Date(snapshot.asOf).toLocaleString(locale)}</small></>;
 }
 function DeviceDiagnostics(){
@@ -171,7 +178,7 @@ function Curriculum(){
 }
 function ReleaseLab(){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const [raw,setRaw]=useState(()=>JSON.stringify(announcementTemplate("0.2.0"),null,2));
+ const [raw,setRaw]=useState(()=>JSON.stringify(announcementTemplate(appVersion),null,2));
  let notice=null;try{notice=parseAnnouncement(JSON.parse(raw));}catch{}
  return <><h3>{l("Novidades de versões","Release announcements")}</h3><p>{l("Peça à IA para preparar este JSON com novidades reais e a versão aprovada. Cole aqui para visualizar. A publicação ocorre pelo repositório, não por este preview.","Ask AI to prepare this JSON with real changes and the approved version. Paste here to preview. Publication is through the repository, not this preview.")}</p><label>{l("JSON do anúncio","Announcement JSON")}<textarea className="studio-json" rows={10} value={raw} onChange={e=>setRaw(e.target.value)} maxLength={10000}/></label><button className="secondary" onClick={()=>setRaw(JSON.stringify(announcementTemplate("0.2.0"),null,2))}>{l("Restaurar modelo","Restore template")}</button>{notice?<div className="studio-card"><small>{l("Prévia, não publicada","Preview, not published")}</small><AnnouncementCard notice={notice} preview/></div>:<p role="alert">{l("JSON inválido: versão, título, texto e botões PT/EN são obrigatórios.","Invalid JSON: version, title, copy and PT/EN buttons are required.")}</p>}<a href="https://github.com/guyoshi/Lexorune/blob/main/src/release-announcements.json" target="_blank" rel="noopener noreferrer">{l("Catálogo oficial no GitHub","Official catalogue on GitHub")}</a></>;
 }

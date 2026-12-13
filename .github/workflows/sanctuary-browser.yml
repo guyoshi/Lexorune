@@ -54,8 +54,8 @@ jobs:
               p.on('pageerror',e=>errors.push(e.message));p.on('request',req=>requests.push(req.url()));
               await p.goto(origin+'/tests/studio-preview.html');
               await p.getByRole('heading',{name:'Saúde do produto'}).waitFor();
-              if(name==='mobile')await p.getByRole('combobox',{name:'Seção do Studio'}).selectOption('lexo');
-              else await p.locator('.studio-nav').getByRole('button',{name:'Falas do Lexo',exact:true}).click();
+              await p.locator('.studio-nav [data-studio-group="worlds"]').click();
+              await p.locator('.studio-content [data-studio-tool="sanctuary"]').click();
               assert.equal(requests.filter(u=>u.includes('/lexovila/map/')).length,0);
               const card=p.locator('.studio-card').filter({has:p.getByRole('heading',{name:'Lexoville · Prévia funcional',exact:true})});
               const gate=card.getByLabel('Simular Guardião concluído');

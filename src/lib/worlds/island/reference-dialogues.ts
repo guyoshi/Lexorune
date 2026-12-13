@@ -2,7 +2,8 @@
 import type {TargetLocale,CoreChunk,Bilingual} from "../../study/core.ts";
 import {normaliseStudyAnswer} from "../../study/core.ts";
 import {referenceUnit,regionalUnit} from "./reference-units.ts";
-import {greetingSegments} from "./greet-next.ts";
+import {greetingSegments,greetingNaturalVariants} from "./greet-next.ts";
+import {gradeClosedOral} from "../../../../supabase/functions/_shared/assessment-evidence.ts";
 import {islandReferenceLessons} from "./reference-lessons.ts";
 type Speak={kind:"speak";audio:string[];answers:string[];cue:Bilingual};
 type Listen={kind:"listen";audio:string[];choices:string[];correct:number;cue:Bilingual};
@@ -10,7 +11,7 @@ export type DialogueTurn=Speak|Listen;
 const s=(audio:string[],answers:string[],pt:string,en:string):Speak=>({kind:"speak",audio,answers,cue:{pt,en}});
 const l=(audio:string[],choices:string[],correct:number,pt="Escolha o que ouviu.",en="Choose what you heard."):Listen=>({kind:"listen",audio,choices,correct,cue:{pt,en}});
 export const islandDialogues:Record<string,DialogueTurn[]>={
- "island.greet":[s(["morning"],["morning","hello"],"Balcão · 9h","Reception · 9 am"),s(["bye"],["bye","greet-day"],"Hora de ir embora.","Time to leave.")],
+ "island.greet":[s(["morning"],["morning","hello"],"Balcão · 9h","Reception · 9 am"),s([],["bye","greet-day"],"Hora de ir embora. Despeça-se primeiro.","Time to leave. Say goodbye first.")],
  "island.courtesy.1":[s(["thanks"],["welcome"],"A pessoa recebeu sua ajuda.","They received your help."),s(["hello"],["excuse","hello"],"O atendente está distraído.","The assistant is distracted.")],
  "island.courtesy.2":[s(["sorry"],["no-problem"],"Foi só um pequeno acidente.","It was only a minor accident."),s(["wait"],["okay","no-problem"],"Você não está com pressa.","You're not in a hurry.")],
  "island.name.1":[s(["your-name"],["my-name"],"Você é Ana.","You are Ana."),s(["meet"],["meet","thanks"],"Primeiro encontro.","First meeting.")],
@@ -36,7 +37,7 @@ export const islandDialogues:Record<string,DialogueTurn[]>={
  "island.help.3":[l(["sit-down","stand-up"],["🧍 🪑","🪑 🧍","🚶 🪑"],1,"Escolha a sequência de ações.","Choose the sequence of actions."),l(["come-in","look-out"],["⚠️ 🚪","🚪 ⚠️","🪑 🚪"],1,"Escolha a sequência de ações.","Choose the sequence of actions."),s(["look-out"],["repeat","slowly","again"],"Você não ouviu bem o aviso.","You didn't hear the warning clearly.")]
 };
 export function dialogueChunk(id:string,locale:TargetLocale):CoreChunk{
- return greetingSegments(locale).flat().find(u=>u.chunk.id===id)?.chunk??regionalUnit(referenceUnit(id),locale);
+ return greetingSegments(locale).flat().find(u=>u.chunk.id===id)?.chunk??regionalUnit(referenceUnit(id.startsWith("island-ref-")?id.slice("island-ref-".length):id),locale);
 }
 export function dialogueTurns(id:string){return islandDialogues[id]??[];}
 // The next prompt may react to a recognised previous answer, never to an
@@ -62,4 +63,29 @@ export function taughtDialogueIds(id:string,locale:TargetLocale){
   if(lesson.id===id)break;
  }
  return known;
+}
+
+// Cumulative conversation is authored from known repertoire, not open-ended chat.
+// Every turn has a communication purpose and one or more acceptable intentions.
+// The amount of talk can grow without making unlearned material mandatory.
+export function dialogueAliases(id:string,locale:TargetLocale){
+ const c=dialogueChunk(id,locale);
+ return [...new Set([locale.startsWith("es")?c.es:c.en,...(locale.startsWith("es")?c.aliasesEs:c.aliasesEn),...greetingNaturalVariants(locale,id)])];
+}
+export function dialogueIntent(turn:DialogueTurn,locale:TargetLocale,text:unknown,known:ReadonlySet<string>){
+ if(turn.kind!=="speak")return "inconclusive" as const;
+ const acceptedIds=new Set(turn.answers.map(id=>dialogueChunk(id,locale).id));
+ const accepted=turn.answers.filter(id=>known.has(dialogueChunk(id,locale).id)).flatMap(id=>dialogueAliases(id,locale));
+ const incompatible=[...known].filter(id=>!acceptedIds.has(id)).flatMap(id=>dialogueAliases(id,locale));
+ return gradeClosedOral(text,accepted,incompatible);
+}
+export function dialoguePlan(id:string,locale:TargetLocale){
+ const known=taughtDialogueIds(id,locale),turns=dialogueTurns(id);
+ const local=id==="island.greet"?known:new Set(islandReferenceLessons.find(l=>l.id===id)?.units.map(u=>u.chunk.id)??[]);
+ const references=new Set(turns.flatMap(t=>[...t.audio,...(t.kind==="speak"?t.answers:[])]).map(id=>dialogueChunk(id,locale).id));
+ return {known,turns,prior:[...references].filter(k=>!local.has(k)&&known.has(k)),unlearned:[...references].filter(k=>!known.has(k)),responseTurns:turns.filter(t=>t.kind==="speak"&&t.audio.length>0).length,initiativeTurns:turns.filter(t=>t.kind==="speak"&&!t.audio.length).length,comprehensionTurns:turns.filter(t=>t.kind==="listen").length};
+}
+export function conversationObservation(answer:string,heard:boolean,initiative:boolean,verdict:"correct"|"incorrect"|"inconclusive"|"unassessed"){
+ if(answer==="speech:unknown"||verdict==="inconclusive"||verdict==="unassessed")return {kind:initiative||heard?"speaking":"reading",result:"unassessed"} as const;
+ return {kind:initiative||heard?"speaking":"reading",result:verdict} as const;
 }

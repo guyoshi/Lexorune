@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "canvas": [
+    1280,
+    720
+  ],
+  "rasterPlateSize": [
+    1672,
+    941
+  ],
+  "order": [
+    "plate",
+    "actors",
+    "foreground"
+  ],
+  "note": "PNG plate contains sky, distant and middle. Do not shift layers inside it independently. Selected foreground assets are independent cutouts for modest parallax. Draw actors before foreground. Scale plate to cover stage and keep foreground at the stage coordinates below.",
+  "scenes": {
+    "beach": {
+      "plate": "beach/raster/plate.png",
+      "framing": "wide",
+      "foreground": {
+        "file": "beach/raster/foreground.svg",
+        "type": "image/svg+xml",
+        "stageBox": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "parallax": 0.65
+      }
+    },
+    "garden": {
+      "plate": "garden/raster/plate.png",
+      "framing": "wide",
+      "foreground": {
+        "file": "garden/raster/foreground.svg",
+        "type": "image/svg+xml",
+        "stageBox": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "parallax": 0.65
+      }
+    },
+    "school-exterior": {
+      "plate": "school-exterior/raster/plate.png",
+      "framing": "wide",
+      "foreground": {
+        "file": "school-exterior/raster/foreground.svg",
+        "type": "image/svg+xml",
+        "stageBox": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "parallax": 0.65
+      }
+    },
+    "street-crossing": {
+      "plate": "street-crossing/raster/plate.png",
+      "framing": "wide",
+      "foreground": {
+        "file": "street-crossing/raster/foreground.svg",
+        "type": "image/svg+xml",
+        "stageBox": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "parallax": 0.55
+      }
+    },
+    "bus-stop": {
+      "plate": "bus-stop/raster/plate.png",
+      "framing": "wide",
+      "foreground": {
+        "file": "bus-stop/raster/foreground.png",
+        "type": "image/png",
+        "stageBox": [
+          1050,
+          480,
+          210,
+          210
+        ],
+        "parallax": 0.6
+      }
+    },
+    "market": {
+      "plate": "market/raster/plate.png",
+      "framing": "wide",
+      "foreground": null
+    },
+    "supermarket": {
+      "plate": "supermarket/raster/plate.png",
+      "framing": "wide",
+      "foreground": null
+    },
+    "shopping-mall": {
+      "plate": "shopping-mall/raster/plate.png",
+      "framing": "wide",
+      "foreground": null
+    },
+    "bedroom": {
+      "plate": "bedroom/raster/plate.png",
+      "framing": "wide",
+      "foreground": null
+    },
+    "bathroom": {
+      "plate": "bathroom/raster/plate.png",
+      "framing": "wide",
+      "foreground": null
+    },
+    "classroom": {
+      "plate": "classroom/raster/plate.png",
+      "framing": "wide",
+      "foreground": null
+    },
+    "office-interview": {
+      "plate": "office-interview/raster/plate.png",
+      "framing": "wide",
+      "foreground": null
+    },
+    "school-hall": {
+      "plate": "school-hall/raster/plate.png",
+      "framing": "wide",
+      "foreground": null
+    },
+    "cafe": {
+      "plate": "cafe/raster/plate.png",
+      "framing": "wide",
+      "foreground": null
+    }
+  }
+}

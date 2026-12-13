@@ -20,7 +20,7 @@ test("all greeting discoveries in both revisions and four variants have contextu
 });
 test("video and photo do not duplicate; errors leave the model and discovery visual intact",()=>{
  const ui=read("src/LessonDiscoveryMedia.tsx");
- assert.match(ui,/if\(!failed&&nativeClipFor\(example\)\)return/);
+ assert.match(ui,/if\(!failed&&\(nativeClipFor\(example\)\|\|released\.length\)\)return/);
  assert.match(ui,/if\(!failed&&preview&&referenceReviewClip\(example\)\)return/);
  assert.match(ui,/return <GreetingDiscoveryPhoto/);
  assert.match(ui,/onUnavailable=\{\(\)=>setFailed\(true\)\}/);

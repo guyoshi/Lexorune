@@ -45,6 +45,28 @@ Deno.serve(async req=>{
   const b=JSON.parse(bodyText);
   if(b.action!=="voice_save"&&bodyText.length>4096)return reply({error:"size"},400);
   if(b.action==="access")return reply({admin:true});
+
+  if(b.action==="native_review_list"){
+   const q=await admin.from("studio_native_media_reviews").select("review_key,status,native_speech,rights,accent,context,playback,note,updated_at").eq("admin_id",uid).limit(1000);
+   return q.error?reply({error:"native_review_unavailable"},503):reply({admin:true,rows:q.data});
+  }
+  if(b.action==="native_review_save"){
+   const allowed=new Set(["review-blender-sprite-fright-hello:v1:en-GB:hello:default","review-life-with-father-morning:v1:en-GB:morning:default","review-nasa-good-afternoon:v1:en-GB:greet-afternoon:default","review-cambridge-evening:v1:en-GB:greet-evening:default","review-love-affair-night:v1:en-GB:greet-night:night-farewell","review-love-affair-goodbye:v1:en-GB:bye:default","review-earnest-day:v1:en-GB:greet-day:default","review-blender-sprite-fright-hello:v1:en-US:hello:default","review-life-with-father-morning:v1:en-US:morning:default","review-nasa-good-afternoon:v1:en-US:greet-afternoon:default","review-cambridge-evening:v1:en-US:greet-evening:default","review-love-affair-night:v1:en-US:greet-night:night-farewell","review-love-affair-goodbye:v1:en-US:bye:default","review-earnest-day:v1:en-US:greet-day:default","review-wikitongues-azariah-hola:v1:es-ES:hello:default","review-wikimania-morning:v1:es-ES:morning:default","review-wikimania-afternoon:v1:es-ES:greet-afternoon:default","review-wikimania-night:v1:es-ES:greet-night:night-arrival","review-educamadrid-adios:v1:es-ES:bye:default","review-wikitongues-azariah-hola:v1:es-MX:hello:default","review-wikimania-morning:v1:es-MX:morning:default","review-wikimania-afternoon:v1:es-MX:greet-afternoon:default","review-wikimania-night:v1:es-MX:greet-night:night-arrival","review-educamadrid-adios:v1:es-MX:bye:default"]);
+   const flags=["native_speech","rights","accent","context","playback"];
+   if(typeof b.review_key!=="string"||!allowed.has(b.review_key)||!["pending","approved","revise","rejected"].includes(b.status)||flags.some(k=>typeof b[k]!=="boolean")||typeof b.note!=="string"||b.note.length>500||b.status==="approved"&&(!flags.every(k=>b[k]===true)||!b.note.trim()))return reply({error:"invalid"},400);
+   const q=await admin.from("studio_native_media_reviews").upsert({admin_id:uid,review_key:b.review_key,status:b.status,native_speech:b.native_speech,rights:b.rights,accent:b.accent,context:b.context,playback:b.playback,note:b.note.trim(),updated_at:new Date().toISOString()},{onConflict:"admin_id,review_key"}).select("review_key,status,native_speech,rights,accent,context,playback,note,updated_at").single();
+   return q.error?reply({error:"native_review_unavailable"},503):reply({admin:true,row:q.data});
+  }
+  if(b.action==="exercise_review_list"){
+   const q=await admin.from("studio_exercise_reviews").select("template_id,template_version,status,reviewed_variant,reviewed_interface,updated_at").eq("admin_id",uid).order("updated_at",{ascending:false}).limit(1000);
+   return q.error?reply({error:"exercise_review_unavailable"},503):reply({admin:true,rows:q.data});
+  }
+  if(b.action==="exercise_review_save"){
+   const templates=new Map<string,number>([["native-discovery",1],["listen-imitate",1],["oral-recall",1],["situational-conversation",1],["combine-chunks",1],["listen-act",2],["repair-conversation",1],["listen-identify",1],["functional-contrast",1],["chunk-transformation",1],["read-act",1],["information-gap",1],["cumulative-recall",1],["retell-experience",1]]);
+   if(typeof b.template_id!=="string"||!templates.has(b.template_id)||templates.get(b.template_id)!==b.template_version||!["pending","approved","revise","rejected"].includes(b.status)||!variants.has(b.reviewed_variant)||b.reviewed_variant==="all"||!["pt-BR","en-GB"].includes(b.reviewed_interface))return reply({error:"invalid"},400);
+   const q=await admin.from("studio_exercise_reviews").upsert({admin_id:uid,template_id:b.template_id,template_version:b.template_version,status:b.status,reviewed_variant:b.reviewed_variant,reviewed_interface:b.reviewed_interface,updated_at:new Date().toISOString()},{onConflict:"admin_id,template_id,template_version"}).select("template_id,template_version,status,reviewed_variant,reviewed_interface,updated_at").single();
+   return q.error?reply({error:"exercise_review_unavailable"},503):reply({admin:true,row:q.data});
+  }
   if(b.action==="voice_save"){
    if(!uuid(b.id)||!uuid(b.session_id)||!uuid(b.recording_id)||!variants.has(b.variant)||b.variant==="all"||typeof b.reference!=="string"||!b.reference.trim()||b.reference.length>160||!probability(b.rigor)||!probability(b.threshold)||!voiceModes.has(b.mode)||!voiceStatuses.has(b.status)||!Number.isInteger(b.elapsed_ms)||b.elapsed_ms<0||b.elapsed_ms>300000)return reply({error:"invalid"},400);
    const result=b.status==="ready"?cleanVoiceResult(b.result):null;

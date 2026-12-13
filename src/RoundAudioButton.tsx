@@ -1,0 +1,15 @@
+import {useEffect,useRef,useState} from "react";
+import type {ButtonHTMLAttributes} from "react";
+import {RuneIcon} from "./RuneIcon";
+import {useUi} from "./lib/i18n";
+import "./round-audio.css";
+type Props=Omit<ButtonHTMLAttributes<HTMLButtonElement>,"children"|"aria-label"|"aria-pressed"> & {kind:"record"|"play";label:string;active?:boolean;pending?:boolean};
+export function RoundAudioButton({kind,label,active=false,pending=false,className="",...props}:Props){
+ return <button {...props} type="button" className={"round-audio round-audio-"+kind+(kind==="record"?" hold-record":"")+" "+className} aria-label={label} title={label} aria-pressed={active} aria-busy={pending||undefined} data-active={active?"true":"false"} data-pending={pending?"true":"false"} data-sfx="none"><RuneIcon name={kind==="record"?"mic":active?"pause":"play"}/></button>;
+}
+export function LocalAudioButton({src,label}:{src:string;label?:string}){
+ const {locale}=useUi(),en=locale==="en-GB",ref=useRef<HTMLAudioElement>(null),[playing,setPlaying]=useState(false),[error,setError]=useState(false);
+ useEffect(()=>{setPlaying(false);setError(false);const el=ref.current;return()=>el?.pause();},[src]);
+ function toggle(){const el=ref.current;if(!el)return;setError(false);if(!el.paused){el.pause();return;}document.querySelectorAll<HTMLAudioElement>("audio[data-round-local]").forEach(a=>{if(a!==el)a.pause();});void el.play().catch(()=>{setPlaying(false);setError(true);});}
+ return <span className="round-local-audio"><audio ref={ref} data-round-local src={src} preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError(true);}}/><RoundAudioButton kind="play" active={playing} label={playing?(en?"Pause audio":"Pausar áudio"):label??(en?"Play audio":"Ouvir áudio")} onClick={toggle}/>{error&&<small role="status">{en?"Audio unavailable.":"Áudio indisponível."}</small>}</span>;
+}

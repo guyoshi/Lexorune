@@ -17,11 +17,11 @@ export function SanctuaryLearner({adventure,onExit}:{adventure:Adventure;onExit:
  const [loaded,setLoaded]=useState<Loaded|null>(null),[error,setError]=useState(false),[retry,setRetry]=useState(0);
  const pending=useRef<Pending|null>(null),alive=useRef(false);
  const args={p_adventure:adventure.id,p_catalogue:npc.cat.revision};
- async function read(context?:Context):Promise<Loaded>{
+ async function read():Promise<Loaded>{
   const client=supabase;if(!client)throw Error("offline");
-  const [route,stream]=await Promise.all([context?Promise.resolve(null):client.rpc("lexorune_locale_route",{p_adventure_id:adventure.id}),client.rpc("lexorune_sanctuary_read_v1",args)]);
-  if(route?.error||stream.error||!stream.data||stream.data.locale!==adventure.target_locale||typeof stream.data.introSeen!=="boolean")throw Error("scope");
-  const current:Context=context??{adventureId:adventure.id,locale:adventure.target_locale as NpcLocale,residents:["rabbit"],evidence:parseRoute(route?.data).filter(p=>p.state==="approved").map(p=>p.id)};
+  const [route,stream]=await Promise.all([client.rpc("lexorune_locale_route",{p_adventure_id:adventure.id}),client.rpc("lexorune_sanctuary_read_v1",args)]);
+  if(route.error||stream.error||!stream.data||stream.data.locale!==adventure.target_locale||typeof stream.data.introSeen!=="boolean")throw Error("scope");
+  const current:Context={adventureId:adventure.id,locale:adventure.target_locale as NpcLocale,residents:["rabbit"],evidence:parseRoute(route.data).filter(p=>p.state==="approved").map(p=>p.id)};
   const replay=replayNpcEvents(npc.cat,{...current,time:"day"},stream.data);
   if(!replay.ok)throw Error("history");
   return {context:current,state:replay.state,introSeen:stream.data.introSeen};
@@ -34,12 +34,13 @@ export function SanctuaryLearner({adventure,onExit}:{adventure:Adventure;onExit:
   try{
    const r=await supabase.rpc("lexorune_sanctuary_append_v1",{...args,p_expected:expected,p_request:request,p_node:node});
    if(r.error)throw r.error;
-   const updated=await read(loaded.context);
-   if(alive.current)setLoaded(updated);
+   // Another device may have advanced the curriculum as well as the dialogue history.
+   const updated=await read();
+   if(alive.current)setLoaded(previous=>({...updated,introSeen:updated.introSeen||previous?.introSeen===true}));
    pending.current=null;
    return updated.state.seen.includes(node);
   }catch{return false;}
  }
  if(!loaded)return <section className="practice"><h2>{sanctuaryName(adventure.target_locale)}</h2>{error?<><p role="alert">{l("Não foi possível abrir a vila ou confirmar seu resgate.","Could not open the village or verify your rescue.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Retry")}</button></>:<p role="status">{l("Abrindo…","Opening…")}</p>}<button className="secondary" onClick={onExit}>{l("Voltar","Back")}</button></section>;
- return <SanctuaryPreview npc={npc} worldTitle={sanctuaryName(adventure.target_locale)} target={loaded.context.locale} state={loaded.state} onState={()=>{}} liveContext={loaded.context} liveCommit={commit} introSeen={loaded.introSeen} onIntroSeen={()=>{void supabase?.rpc("lexorune_sanctuary_intro_v1",args).then(r=>{if(!r.error&&r.data===true&&alive.current)setLoaded(x=>x?{...x,introSeen:true}:x);});}} onExit={onExit} advanced={false} secondResident={false} timeMode="auto" simulatedInterest=""/>;
+ return <SanctuaryPreview npc={npc} worldTitle={sanctuaryName(adventure.target_locale)} target={loaded.context.locale} state={loaded.state} onState={()=>{}} liveContext={loaded.context} liveCommit={commit} introSeen={loaded.introSeen} onIntroSeen={()=>{void Promise.resolve(supabase?.rpc("lexorune_sanctuary_intro_v1",args)).then(r=>{if(r&&!r.error&&r.data===true&&alive.current)setLoaded(x=>x?{...x,introSeen:true}:x);}).catch(()=>{/* The next entry retries an unconfirmed introduction. */});}} onExit={onExit} advanced={false} secondResident={false} timeMode="auto" simulatedInterest=""/>;
 }

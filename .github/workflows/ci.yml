@@ -15,6 +15,10 @@ jobs:
       - run: |
           if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
       - run: npm test
+      - name: Validate registered lesson authoring manifests
+        run: npm run validate:lessons
+      - name: Inventory greeting audio without provider calls
+        run: npm run media:greeting-audio-inventory
       - name: Build configured game and report initial bundle
         run: |
           npm run build -- --manifest

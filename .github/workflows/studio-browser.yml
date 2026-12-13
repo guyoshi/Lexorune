@@ -8,6 +8,18 @@ on:
       - 'src/Studio.tsx'
       - 'src/studio-navigation.css'
       - 'src/lib/studio-navigation.ts'
+      - 'src/StudioExerciseLibrary.tsx'
+      - 'src/StudioLessonAuthoring.tsx'
+      - 'src/LessonFeedback.tsx'
+      - 'src/LessonGuide.tsx'
+      - 'src/lesson-guidance.css'
+      - 'src/lib/worlds/island/greeting-feedback.ts'
+      - 'src/lib/lesson-authoring.ts'
+      - 'src/lib/lesson-manifests.ts'
+      - 'src/lib/worlds/island/greeting-authoring.ts'
+      - 'src/ExerciseMicroTask.tsx'
+      - 'src/lib/exercise-*.ts'
+      - 'src/exercise-library.css'
       - 'src/StudioNativeAi.tsx'
       - 'src/StudioGroqQuota.tsx'
       - 'src/GuardianAudioBeta.tsx'
@@ -89,13 +101,22 @@ jobs:
             for(const [name,opts] of [['desktop',{viewport:{width:1366,height:768}}],['mobile',{...devices['Pixel 7']}]]) {
               const c=await browser.newContext({...opts,locale:"pt-BR"});await seed(c);const p=await c.newPage(),errors=[];
               p.on('pageerror',e=>errors.push(e.message));
+              const exerciseReviews=new Map();
               await c.route('https://studio-fixture.supabase.co/**',async route=>{
                 const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
                 if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
-                const b=route.request().postDataJSON();
+                const request=route.request(),path=new URL(request.url()).pathname;
+                if(request.method()==='GET'&&path.startsWith('/storage/v1/object/'))return route.fulfill({status:404,headers,json:{error:'fixture has no recorded audio'}});
+                if(request.method()==='GET'&&path==='/auth/v1/user')return route.fulfill({status:200,headers,json:{id:'synthetic-user',aud:'authenticated',role:'authenticated',app_metadata:{},user_metadata:{}}});
+                if(path!=='/functions/v1/studio'||request.method()!=='POST')return route.fulfill({status:403,headers,json:{admin:false}});
+                const b=request.postDataJSON();
+                assert.ok(b&&typeof b==='object','Studio request must be JSON');
                 assert.match(route.request().headers().authorization??'',/^Bearer .+\.fixture$/);assert.equal(route.request().headers().apikey,'sb_publishable_studio_fixture');
                 if(b.action==='access')return route.fulfill({status:200,headers,json:{admin:true}});
                 if(b.action==='snapshot')return route.fulfill({status:200,headers,json:{admin:true,metrics,validations:[],asOf:'2026-01-07T12:00:00Z'}});
+                if(b.action==='native_review_list')return route.fulfill({status:200,headers,json:{admin:true,rows:[]}});
+                if(b.action==='exercise_review_list')return route.fulfill({status:200,headers,json:{admin:true,rows:[...exerciseReviews.values()]}});
+                if(b.action==='exercise_review_save'){const {action,...v}=b;const row={...v,updated_at:'2026-12-13T01:00:00Z'};exerciseReviews.set(v.template_id+':'+v.template_version,row);return route.fulfill({status:200,headers,json:{admin:true,row}});}
                 if(b.action==='save'){const {action,...v}=b;return route.fulfill({status:200,headers,json:{admin:true,validation:{...v,updated_at:'2026-01-07T12:01:00Z'}}});}
                 return route.fulfill({status:403,headers,json:{admin:false}});
               });
@@ -180,12 +201,12 @@ jobs:
               const fit=async()=>{const d=await p.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.w+2,JSON.stringify(d));};
               await fit();
               const studioNav=p.locator('.studio-nav');
-              const {studioGroups,studioTools,studioGroupFor}=await import('./src/lib/studio-navigation.ts');
+              const {studioGroups,studioTools,studioGroupFor,studioModuleFor,studioPrimaryTools}=await import('./src/lib/studio-navigation.ts');
               const goSection=async(id,label)=>{
                 await studioNav.locator('[data-studio-group="'+studioGroupFor(id)+'"]').click();
                 if(id!=='overview'){
                   const group=studioGroups.find(g=>g.id===studioGroupFor(id));
-                  if(id!==group.landing)await p.locator('.studio-content [data-studio-tool="'+id+'"]').click();
+                  if(id!==group.landing){const primary=studioModuleFor(id);await p.locator('.studio-content [data-studio-tool="'+primary+'"]').click();if(primary!==id)await p.locator('.studio-content [data-studio-subtool="'+id+'"]').click();}
                 }
                 await p.locator('.studio-content[data-studio-page="'+id+'"]').waitFor();
               };
@@ -195,7 +216,7 @@ jobs:
               // Every tool is discoverable under exactly one visible category.
               for(const g of studioGroups.filter(x=>x.id!=='home')){
                 await studioNav.locator('[data-studio-group="'+g.id+'"]').click();
-                assert.equal(await p.locator('.studio-content [data-studio-tool]').count(),studioTools.filter(t=>t.group===g.id).length);
+                assert.equal(await p.locator('.studio-content [data-studio-tool]').count(),studioPrimaryTools(g.id).length);
                 await fit();
               }
               await goSection('diagnostics','Diagnóstico');
@@ -237,10 +258,34 @@ jobs:
               await goSection('lessons','Aulas');
               await p.getByLabel('Modo',{exact:true}).selectOption('retention');
               await fit();
+              await goSection('exercises','Biblioteca de exercícios');
+              await p.getByRole('heading',{name:'Biblioteca de exercícios',exact:true}).waitFor();
+              await p.getByLabel('Modelo',{exact:true}).selectOption('functional-contrast');
+              await p.getByRole('button',{name:'Experimentar',exact:true}).click();
+              const {dialogueChunk:exerciseChunk}=await import('./src/lib/worlds/island/reference-dialogues.ts');
+              const {target:exerciseTarget}=await import('./src/lib/early-island.ts');
+              await p.getByRole('button',{name:exerciseTarget(exerciseChunk('morning','en-GB'),'en-GB'),exact:true}).click();
+              await p.getByRole('button',{name:'Verificar',exact:true}).click();
+              await p.getByRole('status').filter({hasText:'Correto!'}).waitFor();
+              await p.getByRole('button',{name:'Continuar',exact:true}).click();
+              await p.getByLabel('Decisão central',{exact:true}).selectOption('approved');
+              await p.getByRole('button',{name:'Salvar decisão central',exact:true}).click();
+              await p.getByText('Decisão registrada: Aprovado', {exact:false}).waitFor();
+              await goSection('exercises','Biblioteca de exercícios');
+              await p.getByLabel('Modelo',{exact:true}).selectOption('functional-contrast');
+              await p.getByText('Decisão registrada: Aprovado',{exact:false}).waitFor();
+              await fit();
+              await goSection('authoring','Contrato de autoria');
+              await p.getByRole('heading',{name:'Contrato de autoria',exact:true}).waitFor();
+              await p.getByText('Aprovações consultadas no servidor.',{exact:true}).waitFor();
+              await p.getByText('0 erros',{exact:true}).waitFor();
+              await p.getByLabel('Variante de autoria').selectOption('es-MX');
+              await fit();
               await goSection('greetings','Cumprimentos');
               const revised=p.locator('.studio-card').filter({has:p.getByRole('heading',{name:'Nova aula de Cumprimentos',exact:true})});
               await revised.getByLabel('Variante da nova aula').selectOption(name==='mobile'?'es-MX':'en-GB');
               await revised.getByRole('button',{name:'Experimentar nova aula'}).click();
+              await revised.locator('.lesson-guide').waitFor();
               await revised.getByRole('button',{name:'Iniciar missão'}).click();
               await revised.locator('[data-kind="discover"]').waitFor();
               await revised.getByRole('button',{name:'Continuar',exact:true}).click();
@@ -284,7 +329,9 @@ jobs:
               await runBank('practice',2);
               await revised.getByRole('heading',{name:'Na vida real',exact:true}).waitFor();
               assert.equal(await revised.getByRole('button',{name:'Ouvir interlocutor'}).isEnabled(),true);
-              await revised.getByRole('button',{name:'Não posso gravar agora',exact:true}).click();
+              for(let i=0;i<2;i++)await revised.getByRole('button',{name:'Não posso gravar agora',exact:true}).click();
+              await revised.getByText('Interações verificadas', {exact:false}).waitFor();
+              await revised.getByRole('button',{name:'Continuar',exact:true}).click();
               await revised.getByRole('heading',{name:'Crie frases',exact:true}).waitFor();
               for(const id of ['greet-day']){
                 const chunk=greetingActivities(targetLocale,'practice').find(a=>a.chunk.id===id).chunk;
@@ -391,7 +438,8 @@ jobs:
                     const phrase=await room.locator('.sound-hunt p[lang]').innerText();
                     const label=phrase.includes('water')?'Água':phrase.includes('map')?'Mapa':'Passagem';
                     await room.getByRole('button',{name:label,exact:true}).click();
-                    await room.getByRole('button',{name:'Continuar',exact:true}).click();
+                    await room.locator('.hunt-chip.ok').waitFor();
+                    if(i<5)await room.locator('.hunt-chip.ok').waitFor({state:'detached'});
                   }
                   await room.getByRole('heading',{name:'Tesouros encontrados!'}).waitFor();
                   await room.getByText('0 acertos de primeira sem texto',{exact:true}).waitFor();
@@ -433,16 +481,18 @@ jobs:
                   const film=room.getByRole('button',{name:/A Glass of Water/});
                   await film.waitFor();
                   assert.equal(await room.locator('.room-empty').count(),0);
+                  const filmAudioResponse=p.waitForResponse(r=>/a-glass-of-water\.en\.webm$/.test(new URL(r.url()).pathname)&&r.ok());
                   await film.click();
                   await room.locator('.film-live-canvas svg').waitFor();
+                  await filmAudioResponse;
                   const audio=room.locator('.room-film audio');
                   await audio.waitFor();
-                  assert.match(await audio.getAttribute('src'),/a-glass-of-water\.en\.webm$/);
+                  assert.match(await audio.getAttribute('src'),/^(?:blob:|.*a-glass-of-water\.en\.webm$)/);
                   await audio.evaluate(a=>{if(a.readyState>=1)return;return new Promise((ok,fail)=>{a.addEventListener('loadedmetadata',ok,{once:true});a.addEventListener('error',()=>fail(Error('film audio unavailable')),{once:true});});});
                   assert.ok(await audio.evaluate(a=>Number.isFinite(a.duration)&&a.duration>0));
                   await room.getByRole('button',{name:'Transcrição',exact:true}).click();
                   await room.locator('.film-transcript').getByText(/Good morning!/).first().waitFor();
-                  await room.getByRole('button',{name:'Coleção',exact:true}).click();
+                  await room.getByRole('button',{name:'Voltar à coleção',exact:true}).click();
                   await film.waitFor();
                 }else throw Error('unhandled room '+title);
                 await p.screenshot({path:'studio-'+name+'-'+title.replaceAll(' ','-')+'.png'});
