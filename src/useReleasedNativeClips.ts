@@ -8,7 +8,7 @@ export function useReleasedNativeClips(example:NativeExampleKey){
  const [result,setResult]=useState<{scope:string;clips:LicensedNativeClip[]}>({scope:"",clips:[]});
  useEffect(()=>{let active=true;setResult({scope,clips:[]});const matching=stagedNativeClips.filter(c=>c.phase===example.phase&&c.chunk===example.chunk&&c.variant===example.variant&&c.phrase===example.phrase);
   if(!supabase||!matching.length)return;
-  void supabase.from("native_media_release_keys").select("review_key").in("review_key",matching.map(c=>c.reviewKey)).then(r=>{if(active&&!r.error)setResult({scope,clips:eligibleStagedClips(example,r.data.map(x=>x.review_key),matching)});}).catch(()=>{});
+  void Promise.resolve(supabase.from("native_media_release_keys").select("review_key").in("review_key",matching.map(c=>c.reviewKey))).then(r=>{if(active&&!r.error)setResult({scope,clips:eligibleStagedClips(example,r.data.map(x=>x.review_key),matching)});}).catch(()=>{});
   return()=>{active=false;};
  },[scope]);
  return result.scope===scope?result.clips:[];

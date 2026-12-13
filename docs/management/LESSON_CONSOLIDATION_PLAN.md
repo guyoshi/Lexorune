@@ -63,3 +63,5 @@ Status: plano de execução, decisões de direção aprovadas por Gui em 12–13
 
 - Supabase Lexorune: migration 20261213024046 aplicada, revisão privada com RLS, chaves somente leitura authenticated e sem acesso anon; contagem inicial 0/0. Studio v16 ACTIVE, JWT true, código anterior implantado preservado com adição dos dois handlers. Revogação também cobre exclusão/cascade da conta (migração 20261213024129). Nenhuma sessão real de administrador testada.
 - Fixture reference browser atualizada para dois turnos do diálogo e botão Continuar após resumo, sem fingir fala verificada. CI inclui inventário de áudio offline.
+
+- Primeira execução Foundation 49057600077: 693/694; teste estático antigo esperava seleção sem chaves de liberação e typecheck apontou PromiseLike do PostgREST. Corrigidos sem alterar aprovação ou fallback; nova execução necessária.
