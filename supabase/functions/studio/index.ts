@@ -110,6 +110,10 @@ Deno.serve(async req=>{
    const q=await admin.rpc("studio_quality_classify",{p_admin:uid,p_key:b.key,p_decision:b.decision});
    return q.error||q.data!==true?reply({error:"quality_unavailable"},503):reply({admin:true,saved:true});
   }
+  if(b.action==="learning_metrics_v1"){
+   const q=await admin.rpc("studio_learning_metrics_v1",{p_admin:uid});
+   return q.error?reply({error:"metrics_unavailable"},503):reply({admin:true,report:q.data});
+  }
   if(b.action==="snapshot"){
    const [m,v]=await Promise.all([admin.rpc("studio_metrics",{p_admin:uid}),admin.from("studio_validation").select("build_id,test_key,device,variant,status,note,updated_at").eq("admin_id",uid).order("updated_at",{ascending:false}).limit(300)]);
    if(m.error||v.error)return reply({error:"unavailable"},503);
