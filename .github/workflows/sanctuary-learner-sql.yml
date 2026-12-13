@@ -1,0 +1,50 @@
+name: Lexovila learner persistence regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sanctuary-learner-sql.yml'
+      - 'scripts/sanctuary-learner-fixture.mjs'
+      - 'supabase/staging/sanctuary_learner_regression.sql'
+      - 'supabase/staging/greeting_fixture_prelude.sql'
+      - 'supabase/migrations/**'
+      - 'src/SanctuaryLearner.tsx'
+      - 'src/lib/npc/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_fixture_only
+          POSTGRES_DB: lexorune_greeting_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d lexorune_greeting_fixture"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply exact learner DDL and run isolated regression
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGDATABASE: lexorune_greeting_fixture
+          PGUSER: postgres
+          PGPASSWORD: local_fixture_only
+        run: |
+          set -euo pipefail
+          node scripts/sanctuary-learner-fixture.mjs > "$RUNNER_TEMP/sanctuary-base.sql"
+          psql -X -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/sanctuary-base.sql"
+          psql -X -v ON_ERROR_STOP=1 -f supabase/staging/sanctuary_learner_regression.sql
