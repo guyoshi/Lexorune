@@ -5,7 +5,8 @@ on:
     paths:
       - '.github/workflows/sanctuary-learner-sql.yml'
       - 'scripts/sanctuary-learner-fixture.mjs'
-      - 'supabase/staging/sanctuary_learner_regression.sql'
+      - 'supabase/staging/sanctuary_learner*.sql'
+      - 'scripts/sanctuary-learner-concurrency.sh'
       - 'supabase/staging/greeting_fixture_prelude.sql'
       - 'supabase/migrations/**'
       - 'src/SanctuaryLearner.tsx'
@@ -48,3 +49,4 @@ jobs:
           node scripts/sanctuary-learner-fixture.mjs > "$RUNNER_TEMP/sanctuary-base.sql"
           psql -X -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/sanctuary-base.sql"
           psql -X -v ON_ERROR_STOP=1 -f supabase/staging/sanctuary_learner_regression.sql
+          bash scripts/sanctuary-learner-concurrency.sh
