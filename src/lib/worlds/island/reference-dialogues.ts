@@ -10,7 +10,7 @@ export type DialogueTurn=Speak|Listen;
 const s=(audio:string[],answers:string[],pt:string,en:string):Speak=>({kind:"speak",audio,answers,cue:{pt,en}});
 const l=(audio:string[],choices:string[],correct:number,pt="Escolha o que ouviu.",en="Choose what you heard."):Listen=>({kind:"listen",audio,choices,correct,cue:{pt,en}});
 export const islandDialogues:Record<string,DialogueTurn[]>={
- "island.greet":[s(["morning"],["morning","hello"],"Balcão · 9h","Reception · 9 am"),s(["bye"],["bye","greet-day"],"Hora de ir embora.","Time to leave.")],
+ "island.greet":[s(["morning"],["morning","hello"],"Balcão · 9h","Reception · 9 am"),s([],["bye","greet-day"],"Hora de ir embora. Despeça-se primeiro.","Time to leave. Say goodbye first.")],
  "island.courtesy.1":[s(["thanks"],["welcome"],"A pessoa recebeu sua ajuda.","They received your help."),s(["hello"],["excuse","hello"],"O atendente está distraído.","The assistant is distracted.")],
  "island.courtesy.2":[s(["sorry"],["no-problem"],"Foi só um pequeno acidente.","It was only a minor accident."),s(["wait"],["okay","no-problem"],"Você não está com pressa.","You're not in a hurry.")],
  "island.name.1":[s(["your-name"],["my-name"],"Você é Ana.","You are Ana."),s(["meet"],["meet","thanks"],"Primeiro encontro.","First meeting.")],
