@@ -1,3 +1,5 @@
+import {applyMediaSpeed,mediaSpeed} from "../media-speed.ts";
+import type {MediaSpeed} from "../media-speed.ts";
 import type {Book} from "./model.ts";
 import type {AudioState} from "../speech.ts";
 export function bookAudioCue(book:Book,page:number,segment:number){
@@ -7,6 +9,8 @@ export function bookAudioCue(book:Book,page:number,segment:number){
 export function bookAudioManifest(book:Book){return book.pages.flatMap((page,p)=>page.map((segment,i)=>({path:bookAudioCue(book,p,i),locale:book.locale,page:p+1,speaker:segment.speaker??"narrator",text:segment.text}))).filter(x=>!!x.path);}
 export function createRecordedBookPlayer(makeAudio:(path:string)=>HTMLAudioElement=path=>new Audio(path),timeoutMs=90000,retries=2,retryDelayMs=400){
  // One reusable element: lets the next cue start from the previous "ended" event even with the screen off.
+ let rate:MediaSpeed=1;
+ function setRate(value:MediaSpeed){rate=mediaSpeed(value);applyMediaSpeed(el,rate);}
  let el:HTMLAudioElement|null=null,current:{audio:HTMLAudioElement;timer:ReturnType<typeof setTimeout>}|null=null;
  function detach(){const old=current;current=null;if(!old)return null;clearTimeout(old.timer);old.audio.onended=null;old.audio.onerror=null;return old.audio;}
  function stop(){const audio=detach();if(!audio)return;audio.pause();audio.removeAttribute("src");audio.load();}
@@ -14,8 +18,8 @@ export function createRecordedBookPlayer(makeAudio:(path:string)=>HTMLAudioEleme
   detach();
   try{
    if(!el)el=makeAudio(path);else{el.src=path;}
-   const audio=el;audio.preload="auto";let attempt=0;
-   const entry:{audio:HTMLAudioElement;timer:ReturnType<typeof setTimeout>}={audio,timer:setTimeout(()=>finish("fallback"),timeoutMs)};current=entry;
+   const audio=el;audio.preload="auto";applyMediaSpeed(audio,rate);let attempt=0;
+   const entry:{audio:HTMLAudioElement;timer:ReturnType<typeof setTimeout>}={audio,timer:setTimeout(()=>finish("fallback"),timeoutMs/.7)};current=entry;
    const finish=(state:"played"|"fallback")=>{if(current!==entry)return;detach();notify(state);};
    // A failed load/play is retried silently a few times before the learner sees a fallback.
    const fail=()=>{
@@ -23,15 +27,15 @@ export function createRecordedBookPlayer(makeAudio:(path:string)=>HTMLAudioEleme
     if(attempt>=retries){finish("fallback");return;}
     attempt++;clearTimeout(entry.timer);entry.timer=setTimeout(()=>{
      if(current!==entry)return;
-     entry.timer=setTimeout(()=>finish("fallback"),timeoutMs);
-     try{audio.load();void audio.play().catch(fail);}catch{finish("fallback");}
+     entry.timer=setTimeout(()=>finish("fallback"),timeoutMs/.7);
+     try{audio.load();applyMediaSpeed(audio,rate);void audio.play().catch(fail);}catch{finish("fallback");}
     },retryDelayMs*attempt);
    };
    audio.onended=()=>finish("played");audio.onerror=fail;notify("playing");
    void audio.play().catch(fail);
   }catch{stop();notify("fallback");}
  }
- return {play,stop};
+ return {play,stop,setRate};
 }
 type MediaHandlers={play?:()=>void;pause?:()=>void;next?:()=>void;previous?:()=>void};
 /** Lock-screen / notification controls for the audiobook (Media Session API). Safe no-op where unsupported. */
