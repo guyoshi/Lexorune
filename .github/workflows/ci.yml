@@ -17,6 +17,8 @@ jobs:
       - run: npm test
       - name: Validate registered lesson authoring manifests
         run: npm run validate:lessons
+      - name: Inventory greeting audio without provider calls
+        run: npm run media:greeting-audio-inventory
       - name: Build configured game and report initial bundle
         run: |
           npm run build -- --manifest
