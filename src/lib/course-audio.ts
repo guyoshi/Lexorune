@@ -1,3 +1,5 @@
+import {applyMediaSpeed,mediaSpeed} from "./media-speed.ts";
+import type {MediaSpeed} from "./media-speed.ts";
 import {beginSpeechDucking,coursePlaybackContext} from "./sfx.ts";
 import {supabase} from "./supabase";
 import {courseAudioBucket,courseAudioKey} from "./audio-key";
@@ -20,10 +22,11 @@ export function createCourseAudioPlayer({playbackTimeoutMs=30000,speechTimeoutMs
  function unduck(){release?.();release=null;}
  function clear(){if(timer!==null){clearTimeout(timer);timer=null;}if(source){source.onended=null;try{source.stop();}catch{}source.disconnect();source=null;}if(player){player.onended=null;player.onerror=null;player.pause();player.removeAttribute("src");player=null;}if(url){URL.revokeObjectURL(url);url=null;}}
  function stop(){token++;clear();speech.stop();unduck();}
- function play(text:string,locale:string,notify:(state:AudioState)=>void){
+ function play(text:string,locale:string,notify:(state:AudioState)=>void,rate:MediaSpeed=1){
+  rate=mediaSpeed(rate);
   stop();release=beginSpeechDucking();const current=token;let fallbackStarted=false;
   const active=()=>current===token&&!fallbackStarted&&!document.hidden;
-  const fallback=()=>{if(current!==token||fallbackStarted)return;fallbackStarted=true;clear();if(document.hidden){unduck();notify("fallback");return;}speech.play(text,locale,state=>{if(current===token){if(state!=="playing")unduck();notify(state);}});};
+  const fallback=()=>{if(current!==token||fallbackStarted)return;fallbackStarted=true;clear();if(document.hidden){unduck();notify("fallback");return;}speech.play(text,locale,state=>{if(current===token){if(state!=="playing")unduck();notify(state);}},rate);};
   const finish=()=>{if(active()){clear();unduck();notify("played");}};
   if(!supabase||typeof Audio==="undefined"){fallback();return;}
   const client=supabase;notify("playing");timer=setTimeout(fallback,15000);
@@ -31,12 +34,12 @@ export function createCourseAudioPlayer({playbackTimeoutMs=30000,speechTimeoutMs
    const key=await courseAudioKey(locale,text);const clip=await downloadWithRetry(()=>client.storage.from(courseAudioBucket).download(key),active);
    if(!active())return;if(!clip){fallback();return;}
    const context=coursePlaybackContext();
-   if(context){try{
+   if(context&&rate===1){try{
     const decoded=await context.decodeAudioData(await clip.arrayBuffer());
     if(!active())return;
-    if(context.state==="running"){clear();source=context.createBufferSource();source.buffer=decoded;source.connect(context.destination);source.onended=finish;timer=setTimeout(fallback,playbackTimeoutMs);source.start();return;}
+    if(context.state==="running"){clear();source=context.createBufferSource();source.buffer=decoded;source.connect(context.destination);source.onended=finish;timer=setTimeout(fallback,playbackTimeoutMs/rate);source.start();return;}
    }catch{if(!active())return;clear();}}
-   if(!active())return;clear();url=URL.createObjectURL(clip);player=new Audio(url);player.onended=finish;player.onerror=fallback;timer=setTimeout(fallback,playbackTimeoutMs);await player.play();
+   if(!active())return;clear();url=URL.createObjectURL(clip);player=new Audio(url);applyMediaSpeed(player,rate);player.onended=finish;player.onerror=fallback;timer=setTimeout(fallback,playbackTimeoutMs/rate);await player.play();
   }catch{fallback();}})();
  }
  return {play,stop};
