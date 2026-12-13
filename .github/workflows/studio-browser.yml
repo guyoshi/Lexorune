@@ -448,6 +448,8 @@ jobs:
                   assert.equal(await room.locator('.hunt-confetti i').count(),24);
                   await p.screenshot({path:'studio-'+name+'-sound-hunt-results.png'});
                   await room.locator('.hunt-result').getByRole('button',{name:'Voltar ao salão'}).click();
+                  // Moving targets pulse indefinitely; exercise the real game in its supported reduced-motion mode.
+                  await p.emulateMedia({reducedMotion:'reduce'});
                   await room.getByRole('button',{name:/Mercado Encantado|Enchanted Market/}).click();
                   const market=room.frameLocator('iframe.market-game-frame');
                   await market.locator('#begin').waitFor();
@@ -478,6 +480,7 @@ jobs:
                   await p.screenshot({path:'studio-'+name+'-mercado-results.png'});
                   await market.locator('#market-exit').click();
                   await room.locator('iframe.market-game-frame').waitFor({state:'detached'});
+                  await p.emulateMedia({reducedMotion:'no-preference'});
                 }else if(title==='Cinema'){
                   // Editorial preview now has a real, local authored film and external catalogue.
                   const film=room.getByRole('button',{name:/A Glass of Water/});
