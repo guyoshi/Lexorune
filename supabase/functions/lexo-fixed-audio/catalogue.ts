@@ -1,3 +1,4 @@
+import {lexoFixedLines,lexoVoiceIds} from "../../../src/lib/lexo-fixed-audio.ts";
 // Exact, closed support-language lines. Changing text or voice changes approval digest.
 export const fixedGreetingLines=[
   {
@@ -51,4 +52,6 @@ export function fixedGreetingConfig(now:number,paidConfirmed:boolean){
  const model=now<Date.UTC(2027,0,1)?"s3-pro-free":"s3-pro";
  return {model,permitted:model==="s3-pro-free"||paidConfirmed,pricePerMillion:model==="s3-pro-free"?0:15};
 }
-export async function fixedGreetingDigest(model:string,maxBytes:number){return hash(JSON.stringify([fixedGreetingLines,fixedGreetingVoices,model,maxBytes]));}
+export const fixedAudioLines=lexoFixedLines();
+export const fixedAudioVoices=lexoVoiceIds;
+export async function fixedGreetingDigest(model:string,maxBytes:number){return hash(JSON.stringify([fixedAudioLines,fixedAudioVoices,model,maxBytes]));}

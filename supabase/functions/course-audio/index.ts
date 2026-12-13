@@ -8,7 +8,7 @@ function config(){
  let voices:Record<string,string>={};try{const v=JSON.parse(Deno.env.get("FISH_AUDIO_VOICES_JSON")??"{}");if(v&&typeof v==="object"&&!Array.isArray(v))voices=Object.fromEntries(audioLocales.filter(l=>typeof v[l]==="string"&&/^[a-zA-Z0-9_-]{1,128}$/.test(v[l])).map(l=>[l,v[l]]));}catch{}
  const {model,modelValid,pricePerMillion}=resolveFishModel(Deno.env.get("FISH_AUDIO_MODEL")??"");
  const maxBytes=Number(Deno.env.get("FISH_AUDIO_MAX_TOTAL_BYTES")??"0");
- return {voices,model,modelValid,pricePerMillion,maxBytes,budgetValid:Number.isSafeInteger(maxBytes)&&maxBytes>0&&maxBytes<=10000000,keyPresent:!!Deno.env.get("FISH_AUDIO_API_KEY"),enabled:Deno.env.get("FISH_AUDIO_GENERATION_ENABLED")==="true",approved:Deno.env.get("FISH_AUDIO_APPROVED_CATALOG")??""};
+ return {voices,model,modelValid,pricePerMillion,maxBytes,paidConfirmed:Deno.env.get("FISH_AUDIO_PAID_CONFIRMED")==="true",budgetValid:Number.isSafeInteger(maxBytes)&&maxBytes>0&&maxBytes<=10000000,keyPresent:!!Deno.env.get("FISH_AUDIO_API_KEY"),enabled:Deno.env.get("FISH_AUDIO_GENERATION_ENABLED")==="true",approved:Deno.env.get("FISH_AUDIO_APPROVED_CATALOG")??""};
 }
 function adminClient(){
  let secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??"";
@@ -33,7 +33,7 @@ Deno.serve(async req=>{
   const body=JSON.parse(raw);const c=config(),cat=await cache;
   // Approval includes catalogue, voice IDs and model. No paid call without explicit server-side activation.
   const digest=await sha256(JSON.stringify([cat.digest,c.model,audioLocales.map(l=>c.voices[l]??"")]));
-  const enabled=c.enabled&&c.keyPresent&&c.modelValid&&c.budgetValid&&c.approved===digest&&audioLocales.every(l=>!!c.voices[l]);
+  const enabled=c.enabled&&c.keyPresent&&c.modelValid&&(c.model==="s3-pro-free"||c.paidConfirmed)&&c.budgetValid&&c.approved===digest&&audioLocales.every(l=>!!c.voices[l]);
   if(body.action==="plan"){
    const ledger=await admin.from("audio_generation_ledger").select("asset_key,state,bytes,model,voice_id").limit(10000);if(ledger.error)return reply({error:"ledger"},503);
    const map=new Map(ledger.data.map(row=>[row.asset_key,row]));

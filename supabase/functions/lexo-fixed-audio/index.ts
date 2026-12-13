@@ -1,5 +1,5 @@
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
-import {fixedGreetingLines,fixedGreetingVoices,fixedGreetingKey,fixedGreetingConfig,fixedGreetingDigest} from "./catalogue.ts";
+import {fixedAudioLines,fixedAudioVoices,fixedGreetingKey,fixedGreetingConfig,fixedGreetingDigest} from "./catalogue.ts";
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
 const bucket="lexorune-fixed-lexo-audio";
 Deno.serve(async req=>{
@@ -21,17 +21,19 @@ Deno.serve(async req=>{
   if(body.action==="plan"){
    if(user.data.user.id!==Deno.env.get("LEXORUNE_AUDIO_ADMIN_ID"))return reply({error:"forbidden"},403);
    const ledger=await admin.from("lexo_fixed_audio_ledger").select("asset_key,state,bytes,model").limit(1000);if(ledger.error)return reply({error:"ledger"},503);
-   const rows=await Promise.all(fixedGreetingLines.map(async r=>{const key=await fixedGreetingKey(r.locale,r.text);return {...r,key,bytes:new TextEncoder().encode(r.text).length,state:ledger.data.find(x=>x.asset_key===key)?.state??"missing"};}));
+   const rows=await Promise.all(fixedAudioLines.map(async r=>{const key=await fixedGreetingKey(r.locale,r.text);return {...r,key,bytes:new TextEncoder().encode(r.text).length,state:ledger.data.find(x=>x.asset_key===key)?.state??"missing"};}));
    return reply({admin:true,enabled,model:policy.model,pricePerMillion:policy.pricePerMillion,digest,maxBytes:budgetValid?budget:0,usedBytes:ledger.data.reduce((s,x)=>s+x.bytes,0),rows});
   }
-  if(body.action!=="play"||Object.keys(body).some(k=>!["action","line_id","locale"].includes(k)))return reply({error:"action"},400);
-  const asset=fixedGreetingLines.find(r=>r.id===body.line_id&&r.locale===body.locale);if(!asset)return reply({error:"not_in_catalogue"},400);
-  const key=await fixedGreetingKey(asset.locale,asset.text),voice=fixedGreetingVoices[asset.locale],bytes=new TextEncoder().encode(asset.text).length;
+  if(!["play","generate"].includes(body.action)||Object.keys(body).some(k=>!["action","line_id","locale","confirm"].includes(k)))return reply({error:"action"},400);
+  const generating=body.action==="generate";
+  if(generating&&(user.data.user.id!==Deno.env.get("LEXORUNE_AUDIO_ADMIN_ID")||body.confirm!==true))return reply({error:"forbidden"},403);
+  const asset=fixedAudioLines.find(r=>r.id===body.line_id&&r.locale===body.locale);if(!asset)return reply({error:"not_in_catalogue"},400);
+  const key=await fixedGreetingKey(asset.locale,asset.text),voice=fixedAudioVoices[asset.locale],bytes=new TextEncoder().encode(asset.text).length;
   async function signed(){const result=await admin.storage.from(bucket).createSignedUrl(key,120);return result.error||!result.data?.signedUrl?reply({status:"unavailable"},503):reply({status:"ready",url:result.data.signedUrl});}
   const prior=await admin.from("lexo_fixed_audio_ledger").select("state").eq("asset_key",key).maybeSingle();
   if(prior.error)return reply({error:"ledger"},503);
   if(prior.data?.state==="ready")return await signed(); // cached takes remain available with generation disabled
-  if(prior.data||!enabled)return reply({status:"unavailable"});
+  if(prior.data||!enabled||!generating)return reply({status:"unavailable"});
   const reservation=await admin.rpc("reserve_lexo_fixed_audio",{p_key:key,p_locale:asset.locale,p_line:asset.id,p_bytes:bytes,p_model:policy.model,p_voice:voice,p_budget:budget});
   if(reservation.error)return reply({error:"reservation"},503);
   if(reservation.data==="existing")return await signed();
