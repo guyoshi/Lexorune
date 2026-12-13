@@ -19,6 +19,7 @@ jobs:
         run: npm run validate:lessons
       - name: Inventory greeting audio without provider calls
         run: npm run media:greeting-audio-inventory
+      - run: npm run media:island-inventory -- --summary
       - name: Build configured game and report initial bundle
         run: |
           npm run build -- --manifest

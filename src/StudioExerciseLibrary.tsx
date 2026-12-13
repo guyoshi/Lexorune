@@ -1,6 +1,5 @@
 import {RetellExercise} from "./RetellExercise";
 import {RoundAudioButton} from "./RoundAudioButton";
-import {ExerciseAnswer} from "./ExerciseControls";
 import {effectiveExerciseReviews,creatorExerciseApproval} from "./lib/exercise-library";
 import {useEffect,useRef,useState} from "react";
 import {useUi,UiPreviewScope} from "./lib/i18n";
