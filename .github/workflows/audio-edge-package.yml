@@ -1,0 +1,29 @@
+name: Audio Edge package
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/package-audio-edge.mjs'
+      - '.github/workflows/audio-edge-package.yml'
+      - 'supabase/functions/course-audio/**'
+      - 'supabase/functions/lexo-fixed-audio/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: node --experimental-strip-types --test tests/audio-production-catalogue.test.mjs tests/fixed-lexo-greeting.test.mjs
+      - run: node scripts/package-audio-edge.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-edge-package
+          path: audio-edge-package/
+          retention-days: 7
