@@ -448,7 +448,7 @@ jobs:
                   assert.equal(await room.locator('.hunt-confetti i').count(),24);
                   await p.screenshot({path:'studio-'+name+'-sound-hunt-results.png'});
                   await room.locator('.hunt-result').getByRole('button',{name:'Voltar ao salão'}).click();
-                  await room.getByRole('button',{name:/Mercado Encantado/}).click();
+                  await room.getByRole('button',{name:/Mercado Encantado|Enchanted Market/}).click();
                   const market=room.frameLocator('iframe.market-game-frame');
                   await market.locator('#begin').waitFor();
                   await market.locator('#begin').click();

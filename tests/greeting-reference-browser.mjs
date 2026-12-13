@@ -6,10 +6,9 @@ const origin="http://127.0.0.1:5173";
 for(let i=0;i<40;i++){try{if((await fetch(origin+"/tests/studio-preview.html")).ok)break;}catch{}await new Promise(r=>setTimeout(r,500));}
 const browser=await chromium.launch({channel:"chrome",headless:true,args:["--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream"]});
 try{
- for(const variant of ["en-GB","en-US","es-ES","es-MX"]){
- const theme=variant.endsWith("GB")||variant.endsWith("ES")?"light":"dark";
- const ui=variant.endsWith("US")||variant.endsWith("ES")?"en-GB":"pt-BR",en=ui==="en-GB",l=(pt,gb)=>en?gb:pt;
- const c=await browser.newContext({viewport:{width:360,height:640},isMobile:true,hasTouch:true,locale:ui,colorScheme:theme,permissions:["microphone"]});
+ for(const variant of ["en-GB","en-US","es-ES","es-MX"])for(const ui of ["pt-BR","en-GB"]){
+ const en=ui==="en-GB",l=(pt,gb)=>en?gb:pt,mobile=!en,theme=variant.endsWith("GB")||variant.endsWith("ES")?"light":"dark",viewport=mobile?{width:360,height:640}:{width:1280,height:800};
+ const c=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,locale:ui,colorScheme:theme,permissions:["microphone"]});
  await c.addInitScript(({theme,ui})=>{localStorage.setItem("lexorune:ui-locale",ui);},{theme,ui});
  await c.route("https://**/*",r=>r.abort()); // Deliberate external media/network loss. No learner writes or paid services.
  const p=await c.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));p.setDefaultTimeout(12000);
@@ -24,20 +23,20 @@ try{
   await card.locator('progress[value="'+i+'"]').waitFor();await card.locator('[data-kind="'+a.kind+'"]').waitFor();
   if(i===0){
    const b=card.locator(".lesson-primary");await b.scrollIntoViewIfNeeded();
-   const pos=await b.boundingBox();assert.ok(pos&&pos.y>=0&&pos.y+pos.height<=640+2,"CTA not visible");
+   const pos=await b.boundingBox();assert.ok(pos&&pos.y>=0&&pos.y+pos.height<=viewport.height+2,"CTA not visible");
    assert.equal(await p.locator("html").getAttribute("data-theme"),theme);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),"horizontal overflow");
-   await p.screenshot({path:"reference-"+variant+"-"+theme+".png"});
+   await p.screenshot({path:"reference-"+variant+"-"+ui+"-"+theme+".png"});
   }
   if(a.kind==="discover")await click("Continuar","Continue");
   else if(a.kind==="repeat"){
    const advance=card.getByRole("button",{name:l("Já pratiquei","I've practised"),exact:true});assert.equal(await advance.isEnabled(),false);
-   if(i===1&&variant==="en-GB"){
+   if(i===1&&variant==="en-GB"&&ui==="pt-BR"){
     // Real MediaRecorder in Chrome with a synthetic microphone, not a human pronunciation validation.
-    const rec=card.locator(".hold-record");await rec.scrollIntoViewIfNeeded();const box=await rec.boundingBox();assert.ok(box);
+    const rec=card.locator(".round-audio-record");await rec.scrollIntoViewIfNeeded();const box=await rec.boundingBox();assert.ok(box);assert.equal(await rec.innerText(),"");assert.equal(Math.round(box.width),Math.round(box.height));const idleColor=await rec.evaluate(el=>getComputedStyle(el).backgroundColor);
     await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();
-    await card.getByRole("button",{name:"Solte para parar"}).waitFor();await p.waitForTimeout(1400);await p.mouse.up();
-    await card.getByRole("button",{name:"Apagar gravação"}).waitFor();
+    await card.getByRole("button",{name:"Solte para parar"}).waitFor();assert.equal(await rec.getAttribute("data-active"),"true");await p.waitForTimeout(1400);assert.notEqual(await rec.evaluate(el=>getComputedStyle(el).backgroundColor),idleColor);await p.mouse.up();
+    await card.getByRole("button",{name:"Apagar gravação"}).waitFor();assert.equal(await rec.getAttribute("data-active"),"false");
     await p.waitForFunction(()=>!document.querySelector(".lesson-primary").disabled);
     await click("Apagar gravação","Delete recording");await p.waitForFunction(()=>document.querySelector(".lesson-primary").disabled);
    }
@@ -63,7 +62,7 @@ try{
   await click("Continuar","Continue");await card.getByRole("heading",{name:l("Prévia concluída","Preview complete"),exact:true}).waitFor();await click("Continuar","Continue");
  }
  assert.equal(await card.locator(".phase-checklist .is-done").count(),5);await card.getByText(l("Refazer etapas","Repeat stages"),{exact:true}).click();await card.locator(".phase-replay-options").getByRole("button",{name:l("Na vida real","Real life"),exact:true}).click();await card.getByRole("heading",{name:l("Na vida real","Real life"),exact:true}).waitFor();for(let turn=0;turn<2;turn++)await click("Não posso gravar agora","I can't record right now");await click("Continuar","Continue");await card.locator(".phase-checklist .is-done").nth(4).waitFor();assert.equal(await card.locator(".phase-checklist .is-done").count(),5);
- assert.deepEqual(errors,[]);await p.screenshot({path:"reference-"+variant+"-complete.png"});
+ assert.deepEqual(errors,[]);await p.screenshot({path:"reference-"+variant+"-"+ui+"-complete.png"});
  console.log(variant,theme,ui,"full compact journey, media fallback, resume, oral gate and simulated retention passed");
  await c.close();
  }

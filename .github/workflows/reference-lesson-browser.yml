@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - 'src/GreetingRevisionFlow.tsx'
+      - 'src/RoundAudioButton.tsx'
+      - 'src/round-audio.css'
+      - 'src/ExerciseControls.tsx'
+      - 'src/IslandReferenceDialogue.tsx'
+      - 'src/lib/worlds/island/reference-authoring.ts'
       - 'src/lib/study/revision-player.ts'
       - 'supabase/functions/_shared/assessment-evidence.ts'
       - 'supabase/functions/_shared/lesson-assessment.ts'
@@ -24,7 +29,7 @@ permissions:
 jobs:
   reference:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
