@@ -1,5 +1,7 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 
+Autoria (13/12/2026): manifesto de Cumprimentos e validador compartilhado CLI/CI/Studio; [plano e evidências](LESSON_CONSOLIDATION_PLAN.md). Modelos e mídia pendentes de revisão, sem promoção de versão ou gate.
+
 Arte 2D (11/12/2026): piloto de Lexo em cinco atlas PNG RGBA, partes móveis, olhos/boca independentes, quatro vistas e prévia. Revisão visual e decisão de integração pendentes; sem novo gate.
 
 Arte 2D (11/12/2026): refinamento de 189 peças SVG de frente e perfis de Lexo, Oliver e Charlie, com filme da vila regenerado e teste de paridade; revisão visual pendente, sem mudança de gate.

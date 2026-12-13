@@ -28,6 +28,7 @@ export const studioTools=[
  {id:"ai",group:"system",icon:"plug",pt:"Testar IA",en:"Test AI",hintPt:"Conversa, dúvidas e voz",hintEn:"Chat, questions and voice"},
  {id:"ai-lab",group:"system",icon:"brain",pt:"Laboratório de IA",en:"AI lab",hintPt:"Validar respostas e packs",hintEn:"Validate replies and packs"},
  {id:"personalisation",group:"system",icon:"heart",pt:"Personalização",en:"Personalisation",hintPt:"Catálogo e perguntas",hintEn:"Catalogue and questions"},
+ {id:"authoring",group:"system",icon:"check",pt:"Contrato de autoria",en:"Authoring contract",hintPt:"Manifesto e checklist das aulas",hintEn:"Lesson manifest and checklist"},
  {id:"validation",group:"system",icon:"check",pt:"Validação",en:"Validation",hintPt:"Checklist e abertura do jogo",hintEn:"Checklist and game opening"},
  {id:"feedback",group:"system",icon:"chat",pt:"Feedback dos alunos",en:"Learner feedback",hintPt:"Revisar relatos do produto",hintEn:"Review product reports"},
  {id:"releases",group:"system",icon:"list",pt:"Novidades",en:"Announcements",hintPt:"Prévia de anúncios de versão",hintEn:"Preview release announcements"},

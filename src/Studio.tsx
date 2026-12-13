@@ -36,6 +36,7 @@ import {RuneIcon} from "./RuneIcon";
 import {AudioAdmin} from "./AudioAdmin";
 import {StudioLexoCatalogue} from "./StudioLexoCatalogue";
 import {StudioAiLab} from "./StudioAiLab";
+import {StudioLessonAuthoring} from "./StudioLessonAuthoring";
 import {StudioExerciseLibrary} from "./StudioExerciseLibrary";
 import {EarlyIslandLab} from "./EarlyIslandLab";
 import {PronunciationPractice} from "./PronunciationPractice";
@@ -75,6 +76,7 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  {section==="validation"&&<><div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div><ValidationPanel rows={snapshot.validations} onSave={update}/></>}
  {section==="voice"&&<VoiceLab/>}
  {section==="quality"&&<StudioLessonQuality/>}
+ {section==="authoring"&&<StudioLessonAuthoring/>}
  {section==="feedback"&&<StudioProductFeedback/>}
  {section==="greetings"&&<StudioGreetingRevision/>}
  {section==="lessons"&&<EarlyIslandLab embedded/>}
