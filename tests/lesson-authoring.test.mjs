@@ -38,3 +38,8 @@ test("sequence and teaching order are validated",()=>{
  assert.ok(check(m).errors.some(x=>x.code==="prerequisite"));
  const n=greetingManifest();n.variants[0].steps=n.variants[0].steps.filter(s=>s.stage!=="create");assert.ok(check(n).errors.some(x=>x.code==="sequence"));
 });
+
+test("cannot seed fake prerequisites or swap runtime steps",()=>{
+ const m=greetingManifest();m.variants[0].prerequisiteChunks=["morning"];assert.ok(check(m).errors.some(x=>x.path.endsWith("prerequisiteChunks")));
+ const n=greetingManifest(),a=n.variants[0].steps;const first=a.findIndex(s=>s.stage==="challenge");[a[first],a[first+1]]=[a[first+1],a[first]];assert.ok(check(n).errors.some(x=>x.path.endsWith("runtimeSteps")));
+});

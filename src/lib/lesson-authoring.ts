@@ -15,7 +15,7 @@ export type ManifestMedia={chunkId:string;sense:string;audio:{status:"pending"|"
 export type Confusion={chunkId:string;trigger:Localised;feedback:Localised;retry:Localised;status:"draft"|"integrated"};
 export type ManifestVariant={language:LanguageProfile;prerequisiteChunks:string[];units:ManifestUnit[];steps:ManifestStep[];media:ManifestMedia[];confusions:Confusion[];voices:{role:string;locale:string;status:"pending"|"verified";reference:string}[];evidence:Record<typeof lessonEvidenceKeys[number],Evidence>};
 export type LessonManifest={schema:typeof lessonManifestSchema;manifestVersion:number;lessonId:string;revision:string;state:"draft"|"ready-for-review";level:string;objective:Localised;interfaceLocales:string[];targetLocales:string[];prerequisiteLessons:string[];adaptation:Localised;dailyReview:Localised;assessment:{engine:string;status:"preview"|"integrated";officialChallenges:1;separateIntentAndPronunciation:true;inconclusiveIsMastery:false;retentionHours:number};lexo:{status:"draft"|"integrated";guidance:Localised;achievement:Localised;selectiveVoice:true};sources:string[];variants:ManifestVariant[]};
-export type AuthoringContext={templates:readonly {id:string;version:number}[];reviews?:Readonly<Record<string,{status:"pending"|"approved"|"revise"|"rejected"}>>;expectedTargets?:readonly string[];expectedInterfaces?:readonly string[];expectedUnits?:Readonly<Record<string,readonly string[]>>;expectedRuntimeSteps?:Readonly<Record<string,readonly string[]>>};
+export type AuthoringContext={templates:readonly {id:string;version:number}[];reviews?:Readonly<Record<string,{status:"pending"|"approved"|"revise"|"rejected"}>>;expectedTargets?:readonly string[];expectedInterfaces?:readonly string[];expectedUnits?:Readonly<Record<string,readonly string[]>>;expectedRuntimeSteps?:Readonly<Record<string,readonly string[]>>;expectedPrerequisiteChunks?:Readonly<Record<string,readonly string[]>>};
 export const authoringMessages={
  shape:["Formato inválido ou campo obrigatório ausente.","Invalid shape or missing field."],
  duplicate:["Identificador duplicado.","Duplicate identifier."],
@@ -95,7 +95,8 @@ export function validateLessonManifest(input:unknown,ctx:AuthoringContext):Autho
    if(!["core","reinforcement","extra"].includes(String(u.classification)))add("shape",q+".classification");
   }
   if(ctx.expectedUnits?.[tag]&&!sameSet([...units.keys()],ctx.expectedUnits[tag]))add("coverage",base+".units");
-  const known=new Set(pre),stepIds:string[]=[],seenStages=new Set<string>(),modalities=new Set<string>();let lastStage=-1;
+  if(ctx.expectedPrerequisiteChunks?.[tag]&&!sameSet(pre,ctx.expectedPrerequisiteChunks[tag]))add("coverage",base+".prerequisiteChunks");
+  const known=new Set(pre),stepIds:string[]=[],seenStages=new Set<string>(),modalities=new Set<string>();let lastStage=-1,celebrations=0;
   if(!Array.isArray(v.steps)||!v.steps.length)add("shape",base+".steps");
   for(const s of arr(v.steps)){
    if(!obj(s)||!id(s.id)){add("shape",base+".steps");continue;}
@@ -103,6 +104,7 @@ export function validateLessonManifest(input:unknown,ctx:AuthoringContext):Autho
    const i=lessonStages.indexOf(s.stage as Stage);
    if(i<0||i<lastStage)add("sequence",q+".stage");else{lastStage=i;seenStages.add(String(s.stage));}
    if(!["exposure","practice","assessment","transition"].includes(String(s.purpose)))add("shape",q+".purpose");
+   if(s.stage==="celebration")celebrations++;
    if(s.stage==="challenge"&&s.purpose!=="assessment")add("assessment",q+".purpose");
    tr(s.prompt,q+".prompt");tr(s.rubric,q+".rubric");requiredText(s.context,q+".context");
    const chunks=list(s.chunkIds,q+".chunkIds"),introduces=list(s.introduces,q+".introduces"),mods=list(s.modalities,q+".modalities");
@@ -121,10 +123,10 @@ export function validateLessonManifest(input:unknown,ctx:AuthoringContext):Autho
    }
   }
   if(new Set(stepIds).size!==stepIds.length)add("duplicate",base+".steps");
-  if(lessonStages.some(s=>!seenStages.has(s)))add("sequence",base+".steps");
+  if(lessonStages.some(s=>!seenStages.has(s))||celebrations!==1)add("sequence",base+".steps");
   if(lessonModalities.some(s=>!modalities.has(s)))pending("coverage",base+".modalities");
   for(const [k,u] of units)if(u.classification==="core"&&!known.has(k))add("prerequisite",base+".units."+k);
-  if(ctx.expectedRuntimeSteps?.[tag]&&!ctx.expectedRuntimeSteps[tag].every(x=>stepIds.includes(x)))add("coverage",base+".runtimeSteps");
+  if(ctx.expectedRuntimeSteps?.[tag]){const expected=ctx.expectedRuntimeSteps[tag],actual=stepIds.filter(x=>expected.includes(x));if(actual.length!==expected.length||actual.some((x,i)=>x!==expected[i]))add("coverage",base+".runtimeSteps");}
   const mediaKeys=new Set<string>();if(!Array.isArray(v.media))add("shape",base+".media");
   for(const row of arr(v.media)){
    if(!obj(row)||!id(row.chunkId)||!id(row.sense)||!obj(row.audio)||!obj(row.video)){add("shape",base+".media");continue;}
