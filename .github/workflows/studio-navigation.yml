@@ -34,7 +34,7 @@ jobs:
           node --experimental-strip-types --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium,devices} from 'playwright';
-          import {studioGroups,studioTools,studioShortcuts} from './src/lib/studio-navigation.ts';
+          import {studioGroups,studioTools,studioShortcuts,studioPrimaryTools} from './src/lib/studio-navigation.ts';
           const origin='http://127.0.0.1:5173';
           for(let i=0;i<30;i++){try{if((await fetch(origin+'/tests/studio-preview.html')).ok)break;}catch{}await new Promise(r=>setTimeout(r,500));}
           const browser=await chromium.launch({channel:'chrome',headless:true});
@@ -67,15 +67,15 @@ jobs:
               const group=async id=>{await nav.locator('[data-studio-group="'+id+'"]').click();const g=studioGroups.find(x=>x.id===id);await p.locator('.studio-content[data-studio-page="'+g.landing+'"]').waitFor();};
               for(const g of studioGroups.filter(x=>x.id!=='home')){
                 await group(g.id);
-                assert.equal(await main.locator('[data-studio-tool]').count(),studioTools.filter(t=>t.group===g.id).length);
-                for(const t of studioTools.filter(t=>t.group===g.id))assert.ok(await main.locator('[data-studio-tool="'+t.id+'"]').isVisible());
+                assert.equal(await main.locator('[data-studio-tool]').count(),studioPrimaryTools(g.id).length);
+                for(const t of studioPrimaryTools(g.id))assert.ok(await main.locator('[data-studio-tool="'+t.id+'"]').isVisible());
                 await fit();await p.screenshot({path:'studio-nav-'+name+'-'+g.id+'.png',fullPage:true});
               }
               await group('home');
               const shortcuts=main.locator('.studio-shortcuts');
               await shortcuts.locator('[data-studio-tool="oral"]').click();
               await main.getByRole('heading',{name:'Avaliação oral',exact:true}).waitFor();
-              await main.locator('.beta-record').waitFor();await fit();
+              await main.locator('.round-audio-record').waitFor();await fit();
               assert.equal(await main.locator('h2#heading').count(),0);
               await p.screenshot({path:'studio-nav-'+name+'-oral.png',fullPage:true});
               await main.locator('.studio-tool-trail button').click();
