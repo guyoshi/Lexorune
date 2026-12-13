@@ -49,9 +49,11 @@ export function summarizeAssessment(scope:AssessmentScope,required:readonly Requ
   const tally=byModality[task.modality];tally.required++;
   const r=rows.find(x=>x.ordinal===task.ordinal),o=r?.observation;
   if(!o||o.revision!==assessmentRevision||o.expected!==task.modality){out.missing++;tally.unconfirmed++;official=false;continue;}
-  if(o.verdict==="incorrect"){out.incorrect++;tally.unconfirmed++;official=false;continue;}
   if(o.verdict==="inconclusive"){out.inconclusive++;tally.unconfirmed++;official=false;continue;}
-  if(o.verdict!=="correct"||o.observed!==task.modality||!o.independent||o.orthography==="note"||o.source==="none"||o.source==="self-report"||o.source==="reference-acoustic"){out.unassessed++;tally.unconfirmed++;official=false;continue;}
+  const sourceFits=task.modality==="speaking"||task.modality==="interaction"?["browser-asr","provider-asr"].includes(o.source):task.modality==="writing"?o.source==="authored-text":task.modality==="listening"?o.source==="authored-option":["authored-option","authored-text"].includes(o.source);
+  if(o.observed!==task.modality||!o.independent||!sourceFits||o.orthography==="note"||!["preview","practice","official"].includes(o.authority)){out.unassessed++;tally.unconfirmed++;official=false;continue;}
+  if(o.verdict==="incorrect"){out.incorrect++;tally.unconfirmed++;official=false;continue;}
+  if(o.verdict!=="correct"){out.unassessed++;tally.unconfirmed++;official=false;continue;}
   out.correct++;tally.correct++;
   if(o.authority!=="official"||(task.modality==="speaking"||task.modality==="interaction")&&o.source!=="provider-asr"||task.modality==="listening"&&o.source!=="authored-option"||(task.modality==="reading"||task.modality==="writing")&&!["authored-option","authored-text"].includes(o.source))official=false;
  }

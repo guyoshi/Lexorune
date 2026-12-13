@@ -1,0 +1,52 @@
+import {createClient} from "npm:@supabase/supabase-js@2.108.1";
+import {lessonPilotTask,gradeLessonPilot,lessonPilotModel} from "../_shared/lesson-oral-pilot.ts";
+import {guardianWavDuration} from "../_shared/guardian-wav.ts";
+import {betaNearSilence} from "../_shared/guardian-beta-hybrid.ts";
+import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
+const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
+const uuid=(x:unknown):x is string=>typeof x==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
+Deno.serve(async req=>{
+ const origin=req.headers.get("origin")??"",headers={"Content-Type":"application/json","Cache-Control":"no-store",...(origins.has(origin)?{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}:{})};
+ const reply=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers});
+ if(origin&&!origins.has(origin))return reply({error:"origin"},403);
+ if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
+ if(req.method!=="POST")return reply({error:"method"},405);
+ try{
+  const token=req.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];if(!token)return reply({error:"auth"},401);
+  let secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??"";const raw=Deno.env.get("SUPABASE_SECRET_KEYS");if(raw){const keys=JSON.parse(raw);if(typeof keys.default==="string")secret=keys.default;}if(!secret)return reply({error:"unavailable"},503);
+  const admin=createClient(Deno.env.get("SUPABASE_URL")!,secret,{auth:{persistSession:false,autoRefreshToken:false}}),user=await admin.auth.getUser(token);
+  const uid=Deno.env.get("LEXORUNE_AUDIO_ADMIN_ID");
+  if(!uid||user.error||user.data.user?.id!==uid||!user.data.user.email_confirmed_at||user.data.user.is_anonymous)return reply({error:"forbidden"},403);
+  const profile=await admin.from("profiles").select("birth_date,onboarding_complete").eq("user_id",uid).maybeSingle();
+  const cutoff=new Date();cutoff.setUTCFullYear(cutoff.getUTCFullYear()-18);
+  if(profile.error||!profile.data?.onboarding_complete||typeof profile.data.birth_date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(profile.data.birth_date)||profile.data.birth_date>cutoff.toISOString().slice(0,10))return reply({error:"adult_beta_only"},403);
+  const key=Deno.env.get("LEXORUNE_GROQ_API_KEY")?.trim();
+  if(Deno.env.get("LEXORUNE_LESSON_ORAL_PILOT_ENABLED")!=="true"||Deno.env.get("LEXORUNE_AI_PILOT_ENABLED")!=="true"||Deno.env.get("LEXORUNE_AI_FREE_ACCOUNT_CONFIRMED")!=="true"||Deno.env.get("LEXORUNE_ASR_ENABLED")==="false"||!key)return reply({error:"pilot_disabled"},409);
+  const contentType=req.headers.get("content-type")??"";
+  if(!contentType.startsWith("multipart/form-data")||Number(req.headers.get("content-length")??0)>510000)return reply({error:"invalid"},400);
+  const reader=req.body?.getReader();if(!reader)return reply({error:"invalid"},400);
+  const chunks:Uint8Array[]=[];let size=0;while(true){const part=await reader.read();if(part.done)break;size+=part.value.byteLength;if(size>510000){await reader.cancel();return reply({error:"size"},413);}chunks.push(part.value);}
+  const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.byteLength;}
+  const form=await new Response(bytes,{headers:{"Content-Type":contentType}}).formData(),request=form.get("request"),task=lessonPilotTask(form.get("locale"),form.get("mode"),form.get("step")),audio=form.get("audio");
+  if(form.get("confirm")!=="true"||!uuid(request)||!task||form.get("revision")!==task.revision||!(audio instanceof File)||audio.type!=="audio/wav"||audio.size<64||audio.size>480044)return reply({error:"invalid"},400);
+  const wav=new Uint8Array(await audio.arrayBuffer()),ms=guardianWavDuration(wav);
+  if(ms===null)return reply({error:"invalid_audio"},400);
+  if(betaNearSilence(wav))return reply({verdict:"inconclusive",reason:"no_speech",official:false,pronunciation:"not-assessed",model:lessonPilotModel});
+  const quota=await admin.from("lexorune_groq_quota_latest").select("http_status,retry_after,observed_at").eq("model",lessonPilotModel).maybeSingle();
+  if(quota.error)return reply({error:"quota_unavailable"},503);
+  const wait=quotaRetrySeconds(quota.data);if(wait>0)return reply({error:"provider_rate_limit",retryAfter:wait},429);
+  const reserved=await admin.rpc("reserve_lesson_oral_pilot",{p_user:uid,p_request:request,p_locale:task.variant,p_mode:task.mode,p_step:task.activity.id,p_revision:task.revision,p_audio_ms:ms});
+  if(reserved.error||reserved.data!=="reserved")return reply({error:"quota_or_busy"},429);
+  const start=Date.now();let result:ReturnType<typeof gradeLessonPilot>|null=null;
+  try{
+   const upload=new FormData();upload.set("file",audio,"recording.wav");upload.set("model",lessonPilotModel);upload.set("response_format","verbose_json");upload.set("temperature","0");
+   // Automatic language recognition; no prompt with the desired answer, no retry.
+   const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
+   await observeGroqQuota(lessonPilotModel,response,row=>admin.from("lexorune_groq_quota_latest").upsert(row,{onConflict:"model"}));
+   if(response.ok)result=gradeLessonPilot(task,await response.json(),Math.min(120000,Date.now()-start));
+  }catch{/* ambiguous provider failure: no retry, reservation remains charged */}
+  const saved=await admin.from("lesson_oral_pilot_attempts").update({status:result?.verdict??"unavailable",rule_verdict:result?.ruleVerdict??null,reason:result?.reason??"provider_unavailable",elapsed_ms:Math.min(120000,Date.now()-start)}).eq("request_id",request).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
+  if(saved.error||!saved.data)return reply({error:"ledger_unavailable"},503);
+  return result?reply(result):reply({error:"provider_unavailable"},503);
+ }catch{return reply({error:"unavailable"},503);}
+});
