@@ -1,7 +1,9 @@
 // Server-owned practice contract. This is not a curriculum approval or Guardian contract.
 import {islandReferenceLessons,referenceLesson,referenceActivities,referenceRevisionFor,referenceChunks} from "../../../src/lib/worlds/island/reference-lessons.ts";
 import {contextualGreetingActivities,contextualGreetingRevision} from "../../../src/lib/worlds/island/greeting-context.ts";
-import {gradeCompactGreeting,greetingSegments} from "../../../src/lib/worlds/island/greet-next.ts";
+import {greetingSegments} from "../../../src/lib/worlds/island/greet-next.ts";
+import {assessLessonAnswer} from "./lesson-assessment.ts";
+import type {Observation} from "./assessment-evidence.ts";
 import type {TargetLocale,StudyMode,EarlyActivity} from "../../../src/lib/study/core.ts";
 export const contract="island-revised-learning-v1";
 export const lessonIds=["island.greet",...islandReferenceLessons.map(l=>l.id)];
@@ -12,7 +14,7 @@ export const uuid=(v:unknown):v is string=>typeof v==="string"&&/^[a-f0-9]{8}-[a
 export const bankFor=(id:string,v:TargetLocale,m:StudyMode)=>id==="island.greet"?contextualGreetingActivities(v,m):referenceActivities(id,v,m);
 export const revisionFor=(id:string)=>id==="island.greet"?contextualGreetingRevision:referenceRevisionFor(id);
 export type Run={id:string;phase_id:string;target_locale:TargetLocale;route_version:string;content_revision:string;mode:StudyMode;cursor:number;total:number;correct:number;completed_at:string|null;passed:boolean|null;activity_policy:"fixed-v1"|"adaptive-v1";activity_order:number[]|null;bank_hash:string};
-export type Receipt={id:string;run_id:string;ordinal:number;step_id:string;result:"correct"|"incorrect"|"ungraded";created_at:string;feedback_note?:string;corrected_form?:string;observed_modality?:"reading"|"listening"|"writing"|"speaking-attempt"|"speaking-skipped"};
+export type Receipt={id:string;run_id:string;ordinal:number;step_id:string;result:"correct"|"incorrect"|"ungraded";created_at:string;feedback_note?:string;corrected_form?:string;assessment?:Observation;observed_modality?:"reading"|"listening"|"writing"|"speaking-attempt"|"speaking-skipped"};
 export type Evidence={transfer_run_id:string;transfer_at:string;retention_run_id:string|null;retained_at:string|null};
 export type State={runs:Run[];receipts:Receipt[];revision_evidence:Evidence|null};
 export const emptyState=():State=>({runs:[],receipts:[],revision_evidence:null});
@@ -46,9 +48,10 @@ export async function submit(s:State,id:string,r:Run,key:{id:string;run_id:strin
  const fallback=a.kind==="listen"&&answer.startsWith("read:"),raw=fallback?answer.slice(5):answer;
  if((a.kind==="repeat"||a.kind==="discover")&&!["continue","skip"].includes(raw))throw Error("invalid_attempt");
  if((a.kind==="listen"||a.kind==="choose")&&!a.options.some(x=>x.id===raw))throw Error("invalid_option");
- const graded=gradeCompactGreeting(a,r.target_locale,raw),result=graded.result;
- const observed:Receipt["observed_modality"]=a.kind==="discover"?undefined:a.kind==="repeat"?raw==="continue"?"speaking-attempt":"speaking-skipped":a.kind==="listen"?fallback?"reading":"listening":a.kind==="choose"?"reading":"writing";
- const receipt:Receipt={id:key.id,run_id:r.id,ordinal:r.cursor,step_id:a.id,...graded,created_at:now,...(observed?{observed_modality:observed}:{})};
+ const checked=assessLessonAnswer(a,r.target_locale,r.mode,answer,bank,"practice"),graded=checked.graded,result=graded.result;
+ // Client speech markers are rejected above; this route remains practice-only.
+ const observed:Receipt["observed_modality"]=checked.observed==="speaking"?undefined:checked.observed;
+ const receipt:Receipt={id:key.id,run_id:r.id,ordinal:r.cursor,step_id:a.id,...graded,created_at:now,...(observed?{observed_modality:observed}:{}),assessment:checked.assessment};
  s.receipts.push(receipt);
  if(r.mode==="practice"&&r.activity_order&&(result==="incorrect"||graded.feedback_note==="spelling")&&["listen","choose","recall"].includes(a.kind)){
   const tail=r.activity_order.slice(bank.length),reinforced=new Set(tail.map(i=>bank[i].chunk.id));

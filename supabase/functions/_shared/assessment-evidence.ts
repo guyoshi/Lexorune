@@ -1,0 +1,61 @@
+// Shared evidence vocabulary. Pure, provider-independent. No persistence or unlock authority.
+export const assessmentRevision="assessment-evidence-v1";
+export type Verdict="correct"|"incorrect"|"inconclusive"|"unassessed";
+export type Modality="reading"|"listening"|"writing"|"speaking"|"interaction";
+export type Source="authored-option"|"authored-text"|"browser-asr"|"provider-asr"|"reference-acoustic"|"self-report"|"none";
+export type Authority="preview"|"practice"|"official";
+export type Observation={revision:typeof assessmentRevision;verdict:Verdict;expected:Modality|null;observed:Modality|null;source:Source;authority:Authority;independent:boolean;reason:string;orthography:"clean"|"note"|"not-assessed";pronunciation:"not-assessed"|"reference-only"};
+export function observation(value:Omit<Observation,"revision">):Observation{return {revision:assessmentRevision,...value};}
+export function normalizeOralAnswer(raw:unknown):string|null{
+ if(typeof raw!=="string"||raw.length>240||/[<>\u0000-\u001f]/u.test(raw))return null;
+ const s=raw.normalize("NFC").toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?¡¿,;:]/g,"").replace(/\s+/gu," ").trim();
+ return s&&s.split(" ").length<=24?s:null;
+}
+// Complete utterances, not substrings or guesswork. A different authored function is a
+// known mismatch. Unrecognised paraphrases remain inconclusive, not wrong by default.
+export function gradeClosedOral(raw:unknown,accepted:readonly string[],other:readonly string[]=[]):Verdict{
+ const n=normalizeOralAnswer(raw);if(!n)return "inconclusive";
+ if(accepted.some(a=>normalizeOralAnswer(a)===n))return "correct";
+ if(other.some(a=>normalizeOralAnswer(a)===n))return "incorrect";
+ return "inconclusive";
+}
+export function providerTranscript(payload:unknown):string|null{
+ if(!payload||typeof payload!=="object")return null;
+ const d=payload as Record<string,unknown>,duration=d.duration;
+ if(typeof duration!=="number"||!Number.isFinite(duration)||duration<.35||duration>15||!Array.isArray(d.segments)||!d.segments.length||d.segments.length>20)return null;
+ for(const item of d.segments){
+  if(!item||typeof item!=="object")return null;
+  const seg=item as Record<string,unknown>,p=seg.no_speech_prob,lp=seg.avg_logprob,cr=seg.compression_ratio;
+  if(typeof p!=="number"||!Number.isFinite(p)||p<0||p>.55||typeof lp!=="number"||!Number.isFinite(lp)||lp< -1.0||lp>0||typeof cr!=="number"||!Number.isFinite(cr)||cr<=0||cr>2.4)return null;
+ }
+ return normalizeOralAnswer(d.text)?d.text as string:null;
+}
+export function oralObservation(verdict:Verdict,source:"browser-asr"|"provider-asr",authority:Authority,independent:boolean,expected:"speaking"|"interaction"="speaking"):Observation{
+ return observation({verdict,expected,observed:verdict==="correct"||verdict==="incorrect"?expected:null,source,authority,independent,reason:verdict==="inconclusive"?"meaning_or_audio_unconfirmed":verdict==="unassessed"?"not_attempted":"closed_intent",orthography:"not-assessed",pronunciation:"not-assessed"});
+}
+// Summary of supplied observations, not an approval endpoint. Official authority may be
+// set ONLY by a server after authenticated, scoped checks; never trust a client observation.
+export type AssessmentScope={runId:string;revision:string;locale:string;mode:"transfer"|"retention"};
+export type RequiredObservation={ordinal:number;stepId:string;modality:Modality;skill:string};
+export type ScopedObservation={id:string;runId:string;revision:string;locale:string;ordinal:number;stepId:string;observation:Observation};
+export type AssessmentSummary={state:"incomplete"|"needs-practice"|"needs-evidence"|"candidate-complete";required:number;correct:number;incorrect:number;inconclusive:number;unassessed:number;missing:number;officialEligible:boolean;byModality:Record<Modality,{required:number;correct:number;unconfirmed:number}>};
+const modalities:Modality[]=["reading","listening","writing","speaking","interaction"];
+export function summarizeAssessment(scope:AssessmentScope,required:readonly RequiredObservation[],rows:readonly ScopedObservation[]):AssessmentSummary{
+ const byModality=Object.fromEntries(modalities.map(m=>[m,{required:0,correct:0,unconfirmed:0}])) as AssessmentSummary["byModality"];
+ const out:AssessmentSummary={state:"incomplete",required:required.length,correct:0,incorrect:0,inconclusive:0,unassessed:0,missing:0,officialEligible:false,byModality};
+ if(!required.length||new Set(required.map(x=>x.ordinal)).size!==required.length||new Set(rows.map(x=>x.id)).size!==rows.length||new Set(rows.map(x=>x.ordinal)).size!==rows.length||rows.some(r=>r.runId!==scope.runId||r.revision!==scope.revision||r.locale!==scope.locale||!required.some(e=>e.ordinal===r.ordinal&&e.stepId===r.stepId)))return {...out,missing:required.length};
+ let official=true;
+ for(const task of required){
+  const tally=byModality[task.modality];tally.required++;
+  const r=rows.find(x=>x.ordinal===task.ordinal),o=r?.observation;
+  if(!o||o.revision!==assessmentRevision||o.expected!==task.modality){out.missing++;tally.unconfirmed++;official=false;continue;}
+  if(o.verdict==="incorrect"){out.incorrect++;tally.unconfirmed++;official=false;continue;}
+  if(o.verdict==="inconclusive"){out.inconclusive++;tally.unconfirmed++;official=false;continue;}
+  if(o.verdict!=="correct"||o.observed!==task.modality||!o.independent||o.orthography==="note"||o.source==="none"||o.source==="self-report"||o.source==="reference-acoustic"){out.unassessed++;tally.unconfirmed++;official=false;continue;}
+  out.correct++;tally.correct++;
+  if(o.authority!=="official"||(task.modality==="speaking"||task.modality==="interaction")&&o.source!=="provider-asr"||task.modality==="listening"&&o.source!=="authored-option"||(task.modality==="reading"||task.modality==="writing")&&!["authored-option","authored-text"].includes(o.source))official=false;
+ }
+ out.state=out.missing?"incomplete":out.incorrect?"needs-practice":out.correct!==out.required?"needs-evidence":"candidate-complete";
+ out.officialEligible=official&&out.state==="candidate-complete";
+ return out;
+}

@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'src/GreetingRevisionFlow.tsx'
+      - 'src/lib/study/revision-player.ts'
+      - 'supabase/functions/_shared/assessment-evidence.ts'
+      - 'supabase/functions/_shared/lesson-assessment.ts'
       - 'src/StudioGreetingRevision.tsx'
       - 'src/lib/study/revision-player.ts'
       - 'src/lib/worlds/island/greet-next.ts'

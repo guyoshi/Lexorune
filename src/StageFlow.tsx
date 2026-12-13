@@ -4,9 +4,9 @@ import type {GuidedStep} from "./lib/phase-steps";
 import type {CoreChunk,TargetLocale} from "./lib/early-island";
 import {target,support} from "./lib/early-island";
 import "./stage-flow.css";
-export function PhaseChecklist({steps,current,finished}:{steps:readonly GuidedStep[];current:GuidedStep;finished:readonly GuidedStep[]}){
+export function PhaseChecklist({steps,current,finished,practiceOnly=false}:{steps:readonly GuidedStep[];current:GuidedStep;finished:readonly GuidedStep[];practiceOnly?:boolean}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const labels:Record<GuidedStep,string>={lesson:l("Aula","Lesson"),oral:l("Na vida real","Real life"),create:l("Crie frases","Make phrases"),challenge:l("Desafio","Challenge"),retention:l("Revisão","Review"),map:l("Mapa","Map")};
+ const labels:Record<GuidedStep,string>={lesson:l("Aula","Lesson"),oral:l("Na vida real","Real life"),create:l("Crie frases","Make phrases"),challenge:practiceOnly?l("Verificação","Check"):l("Desafio","Challenge"),retention:l("Revisão","Review"),map:l("Mapa","Map")};
  return <ol className="phase-checklist" aria-label={l("Etapas da fase","Stage steps")}>{steps.map(s=><li key={s} aria-current={current===s?"step":undefined} className={finished.includes(s)?"is-done":current===s?"is-current":"is-pending"}><span aria-hidden="true">{finished.includes(s)?<RuneIcon name="check"/>:<span className="step-dot"/>}</span><span>{labels[s]}</span></li>)}</ol>;
 }
 export function StageCelebration({title,objective,items,variant,spelling,independent=false,positive=true,children,companion,kicker}:{title:string;objective:string;items:readonly CoreChunk[];variant:TargetLocale;spelling:boolean;independent?:boolean;positive?:boolean;children?:React.ReactNode;companion?:React.ReactNode;kicker?:string}){
