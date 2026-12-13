@@ -2,7 +2,8 @@
 import type {TargetLocale,CoreChunk,Bilingual} from "../../study/core.ts";
 import {normaliseStudyAnswer} from "../../study/core.ts";
 import {referenceUnit,regionalUnit} from "./reference-units.ts";
-import {greetingSegments} from "./greet-next.ts";
+import {greetingSegments,greetingNaturalVariants} from "./greet-next.ts";
+import {gradeClosedOral} from "../../../../supabase/functions/_shared/assessment-evidence.ts";
 import {islandReferenceLessons} from "./reference-lessons.ts";
 type Speak={kind:"speak";audio:string[];answers:string[];cue:Bilingual};
 type Listen={kind:"listen";audio:string[];choices:string[];correct:number;cue:Bilingual};
@@ -62,4 +63,28 @@ export function taughtDialogueIds(id:string,locale:TargetLocale){
   if(lesson.id===id)break;
  }
  return known;
+}
+
+// Cumulative conversation is authored from known repertoire, not open-ended chat.
+// Every turn has a communication purpose and one or more acceptable intentions.
+// The amount of talk can grow without making unlearned material mandatory.
+export function dialogueAliases(id:string,locale:TargetLocale){
+ const c=dialogueChunk(id,locale);
+ return [...new Set([locale.startsWith("es")?c.es:c.en,...(locale.startsWith("es")?c.aliasesEs:c.aliasesEn),...greetingNaturalVariants(locale,id)])];
+}
+export function dialogueIntent(turn:DialogueTurn,locale:TargetLocale,text:unknown,known:ReadonlySet<string>){
+ if(turn.kind!=="speak")return "inconclusive" as const;
+ const accepted=turn.answers.filter(id=>known.has(id)).flatMap(id=>dialogueAliases(id,locale));
+ const incompatible=[...known].filter(id=>!turn.answers.includes(id)).flatMap(id=>dialogueAliases(id,locale));
+ return gradeClosedOral(text,accepted,incompatible);
+}
+export function dialoguePlan(id:string,locale:TargetLocale){
+ const known=taughtDialogueIds(id,locale),turns=dialogueTurns(id);
+ const local=id==="island.greet"?known:new Set(islandReferenceLessons.find(l=>l.id===id)?.units.map(u=>u.chunk.id)??[]);
+ const references=new Set(turns.flatMap(t=>[...t.audio,...(t.kind==="speak"?t.answers:[])]));
+ return {known,turns,prior:[...references].filter(k=>!local.has(k)&&known.has(k)),unlearned:[...references].filter(k=>!known.has(k)),responseTurns:turns.filter(t=>t.kind==="speak"&&t.audio.length>0).length,initiativeTurns:turns.filter(t=>t.kind==="speak"&&!t.audio.length).length,comprehensionTurns:turns.filter(t=>t.kind==="listen").length};
+}
+export function conversationObservation(answer:string,heard:boolean,initiative:boolean,verdict:"correct"|"incorrect"|"inconclusive"|"unassessed"){
+ if(answer==="speech:unknown"||verdict==="inconclusive"||verdict==="unassessed")return {kind:initiative||heard?"speaking":"reading",result:"unassessed"} as const;
+ return {kind:initiative||heard?"speaking":"reading",result:verdict} as const;
 }
