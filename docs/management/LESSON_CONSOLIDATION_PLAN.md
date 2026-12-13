@@ -65,3 +65,5 @@ Status: plano de execução, decisões de direção aprovadas por Gui em 12–13
 - Fixture reference browser atualizada para dois turnos do diálogo e botão Continuar após resumo, sem fingir fala verificada. CI inclui inventário de áudio offline.
 
 - Primeira execução Foundation 49057600077: 693/694; teste estático antigo esperava seleção sem chaves de liberação e typecheck apontou PromiseLike do PostgREST. Corrigidos sem alterar aprovação ou fallback; nova execução necessária.
+
+- Complemento de unidade 4: rota isolada lexo-fixed-audio e player de clique explícito para oito linhas fixas; orçamento cumulativo atômico, cache privado editorial sem dados pessoais, chave estável, sem sobrescrita/retry, kill switch e digest vinculando modelo/vozes/catálogo/limite. S3 free até 01/01 UTC, pago exige confirmação separada e digest novo. Não alterados segredos ou geração, nenhum crédito. Conversação dinâmica e áudio didático mantêm rotas próprias. Ver [Fish](../technical/FISH_AUDIO.md).
