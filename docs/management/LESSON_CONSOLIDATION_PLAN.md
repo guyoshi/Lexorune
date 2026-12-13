@@ -44,3 +44,5 @@ Status: plano de execução, decisões de direção aprovadas por Gui em 12–13
 
 ### Evidência inicial e correção da unidade 2
 - 96b030c: Foundation 49055768641: 685/685 testes aprovados e validador 0 erros estruturais, 460 verificações pendentes (contagem por ocorrência e variante, não 460 defeitos distintos); build falhou TS2556 no spread de mensagens do painel. Corrigido com indexação explícita; reforçada validação de pré-requisitos e ordem do runtime, exportação/importação CLI e modalidade/aliases de produção oral. Reexecutar CI. Studio navigation 49055768501, Lexovila 49055768532 e oral local 49055768525 aprovados; browser integral ainda em execução na consulta. Sem alteração em aluno, banco, geração ou gate.
+
+- Browser 49055768552 chegou ao Cinema após passar pelo painel de autoria e fluxo de Cumprimentos; falhou no rótulo antigo Coleção, corrigido para o nome acessível atual Voltar à coleção. Novo teste não altera o player. Não presumir aprovação da suíte completa.

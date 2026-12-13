@@ -480,7 +480,7 @@ jobs:
                   assert.ok(await audio.evaluate(a=>Number.isFinite(a.duration)&&a.duration>0));
                   await room.getByRole('button',{name:'Transcrição',exact:true}).click();
                   await room.locator('.film-transcript').getByText(/Good morning!/).first().waitFor();
-                  await room.getByRole('button',{name:'Coleção',exact:true}).click();
+                  await room.getByRole('button',{name:'Voltar à coleção',exact:true}).click();
                   await film.waitFor();
                 }else throw Error('unhandled room '+title);
                 await p.screenshot({path:'studio-'+name+'-'+title.replaceAll(' ','-')+'.png'});
