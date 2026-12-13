@@ -36,6 +36,7 @@ import {RuneIcon} from "./RuneIcon";
 import {AudioAdmin} from "./AudioAdmin";
 import {StudioLexoCatalogue} from "./StudioLexoCatalogue";
 import {StudioAiLab} from "./StudioAiLab";
+import {StudioExerciseLibrary} from "./StudioExerciseLibrary";
 import {EarlyIslandLab} from "./EarlyIslandLab";
 import {PronunciationPractice} from "./PronunciationPractice";
 import {localPronunciationSupported} from "./lib/local-pronunciation";
@@ -77,6 +78,7 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  {section==="feedback"&&<StudioProductFeedback/>}
  {section==="greetings"&&<StudioGreetingRevision/>}
  {section==="lessons"&&<EarlyIslandLab embedded/>}
+ {section==="exercises"&&<StudioExerciseLibrary/>}
  {section==="world-two"&&<VillagePreview/>}
  {section==="world-previews"&&<UpcomingWorldPreview/>}
  {section==="guardian"&&<StudioGuardian/>}

@@ -9,6 +9,7 @@ export type StudioGroup=typeof studioGroups[number]["id"];
 export const studioTools=[
  {id:"oral",group:"learning",icon:"mic",pt:"Avaliação oral",en:"Oral assessment",hintPt:"Testar reconhecimento e compreensão",hintEn:"Test speech and understanding"},
  {id:"greetings",group:"learning",icon:"play",pt:"Cumprimentos",en:"Greetings",hintPt:"Experimentar a nova aula",hintEn:"Try the new lesson"},
+ {id:"exercises",group:"learning",icon:"list",pt:"Biblioteca de exercícios",en:"Exercise library",hintPt:"Experimentar e revisar modelos",hintEn:"Try and review templates"},
  {id:"lessons",group:"learning",icon:"book",pt:"Aulas",en:"Lessons",hintPt:"Testar atividades e desafios",hintEn:"Test activities and challenges"},
  {id:"voice",group:"learning",icon:"wave",pt:"Pronúncia",en:"Pronunciation",hintPt:"Calibrar o motor de voz",hintEn:"Calibrate the speech engine"},
  {id:"guardian",group:"learning",icon:"shield",pt:"Guardião",en:"Guardian",hintPt:"Testar a avaliação escrita",hintEn:"Test written assessment"},
