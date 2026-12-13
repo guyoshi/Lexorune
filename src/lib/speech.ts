@@ -1,4 +1,6 @@
 import {beginSpeechDucking} from "./sfx.ts";
+import {mediaSpeed} from "./media-speed.ts";
+import type {MediaSpeed} from "./media-speed.ts";
 export type VoiceChoice={voice:SpeechSynthesisVoice;exact:boolean};
 export function findVoice(voices:SpeechSynthesisVoice[],locale:string):VoiceChoice|undefined{
  const target=locale.toLowerCase(),base=target.split("-")[0];
@@ -18,20 +20,20 @@ export function createSpeechPlayer(timeoutMs=12000,allowSameLanguage=false,onVoi
   seq++;const previous=active;active=null;
   if(previous){clearTimeout(previous.timer);previous.release();previous.utterance.onend=null;previous.utterance.onerror=null;try{previous.engine.cancel();}catch{}}
  }
- function play(text:string,locale:string,notify:(state:AudioState)=>void){
+ function play(text:string,locale:string,notify:(state:AudioState)=>void,rate:MediaSpeed=1){
   stop();const mine=seq;
   // Browsers often return no voices on the first call; wait briefly for them instead of failing.
   try{
    const e=typeof window!=="undefined"&&"speechSynthesis" in window?window.speechSynthesis:null;
    if(e&&e.getVoices().length===0&&typeof e.addEventListener==="function"){
     notify("playing");let done=false;
-    const go=()=>{if(done)return;done=true;e.removeEventListener("voiceschanged",go);if(seq===mine)start(text,locale,notify);};
+    const go=()=>{if(done)return;done=true;e.removeEventListener("voiceschanged",go);if(seq===mine)start(text,locale,notify,rate);};
     e.addEventListener("voiceschanged",go);setTimeout(go,1500);return;
    }
   }catch{}
-  start(text,locale,notify);
+  start(text,locale,notify,rate);
  }
- function start(text:string,locale:string,notify:(state:AudioState)=>void){
+ function start(text:string,locale:string,notify:(state:AudioState)=>void,rate:MediaSpeed){
   if(typeof window==="undefined"||!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){notify("fallback");return;}
   try{
    const engine=window.speechSynthesis,selected=findVoice(engine.getVoices(),locale);
@@ -40,14 +42,14 @@ export function createSpeechPlayer(timeoutMs=12000,allowSameLanguage=false,onVoi
    engine.cancel();
    if(engine.paused)engine.resume();
    const utterance=new SpeechSynthesisUtterance(text);
-   utterance.voice=selected.voice;utterance.lang=selected.voice.lang;utterance.rate=.85;
+   utterance.voice=selected.voice;utterance.lang=selected.voice.lang;utterance.rate=.85*mediaSpeed(rate);
    const finish=(state:"played"|"fallback")=>{
     if(active?.utterance!==utterance)return;
     const previous=active;active=null;clearTimeout(previous.timer);previous.release();utterance.onend=null;utterance.onerror=null;
     if(state==="fallback"){try{engine.cancel();}catch{}}
     notify(state);
    };
-   active={utterance,engine,release:beginSpeechDucking(),timer:setTimeout(()=>finish("fallback"),timeoutMs)};
+   active={utterance,engine,release:beginSpeechDucking(),timer:setTimeout(()=>finish("fallback"),timeoutMs/mediaSpeed(rate))};
    utterance.onend=()=>finish("played");utterance.onerror=()=>finish("fallback");
    notify("playing");engine.speak(utterance);
   }catch{stop();notify("fallback");}
