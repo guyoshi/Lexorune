@@ -89,3 +89,12 @@ export function conversationObservation(answer:string,heard:boolean,initiative:b
  if(answer==="speech:unknown"||verdict==="inconclusive"||verdict==="unassessed")return {kind:initiative||heard?"speaking":"reading",result:"unassessed"} as const;
  return {kind:initiative||heard?"speaking":"reading",result:verdict} as const;
 }
+
+// Optional rehearsal never reveals a phrase that has not been taught in this adventure.
+export function turnAvailable(turn:DialogueTurn,locale:TargetLocale,known:ReadonlySet<string>){
+ return turn.audio.every(id=>known.has(dialogueChunk(id,locale).id))&&(turn.kind==="listen"||turn.answers.some(id=>known.has(dialogueChunk(id,locale).id)));
+}
+export function cumulativeConversationChoices(locale:TargetLocale,known:ReadonlySet<string>,approvedPhases?:readonly string[]){
+ const lessons=[{id:"island.greet",phase:"island.greet",title:{pt:"Cumprimentos",en:"Greetings"}},...islandReferenceLessons];
+ return lessons.filter(l=>(!approvedPhases||approvedPhases.includes(l.phase))&&dialogueTurns(l.id).length>0&&dialogueTurns(l.id).every(t=>turnAvailable(t,locale,known))).map(l=>({id:l.id,title:l.title}));
+}

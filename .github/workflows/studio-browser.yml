@@ -454,24 +454,26 @@ jobs:
                   await market.locator('#begin').click();
                   await market.locator('#count-label').filter({hasText:'GO!'}).waitFor();
                   await market.locator('#count').waitFor({state:'hidden'});
-                  await market.locator('.client[data-drop]').first().waitFor();
+                  await market.locator('button.client').first().waitFor();
                   assert.equal(await room.locator('.room-background').isVisible(),false);
-                  // Finish the first real order using the existing controls, then submit remaining orders.
-                  const order=market.locator('[data-drop="cart-0"] .need');
-                  const ingredients=await order.allTextContents();
-                  for(const label of ingredients){
-                    const item=label.includes('chopped carrot')?'choppedCarrot':label.includes('fried egg')?'friedEgg':label.includes('cold milk')?'coldMilk':label.includes('apple')?'apple':label.includes('carrot')?'carrot':label.includes('bread')?'bread':null;
-                    assert.ok(item,label);
-                    const prep={choppedCarrot:['carrot','board'],friedEgg:['egg','stove'],coldMilk:['milk','fridge']}[item];
-                    await market.locator('[data-item="'+(prep?prep[0]:item)+'"]').click();
-                    if(prep){const id=prep[1],action=market.locator('#'+id+'-action');await action.click();await action.click();await market.locator('#'+id+'.ready').waitFor({timeout:15000});await action.click();}
-                    await market.locator('[data-cart="0"]').click();
+                  // Current game: open storage, take, prepare when required, tap the client.
+                  for(let i=0;i<3;i++){
+                    const client=market.locator('button.client').nth(i);
+                    await client.waitFor({timeout:40000});
+                    const needs=await client.locator('.chip[data-n]').evaluateAll(xs=>xs.map(x=>x.getAttribute('data-n')));
+                    assert.ok(needs.length>=2);
+                    for(const item of needs){
+                      const prep={choppedCarrot:['carrot','board'],friedEgg:['egg','stove'],coldMilk:['milk','ice']}[item];
+                      const base=prep?prep[0]:item;
+                      await market.locator(['milk','carrot'].includes(base)?'#coldbox':'#cupboard').click();
+                      await market.locator('[data-take="'+base+'"]').click();
+                      if(prep){const station=market.locator('#'+prep[1]);await station.click();await market.locator('#'+prep[1]+'.take').waitFor({timeout:15000});await station.click();}
+                      await client.click();
+                    }
                   }
-                  await market.locator('[data-deliver="0"]').click();
-                  for(const i of [1,2]){await market.locator('[data-deliver="'+i+'"]').waitFor({timeout:35000});await market.locator('[data-deliver="'+i+'"]').click();}
                   await market.locator('#summary').waitFor();
-                  assert.equal(await market.locator('#served').innerText(),'1');
-                  assert.equal(await market.locator('#missed').innerText(),'2');
+                  assert.equal(await market.locator('#served').innerText(),'3');
+                  assert.equal(await market.locator('#missed').innerText(),'0');
                   assert.equal(await market.locator('#market-confetti i').count(),24);
                   await p.screenshot({path:'studio-'+name+'-mercado-results.png'});
                   await market.locator('#market-exit').click();
@@ -666,7 +668,7 @@ jobs:
           retention-days: 7
   public-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 12
     steps:
       - uses: actions/setup-node@v4
         with:
