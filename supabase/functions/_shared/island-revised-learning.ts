@@ -3,7 +3,9 @@ import {islandReferenceLessons,referenceLesson,referenceActivities,referenceRevi
 import {contextualGreetingActivities,contextualGreetingRevision} from "../../../src/lib/worlds/island/greeting-context.ts";
 import {greetingSegments} from "../../../src/lib/worlds/island/greet-next.ts";
 import {assessLessonAnswer} from "./lesson-assessment.ts";
-import type {Observation} from "./assessment-evidence.ts";
+import {assessmentRevision,summarizeAssessment} from "./assessment-evidence.ts";
+import type {Observation,ScopedObservation,RequiredObservation} from "./assessment-evidence.ts";
+import {expectedModality} from "./lesson-assessment.ts";
 import type {TargetLocale,StudyMode,EarlyActivity} from "../../../src/lib/study/core.ts";
 export const contract="island-revised-learning-v1";
 export const lessonIds=["island.greet",...islandReferenceLessons.map(l=>l.id)];
@@ -74,10 +76,21 @@ export function memoryProjection(lesson:string,locale:TargetLocale,state:State){
    const time=Date.parse(receipt.created_at);if(!Number.isFinite(time))continue;lastActivity=Math.max(lastActivity??time,time);
    if(a.kind==="discover"&&run.mode==="practice"||receipt.result==="correct")known.add(a.chunk.id);
    if(receipt.result==="ungraded"||a.kind==="discover"||a.kind==="repeat")continue;
+   // Unknown paraphrases are neither correct nor incorrect evidence for FSRS.
+   // Older receipts without the new rubric keep their previous projection.
+   if(receipt.assessment?.revision===assessmentRevision&&(receipt.assessment.verdict==="inconclusive"||receipt.assessment.verdict==="unassessed"))continue;
    const modality=a.kind==="recall"?"writing":a.kind==="listen"&&receipt.observed_modality==="listening"?"listening":"recognition";
    const spelling=receipt.feedback_note==="spelling"&&modality==="writing",result=spelling?"incorrect":receipt.result;
    events.push({id:receipt.id,item_id:a.chunk.id,modality,result,created_at:receipt.created_at,...(spelling?{error_kind:"spelling" as const}:result==="incorrect"?{error_kind:"unclassified" as const}:{})});
   }
  }
  return {known:[...known],events,lastActivity};
+}
+
+// Server-side shadow audit only. Never converts practice receipts to official authority.
+export function practiceAssessmentAudit(lesson:string,run:Run,state:State){
+ if(run.mode==="practice"||run.content_revision!==revisionFor(lesson)||run.phase_id!==phaseFor(lesson)||!localeOk(run.target_locale))throw Error("assessment_scope");
+ const bank=bankFor(lesson,run.target_locale,run.mode),order=run.activity_order??bank.map((_,i)=>i),required:RequiredObservation[]=order.flatMap((i,ordinal)=>{const a=bank[i],modality=a&&expectedModality(a);return modality?[{ordinal,stepId:a.id,modality,skill:a.chunk.id}]:[];});
+ const rows:ScopedObservation[]=state.receipts.filter(r=>r.run_id===run.id&&r.assessment&&required.some(q=>q.ordinal===r.ordinal)).map(r=>({id:r.id,runId:r.run_id,revision:run.content_revision,locale:run.target_locale,ordinal:r.ordinal,stepId:r.step_id,observation:{...r.assessment!,authority:"practice"}}));
+ return {legacyPracticePassed:run.passed===true,assessment:summarizeAssessment({runId:run.id,revision:run.content_revision,locale:run.target_locale,mode:run.mode},required,rows)};
 }
