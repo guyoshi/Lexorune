@@ -168,3 +168,4 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [technical/GREETING_VIDEO_RESEARCH_2026-12-10.md](technical/GREETING_VIDEO_RESEARCH_2026-12-10.md)
 
 - [decisions/0018-native-ai-default-and-commercial-cost-gate.md](decisions/0018-native-ai-default-and-commercial-cost-gate.md)
+- [management/LESSON_CONSOLIDATION_PLAN.md](management/LESSON_CONSOLIDATION_PLAN.md)
