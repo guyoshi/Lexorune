@@ -1,3 +1,4 @@
+import {useReleasedNativeClips} from "./useReleasedNativeClips";
 import {useState} from "react";
 import {useUi} from "./lib/i18n";
 import {photoForScene} from "./lib/external-media";
@@ -27,8 +28,8 @@ function GreetingDiscoveryPhoto({example}:{example:NativeExampleKey}){
 // One visual per discovery, video first; a failed video or absent clip returns to a photo.
 // Preview sources are selectable only through the explicit Studio preview prop.
 export function LessonDiscoveryMedia({example,preview=false,onPlay}:{example:NativeExampleKey;preview?:boolean;onPlay?:()=>void}){
- const [failed,setFailed]=useState(false);
- if(!failed&&nativeClipFor(example))return <LessonNativeExample example={example} onOpen={onPlay} onUnavailable={()=>setFailed(true)}/>;
+ const [failed,setFailed]=useState(false),released=useReleasedNativeClips(example);
+ if(!failed&&(nativeClipFor(example)||released.length))return <LessonNativeExample example={example} released={released} onOpen={onPlay} onUnavailable={()=>setFailed(true)}/>;
  if(!failed&&preview&&referenceReviewClip(example))return <ReferenceVideoReview example={example} onOpen={onPlay} onUnavailable={()=>setFailed(true)}/>;
  if(preview&&example.phase!=="island.greet")return <ApplicationScene id={sceneForPhase(example.phase)??"information"}/>;
  return <GreetingDiscoveryPhoto example={example}/>;

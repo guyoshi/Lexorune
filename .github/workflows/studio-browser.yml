@@ -114,6 +114,7 @@ jobs:
                 assert.match(route.request().headers().authorization??'',/^Bearer .+\.fixture$/);assert.equal(route.request().headers().apikey,'sb_publishable_studio_fixture');
                 if(b.action==='access')return route.fulfill({status:200,headers,json:{admin:true}});
                 if(b.action==='snapshot')return route.fulfill({status:200,headers,json:{admin:true,metrics,validations:[],asOf:'2026-01-07T12:00:00Z'}});
+                if(b.action==='native_review_list')return route.fulfill({status:200,headers,json:{admin:true,rows:[]}});
                 if(b.action==='exercise_review_list')return route.fulfill({status:200,headers,json:{admin:true,rows:[...exerciseReviews.values()]}});
                 if(b.action==='exercise_review_save'){const {action,...v}=b;const row={...v,updated_at:'2026-12-13T01:00:00Z'};exerciseReviews.set(v.template_id+':'+v.template_version,row);return route.fulfill({status:200,headers,json:{admin:true,row}});}
                 if(b.action==='save'){const {action,...v}=b;return route.fulfill({status:200,headers,json:{admin:true,validation:{...v,updated_at:'2026-01-07T12:01:00Z'}}});}
@@ -437,7 +438,8 @@ jobs:
                     const phrase=await room.locator('.sound-hunt p[lang]').innerText();
                     const label=phrase.includes('water')?'Água':phrase.includes('map')?'Mapa':'Passagem';
                     await room.getByRole('button',{name:label,exact:true}).click();
-                    await room.getByRole('button',{name:'Continuar',exact:true}).click();
+                    await room.locator('.hunt-chip.ok').waitFor();
+                    if(i<5)await room.locator('.hunt-chip.ok').waitFor({state:'detached'});
                   }
                   await room.getByRole('heading',{name:'Tesouros encontrados!'}).waitFor();
                   await room.getByText('0 acertos de primeira sem texto',{exact:true}).waitFor();
