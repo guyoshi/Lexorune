@@ -10,6 +10,10 @@ on:
       - 'src/lib/studio-navigation.ts'
       - 'src/StudioExerciseLibrary.tsx'
       - 'src/StudioLessonAuthoring.tsx'
+      - 'src/LessonFeedback.tsx'
+      - 'src/LessonGuide.tsx'
+      - 'src/lesson-guidance.css'
+      - 'src/lib/worlds/island/greeting-feedback.ts'
       - 'src/lib/lesson-authoring.ts'
       - 'src/lib/lesson-manifests.ts'
       - 'src/lib/worlds/island/greeting-authoring.ts'
@@ -101,7 +105,12 @@ jobs:
               await c.route('https://studio-fixture.supabase.co/**',async route=>{
                 const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
                 if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
-                const b=route.request().postDataJSON();
+                const request=route.request(),path=new URL(request.url()).pathname;
+                if(request.method()==='GET'&&path.startsWith('/storage/v1/object/'))return route.fulfill({status:404,headers,json:{error:'fixture has no recorded audio'}});
+                if(request.method()==='GET'&&path==='/auth/v1/user')return route.fulfill({status:200,headers,json:{id:'synthetic-user',aud:'authenticated',role:'authenticated',app_metadata:{},user_metadata:{}}});
+                if(path!=='/functions/v1/studio'||request.method()!=='POST')return route.fulfill({status:403,headers,json:{admin:false}});
+                const b=request.postDataJSON();
+                assert.ok(b&&typeof b==='object','Studio request must be JSON');
                 assert.match(route.request().headers().authorization??'',/^Bearer .+\.fixture$/);assert.equal(route.request().headers().apikey,'sb_publishable_studio_fixture');
                 if(b.action==='access')return route.fulfill({status:200,headers,json:{admin:true}});
                 if(b.action==='snapshot')return route.fulfill({status:200,headers,json:{admin:true,metrics,validations:[],asOf:'2026-01-07T12:00:00Z'}});
@@ -275,6 +284,7 @@ jobs:
               const revised=p.locator('.studio-card').filter({has:p.getByRole('heading',{name:'Nova aula de Cumprimentos',exact:true})});
               await revised.getByLabel('Variante da nova aula').selectOption(name==='mobile'?'es-MX':'en-GB');
               await revised.getByRole('button',{name:'Experimentar nova aula'}).click();
+              await revised.locator('.lesson-guide').waitFor();
               await revised.getByRole('button',{name:'Iniciar missão'}).click();
               await revised.locator('[data-kind="discover"]').waitFor();
               await revised.getByRole('button',{name:'Continuar',exact:true}).click();
