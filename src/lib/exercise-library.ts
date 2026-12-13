@@ -4,7 +4,7 @@ export const exerciseModalities=["listening","speaking","reading","writing"] as 
 export type ExerciseModality=typeof exerciseModalities[number];
 type Template={id:string;version:number;title:Bilingual;purpose:Bilingual;rubric:Bilingual;modalities:readonly ExerciseModality[];demo:"discovery"|"imitation"|"recall"|"dialogue"|"composition"|"micro"|"retell";lessonId:string;chunk?:string};
 const b=(pt:string,en:string):Bilingual=>({pt,en});
-// Candidate templates only: neither a successful preview nor a local review authorises curriculum use.
+// Canonical exercise catalogue. Approval applies to exact template versions, not lesson release or mastery.
 export const exerciseTemplates=[
  {id:"native-discovery",version:1,title:b("Descoberta audiovisual","Audiovisual discovery"),purpose:b("Associar expressão a significado e contexto.","Connect phrase, meaning and context."),rubric:b("Modelo compreensível; mídia opcional; exposição não é domínio.","Comprehensible model; optional media; exposure is not mastery."),modalities:["listening","reading"],demo:"discovery",lessonId:"island.greet",chunk:"morning"},
  {id:"listen-imitate",version:1,title:b("Ouvir e imitar","Listen and imitate"),purpose:b("Praticar os sons de uma expressão conhecida.","Practise the sounds of a familiar phrase."),rubric:b("Pronúncia por referência, não compreensão ou intenção independente.","Reference pronunciation, not independent comprehension or intent."),modalities:["listening","speaking"],demo:"imitation",lessonId:"island.greet",chunk:"morning"},
@@ -46,4 +46,26 @@ export function parseCentralExerciseReviews(raw:unknown):Record<string,CentralEx
   result[centralExerciseKey(r.template_id,r.template_version)]=r;
  }
  return result;
+}
+
+// Explicit creator decision, 13 December 2026: all 14 models then present in the
+// Exercise Library are approved for pedagogically appropriate reuse. Do not infer
+// individual locale/device testing or approve any future version automatically.
+export const creatorExerciseApproval={date:"2026-12-13",source:"creator-conversation",scope:"template-reuse",keys:[
+ "native-discovery:v1","listen-imitate:v1","oral-recall:v1","situational-conversation:v1","combine-chunks:v1","listen-act:v2","repair-conversation:v1","listen-identify:v1","functional-contrast:v1","chunk-transformation:v1","read-act:v1","information-gap:v1","cumulative-recall:v1","retell-experience:v1"
+]} as const;
+export type EffectiveExerciseReview={status:ExerciseReviewState;source:"creator-conversation"|"studio"};
+export function effectiveExerciseReviews(central:Readonly<Record<string,{status:ExerciseReviewState}>>={}):Record<string,EffectiveExerciseReview>{
+ const result:Record<string,EffectiveExerciseReview>={};
+ for(const t of exerciseTemplates){const key=centralExerciseKey(t.id,t.version);
+  if((creatorExerciseApproval.keys as readonly string[]).includes(key))result[key]={status:"approved",source:"creator-conversation"};
+  // An explicit central decision can request revision/revoke approval. A missing row is not a decision.
+  if(central[key])result[key]={status:central[key].status,source:"studio"};
+ }
+ return result;
+}
+// Visual binding for existing activity bank. Written recall is NOT automatically
+// cumulative recall: that requires a previously taught lesson, not just this unit.
+export function activityExerciseId(kind:string,mode:string){
+ return kind==="discover"?"native-discovery":kind==="repeat"?mode==="practice"?"listen-imitate":"oral-recall":kind==="listen"?"listen-identify":kind==="choose"?"functional-contrast":null;
 }

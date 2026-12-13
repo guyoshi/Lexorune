@@ -1,3 +1,4 @@
+import {effectiveExerciseReviews} from "./exercise-library.ts";
 import {greetingManifest,greetingAuthoringContext} from "./worlds/island/greeting-authoring.ts";
 import {validateLessonManifest} from "./lesson-authoring.ts";
 import type {AuthoringContext,LessonManifest} from "./lesson-authoring.ts";
@@ -5,6 +6,6 @@ export type ManifestRegistration={id:string;build:()=>LessonManifest;context:()=
 export const lessonManifestRegistry:readonly ManifestRegistration[]=[{id:"island.greet",build:greetingManifest,context:greetingAuthoringContext}];
 export function reportRegisteredLesson(id:string,reviews?:AuthoringContext["reviews"]){
  const entry=lessonManifestRegistry.find(x=>x.id===id);if(!entry)throw Error("unknown lesson manifest");
- const manifest=entry.build(),report=validateLessonManifest(manifest,{...entry.context(),reviews});
+ const manifest=entry.build(),report=validateLessonManifest(manifest,{...entry.context(),reviews:effectiveExerciseReviews(reviews)});
  return {manifest,report};
 }

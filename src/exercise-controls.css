@@ -1,0 +1,4 @@
+/* Shared template primitives: do not fork into Studio-specific copies. */
+.exercise-choices{min-width:0;width:100%}.exercise-choices .choice{min-height:44px;overflow-wrap:anywhere}
+.exercise-answer{min-width:0;width:100%;font-size:16px;box-sizing:border-box}
+[data-exercise-template]{min-width:0}
