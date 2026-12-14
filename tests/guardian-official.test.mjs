@@ -73,7 +73,7 @@ test("Guardian reconnect is read-only and reconciles final rescue before display
  assert.match(ui,/recovered.task.ordinal>ordinal/);
  assert.match(ui,/cancelPlayback.current=null;cancel\?\.\(\)/);
  assert.match(read("src/IslandRevisedLessons.tsx"),/officialStageAction\(ready,official\)/);
- assert.match(read("src/IslandStudy.tsx"),/renderLegacy=\{\(revised,official\)=>revised\|\|official\?<LegacyIslandStudy/);
+ assert.match(read("src/IslandRevisedLessons.tsx"),/<OfficialPhaseChallenge/);assert.doesNotMatch(read("src/IslandRevisedLessons.tsx"),/renderLegacy|Retomar percurso anterior/);
 });
 
 test("beta replaces written Guardian checkpoint without bypassing the eleven prior stages or rescue",()=>{

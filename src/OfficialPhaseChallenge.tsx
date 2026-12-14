@@ -1,0 +1,81 @@
+import {useEffect,useRef,useState} from "react";
+import type {ComponentProps} from "react";
+import type {Adventure} from "./lib/onboarding";
+import type {TargetLocale,Bilingual} from "./lib/study/core";
+import {support} from "./lib/study/core";
+import type {ContextCue} from "./lib/worlds/island/greeting-context";
+import {useUi} from "./lib/i18n";
+import {supabase} from "./lib/supabase";
+import {createCourseAudioPlayer} from "./lib/course-audio";
+import {GuardianIntentSpeech} from "./GuardianIntentSpeech";
+import {RoundAudioButton} from "./RoundAudioButton";
+import {ApplicationScene} from "./ApplicationScene";
+import {GreetingContext} from "./GreetingContext";
+import {PageHeader} from "./PageHeader";
+type Modality="speaking"|"listening"|"reading"|"writing";
+type Task={ordinal:number;modality:Modality;scene:ComponentProps<typeof ApplicationScene>["id"]|null;cue:ContextCue|null;prompt:Bilingual|null;passage:string|null;options:Bilingual[]};
+export type PhaseBetaStatus={state:"ready"|"task"|"passed"|"finished"|"adult_only"|"unavailable"|"preparation_required"|"recorded"|"retry";mode?:"transfer"|"retention";run?:string;total?:number;task?:Task;results?:{ordinal:number;modality:Modality;result:"correct"|"incorrect"|"unassessed";lesson:string}[];phrase?:string;reason?:string};
+export async function phaseBetaCall(adventure:string,phase:string,body:Record<string,unknown>|FormData):Promise<PhaseBetaStatus>{
+ if(!supabase)throw Error("offline");
+ if(body instanceof FormData){body.set("adventure",adventure);body.set("phase",phase);}
+ const r=await supabase.functions.invoke("island-phase-beta",{body:body instanceof FormData?body:{...body,adventure,phase}});
+ if(r.error||!r.data)throw Error("request");return r.data;
+}
+export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adventure:Adventure;phase:string;onExit:()=>void;onAdvance:()=>void}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
+ const [status,setStatus]=useState<PhaseBetaStatus|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false),[uncertain,setUncertain]=useState(false),[answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
+ const player=useRef(createCourseAudioPlayer()),live=useRef(false),lock=useRef(false),epoch=useRef(0);
+ const api=(body:Record<string,unknown>|FormData)=>phaseBetaCall(adventure.id,phase,body);
+ function stop(){epoch.current++;player.current.stop();}
+ function apply(s:PhaseBetaStatus){if(!live.current)return;stop();setStatus(s);setAnswer("");setAudio("idle");setUncertain(false);}
+ useEffect(()=>{live.current=true;setStatus(null);void api({action:"status"}).then(s=>apply(s)).catch(()=>{if(live.current)setError(true);});return()=>{live.current=false;stop();};},[adventure.id,phase,variant]);
+ useEffect(()=>{const hidden=()=>{if(document.hidden){stop();setAudio("idle");}};document.addEventListener("visibilitychange",hidden);return()=>document.removeEventListener("visibilitychange",hidden);},[]);
+ async function request(action:"status"|"start"|"task"){
+  if(lock.current)return;lock.current=true;setBusy(true);setError(false);setUncertain(false);
+  try{apply(await api({action,run:status?.run}));}catch{if(live.current)setError(true);}finally{lock.current=false;if(live.current)setBusy(false);}
+ }
+ async function refresh(run:string){const s=await api({action:"task",run});apply(s);return s;}
+ async function listen(){
+  if(!status?.run||!status.task||busy)return;if(audio==="playing"){stop();setAudio("idle");return;}
+  stop();const id=epoch.current;setAudio("playing");setError(false);
+  try{const r=await api({action:"audio",run:status.run,ordinal:status.task.ordinal});if(id!==epoch.current||!live.current)return;
+   if(typeof r.phrase!=="string"||!r.phrase.trim())throw Error("audio");
+   player.current.play(r.phrase,variant,s=>{if(id===epoch.current&&live.current)setAudio(s);});
+  }catch{if(id===epoch.current&&live.current)setAudio("fallback");}
+ }
+ async function send(action:"text"|"skip"|"speech",value?:string|number|Blob):Promise<"recorded"|"retry">{
+  const t=status?.task,run=status?.run;if(!t||!run||lock.current||action==="text"&&t.modality==="listening"&&audio!=="played")return "retry";
+  lock.current=true;setBusy(true);setError(false);setUncertain(false);
+  try{
+   let body:Record<string,unknown>|FormData={action,run,ordinal:t.ordinal,answer:value};
+   if(action==="speech"){if(!(value instanceof Blob))return "retry";const f=new FormData();f.set("action","speech");f.set("run",run);f.set("ordinal",String(t.ordinal));f.set("request",crypto.randomUUID());f.set("confirm","true");f.set("audio",value,"answer.wav");body=f;}
+   const r=await api(body);if(r.state==="retry"){if(live.current)setUncertain(true);return "retry";}
+   if(r.state!=="recorded"){apply(r);return "retry";}
+   await refresh(run);return "recorded";
+  }catch{try{const recovered=await refresh(run);if(recovered.state==="passed"||recovered.state==="finished"||recovered.state==="task"&&recovered.run===run&&!!recovered.task&&recovered.task.ordinal>t.ordinal)return "recorded";}catch{}if(live.current)setError(true);return "retry";}
+  finally{lock.current=false;if(live.current)setBusy(false);}
+ }
+ const task=status?.task,modalities:Modality[]=["speaking","listening","reading","writing"],names:Record<Modality,string>={speaking:l("Fala","Speaking"),listening:l("Escuta","Listening"),reading:l("Leitura","Reading"),writing:l("Escrita","Writing")};
+ return <section className="practice official-guardian"><PageHeader title={status?.mode==="retention"?l("Revisão oficial da fase","Official stage review"):l("Desafio oficial da fase","Official stage challenge")} onBack={onExit} disabled={busy}/>
+ <small className="hint">{l("Beta · avaliação de comunicação, sem nota de pronúncia.","Beta · communication assessment, no pronunciation score.")}</small>
+ {error&&<><p role="alert">{l("Não conseguimos confirmar o estado. Seu progresso permanece salvo.","Could not confirm the state. Your progress remains saved.")}</p><button className="secondary" disabled={busy} onClick={()=>void request(status?.run?"task":"status")}>{l("Retomar","Resume")}</button></>}
+ {!status&&!error&&<p role="status">{l("Verificando…","Checking…")}</p>}
+ {status?.state==="ready"&&<button disabled={busy} onClick={()=>void request("start")}>{status.mode==="retention"?l("Iniciar revisão","Start review"):l("Iniciar desafio","Start challenge")}</button>}
+ {status?.state==="preparation_required"&&<><p>{l("Conclua as aulas desta fase primeiro.","Complete this stage's lessons first.")}</p><button onClick={onExit}>{l("Voltar às aulas","Back to lessons")}</button></>}
+ {status?.state==="adult_only"&&<p>{l("A avaliação online ainda está limitada a adultos.","Online assessment is currently limited to adults.")}</p>}
+ {status?.state==="unavailable"&&<><p>{l("Avaliação oral temporariamente indisponível. Seu progresso está salvo.","Oral assessment temporarily unavailable. Your progress is saved.")}</p><button disabled={busy} onClick={()=>void request("status")}>{l("Verificar novamente","Check again")}</button></>}
+ {(status?.state==="passed"||status?.state==="finished")&&<><h2>{status.state==="passed"?l("Fase aprovada!","Stage passed!"):l("Vamos reforçar?","Let's practise more?")}</h2>
+ {status.results&&modalities.map(m=>{const rows=status.results!.filter(r=>r.modality===m);return <p key={m}>{names[m]} · {rows.filter(r=>r.result==="correct").length}/{rows.length}</p>;})}
+ {status.state==="passed"?<button onClick={onAdvance}>{l("Continuar aventura","Continue adventure")}</button>:<><p>{l("Reforce as competências não confirmadas antes de tentar novamente.","Revisit the unconfirmed skills before trying again.")}</p><button onClick={onExit}>{l("Voltar às aulas","Back to lessons")}</button><button className="secondary" disabled={busy} onClick={()=>void request("start")}>{l("Tentar novamente","Try again")}</button></>}</>}
+ {status?.state==="task"&&task&&<><progress value={task.ordinal} max={status.total??1} aria-label={l("Progresso","Progress")}/><p>{task.ordinal+1}/{status.total} · {names[task.modality]}</p>
+ {(task.modality==="speaking"||task.modality==="writing")&&<>{task.cue?<GreetingContext cue={task.cue}/>:task.scene?<ApplicationScene id={task.scene}/>:null}{task.prompt&&<p>{support(task.prompt,locale)}</p>}</>}
+ {task.passage&&<p lang={variant} className="greeting-reading-text">{task.passage}</p>}
+ {task.modality==="listening"&&<><RoundAudioButton kind="play" active={audio==="playing"} label={audio==="playing"?l("Parar áudio","Stop audio"):l("Ouvir","Listen")} disabled={busy} onClick={()=>void listen()}/>{audio==="fallback"&&<p role="status">{l("Áudio indisponível. Tente novamente ou retome depois.","Audio unavailable. Try again or resume later.")}</p>}</>}
+ {(task.modality==="reading"||task.modality==="listening"&&audio==="played")&&task.options.map((o,i)=><button className="secondary" key={i} disabled={busy} onClick={()=>void send("text",i)}>{support(o,locale)}</button>)}
+ {task.modality==="speaking"&&<GuardianIntentSpeech key={status.run+":"+task.ordinal} variant={variant} form={0} ordinal={0} officialSubmit={wav=>send("speech",wav)} onBefore={()=>{stop();setUncertain(false);}} onResult={()=>{}}/>}
+ {task.modality==="writing"&&<form onSubmit={e=>{e.preventDefault();if(answer.trim())void send("text",answer);}}><input aria-label={l("Sua resposta","Your answer")} lang={variant} autoComplete="off" maxLength={240} value={answer} disabled={busy} onChange={e=>setAnswer(e.target.value)}/><button disabled={busy||!answer.trim()}>{l("Responder","Answer")}</button></form>}
+ {uncertain&&<p role="status">{l("Não conseguimos confirmar esta resposta. Tente novamente ou retome depois.","We could not confirm this response. Try again or resume later.")}</p>}
+ <button type="button" className="text-button" disabled={busy} onClick={()=>void send("skip")}>{l("Ainda não sei","I don't know yet")}</button>
+ <button type="button" className="text-button" disabled={busy} onClick={onExit}>{l("Retomar depois","Resume later")}</button></>}
+ </section>;
+}
