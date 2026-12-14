@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 .client.done{animation:hop .6s ease both}.client.gone{opacity:.0;transform:translateY(-14px) scale(.9);transition:all .5s}.client.left{filter:grayscale(1);opacity:.35}
 .chead{display:flex;align-items:center;gap:6px;min-width:0;padding-right:20px}.chead b{font-size:11.5px;line-height:1.1;flex:1;min-width:0}
 .portrait{display:inline-block;flex:none;width:38px;height:38px;border-radius:12px;border:2px solid #73546b;background-image:url("art/animals-sheet.png");background-size:200% 200%;background-repeat:no-repeat}
-.portrait-horse{background-position:left top}.portrait-sheep{background-position:right top}.portrait-goose{background-position:left bottom}.portrait-capybara{background-position:right bottom}
+.portrait-horse{background-position:left top}.portrait-sheep{background-position:right top}.portrait-goose{background-position:left bottom}.portrait-capybara{background-position:right bottom}.portrait-owl,.portrait-crocodile,.portrait-hedgehog,.portrait-flamingo,.portrait-tortoise,.portrait-raccoon,.portrait-axolotl{background-image:url("art/seven-customers.png");background-size:300% 300%}.portrait-owl{background-position:0 0}.portrait-crocodile{background-position:50% 0}.portrait-hedgehog{background-position:100% 0}.portrait-flamingo{background-position:0 50%}.portrait-tortoise{background-position:50% 50%}.portrait-raccoon{background-position:100% 50%}.portrait-axolotl{background-position:0 100%}
 .say{position:absolute;top:4px;right:4px;border:0;background:#efe3ff;border-radius:50%;width:24px;height:24px;font-size:12px;padding:0;display:grid;place-items:center;cursor:pointer}
 .needs{display:grid;gap:3px}
 .chip{display:flex;align-items:center;gap:5px;background:#f3ead4;border:2px solid #d5bd98;border-radius:10px;padding:2px 5px;font-size:11.5px;line-height:1.1;transition:all .2s}
@@ -224,7 +224,21 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     stove:{accepts:'egg',makes:'friedEgg',time:4,burn:6,verb:'fry',en:"The stove is for eggs.",pt:'O fogão é para ovos.',seen:'fry'},
     ice:{accepts:'milk',makes:'coldMilk',time:5,burn:null,verb:'fridge',en:"The ice bucket is for milk.",pt:'O balde de gelo é para leite.',seen:'fridge'}
   };
-  const people = [{name:'Sir Espresso',portrait:'horse'},{name:'Dona Novelo',portrait:'sheep'},{name:'Dom Plim',portrait:'goose'},{name:'Capi Sol',portrait:'capybara'}];
+  const cast = [
+    {portrait:'horse',names:['Sir Espresso','Professor Espresso','Don Cafetín','Don Cafecito']},
+    {portrait:'sheep',names:['Lady Purl','Miss Woolworth','Doña Ovillo','Doña Madejita']},
+    {portrait:'goose',names:['Lord Ding','Sir Chime','Don Tilín','Don Campanín']},
+    {portrait:'capybara',names:['Sunny Capi','Capy Sunshine','Capi Sol','Doña Siesta']},
+    {portrait:'owl',names:['Professor Moonwick','Doctor Starwise','Profesora Luneta','Doctora Estrellita']},
+    {portrait:'crocodile',names:['Basil Bloom','Professor Fern','Don Macetón','Don Cactito']},
+    {portrait:'hedgehog',names:['Pip Roller','Crusty Wheels','Don Bollito','Rueditas Pan']},
+    {portrait:'flamingo',names:['Maestro Pinknote','Jazzy Fletch','Maestro Saxón','Señor Swing']},
+    {portrait:'tortoise',names:['Postmaster Shell','Captain Stamp','Don Correo','Don Sellito']},
+    {portrait:'raccoon',names:['Tinker Tails','Gadget Gus','Don Engranaje','Mapache Chispa']},
+    {portrait:'axolotl',names:['Captain Bubbles','Admiral Ripple','Capitán Brújula','Capitán Ajolote']}
+  ];
+  const localeIndex = {'en-GB':0,'en-US':1,'es-ES':2,'es-MX':3}[q.get('target')||'en-GB'] ?? 0;
+  const people = cast.map(({portrait,names})=>({portrait,name:names[localeIndex]}));
   const tiers = [
     [['apple','choppedCarrot'],['bread','coldMilk'],['apple','friedEgg']],
     [['bread','choppedCarrot','coldMilk'],['apple','friedEgg','coldMilk'],['choppedCarrot','friedEgg','bread']],
