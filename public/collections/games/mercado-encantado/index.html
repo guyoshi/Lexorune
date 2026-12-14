@@ -122,7 +122,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 .panes{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior-x:contain}.panes::-webkit-scrollbar{display:none}
 .pane{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:0 2px}
 .pstores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.storage.big{padding:8px 4px 6px;background:linear-gradient(#f0c48c,#d29a60)}.storage.big.cold{background:linear-gradient(#a6ecee,#6cc6cc)}
-.sart{display:block;width:100%;height:84px;background:center/contain no-repeat;filter:drop-shadow(0 4px 2px #43333e55)}
+.storage.big .slabel{color:var(--ink);position:relative;z-index:1;margin-top:-6px}.sart{display:block;width:100%;height:84px;background:center/contain no-repeat;filter:drop-shadow(0 4px 2px #43333e55)}
 .pane .stations{flex:0 0 auto;height:190px}
 #oven{--art:url('art/oven.svg')}#pot{--art:url('art/pot.svg')}#bowl{--art:url('art/bowl.svg')}
 @media(max-height:700px){.sart{height:64px}.pane .stations{height:140px}}
@@ -161,7 +161,19 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   const fxLevel = Math.max(0,Math.min(100,Number(q.get('fx') ?? 30)))/100;
   if(new URLSearchParams(location.search).get('lite')==='1') document.documentElement.dataset.perf='lite';
   const goWord = q.get('target')?.startsWith('es') ? '¡YA!' : 'GO!';
-  const music = $('music'); music.volume = .34;
+  /* Música em loop sem silêncio: duas cópias; perto do fim a outra entra do começo com crossfade. */
+  const music = (() => { const el=$('music'), VOL=.34, FADE=2.5; el.loop=false;
+    const a=el, b=new Audio(el.src); b.preload='auto'; b.loop=false; let cur=a, on=false, timer=0, vol=VOL;
+    const other=()=>cur===a?b:a;
+    function tickLoop(){ if(!on) return; const d=cur.duration; if(!isFinite(d)||d<=FADE*2){ if(cur.ended){ cur.currentTime=0; cur.play().catch(()=>{}) } return }
+      const left=d-cur.currentTime, o=other();
+      if(left<=FADE){ if(o.paused){ o.currentTime=0; o.volume=0; o.play().catch(()=>{}) } const k=Math.max(0,Math.min(1,left/FADE)); cur.volume=vol*k; o.volume=vol*(1-k) }
+      if(left<=.05||cur.ended){ cur.pause(); cur.currentTime=0; cur=o; cur.volume=vol } }
+    return { get volume(){return vol}, set volume(v){ vol=v; cur.volume=v },
+      play(){ on=true; a.volume=cur===a?vol:0; b.volume=cur===b?vol:0; clearInterval(timer); timer=setInterval(tickLoop,80); return cur.play() },
+      pause(){ on=false; clearInterval(timer); a.pause(); b.pause() },
+      set currentTime(t){ a.pause(); b.pause(); cur=a; try{ a.currentTime=t; b.currentTime=0 }catch{} a.volume=vol } } })();
+  music.volume = .34;
   /* ---- soft synthesised effects ---- */
   let actx = null;
   const ctx = () => { actx ??= new (window.AudioContext||window.webkitAudioContext)(); if (actx.state==='suspended') actx.resume(); return actx };
@@ -303,24 +315,28 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   for(const k in ITEMS){ ITEMS[k].en=TX.items[k][0]; ITEMS[k].say=TX.items[k][1] }
   for(const k in STATIONS) STATIONS[k].en=TX.stMsg[k];
   for(const k in STORAGES) STORAGES[k].en=TX.store[k][0];
-  if(PH2) buildPh2(); else { const sl=(id,t)=>{ const el=$(id).querySelector('.slabel'); if(el&&el.firstChild) el.firstChild.nodeValue=t }; sl('board',TX.st.board); sl('stove',TX.st.stove); sl('ice',TX.st.ice); sl('cupboard',TX.store.cupboard[0]); sl('coldbox',TX.store.fridge[0]); const tb=document.querySelector('.tablebox .slabel'); if(tb&&tb.firstChild) tb.firstChild.nodeValue=TX.table;
-    document.documentElement.dataset.target=LOC; const ip=document.querySelector('#intro p'), io=document.querySelector('#intro ol');
-    if(ES){ ip.innerHTML=ip.innerHTML.replace('inglês','espanhol') } io.innerHTML=io.innerHTML.replace('<b>Chop</b>','<b>'+TX.st.board+'</b>').replace('<b>Fry</b>','<b>'+TX.st.stove+'</b>').replace('<b>Chill</b>','<b>'+TX.st.ice+'</b>') }
+  buildLayout();
   const STOCK = 4;
-  function buildPh2(){
-    document.documentElement.dataset.target=LOC; document.documentElement.dataset.phase='2'; window.__PH2INTRO=true;
+  function buildLayout(){
+    document.documentElement.dataset.target=LOC; document.documentElement.dataset.phase=PH2?'2':'1'; window.__PH2INTRO=true;
     const lab=(a,b)=>`<span class="slabel">${a}<small>${b}</small></span>`, k=document.querySelector('.kitchen'), table=document.querySelector('.tablebox'), sheet=$('sheet'), hand=$('handbar');
+    const stIds=PH2?['oven','pot','bowl']:['board','stove','ice'];
+    if(!PH2){ TX.stPt={board:'cortar',stove:'fritar',ice:'gelar'}; TX.stObj={board:ES?['Tabla','tábua']:[US?'Cutting board':'Chopping board','tábua'],stove:ES?[MX?'Estufa':'Cocina','fogão']:['Stove','fogão'],ice:ES?['Cubo de hielo','balde de gelo']:['Ice bucket','balde de gelo']} }
     const stn=id=>`<button id="${id}" class="station" data-station="${id}" aria-label="${TX.stObj[id][0]} · ${TX.stObj[id][1]}: ${TX.st[id]}"><span class="art"></span><span class="sitem"></span>${lab(TX.st[id],TX.stPt[id])}<span class="sbar"><i></i></span></button>`;
     const sto=(id,el,art,cold,key)=>`<button id="${el}" class="storage big${cold?' cold':''}" data-storage="${id}" aria-label="${TX.store[id][0]}"><span class="sart" style="background-image:url('art/${art}.svg')"></span>${lab(TX.store[id][0],key)}</button>`;
-    k.innerHTML=`<div class="tabs" role="tablist"><button class="tab on" id="tab0" role="tab" data-pane="0" aria-selected="true">${ES?'Despensa':'Pantry'}<small>despensa</small><i class="dot"></i></button><button class="tab" id="tab1" role="tab" data-pane="1" aria-selected="false">${ES?'Cocina':'Kitchen'}<small>cozinha</small><i class="dot"></i></button></div><div class="panes" id="panes"><div class="pane" role="tabpanel"><div class="pstores">${sto('shelf','shelf','shelf',false,'prateleira')}${sto('basket','basket','basket',false,'cesta')}${sto('fridge','coldbox','fridge',true,'geladeira')}</div></div><div class="pane" role="tabpanel"><div class="stations">${stn('oven')}${stn('pot')}${stn('bowl')}</div></div></div>`;
+    const stores=PH2?sto('shelf','shelf','shelf',false,'prateleira')+sto('basket','basket','basket',false,'cesta')+sto('fridge','coldbox','fridge',true,'geladeira'):sto('cupboard','cupboard','shelf',false,'armário')+sto('fridge','coldbox','fridge',true,'geladeira');
+    k.innerHTML=`<div class="tabs" role="tablist"><button class="tab on" id="tab0" role="tab" data-pane="0" aria-selected="true">${ES?'Despensa':'Pantry'}<small>despensa</small><i class="dot"></i></button><button class="tab" id="tab1" role="tab" data-pane="1" aria-selected="false">${ES?'Cocina':'Kitchen'}<small>cozinha</small><i class="dot"></i></button></div><div class="panes" id="panes"><div class="pane" role="tabpanel"><div class="pstores" style="grid-template-columns:repeat(${PH2?3:2},minmax(0,1fr))">${stores}</div></div><div class="pane" role="tabpanel"><div class="stations">${stIds.map(stn).join('')}</div></div></div>`;
     k.append(table,sheet,hand);
-    const tl=table.querySelector('.slabel'); tl.firstChild.nodeValue=TX.table; tl.querySelector('small').textContent='prato';
+    const tl=table.querySelector('.slabel'); tl.firstChild.nodeValue=TX.table; tl.querySelector('small').textContent=PH2?'prato':'mesa';
     $('panes').addEventListener('scroll',()=>{ const p=$('panes'); setTab(Math.round(p.scrollLeft/Math.max(1,p.clientWidth))) },{passive:true});
-    const ip=document.querySelector('#intro p'), io=document.querySelector('#intro ol');
+    const ip=document.querySelector('#intro p'), io=document.querySelector('#intro ol'), pa=ES?'Despensa':'Pantry', ki=ES?'Cocina':'Kitchen';
     ip.innerHTML=UIEN?`<strong>Lexo:</strong> Three customers arrived! Read what each one asks for in ${TX.name}, prepare everything and serve.`:`<strong>Lexo:</strong> Três clientes chegaram! Leia o que cada um pede em ${ES?'espanhol':'inglês'}, prepare tudo e entregue.`;
-    io.innerHTML=UIEN?`<li>Swipe or tap the tabs: the <b>${ES?'Despensa':'Pantry'}</b> has the shelf, the basket and the fridge; the <b>${ES?'Cocina':'Kitchen'}</b> has the oven, the pot and the bowl.</li><li>Open a storage and take one ingredient (your hand holds only one). You go to the kitchen automatically. Use the <b>plate</b> to free your hands.</li><li><b>${TX.st.oven}</b> bakes potatoes, <b>${TX.st.pot}</b> boils eggs, <b>${TX.st.bowl}</b> mixes a red tomato with a carrot: put both in. The oven and the pot burn if you forget!</li><li>A red dot on a tab means something needs you there. Tap the customer who ordered the item.</li>`
-     :`<li>Deslize ou toque nas abas: a <b>${ES?'Despensa':'Pantry'}</b> tem prateleira, cesta e geladeira; a <b>${ES?'Cocina':'Kitchen'}</b> tem forno, panela e tigela.</li><li>Abra um móvel e pegue um ingrediente (só cabe um na mão). O jogo leva você para a cozinha. Use o <b>prato</b> para liberar as mãos.</li><li><b>${TX.st.oven}</b> assa batatas, <b>${TX.st.pot}</b> ferve ovos, <b>${TX.st.bowl}</b> mistura tomate vermelho e cenoura: coloque os dois. Forno e panela queimam se esquecer!</li><li>Um ponto vermelho numa aba avisa que algo precisa de você lá. Toque no cliente que pediu o item.</li>`;
-    const mini=document.querySelector('.hero .mini'); if(mini) mini.innerHTML='<span class="ic" data-i="cart"></span><span class="ic" data-i="bakedBig"></span><span class="ic" data-i="redTomato"></span>';
+    const en2=PH2?`<b>${TX.st.oven}</b> bakes potatoes, <b>${TX.st.pot}</b> boils eggs, <b>${TX.st.bowl}</b> mixes a red tomato with a carrot: put both in. The oven and the pot burn if you forget!`:`<b>${TX.st.board}</b> cuts carrots, <b>${TX.st.stove}</b> fries eggs, <b>${TX.st.ice}</b> chills milk. The egg burns if you forget it!`;
+    const pt2=PH2?`<b>${TX.st.oven}</b> assa batatas, <b>${TX.st.pot}</b> ferve ovos, <b>${TX.st.bowl}</b> mistura tomate vermelho e cenoura: coloque os dois. Forno e panela queimam se esquecer!`:`<b>${TX.st.board}</b> corta cenoura, <b>${TX.st.stove}</b> frita ovo, <b>${TX.st.ice}</b> gela leite. O ovo queima se esquecer!`;
+    const where=PH2?['the shelf, the basket and the fridge','the oven, the pot and the bowl','prateleira, cesta e geladeira','forno, panela e tigela']:['the cupboard and the fridge','the chopping board, the stove and the ice bucket','armário e geladeira','tábua, fogão e balde de gelo'];
+    io.innerHTML=UIEN?`<li>Swipe or tap the tabs: the <b>${pa}</b> has ${where[0]}; the <b>${ki}</b> has ${where[1]}.</li><li>Open a storage and take one ingredient (your hand holds only one). You go to the kitchen automatically. Use the <b>${TX.table.toLowerCase()}</b> to free your hands.</li><li>${en2}</li><li>A red dot on a tab means something needs you there. Tap the customer who ordered the item.</li>`
+     :`<li>Deslize ou toque nas abas: a <b>${pa}</b> tem ${where[2]}; a <b>${ki}</b> tem ${where[3]}.</li><li>Abra um móvel e pegue um ingrediente (só cabe um na mão). O jogo leva você para a cozinha. Use a <b>mesa</b> para liberar as mãos.</li><li>${pt2}</li><li>Um ponto vermelho numa aba avisa que algo precisa de você lá. Toque no cliente que pediu o item.</li>`;
+    const mini=document.querySelector('.hero .mini'); if(mini&&PH2) mini.innerHTML='<span class="ic" data-i="cart"></span><span class="ic" data-i="bakedBig"></span><span class="ic" data-i="redTomato"></span>';
     document.querySelectorAll('[data-i]').forEach(el=>{ el.innerHTML=svg(el.dataset.i) });
   }
   function setTab(i){ if(!state) return; state.pane=i; for(const j of [0,1]){ const t=$('tab'+j); t.classList.toggle('on',i===j); t.setAttribute('aria-selected',String(i===j)) } }
@@ -338,7 +354,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     state={t:0,paused:true,untimed:state?.untimed||false,held:null,idle:0,st:PH2?{oven:null,pot:null,bowl:null}:{board:null,stove:null,ice:null},pane:0,stock:PH2?{bread:STOCK,apple:STOCK,redTomato:STOCK,greenTomato:STOCK,bigPotato:STOCK,smallPotato:STOCK,egg:STOCK,milk:STOCK,carrot:STOCK}:{bread:STOCK,egg:STOCK,apple:STOCK,milk:STOCK,carrot:STOCK},table:[null,null,null],open:null,total:3,ending:false,success:0,missed:0,finished:0,seen:new Set(),
       clients:tiers.map((tier,i)=>({person:cast[i],need:shuffle(tier)[0],got:[],spawn:SPAWN[i],patience:PATIENCE,visible:false,finished:false,el:null}))};
     $('summary').classList.add('hidden'); $('count').classList.add('hidden'); $('pausemenu').classList.add('hidden'); $('intro').classList.remove('hidden');
-    $('sheet').classList.add('hidden'); $('misscount').hidden=true; $('toast').classList.remove('on'); $('score').textContent='0'; $('begin').focus(); renderAll(true); if(PH2) showPane(0,false)
+    $('sheet').classList.add('hidden'); $('misscount').hidden=true; $('toast').classList.remove('on'); $('score').textContent='0'; $('begin').focus(); renderAll(true); showPane(0,false)
   }
   function begin(){
     const run=generation; $('intro').classList.add('hidden'); $('count').classList.remove('hidden'); let n=3;
@@ -395,7 +411,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     if(state.paused||!state.open) return; state.idle=0;
     if(state.held){ toast(TX.hands,'Mãos ocupadas. Deixe o item na mesa primeiro.','bad'); sfx.bad(); shake($('handbar')); return }
     if(!state.stock[k]){ toast(TX.gone,'Acabou!','bad'); sfx.bad(); return }
-    state.stock[k]--; state.held=k; state.open=null; sfx.pick(); renderAll(true); if(PH2) showPane(1)
+    state.stock[k]--; state.held=k; state.open=null; sfx.pick(); renderAll(true); showPane(1)
   }
   function useTable(i){
     if(state.paused) return; state.idle=0; const slot=state.table[i];
@@ -480,7 +496,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     $('handtext').innerHTML=h?`${ITEMS[h].en}<small>${ITEMS[h].pt} · toque numa estação ou cliente</small>`:'Mãos livres<small>'+(PH2?'Abra a prateleira, a cesta ou a geladeira':'Abra o armário ou a geladeira')+'</small>';
     /* hint */
     const hint=!state.paused?hintText():null, show=hint&&(state.success===0||state.idle>9); $('hint').classList.toggle('on',!!show); if(show) $('hint').innerHTML=`${hint[0]}<small>${hint[1]}</small>`;
-    if(PH2){ const kAttn=Object.values(state.st).some(x=>x&&(x.status==='ready'||x.status==='burnt')), pAttn=!h&&!kAttn&&!!hint&&hint[2]==='pantry'; $('tab1').classList.toggle('attn',state.pane===0&&kAttn); $('tab0').classList.toggle('attn',state.pane===1&&pAttn) }
+    { const kAttn=Object.values(state.st).some(x=>x&&(x.status==='ready'||x.status==='burnt')), pAttn=!h&&!kAttn&&!!hint&&hint[2]==='pantry'; $('tab1').classList.toggle('attn',state.pane===0&&kAttn); $('tab0').classList.toggle('attn',state.pane===1&&pAttn) }
   }
   /* ---- input ---- */
   $('app').addEventListener('click',e=>{ const tb=e.target.closest('[data-pane]'); if(tb){ showPane(Number(tb.dataset.pane)); return } const tk=e.target.closest('[data-take]'); if(tk){ takeFrom(tk.dataset.take); return } const so=e.target.closest('[data-storage]'); if(so){ openStorage(so.dataset.storage); return } const sl=e.target.closest('[data-slot]'); if(sl){ useTable(Number(sl.dataset.slot)); return } if(e.target.id==='sheet'||e.target.closest('#sheetclose')){ state.open=null; renderAll(true); return } const st=e.target.closest('.station'); if(st){ useStation(st.dataset.station); return } if(e.target.closest('#drop')){ if(state.held&&!state.paused){ state.held=null; sfx.put(); state.idle=0; renderAll(true) } } });
