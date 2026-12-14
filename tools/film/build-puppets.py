@@ -19,8 +19,8 @@ def end_centroid(c,where,frac=.1):
     sel={"top":ys<h*frac,"bottom":ys>h*(1-frac),"left":xs<w*frac,"right":xs>w*(1-frac)}[where]
     return float(xs[sel].mean()),float(ys[sel].mean())
 P={ # parâmetros por personagem (unidades de palco)
- "oliver":dict(arm_x=.36,arm_rest=14,body_h=168,leg_h=118,arm_h=140,head_w=190,scarf_k=.8,tail_w=52,tail_joint="center",tail_at=(52,-96),eyeY=.60,browY=.46,mouthY=.82),
- "charlie":dict(arm_x=.38,arm_rest=8,body_h=168,leg_h=118,arm_h=140,head_w=215,scarf_k=.8,tail_w=118,tail_joint="left",tail_at=(28,-92),eyeY=.52,browY=.40,mouthY=.79)}
+ "oliver":dict(nose_dy=-.045,arm_x=.36,arm_rest=14,body_h=168,leg_h=118,arm_h=140,head_w=190,scarf_k=.8,tail_w=52,tail_joint="center",tail_at=(52,-96),eyeY=.60,browY=.46,mouthY=.82),
+ "charlie":dict(arm_x=.38,arm_rest=8,body_h=168,leg_h=118,arm_h=140,head_w=215,scarf_k=.8,tail_w=118,tail_joint="left",tail_at=(28,-92),eyeY=.47,browY=.35,mouthY=.79)}
 def build(cid):
     p=P[cid];d=ROOT/cid/"raster";rig=json.load(open(d/"rig.json"))
     fr,_=comps(d/"front.png",21);fr.sort(key=lambda c:(c["y"]//200,c["x"]));ref,body,armL,armR,legL,legR,tail,scarf=fr
@@ -77,9 +77,16 @@ def build(cid):
         elif k.startswith("mouth-"):face["mouth"][k[6:]]=fplace(g,sM,p["mouthY"])
     # visemas reaproveitados pelo próprio piloto
     for a,b in(("ee","smile"),("frown","closed"),("grimace","oh")):face["mouth"].setdefault(a,face["mouth"].get(b))
-    nr=json.load(open(d/"nose.json"))["headRel"];nose=dict(src=[0,0,nr[2],nr[3]],dst=[round(headDst[0]+nr[0]*sH,2),round(headDst[1]+nr[1]*sH,2),round(nr[2]*sH,2),round(nr[3]*sH,2)])
+    nr=json.load(open(d/"nose.json"))["headRel"];fcfile=rig["atlases"]["face"]["file"]
+    if p.get("nose_dy"): # apaga o nariz original da cabeça (inpaint) e redesenha mais acima
+        fim=np.array(Image.open(d/fcfile).convert("RGBA"));al=np.array(Image.open(d/"nose.png").convert("RGBA"))[...,3]
+        m=np.zeros(fim.shape[:2],np.uint8);hx,hy=head["x"],head["y"];m[hy+nr[1]:hy+nr[1]+nr[3],hx+nr[0]:hx+nr[0]+nr[2]]=(al>8)
+        m=cv2.dilate(m,np.ones((5,5),np.uint8));rgb=cv2.inpaint(fim[...,:3],m,4,cv2.INPAINT_TELEA);fim[...,:3]=np.where(m[...,None]>0,rgb,fim[...,:3])
+        Image.fromarray(fim).save(d/"face-clean.png");fcname="face-clean.png"
+    else:fcname=fcfile
+    nr_dy=p.get("nose_dy",0)*hh;nose=dict(src=[0,0,nr[2],nr[3]],dst=[round(headDst[0]+nr[0]*sH,2),round(headDst[1]+nr[1]*sH+nr_dy,2),round(nr[2]*sH,2),round(nr[3]*sH,2)])
     top=headDst[1];out=dict(nose=nose,id=cid+"-puppet",view="front",feet=[0,0],height=round(-top,1),headPivot=[0,chinY],parts=parts,face=face,
-        order=["tail","legL","legR","body","armL","armR","scarf","head"],atlases={**{k:v["file"] for k,v in rig["atlases"].items()},"nose":"nose.png"},
+        order=["tail","legL","legR","body","armL","armR","scarf","head"],atlases={**{k:v["file"] for k,v in rig["atlases"].items()},"face":fcname,"nose":"nose.png"},
         note="Gerado por tools/film/build-puppets.py. Só vista frontal; perfis ainda não montados.")
     json.dump(out,open(d/"puppet.json","w"),indent=1);print(cid,"ok height",out["height"],"faces",{k:list(v) for k,v in face.items()})
 for cid in (sys.argv[1:] or P):build(cid)

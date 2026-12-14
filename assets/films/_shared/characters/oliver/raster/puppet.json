@@ -8,7 +8,7 @@
   ],
   "dst": [
    -15.16,
-   -290.54,
+   -301.52,
    28.83,
    18.48
   ]
@@ -432,7 +432,7 @@
  ],
  "atlases": {
   "front": "front.png",
-  "face": "face.png",
+  "face": "face-clean.png",
   "torso": "torso.png",
   "side": "side.png",
   "nose": "nose.png"
