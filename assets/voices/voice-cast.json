@@ -505,6 +505,29 @@
         "title": "Friendly Spanish male",
         "url": "https://fish.audio/m/81b45d4cf2bf4ab99eb61282d1eea845/",
         "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "pt-BR": {
+        "id": "aeaf2e9534d742e4a7aed279182bc137",
+        "title": "Homem jovem",
+        "url": "https://fish.audio/app/m/aeaf2e9534d742e4a7aed279182bc137/",
+        "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+        "source": "Editor de Livros (Dimensões Infinitas)",
+        "alternatives": [
+          {
+            "id": "ab39e0857a124eae949d87abb2c3416c",
+            "title": "Homem jovem 20 anos",
+            "url": "https://fish.audio/app/m/ab39e0857a124eae949d87abb2c3416c/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "c8eaf2cf2de14f98b83abf9a0812d922",
+            "title": "Homem 2",
+            "url": "https://fish.audio/app/m/c8eaf2cf2de14f98b83abf9a0812d922/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          }
+        ]
       }
     },
     "man-3": {
@@ -513,6 +536,36 @@
         "title": "Reflective British male",
         "url": "https://fish.audio/m/ee41bc7592984abf90bc8e940e5d5bc3/",
         "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "pt-BR": {
+        "id": "934d76e4f70a491e96ad967d76b565c7",
+        "title": "Homem serio",
+        "url": "https://fish.audio/app/m/934d76e4f70a491e96ad967d76b565c7/",
+        "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+        "source": "Editor de Livros (Dimensões Infinitas)",
+        "alternatives": [
+          {
+            "id": "cfeb2d6414c64956bd2a5384cc0182c7",
+            "title": "Homem 3",
+            "url": "https://fish.audio/app/m/cfeb2d6414c64956bd2a5384cc0182c7/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "8ae7b81d00cf4c9aa2f80b4f3baff5f0",
+            "title": "Homem 4",
+            "url": "https://fish.audio/app/m/8ae7b81d00cf4c9aa2f80b4f3baff5f0/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "1363bbbd45b2488cba97d1bc61740e5d",
+            "title": "Homem 5",
+            "url": "https://fish.audio/app/m/1363bbbd45b2488cba97d1bc61740e5d/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          }
+        ]
       }
     },
     "woman-3": {
@@ -527,6 +580,14 @@
         "title": "Conversational Spanish female",
         "url": "https://fish.audio/m/55d56e4025de4b759d27a3df97cca2eb/",
         "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "pt-BR": {
+        "id": "e6e3a74389db4adb81ee45406c8f017b",
+        "title": "Mulher 3",
+        "url": "https://fish.audio/app/m/e6e3a74389db4adb81ee45406c8f017b/",
+        "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+        "source": "Editor de Livros (Dimensões Infinitas)",
+        "alternatives": []
       }
     },
     "boy-child": {
@@ -552,13 +613,34 @@
         "verification": "indexed-public-page-only; audio not auditioned"
       },
       "pt-BR": {
-        "id": "4710528b33604a7abf1cfb68cb980dd2",
-        "title": "Voz menino",
-        "url": "https://fish.audio/pt/m/4710528b33604a7abf1cfb68cb980dd2/",
-        "status": "candidato de pesquisa, não aprovado para geração; Página indexada: amostra infantil em português; confirmar sotaque brasileiro e licença.",
-        "source": "https://fish.audio/pt/m/4710528b33604a7abf1cfb68cb980dd2/",
-        "verifiedAt": "2026-12-14",
-        "verification": "indexed-public-page-only; audio not auditioned"
+        "id": "0513ced37d374e51abe5eb8afb0d3c03",
+        "title": "Garoto 9 anos 1",
+        "url": "https://fish.audio/app/m/0513ced37d374e51abe5eb8afb0d3c03/",
+        "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+        "source": "Editor de Livros (Dimensões Infinitas)",
+        "alternatives": [
+          {
+            "id": "90da88b406684bcfaea608b4fd824cdd",
+            "title": "Garoto 9 anos 2",
+            "url": "https://fish.audio/app/m/90da88b406684bcfaea608b4fd824cdd/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "147f0dba432346bb91dbbec546162e98",
+            "title": "Criança 7 anos",
+            "url": "https://fish.audio/app/m/147f0dba432346bb91dbbec546162e98/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "580466a29ada46f0994ce1a86f7eed02",
+            "title": "Criancinha",
+            "url": "https://fish.audio/app/m/580466a29ada46f0994ce1a86f7eed02/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          }
+        ]
       },
       "pt-PT": {
         "id": "003042d9e8424992aa34b0235796ddb2",
@@ -578,13 +660,64 @@
         "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
       },
       "pt-BR": {
-        "id": "6a64558df8884446a06a60cec2766d90",
-        "title": "CRIANÇA",
-        "url": "https://fish.audio/m/6a64558df8884446a06a60cec2766d90/",
-        "status": "candidato de pesquisa, não aprovado para geração; Amostra textual em português brasileiro; confirmar perfil feminino infantil e licença.",
-        "source": "https://fish.audio/m/6a64558df8884446a06a60cec2766d90/",
-        "verifiedAt": "2026-12-14",
-        "verification": "indexed-public-page-only; audio not auditioned"
+        "id": "86041ff7b0e849509c53fa32f0bafb8d",
+        "title": "Menina calma",
+        "url": "https://fish.audio/app/m/86041ff7b0e849509c53fa32f0bafb8d/",
+        "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+        "source": "Editor de Livros (Dimensões Infinitas)",
+        "alternatives": [
+          {
+            "id": "007d2135dd434d0094a19c9300de5f60",
+            "title": "Garota 10 anos",
+            "url": "https://fish.audio/app/m/007d2135dd434d0094a19c9300de5f60/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "846ff55db107405197f5164c5931aebf",
+            "title": "Menina 2",
+            "url": "https://fish.audio/app/m/846ff55db107405197f5164c5931aebf/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "8301da3c6de141a188eb4b18a9adb787",
+            "title": "menina 3",
+            "url": "https://fish.audio/app/m/8301da3c6de141a188eb4b18a9adb787/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "5156b09c2555420e8e9acfcd17e4ca52",
+            "title": "Menina 4",
+            "url": "https://fish.audio/app/m/5156b09c2555420e8e9acfcd17e4ca52/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "7e410785a8cb4beb8962adeffad60bce",
+            "title": "Menina 5",
+            "url": "https://fish.audio/app/m/7e410785a8cb4beb8962adeffad60bce/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "fc140b4e20cb4ad8824ec3e73f51d2c7",
+            "title": "Menina 6",
+            "url": "https://fish.audio/app/m/fc140b4e20cb4ad8824ec3e73f51d2c7/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "6a64558df8884446a06a60cec2766d90",
+            "title": "CRIANÇA",
+            "url": "https://fish.audio/m/6a64558df8884446a06a60cec2766d90/",
+            "status": "candidato de pesquisa, não aprovado para geração; Amostra textual em português brasileiro; confirmar perfil feminino infantil e licença.",
+            "source": "https://fish.audio/m/6a64558df8884446a06a60cec2766d90/",
+            "verifiedAt": "2026-12-14",
+            "verification": "indexed-public-page-only; audio not auditioned"
+          }
+        ]
       },
       "es-ES": {
         "id": "f51eef95a4274ddba8ebd187b67e659f",
@@ -614,6 +747,29 @@
         "title": "mexicana",
         "url": "https://fish.audio/m/168e88a44f6241719c80ccb343812f02/",
         "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "pt-BR": {
+        "id": "ff5597e4a79b444fbbae8a99b674340b",
+        "title": "Menina 17 anos",
+        "url": "https://fish.audio/app/m/ff5597e4a79b444fbbae8a99b674340b/",
+        "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+        "source": "Editor de Livros (Dimensões Infinitas)",
+        "alternatives": [
+          {
+            "id": "11c7a2163eb240c58d9e2c14ff72b0cb",
+            "title": "Garota 15 anos contando historia",
+            "url": "https://fish.audio/app/m/11c7a2163eb240c58d9e2c14ff72b0cb/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "ffe0649ddfb242eea2fcb63409e06e78",
+            "title": "Menina 12 anos",
+            "url": "https://fish.audio/app/m/ffe0649ddfb242eea2fcb63409e06e78/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          }
+        ]
       }
     },
     "old-man": {
@@ -630,13 +786,50 @@
         "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
       },
       "pt-BR": {
-        "id": "f93fba7622a2476e86a238bb7e487d2f",
-        "title": "VÉIO DA NARRAÇÃO",
-        "url": "https://fish.audio/pt/m/f93fba7622a2476e86a238bb7e487d2f/",
-        "status": "candidato de pesquisa, não aprovado para geração; Página indexada: masculino, idoso, narrador; confirmar sotaque e licença.",
-        "source": "https://fish.audio/pt/m/f93fba7622a2476e86a238bb7e487d2f/",
-        "verifiedAt": "2026-12-14",
-        "verification": "indexed-public-page-only; audio not auditioned"
+        "id": "4bca1403cae14409ac2c696ea4efc9d8",
+        "title": "Velho calmo",
+        "url": "https://fish.audio/app/m/4bca1403cae14409ac2c696ea4efc9d8/",
+        "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+        "source": "Editor de Livros (Dimensões Infinitas)",
+        "alternatives": [
+          {
+            "id": "746b6eb5d9e54a7dad1e1142a72d6ed5",
+            "title": "Velho certo",
+            "url": "https://fish.audio/app/m/746b6eb5d9e54a7dad1e1142a72d6ed5/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "8c5108106d1b49319491046c5d0b4b7e",
+            "title": "Velho",
+            "url": "https://fish.audio/app/m/8c5108106d1b49319491046c5d0b4b7e/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "fef0a1298a68457495c562239cadb842",
+            "title": "Velho-Sábio 1",
+            "url": "https://fish.audio/app/m/fef0a1298a68457495c562239cadb842/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "3e64d85166e643ee971aab7428bfe4e6",
+            "title": "Velho-Sábio 2",
+            "url": "https://fish.audio/app/m/3e64d85166e643ee971aab7428bfe4e6/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "f93fba7622a2476e86a238bb7e487d2f",
+            "title": "VÉIO DA NARRAÇÃO",
+            "url": "https://fish.audio/pt/m/f93fba7622a2476e86a238bb7e487d2f/",
+            "status": "candidato de pesquisa, não aprovado para geração; Página indexada: masculino, idoso, narrador; confirmar sotaque e licença.",
+            "source": "https://fish.audio/pt/m/f93fba7622a2476e86a238bb7e487d2f/",
+            "verifiedAt": "2026-12-14",
+            "verification": "indexed-public-page-only; audio not auditioned"
+          }
+        ]
       },
       "pt-PT": {
         "id": "9480649af43140babf6995ad5de5fdaf",
@@ -674,10 +867,97 @@
         "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
       },
       "pt-BR": {
-        "id": "9f42e51213d5444dbc2e1f88baaa2a4e",
-        "title": "wft 4",
-        "url": "https://fish.audio/m/9f42e51213d5444dbc2e1f88baaa2a4e/",
-        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+        "id": "498493323fa445f6b46b8cc977cb887e",
+        "title": "Senhora 50 anos",
+        "url": "https://fish.audio/app/m/498493323fa445f6b46b8cc977cb887e/",
+        "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática. A idade declarada é 50 anos, abaixo do perfil idoso de 70+; apenas comparação.",
+        "source": "Editor de Livros (Dimensões Infinitas)",
+        "alternatives": [
+          {
+            "id": "9f42e51213d5444dbc2e1f88baaa2a4e",
+            "title": "wft 4",
+            "url": "https://fish.audio/m/9f42e51213d5444dbc2e1f88baaa2a4e/",
+            "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+          }
+        ]
+      }
+    },
+    "man-1": {
+      "pt-BR": {
+        "id": "0245fd8ca81645cfb9d43f0c5cc050c3",
+        "title": "Homem 30 anos",
+        "url": "https://fish.audio/app/m/0245fd8ca81645cfb9d43f0c5cc050c3/",
+        "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+        "source": "Editor de Livros (Dimensões Infinitas)",
+        "alternatives": [
+          {
+            "id": "a3aba2f9fdb04e4ba494e08b16b70617",
+            "title": "Homem positivo",
+            "url": "https://fish.audio/app/m/a3aba2f9fdb04e4ba494e08b16b70617/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "1e4a0aa0da7a453982d576f08ae97296",
+            "title": "Homem 1",
+            "url": "https://fish.audio/app/m/1e4a0aa0da7a453982d576f08ae97296/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          }
+        ]
+      }
+    },
+    "woman-1": {
+      "pt-BR": {
+        "id": "504522dfc7f44e36a3132e932f8ef014",
+        "title": "Mulher 1",
+        "url": "https://fish.audio/app/m/504522dfc7f44e36a3132e932f8ef014/",
+        "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+        "source": "Editor de Livros (Dimensões Infinitas)",
+        "alternatives": []
+      }
+    },
+    "woman-2": {
+      "pt-BR": {
+        "id": "7be0d9b9204e436a8c6a233b5da199fe",
+        "title": "Mulher 2",
+        "url": "https://fish.audio/app/m/7be0d9b9204e436a8c6a233b5da199fe/",
+        "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+        "source": "Editor de Livros (Dimensões Infinitas)",
+        "alternatives": [
+          {
+            "id": "79477788ce9f47d0be83a9c5a57cd7ee",
+            "title": "Mulher seria",
+            "url": "https://fish.audio/app/m/79477788ce9f47d0be83a9c5a57cd7ee/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          }
+        ]
+      }
+    },
+    "boy-teen": {
+      "pt-BR": {
+        "id": "c8ab97bc31394cd1a1dd467ae9ab10f1",
+        "title": "Garoto 16 anos",
+        "url": "https://fish.audio/app/m/c8ab97bc31394cd1a1dd467ae9ab10f1/",
+        "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+        "source": "Editor de Livros (Dimensões Infinitas)",
+        "alternatives": [
+          {
+            "id": "09c0011464ef47a9aebdc7ffed9fcdca",
+            "title": "Menino 12 anos",
+            "url": "https://fish.audio/app/m/09c0011464ef47a9aebdc7ffed9fcdca/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          },
+          {
+            "id": "02abca147dae449285055cf0c0204dd4",
+            "title": "Garoto 18 anos",
+            "url": "https://fish.audio/app/m/02abca147dae449285055cf0c0204dd4/",
+            "status": "Candidata do acervo brasileiro do Editor de Livros; perfil inferido pelo nome; ouvir antes de selecionar. Não aprovada para geração automática.",
+            "source": "Editor de Livros (Dimensões Infinitas)"
+          }
+        ]
       }
     }
   },
