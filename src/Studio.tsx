@@ -36,7 +36,7 @@ import {supabase} from "./lib/supabase";
 import {invokeStudio,checkStudioAccess} from "./lib/studio-access";
 import {appVersion} from "./brand";
 import {RuneIcon} from "./RuneIcon";
-import {AudioAdmin} from "./AudioAdmin";
+const AudioAdmin=lazy(()=>import("./AudioAdmin").then(m=>({default:m.AudioAdmin})));
 import {StudioVoiceCast} from "./StudioVoiceCast";
 import {MediaAdmin} from "./MediaAdmin";
 import {StudioFixedAudioBatch} from "./StudioFixedAudioBatch";
@@ -102,7 +102,7 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  {section==="review"&&<ReviewLab/>}
  {section==="curriculum"&&<Curriculum/>}
  {section==="examples"&&<NativeExamplesAdmin/>}
- {section==="media"&&<AudioAdmin onExit={()=>go("worlds-home")} onVoices={()=>go("voice-cast")}/>}
+ {section==="media"&&<Suspense fallback={<LexoLoading/>}><AudioAdmin onExit={()=>go("worlds-home")} onVoices={()=>go("voice-cast")}/></Suspense>}
  {section==="voice-cast"&&<StudioVoiceCast/>}
  {section==="media-images"&&<MediaAdmin/>}
  {section==="fixed-lexo"&&<><p className="hint">{l("Produção futura: 0.8–0.9.","Future production: 0.8–0.9.")}</p><StudioFixedAudioBatch/></>}
