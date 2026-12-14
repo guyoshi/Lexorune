@@ -15,6 +15,18 @@ function config(){
  const voiceConfig=courseVoicePools(emptyConfig(rawPools)&&emptyConfig(Deno.env.get("FISH_AUDIO_VOICES_JSON"))?JSON.stringify(registeredCoursePools(cast.roles)):rawPools,voices);
  return {voices,...voiceConfig,model,modelValid,pricePerMillion,maxBytes,paidConfirmed:Deno.env.get("FISH_AUDIO_PAID_CONFIRMED")==="true",budgetValid:Number.isSafeInteger(maxBytes)&&maxBytes>0&&maxBytes<=10000000,keyPresent:!!Deno.env.get("FISH_AUDIO_API_KEY"),enabled:Deno.env.get("FISH_AUDIO_GENERATION_ENABLED")==="true",approved:Deno.env.get("FISH_AUDIO_APPROVED_CATALOG")??""};
 }
+// Owner-reviewed voices take precedence for the corresponding course variant. No cross-locale fallback.
+type Review={role:string;locale:string;selected_id:string|null;rejected_ids:string[]};
+function applyVoiceReviews(c:ReturnType<typeof config>,reviews:Review[]){
+ for(const locale of audioLocales){
+  const local=reviews.filter(r=>r.locale===locale&&r.role!=="lexo");
+  const approved=[...new Set(local.map(r=>r.selected_id).filter((v):v is string=>typeof v==="string"&&/^[a-f0-9]{32}$/.test(v)))];
+  const rejected=new Set(local.flatMap(r=>r.rejected_ids??[]));
+  if(approved.length)c.pools[locale]=approved;
+  else if(rejected.size)c.pools[locale]=(c.pools[locale]??[]).filter(v=>!rejected.has(v));
+ }
+ return c;
+}
 function adminClient(){
  let secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??"";
  const raw=Deno.env.get("SUPABASE_SECRET_KEYS");if(raw){const keys=JSON.parse(raw);if(typeof keys.default==="string")secret=keys.default;}
@@ -35,15 +47,29 @@ Deno.serve(async req=>{
   const uid="8952017f-b1a7-4bd0-91f2-c6bd83e7299c"; // same confirmed creator as Studio
   if(!uid||user.data.user.id!==uid)return reply({admin:false},403);
   const raw=await req.text();if(raw.length>1024)return reply({error:"size"},400);
-  const body=JSON.parse(raw);const c=config(),cat=await cache;
+  const body=JSON.parse(raw);const cat=await cache;
+  const reviews=await admin.from("studio_voice_choices").select("role,locale,selected_id,rejected_ids").order("role");
+  if(reviews.error)return reply({error:"voice_reviews"},503);
+  const c=applyVoiceReviews(config(),reviews.data??[]);
+  const freeApproval=await admin.from("studio_course_free_approval").select("digest").eq("singleton",true).maybeSingle();
+  if(freeApproval.error)return reply({error:"free_approval"},503);
   // Approval includes catalogue, voice IDs and model. No paid call without explicit server-side activation.
-  const digest=await sha256(JSON.stringify([cat.digest,c.model,voiceApprovalPayload(c.pools,c.voices)]));
-  const enabled=c.enabled&&c.keyPresent&&c.modelValid&&(c.model==="s3-pro-free"||c.paidConfirmed)&&c.budgetValid&&c.approved===digest&&c.validConfig&&audioLocales.every(l=>!!c.pools[l]?.length);
-  const blockers=[...(!c.enabled?["generation_disabled"]:[]),...(!c.keyPresent?["key_missing"]:[]),...(!c.modelValid?["model_invalid"]:[]),...(c.modelValid&&c.model!=="s3-pro-free"&&!c.paidConfirmed?["paid_confirmation_missing"]:[]),...(!c.budgetValid?["budget_invalid"]:[]),...(c.approved!==digest?["catalogue_unapproved"]:[]),...(!c.validConfig?["voice_config_invalid"]:[]),...(!audioLocales.every(l=>!!c.pools[l]?.length)?["voices_missing"]:[])];
+  const digest=await sha256(JSON.stringify([cat.digest,c.model,(reviews.data?.some(r=>r.role!=="lexo"&&audioLocales.some(l=>l===r.locale)&&(r.selected_id||r.rejected_ids?.length))?audioLocales.map(l=>c.pools[l]??[]):voiceApprovalPayload(c.pools,c.voices))]));
+  const approved=c.approved===digest||(c.model==="s3-pro-free"&&freeApproval.data?.digest===digest);
+  const eligible=c.enabled&&c.keyPresent&&c.modelValid&&(c.model==="s3-pro-free"||c.paidConfirmed)&&c.budgetValid&&c.validConfig&&audioLocales.every(l=>!!c.pools[l]?.length);
+  const enabled=eligible&&approved;
+  const canApproveFree=eligible&&c.model==="s3-pro-free";
+  if(body.action==="approve_free_plan"){
+   if(!canApproveFree||body.confirm!==true||body.digest!==digest)return reply({error:"approval_unavailable"},409);
+   const result=await admin.from("studio_course_free_approval").upsert({singleton:true,digest,approved_at:new Date().toISOString()});
+   if(result.error)return reply({error:"approval_failed"},503);
+   return reply({status:"approved",digest});
+  }
+  const blockers=[...(!c.enabled?["generation_disabled"]:[]),...(!c.keyPresent?["key_missing"]:[]),...(!c.modelValid?["model_invalid"]:[]),...(c.modelValid&&c.model!=="s3-pro-free"&&!c.paidConfirmed?["paid_confirmation_missing"]:[]),...(!c.budgetValid?["budget_invalid"]:[]),...(!approved?["catalogue_unapproved"]:[]),...(!c.validConfig?["voice_config_invalid"]:[]),...(!audioLocales.every(l=>!!c.pools[l]?.length)?["voices_missing"]:[])];
   if(body.action==="plan"){
    const ledger=await admin.from("audio_generation_ledger").select("asset_key,state,bytes,model,voice_id").limit(10000);if(ledger.error)return reply({error:"ledger"},503);
    const map=new Map(ledger.data.map(row=>[row.asset_key,row]));
-   return reply({admin:true,enabled,blockers,keyConfigured:c.keyPresent,model:c.model,pricePerMillion:c.modelValid?c.pricePerMillion:null,voices:audioLocales.map(l=>({locale:l,configured:!!c.pools[l]?.length,count:c.pools[l]?.length??0})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:cat.rows.map(r=>{const previous=map.get(r.key);const plannedVoice=courseVoiceFor(r.key,r.locale,c.pools,r.dialogueSpeaker);return {...r,plannedVoice,state:previous?.state??"missing",generatedModel:previous?.model??null,configurationChanged:!!previous&&(previous.model!==c.model||previous.voice_id!==plannedVoice)};})});
+   return reply({admin:true,enabled,canApproveFree,blockers,keyConfigured:c.keyPresent,model:c.model,pricePerMillion:c.modelValid?c.pricePerMillion:null,voices:audioLocales.map(l=>({locale:l,configured:!!c.pools[l]?.length,count:c.pools[l]?.length??0})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:cat.rows.map(r=>{const previous=map.get(r.key);const plannedVoice=courseVoiceFor(r.key,r.locale,c.pools,r.dialogueSpeaker);return {...r,plannedVoice,state:previous?.state??"missing",generatedModel:previous?.model??null,configurationChanged:!!previous&&(previous.model!==c.model||previous.voice_id!==plannedVoice)};})});
   }
   if(body.action!=="generate"||typeof body.key!=="string"||body.confirm!==true)return reply({error:"action"},400);
   if(!enabled)return reply({error:"generation_disabled"},409);
