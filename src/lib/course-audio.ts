@@ -22,7 +22,7 @@ export function createCourseAudioPlayer({playbackTimeoutMs=30000,speechTimeoutMs
  function unduck(){release?.();release=null;}
  function clear(){if(timer!==null){clearTimeout(timer);timer=null;}if(source){source.onended=null;try{source.stop();}catch{}source.disconnect();source=null;}if(player){player.onended=null;player.onerror=null;player.pause();player.removeAttribute("src");player=null;}if(url){URL.revokeObjectURL(url);url=null;}}
  function stop(){token++;clear();speech.stop();unduck();}
- function play(text:string,locale:string,notify:(state:AudioState)=>void,rate:MediaSpeed=1){
+ function play(text:string,locale:string,notify:(state:AudioState)=>void,rate:MediaSpeed=1,voiceRole?:string){
   rate=mediaSpeed(rate);
   stop();release=beginSpeechDucking();const current=token;let fallbackStarted=false;
   const active=()=>current===token&&!fallbackStarted&&!document.hidden;
@@ -31,7 +31,7 @@ export function createCourseAudioPlayer({playbackTimeoutMs=30000,speechTimeoutMs
   if(!supabase||typeof Audio==="undefined"){fallback();return;}
   const client=supabase;notify("playing");timer=setTimeout(fallback,15000);
   void(async()=>{try{
-   const key=await courseAudioKey(locale,text);const clip=await downloadWithRetry(()=>client.storage.from(courseAudioBucket).download(key),active);
+   const key=await courseAudioKey(locale,text,voiceRole);let clip=await downloadWithRetry(()=>client.storage.from(courseAudioBucket).download(key),active,voiceRole?1:3);if(!clip&&voiceRole&&active()){const legacyKey=await courseAudioKey(locale,text);clip=await downloadWithRetry(()=>client.storage.from(courseAudioBucket).download(legacyKey),active,1);}
    if(!active())return;if(!clip){fallback();return;}
    const context=coursePlaybackContext();
    if(context&&rate===1){try{

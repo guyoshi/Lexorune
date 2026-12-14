@@ -1,0 +1,7 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {lessonDialogueRole,lessonDialogueRoles,overheardDialogueRole,adultCourseRoles} from "../src/lib/dialogue-casting.ts";
+import {islandDialogues} from "../src/lib/worlds/island/reference-dialogues.ts";
+import {courseAudioKey} from "../src/lib/audio-key.ts";
+import {catalogue} from "../supabase/functions/course-audio/catalog.ts";
+test("every dialogue has an explicit stable cast, mostly adults",()=>{assert.deepEqual(Object.keys(lessonDialogueRoles).sort(),Object.keys(islandDialogues).sort());const roles=Object.values(lessonDialogueRoles);assert.ok(roles.filter(r=>adultCourseRoles.includes(r)).length>=20);assert.equal(new Set(roles.filter(r=>adultCourseRoles.includes(r))).size,6);assert.ok(!roles.some(r=>r.endsWith("-child")));for(const scene of ["greetings","cafe"])assert.notEqual(overheardDialogueRole(scene,0),overheardDialogueRole(scene,1));});
+test("role-scoped keys preserve old keys and share identical role/locale/text only",async()=>{const {rows}=await catalogue();for(const r of rows.filter(r=>r.voiceRole)){assert.equal(r.key,await courseAudioKey(r.locale,r.text,r.voiceRole));assert.notEqual(r.key,await courseAudioKey(r.locale,r.text));}for(const [id,role] of Object.entries(lessonDialogueRoles))for(const locale of ["en-GB","en-US","es-ES"])assert.ok(rows.some(r=>r.locale===locale&&r.voiceRole===role&&r.islandLessons.includes(id)),id);assert.notEqual(await courseAudioKey("es-ES","Hola","man-1"),await courseAudioKey("es-ES","Hola","woman-1"));});
