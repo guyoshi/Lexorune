@@ -1,5 +1,6 @@
 import type {RoomKind} from "./lib/collections/model";
 import {RoomExperience} from "./RoomExperience";
+import {createCourseAudioPlayer} from "./lib/course-audio";
 import {useEffect,useRef,useState} from "react";
 import {villageExpressions,villagePostcard} from "./lib/village-discoveries";
 import {villageRoute,villageExamples,villageEligible,villageSpaces} from "./lib/village-preview";
@@ -15,14 +16,14 @@ export {VillageLandscape};
 export function VillagePreview(){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [target,setTarget]=useState<VillageLocale>("en-GB"),[done,setDone]=useState<string[]>([]),[revealed,setRevealed]=useState<string[]>([]),[selected,setSelected]=useState(""),[pack,setPack]=useState(true),[cursor,setCursor]=useState(0),[show,setShow]=useState(false),[answer,setAnswer]=useState(""),[feedback,setFeedback]=useState(""),[focusSecret,setFocusSecret]=useState(""),[visit,setVisit]=useState(0),[room,setRoom]=useState<RoomKind|null>(null);
- const mapRef=useRef<HTMLDivElement>(null);
+ const mapRef=useRef<HTMLDivElement>(null);const player=useRef(createCourseAudioPlayer());useEffect(()=>()=>player.current.stop(),[]);useEffect(()=>{player.current.stop();},[target,selected,cursor]);
  const route=villageRoute(target),phase=route.find(p=>p.id===selected),examples=phase?villageExamples(phase,target):[],example=examples[cursor],next=route.find(p=>!done.includes(p.id));
  const extra=villageSpaces.find(p=>p.id===selected);
  function reset(){setRoom(null);setDone([]);setRevealed([]);setSelected("");setCursor(0);setShow(false);setAnswer("");setFeedback("");setFocusSecret("");setVisit(0);}
  function returnMap(parent?:string){setSelected("");setVisit(v=>v+1);const after=parent?[...done,parent]:done;const options=villageSpaces.filter(p=>villageEligible(p.parent,after,pack)&&!revealed.includes(p.id));const preferred=options.find(p=>p.parent===parent&&p.kind==="library")??options.find(p=>p.parent===parent);setFocusSecret(preferred?.id??options[visit%Math.max(1,options.length)]?.id??"");}
  function open(id:string){setSelected(id);setCursor(0);setShow(false);setAnswer("");setFeedback("");}
  function discover(id:string){if(!revealed.includes(id)){setRevealed(a=>[...a,id]);playSfx("discovery");}else{const kind=villageSpaces.find(p=>p.id===id)?.kind;if(kind==="library"||kind==="cinema")setRoom(kind);else open(id);}}
- function speak(text:string){if(typeof speechSynthesis==="undefined")return;const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase()===target.toLowerCase());if(!voice){setFeedback(l("Voz regional indisponível neste aparelho.","Regional voice unavailable on this device."));return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=target;u.voice=voice;speechSynthesis.speak(u);}
+ function speak(text:string){player.current.play(text,target,state=>{if(state==="fallback")setFeedback(l("Áudio gravado indisponível; tente a leitura.","Recorded audio unavailable; try reading."));});}
  function normal(s:string){return s.trim().toLocaleLowerCase().replace(/[.!?¡¿]/g,"").replace(/[’]/g,"'").replace(/\s+/g," ");}
  const eligible=villageSpaces.filter(p=>villageEligible(p.parent,done,pack));
  const visiblePhases=route.filter(p=>done.includes(p.id)||p.id===next?.id);
