@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/studio-navigation.yml'
       - 'src/Studio.tsx'
+      - 'src/StudioVoiceCast.tsx'
+      - 'src/AudioAdmin.tsx'
       - 'src/studio-navigation.css'
       - 'src/styles.css'
       - 'src/lib/studio-navigation.ts'
@@ -49,6 +51,8 @@ jobs:
                 const headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'*','content-type':'application/json'};
                 if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
                 let b=null;try{b=route.request().postDataJSON();}catch{}
+                if(b?.action==='plan'&&route.request().url().includes('/course-audio'))return route.fulfill({status:200,headers,json:{admin:true,enabled:false,blockers:['catalogue_unapproved'],keyConfigured:true,model:'s3-pro-free',pricePerMillion:0,digest:'fixture-digest',maxBytes:20000,usedBytes:0,voices:['en-GB','en-US','es-ES','es-MX'].map(locale=>({locale,configured:true,count:3})),rows:Array.from({length:42},(_,i)=>({key:'fixture-'+i,locale:'en-GB',text:'Example '+i,bytes:9,state:'missing',generatedModel:null,configurationChanged:false,course:true}))}});
+                if(b?.action==='generate')providerCalls.push('generate');
                 if(b?.action==='snapshot')return route.fulfill({status:200,headers,json:{admin:true,metrics,validations:[],asOf:'2026-01-07T12:00:00Z'}});
                 if(b?.action==='access')return route.fulfill({status:200,headers,json:{admin:true}});
                 if(b?.action==='quota-status')return route.fulfill({status:200,headers,json:{ownerDevelopment:true,enabled:true,quotas:[{model:'whisper-large-v3',observed_at:'2026-01-07T12:00:00Z',http_status:200,requests_limit:2000,requests_remaining:1700,tokens_limit:null,tokens_remaining:null,requests_reset:null,tokens_reset:null,retry_after:null}],betaToday:[]}});
@@ -73,6 +77,31 @@ jobs:
               }
               await group('home');
               const shortcuts=main.locator('.studio-shortcuts');
+              await shortcuts.locator('[data-studio-tool="voice-cast"]').click();
+              await main.locator('.studio-cast').waitFor();
+              assert.equal(await main.locator('.studio-cast article').count(),1);
+              await main.getByText("I'd like a glass of water, please. I'll take the last bus to the park.",{exact:true}).waitFor();
+              await main.getByLabel('Variante',{exact:true}).selectOption('es-MX');
+              await main.getByText('Quiero un vaso de agua, por favor. Cerca de casa hay cinco cerezas y una taza azul.',{exact:true}).waitFor();
+              await main.getByLabel('Personagem',{exact:true}).selectOption('girl-child');
+              assert.equal(await main.locator('.studio-cast article').count(),1);
+              assert.ok(await main.getByRole('link',{name:/Ouvir no Fish/}).isVisible());
+              assert.equal(await main.getByText('ID ou link do modelo Fish',{exact:true}).count(),0);
+              await fit();await p.screenshot({path:'studio-nav-'+name+'-cast.png',fullPage:true});
+              await group('home');
+              await shortcuts.locator('[data-studio-tool="media"]').click();
+              await main.getByRole('button',{name:'Resolver pendências'}).waitFor();
+              assert.equal(await main.getByText('Código de aprovação do catálogo',{exact:true}).count(),0);
+              assert.equal(await main.locator('.studio-cast').count(),0);
+              await main.getByRole('button',{name:'Resolver pendências'}).click();
+              await main.getByText('Código de aprovação do catálogo',{exact:true}).waitFor();
+              await main.getByRole('button',{name:'Catálogo',exact:true}).click();
+              await main.locator('.studio-audio-rows>div').first().waitFor();
+              assert.equal(await main.locator('.studio-audio-rows>div').count(),20);
+              await main.getByLabel('Buscar frase').fill('Example 41');
+              assert.equal(await main.locator('.studio-audio-rows>div').count(),1);
+              await fit();await p.screenshot({path:'studio-nav-'+name+'-audio.png',fullPage:true});
+              await group('home');
               await shortcuts.locator('[data-studio-tool="oral"]').click();
               await main.getByRole('heading',{name:'Avaliação oral',exact:true}).waitFor();
               await main.locator('.round-audio-record').waitFor();await fit();
