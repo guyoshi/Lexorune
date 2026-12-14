@@ -1,0 +1,11 @@
+import {build} from "esbuild";
+import {createHash} from "node:crypto";
+import {writeFileSync,mkdirSync} from "node:fs";
+import {execFileSync} from "node:child_process";
+mkdirSync("phase-beta-edge-package",{recursive:true});
+const result=await build({entryPoints:["supabase/functions/island-phase-beta/index.ts"],bundle:true,format:"esm",platform:"neutral",target:"es2022",minify:true,write:false,external:["npm:*","jsr:*"],legalComments:"inline"});
+const bytes=Buffer.from(result.outputFiles[0].contents),path="phase-beta-edge-package/island-phase-beta.mjs";
+writeFileSync(path,bytes);execFileSync(process.execPath,["--check",path]);const encoded=bytes.toString("base64"),hash=createHash("sha256").update(bytes).digest("hex");
+console.log("PHASE_EDGE_BEGIN "+hash+" "+bytes.length);
+for(let i=0;i<encoded.length;i+=4096)console.log("PHASE_EDGE_PART "+encoded.slice(i,i+4096));
+console.log("PHASE_EDGE_END");

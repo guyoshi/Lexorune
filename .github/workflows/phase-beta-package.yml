@@ -1,0 +1,33 @@
+name: Island phase beta package
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/functions/island-phase-beta/**'
+      - 'supabase/functions/_shared/phase-beta.ts'
+      - 'supabase/functions/_shared/lesson-assessment.ts'
+      - 'supabase/functions/_shared/assessment-evidence.ts'
+      - 'src/lib/worlds/island/**'
+      - 'tests/phase-beta.test.mjs'
+      - 'scripts/package-phase-beta-edge.mjs'
+      - '.github/workflows/phase-beta-package.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: node --experimental-strip-types --test tests/phase-beta.test.mjs tests/shared-assessment.test.mjs
+      - run: node scripts/package-phase-beta-edge.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-beta-edge-package
+          path: phase-beta-edge-package/
+          retention-days: 7
