@@ -348,6 +348,8 @@ jobs:
                 await revised.getByRole('status').filter({hasText:'Combinação reconhecida!'}).waitFor();
                 await revised.getByRole('button',{name:'Continuar',exact:true}).click();
               }
+              const optional=revised.getByRole('button',{name:'Pular reforço opcional',exact:true});
+              await optional.click();
               await revised.getByRole('heading',{name:'Aula concluída!'}).waitFor();
               await revised.getByRole('button',{name:'Fazer desafio',exact:true}).click();
               await runBank('transfer');
