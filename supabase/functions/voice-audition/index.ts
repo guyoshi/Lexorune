@@ -20,8 +20,18 @@ Deno.serve(async req=>{
   if(typeof body.id!=="string"||!/^[a-f0-9]{32}$/i.test(body.id)||typeof body.locale!=="string"||!Object.hasOwn(samples,body.locale))return reply("invalid_voice",400);
   const key=Deno.env.get("FISH_AUDIO_API_KEY");if(!key)return reply("key_missing",503);
   // Auditions are exclusively free-model calls; no paid retry or arbitrary text.
-  const fish=await fetch("https://api.fish.audio/v1/tts",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json",model:"s3-pro-free"},body:JSON.stringify({text:samples[body.locale],reference_id:body.id,format:"mp3",mp3_bitrate:64}),signal:AbortSignal.timeout(45000)});
-  if(!fish.ok)return reply("fish_"+fish.status,fish.status===429?429:502);
+  if(Date.now()>=Date.parse("2027-01-01T00:00:00Z"))return reply("free_preview_expired",409);
+  const fish=await fetch("https://api.fish.audio/v1/tts",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json",model:"s3-pro-free"},body:JSON.stringify({text:samples[body.locale],reference_id:body.id,format:"mp3",mp3_bitrate:128}),signal:AbortSignal.timeout(45000)});
+  if(!fish.ok){
+   // Do not expose provider response bodies, credentials or arbitrary error text.
+   const details=await fish.json().catch(()=>null);
+   const message=typeof details?.message==="string"?details.message.toLowerCase():"";
+   const category=fish.status===400||fish.status===403||fish.status===404||fish.status===422?
+     (/reference|voice|model.?id|not found|private|permission/.test(message)?"voice_unavailable":/bitrate|format|sample.?rate|parameter|validation/.test(message)?"invalid_parameters":"request_rejected"):
+     fish.status===429?"rate_limited":fish.status===401?"provider_auth":fish.status===402?"free_unavailable":"provider_error";
+   console.warn("voice-audition provider failure",JSON.stringify({status:fish.status,category,voice:body.id,locale:body.locale}));
+   return reply("fish_"+fish.status+"_"+category,fish.status===429?429:502);
+  }
   if(!/^audio\/(mpeg|mp3|x-mpeg)/i.test(fish.headers.get("content-type")??""))return reply("invalid_audio",502);
   const bytes=await fish.arrayBuffer(),view=new Uint8Array(bytes);
   if(bytes.byteLength<16||bytes.byteLength>5242880||(!(view[0]===73&&view[1]===68&&view[2]===51)&&!(view[0]===255&&(view[1]&224)===224)))return reply("invalid_audio",502);
