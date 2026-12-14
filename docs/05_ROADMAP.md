@@ -1,5 +1,5 @@
 # Roadmap do Lexorune
-Status: vigente por marcos. A fila única de gates, evidência, estados e critérios de saída está em [MILESTONES](management/MILESTONES.md). [Política de versões](releases/VERSION_POLICY.md): promoção por critérios comprovados, não aprovação separada do número.
+Status: vigente por marcos. A fila única de execução até 1.0, próxima ação, ordem de 15 mundos, metas de acervo, destino das ideias e gates/evidências está em [MILESTONES](management/MILESTONES.md). [Política de versões](releases/VERSION_POLICY.md): promoção por critérios comprovados, não aprovação separada do número.
 - 0.3: governança, fundação Ilha, validação real, Vila e segurança.
 - 0.4 A1; 0.5 A2; 0.6 B1; 0.7 B2; 0.8 laboratório integral e validação humana; 0.9 candidata comercial; 1.0 lançamento estável no escopo autorizado.
 - Frentes transversais: personalização opcional/IA independente, acessibilidade, revisão, áudio, dados/segurança, cultura, métricas, operação. Expansão C1/C2 e demais idiomas após primeira jornada salvo decisão expressa.
