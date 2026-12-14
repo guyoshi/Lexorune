@@ -1,3 +1,4 @@
+import {villageCoreExpressions} from "./natural-expressions.ts";
 // World 2 editorial preview. Never an authority for progression, assessment or FSRS.
 export type VillageLocale="en-GB"|"en-US"|"es-ES"|"es-MX";
 type Pair=readonly [string,string];
@@ -20,7 +21,7 @@ export const villagePhases:readonly Phase[]=[
 export function villageRoute(locale:VillageLocale){const es=locale.startsWith("es");return villagePhases.filter(p=>(es?p.es:p.en).length>0);}
 export function villageExamples(phase:Phase,locale:VillageLocale):readonly Example[]{
  const list=locale.startsWith("es")?phase.es:phase.en;
- return list.map(e=>{let target=e.target;if(locale==="en-GB"&&target==="I have a brother.")target="I've got a brother.";if(locale==="es-MX"&&target==="No sé conducir.")target="No sé manejar.";if(locale==="es-ES"&&target==="¿Hablan español?")target="¿Habláis español?";return {...e,target};});
+ return [...list,...villageCoreExpressions(phase.id,locale).map(x=>ex(x.phrase,x.meaning[0],...x.context))].map(e=>{let target=e.target;if(locale==="en-GB"&&target==="I have a brother.")target="I've got a brother.";if(locale==="es-MX"&&target==="No sé conducir.")target="No sé manejar.";if(locale==="es-ES"&&target==="¿Hablan español?")target="¿Habláis español?";return {...e,target};});
 }
 export const villageSpaces=[
 {id:"village.extra.01",parent:"village.identity",xy:[20,27],kind:"expression"},
