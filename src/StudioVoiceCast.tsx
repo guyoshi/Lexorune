@@ -14,7 +14,7 @@ const valid=(s:string)=>/^[a-f0-9]{32}$/i.test(s);
 type Choice={id:string;decision:"selected"|"rejected"};
 type Decisions=Record<string,Choice>;
 const storageKey="lexorune:studio-cast-auditions:v1";
-function load():Decisions{try{const x=JSON.parse(localStorage.getItem(storageKey)??"{}");return Object.fromEntries(Object.entries(x).filter(([k,v])=>{const [role,locale]=k.split(":");const a=v as Choice;return !!roles[role]&&(variants as readonly string[]).includes(locale)&&!!a&&valid(a.id)&&["selected","rejected"].includes(a.decision);}));}catch{return {};}}
+function load():Decisions{try{const x=JSON.parse(localStorage.getItem(storageKey)??"{}");const result:Decisions={};for(const [k,v] of Object.entries(x??{})){const [role,locale]=k.split(":");const a=v as Partial<Choice>|null;if(roles[role]&&(variants as readonly string[]).includes(locale)&&a&&typeof a.id==="string"&&valid(a.id)&&(a.decision==="selected"||a.decision==="rejected"))result[k]={id:a.id,decision:a.decision};}return result;}catch{return {};}}
 function download(name:string,value:unknown){const u=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 export function StudioVoiceCast(){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
