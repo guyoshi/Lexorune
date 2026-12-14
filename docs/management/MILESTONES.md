@@ -1,5 +1,100 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 
+## Cronograma mestre de execução até 1.0 — 14/12/2026
+**Fonte central de ordem, metas de produção e próxima ação.** Pedido de Gui em 14/12/2026: cronograma vivo e cumulativo, integrar toda ideia aprovada e reservar momento explícito de revisão das ainda não decididas. Preservam-se os gates oficiais deste documento e a [política de versões](../releases/VERSION_POLICY.md). Quantidades abaixo são recomendações editoriais para planejar capacidade, NÃO novos gates, equivalência CEFR, aprovação de cada obra/jogo, autorização de custo ou data de lançamento. O [currículo mestre](../pedagogy/MASTER_CURRICULUM.md) governa conteúdo; [IDEAS](IDEAS.md) governa estado e decisão de cada ideia. Escopo: EN (GB/US), ES (ES/MX), interface PT/EN, Pre-A1–B2; C1/C2 e demais línguas depois de 1.0, salvo decisão expressa. Publicação, autorização comercial e promoção da versão são fatos separados.
+
+### Próximo passo — fila ativa única
+**Próxima unidade global: P03-01 — terminar a aula-modelo de Cumprimentos (Ilha, G03-2/G03-3), começando pelo inventário de mídia por expressão/sentido/variante e validação de reprodução no Studio.** Consultar [plano de consolidação](LESSON_CONSOLIDATION_PLAN.md), [auditoria da Ilha](../pedagogy/ISLAND_CORE_AUDIT.md) e HEAD. A aprovação dos 15 modelos e as 24 aulas em prévia não fecham a aula-modelo. Conferir CI recente, aprovação/rights/sotaque dos candidatos, falas didáticas/Lexo faltantes e custo do plano (sem gerar sem autorização), calibrar oral com amostras humanas e confirmar transferência/retenção; trabalhar em ordem de lacuna, sem inventar evidência. Se bloqueado por aprovação humana, mídia ou verba, registrar dependência e continuar a próxima ação técnica independente da mesma unidade. Não iniciar outro mundo como fuga de bloqueio. Não repetir testes já comprovados e atuais.
+
+| Ordem | Unidade / entrega | Gate / condição de saída | Estado |
+|---|---|---|---|
+| P03-01 | Cumprimentos: fechar referência, mídia, modelo 15 quando elegível, oralidade, feedback e checklist de autoria | G03-2/G03-3; referência validada nas quatro variantes, PT/EN, piloto humano e regressões | em andamento; próxima |
+| P03-02 | Replicar padrão nas demais fases da Ilha (24 aulas atuais são unidades autorais, não prova de domínio); reconciliar 203 registros base por língua e núcleos obrigatórios, vídeos por expressão, extras e revisão | G03-2; manifestos, matriz de repertório e seis modalidades; integração real, sem duplicação | pendente |
+| P03-03 | Fechar motor de evidência, Guardião oral, jornada, FSRS, personalização básica e resgate; validar HTTP, segurança, voz, sessão, dispositivo, retenção 24h e multiaparelho; governança e privacidade | G03-1/G03-3/G03-5; preservar recibos e rotas até paridade; piloto e autorização | pendente; tarefas técnicas independentes podem correr em paralelo |
+| P03-04 | Vila: revisar e concluir 9 fases EN/10 ES, aplicar padrão de autoria, arte, áudios, descoberta/postais, NPCs, Guardião, revisão e transição; validar Lexovila inicial e acervo inicial | G03-4/G03-5; ativação condicionada, não liberar Vila por prévia | pendente |
+| P03-05 | Revisão cumulativa 0.3: conferir todos os cinco gates, evidência, regressão, promoção se comprovados | política de versões; sem alteração numérica por quantidade de arquivos | pendente |
+| P04–P07 | Mundos seguintes na ordem da tabela; um pacote por mundo, checkpoints A1/A2/B1/B2 | gates oficiais e protocolo, execução autorizada e licenças | pendente |
+| P08 | Validação integral etapa 16, laboratório, acessibilidade, piloto humano, nivelamento/IA e revisão de acervos | G08; não presumir domínio | pendente |
+| P09 | RC, licenças, RGPD, custos, monitoramento, suporte, auditoria de todas as ideias e escopo | G09 | pendente |
+| P10 | Regressão final, operação/autorização e lançamento estável | G10 e todos os predecessores | pendente |
+
+P03-01 é a próxima tarefa, não todas as linhas em paralelo. Dependências humanas/externas são bloqueios explícitos; melhorias específicas pedidas por Gui podem interromper temporariamente a fila, mas atualizar o estado e voltar à primeira unidade autorizada não concluída. Ao concluir cada unidade, registrar evidência e atualizar o próximo passo desta seção (ou decompor a próxima unidade em subpassos), sem marcar concluído por commit sozinho.
+
+### Ordem dos 15 mundos
+Contagens do [currículo mestre](../pedagogy/MASTER_CURRICULUM.md), não contagem de sessões. O nível indicado é o capítulo do mundo; 0.3 inclui Vila, mas A1 só termina em 0.4. Mapas 1–5 têm trabalho prévio; mundo 1 ativo com revisão em andamento, Vila em prévia/desativada, mundos 3–5 arte/planejamento sem aulas liberadas. Os demais são planejados; conferir fontes atuais antes de autorar.
+
+| Ordem | Mundo | Nível | Fases EN/ES | Versão alvo |
+|---:|---|---|---:|---|
+| 1 | Arquipélago das Primeiras Palavras | Pre-A1 | 12 / 12 | 0.3 |
+| 2 | Vila das Conexões | A1 | 9 / 10 | 0.3 |
+| 3 | Floresta da Rotina | A1 | 9 / 9 | 0.4 |
+| 4 | Cidade das Possibilidades | A1 | 9 / 9 | 0.4 |
+| 5 | Deserto dos Exploradores | A1 | 8 / 8 | 0.4 |
+| 6 | Montanhas do Tempo | A2 | 9 / 9 | 0.5 |
+| 7 | Portal do Amanhã | A2 | 9 / 8 | 0.5 |
+| 8 | Oceano das Conversas | A2 | 8 / 8 | 0.5 |
+| 9 | Reino da Independência | A2 | 8 / 9 | 0.5 |
+| 10 | Vale dos Caminhos | B1 | 9 / 10 | 0.6 |
+| 11 | Ruínas das Memórias | B1 | 9 / 9 | 0.6 |
+| 12 | Porto dos Encontros | B1 | 9 / 9 | 0.6 |
+| 13 | Cidade das Invenções | B2 | 9 / 9 | 0.7 |
+| 14 | Ilhas do Debate | B2 | 9 / 8 | 0.7 |
+| 15 | Observatório das Ideias | B2 | 8 / 9 | 0.7 |
+
+Para cada mundo: 1) auditoria lexical/competências e fontes por língua; 2) autorar fases/manifestos, escuta, leitura, fala, escrita, interação e mediação; 3) mídia por expressão, vozes, mapa, cenários e interface; 4) segredos, postais e descobertas fonéticas previstos, Lexo/NPCs, Guardião/resgate; 5) acervo associado conforme elegibilidade; 6) validar pré-requisitos, testes, humanos, transferência/retenção e autorização de mundo. Não adiar segredos/postais previstos para outra entrega; opcionais não são exigência do aluno. Aplicar [protocolo](../standards/WORLD_CREATION_STANDARD.md) e [contrato](../pedagogy/LESSON_AUTHORING_CONTRACT.md); não reproduzir mecanicamente as mesmas atividades ou contagens nos idiomas. Não confundir progressão de versão com CEFR individual.
+
+### Metas cumulativas de acervo — recomendação de produção
+Unidade: livros = edições/títulos graduados por língua (18 originais + 12 clássicos/edições legais; uma edição adaptada e outra integral contam separadamente somente se forem experiências realmente distintas). Filmes próprios = roteiros/produções únicas compartilhadas visualmente, localizadas em EN e ES com variantes; externos = sessões distintas por língua, distribuídas entre as duas variantes, com fonte oficial/reprodução/direitos verificados; não contar clipes didáticos de expressão como filmes. Músicas = faixas por língua, versões de dificuldade não contam novamente. Jogos = motores/mecânicas distintas compartilhadas pelas línguas, com conteúdo localizado. Metas contam conteúdo produzido/revisado/elegível conforme gate, não prometem que todo item estará desbloqueado no marco (ex.: filme com requisito city.menu). Não duplicar por 4 locales; reportar cobertura de variantes à parte.
+
+| Versão | Mundos acumulados | Fases EN/ES | Livros por língua (originais + clássicos) | Filmes por língua (próprios + externos) | Músicas por língua | Jogos |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.3 | 2 | 21 / 22 | 2 (2+0) | 4 (2+2) | 0 | 2 |
+| 0.4 | 5 | 47 / 48 | 8 (6+2) | 9 (5+4) | 4 | 4 |
+| 0.5 | 9 | 81 / 82 | 14 (10+4) | 17 (9+8) | 8 | 7 |
+| 0.6 | 12 | 108 / 110 | 22 (14+8) | 24 (12+12) | 16 | 9 |
+| 0.7 | 15 | 134 / 136 | 30 (18+12) | 30 (15+15) | 24 | 11 |
+| 0.8 | 15 | 134 / 136 | 30 | 30 | 24 | 11 |
+| 0.9 | 15 | 134 / 136 | 30 | 30 | 24 | 11 |
+| 1.0 | 15 | 134 / 136 | 30 | 30 | 24 | 11 |
+
+**Planejamento incremental:** 0.3 terminar e validar o existente, um novo livro graduado e curadoria inicial; 0.4 +6 livros, +3 filmes próprios e +2 externos por língua, piloto musical +4 faixas, +2 jogos; 0.5 +6 livros, +4 filmes próprios/+4 externos, +4 faixas, +3 jogos; 0.6 +8 livros, +3 próprios/+4 externos, +8 faixas, +2 jogos; 0.7 +8 livros, +3 próprios/+3 externos, +8 faixas, +2 jogos. 0.8–1.0 não aumentar meta: corrigir lacunas, substituir itens sem licença/qualidade, validar acesso e publicar escopo autorizado. Se capacidade ou licenças tornarem meta inviável, apresentar opções e revisar com Gui, não degradar o currículo ou esconder falta. O número de sessões e horas precisa de dimensionamento por evidência; acervos opcionais não substituem o percurso nem provam B2. Definir datas somente após medir capacidade semanal real em unidades comparáveis; ordem é o compromisso atual, não prazo fictício.
+
+**Distribuição editorial recomendada:** 18 originais (histórias graduadas em seis gêneros, incluindo narrativas Lexoland), 12 clássicos legais (adaptados e integrais, selecionados por repertório; domínio público, autorizações e edições verificadas), narração quando adequada. 15 filmes originais (produção aproximadamente um por mundo, aproveitar rigs e cenários), 15 sessões externas por língua (30 fontes no conjunto EN/ES, priorizar sotaques e registros variados; no mínimo seis por variante e balancear restantes). Meta de música condicionada à aprovação I-076: 12 originais e 12 domínio público/licenciadas por língua como mix sugerido, ajustar conforme língua/licenças/qualidade; letras sincronizadas, lacunas graduais, sem direitos presumidos. Sugestão de ampliar duração e complexidade dos conteúdos com repertório, não impor clássico integral no Pre-A1. Livros, filmes, músicas e jogos continuam opcionais, não bloqueiam aprendizagem essencial.
+
+**Ordem sugerida dos jogos (11 = Caça ao Som + dez conceitos já selecionados, não 11 autorizações de implementação):**
+| Marco | Novas mecânicas / validação |
+|---|---|
+| 0.3 | Caça ao Som e Mercado Encantado/Mercado das Palavras (reconciliar o protótipo I-033; não contar os dois nomes como jogos distintos sem decisão) |
+| 0.4 | Runas da Memória (I-038), Portas Encantadas (I-035) |
+| 0.5 | Corrente da Memória (I-041), Laboratório dos Sons (I-049), Ponte das Respostas (I-037) |
+| 0.6 | Rádio dos Ecos (I-039), Mercador Misterioso (I-048) |
+| 0.7 | Detetive de Lexoland (I-040), Palavras Cruzadas e Runas Perdidas (I-042) |
+Cada ficha específica exige aprovação, teste de diversão/aprendizagem, acessibilidade, direitos e custo. Comunidade I-043 é expansão transversal e não entra na contagem. Preservar [base](../game/MINIGAME_DESIGN_FOUNDATION.md) e [catálogo](../game/MINIGAMES_CATALOG.md).
+
+**Baseline conferido na main em 14/12/2026 (inventário de código, não conclusão/produção pública):** 1 título de livro (O viajante perdido, quatro variantes); 2 filmes próprios (Um copo de água, quatro entradas mas áudio compartilhado por língua; Bem-vindo à nossa vila, três entradas, es-ES ausente e en-GB compartilha en-US); 8 candidatos externos (6 com status in-app/embed, 2 sem embed, reprodução e licenças ainda requerem confirmação); 1 jogo no catálogo comum (Caça ao Som), 1 protótipo adicional no Studio (Mercado Encantado); zero músicas didáticas catalogadas. Fontes: [catálogo](../../src/lib/collections/catalogue.ts), [Cinema externo](../../src/lib/collections/cinema-sources.ts), [filme da Vila](../../src/lib/collections/welcome-to-our-village.ts), [Studio](../../src/StudioSpaces.tsx). Quantidades de produção restantes até 1.0, sem contar validação: +29 edições de livro por língua, +13 produções próprias de filme (mais variantes pendentes das duas existentes), +30 sessões externas EN/ES no total menos as que passarem na auditoria, +24 faixas por língua, +9 jogos após considerar Mercado protótipo como segunda mecânica em desenvolvimento. Zero gate comprovado no ledger: não significa zero trabalho. Contar gates comprovados/total por versão e cumulativo; reportar também entregas e lacunas de mídia/variantes. Não atribuir percentual arbitrário a trabalho parcial.
+
+### Roteamento de todas as ideias registradas
+O estado/descrição de cada ID continua em [IDEAS](IDEAS.md); aqui está seu destino temporal primário, com fases anteriores só para dependências indispensáveis. Para ideia em discussão, o compromisso é **retomar e decidir** na versão indicada, não implementar automaticamente. Se ficar adiada, registrar novo marco/data de revisão e motivo; se rejeitada, preservar decisão. Nenhuma ideia sem destino, inclusive ideias já implementadas (validar ou encerrar com evidência). Esta tabela não é ledger de gates.
+
+| Versão de retomada | Tipo de ação | IDs | Escopo/dependências |
+|---|---|---|---|
+| 0.3 | executar/validar núcleo | I-001, I-002, I-003, I-004, I-005, I-006, I-009, I-010, I-011, I-012, I-015, I-017, I-018, I-022, I-030, I-031, I-032, I-033, I-045, I-051, I-052, I-055, I-056, I-057, I-058, I-059, I-060, I-062, I-063, I-065, I-067, I-068, I-069, I-070, I-071, I-072, I-073, I-074, I-077, I-078 | Fechar Ilha/Vila, motor, acervo inicial, Lexovila e Guardião dentro dos limites autorizados; I-033 Mercado: validar protótipo, ficha e aprovação específica antes de liberar. I-063/065: primeira integração condicionada ao resgate, expandir a cada mundo. I-51/52 sem gasto ou ativação indevida. |
+| 0.4 | executar/planejar conforme estado | I-028, I-035, I-038, I-044, I-050, I-061, I-075 | A1; completar seleção/validação de jogos e regras de pontuação, elenco editorial, pergunta Deserto, piloto de clássicos; respeitar autorização de fichas. |
+| 0.4 | revisar conceito | I-007, I-016, I-024, I-029, I-076 | Antes de autorar Floresta/Cidade/Deserto, decidir portais/eventos/NPCs e protótipo musical; I-024/I-029 revisar o que se sobrepõe a Lexovila/Salão, não abrir novos eventos sem aprovação. Se I-076 não aprovado, acervo musical fica planejado e não é bloqueio curricular. |
+| 0.5 | executar/planejar conforme estado | I-037, I-041, I-046, I-049 | A2; Ponte, Corrente, Laboratório, livro-guia A Arte de Aprender Idiomas (I-046 pode ser apoio editorial, não evidência nem necessariamente leitura no alvo). Fichas e custos separados. |
+| 0.5 | revisar conceito | I-023, I-025, I-047 | Reconciliar catálogo histórico de jogos com seleção oficial de dez e Caça ao Som; episódios narrativos e medalhas/recordes sem pressão. Não recriar ideias substituídas. |
+| 0.6 | executar/planejar conforme estado | I-008, I-013, I-014, I-019, I-039, I-048, I-054, I-064, I-066 | B1, nivelamento sem lacunas (G06-3), rádio e mercador, memória consentida, dúvidas, WhatsLexo, orçamento e integrações opcionais; IA não obrigatória. Antecipar requisitos técnicos se G03-5 exigir. |
+| 0.7 | executar/planejar conforme estado | I-040, I-042 | B2; Detetive e Palavras Cruzadas, adequados ao repertório; consolidar corpus, produção e interação. |
+| 0.8 | revisar/validar | I-020, I-021, I-027, I-043 | ICS/lembretes, OAuth/Web Push se ainda úteis, widget/retensão e comunidade assíncrona: revisar antes da RC; comunidade depende de segurança, idade, moderação, privacidade e aprovação específica; se não apta, adiar explicitamente sem criar obrigação de lançamento. |
+| 0.9 | revisar/validar | I-026, I-053 | Economia cosmética e sustentabilidade comercial, cotas, preço e escopo; nenhuma compra/loja sem aprovação. |
+| encerradas | rejeitadas; não retomar | I-034, I-036 | Ecos da Floresta e Correio dos Viajantes; conservar histórico; reabrir só por decisão expressa. |
+
+### Regra permanente de manutenção e resposta ao Gui
+A cada pedido novo, antes de encerrar a tarefa: (a) procurar ideia existente ou atribuir ID estável em IDEAS; (b) registrar estado real, aprovação, dependências e condição de aceite; (c) inserir/atualizar exatamente uma linha de destino primário no cronograma (versão e unidade, ou revisão pós-1.0 explicitamente datada/condicionada, ou encerrada); (d) se o pedido for execução agora, atualizar a fila ativa/evidência, sem perder a retomada anterior; (e) atualizar o próximo passo após cada entrega e conferir gates cumulativos. Não mover ideias para pós-1.0 silenciosamente; mudanças de escopo requerem decisão. Se nenhuma decisão de momento foi dada, sugerir posição compatível e rotular como proposta, não deixar indefinido. Incluir novos IDs no teste de cobertura por meio da própria tabela, não editando o teste para ignorá-los.
+
+Quando Gui perguntar “qual o próximo passo?”, ler main, package.json, este cronograma, ledger e contrato da unidade; verificar o estado real do último commit/CI. Responder: versão oficial, próxima ação específica e dependências, o que falta para próximo marco (gates e evidências), o que falta para 1.0 (mundos, fases, acervo por língua/variante, gates). Se pedir “siga”, executar primeira ação autorizada pendente, não apenas listar ideias. Informar decisões em espera e bloqueios e seguir unidade independente quando possível. Não inferir que uma ideia aprovada está implementada ou que um conteúdo implementado foi publicado. Rever a lista de ideias antes de começar cada versão e no fechamento da 0.9; nenhuma ideia nova pode desaparecer do planejamento. Manter a versão em package.json como fonte única; estado de gates no ledger abaixo; não duplicar cronograma no handoff ou roadmap.
+
+
 Autoria (13/12/2026): manifesto de Cumprimentos e validador compartilhado CLI/CI/Studio; [plano e evidências](LESSON_CONSOLIDATION_PLAN.md). Modelos e mídia pendentes de revisão, sem promoção de versão ou gate.
 
 Arte 2D (11/12/2026): piloto de Lexo em cinco atlas PNG RGBA, partes móveis, olhos/boca independentes, quatro vistas e prévia. Revisão visual e decisão de integração pendentes; sem novo gate.
