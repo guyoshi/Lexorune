@@ -17,8 +17,8 @@ async function downloadWithRetry(fetchOnce:()=>Promise<{data:Blob|null;error:unk
  }
  return null;
 }
-export function createCourseAudioPlayer({playbackTimeoutMs=30000,speechTimeoutMs=12000}:{playbackTimeoutMs?:number;speechTimeoutMs?:number}={}){
- const speech=createSpeechPlayer(speechTimeoutMs);let token=0,player:HTMLAudioElement|null=null,source:AudioBufferSourceNode|null=null,url:string|null=null,timer:ReturnType<typeof setTimeout>|null=null,release:(()=>void)|null=null;
+export function createCourseAudioPlayer({playbackTimeoutMs=30000,speechTimeoutMs=12000,voiceIndex=0}:{playbackTimeoutMs?:number;speechTimeoutMs?:number;voiceIndex?:number}={}){
+ const speech=createSpeechPlayer(speechTimeoutMs,false,undefined,voiceIndex);let token=0,player:HTMLAudioElement|null=null,source:AudioBufferSourceNode|null=null,url:string|null=null,timer:ReturnType<typeof setTimeout>|null=null,release:(()=>void)|null=null;
  function unduck(){release?.();release=null;}
  function clear(){if(timer!==null){clearTimeout(timer);timer=null;}if(source){source.onended=null;try{source.stop();}catch{}source.disconnect();source=null;}if(player){player.onended=null;player.onerror=null;player.pause();player.removeAttribute("src");player=null;}if(url){URL.revokeObjectURL(url);url=null;}}
  function stop(){token++;clear();speech.stop();unduck();}
