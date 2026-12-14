@@ -541,6 +541,33 @@
         "title": "Voz de niño",
         "url": "https://fish.audio/m/b3f8492b578b4aa9b2b7e045edb2eb9c/",
         "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "en-US": {
+        "id": "f8cafb1012714dbd9ee94f06507dcae9",
+        "title": "Black American kid",
+        "url": "https://fish.audio/m/f8cafb1012714dbd9ee94f06507dcae9/",
+        "status": "candidato de pesquisa, não aprovado para geração; Página indexada: amostra Boy voice, perfil infantil americano; conferir pronúncia, origem e licença.",
+        "source": "https://fish.audio/m/f8cafb1012714dbd9ee94f06507dcae9/",
+        "verifiedAt": "2026-12-14",
+        "verification": "indexed-public-page-only; audio not auditioned"
+      },
+      "pt-BR": {
+        "id": "4710528b33604a7abf1cfb68cb980dd2",
+        "title": "Voz menino",
+        "url": "https://fish.audio/pt/m/4710528b33604a7abf1cfb68cb980dd2/",
+        "status": "candidato de pesquisa, não aprovado para geração; Página indexada: amostra infantil em português; confirmar sotaque brasileiro e licença.",
+        "source": "https://fish.audio/pt/m/4710528b33604a7abf1cfb68cb980dd2/",
+        "verifiedAt": "2026-12-14",
+        "verification": "indexed-public-page-only; audio not auditioned"
+      },
+      "pt-PT": {
+        "id": "003042d9e8424992aa34b0235796ddb2",
+        "title": "VOZ MENINO",
+        "url": "https://beta.fish.audio/es/m/003042d9e8424992aa34b0235796ddb2/",
+        "status": "candidato de pesquisa, não aprovado para geração; Resultado indexado menciona Voz Jovem de Portugal; confirmar idade vocal, sotaque e licença.",
+        "source": "https://beta.fish.audio/es/m/003042d9e8424992aa34b0235796ddb2/",
+        "verifiedAt": "2026-12-14",
+        "verification": "indexed-public-page-only; audio not auditioned"
       }
     },
     "girl-child": {
@@ -549,6 +576,24 @@
         "title": "Little Girl British",
         "url": "https://fish.audio/m/0fb243f412c34809861fee2650cf23f7/",
         "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "pt-BR": {
+        "id": "6a64558df8884446a06a60cec2766d90",
+        "title": "CRIANÇA",
+        "url": "https://fish.audio/m/6a64558df8884446a06a60cec2766d90/",
+        "status": "candidato de pesquisa, não aprovado para geração; Amostra textual em português brasileiro; confirmar perfil feminino infantil e licença.",
+        "source": "https://fish.audio/m/6a64558df8884446a06a60cec2766d90/",
+        "verifiedAt": "2026-12-14",
+        "verification": "indexed-public-page-only; audio not auditioned"
+      },
+      "es-ES": {
+        "id": "f51eef95a4274ddba8ebd187b67e659f",
+        "title": "Voz Infantil Dulce",
+        "url": "https://fish.audio/es/m/f51eef95a4274ddba8ebd187b67e659f/",
+        "status": "candidato de pesquisa, não aprovado para geração; Descrição de voz de menina em espanhol; variante europeia NÃO confirmada; teste casa/caza obrigatório.",
+        "source": "https://fish.audio/es/m/f51eef95a4274ddba8ebd187b67e659f/",
+        "verifiedAt": "2026-12-14",
+        "verification": "indexed-public-page-only; audio not auditioned"
       }
     },
     "girl-teen": {
@@ -583,6 +628,24 @@
         "title": "Old Man (US accent to verify)",
         "url": "https://fish.audio/m/80f1d9d25daf40c2ad149b9c1106b386/",
         "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "pt-BR": {
+        "id": "f93fba7622a2476e86a238bb7e487d2f",
+        "title": "VÉIO DA NARRAÇÃO",
+        "url": "https://fish.audio/pt/m/f93fba7622a2476e86a238bb7e487d2f/",
+        "status": "candidato de pesquisa, não aprovado para geração; Página indexada: masculino, idoso, narrador; confirmar sotaque e licença.",
+        "source": "https://fish.audio/pt/m/f93fba7622a2476e86a238bb7e487d2f/",
+        "verifiedAt": "2026-12-14",
+        "verification": "indexed-public-page-only; audio not auditioned"
+      },
+      "pt-PT": {
+        "id": "9480649af43140babf6995ad5de5fdaf",
+        "title": "Portugal",
+        "url": "https://fish.audio/pt/m/9480649af43140babf6995ad5de5fdaf/",
+        "status": "candidato de pesquisa, não aprovado para geração; Página indexada: masculino, idoso; confirmar português europeu e licença.",
+        "source": "https://fish.audio/pt/m/9480649af43140babf6995ad5de5fdaf/",
+        "verifiedAt": "2026-12-14",
+        "verification": "indexed-public-page-only; audio not auditioned"
       }
     },
     "old-woman": {
