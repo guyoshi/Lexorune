@@ -13,6 +13,6 @@ for(const locale of ["en-GB","en-US","es-ES"])test("Natural expressions and exac
  for(const x of items){assert.ok(audio.some(r=>r.text===x.phrase));assert.ok(x.context[0]&&x.meaning[0]&&x.transfer[0]&&x.review[0]);
  if(x.phase.startsWith("island.")){assert.ok(islandLessonExpressions(x.lesson,locale).some(r=>r.id===x.id));continue;}
  if(x.classification==="extra"){assert.ok(villageSecretExpressions(x.lesson,locale).some(r=>r.id===x.id));assert.ok(villageExpressions(x.lesson,locale).some(r=>r.text===x.phrase));assert.ok(!villageStudyPhases(locale).some(p=>p.chunks.some(c=>c.id===x.id)));continue;}
- const phase=villageStudyPhases(locale).find(p=>p.id===x.phase);assert.ok(phase);assert.ok(villageCoreExpressions(x.phase,locale).some(r=>r.id===x.id));for(const mode of ["practice","transfer","review"])assert.ok(villageActivities(phase,mode).some(a=>a.chunk.id===x.id));}
+ const phase=villageStudyPhases(locale).find(p=>p.id===x.phase);assert.ok(phase);assert.ok(villageCoreExpressions(x.phase,locale).some(r=>r.id===x.id));for(const mode of ["practice","transfer","retention"])assert.ok(villageActivities(phase,mode).some(a=>a.chunk.id===x.id));}
 });
 test("Frozen Mexican variant gets no new expressions or audio rows",()=>{assert.deepEqual(naturalExpressions("es-MX"),[]);assert.deepEqual(expressionAudioRows("es-MX"),[]);});
