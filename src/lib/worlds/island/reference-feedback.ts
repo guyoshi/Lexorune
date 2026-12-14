@@ -65,7 +65,7 @@ const notes:Record<string,Bilingual>={
  "sit-down":b("A pessoa deve sentar; levantar é o movimento inverso.","The person should sit; standing is the opposite movement."),
  "stand-up":b("A pessoa deve levantar; sentar é o movimento inverso.","The person should stand; sitting is the opposite movement.")
 };
-export function referenceConfusion(chunk:CoreChunk,variant:TargetLocale):Confusion{
+export function referenceConfusion(chunk:CoreChunk,_variant:TargetLocale):Confusion{
  const id=chunk.id.replace(/^island-ref-/,"");
  const feedback=notes[id]??b("Observe a intenção da situação: "+chunk.context.pt,"Notice the intended action: "+chunk.context.en);
  return {trigger:b("Confusão de função ou significado: "+chunk.meaning.pt,"Confusion of function or meaning: "+chunk.meaning.en),feedback,retry:b("Compare a expressão com a situação e tente novamente.","Compare the phrase with the situation and try again.")};
