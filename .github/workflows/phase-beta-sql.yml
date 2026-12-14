@@ -1,0 +1,49 @@
+name: Island official beta SQL regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/phase-beta-sql.yml'
+      - 'scripts/phase-beta-sql-fixture.mjs'
+      - 'supabase/staging/phase_beta_regression.sql'
+      - 'supabase/migrations/*phase*beta*.sql'
+      - 'supabase/migrations/*guardian_beta_single_official_checkpoint.sql'
+      - 'supabase/migrations/*cutover_island_beta_assessment_routes.sql'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_fixture_only
+          POSTGRES_DB: lexorune_greeting_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d lexorune_greeting_fixture"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run exact phase and Guardian authority migrations in disposable database
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGDATABASE: lexorune_greeting_fixture
+          PGUSER: postgres
+          PGPASSWORD: local_fixture_only
+        run: |
+          set -euo pipefail
+          node scripts/phase-beta-sql-fixture.mjs > "$RUNNER_TEMP/phase-beta.sql"
+          psql -X -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/phase-beta.sql"
+          psql -X -v ON_ERROR_STOP=1 -f supabase/staging/phase_beta_regression.sql
