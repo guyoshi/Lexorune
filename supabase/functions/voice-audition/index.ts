@@ -1,5 +1,5 @@
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
-const samples:Record<string,string>={"en-GB":"I'd like a glass of water, please. I'll take the last bus to the park.","en-US":"I'd like a glass of water, please. I'll take the last bus to the park.","es-ES":"Quiero un vaso de agua, por favor. Cerca de casa hay cinco cerezas y una taza azul.","es-MX":"Quiero un vaso de agua, por favor. Cerca de casa hay cinco cerezas y una taza azul.","pt-BR":"Bom dia! Quero um copo de água, por favor. Vamos ao parque?","pt-PT":"Bom dia! Quero um copo de água, se faz favor. Vamos ao parque?"};
+const samples:Record<string,string>={"en-GB":"I'd like a glass of water, please. I'll take the last bus to the park.","en-US":"I'd like a glass of water, please. I'll take the last bus to the park.","es-ES":"En casa de Cecilia, puse cinco tazas azules sobre la mesa. ¿Has visto el zumo? La caza no es lo mismo que la casa.","es-MX":"En casa de Cecilia, puse cinco tazas azules sobre la mesa. ¿Has visto el zumo? La caza no es lo mismo que la casa.","pt-BR":"Bom dia! Quero um copo de água, por favor. Vamos ao parque?","pt-PT":"Bom dia! Quero um copo de água, se faz favor. Vamos ao parque?"};
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
 Deno.serve(async req=>{
  const origin=req.headers.get("origin")??"";
