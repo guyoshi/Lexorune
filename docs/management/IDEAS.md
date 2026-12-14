@@ -136,3 +136,4 @@ Lexovila e história opcionais; resgate conquista significativa. Convite volunt�
 
 
 | I-078 | 13/12/2026 | Gui: escolher narração mais lenta desde a primeira escuta em livros e vídeos | implementada em código; CI/dispositivo pendentes | [biblioteca](../game/LIBRARY_EDITORIAL_DESIGN.md); controle compartilhado 1×/0,85×/0,7×, sem alterar acervo |
+| I-079 | 14/12/2026 | Gui: cronograma central até B2/1.0, ordem dos mundos, quantidades editoriais, destino obrigatório de todas as ideias e próxima ação atualizada após cada entrega | implementada documentalmente; metas recomendadas, execução pendente | [cronograma mestre](MILESTONES.md#cronograma-mestre-de-execução-até-10--14122026); preservar gates e aprovações |
