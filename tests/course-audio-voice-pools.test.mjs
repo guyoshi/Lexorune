@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {courseVoicePools,courseVoiceFor,voiceApprovalPayload} from "../supabase/functions/course-audio/voice-policy.ts";
+import {registeredCoursePools,courseVoicePools,courseVoiceFor,voiceApprovalPayload} from "../supabase/functions/course-audio/voice-policy.ts";
 import {catalogue} from "../supabase/functions/course-audio/catalog.ts";
 import {islandAudioInventory} from "../src/lib/worlds/island/island-audio-inventory.ts";
 import {audioLocales,courseAudioKey} from "../src/lib/audio-key.ts";
@@ -24,3 +24,5 @@ test("exact Island selection includes only deduplicated revised lesson audio, wi
 });
 
 test("overheard dialogue uses immutable course keys and two consistent planned voices per locale",async()=>{const cat=await catalogue();for(const locale of audioLocales){const rows=cat.rows.filter(r=>r.locale===locale&&r.dialogueSpeaker!==undefined);assert.equal(rows.length,8);const pools={[locale]:["speaker-a","speaker-b","speaker-c"]};for(const r of rows){assert.equal(r.key,await courseAudioKey(locale,r.text));assert.equal(courseVoiceFor(r.key,locale,pools,r.dialogueSpeaker),r.dialogueSpeaker===0?"speaker-a":"speaker-b");assert.ok(r.islandUses.includes("overheard-dialogue"));}}});
+
+test("registered regional cast supplies course pools without research candidates or Lexo",()=>{const cast=JSON.parse(readFileSync(new URL("../assets/voices/voice-cast.json",import.meta.url),"utf8"));const pools=registeredCoursePools(cast.roles);for(const locale of audioLocales){assert.ok(pools[locale].length>=2);assert.ok(!pools[locale].includes(cast.roles.lexo.voices[locale].id));assert.equal(pools[locale].length,new Set(pools[locale]).size);}assert.equal(courseVoicePools(JSON.stringify(pools),{}).validConfig,true);assert.ok(!pools["es-ES"].includes(cast.roles.rune.voices["es-ES"].id));});

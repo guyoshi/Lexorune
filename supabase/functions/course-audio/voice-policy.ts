@@ -12,7 +12,7 @@ export function courseVoicePools(raw:string,base:Record<string,string>){
   for(const locale of audioLocales){
    if(Object.hasOwn(value,locale)){
     const list=value[locale];
-    if(!Array.isArray(list)||list.length<2||list.length>8||!list.every(valid)||new Set(list).size!==list.length)throw Error("voice pool");
+    if(!Array.isArray(list)||list.length<2||list.length>32||!list.every(valid)||new Set(list).size!==list.length)throw Error("voice pool");
     pools[locale]=list;
    }else if(valid(base[locale]))pools[locale]=[base[locale]];
   }
@@ -32,4 +32,21 @@ export function courseVoiceFor(key:string,locale:string,pools:CourseVoicePools,s
 export function voiceApprovalPayload(pools:CourseVoicePools,base:Record<string,string>){
  // Preserve the digest of unchanged one-voice configurations.
  return audioLocales.every(l=>(pools[l]?.length??0)<=1)?audioLocales.map(l=>base[l]??""):audioLocales.map(l=>pools[l]??[]);
+}
+
+// Default to registered regional cast when no explicit server override is supplied.
+// Research auditions, mascot, and cross-language provisional assignments never enter this pool.
+export function registeredCoursePools(roles:Record<string,{voices:Record<string,{id:string;status?:string;alt?:{id:string}}>}>) {
+ const result:CourseVoicePools={};
+ const order=["man-1","woman-1","woman-2","man-2","man-3","woman-3","boy-child","girl-child","boy-teen","girl-teen","old-man","old-woman","rune"];
+ for(const locale of audioLocales){
+  const ids:string[]=[];
+  for(const role of order){
+   const v=roles[role]?.voices[locale];
+   if(!v||/provisório|fallback/i.test(v.status??""))continue;
+   for(const id of [v.id,v.alt?.id])if(valid(id)&&!ids.includes(id))ids.push(id);
+  }
+  if(ids.length>=2)result[locale]=ids;
+ }
+ return result;
 }

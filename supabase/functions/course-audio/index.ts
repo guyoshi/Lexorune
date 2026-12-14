@@ -1,4 +1,5 @@
-import {courseVoicePools,courseVoiceFor,voiceApprovalPayload} from "./voice-policy.ts";
+import cast from "../../../assets/voices/voice-cast.json" with {type:"json"};
+import {registeredCoursePools,courseVoicePools,courseVoiceFor,voiceApprovalPayload} from "./voice-policy.ts";
 import {resolveFishModel} from "./model-policy.ts";
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {catalogue} from "./catalog.ts";
@@ -9,7 +10,8 @@ function config(){
  let voices:Record<string,string>={};try{const v=JSON.parse(Deno.env.get("FISH_AUDIO_VOICES_JSON")??"{}");if(v&&typeof v==="object"&&!Array.isArray(v))voices=Object.fromEntries(audioLocales.filter(l=>typeof v[l]==="string"&&/^[a-zA-Z0-9_-]{1,128}$/.test(v[l])).map(l=>[l,v[l]]));}catch{}
  const {model,modelValid,pricePerMillion}=resolveFishModel(Deno.env.get("FISH_AUDIO_MODEL")??"");
  const maxBytes=Number(Deno.env.get("FISH_AUDIO_MAX_TOTAL_BYTES")??"0");
- const voiceConfig=courseVoicePools(Deno.env.get("FISH_AUDIO_VOICE_POOLS_JSON")??"",voices);
+ const rawPools=Deno.env.get("FISH_AUDIO_VOICE_POOLS_JSON")??"";
+ const voiceConfig=courseVoicePools(rawPools||(!Deno.env.get("FISH_AUDIO_VOICES_JSON")?JSON.stringify(registeredCoursePools(cast.roles)):""),voices);
  return {voices,...voiceConfig,model,modelValid,pricePerMillion,maxBytes,paidConfirmed:Deno.env.get("FISH_AUDIO_PAID_CONFIRMED")==="true",budgetValid:Number.isSafeInteger(maxBytes)&&maxBytes>0&&maxBytes<=10000000,keyPresent:!!Deno.env.get("FISH_AUDIO_API_KEY"),enabled:Deno.env.get("FISH_AUDIO_GENERATION_ENABLED")==="true",approved:Deno.env.get("FISH_AUDIO_APPROVED_CATALOG")??""};
 }
 function adminClient(){
