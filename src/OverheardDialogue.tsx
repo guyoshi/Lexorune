@@ -1,3 +1,4 @@
+import {overheardDialogueRole} from "./lib/dialogue-casting";
 import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {support} from "./lib/study/core";
@@ -18,7 +19,7 @@ export function OverheardDialogue({variant,known,lessonId,onDone}:{variant:Targe
  const data=scenes.find(s=>s.id===scene);
  if(!data)return <>{onDone?<button onClick={onDone}>{l("Continuar","Continue")}</button>:<p>{l("Aprenda mais expressões antes de ouvir esta conversa.","Learn more phrases before listening to this conversation.")}</p>}</>;
  function play(){if(state==="playing"){reset();return;}reset();const mine=token.current;setState("playing");const lines=data!.lines;
- const next=(i:number)=>{if(mine!==token.current)return;setActive(i);players.current[lines[i].speaker].play(lines[i].text,variant,s=>{if(mine!==token.current)return;if(s==="played"){if(i+1<lines.length)next(i+1);else{setState("played");setActive(-1);}}else if(s==="fallback"){setState("fallback");setActive(-1);}});};next(0);}
+ const next=(i:number)=>{if(mine!==token.current)return;setActive(i);players.current[lines[i].speaker].play(lines[i].text,variant,s=>{if(mine!==token.current)return;if(s==="played"){if(i+1<lines.length)next(i+1);else{setState("played");setActive(-1);}}else if(s==="fallback"){setState("fallback");setActive(-1);}},1,overheardDialogueRole(data!.id,lines[i].speaker));};next(0);}
  return <section className="practice">{!lessonId&&<><label>{l("Situação","Situation")}<select value={scene} onChange={e=>{reset();setScene(e.target.value);}}>{scenes.map(s=><option key={s.id} value={s.id}>{support(s.title,locale)}</option>)}</select></label>
  <div role="group" aria-label={l("Modo","Mode")}><button className="secondary" aria-pressed={supported} onClick={()=>{reset();setSupported(true);}}>{l("Com texto","With text")}</button><button className="secondary" aria-pressed={!supported} onClick={()=>{reset();setSupported(false);}}>{l("Só áudio","Audio only")}</button></div></>}
  {lessonId&&<p>{supported?l("Ouça as duas pessoas e acompanhe o texto.","Listen to both speakers and follow the text."):l("Ouça a conversa e responda à pergunta.","Listen to the conversation and answer the question.")}</p>}
