@@ -105,6 +105,7 @@ Deno.serve(async req=>{
  const saved=await admin.rpc("lexorune_guardian_commit_v2",{p_run:b.run,p_user:uid,p_ordinal:ordinal,p_result:result,p_evidence:evidence});
  if(saved.error)return reply({error:"retry"},409);
  // No per-turn correctness or transcript is revealed to the learner.
- return reply({state:saved.data?.rescued===true?"rescued":"recorded"});
+ if(saved.data?.rescued===true){const all=await admin.from("guardian_assessment_receipts").select("ordinal,result,modality").eq("run_id",b.run).order("ordinal");const rows=!all.error&&all.data?all.data.map((r:{ordinal:number;result:string;modality:string})=>({...r,phase:officialTask(run.data.form,r.ordinal,locale).phase})):undefined;return reply({state:"rescued",run:b.run,results:rows});}
+ return reply({state:"recorded"});
  }catch{return reply({error:"unavailable"},409);}
 });
