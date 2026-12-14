@@ -39,3 +39,39 @@ test("media manifest covers every assessment stimulus and deduplicates per varia
  assert.match(guardian,/state==="preparation_required"&&<button/);assert.match(guardian,/legacy\(\(\)=>\{setLegacyOpen\(false\);void request\("status"\)/);
  assert.match(legacy,/guardianPreparation onExit=\{onReturn\} onAdvance=\{onReturn\}/);assert.match(legacy,/independent=\{passed&&!guardianPreparation\}/);
  });
+
+
+import {officialStageAction} from "../src/lib/study/official-stage-action.ts";
+test("one official phase action follows persisted history without requiring duplicate preparation",()=>{
+ const now=Date.parse("2026-12-14T12:00:00Z");
+ const blank={approval:null,legacyPracticed:false,openTransfer:false,openRetention:false};
+ assert.equal(officialStageAction(true,null,now),null);
+ assert.equal(officialStageAction(false,blank,now),null);
+ assert.equal(officialStageAction(true,blank,now),"challenge");
+ assert.equal(officialStageAction(false,{...blank,legacyPracticed:true},now),"challenge");
+ assert.equal(officialStageAction(false,{...blank,openTransfer:true},now),"resume");
+ const approved={...blank,approval:{transfer_at:new Date(now-86399999).toISOString(),retained_at:null}};
+ assert.equal(officialStageAction(true,approved,now),"passed");
+ assert.equal(officialStageAction(true,approved,now+1),"review");
+ assert.equal(officialStageAction(false,{...approved,openRetention:true},now),"review");
+ assert.equal(officialStageAction(false,{...approved,approval:{...approved.approval,retained_at:new Date(now).toISOString()}},now+86400000),"passed");
+ assert.equal(officialStageAction(false,{...approved,openTransfer:true},now),"passed");
+});
+test("Guardian reconnect is read-only and reconciles final rescue before displaying failure",()=>{
+ const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+ const edge=read("supabase/functions/guardian-official/index.ts"),ui=read("src/OfficialGuardian.tsx");
+ const status=edge.split('if(b.action==="status"){')[1].split('if(b.action==="start"){')[0];
+ assert.match(status,/\.is\("completed_at",null\)/);
+ assert.match(status,/\.not\("completed_at","is",null\)/);
+ assert.match(status,/\.eq\("adventure_id",b.adventure\)\.eq\("user_id",uid\)\.eq\("target_locale",locale\)/);
+ assert.doesNotMatch(status,/\.insert\(|\.update\(|\.rpc\(/);
+ assert.match(edge,/b.action==="start"\|\|b.action==="task"\|\|b.action==="status"/);
+ const terminal=edge.split('if(run.data.completed_at||ordinal===13){')[1].split("const f=run.data.form")[0];
+ assert.match(terminal,/guardian_rescues/);assert.match(terminal,/if\(confirmed.data\)return reply\(\{state:"rescued"\}\)/);
+ assert.match(edge,/if\(t.modality==="listening"\)\{\s*const delivered=await admin.from\("guardian_audio_deliveries"\)/);
+ assert.match(ui,/rescueHandled.current=true;onRescue\(\)/);
+ assert.match(ui,/recovered.task.ordinal>ordinal/);
+ assert.match(ui,/cancelPlayback.current=null;cancel\?\.\(\)/);
+ assert.match(read("src/IslandRevisedLessons.tsx"),/officialStageAction\(ready,official\)/);
+ assert.match(read("src/IslandStudy.tsx"),/renderLegacy=\{\(revised,official\)=>revised\|\|official\?<LegacyIslandStudy/);
+});
