@@ -12,3 +12,6 @@ Correto natural = aceito; lapso ortográfico curado = nota âmbar e reforço; er
 
 ## Regra de seleção por intenção comunicativa — 10/12/2026
 Ao autorar ou revisar qualquer aula, comparar primeiro as formas naturais que exprimem a mesma intenção, por frequência no registro, sentido, região e utilidade imediata; justificar exceções por cortesia, segurança e pré-requisitos. Não favorecer automaticamente sinônimos formais nem phrasal verbs. Introduzir o que o aluno usará, depois variantes e sentidos adicionais. Para EN, consultar [inventário de verbos e expressões](EN_MULTIWORD_VERBS.md): prioridade inicial de 100 formas, 150 da PHaVE mapeadas, 202 formas totais e 30 fórmulas propostas. Cruzar registros existentes, validar sentido e corpus antes de ensinar; inventário não comprova cobertura.
+
+
+14/12/2026 — Para transformar a seleção por intenção em entrega rastreável, consultar [pesquisa obrigatória de expressões](EXPRESSION_RESEARCH.md), catálogo de fontes e relatório por mundo/locale. ES-MX congelado, manter apenas acervo histórico.

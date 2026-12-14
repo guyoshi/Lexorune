@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "postbuild": "node scripts/prepare-pronunciada.mjs",
     "prepare:pronunciation": "node scripts/prepare-pronunciada.mjs --required",
+    "validate:expressions": "node scripts/validate-expression-research.mjs",
     "validate:lessons": "node --experimental-strip-types scripts/validate-lesson-manifests.mjs",
     "media:greeting-audio-inventory": "node --experimental-strip-types scripts/greeting-audio-inventory.mjs",
     "media:island-inventory": "node --experimental-strip-types scripts/island-media-inventory.mjs"
