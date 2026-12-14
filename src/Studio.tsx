@@ -37,6 +37,9 @@ import {invokeStudio,checkStudioAccess} from "./lib/studio-access";
 import {appVersion} from "./brand";
 import {RuneIcon} from "./RuneIcon";
 import {AudioAdmin} from "./AudioAdmin";
+import {StudioVoiceCast} from "./StudioVoiceCast";
+import {MediaAdmin} from "./MediaAdmin";
+import {StudioFixedAudioBatch} from "./StudioFixedAudioBatch";
 import {StudioLexoCatalogue} from "./StudioLexoCatalogue";
 import {StudioAiLab} from "./StudioAiLab";
 import {StudioLessonAuthoring} from "./StudioLessonAuthoring";
@@ -74,7 +77,7 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  {activeModule&&<div className="studio-tool-trail"><button type="button" className="text-button" onClick={()=>go(activeGroup.landing)}><RuneIcon name="chevronback"/>{l(activeGroup.pt,activeGroup.en)}</button><strong>{l(activeModule.pt,activeModule.en)}</strong></div>}
  {moduleTabs.length>0&&<nav className="studio-module-tabs" aria-label={l("Ferramentas do módulo","Module tools")}>{moduleTabs.map(id=>{const title=studioTabLabel(id);return <button type="button" className={"secondary "+(section===id?"selected":"")} key={id} data-studio-subtool={id} aria-current={section===id?"page":undefined} onClick={()=>go(id)}>{l(title.pt,title.en)}</button>;})}</nav>}
  {section==="overview"&&<><section className="studio-shortcuts"><h3>{l("Atalhos","Shortcuts")}</h3><div className="studio-tool-grid">{studioShortcuts.map(toolButton)}</div></section><Overview snapshot={snapshot} onRefresh={()=>setReload(n=>n+1)} onValidate={()=>go("validation")}/></>}
- {section===activeGroup.landing&&group!=="home"&&<section className="studio-group-page"><h3>{l(activeGroup.pt,activeGroup.en)}</h3>{group==="worlds"&&previewVariant}<div className="studio-tool-grid">{studioPrimaryTools(group).map(t=>toolButton(t.id))}</div></section>}
+ {section===activeGroup.landing&&group!=="home"&&<section className="studio-group-page"><h3>{l(activeGroup.pt,activeGroup.en)}</h3>{group==="worlds"&&previewVariant}{group==="worlds"?<><div className="studio-tool-grid">{(["voice-cast","media","examples","spaces"] as StudioTool[]).map(toolButton)}</div><h4>{l("Mundos e personagens","Worlds and characters")}</h4><div className="studio-tool-grid">{(["world-two","sanctuary","npc","lexo"] as StudioTool[]).map(toolButton)}</div><h4>{l("Manutenção e futuro","Maintenance and future")}</h4><div className="studio-tool-grid">{(["media-images","fixed-lexo"] as StudioTool[]).map(toolButton)}</div></>:<div className="studio-tool-grid">{studioPrimaryTools(group).map(t=>toolButton(t.id))}</div>}</section>}
  {section==="oral"&&<>{oralBetaAllowed?<Suspense fallback={<LexoLoading/>}><GuardianAudioBeta initialVariant={oralVariant??"en-GB"} owner embedded onExit={()=>go("learning-home")}/></Suspense>:<div className="studio-card"><h3>{l("Avaliação oral","Oral assessment")}</h3><p role="status">{l("Requer conta adulta com cadastro completo e uma aventura ativa.","Requires an adult account with completed onboarding and an active adventure.")}</p><button type="button" className="secondary" onClick={onExit}>{l("Abrir jogo","Open game")}</button></div>}</>}
  {section==="diagnostics"&&<><DeviceDiagnostics/><small>{l("Build","Build")}: {buildId}</small></>}
  {section==="validation"&&<><div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div><ValidationPanel rows={snapshot.validations} onSave={update}/></>}
@@ -99,7 +102,10 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  {section==="review"&&<ReviewLab/>}
  {section==="curriculum"&&<Curriculum/>}
  {section==="examples"&&<NativeExamplesAdmin/>}
- {section==="media"&&<AudioAdmin onExit={()=>go("worlds-home")}/>}
+ {section==="media"&&<AudioAdmin onExit={()=>go("worlds-home")} onVoices={()=>go("voice-cast")}/>}
+ {section==="voice-cast"&&<StudioVoiceCast/>}
+ {section==="media-images"&&<MediaAdmin/>}
+ {section==="fixed-lexo"&&<><p className="hint">{l("Produção futura: 0.8–0.9.","Future production: 0.8–0.9.")}</p><StudioFixedAudioBatch/></>}
  {section==="releases"&&<ReleaseLab/>}
  </div></div>}
  {snapshot&&replay&&<Intro onDone={()=>setReplay(false)}/>}

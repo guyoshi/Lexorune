@@ -22,8 +22,11 @@ export const studioTools=[
  {id:"npc",group:"worlds",icon:"user",pt:"Personagens",en:"Characters",hintPt:"Testar NPCs e diálogos",hintEn:"Test NPCs and dialogue"},
  {id:"lexo",group:"worlds",icon:"chat",pt:"Falas do Lexo",en:"Lexo dialogue",hintPt:"Pesquisar o catálogo editorial",hintEn:"Search the editorial catalogue"},
  {id:"spaces",group:"worlds",icon:"bag",pt:"Biblioteca, cinema e jogos",en:"Library, cinema and games",hintPt:"Entrar nos espaços opcionais",hintEn:"Enter optional spaces"},
- {id:"examples",group:"worlds",icon:"cinema",pt:"Acervo",en:"Media library",hintPt:"Vídeo nativo, áudio e vozes",hintEn:"Native video, audio and voices"},
- {id:"media",group:"worlds",icon:"sound",pt:"Áudio e mídia",en:"Audio and media",hintPt:"Acervo e administração de áudio",hintEn:"Audio library and administration"},
+ {id:"examples",group:"worlds",icon:"cinema",pt:"Vídeos e exemplos",en:"Videos and examples",hintPt:"Material de falantes nativos",hintEn:"Native speaker material"},
+ {id:"voice-cast",group:"worlds",icon:"wave",pt:"Elenco de vozes",en:"Voice cast",hintPt:"Ouvir, comparar e escolher",hintEn:"Listen, compare and choose"},
+ {id:"media-images",group:"worlds",icon:"check",pt:"Imagens externas",en:"External images",hintPt:"Verificar imagens",hintEn:"Check images"},
+ {id:"fixed-lexo",group:"worlds",icon:"chat",pt:"Gravações do Lexo",en:"Lexo recordings",hintPt:"Produção futura · 0.8–0.9",hintEn:"Future production · 0.8–0.9"},
+ {id:"media",group:"worlds",icon:"sound",pt:"Áudios das aulas",en:"Lesson audio",hintPt:"Gerar e ouvir gravações",hintEn:"Generate and listen"},
  {id:"quotas",group:"system",icon:"bolt",pt:"IA: cotas e custos",en:"AI: quotas and costs",hintPt:"Consumo, limites e histórico",hintEn:"Usage, limits and history"},
  {id:"ai",group:"system",icon:"plug",pt:"Laboratório de IA",en:"AI lab",hintPt:"Conversa, dúvidas, voz e validadores",hintEn:"Chat, questions, voice and validators"},
  {id:"ai-lab",group:"system",icon:"brain",pt:"Validadores de packs",en:"Pack validators",hintPt:"Validar respostas e packs JSON",hintEn:"Validate JSON replies and packs"},
@@ -36,7 +39,7 @@ export const studioTools=[
 ] as const satisfies readonly {id:string;group:Exclude<StudioGroup,"home">;icon:string;pt:string;en:string;hintPt:string;hintEn:string}[];
 export type StudioTool=typeof studioTools[number]["id"];
 export type StudioPage=StudioTool|typeof studioGroups[number]["landing"];
-export const studioShortcuts=["oral","greetings","sanctuary","quotas","quality","validation"] as const satisfies readonly StudioTool[];
+export const studioShortcuts=["greetings","voice-cast","media","oral","sanctuary","quotas"] as const satisfies readonly StudioTool[];
 export function studioGroupFor(page:StudioPage):StudioGroup{return studioGroups.find(g=>g.landing===page)?.id??studioTools.find(t=>t.id===page)?.group??"home";}
 
 // Existing page IDs remain addressable. Consolidate discovery, not permissions or data.
@@ -44,7 +47,6 @@ export const studioModuleChildren={
  greetings:["greetings","lessons"],
  oral:["oral","voice"],
  "world-two":["world-two","world-previews"],
- examples:["examples","media"],
  ai:["ai","ai-lab"]
 } as const satisfies Partial<Record<StudioTool,readonly StudioTool[]>>;
 export function studioModuleFor(id:StudioPage):StudioPage{
