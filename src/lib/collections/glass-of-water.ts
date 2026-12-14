@@ -11,7 +11,7 @@ export const glassOfWaterFilms:readonly Film[]=(["en-GB","en-US","es-ES","es-MX"
  return {kind:"cinema",category:"daily-life",id:"a-glass-of-water-"+locale.toLowerCase(),version:1,locale,
   title:lang==="es"?"Un vaso de agua":"A Glass of Water",
   description:["Ana pede água num café de Lexoland e descobre o caminho para a estação.","Ana asks for water in a Lexoland café and finds the way to the station."],
-  minutes:1,requiredPhases:["island.greet","island.courtesy","island.need","island.help","island.location","village.objects"],
+  minutes:1,requiredPhases:["island.greet","island.courtesy","island.need","island.help","island.location","village.ability"],
   rights:{kind:"original",credit:"© Lexorune",reviewedOn:"2026-12-10"},cover:root+"/poster.webp",
   video:root+"/a-glass-of-water."+lang+".webm",live:{script:root+"/film.js",data:root+"/film-data.js",timing:root+"/timing/"+lang+".json"},captions:root+"/a-glass-of-water."+lang+".vtt",supportCaptions:{pt:root+"/a-glass-of-water.pt-BR.vtt",en:root+"/a-glass-of-water.en.vtt"},transcript:transcript[lang]};
 });

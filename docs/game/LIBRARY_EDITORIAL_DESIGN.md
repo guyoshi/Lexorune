@@ -1,6 +1,6 @@
 # Biblioteca de Lexoland — estrutura e política editorial (09/12/2026)
 
-Política editorial e seis gêneros aprovados em 09/12/2026. A biblioteca é uma coleção opcional por aventura, encontrada na Vila depois da aprovação de village.profile e pack válido. A sala está integrada ao Studio > Espaços opcionais e ao mapa da Vila sob o gate existente; Vila segue desativada para alunos reais. O mapa da Vila conserva a construção física e o caminho de descoberta. A sala usa um interior ilustrado fechado, com estantes e recantos de leitura; a interface é responsiva. Novos livros exigem pedido do criador.
+Política editorial e seis gêneros aprovados em 09/12/2026. A biblioteca é uma coleção opcional por aventura, encontrada na Vila logo no início, depois da aprovação de village.identity (primeira fase; decisão de Gui em 14/12/2026, vocabulário simples) e pack válido. A sala está integrada ao Studio > Espaços opcionais e ao mapa da Vila sob o gate existente; Vila segue desativada para alunos reais. O mapa da Vila conserva a construção física e o caminho de descoberta. A sala usa um interior ilustrado fechado, com estantes e recantos de leitura; a interface é responsiva. Novos livros exigem pedido do criador.
 
 ## Padrão das artes de cada livro
 - Criar capa sem título ou qualquer palavra gravada na imagem, mais uma ilustração sem texto por cena. O título e eventual legenda são texto real da interface sobreposto ou disposto junto à capa, localizado por variante; não gerar quatro capas por tradução.

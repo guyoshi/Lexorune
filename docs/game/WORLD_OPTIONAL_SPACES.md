@@ -10,7 +10,7 @@ Arte do mapa base + camada separada de props (SVG/WebP transparente local) com c
 |---|---|---|---|
 | 2 Vila | Biblioteca | village.identity aprovada + Ilha concluída e pack válido | O viajante perdido |
 | 1 Ilha | Salão de Jogos | island.identify aprovada + pack válido | Caça ao Som; Mercado Encantado (também island.need) |
-| 2 Vila | Cinema | village.objects aprovada + pack válido | Curadoria de clipes A0; player após validação |
+| 2 Vila | Cinema | village.ability aprovada (quase o fim da Vila; 14/12/2026, antes village.objects) + pack válido | Curadoria de clipes A0; player após validação |
 | 5 Deserto | expansão jogos | desert.transport aprovada | palavras cruzadas, após aprovação individual e pré-requisitos ortográficos |
 | 8 Oceano | expansão cinema | ocean.media aprovada | cenas de outras variantes e dificuldade maior |
 | 11 Ruínas | expansão biblioteca | ruins.stories aprovada | histórias graduadas e fatos culturais |
@@ -89,3 +89,4 @@ Próxima unidade futura: definir ficha de uma faixa em inglês/espanhol e piloto
 14/12/2026 — Mercado Encantado fica no Salão de Jogos da Ilha (mundo 1), exigindo island.identify e island.need; o plano antigo na Floresta (forest.likes) foi descartado e o ledger movido para a Ilha. O vocabulário passou a ser ensinado em island.need.4 (apple, carrot, bread, egg, milk, chop, fry, fridge, please). Fase 2 planejada na Vila (shelf, basket, oven, pot, pan, plate, bake, boil, mix, tomato, potato), pendente de aprovação do inventário e do design. A entrada forest.games em upcoming-world-maps permanece como ponto de expansão; nenhum novo acervo.
 
 14/12/2026 — Auditoria Biblioteca/Cinema (pedido de Gui): vigente = Salão de Jogos na Ilha (island.identify), Biblioteca na Vila (village.identity, ponto em village-preview) e Cinema na Vila (village.objects); expansões posteriores só Deserto (jogos), Oceano (cinema) e Ruínas (biblioteca). Corrigidos resquícios: gate city.menu removido de Um copo de água (vocabulário todo do mundo 1), marcadores forest.games e city.cinema removidos de upcoming-world-maps, notas de pasta histórica dos fundos (game-hall em 03-forest, cinema em 04-city, só caminhos de arquivo). Não movidos os arquivos para evitar quebrar o manifesto presentation.ts.
+14/12/2026 — Decisão de Gui: Biblioteca no começo da Vila (village.identity, já era o gate do código) e Cinema perto do fim (village.ability, fase comum a EN e ES; Cinema passa de village.objects para village.ability em roomAnchors, mapa da Vila e curta Um copo de água). Filme Welcome to our village continua exigindo até village.profile.
