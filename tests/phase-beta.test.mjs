@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {phaseBetaPhases,phaseBetaBank,phaseBetaHash,phaseBetaPublicTask,phaseBetaStimulus,gradePhaseBetaText,gradePhaseBetaSpeech} from "../supabase/functions/_shared/phase-beta.ts";
+import {target} from "../src/lib/early-island.ts";
+import {taughtChunks} from "../supabase/functions/_shared/island-revised-learning.ts";
+const locales=["en-GB","en-US","es-ES","es-MX"],modes=["transfer","retention"];
+const payload=(text,language,no_speech_prob=.02)=>({text,language,duration:1.4,segments:[{avg_logprob:-.1,no_speech_prob,compression_ratio:1.1}]});
+test("one authored phase bank covers four independent modalities, taught scope and both stages",async()=>{
+ assert.equal(phaseBetaPhases.length,10);
+ for(const phase of phaseBetaPhases)for(const locale of locales)for(const mode of modes){
+  const bank=phaseBetaBank(phase,locale,mode);assert.equal(new Set(bank.map(t=>t.modality)).size,4);
+  assert.match(await phaseBetaHash(bank),/^[a-f0-9]{64}$/);
+  for(const [i,t] of bank.entries()){
+   assert.ok(taughtChunks(t.lesson,locale).includes(t.activity.chunk.id));
+   const p=phaseBetaPublicTask(t,i,locale,mode);assert.equal(p.ordinal,i);assert.equal(p.modality,t.modality);assert.ok(!("activity" in p)&&!("chunk" in p)&&!("answer" in p));
+   const a=t.activity,phrase=target(a.chunk,locale);
+   if(t.modality==="speaking"){
+    assert.equal(p.passage,null);assert.equal(gradePhaseBetaSpeech(t,bank,locale,payload(phrase,locale.startsWith("es")?"spanish":"english"),500),"correct");
+    assert.equal(gradePhaseBetaSpeech(t,bank,locale,payload(phrase,"portuguese"),500),"inconclusive");
+    assert.equal(gradePhaseBetaSpeech(t,bank,locale,payload(phrase,locale.startsWith("es")?"spanish":"english",.9),500),"inconclusive");
+    assert.throws(()=>gradePhaseBetaText(t,bank,locale,phrase));
+   }else if(t.modality==="writing"){
+    assert.equal(p.passage,null);assert.equal(gradePhaseBetaText(t,bank,locale,phrase),"correct");
+   }else {
+    const n=a.options.findIndex(x=>x.id===a.chunk.id);assert.equal(gradePhaseBetaText(t,bank,locale,n),"correct");assert.equal(gradePhaseBetaText(t,bank,locale,(n+1)%a.options.length),"incorrect");
+    assert.equal(t.modality==="listening"?phaseBetaStimulus(t,locale):p.passage,phrase);
+    if(t.modality==="listening")assert.equal(p.passage,null);
+   }
+  }
+ }
+});
