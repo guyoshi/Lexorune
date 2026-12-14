@@ -1082,49 +1082,67 @@
         ]
       },
       "es-ES": {
-        "id": "95185049cc2744d980e58d7bd8eb7a1f",
-        "title": "anciana feliz",
-        "url": "https://fish.audio/m/95185049cc2744d980e58d7bd8eb7a1f/",
-        "source": "https://fish.audio/m/95185049cc2744d980e58d7bd8eb7a1f/",
+        "id": "8aa066fd0ae64bcfa7ad905f0e4f362f",
+        "title": "ESPAÑOLA 0",
+        "url": "https://fish.audio/m/8aa066fd0ae64bcfa7ad905f0e4f362f/",
+        "source": "https://fish.audio/m/8aa066fd0ae64bcfa7ad905f0e4f362f/",
         "verifiedAt": "2026-12-14",
-        "verification": "Public search-index listing; acoustic quality and API access not verified",
-        "status": "Elderly character label; Spain accent not confirmed. Research candidate only; check accent, age, audio and commercial rights.",
+        "verification": "Public page description verified, audio not auditioned",
+        "status": "Peninsular Spanish explicitly described; mature female, middle-aged tag, 70+ impression not confirmed. Candidate only; verify acoustic age, distinción, audio quality and rights.",
         "alternatives": [
           {
-            "id": "e91a410db2374ba58106b57ef5663b0c",
-            "title": "Abuela",
-            "url": "https://fish.audio/m/e91a410db2374ba58106b57ef5663b0c/",
-            "source": "https://fish.audio/m/e91a410db2374ba58106b57ef5663b0c/",
+            "id": "90a98a6825e148e59aa2c0e7622911b9",
+            "title": "Herminia",
+            "url": "https://fish.audio/m/90a98a6825e148e59aa2c0e7622911b9/",
+            "source": "https://fish.audio/m/90a98a6825e148e59aa2c0e7622911b9/",
             "verifiedAt": "2026-12-14",
-            "verification": "Public search-index listing; acoustic quality and API access not verified",
-            "status": "Elderly female, warm storytelling tag; regional accent unknown. Research candidate only; check accent, age, audio and commercial rights."
+            "verification": "Public page description verified, audio not auditioned",
+            "status": "Explicit Peninsular accent, measured delivery, middle-aged tag; age to test. Candidate only; verify acoustic age, distinción, audio quality and rights."
           },
           {
-            "id": "a4e61fad0ed0490c87f3b39bbdc351fd",
-            "title": "Anciana Intensa Española",
-            "url": "https://fish.audio/m/a4e61fad0ed0490c87f3b39bbdc351fd/",
-            "source": "https://fish.audio/m/a4e61fad0ed0490c87f3b39bbdc351fd/",
+            "id": "166bcabda8fa4c3d9138857f33c13d44",
+            "title": "Old woman",
+            "url": "https://fish.audio/m/166bcabda8fa4c3d9138857f33c13d44/",
+            "source": "https://fish.audio/m/166bcabda8fa4c3d9138857f33c13d44/",
             "verifiedAt": "2026-12-14",
-            "verification": "Public search-index listing; acoustic quality and API access not verified",
-            "status": "Spain/elderly title but conflicting gender and age tags; last-resort test. Research candidate only; check accent, age, audio and commercial rights."
+            "verification": "Public page description verified, audio not auditioned",
+            "status": "Spanish female, old tag, calm measured tone; region not established. Candidate only; verify acoustic age, distinción, audio quality and rights."
           },
           {
-            "id": "b3a33d1647744938be52a4cf5cddb89f",
-            "title": "señoraanciana",
-            "url": "https://fish.audio/m/b3a33d1647744938be52a4cf5cddb89f/",
-            "source": "https://fish.audio/m/b3a33d1647744938be52a4cf5cddb89f/",
+            "id": "18a7c9d04f964034aef079b33ce341a3",
+            "title": "Rivers",
+            "url": "https://fish.audio/m/18a7c9d04f964034aef079b33ce341a3/",
+            "source": "https://fish.audio/m/18a7c9d04f964034aef079b33ce341a3/",
             "verifiedAt": "2026-12-14",
-            "verification": "public listing or related listing only; not listened to",
-            "status": "New audition after Gui's review. Warm elderly Spanish female; region to verify. Not approved for production; confirm actual voice, accent, age, audio quality and commercial rights."
+            "verification": "Public page description verified, audio not auditioned",
+            "status": "Explicit Peninsular Spanish, clear female voice, middle-aged tag; age to test. Candidate only; verify acoustic age, distinción, audio quality and rights."
           },
           {
-            "id": "2b6fe616be494a258a5bf4ac886d86ac",
-            "title": "Abuela",
-            "url": "https://fish.audio/m/2b6fe616be494a258a5bf4ac886d86ac/",
-            "source": "https://fish.audio/m/2b6fe616be494a258a5bf4ac886d86ac/",
+            "id": "97dfedeb649742269377b1cf9a92e952",
+            "title": "Spanish old woman",
+            "url": "https://fish.audio/m/97dfedeb649742269377b1cf9a92e952/",
+            "source": "https://fish.audio/m/166bcabda8fa4c3d9138857f33c13d44/",
             "verifiedAt": "2026-12-14",
-            "verification": "public listing or related listing only; not listened to",
-            "status": "New audition after Gui's review. Spanish female; age and regional accent unverified. Not approved for production; confirm actual voice, accent, age, audio quality and commercial rights."
+            "verification": "Related listing only, direct page inaccessible",
+            "status": "Related model on Old woman page; direct detail inaccessible; accent and availability not verified. Candidate only; verify acoustic age, distinción, audio quality and rights."
+          },
+          {
+            "id": "35c8ff4dd1b54905a28e68c2578eeb68",
+            "title": "Voz de anciana",
+            "url": "https://fish.audio/m/35c8ff4dd1b54905a28e68c2578eeb68/",
+            "source": "https://fish.audio/m/166bcabda8fa4c3d9138857f33c13d44/",
+            "verifiedAt": "2026-12-14",
+            "verification": "Related listing only, direct page inaccessible",
+            "status": "Related model on Old woman page; direct detail inaccessible; accent and availability not verified. Candidate only; verify acoustic age, distinción, audio quality and rights."
+          },
+          {
+            "id": "03e6106d5e2b4d3398e85437f2ae45d3",
+            "title": "ANCIANA 1",
+            "url": "https://fish.audio/m/03e6106d5e2b4d3398e85437f2ae45d3/",
+            "source": "https://fish.audio/m/166bcabda8fa4c3d9138857f33c13d44/",
+            "verifiedAt": "2026-12-14",
+            "verification": "Related listing only, direct page inaccessible",
+            "status": "Related model on Old woman page; direct detail inaccessible; accent and availability not verified. Candidate only; verify acoustic age, distinción, audio quality and rights."
           }
         ]
       },
