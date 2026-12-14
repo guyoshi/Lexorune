@@ -21,6 +21,8 @@ export async function catalogue(){
   for(const forms of Object.values(commandWords))for(const text of forms[locale.startsWith("es")?"es":"en"])add(text);
   const guardian=guardianMediaPhrases(locale);for(const phrase of [...guardian.assessment,...guardian.narrative])add(phrase);
   for(const row of island.filter(r=>r.locale===locale))add(row.text);
+  // Preserve v15 Studio contextual-demo cache keys, even when newer lessons use different punctuation.
+  add(locale.startsWith("es")?"Hola, ¿Dónde está la estación?":"Hello, where is the station?");
   const courseTexts=new Set(texts),bookIds=new Map<string,Set<string>>();for(const row of narrationRows(collectionCatalogue,locale)){const text=canonicalAudioText(row.text);add(text);const ids=bookIds.get(text)??new Set<string>();ids.add(row.bookId);bookIds.set(text,ids);}
   for(const text of [...texts].sort()){const ids=bookIds.get(text);rows.push({locale,text,key:await courseAudioKey(locale,text),bytes:new TextEncoder().encode(text).length,...(ids?{bookIds:[...ids].sort(),course:courseTexts.has(text)}: {})});}
  }
