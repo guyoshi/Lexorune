@@ -26,8 +26,9 @@ export function validateExpressionResearch(report,worldId,phasesByLocale){
    if(f.status==="pending")pending.push(key+": frequency pending");
    const evidence=arr(c.evidence).filter(e=>object(e)&&["corpus","reference","context"].includes(e.kind)&&typeof e.url==="string"&&/^https:\/\/[^\s]+$/.test(e.url)&&iso(e.accessedOn)&&text(e.finding)&&text(e.limitations));
    const urls=new Set(evidence.map(e=>e.url));
+   const hosts=new Set(evidence.map(e=>{try{return new URL(e.url).hostname.replace(/^www\./,"");}catch{return "";}}).filter(Boolean));
    if(evidence.length!==arr(c.evidence).length)errors.push(key+": malformed evidence");
-   if(urls.size<2||!evidence.some(e=>e.kind==="corpus"||e.kind==="reference")||!evidence.some(e=>e.kind==="context"))pending.push(key+": independent linguistic and contextual evidence required");
+   if(urls.size<2||hosts.size<2||!evidence.some(e=>e.kind==="corpus"||e.kind==="reference")||!evidence.some(e=>e.kind==="context"))pending.push(key+": independent linguistic and contextual evidence required");
    if(f.status==="measured"&&!evidence.some(e=>e.kind==="corpus"))pending.push(key+": measured frequency requires corpus source");
    for(const name of ["introduction","transfer","review"])if(!text(c[name]))pending.push(key+": missing "+name);
    if(c.classification==="reinforcement"&&!arr(c.priorIds).some(text))pending.push(key+": prior knowledge ID required");
@@ -42,7 +43,9 @@ export function validateExpressionResearch(report,worldId,phasesByLocale){
   }
   for(const phase of phaseIds)if(!seen.has(phase))pending.push(prefix+":"+phase+": not researched");
   for(const c of candidates.values())if(c.status==="selected"&&!covered.has(c.id))pending.push(prefix+":"+c.id+": not linked to its phase");
-  if(![...candidates.values()].some(c=>c.status==="selected")&&!group.phaseReviews.every(p=>p?.decision==="reuse"||p?.decision==="no-new"))pending.push(prefix+": no selected expressions");
+  const selected=[...candidates.values()].filter(c=>c.status==="selected");
+  if(!selected.some(c=>c.classification==="core"))pending.push(prefix+": no selected core expressions");
+  if(!selected.some(c=>c.classification==="extra"))pending.push(prefix+": no selected optional discoveries");
  }
  return {errors,pending};
 }
