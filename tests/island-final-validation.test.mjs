@@ -5,8 +5,8 @@ import {exerciseVariants} from "../src/lib/exercise-library.ts";
 import {createRevisionPreview,revisionAssessmentSummary} from "../src/lib/study/revision-player.ts";
 import {resumeGreetingActivities} from "../src/lib/study/greeting-revision.ts";
 import {target} from "../src/lib/early-island.ts";
-test("all 24 lesson manifests are structurally valid but not falsely released",()=>{
- assert.equal(lessonManifestRegistry.length,24);
+test("all 25 lesson manifests are structurally valid but not falsely released",()=>{
+ assert.equal(lessonManifestRegistry.length,25);
  for(const {id} of lessonManifestRegistry){const {manifest,report}=reportRegisteredLesson(id);assert.deepEqual(report.errors,[],id);assert.equal(report.readyForReview,false,id);assert.deepEqual(manifest.targetLocales,[...exerciseVariants]);assert.ok(report.blockers.some(x=>x.code==="assessment"),id);}
 });
 test("96 isolated lesson and variant journeys preserve scoped receipts, resume and delayed practice",async()=>{

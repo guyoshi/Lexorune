@@ -14,8 +14,8 @@ import {target} from "../src/lib/early-island.ts";
 test("ten families preserve all 15 approved mode identities",()=>{
  const modes=exerciseFamilies.flatMap(f=>f.modes);assert.equal(exerciseFamilies.length,10);assert.equal(new Set(modes).size,15);assert.deepEqual([...modes].sort(),exerciseTemplates.map(t=>t.id).sort());assert.equal(exerciseFamilyId("read-act"),exerciseFamilyId("listen-act"));assert.equal(exerciseFamilyId("listen-identify"),exerciseFamilyId("contextual-listen-identify"));
 });
-for(const variant of exerciseVariants)test("editorial review of all 24 Island lessons "+variant,()=>{
- const ids=["island.greet",...islandReferenceLessons.map(l=>l.id)];assert.equal(ids.length,24);
+for(const variant of exerciseVariants)test("editorial review of all 25 Island lessons "+variant,()=>{
+ const ids=["island.greet",...islandReferenceLessons.map(l=>l.id)];assert.equal(ids.length,25);
  for(const id of ids){
   const taught=taughtDialogueIds(id,variant),plan=dialoguePlan(id,variant);assert.deepEqual(plan.unlearned,[],id);
   const c=compositionFor(id);assert.ok(compositionAvailable(id,variant,taught),id);assert.equal(compositionAvailable(id,variant,new Set()),false);

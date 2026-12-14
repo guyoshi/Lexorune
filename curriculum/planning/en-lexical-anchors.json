@@ -2,8 +2,8 @@
   "language": "en",
   "status": "original utility-based provisional anchors, not corpus frequency ranking; senses, licence/corpus and productive coverage remain to verify",
   "counts": {
-    "verbs": 97,
-    "wordsOrChunks": 129
+    "verbs": 99,
+    "wordsOrChunks": 132
   },
   "items": [
     {
@@ -141,6 +141,48 @@
     {
       "kind": "word-or-chunk",
       "item": "help",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "apple",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "carrot",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "egg",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "milk",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "bread",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "chop",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "fry",
       "phase": "island.need",
       "level": "Pre-A1"
     },
@@ -908,19 +950,7 @@
     },
     {
       "kind": "word-or-chunk",
-      "item": "bread",
-      "phase": "city.menu",
-      "level": "A1"
-    },
-    {
-      "kind": "word-or-chunk",
       "item": "coffee",
-      "phase": "city.menu",
-      "level": "A1"
-    },
-    {
-      "kind": "word-or-chunk",
-      "item": "milk",
       "phase": "city.menu",
       "level": "A1"
     },

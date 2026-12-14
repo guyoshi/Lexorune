@@ -35,14 +35,14 @@ test("unknown world/language and conflicting ownership fail explicitly",()=>{
 });
 
 
-test("world vocabulary view lists planned forms and mandatory game prerequisites without declaring mastery",async()=>{
+test("world vocabulary view lists planned forms and mandatory game prerequisites (Island) without declaring mastery",async()=>{
  const {curriculumView}=await import("../scripts/curriculum-view.mjs");
  for(const lang of ["en","es"]){
-  const {plan,ledger}=loadCurriculum(lang,"forest"),w=ledger.worlds[0],req=w.requiredBeforeOptionalActivities[0];
-  assert.equal(req.activityId,"I-033");assert.equal(req.beforePhaseApproval,"forest.likes");assert.equal(req.inventoryComplete,false);
-  assert.deepEqual(req.targets.map(x=>x.id),["egg","chop","fry","fridge","order"]);
+  const {plan,ledger}=loadCurriculum(lang,"island"),w=ledger.worlds[0],req=w.requiredBeforeOptionalActivities[0];
+  assert.equal(req.activityId,"I-033");assert.equal(req.beforePhaseApproval,"island.need");assert.equal(req.inventoryComplete,true);
+  assert.deepEqual(req.targets.map(x=>x.id),["apple","carrot","bread","egg","milk","chop","fry","fridge","order"]);
   for(const item of req.targets)for(const locale of plan.locales)assert.ok(item.forms[locale].length>0);
-  const view=curriculumView(lang,"vocabulary","forest");assert.match(view,/Novas formas planejadas/);assert.match(view,/Retomadas explícitas/);assert.match(view,/forest.likes/);assert.match(view,/Inventário ainda incompleto/);assert.match(view,/não são lemas nem domínio comprovado/);
+  const view=curriculumView(lang,"vocabulary","island");assert.match(view,/Novas formas planejadas/);assert.match(view,/Retomadas explícitas/);assert.match(view,/island.need/);assert.match(view,/Inventário completo declarado/);assert.match(view,/não são lemas nem domínio comprovado/);
   assert.match(curriculumView(lang,"vocabulary","all"),/observatory/);
  }
 });

@@ -9,7 +9,7 @@ import {guardianReference,readingReference} from "../src/lib/worlds/island/refer
 import {applicationScene} from "../src/lib/application-scenes.ts";
 import {researchQueries} from "../src/lib/native-examples.ts";
 test("reference curriculum preserves map and covers all legacy core chunks",()=>{
- assert.equal(islandReferenceLessons.length,23);
+ assert.equal(islandReferenceLessons.length,24);
  assert.equal(earlyPhases.length,12);
  for(const locale of greetingLocales)for(const phase of earlyPhases.filter(p=>p.chunks.length)){
   const chunks=referencePhaseChunks(phase.id,locale);

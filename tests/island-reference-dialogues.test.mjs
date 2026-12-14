@@ -10,7 +10,7 @@ import {islandDialogues,dialogueChunk,dialogueTurn,taughtDialogueIds} from "../s
 import {islandReferenceLessons} from "../src/lib/worlds/island/reference-lessons.ts";
 for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("dialogue coverage and prior teaching "+locale,()=>{
  const ids=["island.greet",...islandReferenceLessons.map(l=>l.id)];
- assert.equal(Object.keys(islandDialogues).length,24);
+ assert.equal(Object.keys(islandDialogues).length,25);
  for(const id of ids){const known=taughtDialogueIds(id,locale),turns=islandDialogues[id];assert.ok(turns.length>=2&&turns.length<=3,id);
   for(const t of turns){for(const key of [...t.audio,...(t.kind==="speak"?t.answers:[])])assert.ok(known.has(dialogueChunk(key,locale).id),id+":"+key);
    if(t.kind==="listen")assert.ok(t.correct>=0&&t.correct<t.choices.length);
@@ -37,7 +37,7 @@ for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("cumulative review on
 
 for(const locale of ["en-GB","en-US","es-ES","es-MX"])test("linked source audit "+locale,()=>{
  const inventory=referenceInventory(locale),audit=JSON.parse(readFileSync(new URL("../curriculum/worlds/01-island/audit-"+locale.slice(0,2)+".json",import.meta.url),"utf8"));
- assert.equal(audit.entries.length,203);assert.equal(inventory.lessons,24);
+ assert.equal(audit.entries.length,203);assert.equal(inventory.lessons,25);
  const essential=audit.entries.filter(e=>e.decision==="nucleo-existente"||e.decision==="nucleo-ilha-proposto");
  const missing=essential.filter(e=>!inventory.sources.includes(e.id));
  assert.deepEqual(missing.map(e=>e.id),[],"unlinked proposed core (link is not sense/mastery)");

@@ -2,8 +2,8 @@
   "language": "es",
   "status": "original utility-based provisional anchors, not corpus frequency ranking; senses, licence/corpus and productive coverage remain to verify",
   "counts": {
-    "verbs": 91,
-    "wordsOrChunks": 123
+    "verbs": 93,
+    "wordsOrChunks": 126
   },
   "items": [
     {
@@ -153,6 +153,48 @@
     {
       "kind": "word-or-chunk",
       "item": "ayuda",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "manzana",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "zanahoria",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "huevo",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "leche",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "word-or-chunk",
+      "item": "pan",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "picar",
+      "phase": "island.need",
+      "level": "Pre-A1"
+    },
+    {
+      "kind": "verb",
+      "item": "freír",
       "phase": "island.need",
       "level": "Pre-A1"
     },
@@ -854,19 +896,7 @@
     },
     {
       "kind": "word-or-chunk",
-      "item": "pan",
-      "phase": "city.menu",
-      "level": "A1"
-    },
-    {
-      "kind": "word-or-chunk",
       "item": "café",
-      "phase": "city.menu",
-      "level": "A1"
-    },
-    {
-      "kind": "word-or-chunk",
-      "item": "leche",
       "phase": "city.menu",
       "level": "A1"
     },

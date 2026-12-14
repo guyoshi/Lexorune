@@ -2,6 +2,13 @@
 import type {Bilingual} from "../../study/core.ts";
 type Pair=readonly [string,string,string,string];
 const contexts:Record<string,Pair>={
+ "apple-please":["Você está numa barraca de frutas e quer uma maçã. Faça o pedido.","You're at a fruit stall and want an apple. Make the request.","Na cozinha, falta uma maçã para a receita. Peça uma.","In the kitchen, a recipe needs an apple. Ask for one."],
+ "carrot-please":["No mercado, você precisa de uma cenoura para a sopa. Peça.","At the market, you need a carrot for soup. Ask for one.","A cozinheira não tem cenoura. Peça uma ao vendedor.","The cook has no carrot. Ask the seller for one."],
+ "egg-please":["Na padaria, você quer um ovo. Faça o pedido.","At the bakery, you want an egg. Make the request.","Você está montando um prato e falta um ovo. Peça.","You're building a dish and need an egg. Ask for one."],
+ "milk-please":["No café, você quer leite. Faça o pedido.","At the café, you want some milk. Make the request.","No mercado, o cliente pede leite para o bolo. Peça ao vendedor.","At the market, you need milk for a cake. Ask the seller."],
+ "chop":["A cozinheira está ocupada. Dê a ordem para picar a cenoura.","The cook is busy. Give the order to chop the carrot.","Seu amigo ajuda na cozinha. Peça que pique a cenoura.","Your friend is helping in the kitchen. Ask them to chop the carrot."],
+ "fry":["A panela está quente e o ovo está pronto. Dê a ordem de fritar.","The pan is hot and the egg is ready. Give the order to fry.","Seu amigo está ao lado do fogão. Peça que frite o ovo.","Your friend is next to the stove. Ask them to fry the egg."],
+ "fridge":["O leite ficou na mesa. Diga para colocar na geladeira.","The milk is left on the table. Say to put it in the fridge.","Chegaram as compras. Peça que guardem na geladeira.","The groceries have arrived. Ask for them to go in the fridge."],
  "water-please":["Você está num balcão de café, sem bebida. Faça um pedido.","You're at a café counter without a drink. Make a request.","Depois de caminhar, peça água ao recepcionista.","After a walk, ask the receptionist for water."],
  "help-please":["Sua mala caiu. Chame alguém para ajudar.","Your bag has fallen. Ask someone for help.","Você não consegue abrir a porta. Peça ajuda.","You cannot open the door. Ask for help."],
  "slow-down":["O atendente fala depressa; você precisa de um ritmo menor.","The assistant is speaking too fast; ask for a slower pace.","Na estação, peça que a pessoa fale mais devagar.","At the station, ask the person to speak more slowly."],
