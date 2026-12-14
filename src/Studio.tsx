@@ -103,7 +103,7 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  {section==="curriculum"&&<Curriculum/>}
  {section==="examples"&&<NativeExamplesAdmin/>}
  {section==="media"&&<Suspense fallback={<LexoLoading/>}><AudioAdmin onExit={()=>go("worlds-home")} onVoices={()=>go("voice-cast")}/></Suspense>}
- {section==="voice-cast"&&<StudioVoiceCast/>}
+ {section==="voice-cast"&&<StudioVoiceCast onGenerate={()=>go("media")}/>}
  {section==="media-images"&&<MediaAdmin/>}
  {section==="fixed-lexo"&&<><p className="hint">{l("Produção futura: 0.8–0.9.","Future production: 0.8–0.9.")}</p><StudioFixedAudioBatch/></>}
  {section==="releases"&&<ReleaseLab/>}
