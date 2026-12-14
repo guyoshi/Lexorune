@@ -20,5 +20,7 @@ test("exact Island selection includes only deduplicated revised lesson audio, wi
  assert.equal(rows.length,island.length);assert.deepEqual(rows.map(r=>r.key).sort(),island.map(r=>r.key).sort());assert.ok(rows.length<cat.rows.length);
  for(const row of rows){const original=island.find(x=>x.key===row.key);assert.deepEqual(row.islandLessons,original.lessons);assert.deepEqual(row.islandUses,original.uses);}
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");assert.match(read("src/AudioAdmin.tsx"),/bookFilter==="island"&&!!r.islandLessons/);
- const edge=read("supabase/functions/course-audio/index.ts");assert.match(edge,/c\.approved===digest&&c\.validConfig/);assert.match(edge,/voiceApprovalPayload\(c.pools,c.voices\)/);assert.match(edge,/courseVoiceFor\(asset.key,asset.locale,c.pools\)/);
+ const edge=read("supabase/functions/course-audio/index.ts");assert.match(edge,/c\.approved===digest&&c\.validConfig/);assert.match(edge,/voiceApprovalPayload\(c.pools,c.voices\)/);assert.match(edge,/courseVoiceFor\(asset.key,asset.locale,c.pools,asset.dialogueSpeaker\)/);
 });
+
+test("overheard dialogue uses immutable course keys and two consistent planned voices per locale",async()=>{const cat=await catalogue();for(const locale of audioLocales){const rows=cat.rows.filter(r=>r.locale===locale&&r.dialogueSpeaker!==undefined);assert.equal(rows.length,8);const pools={[locale]:["speaker-a","speaker-b","speaker-c"]};for(const r of rows){assert.equal(r.key,await courseAudioKey(locale,r.text));assert.equal(courseVoiceFor(r.key,locale,pools,r.dialogueSpeaker),r.dialogueSpeaker===0?"speaker-a":"speaker-b");assert.ok(r.islandUses.includes("overheard-dialogue"));}}});

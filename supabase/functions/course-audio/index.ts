@@ -39,12 +39,12 @@ Deno.serve(async req=>{
   if(body.action==="plan"){
    const ledger=await admin.from("audio_generation_ledger").select("asset_key,state,bytes,model,voice_id").limit(10000);if(ledger.error)return reply({error:"ledger"},503);
    const map=new Map(ledger.data.map(row=>[row.asset_key,row]));
-   return reply({admin:true,enabled,keyConfigured:c.keyPresent,model:c.model,pricePerMillion:c.modelValid?c.pricePerMillion:null,voices:audioLocales.map(l=>({locale:l,configured:!!c.pools[l]?.length,count:c.pools[l]?.length??0})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:cat.rows.map(r=>{const previous=map.get(r.key);const plannedVoice=courseVoiceFor(r.key,r.locale,c.pools);return {...r,plannedVoice,state:previous?.state??"missing",generatedModel:previous?.model??null,configurationChanged:!!previous&&(previous.model!==c.model||previous.voice_id!==plannedVoice)};})});
+   return reply({admin:true,enabled,keyConfigured:c.keyPresent,model:c.model,pricePerMillion:c.modelValid?c.pricePerMillion:null,voices:audioLocales.map(l=>({locale:l,configured:!!c.pools[l]?.length,count:c.pools[l]?.length??0})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:cat.rows.map(r=>{const previous=map.get(r.key);const plannedVoice=courseVoiceFor(r.key,r.locale,c.pools,r.dialogueSpeaker);return {...r,plannedVoice,state:previous?.state??"missing",generatedModel:previous?.model??null,configurationChanged:!!previous&&(previous.model!==c.model||previous.voice_id!==plannedVoice)};})});
   }
   if(body.action!=="generate"||typeof body.key!=="string"||body.confirm!==true)return reply({error:"action"},400);
   if(!enabled)return reply({error:"generation_disabled"},409);
   const asset=cat.rows.find(r=>r.key===body.key);if(!asset)return reply({error:"not_in_approved_catalogue"},400);
-  const voice=courseVoiceFor(asset.key,asset.locale,c.pools);if(!voice)return reply({error:"voice_unavailable"},409);
+  const voice=courseVoiceFor(asset.key,asset.locale,c.pools,asset.dialogueSpeaker);if(!voice)return reply({error:"voice_unavailable"},409);
   const reservation=await admin.rpc("reserve_course_audio",{p_key:asset.key,p_locale:asset.locale,p_bytes:asset.bytes,p_model:c.model,p_voice:voice,p_budget:c.maxBytes});
   if(reservation.error)return reply({error:"reservation"},503);
   if(reservation.data==="existing")return reply({status:"existing"});

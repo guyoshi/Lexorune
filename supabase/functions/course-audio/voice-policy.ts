@@ -19,9 +19,12 @@ export function courseVoicePools(raw:string,base:Record<string,string>){
  }catch{pools={};validConfig=false;}
  return {pools,validConfig};
 }
-export function courseVoiceFor(key:string,locale:string,pools:CourseVoicePools){
+export function courseVoiceFor(key:string,locale:string,pools:CourseVoicePools,speaker?:0|1){
  const list=pools[locale as AudioLocale]??[];
  if(!list.length)return "";
+ // A/B dialogue takes share the original locale/text cache key, but new recordings
+ // use consistent voice slots when at least two reviewed voices exist.
+ if(speaker!==undefined)return list[speaker%list.length];
  const hex=key.match(/\/([a-f0-9]{64})\.mp3$/)?.[1];
  if(!hex)return "";
  return list[parseInt(hex.slice(0,8),16)%list.length];
