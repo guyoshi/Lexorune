@@ -41,3 +41,19 @@ export function calibrationReport(rows:readonly CalibrationRow[],revision:string
  const projected=rows.map(x=>({variant:x.variant,mode:x.mode,step:x.step,scenario:x.scenario,expected:x.expected,result:calibrationResult(x.result)!}));
  return {schema:"lexorune-greeting-oral-calibration-v2",revision,official:false,summary:calibrationSummary(projected),rows:projected} as const;
 }
+
+// Restore a local report across daily quotas. Recompute the summary; never accept claimed official evidence.
+export function importCalibrationReport(raw:string,revision:string,validStep:(variant:TargetLocale,mode:CalibrationRow["mode"],step:string)=>boolean):CalibrationRow[]|null{
+ if(raw.length>500000)return null;
+ try{
+  const x=JSON.parse(raw);
+  if(!x||x.schema!=="lexorune-greeting-oral-calibration-v2"||x.revision!==revision||x.official!==false||!Array.isArray(x.rows)||x.rows.length>1000)return null;
+  const rows:CalibrationRow[]=[];
+  for(const r of x.rows){
+   if(!r||!calibrationVariants.includes(r.variant)||!calibrationModes.includes(r.mode)||r.scenario!=="unclassified"&&!calibrationScenarios.includes(r.scenario)||!["","correct","incorrect","inconclusive"].includes(r.expected)||typeof r.step!=="string"||!validStep(r.variant,r.mode,r.step))return null;
+   const result=calibrationResult(r.result);if(!result)return null;
+   rows.push({variant:r.variant,mode:r.mode,step:r.step,scenario:r.scenario,expected:r.expected,result});
+  }
+  return rows;
+ }catch{return null;}
+}
