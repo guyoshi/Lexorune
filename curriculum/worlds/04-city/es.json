@@ -308,7 +308,6 @@
           "correos",
           "farmacia",
           "banco",
-          "tienda",
           "servicio",
           "cola",
           "fila",
@@ -340,6 +339,10 @@
           {
             "text": "probar",
             "firstPhase": "city.menu"
+          },
+          {
+            "text": "tienda",
+            "firstPhase": "village.home"
           }
         ],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -425,7 +428,7 @@
           },
           {
             "text": "tienda",
-            "firstPhase": "city.requests"
+            "firstPhase": "village.home"
           },
           {
             "text": "banco",

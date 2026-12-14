@@ -176,7 +176,6 @@
           "piece",
           "how much",
           "some",
-          "any",
           "total",
           "subtotal",
           "tax",
@@ -190,6 +189,10 @@
           {
             "text": "how many",
             "firstPhase": "village.questions"
+          },
+          {
+            "text": "any",
+            "firstPhase": "village.home"
           }
         ],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -318,7 +321,6 @@
           "post office",
           "pharmacy",
           "bank",
-          "shop",
           "service",
           "queue",
           "line",
@@ -341,6 +343,10 @@
           {
             "text": "try",
             "firstPhase": "city.menu"
+          },
+          {
+            "text": "shop",
+            "firstPhase": "village.home"
           }
         ],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -423,7 +429,7 @@
           },
           {
             "text": "shop",
-            "firstPhase": "city.requests"
+            "firstPhase": "village.home"
           },
           {
             "text": "bank",

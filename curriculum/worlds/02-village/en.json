@@ -268,7 +268,8 @@
           "we",
           "they",
           "age",
-          "job"
+          "job",
+          "village"
         ],
         "reviewForms": [
           {
@@ -696,7 +697,9 @@
           "shelf",
           "basket",
           "put it on the shelf",
-          "put it in the basket"
+          "put it in the basket",
+          "any",
+          "shop"
         ],
         "reviewForms": [],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",

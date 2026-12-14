@@ -265,7 +265,8 @@
           "ella",
           "nosotros",
           "edad",
-          "trabajo"
+          "trabajo",
+          "pueblo"
         ],
         "reviewForms": [
           {
@@ -709,7 +710,8 @@
           "estante",
           "cesta",
           "ponlo en el estante",
-          "ponlo en la cesta"
+          "ponlo en la cesta",
+          "tienda"
         ],
         "reviewForms": [],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",

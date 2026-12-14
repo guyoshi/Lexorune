@@ -326,3 +326,11 @@
 
 /* Celular em pé: tela cheia simulada (iOS) gira o filme para ficar deitado */
 @media (orientation:portrait) and (max-width:700px){.film-stage.film-pseudo-fs{inset:auto;top:0;left:100%;width:100dvh;height:100vw;transform-origin:top left;transform:rotate(90deg)}}
+/* Novo item: ponto pulsante e entrada suave; desligado com movimento reduzido. */
+@keyframes room-new-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 60%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+@keyframes room-new-enter{0%{opacity:0;transform:translateY(8px) scale(.97)}60%{opacity:1;transform:translateY(-2px) scale(1.01)}100%{opacity:1;transform:none}}
+@keyframes room-new-glow{0%,100%{border-color:var(--gold)}50%{border-color:var(--good)}}
+.room-new-dot{animation:room-new-pulse 1.6s ease-out infinite}
+.room-item:has(.room-new-dot){animation:room-new-enter .6s cubic-bezier(.2,.8,.3,1) both,room-new-glow 2.4s ease-in-out 3}
+@media (prefers-reduced-motion:reduce){.room-new-dot,.room-item:has(.room-new-dot){animation:none}}
+

@@ -62,7 +62,6 @@
           "there were",
           "born",
           "childhood",
-          "village",
           "in those days",
           "memory"
         ],
@@ -70,6 +69,10 @@
           {
             "text": "before",
             "firstPhase": "forest.frequency"
+          },
+          {
+            "text": "village",
+            "firstPhase": "village.identity"
           }
         ],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",

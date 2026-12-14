@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 import {collectionCatalogue} from "../src/lib/collections/catalogue.ts";
 import {lostTravellerBooks} from "../src/lib/collections/lost-traveller.ts";
+import {whoseBagBooks} from "../src/lib/collections/whose-bag.ts";
 import {roomPresentation} from "../src/lib/collections/presentation.ts";
 import {validCollectionItem,eligibleCollection,itemKey,collectionKey,parseCollectionProgress,updateCollectionProgress,narrationRows} from "../src/lib/collections/model.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
@@ -202,3 +203,15 @@ test("Mercado Encantado repõe ingredientes necessários aos pedidos abertos",()
 test("Caça ao Som aceita um único toque por rodada; Mercado traduz a interface em inglês",()=>{const h=read("src/SoundHunt.tsx");assert.match(h,/if\(!correct\)\{wrong\.current=true;setCombo\(0\);lock\.current=true;/);assert.match(read("src/MercadoEncantado.tsx"),/&ui=en/);const m=read("public/collections/games/mercado-encantado/index.html");assert.match(m,/get\('ui'\)!=='en'/);assert.match(m,/Enchanted Market/);});
 
 test("shelf displays one visible index without a repeated range",()=>{const shelf=read("src/RoomShelf.tsx");assert.ok(shelf.includes("position.first===position.last?position.first:"));assert.ok(shelf.includes("`${position.first}–${position.last}`} / {count}"));});
+
+test("book 2 Whose Bag Is It? covers the whole Vila, has no es-MX and keeps complementary glossary terms outside the learned repertoire",()=>{
+ assert.deepEqual(whoseBagBooks.map(b=>b.locale),["en-GB","en-US","es-ES"]);
+ for(const book of whoseBagBooks){
+  assert.ok(validCollectionItem(book),book.locale);assert.equal(book.pages.length,8);assert.equal(book.narration,"device");
+  assert.ok(book.requiredPhases.includes("village.profile")&&book.requiredPhases.includes("village.ability"));
+  assert.equal(eligibleCollection([book],"library",book.locale,book.requiredPhases.filter(x=>x!=="village.profile")).length,0);
+  assert.equal(eligibleCollection([book],"library",book.locale,book.requiredPhases).length,1);
+  const gl=book.pages.flat().flatMap(s=>s.glossary??[]);assert.ok(gl.some(x=>!x.phaseId),"complementary terms are clickable");assert.ok(gl.some(x=>x.phaseId));
+ }
+ assert.equal(whoseBagBooks[0].title,"Whose Bag Is It?");assert.equal(whoseBagBooks[2].title,"¿De quién es la mochila?");
+});

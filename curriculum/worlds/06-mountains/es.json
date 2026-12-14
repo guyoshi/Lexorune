@@ -61,7 +61,6 @@
           "había",
           "nacer",
           "infancia",
-          "pueblo",
           "en aquella época",
           "recuerdo"
         ],
@@ -69,6 +68,10 @@
           {
             "text": "antes",
             "firstPhase": "forest.frequency"
+          },
+          {
+            "text": "pueblo",
+            "firstPhase": "village.identity"
           }
         ],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
