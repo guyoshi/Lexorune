@@ -12,21 +12,21 @@ Deno.serve(async req=>{
   const token=req.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];if(!token)return reply({error:"auth"},401);
   let secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??"";const raw=Deno.env.get("SUPABASE_SECRET_KEYS");if(raw){const keys=JSON.parse(raw);if(typeof keys.default==="string")secret=keys.default;}if(!secret)return reply({error:"unavailable"},503);
   const admin=createClient(Deno.env.get("SUPABASE_URL")!,secret,{auth:{persistSession:false,autoRefreshToken:false}}),user=await admin.auth.getUser(token);
-  if(user.error||!user.data.user?.email_confirmed_at)return reply({error:"auth"},401);
+  if(user.error||!user.data.user?.email_confirmed_at||user.data.user.is_anonymous)return reply({error:"auth"},401);
   const rawBody=await req.text();if(rawBody.length>512)return reply({error:"size"},400);const body=JSON.parse(rawBody);
   const budget=Number(Deno.env.get("LEXORUNE_FIXED_AUDIO_MAX_BYTES")??"0"),budgetValid=Number.isSafeInteger(budget)&&budget>0&&budget<=100000;
   const policy=fixedGreetingConfig(Date.now(),Deno.env.get("LEXORUNE_FIXED_AUDIO_PAID_CONFIRMED")==="true");
   const digest=await fixedGreetingDigest(policy.model,budget);
   const enabled=budgetValid&&policy.permitted&&Deno.env.get("LEXORUNE_FIXED_AUDIO_GENERATION_ENABLED")==="true"&&!!Deno.env.get("FISH_AUDIO_API_KEY")&&Deno.env.get("LEXORUNE_FIXED_AUDIO_APPROVED_CATALOG")===digest;
   if(body.action==="plan"){
-   if(user.data.user.id!==Deno.env.get("LEXORUNE_AUDIO_ADMIN_ID"))return reply({error:"forbidden"},403);
+   if(user.data.user.id!=="8952017f-b1a7-4bd0-91f2-c6bd83e7299c")return reply({error:"forbidden"},403);
    const ledger=await admin.from("lexo_fixed_audio_ledger").select("asset_key,state,bytes,model").limit(1000);if(ledger.error)return reply({error:"ledger"},503);
    const rows=await Promise.all(fixedAudioLines.map(async r=>{const key=await fixedGreetingKey(r.locale,r.text);return {...r,key,bytes:new TextEncoder().encode(r.text).length,state:ledger.data.find(x=>x.asset_key===key)?.state??"missing"};}));
    return reply({admin:true,enabled,model:policy.model,pricePerMillion:policy.pricePerMillion,digest,maxBytes:budgetValid?budget:0,usedBytes:ledger.data.reduce((s,x)=>s+x.bytes,0),rows});
   }
   if(!["play","generate"].includes(body.action)||Object.keys(body).some(k=>!["action","line_id","locale","confirm"].includes(k)))return reply({error:"action"},400);
   const generating=body.action==="generate";
-  if(generating&&(user.data.user.id!==Deno.env.get("LEXORUNE_AUDIO_ADMIN_ID")||body.confirm!==true))return reply({error:"forbidden"},403);
+  if(generating&&(user.data.user.id!=="8952017f-b1a7-4bd0-91f2-c6bd83e7299c"||body.confirm!==true))return reply({error:"forbidden"},403);
   const asset=fixedAudioLines.find(r=>r.id===body.line_id&&r.locale===body.locale);if(!asset)return reply({error:"not_in_catalogue"},400);
   const key=await fixedGreetingKey(asset.locale,asset.text),voice=fixedAudioVoices[asset.locale],bytes=new TextEncoder().encode(asset.text).length;
   async function signed(){const result=await admin.storage.from(bucket).createSignedUrl(key,120);return result.error||!result.data?.signedUrl?reply({status:"unavailable"},503):reply({status:"ready",url:result.data.signedUrl});}

@@ -28,8 +28,8 @@ Deno.serve(async req=>{
  try{
   const token=req.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];if(!token)return reply({error:"auth"},401);
   const admin=adminClient();const user=await admin.auth.getUser(token);
-  if(user.error||!user.data.user)return reply({error:"auth"},401);
-  const uid=Deno.env.get("LEXORUNE_AUDIO_ADMIN_ID");
+  if(user.error||!user.data.user?.email_confirmed_at||user.data.user.is_anonymous)return reply({error:"auth"},401);
+  const uid="8952017f-b1a7-4bd0-91f2-c6bd83e7299c"; // same confirmed creator as Studio
   if(!uid||user.data.user.id!==uid)return reply({admin:false},403);
   const raw=await req.text();if(raw.length>1024)return reply({error:"size"},400);
   const body=JSON.parse(raw);const c=config(),cat=await cache;
