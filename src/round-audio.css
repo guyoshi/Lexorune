@@ -28,3 +28,11 @@ button.round-audio.round-audio-play .rune-icon{width:20px;height:20px}
 .rune-heading button.round-audio.round-audio-play .rune-icon,.lexo-fixed-voice--compact button.round-audio.round-audio .rune-icon{width:14px;height:14px}
 .rune-heading button.round-audio.round-audio-play[data-active="true"],.lexo-fixed-voice--compact button.round-audio.round-audio[data-active="true"]{background:transparent;color:var(--accent)}
 .lexo-voice-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* Padrão: gravar fica ao lado do play, em linha de altura fixa; nada que apareça empurra o botão. */
+.audio-row,.speech-row{display:flex;align-items:center;flex-wrap:nowrap;gap:12px;min-height:64px;min-width:0}
+.speech-row>.tip{flex:none}.speech-row .speech-skip{margin:0;white-space:normal;line-height:1.15;flex:0 1 auto}
+.audio-row>.greeting-speech-check.speech-row{min-height:0;display:contents}
+.tip-box[style*="fixed"]{z-index:60;box-sizing:border-box}
+.audio-row button.round-audio.round-audio,.speech-row button.round-audio.round-audio{width:56px;min-width:56px;max-width:56px;height:56px;min-height:56px;flex:0 0 56px}
+.speech-row .speech-skip{margin-left:auto}
