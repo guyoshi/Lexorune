@@ -5,10 +5,10 @@ import {villageStudyPhases,villageActivities} from "../src/lib/village-study.ts"
 import {target} from "../src/lib/early-island.ts";
 import {normalCue} from "../src/lib/learning-cues.ts";
 const variants=["en-GB","en-US","es-ES","es-MX"],version="0.1.0",quote=x=>"'"+String(x).replaceAll("'","''")+"'",json=x=>quote(JSON.stringify(x))+"::jsonb";
-export function generateVillageSeed(){
+export function generateVillageSeed(edition="staged-0.1.0"){
  const rows=[],routes=[],keys=[],seen=new Set();
  for(const variant of variants){
-  const phases=villageStudyPhases(variant);
+  const phases=villageStudyPhases(variant,edition);
   for(const [i,p] of phases.entries()){
    if(!seen.has(p.id)){seen.add(p.id);rows.push([quote(p.id),"'village'",quote(p.title.pt),seen.size,quote(version),"false","true"].join(","));}
    // One global route order; first Village stage depends on the Island Guardian.
