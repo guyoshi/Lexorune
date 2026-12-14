@@ -30,3 +30,12 @@ test("media manifest covers every assessment stimulus and deduplicates per varia
  const rows=await guardianMediaCatalogue();assert.equal(new Set(rows.map(r=>r.key)).size,rows.length);
  for(const locale of locales){const actual=new Set(rows.filter(r=>r.locale===locale&&r.assessment).map(r=>r.text));for(let f=0;f<4;f++)for(let i=0;i<13;i++)for(const p of audioPhrases(f,i,locale))assert.ok(actual.has(p.normalize("NFC").trim()));assert.equal(guardianMediaPhrases(locale).narrative.length,3);}
 });
+
+ test("one official stage entry and guardian preparation are distinct from rescue",()=>{
+ const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+ const stage=read("src/IslandRevisedLessons.tsx"),flow=read("src/GreetingRevisionFlow.tsx"),guardian=read("src/OfficialGuardian.tsx"),legacy=read("src/IslandStudy.tsx");
+ assert.match(stage,/Desafio oficial da fase/);assert.doesNotMatch(stage,/Desafio e revisão da fase/);
+ assert.match(flow,/Praticar mais \(opcional\)/);assert.match(flow,/learnerPractice&&next==="challenge"&&!open/);
+ assert.match(guardian,/state==="preparation_required"&&<button/);assert.match(guardian,/legacy\(\(\)=>\{setLegacyOpen\(false\);void request\("status"\)/);
+ assert.match(legacy,/guardianPreparation onExit=\{onReturn\} onAdvance=\{onReturn\}/);assert.match(legacy,/independent=\{passed&&!guardianPreparation\}/);
+ });
