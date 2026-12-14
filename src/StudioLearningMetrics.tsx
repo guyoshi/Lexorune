@@ -1,3 +1,4 @@
+import {Tip} from "./Tip";
 import {useEffect,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {invokeStudio} from "./lib/studio-access";
@@ -11,7 +12,7 @@ export function StudioLearningMetrics({pilotOnly=false}:{pilotOnly?:boolean}){
  useEffect(()=>{let active=true;setError(false);setData(null);void invokeStudio({action:"learning_metrics_v1"}).then(r=>{const d=r.data?.report;if(r.error||r.data?.admin!==true||d?.schema!=="studio-learning-metrics-v1"||!["runs","observations","timing","review7","review30"].every(k=>Array.isArray(d[k]))||!d.pilot)throw Error();if(active)setData(d);}).catch(()=>{if(active)setError(true);});return()=>{active=false;};},[reload]);
  const modal=(m:string)=>({reading:l("Leitura","Reading"),recognition:l("Reconhecimento","Recognition"),writing:l("Escrita","Writing"),listening:l("Escuta","Listening"),speaking:l("Fala","Speaking"),interaction:l("Interação","Interaction")}[m]??m);
  const mode=(m:string)=>({practice:l("Prática","Practice"),transfer:l("Verificação","Check"),retention:l("Revisão","Review")}[m]??m);
- return <section className="studio-card"><h3>{pilotOnly?l("Piloto oral das aulas","Lesson oral pilot"):l("Indicadores de aprendizagem","Learning indicators")}</h3>{!pilotOnly&&<p className="hint">{l("Últimos 30 dias, contas não classificadas excluindo o criador; mínimo de cinco contas por grupo. Não comprova eficácia nem domínio.","Last 30 days, unclassified accounts excluding creator; minimum five accounts per group. Does not prove efficacy or mastery.")}</p>}
+ return <section className="studio-card"><h3>{pilotOnly?l("Piloto oral das aulas","Lesson oral pilot"):l("Indicadores de aprendizagem","Learning indicators")}</h3>{!pilotOnly&&<Tip kind="info">{l("Últimos 30 dias, contas não classificadas excluindo o criador; mínimo de cinco contas por grupo. Não comprova eficácia nem domínio.","Last 30 days, unclassified accounts excluding creator; minimum five accounts per group. Does not prove efficacy or mastery.")}</Tip>}
  {!data&&<p role="status">{error?l("Dados indisponíveis.","Data unavailable."):l("Carregando…","Loading…")}</p>}
  {data&&<>{!pilotOnly&&<>{!data.runs.length&&!data.observations.length&&!data.timing.length&&<p role="status">{l("Ainda não há grupos suficientes para indicadores.","Not enough eligible groups yet.")}</p>}
  <details><summary>{l("Sessões concluídas","Completed sessions")}</summary>{data.runs.map(r=><p key={r.target_locale+r.mode}>{r.target_locale} · {mode(r.mode)} · {r.completed} {l("concluídas","completed")}{r.mode!=="practice"?" · "+r.practice_passed+" "+l("verificações de prática concluídas","practice checks passed"):""}</p>)}</details>

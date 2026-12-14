@@ -99,7 +99,7 @@ Deno.serve(async req=>{
   }catch{}
   const settled=await admin.from("guardian_beta_attempts").update({status:checked?.result??"unavailable",reason:checked?.reason??"provider_unavailable",elapsed_ms:Math.min(120000,Date.now()-begin)}).eq("request_id",b.request).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
   if(settled.error||!settled.data||!checked)return reply({state:"retry"});
-  result=checked.result;evidence="server_audio";
+  result=checked.reason==="meaning_uncertain"?"incorrect":checked.result;evidence="server_audio";
  }
  if(result==="uncertain")return reply({state:"retry"});
  const saved=await admin.rpc("lexorune_guardian_commit_v2",{p_run:b.run,p_user:uid,p_ordinal:ordinal,p_result:result,p_evidence:evidence});
