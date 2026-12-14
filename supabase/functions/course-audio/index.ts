@@ -23,7 +23,6 @@ function applyVoiceReviews(c:ReturnType<typeof config>,reviews:Review[]){
  for(const locale of audioLocales){
   const local=reviews.filter(r=>r.locale===locale&&r.role!=="lexo");
   const approved=[...new Set(local.filter(r=>(adultCourseRoles as readonly string[]).includes(r.role)).map(r=>r.selected_id).filter((v):v is string=>typeof v==="string"&&/^[a-f0-9]{32}$/.test(v)))];
-  const rejected=new Set(local.flatMap(r=>r.rejected_ids??[]));
   if(approved.length)c.pools[locale]=approved;
   else if(local.length)c.pools[locale]=[];
  }
@@ -74,7 +73,7 @@ Deno.serve(async req=>{
   if(body.action==="plan"){
    const ledger=await admin.from("audio_generation_ledger").select("asset_key,state,bytes,model,voice_id").limit(10000);if(ledger.error)return reply({error:"ledger"},503);
    const map=new Map(ledger.data.map(row=>[row.asset_key,row]));
-   return reply({admin:true,enabled,canApproveFree,blockers,keyConfigured:c.keyPresent,model:c.model,pricePerMillion:c.modelValid?c.pricePerMillion:null,voices:activeAudioLocales.map(l=>({locale:l,configured:!!c.pools[l]?.length,count:c.pools[l]?.length??0})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:activeRows.map(r=>{const previous=map.get(r.key);const plannedVoice=voiceFor(r);return {...r,plannedVoice,state:previous?.state??(plannedVoice?"missing":"voice_pending"),generatedModel:previous?.model??null,configurationChanged:!!previous&&(previous.model!==c.model||previous.voice_id!==plannedVoice)};})});
+   return reply({admin:true,enabled,blockers,canApproveFree,keyConfigured:c.keyPresent,model:c.model,pricePerMillion:c.modelValid?c.pricePerMillion:null,voices:activeAudioLocales.map(l=>({locale:l,configured:!!c.pools[l]?.length,count:c.pools[l]?.length??0})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:activeRows.map(r=>{const previous=map.get(r.key);const plannedVoice=voiceFor(r);return {...r,plannedVoice,state:previous?.state??(plannedVoice?"missing":"voice_pending"),generatedModel:previous?.model??null,configurationChanged:!!previous&&(previous.model!==c.model||previous.voice_id!==plannedVoice)};})});
   }
   if(body.action!=="generate"||typeof body.key!=="string"||body.confirm!==true)return reply({error:"action"},400);
   if(!enabled)return reply({error:"generation_disabled"},409);

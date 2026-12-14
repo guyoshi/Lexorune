@@ -10,7 +10,7 @@ export const lessonDialogueRoles:Readonly<Record<string,DialogueRole>>={
  "island.name.2": "boy-teen",
  "island.repair.1": "man-3",
  "island.repair.2": "woman-3",
- "island.repair.3": "man-1",
+ "island.repair.3": "woman-3",
  "island.state.1": "woman-1",
  "island.state.2": "man-2",
  "island.identify.1": "woman-2",
