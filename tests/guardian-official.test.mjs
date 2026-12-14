@@ -85,3 +85,5 @@ test("beta replaces written Guardian checkpoint without bypassing the eleven pri
  assert.match(sql,/new\.phase_id='island.boss' then raise exception 'official guardian only'/);
  assert.doesNotMatch(sql,/insert into public\.(guardian_rescues|locale_phase_approvals)/);
 });
+
+test("official Guardian and phase beta share unforced recognition and abstain on uncertain language",()=>{const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");for(const p of ["supabase/functions/guardian-official/index.ts","supabase/functions/_shared/phase-beta.ts"]){const code=read(p);assert.match(code,/betaStrongRecognition/);assert.match(code,/betaLanguageGate\(true/);assert.doesNotMatch(code,/upload\.set\("language"|upload\.set\("prompt"/);}assert.match(read("supabase/functions/guardian-official/index.ts"),/betaNearSilence\(wav\)/);});

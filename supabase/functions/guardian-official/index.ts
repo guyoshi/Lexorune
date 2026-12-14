@@ -2,6 +2,8 @@ import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {officialRevision,officialLocale,officialTask,publicTask,audioPhrases,gradeOfficialText} from "../_shared/guardian-official.ts";
 import {gradeGuardianProviderAudio} from "../_shared/guardian-audio.ts";
 import {guardianWavDuration} from "../_shared/guardian-wav.ts";
+import {betaNearSilence,betaAsrDiagnostic,betaStrongRecognition,betaLanguageGate} from "../_shared/guardian-beta-hybrid.ts";
+import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
 import {courseAudioBucket,courseAudioKey} from "../../../src/lib/audio-key.ts";
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
 const uuid=(x:unknown):x is string=>typeof x==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(x);
@@ -85,12 +87,15 @@ Deno.serve(async req=>{
   const audio=form?.get("audio");
   if(b.action!=="speech"||t.modality!=="speaking"||!form||!b.confirm||!uuid(b.request)||!(audio instanceof File)||audio.type!=="audio/wav")return reply({error:"invalid_audio"},400);
   const delivered=await admin.from("guardian_audio_deliveries").select("ordinal").eq("run_id",b.run).eq("ordinal",ordinal).maybeSingle();if(delivered.error||!delivered.data)return reply({error:"audio_required"},409);
-  const ms=guardianWavDuration(new Uint8Array(await audio.arrayBuffer()));if(ms===null)return reply({error:"invalid_audio"},400);
+  const wav=new Uint8Array(await audio.arrayBuffer()),ms=guardianWavDuration(wav);if(ms===null)return reply({error:"invalid_audio"},400);
+  if(betaNearSilence(wav))return reply({state:"retry"});
+  const model="whisper-large-v3-turbo",quota=await admin.from("lexorune_groq_quota_latest").select("http_status,retry_after,observed_at").eq("model",model).maybeSingle();if(quota.error)return reply({error:"quota_unavailable"},503);
+  const wait=quotaRetrySeconds(quota.data);if(wait>0)return reply({error:"provider_rate_limit",retryAfter:wait},429);
   // Shared hard cap; no new paid service. Reservations are never reused for approval.
   const reserved=await admin.rpc("lexorune_guardian_beta_reserve",{p_user:uid,p_request:b.request,p_locale:locale,p_form:f,p_ordinal:ordinal,p_audio_ms:ms});if(reserved.error||reserved.data!=="reserved")return reply({error:"quota_or_busy"},429);
   const begin=Date.now();let checked:ReturnType<typeof gradeGuardianProviderAudio>|null=null;
-  try{const upload=new FormData();upload.set("file",audio,"answer.wav");upload.set("model","whisper-large-v3-turbo");upload.set("response_format","verbose_json");upload.set("temperature","0");upload.set("language",locale.startsWith("es")?"es":"en");
-   const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});if(response.ok)checked=gradeGuardianProviderAudio(f,ordinal,locale,await response.json());
+  try{const upload=new FormData();upload.set("file",audio,"answer.wav");upload.set("model",model);upload.set("response_format","verbose_json");upload.set("temperature","0");
+   const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});await observeGroqQuota(model,response,x=>admin.from("lexorune_groq_quota_latest").upsert(x,{onConflict:"model"}));if(response.ok){const payload=await response.json(),d=betaAsrDiagnostic(model,payload,Math.min(120000,Date.now()-begin),locale);checked=betaStrongRecognition(d)&&betaLanguageGate(true,[d],model,locale)==="confirmed"?gradeGuardianProviderAudio(f,ordinal,locale,payload):{result:"uncertain",reason:"audio_uncertain"};}
   }catch{}
   const settled=await admin.from("guardian_beta_attempts").update({status:checked?.result??"unavailable",reason:checked?.reason??"provider_unavailable",elapsed_ms:Math.min(120000,Date.now()-begin)}).eq("request_id",b.request).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
   if(settled.error||!settled.data||!checked)return reply({state:"retry"});
