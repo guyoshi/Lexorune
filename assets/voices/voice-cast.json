@@ -485,5 +485,138 @@
         }
       }
     }
-  }
+  },
+  "auditions": {
+    "man-2": {
+      "en-GB": {
+        "id": "5e4ae4c4bdbc4fffb3a2e95ea165b329",
+        "title": "Young conversational British male",
+        "url": "https://fish.audio/m/5e4ae4c4bdbc4fffb3a2e95ea165b329/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "en-US": {
+        "id": "48b83695ea7f4b2d8ebcd63a0775a3bd",
+        "title": "Man - Mae (existing alternative)",
+        "url": "https://fish.audio/m/48b83695ea7f4b2d8ebcd63a0775a3bd/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "es-ES": {
+        "id": "81b45d4cf2bf4ab99eb61282d1eea845",
+        "title": "Friendly Spanish male",
+        "url": "https://fish.audio/m/81b45d4cf2bf4ab99eb61282d1eea845/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      }
+    },
+    "man-3": {
+      "en-GB": {
+        "id": "ee41bc7592984abf90bc8e940e5d5bc3",
+        "title": "Reflective British male",
+        "url": "https://fish.audio/m/ee41bc7592984abf90bc8e940e5d5bc3/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      }
+    },
+    "woman-3": {
+      "en-GB": {
+        "id": "d795998e732a49d9b9d2b142f6f0c4bf",
+        "title": "Agatha New",
+        "url": "https://fish.audio/m/d795998e732a49d9b9d2b142f6f0c4bf/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "es-ES": {
+        "id": "55d56e4025de4b759d27a3df97cca2eb",
+        "title": "Conversational Spanish female",
+        "url": "https://fish.audio/m/55d56e4025de4b759d27a3df97cca2eb/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      }
+    },
+    "boy-child": {
+      "en-GB": {
+        "id": "d9626161b24a42558b40007cb4021b4a",
+        "title": "Boy",
+        "url": "https://fish.audio/m/d9626161b24a42558b40007cb4021b4a/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "es-MX": {
+        "id": "b3f8492b578b4aa9b2b7e045edb2eb9c",
+        "title": "Voz de niño",
+        "url": "https://fish.audio/m/b3f8492b578b4aa9b2b7e045edb2eb9c/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      }
+    },
+    "girl-child": {
+      "en-GB": {
+        "id": "0fb243f412c34809861fee2650cf23f7",
+        "title": "Little Girl British",
+        "url": "https://fish.audio/m/0fb243f412c34809861fee2650cf23f7/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      }
+    },
+    "girl-teen": {
+      "en-GB": {
+        "id": "0236518294b74f148c9fb13c92a9fd92",
+        "title": "Young British girl",
+        "url": "https://fish.audio/m/0236518294b74f148c9fb13c92a9fd92/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "es-ES": {
+        "id": "8e1291e9665d4df69eb4ac66d487bbe3",
+        "title": "Friendly Young Female",
+        "url": "https://fish.audio/m/8e1291e9665d4df69eb4ac66d487bbe3/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "es-MX": {
+        "id": "168e88a44f6241719c80ccb343812f02",
+        "title": "mexicana",
+        "url": "https://fish.audio/m/168e88a44f6241719c80ccb343812f02/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      }
+    },
+    "old-man": {
+      "en-GB": {
+        "id": "5ad37dc1b24948de8dc5def9ae59ddcb",
+        "title": "James",
+        "url": "https://fish.audio/m/5ad37dc1b24948de8dc5def9ae59ddcb/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "en-US": {
+        "id": "80f1d9d25daf40c2ad149b9c1106b386",
+        "title": "Old Man (US accent to verify)",
+        "url": "https://fish.audio/m/80f1d9d25daf40c2ad149b9c1106b386/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      }
+    },
+    "old-woman": {
+      "en-GB": {
+        "id": "7c071b6011834577bd104f3ee8127011",
+        "title": "Old woman",
+        "url": "https://fish.audio/m/7c071b6011834577bd104f3ee8127011/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "en-US": {
+        "id": "0d43cb7ea0d649c793c7ac3986a2308d",
+        "title": "Southern US elderly woman",
+        "url": "https://fish.audio/m/0d43cb7ea0d649c793c7ac3986a2308d/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "es-ES": {
+        "id": "ec4de7a6ff6945c3aa005d26ae56b643",
+        "title": "Spanish elderly female (regional accent to verify)",
+        "url": "https://fish.audio/m/ec4de7a6ff6945c3aa005d26ae56b643/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "es-MX": {
+        "id": "e6cc5057e910432cad0ba1ade25fb961",
+        "title": "Catalina (Mexican accent to verify)",
+        "url": "https://fish.audio/m/e6cc5057e910432cad0ba1ade25fb961/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      },
+      "pt-BR": {
+        "id": "9f42e51213d5444dbc2e1f88baaa2a4e",
+        "title": "wft 4",
+        "url": "https://fish.audio/m/9f42e51213d5444dbc2e1f88baaa2a4e/",
+        "status": "candidato de pesquisa; sotaque, idade vocal e licença a confirmar; não aprovado para geração"
+      }
+    }
+  },
+  "_auditionDoc": "Auditions are research candidates only. voices remain the assigned cast; no candidate is promoted without creator selection. Missing or provisional regional voices must not fall back across accents. Use Fish voice design for original fictional roles when a suitable licensed public model is missing."
 }
