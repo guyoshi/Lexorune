@@ -4,7 +4,7 @@ import type {CoreChunk,EarlyPhase,EarlyActivity,TargetLocale,SupportLocale,Study
 import {villageCoreExpressions} from "./natural-expressions.ts";
 import {banks,overrides,alternatives,extraAlphabet} from "./worlds/village/content.ts";
 const b=(pt:string,en:string)=>({pt,en});
-export function villageStudyPhases(variant:TargetLocale):EarlyPhase[]{
+export function villageStudyPhases(variant:TargetLocale,edition:"current"|"staged-0.1.0"="current"):EarlyPhase[]{
  const es=variant.startsWith("es");
  return banks.filter(p=>es?p.id!=="village.questions":!["village.agreement","village.presentforms"].includes(p.id)).map(p=>{
  const rows=p.id==="village.alphabet"?[...extraAlphabet(variant),...p.rows]:p.rows;
@@ -13,7 +13,7 @@ export function villageStudyPhases(variant:TargetLocale):EarlyPhase[]{
  const aliases=[model,...(alternatives[id]?.[es?"es":"en"]??[])];
  return {id,en:es?en:model,es:es?model:sp,note:meaningEn,meaning:b(pt,meaningEn),context:b(taskPt,taskEn),aliasesEn:es?[en]:aliases,aliasesEs:es?aliases:[sp]} satisfies CoreChunk;
  });
- for(const x of villageCoreExpressions(p.id,variant))chunks.push({id:x.id,en:es?"":x.phrase,es:es?x.phrase:"",note:x.meaning[1],meaning:b(...x.meaning),context:b(...x.context),aliasesEn:es?[]:[x.phrase,...x.aliases],aliasesEs:es?[x.phrase,...x.aliases]:[]} satisfies CoreChunk);
+ for(const x of edition==="current"?villageCoreExpressions(p.id,variant):[])chunks.push({id:x.id,en:es?"":x.phrase,es:es?x.phrase:"",note:x.meaning[1],meaning:b(...x.meaning),context:b(...x.context),aliasesEn:es?[]:[x.phrase,...x.aliases],aliasesEs:es?[x.phrase,...x.aliases]:[]} satisfies CoreChunk);
  return {id:p.id,title:b(...p.title),objective:b(...p.objective),chunks};
  });
 }
