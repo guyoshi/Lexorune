@@ -26,7 +26,7 @@ type Bank=Record<Intent,RegExp>;
 // utterances do NOT pass because a target word happens to occur in them.
 const en:Bank={
  greet:/^(?:(?:hello|hi|hey)(?: there)?|good morning|good afternoon)(?: (?:sir|ma'am|there))?$/,
- name:/^(?:ana|anna|(?:my name is|my name's|i am|i'm|im|i) (?:ana|anna))$/,
+ name:/^(?:ana|anna|(?:my name is|my name's|i am|i'm|im|i) (?:ana|anna)|(?:my name is|my name's) [a-z'-]{2,20}(?: [a-z'-]{2,20})?)$/,
  "confirm-name":/^(?:yes(?: (?:i am|i'm|im)(?: (?:ana|anna))?| (?:ana|anna))?|(?:i am|i'm|im|my name is) (?:ana|anna)|(?:ana|anna))$/,
  origin:/^(?:brazil|from brazil|(?:i am|i'm|im|i come|i) from brazil)$/,
  repair:/^(?:(?:i )?(?:don't|dont|do not|didn't|didnt|did not) (?:understand|hear)(?: (?:that|you|it))?|(?:could|can|would) you (?:please )?(?:repeat|say)(?: (?:that|it))?(?: again)?|(?:repeat|say that)(?: (?:that|it))?(?: again)?|(?:speak|say it|talk) (?:more )?slowly|more slowly|slowly|again|(?:what does (?:that|this|it) mean|what do you mean|what's the meaning|what is the meaning))$/,
@@ -41,7 +41,7 @@ const en:Bank={
 };
 const es:Bank={
  greet:/^(?:hola|buen dia|buenos dias|buenas tardes|buenas)$/,
- name:/^(?:ana|(?:me llamo|soy|mi nombre es) ana)$/,
+ name:/^(?:ana|(?:me llamo|soy|mi nombre es) ana|(?:me llamo|mi nombre es) [a-z'-]{2,20}(?: [a-z'-]{2,20})?)$/,
  "confirm-name":/^(?:si(?: (?:soy|me llamo) ana| soy yo| ana)?|(?:soy|me llamo|mi nombre es) ana|ana)$/,
  origin:/^(?:brasil|de brasil|(?:soy|vengo) de brasil)$/,
  repair:/^(?:no (?:entiendo|entendi|escuche|oigo)(?: (?:eso|lo))?|(?:puedes|puede|podrias|podria) (?:repetir|repetirlo|decirlo)(?: otra vez)?|(?:repite|repita|repetir|repetirlo)(?: otra vez)?|(?:(?:puedes|puede|podrias|podria) hablar|habla|hable) (?:mas )?despacio|mas despacio|despacio|otra vez|que significa(?: (?:esto|eso|aquello))?|que quiere decir(?: (?:esto|eso))?)$/,
