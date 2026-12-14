@@ -39,8 +39,9 @@ const nounSlots=[
  ["phone","a phone","un teléfono"],["bag","a bag","una bolsa"],["book","a book","un libro"],
  ["key","a key","una llave"],["coffee","a coffee","un café"],["bread","some bread","pan"]
 ] as const;
-export function compositionVariants(lessonId:string,variant:TargetLocale,key:string):string[]{
+export function compositionVariants(lessonId:string,variant:TargetLocale,key:string,repertoire?:ReadonlySet<string>):string[]{
  const chunk=dialogueChunk(key,variant),es=variant.startsWith("es"),known=taughtDialogueIds(lessonId,variant);
+ if(repertoire&&!repertoire.has(chunk.id))return [];
  const base=es?[chunk.es,...chunk.aliasesEs]:[chunk.en,...chunk.aliasesEn];
  if(!["have-map","no-ticket","need-water","like-water","want-map","coffee","bread","two-coffees","more-water","only-water"].includes(key))return base;
  const generate=(enNoun:string,esNoun:string)=>{
@@ -55,7 +56,7 @@ export function compositionVariants(lessonId:string,variant:TargetLocale,key:str
  const slots=allowed?[
  ["coffee","a coffee","un café"],["bread","some bread","pan"],["two-coffees","two coffees","dos cafés"],["more-water","more water","más agua"],["only-water","only water","solo agua"]
  ]:nounSlots;
- const forms=slots.filter(([id])=>(!allowed||allowed.includes(id))&&known.has(dialogueChunk(id,variant).id)).flatMap(([id,enNoun,esNoun])=>{
+ const forms=slots.filter(([id])=>(!allowed||allowed.includes(id))&&known.has(dialogueChunk(id,variant).id)&&(!repertoire||repertoire.has(dialogueChunk(id,variant).id))).flatMap(([id,enNoun,esNoun])=>{
   const regional=id==="ticket"&&variant==="es-MX"?"un boleto":id==="phone"&&variant==="es-MX"?"un celular":esNoun;
   return generate(enNoun,regional);
  });
@@ -68,9 +69,16 @@ export function compositionPattern(id:string,variant:TargetLocale):string|undefi
  if(id==="island.need.2")return es?"Quisiera + … / …, por favor":"I'd like + … / …, please";
  return undefined;
 }
-export function checkComposition(id:string,variant:TargetLocale,lines:string[]):boolean{
+export function checkComposition(id:string,variant:TargetLocale,lines:string[],repertoire?:ReadonlySet<string>):boolean{
  const spec=compositionFor(id);if(!spec||lines.length!==2)return false;
- const matches=(keys:string[],line:string)=>keys.filter(k=>{return compositionVariants(id,variant,k).some(a=>normaliseStudyAnswer(a)===normaliseStudyAnswer(line));});
+ const matches=(keys:string[],line:string)=>keys.filter(k=>{return compositionVariants(id,variant,k,repertoire).some(a=>normaliseStudyAnswer(a)===normaliseStudyAnswer(line));});
  const first=matches(spec.first,lines[0]),second=matches(spec.second,lines[1]);
  return first.some(a=>second.some(b=>!spec.distinct||a!==b));
 }
+
+ // Keep the authored task intact; if a learner lacks a required prior item, do not reveal or demand it.
+ export function compositionAvailable(id:string,variant:TargetLocale,known:ReadonlySet<string>){
+  const spec=compositionFor(id);if(!spec)return false;
+  const taught=taughtDialogueIds(id,variant);
+  return spec.first.some(a=>known.has(dialogueChunk(a,variant).id)&&taught.has(dialogueChunk(a,variant).id)&&spec.second.some(b=>(!spec.distinct||a!==b)&&known.has(dialogueChunk(b,variant).id)&&taught.has(dialogueChunk(b,variant).id)));
+ }
