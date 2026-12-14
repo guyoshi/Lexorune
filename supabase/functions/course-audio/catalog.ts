@@ -1,4 +1,3 @@
-import {microTask} from "../../../src/lib/exercise-micro-tasks.ts";
 import {islandAudioInventory} from "../../../src/lib/worlds/island/island-audio-inventory.ts";
 import {guardianMediaPhrases} from "../_shared/guardian-media.ts";
 import {collectionCatalogue} from "../../../src/lib/collections/catalogue.ts";
@@ -22,7 +21,6 @@ export async function catalogue(){
   for(const forms of Object.values(commandWords))for(const text of forms[locale.startsWith("es")?"es":"en"])add(text);
   const guardian=guardianMediaPhrases(locale);for(const phrase of [...guardian.assessment,...guardian.narrative])add(phrase);
   for(const row of island.filter(r=>r.locale===locale))add(row.text);
-  for(const sentence of microTask("contextual-listen-identify",locale).audio??[])add(sentence);
   const courseTexts=new Set(texts),bookIds=new Map<string,Set<string>>();for(const row of narrationRows(collectionCatalogue,locale)){const text=canonicalAudioText(row.text);add(text);const ids=bookIds.get(text)??new Set<string>();ids.add(row.bookId);bookIds.set(text,ids);}
   for(const text of [...texts].sort()){const ids=bookIds.get(text);rows.push({locale,text,key:await courseAudioKey(locale,text),bytes:new TextEncoder().encode(text).length,...(ids?{bookIds:[...ids].sort(),course:courseTexts.has(text)}: {})});}
  }
