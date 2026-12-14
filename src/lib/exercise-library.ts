@@ -70,3 +70,18 @@ export function effectiveExerciseReviews(central:Readonly<Record<string,{status:
 export function activityExerciseId(kind:string,mode:string){
  return kind==="discover"?"native-discovery":kind==="repeat"?mode==="practice"?"listen-imitate":"oral-recall":kind==="listen"?"listen-identify":kind==="choose"?"functional-contrast":null;
 }
+
+ // Authoring families group mechanics; original template IDs and version-specific evidence remain immutable.
+ export const exerciseFamilies=[
+ {id:"discovery",title:b("Descoberta audiovisual","Audiovisual discovery"),modes:["native-discovery"]},
+ {id:"imitation",title:b("Ouvir e imitar","Listen and imitate"),modes:["listen-imitate"]},
+ {id:"oral-recall",title:b("Recuperação oral","Oral recall"),modes:["oral-recall"]},
+ {id:"dialogue",title:b("Conversa contextual","Contextual conversation"),modes:["situational-conversation","repair-conversation","information-gap"]},
+ {id:"composition",title:b("Construção e transformação de frases","Sentence construction and transformation"),modes:["combine-chunks","chunk-transformation"]},
+ {id:"directions",title:b("Seguir instruções","Follow instructions"),modes:["listen-act","read-act"]},
+ {id:"listening",title:b("Identificação auditiva","Listening recognition"),modes:["listen-identify","contextual-listen-identify"]},
+ {id:"contrast",title:b("Contraste de significados","Functional contrast"),modes:["functional-contrast"]},
+ {id:"cumulative",title:b("Recuperação cumulativa","Cumulative recall"),modes:["cumulative-recall"]},
+ {id:"retell",title:b("Recontar experiência","Retell an experience"),modes:["retell-experience"]}
+ ] as const;
+ export function exerciseFamilyId(templateId:string){return exerciseFamilies.find(f=>(f.modes as readonly string[]).includes(templateId))?.id;}
