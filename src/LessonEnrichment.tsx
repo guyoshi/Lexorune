@@ -10,5 +10,5 @@ export function LessonEnrichment({lessonId,variant,known,onDone}:{lessonId:strin
  const tasks=enrichmentsFor(lessonId,variant,known),task=tasks[index];
  function advance(){if(index+1>=tasks.length)onDone();else setIndex(i=>i+1);}
  if(!task)return <button onClick={onDone}>{l("Continuar","Continue")}</button>;
- return <section data-exercise-template={task.id}><h2>{l("Experimente em outra situação","Try another situation")}</h2>{task.id==="retell-experience"?<RetellExercise key={task.id} variant={variant} onDone={advance}/>:<ExerciseMicroTask key={task.id} id={task.id} variant={variant} onDone={advance}/>}<button type="button" className="text-button" onClick={onDone}>{l("Pular reforço opcional","Skip optional practice")}</button></section>;
+ return <section data-exercise-template={task.id}><h2>{l("Experimente em outra situação","Try another situation")}</h2>{task.id==="retell-experience"?<RetellExercise key={task.id} variant={variant} onDone={advance}/>:<ExerciseMicroTask key={task.id} id={task.id} variant={variant} lessonId={lessonId} onDone={advance}/>}<button type="button" className="text-button" onClick={onDone}>{l("Pular reforço opcional","Skip optional practice")}</button></section>;
 }
