@@ -8,3 +8,5 @@ Cada registro tem `shared` (campos idênticos), `plan` (específicos do plano) e
 Seguir [protocolo de mundos](../docs/standards/WORLD_CREATION_STANDARD.md), [contrato](../docs/pedagogy/LESSON_AUTHORING_CONTRACT.md), [plano mestre](../docs/pedagogy/MASTER_CURRICULUM.md) e [arquitetura de conteúdo](../docs/standards/CONTENT_ARCHITECTURE.md). Núcleo essencial obrigatório, reforço separado e extras genuínos. Preservar IDs/versões, não alterar dados existentes. Auditar 203 unidades base da Ilha antes de expandir/liberar; Vila desativada. Fontes em [pesquisa](../docs/pedagogy/RESEARCH.md).
 
 Auditoria editorial G03-2 da Ilha: [método e decisões](../docs/pedagogy/ISLAND_CORE_AUDIT.md), `worlds/01-island/audit-en.json` e `audit-es.json`. Estes arquivos referenciam fontes autorais por ID, não são bancos de exercícios nem autoridade de progressão.
+
+Pesquisa de expressões por mundo: seguir [contrato de pesquisa](../docs/pedagogy/EXPRESSION_RESEARCH.md); armazenar relatório `expression-research.json` na pasta do mundo, separado de bancos jogáveis. Verificar `npm run validate:expressions -- --world <id>`.

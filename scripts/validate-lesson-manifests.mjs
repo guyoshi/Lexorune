@@ -3,6 +3,7 @@ import {readFileSync,existsSync} from "node:fs";
 import {resolve} from "node:path";
 import {lessonManifestRegistry,reportRegisteredLesson} from "../src/lib/lesson-manifests.ts";
 import {validateLessonManifest} from "../src/lib/lesson-authoring.ts";
+import {readExpressionResearch} from "./expression-research.mjs";
 import {exerciseTemplates} from "../src/lib/exercise-library.ts";
 const args=process.argv.slice(2),strict=args.includes("--strict"),json=args.includes("--json"),exportManifest=args.includes("--manifest");
 const fileAt=args.indexOf("--file");
@@ -11,6 +12,17 @@ const results=fileAt>=0?(()=>{const manifest=JSON.parse(readFileSync(resolve(arg
 if(!results.length)throw Error("empty manifest file");
 if(new Set(results.map(x=>x.manifest?.lessonId)).size!==results.length)throw Error("duplicate lesson registry");
 for(const r of results){for(const source of Array.isArray(r.manifest?.sources)?r.manifest.sources:[]){if(typeof source==="string"&&!/^https?:/.test(source)&&!existsSync(resolve(source.split("#")[0]))){r.report.errors.push({severity:"error",code:"evidenceRef",path:"sources."+source});r.report.structurallyValid=false;r.report.readyForReview=false;}}}
+// All newly authored worlds after the Island baseline require their own research.
+const worlds=JSON.parse(readFileSync(resolve("curriculum/worlds/catalog.json"),"utf8")).worlds;
+const researchCache=new Map();
+for(const r of results){const world=worlds.find(w=>w.id!=="island"&&typeof r.manifest?.lessonId==="string"&&r.manifest.lessonId.startsWith(w.id+"."));
+ if(!world)continue;
+ if(!researchCache.has(world.id))researchCache.set(world.id,readExpressionResearch(world.id));
+ const research=researchCache.get(world.id);
+ for(const note of research.errors){r.report.errors.push({severity:"error",code:"evidenceRef",path:"expressionResearch."+note});r.report.structurallyValid=false;}
+ for(const note of research.pending)r.report.blockers.push({severity:"blocker",code:"evidence",path:"expressionResearch."+note});
+ if(research.errors.length||research.pending.length)r.report.readyForReview=false;
+}
 if(json||exportManifest)console.log(JSON.stringify(exportManifest?results.map(x=>x.manifest):results.map(x=>({lesson:x.manifest?.lessonId,revision:x.manifest?.revision,report:x.report})),null,2));
 else for(const {manifest,report} of results){
  console.log(manifest?.lessonId+" · "+manifest?.revision+": "+report.errors.length+" structural errors, "+report.blockers.length+" unresolved checks");
