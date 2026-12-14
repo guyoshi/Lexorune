@@ -14,8 +14,8 @@ import {microTask} from "./lib/exercise-micro-tasks";
 import type {MicroTaskId,Direction} from "./lib/exercise-micro-tasks";
 const arrows:Record<Direction,string>={straight:"↑",left:"←",right:"→"};
 // Reusable, controlled teaching interaction: no account, receipt, grading authority or storage.
-export function ExerciseMicroTask({id,variant,onDone}:{id:MicroTaskId;variant:TargetLocale;onDone:()=>void}){
- const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,t=microTask(id,variant);
+export function ExerciseMicroTask({id,variant,onDone,lessonId}:{id:MicroTaskId;variant:TargetLocale;onDone:()=>void;lessonId?:string}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,t=microTask(id,variant,lessonId);
  const [audio,setAudio]=useState<AudioState>("idle"),[answer,setAnswer]=useState(""),[result,setResult]=useState<"correct"|"incorrect"|null>(null),[route,setRoute]=useState<Direction[]>([]),[readingAttempt,setReadingAttempt]=useState(false);
  const player=useRef(createCourseAudioPlayer());
  useEffect(()=>()=>player.current.stop(),[]);
