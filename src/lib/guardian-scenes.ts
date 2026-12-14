@@ -1,0 +1,26 @@
+// Cena padrão do Guardião de cada mundo (chegada → derrota → resgate → atlas). O motor visual é único
+// (IslandGuardianCinematic); cada mundo novo só acrescenta uma entrada aqui. Ver docs/game/GUARDIAN_CONVERSATION_AND_CINEMATICS.md.
+export type GuardianLang="en"|"es";
+export type GuardianScene={
+ id:string;
+ /** Fundo da chegada (sem personagens). */
+ background:string;
+ /** Mapa do mundo em que o Guardião é derrotado e coordenadas (%) do ponto da fase do Guardião. */
+ map:string;spot:readonly [number,number];
+ /** Habitante resgatado: retrato (arte final, fundo transparente, pose feliz) e nome por idioma-alvo. */
+ resident:{image:string;name:Record<GuardianLang,string>};
+ /** Falas no idioma-alvo; a glosa na interface vem das traduções do componente. */
+ lines:Record<GuardianLang,{greeting:string;no:string;thanks:string}>;
+ /** Lugar que abre no atlas (nome por idioma de interface/alvo). */
+ next:{pt:string;en:string;es:string};
+};
+export const GUARDIAN_SCENES:Record<string,GuardianScene>={
+ island:{
+  id:"island",background:"/worlds/01-island/backgrounds/guardian-light.webp",map:"/worlds/01-island/map/map.webp",spot:[87.6,63.8],
+  resident:{image:"/lexovila/npc/oliver-rescued.webp",name:{en:"Oliver",es:"Saltín"}},
+  lines:{en:{greeting:"I guard this place. I have a prisoner.",no:"No!",thanks:"Thank you! A friend is still in another world. I'm going back to Lexoville!"},
+   es:{greeting:"Custodio este lugar. Tengo a alguien prisionero.",no:"¡No!",thanks:"¡Gracias! Un amigo sigue en otro mundo. ¡Me vuelvo a Lexovilla!"}},
+  next:{pt:"Lexovila",en:"Lexoville",es:"Lexovilla"}
+ }
+};
+export const guardianScene=(id?:string):GuardianScene=>GUARDIAN_SCENES[id||"island"]||GUARDIAN_SCENES.island;

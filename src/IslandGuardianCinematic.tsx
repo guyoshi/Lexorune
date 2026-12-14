@@ -6,6 +6,7 @@ import {playSfxOnce} from "./lib/sfx";
 import {reducedMotion} from "./lib/performance";
 import {RuneCompanion} from "./RuneCompanion";
 import {RuneIcon} from "./RuneIcon";
+import {guardianScene} from "./lib/guardian-scenes";
 import "./guardian-cinematic.css";
 
 type Stage="arrival"|"smoke"|"rabbit"|"atlas"|"unlocked";
@@ -16,16 +17,16 @@ const SPARKS=[[-70,-52,.35],[64,-60,.45],[-84,-8,.55],[78,-14,.4],[-40,-86,.6],[
 const CONFETTI=[8,18,27,36,46,55,64,73,82,91,13,68];
 
 // Shared presentation. The learner route must independently verify a rescue before mounting this component.
-export function IslandGuardianCinematic({variant,kind,onDone,verifiedRescue=false,officialArrival=false,onVisit}:{variant:TargetLocale;kind:"arrival"|"rescue";onDone:()=>void;verifiedRescue?:boolean;officialArrival?:boolean;onVisit?:()=>void}){
- const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,es=variant.startsWith("es"),name=es?"Saltín":"Oliver";
+export function IslandGuardianCinematic({variant,kind,onDone,verifiedRescue=false,officialArrival=false,onVisit,world="island"}:{world?:string;variant:TargetLocale;kind:"arrival"|"rescue";onDone:()=>void;verifiedRescue?:boolean;officialArrival?:boolean;onVisit?:()=>void}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,es=variant.startsWith("es"),sc=guardianScene(world),L=sc.lines[es?"es":"en"],name=sc.resident.name[es?"es":"en"];
  const [stage,setStage]=useState<Stage>(kind==="arrival"?"arrival":"smoke");
  const [reduced]=useState(reducedMotion),player=useRef(createCourseAudioPlayer()),key=useRef(crypto.randomUUID());
  const [playing,setPlaying]=useState(false);
- const greeting=es?"Custodio este lugar. Tengo a alguien prisionero.":"I guard this place. I have a prisoner.";
+ const greeting=L.greeting;
  const greetingGloss=l("Guardo este lugar e tenho alguém preso.","I guard this place and I'm holding someone prisoner.");
- const thanks=es?"¡Gracias! Un amigo sigue en otro mundo. ¡Me vuelvo a Lexovilla!":"Thank you! A friend is still in another world. I'm going back to Lexoville!";
+ const thanks=L.thanks;
  const thanksGloss=l("Obrigado! Um amigo ainda está em outro mundo. Vou voltar para Lexovila!","Thank you! A friend is still in another world. I'm going back to Lexoville!");
- const village=es?"Lexovilla":locale==="en-GB"?"Lexoville":"Lexovila";
+ const village=es?sc.next.es:locale==="en-GB"?sc.next.en:sc.next.pt;
  function say(phrase:string){player.current.play(phrase,variant,s=>setPlaying(s==="playing"));}
  useEffect(()=>()=>player.current.stop(),[]);
  useEffect(()=>{if(stage==="smoke"){playSfxOnce("bossVictory",(verifiedRescue?"rescue:":"studio:")+key.current);const t=setTimeout(()=>{player.current.stop();setPlaying(false);setStage("rabbit");},reduced?0:2100);return()=>clearTimeout(t);}if(stage==="atlas"){const t=setTimeout(()=>{playSfxOnce("unlock",(verifiedRescue?"rescue:":"studio:")+key.current);setStage("unlocked");},reduced?0:1100);return()=>clearTimeout(t);}},[stage,reduced]);
@@ -33,14 +34,14 @@ export function IslandGuardianCinematic({variant,kind,onDone,verifiedRescue=fals
  const go=(next:Stage)=>{player.current.stop();setPlaying(false);setStage(next);};
  const step=Math.max(0,STEPS.indexOf(stage==="unlocked"?"atlas":stage));
  const listen=(phrase:string)=><button type="button" className="gc-listen" disabled={playing} onClick={()=>say(phrase)} aria-label={l("Ouvir","Listen")}><RuneIcon name="sound"/></button>;
- return <section className="guardian-cinematic gc" data-stage={stage} data-reduced={reduced} aria-label={verifiedRescue?l("Resgate do Guardião","Guardian rescue"):officialArrival?l("Chegada ao Guardião","Guardian arrival"):l("Simulação da narrativa do Guardião","Guardian narrative simulation")}>
+ return <section className="guardian-cinematic gc" data-stage={stage} data-reduced={reduced} style={{["--sx" as string]:sc.spot[0]+"%",["--sy" as string]:sc.spot[1]+"%"}} aria-label={verifiedRescue?l("Resgate do Guardião","Guardian rescue"):officialArrival?l("Chegada ao Guardião","Guardian arrival"):l("Simulação da narrativa do Guardião","Guardian narrative simulation")}>
  {!verifiedRescue&&!officialArrival&&<span className="gc-sim">{l("Simulação · sem desbloqueio real","Simulation · no actual unlock")}</span>}
  <div className="gc-scene" aria-hidden={stage==="atlas"||stage==="unlocked"?undefined:true}>
- {stage==="arrival"&&<><div className="gc-bg gc-bg-guardian"/><div className="gc-vignette"/>{SPARKS.slice(0,6).map(([x,y,d],i)=><i key={i} className="gc-rune" style={{["--x" as string]:x+"px",["--y" as string]:y+"px",["--d" as string]:d+"s"}}/>)}</>}
- {stage==="smoke"&&<div className="gc-rescue"><img className="gc-map" src="/worlds/01-island/map/map.webp" alt=""/>
-  <div className="gc-spot"><span className="gc-ring"/><span className="gc-ring gc-ring2"/>{PUFFS.map(([x,y,d],i)=><i key={i} className="gc-puff" style={{["--x" as string]:x+"px",["--y" as string]:y+"px",["--d" as string]:d+"s"}}/>)}{SPARKS.map(([x,y,d],i)=><b key={i} className="gc-spark" style={{["--x" as string]:x+"px",["--y" as string]:y+"px",["--d" as string]:d+"s"}}/>)}<span className="gc-no" lang={variant}>{es?"¡No!":"No!"}</span></div>
+ {stage==="arrival"&&<><div className="gc-bg gc-bg-guardian" style={{backgroundImage:`url('${sc.background}')`}}/><div className="gc-vignette"/>{SPARKS.slice(0,6).map(([x,y,d],i)=><i key={i} className="gc-rune" style={{["--x" as string]:x+"px",["--y" as string]:y+"px",["--d" as string]:d+"s"}}/>)}</>}
+ {stage==="smoke"&&<div className="gc-rescue"><img className="gc-map" src={sc.map} alt=""/>
+  <div className="gc-spot"><span className="gc-ring"/><span className="gc-ring gc-ring2"/>{PUFFS.map(([x,y,d],i)=><i key={i} className="gc-puff" style={{["--x" as string]:x+"px",["--y" as string]:y+"px",["--d" as string]:d+"s"}}/>)}{SPARKS.map(([x,y,d],i)=><b key={i} className="gc-spark" style={{["--x" as string]:x+"px",["--y" as string]:y+"px",["--d" as string]:d+"s"}}/>)}<span className="gc-no" lang={variant}>{L.no}</span></div>
   <span className="gc-orb"/><span className="gc-flash"/></div>}
- {stage==="rabbit"&&<div className="gc-hero"><span className="gc-rays"/>{CONFETTI.map((x,i)=><b key={i} className="gc-confetti" style={{left:x+"%",["--d" as string]:(i%6)*.18+"s",["--s" as string]:i%3}}/>)}<img className="gc-resident" src="/lexovila/npc/oliver-rescued.webp" alt={name} width="168" height="285"/><span className="gc-shadow"/><span className="gc-flash gc-flash-in"/></div>}
+ {stage==="rabbit"&&<div className="gc-hero"><span className="gc-rays"/>{CONFETTI.map((x,i)=><b key={i} className="gc-confetti" style={{left:x+"%",["--d" as string]:(i%6)*.18+"s",["--s" as string]:i%3}}/>)}<img className="gc-resident" src={sc.resident.image} alt={name} width="168" height="285"/><span className="gc-shadow"/><span className="gc-flash gc-flash-in"/></div>}
  {(stage==="atlas"||stage==="unlocked")&&<div className="gc-atlas"><img src="/lexoland-map.webp" alt={l("Atlas de Lexoland","Lexoland atlas")}/><span className="gc-wave"/><span className="gc-wave gc-wave2"/>{SPARKS.slice(0,5).map(([x,y,d],i)=><b key={i} className="gc-spark gc-spark-atlas" style={{["--x" as string]:x*1.4+"px",["--y" as string]:y*.7+"px",["--d" as string]:d+"s"}}/>)}</div>}
  </div>
  <div className="gc-body">

@@ -4,19 +4,19 @@
 /* Scene frame: one rounded window per stage; every effect lives inside it. */
 .gc-scene{width:100%;aspect-ratio:16/10;border-radius:18px;position:relative;overflow:hidden;background:var(--surface);box-shadow:0 6px 0 #0000001a,0 0 0 3px #ffffff80 inset;isolation:isolate}
 .gc-bg,.gc-vignette,.gc-rescue,.gc-hero,.gc-atlas{position:absolute;inset:0}
-.gc-bg-guardian{background:center/cover url('/worlds/01-island/backgrounds/guardian-light.webp');animation:gc-tremor .5s ease-out,gc-breathe 6s ease-in-out .5s infinite alternate}
+.gc-bg-guardian{background:center/cover;animation:gc-tremor .5s ease-out,gc-breathe 6s ease-in-out .5s infinite alternate}
 .gc-vignette{background:radial-gradient(ellipse at 50% 55%,transparent 38%,#1b1230a6 100%);animation:gc-fade .8s ease-out both}
 .gc-rune{position:absolute;left:50%;top:60%;width:10px;height:10px;background:#ffe9a8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 6px #ffd35e);opacity:0;animation:gc-float 3.2s var(--d) ease-in-out infinite}
 /* Defeat: camera pushes toward the guardian's spot, smoke and runes burst, a light orb leaves for the centre. */
 .gc-rescue{overflow:hidden;background:#cfeaf6}
-.gc-map{width:100%;height:100%;object-fit:contain;display:block;transform-origin:87.6% 63.8%;animation:gc-push 1.5s cubic-bezier(.3,.1,.2,1) both,gc-tremor .5s ease-out}
-.gc-spot{position:absolute;left:87.6%;top:63.8%;width:0;height:0}
+.gc-map{width:100%;height:100%;object-fit:contain;display:block;transform-origin:var(--sx,87.6%) var(--sy,63.8%);animation:gc-push 1.5s cubic-bezier(.3,.1,.2,1) both,gc-tremor .5s ease-out}
+.gc-spot{position:absolute;left:var(--sx,87.6%);top:var(--sy,63.8%);width:0;height:0}
 .gc-ring{position:absolute;left:-1px;top:-1px;width:2px;height:2px;margin:-1px;border-radius:50%;border:3px solid #fff4c4;box-shadow:0 0 14px #ffd45a;opacity:0;animation:gc-ring .9s .15s ease-out both}.gc-ring2{animation-delay:.38s}
 .gc-puff{position:absolute;left:0;top:0;width:38px;height:38px;margin:-19px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f3f1ee 8%,#aeb3bb 55%,#7b8590 100%);opacity:0;animation:gc-puff 1.2s var(--d) ease-out both}
 .gc-spark{position:absolute;left:0;top:0;width:11px;height:11px;margin:-6px;background:#fff1a6;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 4px #ffcf4a);opacity:0;animation:gc-spark 1s var(--d) ease-out both}
 .gc-no{position:absolute;left:-74px;top:-76px;padding:5px 12px;border-radius:14px;background:#fff;border:3px solid #2b2b3a;font:700 1.05rem/1 Fredoka,Nunito,sans-serif;color:#2b2b3a;opacity:0;transform-origin:100% 100%;animation:gc-pop .5s .3s cubic-bezier(.2,1.6,.4,1) both,gc-fade-out .3s 1.35s forwards}
 .gc-no:after{content:"";position:absolute;right:10px;bottom:-9px;width:12px;height:12px;background:#fff;border-right:3px solid #2b2b3a;border-bottom:3px solid #2b2b3a;transform:rotate(45deg) skew(8deg,8deg)}
-.gc-orb{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fffbe0;box-shadow:0 0 16px 8px #ffe8a0,0 0 36px 16px #ffd56a66;left:87.6%;top:63.8%;opacity:0;animation:gc-orb 1.5s .5s cubic-bezier(.45,0,.3,1) both}
+.gc-orb{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fffbe0;box-shadow:0 0 16px 8px #ffe8a0,0 0 36px 16px #ffd56a66;left:var(--sx,87.6%);top:var(--sy,63.8%);opacity:0;animation:gc-orb 1.5s .5s cubic-bezier(.45,0,.3,1) both}
 .gc-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff 20%,#fff8d6 70%);opacity:0;animation:gc-flash .6s 1.5s ease-in both}
 /* Rescue: warm stage, slow rays, confetti, bouncy hero. */
 .gc-hero{background:radial-gradient(circle at 50% 62%,#fff6cf 0,#ffe39a 45%,#ffc86b 100%);overflow:hidden}
@@ -55,7 +55,7 @@
 @keyframes gc-puff{0%{opacity:0;transform:translate(0,0) scale(.2)}25%{opacity:.95}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(2.1)}}
 @keyframes gc-spark{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}30%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(120deg)}}
 @keyframes gc-pop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
-@keyframes gc-orb{0%{opacity:0;left:87.6%;top:63.8%;transform:scale(.4)}12%{opacity:1}55%{left:60%;top:20%;transform:scale(1)}100%{opacity:1;left:50%;top:50%;transform:scale(2.6)}}
+@keyframes gc-orb{0%{opacity:0;left:var(--sx,87.6%);top:var(--sy,63.8%);transform:scale(.4)}12%{opacity:1}55%{left:60%;top:20%;transform:scale(1)}100%{opacity:1;left:50%;top:50%;transform:scale(2.6)}}
 @keyframes gc-flash{from{opacity:0}to{opacity:1}}
 @keyframes gc-flash-in{from{opacity:1}to{opacity:0}}
 @keyframes gc-spin{to{transform:rotate(360deg)}}
