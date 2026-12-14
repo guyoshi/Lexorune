@@ -7,6 +7,11 @@ on:
       - '.github/workflows/audio-edge-package.yml'
       - 'supabase/functions/course-audio/**'
       - 'supabase/functions/lexo-fixed-audio/**'
+      - 'supabase/functions/_shared/**'
+      - 'src/lib/**'
+      - 'assets/voices/voice-cast.json'
+      - 'package.json'
+      - 'package-lock.json'
   workflow_dispatch:
 permissions:
   contents: read
