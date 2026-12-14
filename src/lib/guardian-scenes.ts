@@ -8,7 +8,7 @@ export type GuardianScene={
  /** Mapa do mundo em que o Guardião é derrotado e coordenadas (%) do ponto da fase do Guardião. */
  map:string;spot:readonly [number,number];
  /** Arte do Guardião (opcional, PNG/WebP com fundo transparente, de frente). Sem ela a cena usa só fumaça e luz. */
- guardian?:{image:string;name:Record<GuardianLang,string>};
+ guardian?:{image:string;/** busto para o balão de diálogo (opcional) */portrait?:string;name:Record<GuardianLang,string>};
  /** Habitante resgatado: retrato (arte final, fundo transparente, pose feliz) e nome por idioma-alvo. */
  resident:{image:string;name:Record<GuardianLang,string>};
  /** Falas no idioma-alvo; a glosa na interface vem das traduções do componente. */
@@ -19,6 +19,7 @@ export type GuardianScene={
 export const GUARDIAN_SCENES:Record<string,GuardianScene>={
  island:{
   id:"island",background:"/worlds/01-island/backgrounds/guardian-light.webp",map:"/worlds/01-island/map/map.webp",spot:[87.6,63.8],
+  guardian:{image:"/worlds/01-island/guardian/guardian.webp",portrait:"/worlds/01-island/guardian/guardian-portrait.webp",name:{en:"The Keeper",es:"El Guardián"}},
   resident:{image:"/lexovila/npc/oliver-rescued.webp",name:{en:"Oliver",es:"Saltín"}},
   lines:{en:{greeting:"I guard this place. I have a prisoner.",no:"No!",thanks:"Thank you! A friend is still in another world. I'm going back to Lexoville!"},
    es:{greeting:"Custodio este lugar. Tengo a alguien prisionero.",no:"¡No!",thanks:"¡Gracias! Un amigo sigue en otro mundo. ¡Me vuelvo a Lexovilla!"}},

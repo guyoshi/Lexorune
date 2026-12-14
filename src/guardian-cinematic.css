@@ -79,3 +79,6 @@
 .guardian-cinematic[data-reduced=true] .gc-flash,.guardian-cinematic[data-reduced=true] .gc-puff,.guardian-cinematic[data-reduced=true] .gc-spark,.guardian-cinematic[data-reduced=true] .gc-ring,.guardian-cinematic[data-reduced=true] .gc-orb,.guardian-cinematic[data-reduced=true] .gc-confetti,.guardian-cinematic[data-reduced=true] .gc-rune,.guardian-cinematic[data-reduced=true] .gc-wave,.guardian-cinematic[data-reduced=true] .gc-no{display:none}
 .guardian-cinematic[data-reduced=true] .gc-guardian-spot{display:none}
 @media(prefers-reduced-motion:reduce){.guardian-cinematic *{animation:none!important}}
+.gc-speaker{width:56px;height:56px;object-fit:contain;flex:none;margin-right:8px;filter:drop-shadow(0 2px 3px #0003)}
+.guardian-head{object-fit:contain;border-radius:0;background:none}
+.gc-speaker{width:64px;height:64px}
