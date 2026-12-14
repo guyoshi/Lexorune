@@ -2,10 +2,10 @@ import {beginSpeechDucking} from "./sfx.ts";
 import {mediaSpeed} from "./media-speed.ts";
 import type {MediaSpeed} from "./media-speed.ts";
 export type VoiceChoice={voice:SpeechSynthesisVoice;exact:boolean};
-export function findVoice(voices:SpeechSynthesisVoice[],locale:string):VoiceChoice|undefined{
+export function findVoice(voices:SpeechSynthesisVoice[],locale:string,voiceIndex=0):VoiceChoice|undefined{
  const target=locale.toLowerCase(),base=target.split("-")[0];
- const exact=voices.find(v=>v.lang.toLowerCase().replace(/_/g,"-")===target);
- if(exact)return {voice:exact,exact:true};
+ const exact=voices.filter(v=>v.lang.toLowerCase().replace(/_/g,"-")===target);
+ if(exact.length)return {voice:exact[voiceIndex%exact.length],exact:true};
  const same=voices.find(v=>v.lang.toLowerCase().replace(/_/g,"-").split("-")[0]===base);
  return same?{voice:same,exact:false}:undefined;
 }
@@ -13,7 +13,7 @@ export function stopSpeech(){if(typeof window!=="undefined"&&"speechSynthesis" i
 
 export type AudioState="idle"|"playing"|"played"|"fallback";
 // Keep the utterance alive and ignore late callbacks after cancel, timeout or navigation.
-export function createSpeechPlayer(timeoutMs=12000,allowSameLanguage=false,onVoice?:(locale:string)=>void){
+export function createSpeechPlayer(timeoutMs=12000,allowSameLanguage=false,onVoice?:(locale:string)=>void,voiceIndex=0){
  let active:{utterance:SpeechSynthesisUtterance;engine:SpeechSynthesis;timer:ReturnType<typeof setTimeout>;release:()=>void}|null=null;
  let seq=0,retryTimer:ReturnType<typeof setTimeout>|null=null,clearVoiceWait:(()=>void)|null=null;
  function stop(){
@@ -38,7 +38,7 @@ export function createSpeechPlayer(timeoutMs=12000,allowSameLanguage=false,onVoi
  function start(text:string,locale:string,notify:(state:AudioState)=>void,rate:MediaSpeed,retried=false){
   if(typeof window==="undefined"||!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){notify("fallback");return;}
   try{
-   const engine=window.speechSynthesis,selected=findVoice(engine.getVoices(),locale);
+   const engine=window.speechSynthesis,selected=findVoice(engine.getVoices(),locale,voiceIndex);
    if(!selected||!selected.exact&&!allowSameLanguage){notify("fallback");return;}
    onVoice?.(selected.voice.lang);
    if(engine.speaking||engine.pending)engine.cancel();
