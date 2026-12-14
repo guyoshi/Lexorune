@@ -36,8 +36,8 @@ test("media manifest covers every assessment stimulus and deduplicates per varia
  const stage=read("src/IslandRevisedLessons.tsx"),flow=read("src/GreetingRevisionFlow.tsx"),guardian=read("src/OfficialGuardian.tsx"),legacy=read("src/IslandStudy.tsx");
  assert.match(stage,/Desafio oficial da fase/);assert.doesNotMatch(stage,/Desafio e revisão da fase/);
  assert.match(flow,/Praticar mais \(opcional\)/);assert.match(flow,/learnerPractice&&next==="challenge"&&!open/);
- assert.match(guardian,/state==="preparation_required"&&<button/);assert.match(guardian,/legacy\(\(\)=>\{setLegacyOpen\(false\);void request\("status"\)/);
- assert.match(legacy,/guardianPreparation onExit=\{onReturn\} onAdvance=\{onReturn\}/);assert.match(legacy,/independent=\{passed&&!guardianPreparation\}/);
+ assert.match(guardian,/state==="preparation_required"&&<button/);assert.doesNotMatch(guardian,/setLegacyOpen|Continuar preparação/);
+ assert.match(legacy,/<OfficialGuardian adventure=\{props.adventure\} onExit=/);assert.doesNotMatch(legacy,/<OfficialGuardian[^>]*legacy=/);
  });
 
 
@@ -74,4 +74,14 @@ test("Guardian reconnect is read-only and reconciles final rescue before display
  assert.match(ui,/cancelPlayback.current=null;cancel\?\.\(\)/);
  assert.match(read("src/IslandRevisedLessons.tsx"),/officialStageAction\(ready,official\)/);
  assert.match(read("src/IslandStudy.tsx"),/renderLegacy=\{\(revised,official\)=>revised\|\|official\?<LegacyIslandStudy/);
+});
+
+test("beta replaces written Guardian checkpoint without bypassing the eleven prior stages or rescue",()=>{
+ const sql=read("supabase/migrations/20261214125850_guardian_beta_single_official_checkpoint.sql");
+ assert.match(sql,/i\.phase_id<>'island.boss'\)=11/);
+ assert.match(sql,/i\.phase_id<>'island.boss' and not exists/);
+ assert.match(sql,/when r\.phase_id='island.boss' then case when exists\(select 1 from public\.guardian_rescues/);
+ assert.match(sql,/m\.member_id='island.boss' and exists\(select 1 from public\.guardian_rescues/);
+ assert.match(sql,/new\.phase_id='island.boss' then raise exception 'official guardian only'/);
+ assert.doesNotMatch(sql,/insert into public\.(guardian_rescues|locale_phase_approvals)/);
 });

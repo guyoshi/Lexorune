@@ -1,7 +1,6 @@
 import {RoundAudioButton} from "./RoundAudioButton";
 import {createSpeechPlayer} from "./lib/speech";
 import {useEffect,useRef,useState} from "react";
-import type {ReactNode} from "react";
 import type {Adventure} from "./lib/onboarding";
 import type {Bilingual,TargetLocale} from "./lib/study/core";
 import {support} from "./lib/study/core";
@@ -15,9 +14,9 @@ import {ApplicationScene} from "./ApplicationScene";
 import type {ComponentProps} from "react";
 type Task={ordinal:number;modality:"speaking"|"listening"|"writing"|"reading";scene:ComponentProps<typeof ApplicationScene>["id"];prompt:Bilingual;passage:string|null;options:Bilingual[]};
 type Status={state:"ready"|"calibrating"|"adult_only"|"preparation_required"|"unavailable"|"rescued"|"finished"|"task"|"retry"|"recorded";run?:string;task?:Task;results?:{ordinal:number;result:string;modality:string;phase:string}[]};
-export function OfficialGuardian({adventure,legacy,onExit,onRescue,onReviewPhase}:{adventure:Adventure;legacy:(onReturn:()=>void)=>ReactNode;onExit:()=>void;onRescue:()=>void;onReviewPhase?:(phase:string)=>void}){
+export function OfficialGuardian({adventure,onExit,onRescue,onReviewPhase}:{adventure:Adventure;onExit:()=>void;onRescue:()=>void;onReviewPhase?:(phase:string)=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
- const [status,setStatus]=useState<Status|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false),[legacyOpen,setLegacyOpen]=useState(false),[arrival,setArrival]=useState(false),[answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"failed">("idle");
+ const [status,setStatus]=useState<Status|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false),[arrival,setArrival]=useState(false),[answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"failed">("idle");
  const [deviceVoice,setDeviceVoice]=useState<string|null>(null);
  const tts=useRef(createSpeechPlayer(12000,true,setDeviceVoice));
  const rescueHandled=useRef(false),cancelPlayback=useRef<(()=>void)|null>(null);
@@ -46,7 +45,6 @@ export function OfficialGuardian({adventure,legacy,onExit,onRescue,onReviewPhase
  async function refresh(run:string){const s=await api({action:"task",run});apply(s);return s;}
  async function textAnswer(value:string|number){if(lock.current||!status?.task||!status.run||status.task.modality==="listening"&&audio!=="played")return;const run=status.run;lock.current=true;setBusy(true);setError(false);try{const s=await api({action:"text",run,ordinal:status.task.ordinal,answer:value});if(s.state==="rescued")apply(s);else await refresh(run);}catch{try{await refresh(run);}catch{if(live.current)setError(true);}}finally{lock.current=false;if(live.current)setBusy(false);}}
  async function speechAnswer(wav:Blob):Promise<"recorded"|"retry">{if(lock.current||!status?.task||!status.run||audio!=="played")return "retry";const run=status.run,ordinal=status.task.ordinal;lock.current=true;setBusy(true);setError(false);try{const body=new FormData();body.set("action","speech");body.set("adventure",adventure.id);body.set("run",run);body.set("ordinal",String(status.task.ordinal));body.set("request",crypto.randomUUID());body.set("confirm","true");body.set("audio",wav,"answer.wav");const s=await api(body);if(s.state==="retry")return "retry";if(s.state==="rescued"){apply(s);return "recorded";}if(s.state!=="recorded"){apply(s);return "retry";}await refresh(run);return "recorded";}catch{try{const recovered=await refresh(run);if(recovered.state==="rescued"||recovered.state==="finished"||recovered.state==="task"&&recovered.run===run&&!!recovered.task&&recovered.task.ordinal>ordinal)return "recorded";}catch{}if(live.current)setError(true);return "retry";}finally{lock.current=false;if(live.current)setBusy(false);}}
- if(legacyOpen)return <>{legacy(()=>{setLegacyOpen(false);void request("status");})}</>;
  if(arrival)return <IslandGuardianCinematic variant={variant} kind="arrival" officialArrival onDone={()=>{setArrival(false);void request("start");}}/>;
  const t=status?.task;
  return <section className="practice official-guardian"><PageHeader title={l("Guardião do Porto","Harbour Guardian")} onBack={onExit} disabled={busy}/><small className="hint">{l("Avaliação beta · o resgate é real, a precisão oral ainda está em teste.","Beta assessment · rescue is real; speech accuracy is still being tested.")}</small>
@@ -55,7 +53,7 @@ export function OfficialGuardian({adventure,legacy,onExit,onRescue,onReviewPhase
  {status?.state==="calibrating"&&<p>{l("A avaliação oral oficial está em calibração. O resgate será liberado após a validação.","The official oral assessment is being calibrated. Rescue will be enabled after validation.")}</p>}
  {status?.state==="adult_only"&&<p>{l("A avaliação online ainda está limitada a adultos.","Online assessment is currently limited to adults.")}</p>}
  {status?.state==="unavailable"&&<p>{l("Avaliação temporariamente indisponível.","Assessment temporarily unavailable.")}</p>}
- {status?.state==="preparation_required"&&<p>{l("Conclua as fases e a preparação escrita antes de iniciar.","Complete the stages and written preparation first.")}</p>}
+ {status?.state==="preparation_required"&&<p>{l("Conclua as fases da Ilha antes de enfrentar o Guardião.","Complete the Island stages before facing the Guardian.")}</p>}
  {status?.state==="ready"&&<button disabled={busy} onClick={()=>setArrival(true)}>{l("Iniciar desafio","Start challenge")}</button>}
  {status?.state==="finished"&&<><p>{l("O resgate ainda não foi conquistado. Reforce os pontos indicados e tente outra versão.","The rescue is not yet earned. Revisit the indicated skills and try another form.")}</p><p>{status.results?.filter(x=>x.result==="correct").length??0}/13</p>{[...new Set(status.results?.filter(x=>x.result==="incorrect").map(x=>x.phase))].map(phase=><button key={phase} className="secondary" onClick={()=>onReviewPhase?.(phase)}>{l("Revisar","Review")} · {phase.split(".").at(-1)}</button>)}<button disabled={busy} onClick={()=>setArrival(true)}>{l("Tentar outra versão","Try another form")}</button></>}
  {t&&status?.state==="task"&&<><p>{t.ordinal+1}/13</p><ApplicationScene id={t.scene}/>{t.passage&&<blockquote lang={variant} style={{whiteSpace:"pre-line"}}>{t.passage}</blockquote>}<p>{support(t.prompt,locale)}</p>
@@ -64,6 +62,6 @@ export function OfficialGuardian({adventure,legacy,onExit,onRescue,onReviewPhase
  {t.modality==="listening"&&audio==="played"&&t.options.map((o,i)=><button className="secondary" key={i} disabled={busy} onClick={()=>void textAnswer(i)}>{support(o,locale)}</button>)}
  {(t.modality==="reading"||t.modality==="writing")&&<form onSubmit={e=>{e.preventDefault();void textAnswer(answer);}}><input aria-label={l("Sua resposta","Your answer")} lang={variant} autoComplete="off" maxLength={240} value={answer} disabled={busy} onChange={e=>setAnswer(e.target.value)}/><button disabled={busy||!answer.trim()}>{l("Responder","Answer")}</button></form>}
  <button type="button" className="text-button" disabled={busy} onClick={onExit}>{l("Retomar depois","Resume later")}</button></>}
- {status?.state==="preparation_required"&&<button type="button" disabled={busy} onClick={()=>setLegacyOpen(true)}>{l("Continuar preparação","Continue preparation")}</button>}
+ {status?.state==="preparation_required"&&<button type="button" disabled={busy} onClick={onExit}>{l("Voltar à aventura","Back to adventure")}</button>}
  </section>;
 }
