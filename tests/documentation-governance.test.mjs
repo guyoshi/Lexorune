@@ -49,3 +49,31 @@ test("active code does not consume removed curriculum projections",()=>{
  assert.doesNotMatch(s,/(?:["']-phase-content-ledger|["']-prea1-b2|(?:en|es)-(?:phase-content-ledger|prea1-b2)\.json)/,p+" must use curriculum-data.mjs");
  }}
 });
+
+
+test("every registered idea has exactly one primary destination in the living roadmap",()=>{
+ const doc=read("docs/management/MILESTONES.md");
+ const routing=doc.split("### Roteamento de todas as ideias registradas")[1]?.split("### Regra permanente")[0];
+ assert.ok(routing,"missing idea routing table");
+ const registered=[...read("docs/management/IDEAS.md").matchAll(/^\| (I-\d+) \|/gm)].map(x=>x[1]).sort();
+ const routedIds=routing.split("\n").filter(l=>/^\| (?:0\.\d+|1\.0|pós-1\.0|encerradas) \|/.test(l)).flatMap(l=>l.split("|")[3].match(/I-\d+/g)??[]).sort();
+ assert.deepEqual(routedIds,registered,"every idea must be scheduled once, including pending decisions and rejected ideas");
+ assert.match(doc,/\*\*Próxima unidade global: P\d{2}-\d{2}/);
+ assert.match(read("AGENTS.md"),/destino primário de toda ideia/);
+});
+test("roadmap preserves the full ordered fifteen-world EN/ES curriculum and monotonic media targets",()=>{
+ const doc=read("docs/management/MILESTONES.md");
+ const section=doc.split("### Ordem dos 15 mundos")[1]?.split("### Metas cumulativas")[0];
+ assert.ok(section);
+ const worlds=[...section.matchAll(/^\| (\d+) \| .+? \| .+? \| (\d+) \/ (\d+) \| (0\.\d+) \|$/gm)];
+ assert.deepEqual(worlds.map(w=>Number(w[1])),Array.from({length:15},(_,i)=>i+1));
+ assert.equal(worlds.reduce((n,w)=>n+Number(w[2]),0),134);assert.equal(worlds.reduce((n,w)=>n+Number(w[3]),0),136);
+ const targetSection=doc.split("### Metas cumulativas de acervo")[1]?.split("**Planejamento incremental:")[0];assert.ok(targetSection);
+ const rows=targetSection.split("\n").filter(l=>/^\| (?:0\.[3-9]|1\.0) \|/.test(l)).map(l=>l.split("|").slice(1,-1).map(s=>s.trim()));
+ assert.deepEqual(rows.map(r=>r[0]),["0.3","0.4","0.5","0.6","0.7","0.8","0.9","1.0"]);
+ let previous=[0,0,0,0,0];
+ for(const row of rows){const values=[1,3,4,5,6].map(i=>Number(row[i].match(/^\d+/)[0]));assert.ok(values.every((v,i)=>v>=previous[i]),"cumulative targets cannot decrease without explicit revised plan");previous=values;
+  const n=worlds.filter(w=>Number(w[4])<=Number(row[0]));assert.equal(Number(row[1]),n.length);assert.equal(row[2],n.reduce((sum,w)=>sum+Number(w[2]),0)+" / "+n.reduce((sum,w)=>sum+Number(w[3]),0));
+ }
+ assert.deepEqual(rows.at(-1),["1.0","15","134 / 136","30","30","24","11"]);
+});
