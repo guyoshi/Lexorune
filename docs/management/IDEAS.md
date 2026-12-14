@@ -49,7 +49,7 @@ Não esgota ideias históricas; conferir status e fonte antes de implementar.
 
 | I-032 | 09/12/2026 | Base de criação de jogos inspirada na Nintendo e nos oito pilares pedagógicos; pedido Gui para documentar seções 1 e 2 | implementada (contrato) | G04-2 / [base de design](../game/MINIGAME_DESIGN_FOUNDATION.md); aprovação individual e testes de jogos futuros |
 
-| I-033 | 09/12/2026 | Mercado das Palavras, inspirado na dinâmica de Overcooked; pedidos auditivos e ação contextual | aprovada (conceito) | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
+| I-033 | 09/12/2026 | Mercado das Palavras, inspirado na dinâmica de Overcooked; pedidos auditivos e ação contextual | aprovada (conceito); no Salão de Jogos da Ilha, vocabulário em island.need.4 (14/12/2026); fase 2 na Vila planejada | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação, áudio e revisão oral dos novos itens |
 | I-034 | 09/12/2026 | Ecos da Floresta, sequência auditiva estilo Genius; Gui rejeitou expressamente | rejeitada | [decisão](../game/MINIGAMES_CATALOG.md); não retomar sem nova aprovação |
 | I-035 | 09/12/2026 | Portas Encantadas, teste de Einstein simplificado com pistas orais | aprovada (conceito) | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
 | I-036 | 09/12/2026 | Correio dos Viajantes, instruções e entregas; Gui rejeitou expressamente | rejeitada | [decisão](../game/MINIGAMES_CATALOG.md); não retomar sem nova aprovação |

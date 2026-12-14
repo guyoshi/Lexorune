@@ -13,7 +13,147 @@
     "spiralReviewWorlds": []
   },
   "ledger": {
-    "phaseCount": 12
+    "phaseCount": 12,
+    "requiredBeforeOptionalActivities": [
+      {
+        "activityId": "I-033",
+        "title": "Mercado das Palavras / Mercado Encantado",
+        "beforePhaseApproval": "island.need",
+        "status": "authored-in-island-reference-bank-lesson-island.need.4-audio-and-oral-review-pending",
+        "policy": "Teach and practise in ordinary required lessons before game eligibility; tutorial teaches controls only; audit actual authored content and variant, never infer from world completion alone.",
+        "inventoryComplete": true,
+        "inventorySource": "Mercado Encantado (public/collections/games/mercado-encantado): ingredientes apple, carrot, bread, egg, milk; ações chop, fry, put it in the fridge; pedidos curtos com please. Conferido com o jogo em 14/12/2026.",
+        "allocation": "Decisão de Gui (14/12/2026): jogos ficam no Salão de Jogos do mundo 1 (Ilha). Vocabulário obrigatório ensinado na aula island.need.4 (Cozinha e mercado), antes da elegibilidade; fase de saída island.need.",
+        "targets": [
+          {
+            "id": "apple",
+            "meaningPt": "maçã",
+            "forms": {
+              "es-ES": [
+                "manzana",
+                "una manzana"
+              ],
+              "es-MX": [
+                "manzana",
+                "una manzana"
+              ]
+            }
+          },
+          {
+            "id": "carrot",
+            "meaningPt": "cenoura",
+            "forms": {
+              "es-ES": [
+                "zanahoria",
+                "una zanahoria"
+              ],
+              "es-MX": [
+                "zanahoria",
+                "una zanahoria"
+              ]
+            }
+          },
+          {
+            "id": "bread",
+            "meaningPt": "pão",
+            "forms": {
+              "es-ES": [
+                "pan",
+                "un poco de pan"
+              ],
+              "es-MX": [
+                "pan",
+                "un poco de pan"
+              ]
+            }
+          },
+          {
+            "id": "egg",
+            "meaningPt": "ovo",
+            "forms": {
+              "es-ES": [
+                "huevo",
+                "un huevo"
+              ],
+              "es-MX": [
+                "huevo",
+                "un huevo"
+              ]
+            }
+          },
+          {
+            "id": "milk",
+            "meaningPt": "leite",
+            "forms": {
+              "es-ES": [
+                "leche",
+                "un poco de leche"
+              ],
+              "es-MX": [
+                "leche",
+                "un poco de leche"
+              ]
+            }
+          },
+          {
+            "id": "chop",
+            "meaningPt": "picar",
+            "forms": {
+              "es-ES": [
+                "picar",
+                "Pica la zanahoria."
+              ],
+              "es-MX": [
+                "picar",
+                "Pica la zanahoria."
+              ]
+            }
+          },
+          {
+            "id": "fry",
+            "meaningPt": "fritar",
+            "forms": {
+              "es-ES": [
+                "freír",
+                "Fríe el huevo."
+              ],
+              "es-MX": [
+                "freír",
+                "Fríe el huevo."
+              ]
+            }
+          },
+          {
+            "id": "fridge",
+            "meaningPt": "geladeira",
+            "forms": {
+              "es-ES": [
+                "frigorífico",
+                "Ponlo en el frigorífico."
+              ],
+              "es-MX": [
+                "refrigerador",
+                "Ponlo en el refrigerador."
+              ]
+            }
+          },
+          {
+            "id": "order",
+            "meaningPt": "fazer pedido curto e cortês",
+            "forms": {
+              "es-ES": [
+                "Una manzana, por favor.",
+                "Quisiera un huevo, por favor."
+              ],
+              "es-MX": [
+                "Una manzana, por favor.",
+                "Quisiera un huevo, por favor."
+              ]
+            }
+          }
+        ]
+      }
+    ]
   },
   "phases": [
     {
@@ -440,7 +580,7 @@
         "order": 8,
         "title": "Expressar necessidade e vontade",
         "grammar": "necesitar/querer; quisiera fórmula",
-        "lexicalDomains": "pedidos, necessidades",
+        "lexicalDomains": "pedidos, necessidades; ingredientes e cozinha (pré-requisito do Mercado Encantado)",
         "task": "Pedir algo com cortesia.",
         "modalities": [
           "listening",
@@ -468,11 +608,18 @@
         "lexicalAnchors": {
           "verbs": [
             "necesitar",
-            "querer"
+            "querer",
+            "picar",
+            "freír"
           ],
           "words": [
             "necesidad",
-            "ayuda"
+            "ayuda",
+            "manzana",
+            "zanahoria",
+            "huevo",
+            "leche",
+            "pan"
           ]
         },
         "questionTargets": {
@@ -492,7 +639,22 @@
           "necesitar",
           "querer",
           "necesidad",
-          "ayuda"
+          "ayuda",
+          "una manzana, por favor",
+          "una zanahoria, por favor",
+          "un huevo, por favor",
+          "leche, por favor",
+          "pica la zanahoria",
+          "fríe el huevo",
+          "ponlo en el frigorífico",
+          "manzana",
+          "zanahoria",
+          "huevo",
+          "leche",
+          "picar",
+          "freír",
+          "frigorífico",
+          "pan"
         ],
         "reviewForms": [],
         "grammarPolicy": "existing-core",

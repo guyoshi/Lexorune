@@ -15,7 +15,175 @@
     ]
   },
   "ledger": {
-    "phaseCount": 9
+    "phaseCount": 9,
+    "requiredBeforeOptionalActivities": [
+      {
+        "activityId": "I-033",
+        "title": "Mercado Encantado — fase 2 (Vila)",
+        "beforePhaseApproval": "village.ability",
+        "status": "planned-phase-2-authoring-and-game-design-pending",
+        "policy": "Teach and practise in ordinary required lessons before game eligibility; the game never introduces required vocabulary. Phase 2 reuses all of world 1 (apple, carrot, bread, egg, milk, chop, fry, fridge, please) and adds only the forms below.",
+        "inventoryComplete": false,
+        "inventorySource": "Proposta de 14/12/2026 para a fase 2 do jogo: novos locais de guardar (shelf, basket), novos utensílios (oven, pot, pan, plate), novas ações (bake, boil, mix), pedidos com quantidade, cor e tamanho. Formas ainda não aprovadas por Gui; recipes e strings finais do jogo a definir.",
+        "allocation": "village.home (utensílios, prateleira, cesta, preposições), village.ability (bake, boil, mix) e village.description (tomato, potato com cor/tamanho); números 1–20 vêm de island.have e village.alphabet.",
+        "targets": [
+          {
+            "id": "oven",
+            "meaningPt": "forno",
+            "forms": {
+              "en-GB": [
+                "oven"
+              ],
+              "en-US": [
+                "oven"
+              ]
+            }
+          },
+          {
+            "id": "pot",
+            "meaningPt": "panela",
+            "forms": {
+              "en-GB": [
+                "pot"
+              ],
+              "en-US": [
+                "pot"
+              ]
+            }
+          },
+          {
+            "id": "pan",
+            "meaningPt": "frigideira",
+            "forms": {
+              "en-GB": [
+                "pan"
+              ],
+              "en-US": [
+                "pan"
+              ]
+            }
+          },
+          {
+            "id": "plate",
+            "meaningPt": "prato",
+            "forms": {
+              "en-GB": [
+                "plate"
+              ],
+              "en-US": [
+                "plate"
+              ]
+            }
+          },
+          {
+            "id": "shelf",
+            "meaningPt": "prateleira",
+            "forms": {
+              "en-GB": [
+                "shelf",
+                "on the shelf"
+              ],
+              "en-US": [
+                "shelf",
+                "on the shelf"
+              ]
+            }
+          },
+          {
+            "id": "basket",
+            "meaningPt": "cesta",
+            "forms": {
+              "en-GB": [
+                "basket",
+                "in the basket"
+              ],
+              "en-US": [
+                "basket",
+                "in the basket"
+              ]
+            }
+          },
+          {
+            "id": "bake",
+            "meaningPt": "assar",
+            "forms": {
+              "en-GB": [
+                "bake"
+              ],
+              "en-US": [
+                "bake"
+              ]
+            }
+          },
+          {
+            "id": "boil",
+            "meaningPt": "ferver",
+            "forms": {
+              "en-GB": [
+                "boil"
+              ],
+              "en-US": [
+                "boil"
+              ]
+            }
+          },
+          {
+            "id": "mix",
+            "meaningPt": "misturar",
+            "forms": {
+              "en-GB": [
+                "mix"
+              ],
+              "en-US": [
+                "mix"
+              ]
+            }
+          },
+          {
+            "id": "tomato",
+            "meaningPt": "tomate",
+            "forms": {
+              "en-GB": [
+                "tomato",
+                "a red tomato"
+              ],
+              "en-US": [
+                "tomato",
+                "a red tomato"
+              ]
+            }
+          },
+          {
+            "id": "potato",
+            "meaningPt": "batata",
+            "forms": {
+              "en-GB": [
+                "potato",
+                "a big potato"
+              ],
+              "en-US": [
+                "potato",
+                "a big potato"
+              ]
+            }
+          },
+          {
+            "id": "order",
+            "meaningPt": "pedido com quantidade, cor e tamanho",
+            "forms": {
+              "en-GB": [
+                "Three potatoes, please.",
+                "A big red tomato, please."
+              ],
+              "en-US": [
+                "Three potatoes, please.",
+                "A big red tomato, please."
+              ]
+            }
+          }
+        ]
+      }
+    ]
   },
   "phases": [
     {
@@ -285,7 +453,7 @@
         "order": 4,
         "title": "Descrever pessoas",
         "grammar": "adjective order básico; be/have; plural regular e irregular frequente",
-        "lexicalDomains": "aparência neutra, personalidade, cores, tamanhos",
+        "lexicalDomains": "aparência neutra, personalidade, cores, tamanhos; alimentos com cor e tamanho (Mercado Encantado, fase 2)",
         "task": "Identificar personagem por descrição oral e descrevê-lo",
         "modalities": [
           "listening",
@@ -343,7 +511,9 @@
           "brown",
           "good",
           "bad",
-          "but"
+          "but",
+          "tomato",
+          "potato"
         ],
         "reviewForms": [],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -449,7 +619,7 @@
         "order": 6,
         "title": "Casa, bairro e localização",
         "grammar": "there is/are; in/on/under/next to; some/any introdutório",
-        "lexicalDomains": "cômodos, mobiliário, endereço, vizinhança",
+        "lexicalDomains": "cômodos, mobiliário, endereço, vizinhança; utensílios e armazenamento da cozinha (Mercado Encantado, fase 2)",
         "task": "Descrever planta e localizar itens sem modelo",
         "modalities": [
           "listening",
@@ -518,7 +688,15 @@
           "stay",
           "home",
           "city",
-          "near"
+          "near",
+          "oven",
+          "pot",
+          "pan",
+          "plate",
+          "shelf",
+          "basket",
+          "put it on the shelf",
+          "put it in the basket"
         ],
         "reviewForms": [],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -533,7 +711,7 @@
         "order": 7,
         "title": "O que sei fazer",
         "grammar": "can/can't; verb base; short answers",
-        "lexicalDomains": "ler, escrever, cozinhar, dirigir, falar, trabalhar",
+        "lexicalDomains": "ler, escrever, cozinhar, dirigir, falar, trabalhar; verbos de cozinha (Mercado Encantado, fase 2)",
         "task": "Perguntar o que um colega consegue fazer e combinar ajuda",
         "modalities": [
           "listening",
@@ -589,7 +767,10 @@
           "can't",
           "very well",
           "yes",
-          "no"
+          "no",
+          "bake",
+          "boil",
+          "mix"
         ],
         "reviewForms": [
           {

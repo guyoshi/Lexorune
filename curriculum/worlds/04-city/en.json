@@ -53,9 +53,7 @@
             "try"
           ],
           "words": [
-            "bread",
             "coffee",
-            "milk",
             "tea",
             "rice",
             "meal"
@@ -66,9 +64,7 @@
         "level": "A1",
         "newForms": [
           "menu",
-          "bread",
           "coffee",
-          "milk",
           "tea",
           "rice",
           "chicken",
@@ -76,7 +72,6 @@
           "meat",
           "vegetable",
           "fruit",
-          "egg",
           "cheese",
           "soup",
           "salad",
@@ -95,7 +90,20 @@
           "try",
           "meal"
         ],
-        "reviewForms": [],
+        "reviewForms": [
+          {
+            "text": "bread",
+            "firstPhase": "island.need"
+          },
+          {
+            "text": "milk",
+            "firstPhase": "island.need"
+          },
+          {
+            "text": "egg",
+            "firstPhase": "island.need"
+          }
+        ],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
         "status": "planned-not-playable",
         "worldCheckpoint": false,
@@ -545,7 +553,6 @@
           "luggage",
           "homework",
           "news",
-          "an apple",
           "a chair",
           "the bill",
           "some rice"
@@ -554,6 +561,10 @@
           {
             "text": "water",
             "firstPhase": "island.identify"
+          },
+          {
+            "text": "an apple",
+            "firstPhase": "island.need"
           }
         ],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",

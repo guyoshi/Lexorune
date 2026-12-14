@@ -18,6 +18,7 @@ export const contextualListening:Readonly<Record<string,ContextualSpec>>={
  "island.have.1":["hello","have-map","have-water","no-ticket"],
  "island.need.1":["excuse","like-water","need-water","want-map"],
  "island.need.2":["morning","two-coffees","more-water","only-water"],
+ "island.need.4":["morning","egg-please","milk-please","fry"],
  "island.need.3":["excuse","price","card","bill"],
  "island.location.1":["hello","where-station","hotel","toilet"],
  "island.location.2":["okay","straight","left","right"],

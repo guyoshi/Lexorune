@@ -53,9 +53,7 @@
             "probar"
           ],
           "words": [
-            "pan",
             "café",
-            "leche",
             "té",
             "arroz"
           ]
@@ -65,9 +63,7 @@
         "level": "A1",
         "newForms": [
           "menú",
-          "pan",
           "café",
-          "leche",
           "té",
           "arroz",
           "pollo",
@@ -75,7 +71,6 @@
           "carne",
           "verdura",
           "fruta",
-          "huevo",
           "queso",
           "sopa",
           "ensalada",
@@ -93,7 +88,20 @@
           "preguntar",
           "probar"
         ],
-        "reviewForms": [],
+        "reviewForms": [
+          {
+            "text": "pan",
+            "firstPhase": "island.need"
+          },
+          {
+            "text": "leche",
+            "firstPhase": "island.need"
+          },
+          {
+            "text": "huevo",
+            "firstPhase": "island.need"
+          }
+        ],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
         "status": "planned-not-playable",
         "worldCheckpoint": false,

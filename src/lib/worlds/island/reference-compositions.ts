@@ -23,6 +23,7 @@ export const referenceCompositions:Record<string,Composition>={
  "island.have.3":c("Anote um número de 6 a 10 e outro de 1 a 5.","Write a number from 6 to 10 and another from 1 to 5.",high,low,true),
  "island.need.1":c("Diga o que precisa ou como se sente e faça um pedido.","Say what you need or how you feel and make a request.",["need-water","thirsty","hungry"],["like-water","want-map","coffee"]),
  "island.need.2":c("Faça dois pedidos diferentes de comida ou bebida.","Make two different food or drink orders.",["bread","two-coffees","coffee","more-water","only-water"],["bread","two-coffees","coffee","more-water","only-water"],true),
+ "island.need.4":c("Peça dois ingredientes diferentes ao vendedor.","Ask the seller for two different ingredients.",["apple-please","carrot-please","egg-please","milk-please"],["apple-please","carrot-please","egg-please","milk-please"],true),
  "island.need.3":c("Pergunte o preço ou peça a conta, depois pergunte sobre pagar com cartão.","Ask the price or request the bill, then ask about paying by card.",["price","bill"],["card"]),
  "island.location.1":c("Chame a atenção de alguém e pergunte onde fica um serviço.","Get someone's attention and ask where a service is.",["excuse","hello"],["where-station","where-water","hotel","toilet"]),
  "island.location.2":c("Dê duas instruções de caminho diferentes.","Give two different directions.",directions,directions,true),

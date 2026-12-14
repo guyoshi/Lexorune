@@ -13,7 +13,147 @@
     "spiralReviewWorlds": []
   },
   "ledger": {
-    "phaseCount": 12
+    "phaseCount": 12,
+    "requiredBeforeOptionalActivities": [
+      {
+        "activityId": "I-033",
+        "title": "Mercado das Palavras / Mercado Encantado",
+        "beforePhaseApproval": "island.need",
+        "status": "authored-in-island-reference-bank-lesson-island.need.4-audio-and-oral-review-pending",
+        "policy": "Teach and practise in ordinary required lessons before game eligibility; tutorial teaches controls only; audit actual authored content and variant, never infer from world completion alone.",
+        "inventoryComplete": true,
+        "inventorySource": "Mercado Encantado (public/collections/games/mercado-encantado): ingredientes apple, carrot, bread, egg, milk; ações chop, fry, put it in the fridge; pedidos curtos com please. Conferido com o jogo em 14/12/2026.",
+        "allocation": "Decisão de Gui (14/12/2026): jogos ficam no Salão de Jogos do mundo 1 (Ilha). Vocabulário obrigatório ensinado na aula island.need.4 (Cozinha e mercado), antes da elegibilidade; fase de saída island.need.",
+        "targets": [
+          {
+            "id": "apple",
+            "meaningPt": "maçã",
+            "forms": {
+              "en-GB": [
+                "apple",
+                "an apple"
+              ],
+              "en-US": [
+                "apple",
+                "an apple"
+              ]
+            }
+          },
+          {
+            "id": "carrot",
+            "meaningPt": "cenoura",
+            "forms": {
+              "en-GB": [
+                "carrot",
+                "a carrot"
+              ],
+              "en-US": [
+                "carrot",
+                "a carrot"
+              ]
+            }
+          },
+          {
+            "id": "bread",
+            "meaningPt": "pão",
+            "forms": {
+              "en-GB": [
+                "bread",
+                "some bread"
+              ],
+              "en-US": [
+                "bread",
+                "some bread"
+              ]
+            }
+          },
+          {
+            "id": "egg",
+            "meaningPt": "ovo",
+            "forms": {
+              "en-GB": [
+                "egg",
+                "an egg"
+              ],
+              "en-US": [
+                "egg",
+                "an egg"
+              ]
+            }
+          },
+          {
+            "id": "milk",
+            "meaningPt": "leite",
+            "forms": {
+              "en-GB": [
+                "milk",
+                "some milk"
+              ],
+              "en-US": [
+                "milk",
+                "some milk"
+              ]
+            }
+          },
+          {
+            "id": "chop",
+            "meaningPt": "picar",
+            "forms": {
+              "en-GB": [
+                "chop",
+                "Chop the carrot."
+              ],
+              "en-US": [
+                "chop",
+                "Chop the carrot."
+              ]
+            }
+          },
+          {
+            "id": "fry",
+            "meaningPt": "fritar",
+            "forms": {
+              "en-GB": [
+                "fry",
+                "Fry the egg."
+              ],
+              "en-US": [
+                "fry",
+                "Fry the egg."
+              ]
+            }
+          },
+          {
+            "id": "fridge",
+            "meaningPt": "geladeira",
+            "forms": {
+              "en-GB": [
+                "fridge",
+                "Put it in the fridge."
+              ],
+              "en-US": [
+                "fridge",
+                "Put it in the fridge."
+              ]
+            }
+          },
+          {
+            "id": "order",
+            "meaningPt": "fazer pedido curto e cortês",
+            "forms": {
+              "en-GB": [
+                "An apple, please.",
+                "I'd like an egg, please."
+              ],
+              "en-US": [
+                "An apple, please.",
+                "I'd like an egg, please."
+              ]
+            }
+          }
+        ]
+      }
+    ]
   },
   "phases": [
     {
@@ -434,7 +574,7 @@
         "order": 8,
         "title": "Expressar necessidade e vontade",
         "grammar": "need/want; would like formula",
-        "lexicalDomains": "pedidos, necessidades",
+        "lexicalDomains": "pedidos, necessidades; ingredientes e cozinha (pré-requisito do Mercado Encantado)",
         "task": "Pedir algo com cortesia.",
         "modalities": [
           "listening",
@@ -462,11 +602,18 @@
         "lexicalAnchors": {
           "verbs": [
             "need",
-            "want"
+            "want",
+            "chop",
+            "fry"
           ],
           "words": [
             "need",
-            "help"
+            "help",
+            "apple",
+            "carrot",
+            "egg",
+            "milk",
+            "bread"
           ]
         },
         "questionTargets": {
@@ -485,7 +632,23 @@
           "do you need help",
           "need",
           "want",
-          "help"
+          "help",
+          "an apple, please",
+          "a carrot, please",
+          "an egg, please",
+          "some milk, please",
+          "chop the carrot",
+          "fry the egg",
+          "put it in the fridge",
+          "apple",
+          "carrot",
+          "egg",
+          "milk",
+          "chop",
+          "fry",
+          "fridge",
+          "bread",
+          "an apple"
         ],
         "reviewForms": [],
         "grammarPolicy": "existing-core",

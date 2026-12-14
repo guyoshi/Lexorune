@@ -15,7 +15,175 @@
     ]
   },
   "ledger": {
-    "phaseCount": 10
+    "phaseCount": 10,
+    "requiredBeforeOptionalActivities": [
+      {
+        "activityId": "I-033",
+        "title": "Mercado Encantado — fase 2 (Vila)",
+        "beforePhaseApproval": "village.ability",
+        "status": "planned-phase-2-authoring-and-game-design-pending",
+        "policy": "Teach and practise in ordinary required lessons before game eligibility; the game never introduces required vocabulary. Phase 2 reuses all of world 1 (apple, carrot, bread, egg, milk, chop, fry, fridge, please) and adds only the forms below.",
+        "inventoryComplete": false,
+        "inventorySource": "Proposta de 14/12/2026 para a fase 2 do jogo: novos locais de guardar (shelf, basket), novos utensílios (oven, pot, pan, plate), novas ações (bake, boil, mix), pedidos com quantidade, cor e tamanho. Formas ainda não aprovadas por Gui; recipes e strings finais do jogo a definir.",
+        "allocation": "village.home (utensílios, prateleira, cesta, preposições), village.ability (bake, boil, mix) e village.description (tomato, potato com cor/tamanho); números 1–20 vêm de island.have e village.alphabet.",
+        "targets": [
+          {
+            "id": "oven",
+            "meaningPt": "forno",
+            "forms": {
+              "es-ES": [
+                "horno"
+              ],
+              "es-MX": [
+                "horno"
+              ]
+            }
+          },
+          {
+            "id": "pot",
+            "meaningPt": "panela",
+            "forms": {
+              "es-ES": [
+                "olla"
+              ],
+              "es-MX": [
+                "olla"
+              ]
+            }
+          },
+          {
+            "id": "pan",
+            "meaningPt": "frigideira",
+            "forms": {
+              "es-ES": [
+                "sartén"
+              ],
+              "es-MX": [
+                "sartén"
+              ]
+            }
+          },
+          {
+            "id": "plate",
+            "meaningPt": "prato",
+            "forms": {
+              "es-ES": [
+                "plato"
+              ],
+              "es-MX": [
+                "plato"
+              ]
+            }
+          },
+          {
+            "id": "shelf",
+            "meaningPt": "prateleira",
+            "forms": {
+              "es-ES": [
+                "estante",
+                "en el estante"
+              ],
+              "es-MX": [
+                "estante",
+                "en el estante"
+              ]
+            }
+          },
+          {
+            "id": "basket",
+            "meaningPt": "cesta",
+            "forms": {
+              "es-ES": [
+                "cesta",
+                "en la cesta"
+              ],
+              "es-MX": [
+                "cesta",
+                "en la cesta"
+              ]
+            }
+          },
+          {
+            "id": "bake",
+            "meaningPt": "assar",
+            "forms": {
+              "es-ES": [
+                "hornear"
+              ],
+              "es-MX": [
+                "hornear"
+              ]
+            }
+          },
+          {
+            "id": "boil",
+            "meaningPt": "ferver",
+            "forms": {
+              "es-ES": [
+                "hervir"
+              ],
+              "es-MX": [
+                "hervir"
+              ]
+            }
+          },
+          {
+            "id": "mix",
+            "meaningPt": "misturar",
+            "forms": {
+              "es-ES": [
+                "mezclar"
+              ],
+              "es-MX": [
+                "mezclar"
+              ]
+            }
+          },
+          {
+            "id": "tomato",
+            "meaningPt": "tomate",
+            "forms": {
+              "es-ES": [
+                "tomate",
+                "un tomate rojo"
+              ],
+              "es-MX": [
+                "tomate",
+                "un tomate rojo"
+              ]
+            }
+          },
+          {
+            "id": "potato",
+            "meaningPt": "batata",
+            "forms": {
+              "es-ES": [
+                "patata",
+                "una patata grande"
+              ],
+              "es-MX": [
+                "patata",
+                "una patata grande"
+              ]
+            }
+          },
+          {
+            "id": "order",
+            "meaningPt": "pedido com quantidade, cor e tamanho",
+            "forms": {
+              "es-ES": [
+                "Tres patatas, por favor.",
+                "Un tomate rojo grande, por favor."
+              ],
+              "es-MX": [
+                "Tres patatas, por favor.",
+                "Un tomate rojo grande, por favor."
+              ]
+            }
+          }
+        ]
+      }
+    ]
   },
   "phases": [
     {
@@ -281,7 +449,7 @@
         "order": 4,
         "title": "Descrever pessoas",
         "grammar": "género, número y concordancia; ser/estar/tener; adjetivo posposto",
-        "lexicalDomains": "aparência neutra, personalidade, cores, tamanhos",
+        "lexicalDomains": "aparência neutra, personalidade, cores, tamanhos; alimentos com cor e tamanho (Mercado Encantado, fase 2)",
         "task": "Identificar personagem por descrição oral e descrevê-lo",
         "modalities": [
           "listening",
@@ -340,7 +508,9 @@
           "bueno",
           "malo",
           "pero",
-          "viejo"
+          "viejo",
+          "tomate",
+          "patata"
         ],
         "reviewForms": [],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -456,7 +626,7 @@
         "order": 6,
         "title": "Casa, bairro e localização",
         "grammar": "hay vs está/están; en/debajo de/al lado de; algún/ningún introdutório",
-        "lexicalDomains": "cômodos, mobiliário, endereço, vizinhança",
+        "lexicalDomains": "cômodos, mobiliário, endereço, vizinhança; utensílios e armazenamento da cozinha (Mercado Encantado, fase 2)",
         "task": "Descrever planta e localizar itens sem modelo",
         "modalities": [
           "listening",
@@ -531,7 +701,15 @@
           "haber",
           "ciudad",
           "debajo",
-          "cerca"
+          "cerca",
+          "horno",
+          "olla",
+          "sartén",
+          "plato",
+          "estante",
+          "cesta",
+          "ponlo en el estante",
+          "ponlo en la cesta"
         ],
         "reviewForms": [],
         "grammarPolicy": "teach-new-contrast-and-reuse-known-forms",
@@ -546,7 +724,7 @@
         "order": 7,
         "title": "O que sei fazer",
         "grammar": "poder/saber + infinitivo; presente irregular básico",
-        "lexicalDomains": "ler, escrever, cozinhar, dirigir, falar, trabalhar",
+        "lexicalDomains": "ler, escrever, cozinhar, dirigir, falar, trabalhar; verbos de cozinha (Mercado Encantado, fase 2)",
         "task": "Perguntar o que um colega consegue fazer e combinar ajuda",
         "modalities": [
           "listening",
@@ -600,7 +778,10 @@
           "usar",
           "montar en bicicleta",
           "no puedo",
-          "muy bien"
+          "muy bien",
+          "hornear",
+          "hervir",
+          "mezclar"
         ],
         "reviewForms": [
           {
