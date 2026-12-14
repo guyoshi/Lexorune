@@ -871,22 +871,31 @@
         "status": "Research audition only; not approved for production. Youthful General American female; child age and model origin to verify. Confirm accent, age, origin and licence before selection."
       },
       "es-MX": {
-        "id": "8bc5c391c76342a2b77092f88f9b9ad6",
-        "title": "Eclipse",
-        "url": "https://fish.audio/m/8bc5c391c76342a2b77092f88f9b9ad6/",
-        "source": "https://fish.audio/m/8bc5c391c76342a2b77092f88f9b9ad6/",
+        "id": "9f21430673f14bffbe50a10633315863",
+        "title": "Bebe",
+        "url": "https://fish.audio/m/9f21430673f14bffbe50a10633315863/",
+        "source": "https://fish.audio/m/9f21430673f14bffbe50a10633315863/",
         "verifiedAt": "2026-12-14",
-        "verification": "public listing or related listing only; not listened to",
-        "status": "New audition after Gui's review. High-pitched youthful female, Mexican Spanish; child age uncertain. Not approved for production; confirm actual voice, accent, age, audio quality and commercial rights.",
+        "verification": "Public search-index listing; acoustic quality and API access not verified",
+        "status": "Female youthful animated voice; Mexican accent unverified. Research candidate only; check accent, age, audio and commercial rights.",
         "alternatives": [
           {
-            "id": "1f1215848d0f4034b004007367dc92ff",
-            "title": "Ximena",
-            "url": "https://fish.audio/m/1f1215848d0f4034b004007367dc92ff/",
-            "source": "https://fish.audio/m/1f1215848d0f4034b004007367dc92ff/",
+            "id": "806a84ebae8b4225be3160b56f3d96bf",
+            "title": "BEBE",
+            "url": "https://fish.audio/m/806a84ebae8b4225be3160b56f3d96bf/",
+            "source": "https://fish.audio/m/806a84ebae8b4225be3160b56f3d96bf/",
             "verifiedAt": "2026-12-14",
-            "verification": "public listing or related listing only; not listened to",
-            "status": "New audition after Gui's review. Youthful female, Mexican Spanish; child age uncertain. Not approved for production; confirm actual voice, accent, age, audio quality and commercial rights."
+            "verification": "Public search-index listing; acoustic quality and API access not verified",
+            "status": "Female child-like voice, cheerful; Mexican accent unverified. Research candidate only; check accent, age, audio and commercial rights."
+          },
+          {
+            "id": "fcb251ca950343fcb821e725f433b16a",
+            "title": "Child",
+            "url": "https://fish.audio/m/fcb251ca950343fcb821e725f433b16a/",
+            "source": "https://fish.audio/m/fcb251ca950343fcb821e725f433b16a/",
+            "verifiedAt": "2026-12-14",
+            "verification": "Public search-index listing; acoustic quality and API access not verified",
+            "status": "Gentle female voice; verify Spanish/Mexican pronunciation and age impression. Research candidate only; check accent, age, audio and commercial rights."
           }
         ]
       }
@@ -1073,14 +1082,41 @@
         ]
       },
       "es-ES": {
-        "id": "b3a33d1647744938be52a4cf5cddb89f",
-        "title": "señoraanciana",
-        "url": "https://fish.audio/m/b3a33d1647744938be52a4cf5cddb89f/",
-        "source": "https://fish.audio/m/b3a33d1647744938be52a4cf5cddb89f/",
+        "id": "95185049cc2744d980e58d7bd8eb7a1f",
+        "title": "anciana feliz",
+        "url": "https://fish.audio/m/95185049cc2744d980e58d7bd8eb7a1f/",
+        "source": "https://fish.audio/m/95185049cc2744d980e58d7bd8eb7a1f/",
         "verifiedAt": "2026-12-14",
-        "verification": "public listing or related listing only; not listened to",
-        "status": "New audition after Gui's review. Warm elderly Spanish female; region to verify. Not approved for production; confirm actual voice, accent, age, audio quality and commercial rights.",
+        "verification": "Public search-index listing; acoustic quality and API access not verified",
+        "status": "Elderly character label; Spain accent not confirmed. Research candidate only; check accent, age, audio and commercial rights.",
         "alternatives": [
+          {
+            "id": "e91a410db2374ba58106b57ef5663b0c",
+            "title": "Abuela",
+            "url": "https://fish.audio/m/e91a410db2374ba58106b57ef5663b0c/",
+            "source": "https://fish.audio/m/e91a410db2374ba58106b57ef5663b0c/",
+            "verifiedAt": "2026-12-14",
+            "verification": "Public search-index listing; acoustic quality and API access not verified",
+            "status": "Elderly female, warm storytelling tag; regional accent unknown. Research candidate only; check accent, age, audio and commercial rights."
+          },
+          {
+            "id": "a4e61fad0ed0490c87f3b39bbdc351fd",
+            "title": "Anciana Intensa Española",
+            "url": "https://fish.audio/m/a4e61fad0ed0490c87f3b39bbdc351fd/",
+            "source": "https://fish.audio/m/a4e61fad0ed0490c87f3b39bbdc351fd/",
+            "verifiedAt": "2026-12-14",
+            "verification": "Public search-index listing; acoustic quality and API access not verified",
+            "status": "Spain/elderly title but conflicting gender and age tags; last-resort test. Research candidate only; check accent, age, audio and commercial rights."
+          },
+          {
+            "id": "b3a33d1647744938be52a4cf5cddb89f",
+            "title": "señoraanciana",
+            "url": "https://fish.audio/m/b3a33d1647744938be52a4cf5cddb89f/",
+            "source": "https://fish.audio/m/b3a33d1647744938be52a4cf5cddb89f/",
+            "verifiedAt": "2026-12-14",
+            "verification": "public listing or related listing only; not listened to",
+            "status": "New audition after Gui's review. Warm elderly Spanish female; region to verify. Not approved for production; confirm actual voice, accent, age, audio quality and commercial rights."
+          },
           {
             "id": "2b6fe616be494a258a5bf4ac886d86ac",
             "title": "Abuela",
@@ -1223,36 +1259,63 @@
     },
     "rune": {
       "es-ES": {
-        "id": "6a3cb0cb4ff74117b2d0a9dbbf6207e4",
-        "title": "Hombre Conversacional Español",
-        "url": "https://fish.audio/m/6a3cb0cb4ff74117b2d0a9dbbf6207e4/",
-        "source": "https://fish.audio/m/6a3cb0cb4ff74117b2d0a9dbbf6207e4/",
+        "id": "bf8e1dcaaed849fda651c4d035e290b1",
+        "title": "Martín Invierte",
+        "url": "https://fish.audio/m/bf8e1dcaaed849fda651c4d035e290b1/",
+        "source": "https://fish.audio/m/bf8e1dcaaed849fda651c4d035e290b1/",
         "verifiedAt": "2026-12-14",
-        "verification": "public listing or related listing only; not listened to",
-        "status": "New audition after Gui's review. Natural Spanish male storyteller; distinción to verify. Not approved for production; confirm actual voice, accent, age, audio quality and commercial rights.",
+        "verification": "Public search-index listing; acoustic quality and API access not verified",
+        "status": "Creator describes Madrid/central Spain, clear explanatory adult male. Research candidate only; check accent, age, audio and commercial rights.",
         "alternatives": [
           {
-            "id": "88c4771ab28e431ba76436a0db05fb61",
-            "title": "Español España",
-            "url": "https://fish.audio/m/88c4771ab28e431ba76436a0db05fb61/",
-            "source": "https://fish.audio/m/88c4771ab28e431ba76436a0db05fb61/",
+            "id": "7b802acb9ddb45f18a7a6ab2137806c8",
+            "title": "LUCAS ESPAÑOL DE ESPAÑA NO LATINO",
+            "url": "https://fish.audio/m/7b802acb9ddb45f18a7a6ab2137806c8/",
+            "source": "https://fish.audio/m/7b802acb9ddb45f18a7a6ab2137806c8/",
             "verifiedAt": "2026-12-14",
-            "verification": "public listing or related listing only; not listened to",
-            "status": "New audition after Gui's review. Young male, European Spanish tag. Not approved for production; confirm actual voice, accent, age, audio quality and commercial rights."
+            "verification": "Public search-index listing; acoustic quality and API access not verified",
+            "status": "Explicit Spain label, relaxed conversational young male. Research candidate only; check accent, age, audio and commercial rights."
+          },
+          {
+            "id": "46711cd7c0ca49f79763d08c20635714",
+            "title": "Voz 1",
+            "url": "https://fish.audio/m/46711cd7c0ca49f79763d08c20635714/",
+            "source": "https://fish.audio/m/46711cd7c0ca49f79763d08c20635714/",
+            "verifiedAt": "2026-12-14",
+            "verification": "Public search-index listing; acoustic quality and API access not verified",
+            "status": "Castilian tag; reflective young male, slow delivery; may be too dramatic. Research candidate only; check accent, age, audio and commercial rights."
           }
         ]
       }
     },
     "lexo": {
       "es-ES": {
-        "id": "978ebf3a2db241c2baa94a3fa45d8a5c",
-        "title": "Blas 2.0",
-        "url": "https://fish.audio/m/978ebf3a2db241c2baa94a3fa45d8a5c/",
-        "source": "https://fish.audio/m/978ebf3a2db241c2baa94a3fa45d8a5c/",
+        "id": "2a1785bdfe744f58b9340ba89554b489",
+        "title": "Retolan",
+        "url": "https://fish.audio/m/2a1785bdfe744f58b9340ba89554b489/",
+        "source": "https://fish.audio/m/2a1785bdfe744f58b9340ba89554b489/",
         "verifiedAt": "2026-12-14",
-        "verification": "public listing or related listing only; not listened to",
-        "status": "New audition after Gui's review. Young friendly male, Castilian Spanish. Not approved for production; confirm actual voice, accent, age, audio quality and commercial rights.",
+        "verification": "Public search-index listing; acoustic quality and API access not verified",
+        "status": "Energetic male, Castilian tag; test warmth and playfulness. Research candidate only; check accent, age, audio and commercial rights.",
         "alternatives": [
+          {
+            "id": "c786df418fe44c2faccd6c6fc27f8bf6",
+            "title": "jaquebue de buena calidad",
+            "url": "https://fish.audio/m/c786df418fe44c2faccd6c6fc27f8bf6/",
+            "source": "https://fish.audio/m/c786df418fe44c2faccd6c6fc27f8bf6/",
+            "verifiedAt": "2026-12-14",
+            "verification": "Public search-index listing; acoustic quality and API access not verified",
+            "status": "Young adult male, energetic Castilian tag; different ID from previous Jaquebue, provenance unverified. Research candidate only; check accent, age, audio and commercial rights."
+          },
+          {
+            "id": "978ebf3a2db241c2baa94a3fa45d8a5c",
+            "title": "Blas 2.0",
+            "url": "https://fish.audio/m/978ebf3a2db241c2baa94a3fa45d8a5c/",
+            "source": "https://fish.audio/m/978ebf3a2db241c2baa94a3fa45d8a5c/",
+            "verifiedAt": "2026-12-14",
+            "verification": "public listing or related listing only; not listened to",
+            "status": "New audition after Gui's review. Young friendly male, Castilian Spanish. Not approved for production; confirm actual voice, accent, age, audio quality and commercial rights."
+          },
           {
             "id": "116caf51e9fb4ee790463035396f8f5c",
             "title": "Jaquebue",
@@ -1265,22 +1328,31 @@
         ]
       },
       "es-MX": {
-        "id": "3fd440b4ffe748dabdbaf9fe88099742",
-        "title": "Mexican",
-        "url": "https://fish.audio/m/3fd440b4ffe748dabdbaf9fe88099742/",
-        "source": "https://fish.audio/m/3fd440b4ffe748dabdbaf9fe88099742/",
+        "id": "833adc9bad7440e3834ec20057a1abae",
+        "title": "Oieek",
+        "url": "https://fish.audio/m/833adc9bad7440e3834ec20057a1abae/",
+        "source": "https://fish.audio/m/833adc9bad7440e3834ec20057a1abae/",
         "verifiedAt": "2026-12-14",
-        "verification": "public listing or related listing only; not listened to",
-        "status": "New audition after Gui's review. Mexico-labelled voice; youthful masculine mascot fit unverified. Not approved for production; confirm actual voice, accent, age, audio quality and commercial rights.",
+        "verification": "Public search-index listing; acoustic quality and API access not verified",
+        "status": "Young male, relaxed and friendly, Mexican Spanish tag. Research candidate only; check accent, age, audio and commercial rights.",
         "alternatives": [
           {
-            "id": "0a75bb321ef24ecbb362d5804d5b4f8d",
-            "title": "Gallo claudio",
-            "url": "https://fish.audio/m/0a75bb321ef24ecbb362d5804d5b4f8d/",
-            "source": "https://fish.audio/m/0a75bb321ef24ecbb362d5804d5b4f8d/",
+            "id": "d231e35902784a5bb1243cc970f731f3",
+            "title": "El Estimado",
+            "url": "https://fish.audio/m/d231e35902784a5bb1243cc970f731f3/",
+            "source": "https://fish.audio/m/d231e35902784a5bb1243cc970f731f3/",
             "verifiedAt": "2026-12-14",
-            "verification": "public listing or related listing only; not listened to",
-            "status": "New audition after Gui's review. Young energetic Mexican male; verify original voice rights and fit. Not approved for production; confirm actual voice, accent, age, audio quality and commercial rights."
+            "verification": "Public search-index listing; acoustic quality and API access not verified",
+            "status": "Young male, warm and energetic, Mexican Spanish tag. Research candidate only; check accent, age, audio and commercial rights."
+          },
+          {
+            "id": "d09b43fd0d314990b22d3f6536ade072",
+            "title": "Chicos",
+            "url": "https://fish.audio/m/d09b43fd0d314990b22d3f6536ade072/",
+            "source": "https://fish.audio/m/d09b43fd0d314990b22d3f6536ade072/",
+            "verifiedAt": "2026-12-14",
+            "verification": "Public search-index listing; acoustic quality and API access not verified",
+            "status": "Young male, lively Mexican Spanish tag. Research candidate only; check accent, age, audio and commercial rights."
           }
         ]
       }
