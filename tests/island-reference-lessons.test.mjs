@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {islandReferenceLessons,referenceActivities,referenceApplications,referencePhaseChunks,referenceChunks} from "../src/lib/worlds/island/reference-lessons.ts";
+import {islandReferenceLessons,referenceActivities,referenceApplications,referencePhaseChunks} from "../src/lib/worlds/island/reference-lessons.ts";
 import {earlyPhases,target} from "../src/lib/early-island.ts";
 import {gradeActivity} from "../src/lib/study/core.ts";
 import {createRevisionPreview,parseRevisionRun,sendRevisionReceipt,revisionKnown} from "../src/lib/study/revision-player.ts";
@@ -23,7 +23,7 @@ for(const locale of greetingLocales)test("all Island units and checkpoint forms:
   assert.ok(lesson.units.length>=4&&lesson.units.length<=7);
   assert.ok(lesson.scenes.every(applicationScene));
   const p=createRevisionPreview(locale,()=>Date.parse("2026-12-11T09:00:00Z"),"contextual",undefined,lesson.id),t=p.transport;
-  const bank=referenceActivities(lesson.id,locale,"practice");assert.equal(bank.length,4*referenceChunks(lesson.id,locale).length);assert.equal(new Set(bank.map(a=>a.id)).size,bank.length);
+  const bank=referenceActivities(lesson.id,locale,"practice");assert.equal(bank.length,4*lesson.units.length);assert.equal(new Set(bank.map(a=>a.id)).size,bank.length);
   const known=new Set(bank.filter(a=>a.kind==="discover").map(a=>a.chunk.id));
   const apps=referenceApplications(lesson.id,locale);assert.ok(known.has(apps.oral.chunk.id)&&apps.create.every(a=>known.has(a.chunk.id)));
   for(const mode of ["practice","transfer","retention"]){

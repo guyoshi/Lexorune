@@ -8,7 +8,7 @@ import {exerciseTemplates,exerciseVariants,activityExerciseId,effectiveExerciseR
 import type {TargetLocale,StudyMode,EarlyActivity} from "../../study/core.ts";
 import {target} from "../../early-island.ts";
 import {greetingSegments} from "./greet-next.ts";
-import {islandReferenceLessons,referenceLesson,referenceChunks,referenceActivities,referenceRevisionFor,referencePrompt,referenceScene,referenceLessonUnits} from "./reference-lessons.ts";
+import {islandReferenceLessons,referenceLesson,referenceChunks,referenceActivities,referenceRevisionFor,referencePrompt,referenceScene} from "./reference-lessons.ts";
 import {dialogueChunk,dialogueTurns} from "./reference-dialogues.ts";
 import {compositionFor} from "./reference-compositions.ts";
 import {nativeClipFor} from "../../native-examples.ts";
@@ -22,7 +22,7 @@ function prerequisites(id:string,v:TargetLocale){return unique([...greetingSegme
 function variant(id:string,v:TargetLocale):ManifestVariant{
  const lesson=referenceLesson(id)!;
  const pre=prerequisites(id,v),chunks=referenceChunks(id,v);
- const units:ManifestUnit[]=chunks.map((c,i)=>({id:c.id,form:target(c,v),meaning:t(c.meaning.pt,c.meaning.en),function:t(c.context.pt,c.context.en),senses:["authored-function"],source:"reference-units:"+ (referenceLessonUnits(id,v)[i].sourceIds.join(",")||c.id),classification:pre.includes(c.id)?"reinforcement":"core",aliases:unique([target(c,v),...(v.startsWith("es")?c.aliasesEs:c.aliasesEn)])}));
+ const units:ManifestUnit[]=chunks.map((c,i)=>({id:c.id,form:target(c,v),meaning:t(c.meaning.pt,c.meaning.en),function:t(c.context.pt,c.context.en),senses:["authored-function"],source:"reference-units:"+ (lesson.units[i].sourceIds.join(",")||c.id),classification:pre.includes(c.id)?"reinforcement":"core",aliases:unique([target(c,v),...(v.startsWith("es")?c.aliasesEs:c.aliasesEn)])}));
  const step=(a:EarlyActivity,mode:StudyMode):ManifestStep=>{
   const mods:Modality[]=a.kind==="discover"?["reading","listening"]:a.kind==="repeat"?mode==="practice"?["listening","speaking"]:["speaking"]:a.kind==="listen"?["listening"]:a.kind==="choose"?["reading"]:["writing"];
   const template=activityExerciseId(a.kind,mode);

@@ -4,8 +4,6 @@ import {referenceLesson} from "./reference-lessons.ts";
 const b=(pt:string,en:string):Bilingual=>({pt,en});
 type Confusion={trigger:Bilingual;feedback:Bilingual;retry:Bilingual};
 const notes:Record<string,Bilingual>={
- "of-course":b("Aqui você concede permissão com boa vontade; não está pedindo licença.","Here you gladly grant permission; you are not asking for it."),
- "let-me-see":b("Este bloco anuncia que você vai pensar ou verificar algo antes de responder; não é uma ordem de olhar.","This chunk signals thinking or checking before replying; it is not an instruction to look."),
  thanks:b("Agradeça por algo recebido; para responder ao agradecimento, use a expressão de resposta.","Thank someone for something received; responding to thanks is a different function."),
  welcome:b("Você recebeu um agradecimento, não um pedido. Responda à gratidão.","You received thanks, not a request. Respond to the thanks."),
  excuse:b("Você quer chamar a atenção ou pedir licença, não pedir desculpas por um acidente.","You want to attract attention or ask permission, not apologise for an accident."),

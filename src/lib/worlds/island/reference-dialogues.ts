@@ -4,7 +4,7 @@ import {normaliseStudyAnswer} from "../../study/core.ts";
 import {referenceUnit,regionalUnit} from "./reference-units.ts";
 import {greetingSegments,greetingNaturalVariants} from "./greet-next.ts";
 import {gradeClosedOral} from "../../../../supabase/functions/_shared/assessment-evidence.ts";
-import {islandReferenceLessons,referenceChunks} from "./reference-lessons.ts";
+import {islandReferenceLessons} from "./reference-lessons.ts";
 type Speak={kind:"speak";audio:string[];answers:string[];cue:Bilingual};
 type Listen={kind:"listen";audio:string[];choices:string[];correct:number;cue:Bilingual};
 export type DialogueTurn=Speak|Listen;
@@ -60,7 +60,7 @@ export function taughtDialogueIds(id:string,locale:TargetLocale){
  const known=new Set(greetingSegments(locale).flat().map(x=>x.chunk.id));
  for(const lesson of islandReferenceLessons){
   if(id==="island.greet")break;
-  for(const c of referenceChunks(lesson.id,locale))known.add(c.id);
+  for(const u of lesson.units)known.add(u.chunk.id);
   if(lesson.id===id)break;
  }
  return known;
@@ -82,7 +82,7 @@ export function dialogueIntent(turn:DialogueTurn,locale:TargetLocale,text:unknow
 }
 export function dialoguePlan(id:string,locale:TargetLocale){
  const known=taughtDialogueIds(id,locale),turns=dialogueTurns(id);
- const local=id==="island.greet"?known:new Set(referenceChunks(id,locale).map(c=>c.id));
+ const local=id==="island.greet"?known:new Set(islandReferenceLessons.find(l=>l.id===id)?.units.map(u=>u.chunk.id)??[]);
  const references=new Set(turns.flatMap(t=>[...t.audio,...(t.kind==="speak"?t.answers:[])]).map(id=>dialogueChunk(id,locale).id));
  return {known,turns,prior:[...references].filter(k=>!local.has(k)&&known.has(k)),unlearned:[...references].filter(k=>!known.has(k)),responseTurns:turns.filter(t=>t.kind==="speak"&&t.audio.length>0).length,initiativeTurns:turns.filter(t=>t.kind==="speak"&&!t.audio.length).length,comprehensionTurns:turns.filter(t=>t.kind==="listen").length};
 }
