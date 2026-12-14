@@ -5,6 +5,8 @@ import {earlyPhases,assessment,variantOverrides} from "./content.ts";
 const b=(pt:string,en:string):Bilingual=>({pt,en});
 type Row=readonly [string,string,string,string,string,string,readonly string[],(readonly string[])?,(readonly string[])?,Partial<Record<TargetLocale,string>>?];
 const rows:readonly Row[]=[
+["of-course","Of course!","¡Claro!","Sim, com toda a boa vontade.","Conceda um pedido educado de permissão.","Gladly grant a polite request for permission.",["expression-research:of-course"],["Certainly","Of course you can"],["Claro que sí","Por supuesto"]],
+["let-me-see","Let me see.","A ver.","Um instante para pensar ou verificar algo.","Reserve um instante para verificar uma informação antes de responder.","Take a moment to check information before replying.",["expression-research:let-me-see"],["Let me think","Let's see"],["Déjame ver","Vamos a ver"]],
 ["water-please","Water, please.","Agua, por favor.","Água, por favor","Peça água.","Ask for water.",[]],
 ["help-please","Help, please.","Ayuda, por favor.","Ajuda, por favor","Peça ajuda rapidamente.","Ask for help quickly.",[]],
 ["slow-down","Slow down, please.","Hable más despacio, por favor.","Mais devagar, por favor","Peça que reduzam a velocidade da fala.","Ask them to slow down.",["en.mwv.slow-down.1"],["Please slow down"],["Hable más despacio por favor"]],

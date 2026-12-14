@@ -2,6 +2,8 @@
 import type {Bilingual} from "../../study/core.ts";
 type Pair=readonly [string,string,string,string];
 const contexts:Record<string,Pair>={
+ "of-course":["Um visitante pede permissão para entrar. Aceite de boa vontade.","A visitor asks permission to come in. Gladly agree.","Um colega pede licença para se sentar ao seu lado. Conceda a permissão com cordialidade.","A colleague asks to sit next to you. Gladly grant permission."],
+ "let-me-see":["Um viajante pede informação e você precisa consultar o mapa antes de responder.","A traveller asks a question and you need to check the map before replying.","Você não tem certeza da resposta e vai verificar a informação. Use uma expressão que sinalize isso.","You are not sure of the answer and will check. Use a phrase that signals this."],
  "apple-please":["Você está numa barraca de frutas e quer uma maçã. Faça o pedido.","You're at a fruit stall and want an apple. Make the request.","Na cozinha, falta uma maçã para a receita. Peça uma.","In the kitchen, a recipe needs an apple. Ask for one."],
  "carrot-please":["No mercado, você precisa de uma cenoura para a sopa. Peça.","At the market, you need a carrot for soup. Ask for one.","A cozinheira não tem cenoura. Peça uma ao vendedor.","The cook has no carrot. Ask the seller for one."],
  "egg-please":["Na padaria, você quer um ovo. Faça o pedido.","At the bakery, you want an egg. Make the request.","Você está montando um prato e falta um ovo. Peça.","You're building a dish and need an egg. Ask for one."],
