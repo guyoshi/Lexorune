@@ -28,7 +28,7 @@ export const contextualListening:Readonly<Record<string,ContextualSpec>>={
 };
 export function contextualTaskData(lessonId:string,variant:TargetLocale,known?:ReadonlySet<string>){
  const spec=contextualListening[lessonId];if(!spec)return;
- const [prefix,answer,...others]=spec,ids=spec.map(k=>dialogueChunk(k,variant).id),taught=taughtDialogueIds(lessonId,variant);
+ const ids=spec.map(k=>dialogueChunk(k,variant).id),taught=taughtDialogueIds(lessonId,variant);
  if(ids.some(id=>!taught.has(id)||known&&!known.has(id)))return;
  const [first,correct,...distractors]=spec.map(k=>dialogueChunk(k,variant)),phrase=target(correct,variant);
  const forms=[correct,...distractors].map(c=>normaliseStudyAnswer(target(c,variant)));
