@@ -7,6 +7,9 @@
 .gc-bg-guardian{background:center/cover;animation:gc-tremor .5s ease-out,gc-breathe 6s ease-in-out .5s infinite alternate}
 .gc-vignette{background:radial-gradient(ellipse at 50% 55%,transparent 38%,#1b1230a6 100%);animation:gc-fade .8s ease-out both}
 .gc-rune{position:absolute;left:50%;top:60%;width:10px;height:10px;background:#ffe9a8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 6px #ffd35e);opacity:0;animation:gc-float 3.2s var(--d) ease-in-out infinite}
+/* Guardião (opcional): ameaça flutuando na chegada; na derrota treme, encolhe e vira fumaça. */
+.gc-guardian{position:absolute;left:50%;bottom:6%;height:74%;width:auto;transform:translateX(-50%);transform-origin:50% 100%;animation:gc-guardian-in .7s .15s cubic-bezier(.2,1.4,.4,1) both,gc-hover 3.2s .9s ease-in-out infinite;filter:drop-shadow(0 8px 10px #1b123099)}
+.gc-guardian-spot{position:absolute;left:0;top:0;width:15%;min-width:64px;transform:translate(-50%,-92%);transform-origin:50% 100%;animation:gc-guardian-fall 1.25s .1s ease-in both;filter:drop-shadow(0 3px 3px #0004);pointer-events:none}
 /* Defeat: camera pushes toward the guardian's spot, smoke and runes burst, a light orb leaves for the centre. */
 .gc-rescue{overflow:hidden;background:#cfeaf6}
 .gc-map{width:100%;height:100%;object-fit:contain;display:block;transform-origin:var(--sx,87.6%) var(--sy,63.8%);animation:gc-push 1.5s cubic-bezier(.3,.1,.2,1) both,gc-tremor .5s ease-out}
@@ -45,6 +48,9 @@
 .guardian-cinematic[data-stage=unlocked] .gc-village:not(:disabled){border-color:#55936d;color:var(--good,#2f8d58);box-shadow:0 0 0 0 #55936d66,0 0 14px #55936d44;animation:gc-unlock .8s ease-out both,gc-glow 2.2s .8s ease-in-out infinite}
 .gc-foot{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:2px}
 .gc-dots{display:flex;gap:6px}.gc-dots i{width:8px;height:8px;border-radius:50%;background:#2b2b3a26;transition:background .3s,transform .3s}.gc-dots i[data-on=true]{background:#ffb938;transform:scale(1.2)}
+@keyframes gc-guardian-in{from{opacity:0;transform:translateX(-50%) translateY(18px) scale(.7)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes gc-hover{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+@keyframes gc-guardian-fall{0%{opacity:0;transform:translate(-50%,-92%) scale(1)}12%{opacity:1}35%{transform:translate(-46%,-92%) rotate(-5deg)}50%{transform:translate(-54%,-92%) rotate(5deg)}70%{opacity:1;transform:translate(-50%,-92%) scale(1.1,.9)}100%{opacity:0;transform:translate(-50%,-70%) scale(.2)}}
 @keyframes gc-tremor{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}45%{transform:translateX(3px)}70%{transform:translateX(-2px)}}
 @keyframes gc-breathe{from{transform:scale(1)}to{transform:scale(1.04)}}
 @keyframes gc-fade{from{opacity:0}to{opacity:1}}
@@ -71,4 +77,5 @@
 @keyframes gc-glow{0%,100%{box-shadow:0 0 0 0 #55936d66,0 0 14px #55936d44}50%{box-shadow:0 0 0 7px #55936d1f,0 0 22px #55936d66}}
 .guardian-cinematic[data-reduced=true] *,[data-perf=lite] .guardian-cinematic *{animation:none!important;transition:none!important}
 .guardian-cinematic[data-reduced=true] .gc-flash,.guardian-cinematic[data-reduced=true] .gc-puff,.guardian-cinematic[data-reduced=true] .gc-spark,.guardian-cinematic[data-reduced=true] .gc-ring,.guardian-cinematic[data-reduced=true] .gc-orb,.guardian-cinematic[data-reduced=true] .gc-confetti,.guardian-cinematic[data-reduced=true] .gc-rune,.guardian-cinematic[data-reduced=true] .gc-wave,.guardian-cinematic[data-reduced=true] .gc-no{display:none}
+.guardian-cinematic[data-reduced=true] .gc-guardian-spot{display:none}
 @media(prefers-reduced-motion:reduce){.guardian-cinematic *{animation:none!important}}

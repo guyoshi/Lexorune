@@ -7,6 +7,8 @@ export type GuardianScene={
  background:string;
  /** Mapa do mundo em que o Guardião é derrotado e coordenadas (%) do ponto da fase do Guardião. */
  map:string;spot:readonly [number,number];
+ /** Arte do Guardião (opcional, PNG/WebP com fundo transparente, de frente). Sem ela a cena usa só fumaça e luz. */
+ guardian?:{image:string;name:Record<GuardianLang,string>};
  /** Habitante resgatado: retrato (arte final, fundo transparente, pose feliz) e nome por idioma-alvo. */
  resident:{image:string;name:Record<GuardianLang,string>};
  /** Falas no idioma-alvo; a glosa na interface vem das traduções do componente. */

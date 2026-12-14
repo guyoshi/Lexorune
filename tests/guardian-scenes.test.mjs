@@ -6,6 +6,7 @@ test("todo mundo com Guardião usa a cena padrão completa",()=>{
  for(const [id,s] of Object.entries(GUARDIAN_SCENES)){
   assert.equal(s.id,id);
   for(const f of [s.background,s.map,s.resident.image])assert.ok(pub(f),id+": arquivo ausente "+f);
+  if(s.guardian){assert.ok(pub(s.guardian.image),id+": arte do Guardião ausente");for(const lang of ["en","es"])assert.ok(s.guardian.name[lang],id+" nome do Guardião "+lang);}
   assert.ok(s.spot.every(n=>n>0&&n<100),id+": ponto do Guardião em %");
   for(const lang of ["en","es"]){assert.ok(s.resident.name[lang],id+" nome "+lang);for(const k of ["greeting","no","thanks"])assert.ok(s.lines[lang][k],id+" fala "+lang+"."+k);}
   assert.ok(s.next.pt&&s.next.en&&s.next.es,id+": próximo lugar");
