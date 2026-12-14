@@ -16,3 +16,6 @@ for(const locale of ["en-GB","en-US","es-ES"])test("Natural expressions and exac
  const phase=villageStudyPhases(locale).find(p=>p.id===x.phase);assert.ok(phase);assert.ok(villageCoreExpressions(x.phase,locale).some(r=>r.id===x.id));for(const mode of ["practice","transfer","retention"])assert.ok(villageActivities(phase,mode).some(a=>a.chunk.id===x.id));}
 });
 test("Frozen Mexican variant gets no new expressions or audio rows",()=>{assert.deepEqual(naturalExpressions("es-MX"),[]);assert.deepEqual(expressionAudioRows("es-MX"),[]);});
+
+import {readFileSync} from "node:fs";
+test("Studio can select expression audio separately by world and lesson/secret without changing keys",()=>{const ui=readFileSync(new URL("../src/AudioAdmin.tsx",import.meta.url),"utf8");for(const world of ["island","village"])for(const kind of ["lesson","secret"]){assert.ok(ui.includes('value="expression-world:'+world+":"+kind+'"'));for(const locale of ["en-GB","en-US","es-ES"])assert.ok(expressionAudioRows(locale).some(x=>x.world===world&&x.classification===kind));}assert.ok(ui.includes('x.startsWith(bookFilter.slice("expression-world:".length)+":")'));assert.ok(ui.includes('visible.filter(r=>r.state==="missing")'));});
