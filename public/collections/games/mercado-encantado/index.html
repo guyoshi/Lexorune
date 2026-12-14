@@ -115,6 +115,18 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 .client .done-check.fail{display:flex!important;flex-direction:column;gap:4px;align-items:center;justify-content:center;background:#ffe3dcd9}.client .done-check.fail svg{width:54px;height:54px;filter:drop-shadow(0 3px 0 #a3261a55)}.client .done-check.fail svg path{stroke-dasharray:none;animation:none}.client .done-check.fail span{font-weight:900;font-size:12px;color:#b42a1d;text-align:center;padding:0 6px}
 .float.miss{color:#ff6a5c;font-size:30px;-webkit-text-stroke:1px #4a3350}.score.miss{background:#ffe3dc;color:#b42a1d}.score.miss .ic{font-size:18px}.score.miss[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.client.crit,.client.left,.client.crit .tleft .ic{animation:none}}
+
+/* ---- Fase 2: abas Despensa / Cozinha ---- */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tab{position:relative;border:3px solid var(--ink);border-radius:14px;background:var(--cream);padding:6px 4px;font-weight:800;font-size:14px;box-shadow:0 3px 0 #4a335066}.tab small{display:block;font-weight:500;font-size:10.5px;opacity:.75}.tab.on{background:var(--gold)}
+.tab .dot{display:none;position:absolute;top:-6px;right:-5px;width:17px;height:17px;border-radius:50%;background:var(--bad);border:2px solid #fff;animation:pulse .9s infinite}.tab.attn .dot{display:block}
+.panes{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior-x:contain}.panes::-webkit-scrollbar{display:none}
+.pane{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:0 2px}
+.pstores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.storage.big{padding:8px 4px 6px;background:linear-gradient(#f0c48c,#d29a60)}.storage.big.cold{background:linear-gradient(#a6ecee,#6cc6cc)}
+.sart{display:block;width:100%;height:84px;background:center/contain no-repeat;filter:drop-shadow(0 4px 2px #43333e55)}
+.pane .stations{flex:0 0 auto;height:190px}
+#oven{--art:url('art/oven.svg')}#pot{--art:url('art/pot.svg')}#bowl{--art:url('art/bowl.svg')}
+@media(max-height:700px){.sart{height:64px}.pane .stations{height:140px}}
+@media(prefers-reduced-motion:reduce){.panes{scroll-behavior:auto}.tab .dot{animation:none}}
 </style>
 </head>
 <body><main class="app" id="app">
@@ -143,7 +155,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 <audio id="music" src="art/mercado-encantado-tema.mp3" preload="auto" loop></audio>
 <script>
 (() => {
-  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search);
+  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), PH2 = q.get('phase')==='2', UIEN = q.get('ui')==='en';
   const embedded = window.parent !== window, signal = event => { if (embedded) window.parent.postMessage({type:'lexorune-market-v1',event},'*') };
   let musicEnabled = q.get('music') !== '0';
   const fxLevel = Math.max(0,Math.min(100,Number(q.get('fx') ?? 30)))/100;
@@ -187,10 +199,30 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     openFirst:(c,f)=>'Open '+c+' or '+f+' first.', busy:'Busy!', takeOrd:n=>'Take what '+n+' ordered.', notOrd:n=>n+" didn't order that.", thanks:n=>(US?'Thanks, ':'Thank you, ')+n+'!', left:n=>n+' left.',
     tap:n=>'Tap '+n+' to deliver!', takeIt:n=>'Take the '+n+'!', putIn:s=>'Put it '+(s==='the stove'||s==='the ice bucket'?(s==='the stove'?'on ':'in '):'on ')+s+'.', hold:'Hold on… who needs this?', open:(s,say)=>'Open '+s+' and take '+say+'.', almost:'Almost there — wait for the food!'
   };
+  if(PH2){
+    const E2=ES?{redTomato:['tomate rojo','un tomate rojo'],greenTomato:['tomate verde','un tomate verde'],bigPotato:['patata grande','una patata grande'],smallPotato:['patata pequeña','una patata pequeña'],bakedBig:['patata grande al horno','una patata grande al horno'],bakedSmall:['patata pequeña al horno','una patata pequeña al horno'],boiledEgg:['huevo cocido','un huevo cocido'],mixed:['tomate y zanahoria mezclados','tomate y zanahoria mezclados']}
+      :{redTomato:['red tomato','a red tomato'],greenTomato:['green tomato','a green tomato'],bigPotato:['big potato','a big potato'],smallPotato:['small potato','a small potato'],bakedBig:['baked big potato','a baked big potato'],bakedSmall:['baked small potato','a baked small potato'],boiledEgg:['boiled egg','a boiled egg'],mixed:['mixed tomato and carrot','mixed tomato and carrot']};
+    Object.assign(TX.items,E2);
+    TX.pl=ES?{apple:'manzanas',carrot:'zanahorias',egg:'huevos',redTomato:'tomates rojos',greenTomato:'tomates verdes',bigPotato:'patatas grandes',smallPotato:'patatas pequeñas',bakedBig:'patatas grandes al horno',bakedSmall:'patatas pequeñas al horno',boiledEgg:'huevos cocidos'}
+      :{apple:'apples',carrot:'carrots',egg:'eggs',redTomato:'red tomatoes',greenTomato:'green tomatoes',bigPotato:'big potatoes',smallPotato:'small potatoes',bakedBig:'baked big potatoes',bakedSmall:'baked small potatoes',boiledEgg:'boiled eggs'};
+    TX.num=ES?{2:'dos',3:'tres'}:{2:'two',3:'three'};
+    TX.st={oven:ES?'Hornear':'Bake',pot:ES?'Hervir':'Boil',bowl:ES?'Mezclar':'Mix'};
+    TX.stPt={oven:'assar',pot:'ferver',bowl:'misturar'};
+    TX.stObj={oven:ES?['Horno','forno']:['Oven','forno'],pot:ES?['Olla','panela']:['Pot','panela'],bowl:ES?['Cuenco','tigela']:['Bowl','tigela']};
+    TX.verb=Object.assign({},TX.verb,ES?{bake:'hornear',boil:'hervir',mix:'mezclar'}:{bake:'bake',boil:'boil',mix:'mix'});
+    TX.stMsg=ES?{oven:'El horno es para patatas.',pot:'La olla es para huevos.',bowl:'El cuenco es para mezclar tomate y zanahoria.'}:{oven:'The oven is for potatoes.',pot:'The pot is for eggs.',bowl:'The bowl is for mixing tomato and carrot.'};
+    TX.stName=ES?{oven:'el horno',pot:'la olla',bowl:'el cuenco'}:{oven:'the oven',pot:'the pot',bowl:'the bowl'};
+    TX.store={shelf:ES?['Estante','el estante']:['Shelf','the shelf'],basket:ES?['Cesta','la cesta']:['Basket','the basket'],fridge:ES?(MX?['Refrigerador','el refrigerador']:['Frigorífico','el frigorífico']):['Fridge','the fridge']};
+    TX.table=ES?'Plato':'Plate';
+    TX.openFirst=()=>ES?'Abre primero el estante, la cesta o el frigorífico.':'Open the shelf, the basket or the fridge first.';
+    TX.putIn=ES?(x=>'Ponlo en '+x+'.'):(x=>'Put it in '+x+'.');
+  }
   window.__TX={name:TX.name,verb:TX.verb,es:ES}; window.__TXLABELS=TX.st;
 
   /* ---- ícones SVG (48x48, traço #4b354b) ---- */
   const S='stroke="#4b354b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
+  const TOM=c=>`<path d="M24 13c-10 0-17 7-17 16s7 14 17 14 17-5 17-14-7-16-17-16z" fill="${c}" ${S}/><path d="M24 13l-7-5 7 1 2-6 3 6 7-1-7 6z" fill="#68aa55" ${S}/><path d="M14 26q0-6 5-8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>`;
+  const POT=(k,baked)=>`<g transform="translate(24 28) scale(${k}) translate(-24 -28)"><path d="M8 28q-1-14 14-17t20 6q4 12-2 20-6 8-18 7T8 28z" fill="#c9965a" ${S}/>${baked?'<path d="M14 21q10-6 22 0" fill="#f7e08a" stroke="#4b354b" stroke-width="2.4" stroke-linecap="round"/><path d="M18 14q-3-5 0-9M26 12q-3-5 0-9M34 14q-3-5 0-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>':'<circle cx="17" cy="30" r="1.8" fill="#8a5a3c"/><circle cx="29" cy="24" r="1.8" fill="#8a5a3c"/><circle cx="31" cy="35" r="1.8" fill="#8a5a3c"/><path d="M14 22q3-5 8-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>'}</g>`;
   const SVG={
     apple:`<path d="M24 15c-5-4-14-1-14 11 0 10 7 17 14 17s14-7 14-17c0-12-9-15-14-11z" fill="#e5483a" ${S}/><path d="M25 14c0-5 4-9 9-9 0 5-4 9-9 9z" fill="#68aa55" ${S}/><path d="M24 15q0-5 2-8" fill="none" ${S}/><path d="M15 24q0-5 4-7" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>`,
     carrot:`<g transform="rotate(28 24 24)"><path d="M18 14h12q2 16-6 31-8-15-6-31z" fill="#f08a32" ${S}/><path d="M20 22h4M25 29h4M21 35h3" stroke="#b85a1b" stroke-width="2.4" stroke-linecap="round"/><path d="M24 14C19 8 16 5 14 2c6 0 10 4 10 12zM24 14c0-6 1-10 3-13 3 4 2 9-3 13zM24 14c5-4 9-5 13-4-2 4-7 6-13 4z" fill="#68aa55" ${S}/></g>`,
@@ -200,6 +232,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     choppedCarrot:`<ellipse cx="17" cy="32" rx="12" ry="7" fill="#f08a32" ${S}/><ellipse cx="17" cy="32" rx="6" ry="3" fill="#f7b267"/><ellipse cx="31" cy="24" rx="12" ry="7" fill="#f08a32" ${S}/><ellipse cx="31" cy="24" rx="6" ry="3" fill="#f7b267"/><ellipse cx="20" cy="15" rx="12" ry="7" fill="#f08a32" ${S}/><ellipse cx="20" cy="15" rx="6" ry="3" fill="#f7b267"/>`,
     friedEgg:`<path d="M10 22c-2-9 7-15 15-13 10-2 16 5 14 13 4 6-2 15-11 14-6 4-17 3-18-5-3-3-3-6 0-9z" fill="#fffdf5" ${S}/><circle cx="24" cy="24" r="8" fill="#ffc83a" ${S}/><circle cx="21" cy="21" r="2.6" fill="#fff" fill-opacity=".85"/>`,
     coldMilk:`<path d="M12 17l7-9h10l7 9z" fill="#bcd8f7" ${S}/><path d="M12 17h24v22q0 4-4 4H16q-4 0-4-4z" fill="#e4f2ff" ${S}/><path d="M24 24v14M18 31h12M19.5 26.5l9 9M28.5 26.5l-9 9" stroke="#4d93d8" stroke-width="2.6" stroke-linecap="round"/>`,
+    redTomato:TOM('#e5483a'),greenTomato:TOM('#68aa55'),bigPotato:POT(1,false),smallPotato:POT(.62,false),bakedBig:POT(1,true),bakedSmall:POT(.62,true),
+    boiledEgg:`<path d="M24 5q14 3 14 22 0 15-14 15T10 27Q10 8 24 5z" fill="#fff6e4" ${S}/><circle cx="24" cy="29" r="8.5" fill="#ffc83a" ${S}/><circle cx="21.5" cy="26.5" r="2.4" fill="#fff" fill-opacity=".85"/><path d="M16 14q3-4 6-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+    mixed:`<path d="M5 24h38q-2 18-19 18T5 24z" fill="#f4cf79" ${S}/><ellipse cx="24" cy="24" rx="19" ry="6" fill="#fff0c0" ${S}/><circle cx="16" cy="20" r="5.5" fill="#e5483a" ${S}/><ellipse cx="26" cy="18" rx="6" ry="4" fill="#f08a32" ${S}/><circle cx="33" cy="22" r="4.5" fill="#e5483a" ${S}/>`,
     smoke:`<circle cx="17" cy="30" r="9" fill="#9a8fa3" ${S}/><circle cx="29" cy="25" r="10" fill="#b4aabc" ${S}/><circle cx="24" cy="14" r="7" fill="#cbc3d1" ${S}/>`,
     cart:`<path d="M4 8h7l5 22h20l5-16H13" fill="#e8f1fa" ${S}/><path d="M18 20h20M20 26h17M24 14v16M31 14v16" stroke="#7c95b3" stroke-width="2.2" fill="none"/><circle cx="19" cy="38" r="3.4" fill="#4b354b"/><circle cx="33" cy="38" r="3.4" fill="#4b354b"/>`,
     pan:`<circle cx="21" cy="26" r="15" fill="#5b4a6e" ${S}/><circle cx="21" cy="26" r="10.5" fill="#fffdf5" ${S}/><circle cx="21" cy="26" r="5" fill="#ffc83a" ${S}/><path d="M35 22l11-5v6l-10 5" fill="#8a5a3c" ${S}/>`,
@@ -218,12 +253,23 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     friedEgg:{e:'🍳',en:'fried egg',pt:'ovo frito',say:'a fried egg',base:'egg'},
     coldMilk:{e:'🥛',b:'❄️',en:'cold milk',pt:'leite gelado',say:'some cold milk',base:'milk'}
   };
+  if(PH2) Object.assign(ITEMS,{
+    redTomato:{e:'🍅',en:'',pt:'tomate vermelho',say:''},greenTomato:{e:'🍅',en:'',pt:'tomate verde',say:''},bigPotato:{e:'🥔',en:'',pt:'batata grande',say:''},smallPotato:{e:'🥔',en:'',pt:'batata pequena',say:''},
+    bakedBig:{e:'🥔',en:'',pt:'batata grande assada',say:'',bases:['bigPotato']},bakedSmall:{e:'🥔',en:'',pt:'batata pequena assada',say:'',bases:['smallPotato']},boiledEgg:{e:'🥚',en:'',pt:'ovo cozido',say:'',bases:['egg']},mixed:{e:'🥗',en:'',pt:'tomate e cenoura misturados',say:'',bases:['redTomato','carrot']}});
+  const bases = k => ITEMS[k].bases||(ITEMS[k].base?[ITEMS[k].base]:[k]);
   const icon = k => `<span class="ic">${svg(k)}</span>`;
-  const STATIONS = {
-    board:{accepts:'carrot',makes:'choppedCarrot',time:3,burn:null,verb:'chop',en:"The board is for carrots.",pt:'A tábua é para cenouras.',seen:'chop'},
-    stove:{accepts:'egg',makes:'friedEgg',time:4,burn:6,verb:'fry',en:"The stove is for eggs.",pt:'O fogão é para ovos.',seen:'fry'},
-    ice:{accepts:'milk',makes:'coldMilk',time:5,burn:null,verb:'fridge',en:"The ice bucket is for milk.",pt:'O balde de gelo é para leite.',seen:'fridge'}
+  const STATIONS = PH2 ? {
+    oven:{recipes:[{in:['bigPotato'],out:'bakedBig',time:6},{in:['smallPotato'],out:'bakedSmall',time:4}],time:5,burn:8,verb:'bake',en:'',pt:'O forno é para batatas.',seen:'bake'},
+    pot:{recipes:[{in:['egg'],out:'boiledEgg'}],time:5,burn:9,verb:'boil',en:'',pt:'A panela é para ovos.',seen:'boil'},
+    bowl:{recipes:[{in:['redTomato','carrot'],out:'mixed'}],time:3,burn:null,verb:'mix',en:'',pt:'A tigela mistura tomate e cenoura.',seen:'mix'}
+  } : {
+    board:{recipes:[{in:['carrot'],out:'choppedCarrot'}],time:3,burn:null,verb:'chop',en:"The board is for carrots.",pt:'A tábua é para cenouras.',seen:'chop'},
+    stove:{recipes:[{in:['egg'],out:'friedEgg'}],time:4,burn:6,verb:'fry',en:"The stove is for eggs.",pt:'O fogão é para ovos.',seen:'fry'},
+    ice:{recipes:[{in:['milk'],out:'coldMilk'}],time:5,burn:null,verb:'fridge',en:"The ice bucket is for milk.",pt:'O balde de gelo é para leite.',seen:'fridge'}
   };
+  /* multiconjunto a ⊆ b */
+  const msub=(a,b)=>{ const r=[...b]; for(const x of a){ const i=r.indexOf(x); if(i<0) return false; r.splice(i,1) } return true };
+  const takes=(def,ins)=>def.recipes.some(r=>msub(ins,r.in));
   const cast = [
     {portrait:'horse',names:['Sir Espresso','Professor Espresso','Don Cafetín','Don Cafecito']},
     {portrait:'sheep',names:['Lady Purl','Miss Woolworth','Doña Ovillo','Doña Madejita']},
@@ -239,37 +285,60 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   ];
   const localeIndex = {'en-GB':0,'en-US':1,'es-ES':2,'es-MX':3}[q.get('target')||'en-GB'] ?? 0;
   const people = cast.map(({portrait,names})=>({portrait,name:names[localeIndex]}));
-  const tiers = [
+  const tiers = PH2 ? [
+    [['apple','bakedSmall'],['redTomato','boiledEgg'],['bread','greenTomato']],
+    [['redTomato','redTomato','bakedBig'],['boiledEgg','mixed','apple'],['bakedSmall','greenTomato','greenTomato']],
+    [['mixed','boiledEgg','bakedBig'],['bakedBig','bakedSmall','boiledEgg'],['mixed','bakedSmall','greenTomato']]
+  ] : [
     [['apple','choppedCarrot'],['bread','coldMilk'],['apple','friedEgg']],
     [['bread','choppedCarrot','coldMilk'],['apple','friedEgg','coldMilk'],['choppedCarrot','friedEgg','bread']],
     [['choppedCarrot','friedEgg','coldMilk'],['friedEgg','coldMilk','apple'],['choppedCarrot','friedEgg','bread']]
   ];
-  const SPAWN = [0,16,34], PATIENCE = 110;
+  const SPAWN = PH2?[0,18,38]:[0,16,34], PATIENCE = PH2?135:110;
   /* Rodada dinâmica: ao entregar, o check aparece, some com fade e outro cliente pode ocupar a vaga (limite e prazo; mais difícil se o jogador vai bem). */
-  const MAX_CLIENTS = 6, LAST_SPAWN = 100, EXTRA_PATIENCE = 95, CHECK_MS = 2000, FADE_MS = 800;
+  const MAX_CLIENTS = 6, LAST_SPAWN = 100, EXTRA_PATIENCE = PH2?115:95, CHECK_MS = 2000, FADE_MS = 800;
   const shuffle = a => [...a].sort(() => Math.random()-.5);
-  const STORAGES = {cupboard:{en:'Cupboard',pt:'armário',items:['bread','egg','apple'],el:'cupboard'},fridge:{en:'Fridge',pt:'geladeira',items:['milk','carrot'],el:'coldbox'}};
+  const STORAGES = PH2 ? {shelf:{en:'Shelf',pt:'prateleira',items:['bread','apple'],el:'shelf'},basket:{en:'Basket',pt:'cesta',items:['redTomato','greenTomato','bigPotato','smallPotato'],el:'basket'},fridge:{en:'Fridge',pt:'geladeira',items:['egg','milk','carrot'],el:'coldbox'}}
+    : {cupboard:{en:'Cupboard',pt:'armário',items:['bread','egg','apple'],el:'cupboard'},fridge:{en:'Fridge',pt:'geladeira',items:['milk','carrot'],el:'coldbox'}};
   for(const k in ITEMS){ ITEMS[k].en=TX.items[k][0]; ITEMS[k].say=TX.items[k][1] }
   for(const k in STATIONS) STATIONS[k].en=TX.stMsg[k];
   for(const k in STORAGES) STORAGES[k].en=TX.store[k][0];
-  { const sl=(id,t)=>{ const el=$(id).querySelector('.slabel'); if(el&&el.firstChild) el.firstChild.nodeValue=t }; sl('board',TX.st.board); sl('stove',TX.st.stove); sl('ice',TX.st.ice); sl('cupboard',TX.store.cupboard[0]); sl('coldbox',TX.store.fridge[0]); const tb=document.querySelector('.tablebox .slabel'); if(tb&&tb.firstChild) tb.firstChild.nodeValue=TX.table;
+  if(PH2) buildPh2(); else { const sl=(id,t)=>{ const el=$(id).querySelector('.slabel'); if(el&&el.firstChild) el.firstChild.nodeValue=t }; sl('board',TX.st.board); sl('stove',TX.st.stove); sl('ice',TX.st.ice); sl('cupboard',TX.store.cupboard[0]); sl('coldbox',TX.store.fridge[0]); const tb=document.querySelector('.tablebox .slabel'); if(tb&&tb.firstChild) tb.firstChild.nodeValue=TX.table;
     document.documentElement.dataset.target=LOC; const ip=document.querySelector('#intro p'), io=document.querySelector('#intro ol');
     if(ES){ ip.innerHTML=ip.innerHTML.replace('inglês','espanhol') } io.innerHTML=io.innerHTML.replace('<b>Chop</b>','<b>'+TX.st.board+'</b>').replace('<b>Fry</b>','<b>'+TX.st.stove+'</b>').replace('<b>Chill</b>','<b>'+TX.st.ice+'</b>') }
   const STOCK = 4;
+  function buildPh2(){
+    document.documentElement.dataset.target=LOC; document.documentElement.dataset.phase='2'; window.__PH2INTRO=true;
+    const lab=(a,b)=>`<span class="slabel">${a}<small>${b}</small></span>`, k=document.querySelector('.kitchen'), table=document.querySelector('.tablebox'), sheet=$('sheet'), hand=$('handbar');
+    const stn=id=>`<button id="${id}" class="station" data-station="${id}" aria-label="${TX.stObj[id][0]} · ${TX.stObj[id][1]}: ${TX.st[id]}"><span class="art"></span><span class="sitem"></span>${lab(TX.st[id],TX.stPt[id])}<span class="sbar"><i></i></span></button>`;
+    const sto=(id,el,art,cold,key)=>`<button id="${el}" class="storage big${cold?' cold':''}" data-storage="${id}" aria-label="${TX.store[id][0]}"><span class="sart" style="background-image:url('art/${art}.svg')"></span>${lab(TX.store[id][0],key)}</button>`;
+    k.innerHTML=`<div class="tabs" role="tablist"><button class="tab on" id="tab0" role="tab" data-pane="0" aria-selected="true">${ES?'Despensa':'Pantry'}<small>despensa</small><i class="dot"></i></button><button class="tab" id="tab1" role="tab" data-pane="1" aria-selected="false">${ES?'Cocina':'Kitchen'}<small>cozinha</small><i class="dot"></i></button></div><div class="panes" id="panes"><div class="pane" role="tabpanel"><div class="pstores">${sto('shelf','shelf','shelf',false,'prateleira')}${sto('basket','basket','basket',false,'cesta')}${sto('fridge','coldbox','fridge',true,'geladeira')}</div></div><div class="pane" role="tabpanel"><div class="stations">${stn('oven')}${stn('pot')}${stn('bowl')}</div></div></div>`;
+    k.append(table,sheet,hand);
+    const tl=table.querySelector('.slabel'); tl.firstChild.nodeValue=TX.table; tl.querySelector('small').textContent='prato';
+    $('panes').addEventListener('scroll',()=>{ const p=$('panes'); setTab(Math.round(p.scrollLeft/Math.max(1,p.clientWidth))) },{passive:true});
+    const ip=document.querySelector('#intro p'), io=document.querySelector('#intro ol');
+    ip.innerHTML=UIEN?`<strong>Lexo:</strong> Three customers arrived! Read what each one asks for in ${TX.name}, prepare everything and serve.`:`<strong>Lexo:</strong> Três clientes chegaram! Leia o que cada um pede em ${ES?'espanhol':'inglês'}, prepare tudo e entregue.`;
+    io.innerHTML=UIEN?`<li>Swipe or tap the tabs: the <b>${ES?'Despensa':'Pantry'}</b> has the shelf, the basket and the fridge; the <b>${ES?'Cocina':'Kitchen'}</b> has the oven, the pot and the bowl.</li><li>Open a storage and take one ingredient (your hand holds only one). You go to the kitchen automatically. Use the <b>plate</b> to free your hands.</li><li><b>${TX.st.oven}</b> bakes potatoes, <b>${TX.st.pot}</b> boils eggs, <b>${TX.st.bowl}</b> mixes a red tomato with a carrot: put both in. The oven and the pot burn if you forget!</li><li>A red dot on a tab means something needs you there. Tap the customer who ordered the item.</li>`
+     :`<li>Deslize ou toque nas abas: a <b>${ES?'Despensa':'Pantry'}</b> tem prateleira, cesta e geladeira; a <b>${ES?'Cocina':'Kitchen'}</b> tem forno, panela e tigela.</li><li>Abra um móvel e pegue um ingrediente (só cabe um na mão). O jogo leva você para a cozinha. Use o <b>prato</b> para liberar as mãos.</li><li><b>${TX.st.oven}</b> assa batatas, <b>${TX.st.pot}</b> ferve ovos, <b>${TX.st.bowl}</b> mistura tomate vermelho e cenoura: coloque os dois. Forno e panela queimam se esquecer!</li><li>Um ponto vermelho numa aba avisa que algo precisa de você lá. Toque no cliente que pediu o item.</li>`;
+    const mini=document.querySelector('.hero .mini'); if(mini) mini.innerHTML='<span class="ic" data-i="cart"></span><span class="ic" data-i="bakedBig"></span><span class="ic" data-i="redTomato"></span>';
+    document.querySelectorAll('[data-i]').forEach(el=>{ el.innerHTML=svg(el.dataset.i) });
+  }
+  function setTab(i){ if(!state) return; state.pane=i; for(const j of [0,1]){ const t=$('tab'+j); t.classList.toggle('on',i===j); t.setAttribute('aria-selected',String(i===j)) } }
+  function showPane(i,smooth=true){ const p=$('panes'); if(!p) return; p.style.scrollBehavior=smooth?'':'auto'; p.scrollTo({left:i*p.clientWidth,behavior:smooth?'smooth':'auto'}); setTab(i) }
   let state, loop, countdownTimer, generation = 0, toastTimer;
   /* ---- helpers ---- */
   function toast(en,pt,kind=''){ const t=$('toast'); t.className='toast on '+kind; t.innerHTML=`<span>${en}${pt?`<small>${pt}</small>`:''}</span>`; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),2300); state && (state.idle=0) }
   function floatAt(el,text,cls=''){ const r=el.getBoundingClientRect(),f=document.createElement('div'); f.className='float '+cls; f.textContent=text; f.style.left=(r.left+r.width/2-14)+'px'; f.style.top=(r.top+8)+'px'; document.body.append(f); setTimeout(()=>f.remove(),1000) }
-  function speak(c){ try{ const say=c.need.map(n=>ITEMS[n].say), list=say.length>1?TX.join(say.slice(0,-1).join(', '),say.at(-1)):say[0]; const u=new SpeechSynthesisUtterance(TX.order(list)); u.lang=LOC; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u) }catch{} }
-  const remaining = c => c.need.filter(n=>!c.got.includes(n));
+  function speak(c){ try{ const groups=[]; c.need.forEach(n=>{ const g=groups.find(x=>x.n===n); g?g.c++:groups.push({n,c:1}) }); const say=groups.map(g=>g.c>1&&TX.pl&&TX.pl[g.n]?(TX.num[g.c]||g.c)+' '+TX.pl[g.n]:ITEMS[g.n].say), list=say.length>1?TX.join(say.slice(0,-1).join(', '),say.at(-1)):say[0]; const u=new SpeechSynthesisUtterance(TX.order(list)); u.lang=LOC; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u) }catch{} }
+  const remaining = c => { const got=[...c.got]; return c.need.filter(n=>{ const i=got.indexOf(n); if(i>=0){ got.splice(i,1); return false } return true }) };
   /* ---- setup ---- */
   function start(){
     signal('abort'); generation++; clearInterval(loop); clearTimeout(countdownTimer); try{speechSynthesis.cancel()}catch{} music.pause(); music.currentTime=0;
     const cast=shuffle(people).slice(0,3);
-    state={t:0,paused:true,untimed:state?.untimed||false,held:null,idle:0,st:{board:null,stove:null,ice:null},stock:{bread:STOCK,egg:STOCK,apple:STOCK,milk:STOCK,carrot:STOCK},table:[null,null,null],open:null,total:3,ending:false,success:0,missed:0,finished:0,seen:new Set(),
+    state={t:0,paused:true,untimed:state?.untimed||false,held:null,idle:0,st:PH2?{oven:null,pot:null,bowl:null}:{board:null,stove:null,ice:null},pane:0,stock:PH2?{bread:STOCK,apple:STOCK,redTomato:STOCK,greenTomato:STOCK,bigPotato:STOCK,smallPotato:STOCK,egg:STOCK,milk:STOCK,carrot:STOCK}:{bread:STOCK,egg:STOCK,apple:STOCK,milk:STOCK,carrot:STOCK},table:[null,null,null],open:null,total:3,ending:false,success:0,missed:0,finished:0,seen:new Set(),
       clients:tiers.map((tier,i)=>({person:cast[i],need:shuffle(tier)[0],got:[],spawn:SPAWN[i],patience:PATIENCE,visible:false,finished:false,el:null}))};
     $('summary').classList.add('hidden'); $('count').classList.add('hidden'); $('pausemenu').classList.add('hidden'); $('intro').classList.remove('hidden');
-    $('sheet').classList.add('hidden'); $('misscount').hidden=true; $('toast').classList.remove('on'); $('score').textContent='0'; $('begin').focus(); renderAll(true)
+    $('sheet').classList.add('hidden'); $('misscount').hidden=true; $('toast').classList.remove('on'); $('score').textContent='0'; $('begin').focus(); renderAll(true); if(PH2) showPane(0,false)
   }
   function begin(){
     const run=generation; $('intro').classList.add('hidden'); $('count').classList.remove('hidden'); let n=3;
@@ -287,7 +356,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
       if(c.visible && !c.finished && !state.untimed){ c.patience-=dt; if(c.patience<=0){ c.finished=true; c.left=true; state.finished++; state.missed++; sfx.left(); toast(TX.left(c.person.name),'Foi embora. Faça os itens demorados primeiro!','bad'); markLeft(c); retire(c) } }
     }
     for(const [id,s] of Object.entries(state.st)){ if(!s) continue; const def=STATIONS[id];
-      if(s.status==='working'){ s.t+=dt; if(s.t>=def.time){ s.status='ready'; s.t=0; sfx.ready(); toast(TX.ready(ITEMS[def.makes].en),'Pronto! Toque para pegar.','good') } }
+      if(s.status==='working'){ s.t+=dt; if(s.t>=s.time){ s.status='ready'; s.t=0; sfx.ready(); toast(TX.ready(ITEMS[s.out].en),'Pronto! Toque para pegar.','good') } }
       else if(s.status==='ready' && def.burn){ s.t+=dt; if(!s.warned&&s.t>=def.burn*.5){ s.warned=true; sfx.warn(); toast(TX.warn,'','bad') } if(s.t>=def.burn){ s.status='burnt'; sfx.burnt(); toast(TX.burnt,'Queimou! Toque para descartar.','bad') } } }
     renderAll(false);
     checkEnd();
@@ -312,7 +381,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     $('result').textContent=state.success+'/'+state.total; $('served').textContent=state.success; $('missed').textContent=state.missed;
     $('market-result-title').textContent=state.success===state.total?'Mercado concluído!':'Rodada concluída!'; $('market-confetti').replaceChildren();
     if(state.success>0){ for(let i=0;i<24;i++){ const bit=document.createElement('i'); bit.style.left=(i*37%100)+'%'; bit.style.animationDelay=(i%7)*.09+'s'; bit.style.background=['#e2af4c','#8269c1','#55b6a2','#e97c79'][i%4]; $('market-confetti').append(bit) } }
-    const done=[state.seen.has('chop')&&icon('choppedCarrot')+' '+TX.verb.chop,state.seen.has('fry')&&icon('friedEgg')+' '+TX.verb.fry,state.seen.has('fridge')&&icon('coldMilk')+' '+TX.verb.fridge].filter(Boolean);
+    const CH=PH2?[['bake','bakedBig'],['boil','boiledEgg'],['mix','mixed']]:[['chop','choppedCarrot'],['fry','friedEgg'],['fridge','coldMilk']]; const done=CH.filter(([v])=>state.seen.has(v)).map(([v,ic])=>icon(ic)+' '+TX.verb[v]);
     $('review').innerHTML=done.length?`<b>Ações praticadas</b><span class="chips">${done.map(d=>`<em>${d}</em>`).join('')}</span><small>Dica: comece pelo que demora mais!</small>`:'Leia cada pedido e prepare os itens enquanto outros cozinham.';
     const run=generation; $('count-label').textContent='Fim!'; $('count').classList.remove('hidden');
     countdownTimer=setTimeout(()=>{ if(run!==generation) return; $('count').classList.add('hidden'); $('summary').classList.remove('hidden'); signal('results'); $('again').focus() },1100)
@@ -326,7 +395,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     if(state.paused||!state.open) return; state.idle=0;
     if(state.held){ toast(TX.hands,'Mãos ocupadas. Deixe o item na mesa primeiro.','bad'); sfx.bad(); shake($('handbar')); return }
     if(!state.stock[k]){ toast(TX.gone,'Acabou!','bad'); sfx.bad(); return }
-    state.stock[k]--; state.held=k; state.open=null; sfx.pick(); renderAll(true)
+    state.stock[k]--; state.held=k; state.open=null; sfx.pick(); renderAll(true); if(PH2) showPane(1)
   }
   function useTable(i){
     if(state.paused) return; state.idle=0; const slot=state.table[i];
@@ -339,13 +408,17 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   function useStation(id){
     if(state.paused) return; state.idle=0; state.open=null; const def=STATIONS[id], s=state.st[id], el=$(id);
     if(s && state.held===null){
-      if(s.status==='ready'){ state.held=def.makes; state.st[id]=null; state.seen.add(def.seen); sfx.pick(); renderAll(true); return }
+      if(s.status==='ready'){ state.held=s.out; state.st[id]=null; state.seen.add(def.seen); sfx.pick(); renderAll(true); return }
       if(s.status==='burnt'){ state.st[id]=null; sfx.put(); toast(TX.thrown,'Descartado. Pegue outro ingrediente.'); renderAll(true); return }
+      if(s.status==='loading'){ state.held=s.ins.pop(); if(!s.ins.length) state.st[id]=null; sfx.pick(); renderAll(true); return }
       toast(TX.still,'Ainda cozinhando. Faça outra coisa enquanto espera!'); return }
-    if(state.held===null){ toast(TX.openFirst(TX.store.cupboard[1],TX.store.fridge[1]),'Abra o armário ou a geladeira para pegar um ingrediente.'); shake(el); return }
-    if(s){ toast(TX.busy,'Ocupado. Espere ou use outra estação.','bad'); sfx.bad(); shake(el); return }
-    if(state.held!==def.accepts){ toast(def.en,def.pt,'bad'); sfx.bad(); shake(el); return }
-    state.st[id]={item:state.held,status:'working',t:0}; state.held=null; (id==='board'?sfx.chop:id==='stove'?sfx.sizzle:sfx.put)(); renderAll(true)
+    if(state.held===null){ toast(PH2?TX.openFirst():TX.openFirst(TX.store.cupboard[1],TX.store.fridge[1]),PH2?'Abra a prateleira, a cesta ou a geladeira para pegar um ingrediente.':'Abra o armário ou a geladeira para pegar um ingrediente.'); shake(el); return }
+    if(s && s.status!=='loading'){ toast(TX.busy,'Ocupado. Espere ou use outra estação.','bad'); sfx.bad(); shake(el); return }
+    const ins=[...(s?.ins||[]),state.held];
+    if(!takes(def,ins)){ toast(def.en,def.pt,'bad'); sfx.bad(); shake(el); return }
+    const full=def.recipes.find(r=>r.in.length===ins.length&&msub(ins,r.in));
+    state.st[id]=full?{ins,item:ins[0],out:full.out,time:full.time||def.time,status:'working',t:0}:{ins,item:ins[0],status:'loading',t:0}; state.held=null;
+    (id==='board'||id==='bowl'?sfx.chop:id==='stove'||id==='pot'||id==='oven'?sfx.sizzle:sfx.put)(); renderAll(true)
   }
   function useClient(i){
     if(state.paused) return; state.idle=0; const c=state.clients[i]; if(!c.visible||c.finished) return;
@@ -358,19 +431,20 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   /* ---- render ---- */
   function hintText(){
     const live=state.clients.find(c=>c.visible&&!c.finished); if(!live) return null; const need=remaining(live), h=state.held;
-    const stationFor=k=>Object.entries(STATIONS).find(([,d])=>d.makes===k)?.[0];
-    if(h&&need.includes(h)) return [TX.tap(live.person.name),'Toque no cliente para entregar.'];
-    for(const n of need){ const sid=stationFor(n); if(sid){ const s=state.st[sid]; if(s?.item&&STATIONS[sid].makes===n&&s.status==='ready'&&!h) return [TX.takeIt(ITEMS[n].en),'Pegue o item pronto.'] } }
-    if(h){ const sid=Object.entries(STATIONS).find(([,d])=>d.accepts===h)?.[0]; if(sid&&need.some(n=>ITEMS[n].base===h)) return [TX.putIn(TX.stName[sid]),'Coloque na estação que brilha.']; return [TX.hold,'Quem pediu isso? Ou devolva.'] }
-    for(const n of need){ const b=ITEMS[n].base; if(b&&Object.values(state.st).some(s=>s?.item===b&&s.status==='working')) continue; const base=b||n,sto=Object.values(STORAGES).find(x=>x.items.includes(base));return [TX.open(TX.store[Object.keys(STORAGES).find(k=>STORAGES[k]===sto)][1],ITEMS[base].say),'Abra o '+sto.pt+' e pegue '+ITEMS[base].pt+'.'] }
-    return [TX.almost,'Quase! Aguarde o preparo.']
+    if(h&&need.includes(h)) return [TX.tap(live.person.name),'Toque no cliente para entregar.','client'];
+    for(const n of need){ if(!h&&Object.values(state.st).some(s=>s&&s.out===n&&s.status==='ready')) return [TX.takeIt(ITEMS[n].en),'Pegue o item pronto.','kitchen'] }
+    if(h){ const sid=Object.entries(STATIONS).find(([id,d])=>takes(d,[...(state.st[id]?.ins||[]),h]))?.[0]; if(sid&&need.some(n=>bases(n).includes(h))) return [TX.putIn(TX.stName[sid]),'Coloque na estação que brilha.','kitchen']; return [TX.hold,'Quem pediu isso? Ou devolva.','kitchen'] }
+    const inside=Object.values(state.st).flatMap(s=>s&&s.status!=='ready'&&s.status!=='burnt'?s.ins:[]).concat(state.table.filter(Boolean));
+    for(const n of need){ if(Object.values(state.st).some(s=>s&&s.out===n&&s.status==='working')) continue; const bs=bases(n); let b=null; for(const x of bs){ const i=inside.indexOf(x); if(i>=0) inside.splice(i,1); else if(!b) b=x }
+      if(!b) continue; const key=Object.keys(STORAGES).find(k=>STORAGES[k].items.includes(b)); return [TX.open(TX.store[key][1],ITEMS[b].say),'Abra '+(ES?'o ':'')+STORAGES[key].pt+' e pegue '+ITEMS[b].pt+'.','pantry'] }
+    return [TX.almost,'Quase! Aguarde o preparo.','kitchen']
   }
   /* Nunca falta ingrediente para os pedidos ainda abertos: repõe o que faltar (queimado, descartado ou devolvido). */
   function ensureStock(){
-    const base=k=>ITEMS[k].base||k, need={}, have={};
-    for(const c of state.clients){ if(c.finished) continue; for(const n of remaining(c)) need[base(n)]=(need[base(n)]||0)+1 }
-    const inPlay=[state.held,...state.table,...Object.values(state.st).map(x=>x&&x.status!=='burnt'?(x.status==='ready'?STATIONS_OUT[x.item]||x.item:x.item):null)];
-    for(const k of inPlay) if(k) have[base(k)]=(have[base(k)]||0)+1;
+    const need={}, have={};
+    for(const c of state.clients){ if(c.finished) continue; for(const n of remaining(c)) for(const b of bases(n)) need[b]=(need[b]||0)+1 }
+    const inPlay=[state.held,...state.table,...Object.values(state.st).flatMap(x=>!x||x.status==='burnt'?[]:x.status==='ready'?[x.out]:x.ins)];
+    for(const k of inPlay) if(k) for(const b of bases(k)) have[b]=(have[b]||0)+1;
     for(const k of Object.keys(state.stock)){ const missing=(need[k]||0)-((have[k]||0)+state.stock[k]); if(missing>0) state.stock[k]+=missing }
   }
   const STATIONS_OUT={egg:'friedEgg',carrot:'choppedCarrot',milk:'coldMilk'};
@@ -389,26 +463,27 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
     });
     $('score').textContent=state.success; $('total').textContent=state.total;
     /* stations */
-    for(const [id,def] of Object.entries(STATIONS)){ const el=$(id),s=state.st[id]; const item=s?(s.status==='working'?s.item:s.status==='ready'?def.makes:null):null;
+    for(const [id,def] of Object.entries(STATIONS)){ const el=$(id),s=state.st[id]; const item=s?(s.status==='ready'?s.out:s.status==='burnt'?null:s.ins[0]):null;
       el.querySelector('.sitem').innerHTML=s?(s.status==='burnt'?'<span class="ic">'+svg('smoke')+'</span>':icon(item)):'';
-      el.querySelector('.sbar i').style.width=s?(s.status==='working'?(s.t/def.time*100):s.status==='ready'&&def.burn?(100-s.t/def.burn*100):100)+'%':'0%';
+      el.querySelector('.sbar i').style.width=s?(s.status==='loading'?0:s.status==='working'?(s.t/s.time*100):s.status==='ready'&&def.burn?(100-s.t/def.burn*100):100)+'%':'0%';
       el.querySelector('.sbar i').style.background=s?.status==='ready'&&def.burn&&s.t>def.burn*.75?'#e5483a':s?.status==='ready'&&def.burn&&s.t>def.burn*.5?'#ef7d3c':s?.status==='burnt'?'#e5645a':s?.status==='ready'?'#52b788':'#f4cf79';
-      el.classList.toggle('working',s?.status==='working'); el.classList.toggle('take',(s?.status==='ready'&&!h)||(s?.status==='burnt'&&!h)); el.classList.toggle('burnt',s?.status==='burnt'); el.classList.toggle('warn',!!(s?.status==='ready'&&def.burn&&s.t>def.burn*.5)); el.classList.toggle('danger',!!(s?.status==='ready'&&def.burn&&s.t>def.burn*.75));
-      el.classList.toggle('ok',!!h&&!s&&h===def.accepts); el.classList.toggle('dim',!!h&&(!!s||h!==def.accepts)&&!(s?.status==='ready')) }
+      el.classList.toggle('working',s?.status==='working'); el.classList.toggle('take',(s?.status==='ready'&&!h)||(s?.status==='burnt'&&!h)||(s?.status==='loading'&&!h)); el.classList.toggle('burnt',s?.status==='burnt'); el.classList.toggle('warn',!!(s?.status==='ready'&&def.burn&&s.t>def.burn*.5)); el.classList.toggle('danger',!!(s?.status==='ready'&&def.burn&&s.t>def.burn*.75));
+      const fits=!!h&&(!s||s.status==='loading')&&takes(def,[...(s?.ins||[]),h]); el.classList.toggle('ok',fits); el.classList.toggle('dim',!!h&&!fits&&!(s?.status==='ready')) }
     /* storages, table, sheet */
-    const needBase=(()=>{const live=state.clients.find(c=>c.visible&&!c.finished);return live?remaining(live).map(n=>ITEMS[n].base||n):[]})();
+    const needBase=(()=>{const live=state.clients.find(c=>c.visible&&!c.finished);return live?remaining(live).flatMap(n=>bases(n)):[]})();
     for(const [id,sto] of Object.entries(STORAGES)){ const el=$(sto.el); el.classList.toggle('open',state.open===id); el.classList.toggle('need',!h&&!state.open&&state.success===0&&needBase.some(b=>sto.items.includes(b))) }
-    const slotsHtml=state.table.map((it,i)=>`<button class="slot${it?' has':h?' free':''}" data-slot="${i}" aria-label="Mesa ${i+1}">${it?icon(it):''}</button>`).join(''); if(slotsHtml!==renderAll.sl){ renderAll.sl=slotsHtml; $('slots').innerHTML=slotsHtml }
+    const slotsHtml=state.table.map((it,i)=>`<button class="slot${it?' has':h?' free':''}" data-slot="${i}" aria-label="${PH2?TX.table:'Mesa'} ${i+1}">${it?icon(it):''}</button>`).join(''); if(slotsHtml!==renderAll.sl){ renderAll.sl=slotsHtml; $('slots').innerHTML=slotsHtml }
     const open=state.open?STORAGES[state.open]:null; $('sheet').classList.toggle('hidden',!open);
     if(open){ $('sheettitle').textContent=open.en+' · '+open.pt; const sh=open.items.map(k=>`<button class="sitemb" data-take="${k}" ${state.stock[k]&&!h?'':'disabled'} aria-label="${ITEMS[k].en}">${icon(k)}<span>${ITEMS[k].en}</span><small>${ITEMS[k].pt}</small><span class="cnt">${state.stock[k]}</span></button>`).join(''); if(sh!==renderAll.sh){ renderAll.sh=sh; $('sheetitems').innerHTML=sh } }
     /* hand */
     $('handslot').innerHTML=h?icon(h):''; $('handslot').classList.toggle('has',!!h); $('handbar').classList.toggle('full',!!h); $('drop').classList.toggle('hidden',!h);
-    $('handtext').innerHTML=h?`${ITEMS[h].en}<small>${ITEMS[h].pt} · toque numa estação ou cliente</small>`:'Mãos livres<small>Abra o armário ou a geladeira</small>';
+    $('handtext').innerHTML=h?`${ITEMS[h].en}<small>${ITEMS[h].pt} · toque numa estação ou cliente</small>`:'Mãos livres<small>'+(PH2?'Abra a prateleira, a cesta ou a geladeira':'Abra o armário ou a geladeira')+'</small>';
     /* hint */
-    const hint=!state.paused?hintText():null, show=hint&&(state.success===0||state.idle>9); $('hint').classList.toggle('on',!!show); if(show) $('hint').innerHTML=`${hint[0]}<small>${hint[1]}</small>`
+    const hint=!state.paused?hintText():null, show=hint&&(state.success===0||state.idle>9); $('hint').classList.toggle('on',!!show); if(show) $('hint').innerHTML=`${hint[0]}<small>${hint[1]}</small>`;
+    if(PH2){ const kAttn=Object.values(state.st).some(x=>x&&(x.status==='ready'||x.status==='burnt')), pAttn=!h&&!kAttn&&!!hint&&hint[2]==='pantry'; $('tab1').classList.toggle('attn',state.pane===0&&kAttn); $('tab0').classList.toggle('attn',state.pane===1&&pAttn) }
   }
   /* ---- input ---- */
-  $('app').addEventListener('click',e=>{ const tk=e.target.closest('[data-take]'); if(tk){ takeFrom(tk.dataset.take); return } const so=e.target.closest('[data-storage]'); if(so){ openStorage(so.dataset.storage); return } const sl=e.target.closest('[data-slot]'); if(sl){ useTable(Number(sl.dataset.slot)); return } if(e.target.id==='sheet'||e.target.closest('#sheetclose')){ state.open=null; renderAll(true); return } const st=e.target.closest('.station'); if(st){ useStation(st.dataset.station); return } if(e.target.closest('#drop')){ if(state.held&&!state.paused){ state.held=null; sfx.put(); state.idle=0; renderAll(true) } } });
+  $('app').addEventListener('click',e=>{ const tb=e.target.closest('[data-pane]'); if(tb){ showPane(Number(tb.dataset.pane)); return } const tk=e.target.closest('[data-take]'); if(tk){ takeFrom(tk.dataset.take); return } const so=e.target.closest('[data-storage]'); if(so){ openStorage(so.dataset.storage); return } const sl=e.target.closest('[data-slot]'); if(sl){ useTable(Number(sl.dataset.slot)); return } if(e.target.id==='sheet'||e.target.closest('#sheetclose')){ state.open=null; renderAll(true); return } const st=e.target.closest('.station'); if(st){ useStation(st.dataset.station); return } if(e.target.closest('#drop')){ if(state.held&&!state.paused){ state.held=null; sfx.put(); state.idle=0; renderAll(true) } } });
   $('pause').addEventListener('click',()=>{ if(state.paused&&!$('intro').classList.contains('hidden')) return; state.paused=true; $('pausemenu').classList.remove('hidden'); $('resume').focus() });
   $('resume').addEventListener('click',()=>{ $('pausemenu').classList.add('hidden'); state.paused=false });
   $('restart').addEventListener('click',()=>{ start() });
@@ -437,7 +512,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
   const walk=n=>{ const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;const todo=[];while(x=w.nextNode())todo.push(x);
     for(const t of todo){ const v=fix(t.nodeValue); if(v!==t.nodeValue) t.nodeValue=v; const el=t.parentElement; if(el&&el.tagName==='SMALL'&&/[áàâãéêíóôõúç]|·|^[a-zà-ú ]+$/i.test(t.nodeValue)&&!/[A-Z][a-z]+ (the|it|a)\b/.test(t.nodeValue)&&!Object.values(D).includes(t.nodeValue.trim())) el.style.display='none' } };
   const attrs=()=>document.querySelectorAll('[aria-label]').forEach(e=>{const a=e.getAttribute('aria-label'); const v=D[a]||a.replace(/ · [^:]*/,'').replace(/: cortar$/,'').replace(/: fritar$/,''); if(v!==a) e.setAttribute('aria-label',v)});
-  const intro=()=>{ const art=document.querySelector('#intro article'); if(!art) return; const p=art.querySelector('p'); if(p) p.innerHTML=INTRO.p.replace('in English','in '+TXW.name); const ol=art.querySelector('ol'); if(ol){ const w=window.__TXLABELS||{}; ol.innerHTML=INTRO.ol.replace('<b>Chop</b>','<b>'+(w.board||'Chop')+'</b>').replace('<b>Fry</b>','<b>'+(w.stove||'Fry')+'</b>').replace('<b>Chill</b>','<b>'+(w.ice||'Chill')+'</b>') } const hero=art.querySelector('.hero'); if(hero) hero.setAttribute('aria-label','Lexo presents the market') };
+  const intro=()=>{ if(window.__PH2INTRO) return; const art=document.querySelector('#intro article'); if(!art) return; const p=art.querySelector('p'); if(p) p.innerHTML=INTRO.p.replace('in English','in '+TXW.name); const ol=art.querySelector('ol'); if(ol){ const w=window.__TXLABELS||{}; ol.innerHTML=INTRO.ol.replace('<b>Chop</b>','<b>'+(w.board||'Chop')+'</b>').replace('<b>Fry</b>','<b>'+(w.stove||'Fry')+'</b>').replace('<b>Chill</b>','<b>'+(w.ice||'Chill')+'</b>') } const hero=art.querySelector('.hero'); if(hero) hero.setAttribute('aria-label','Lexo presents the market') };
   document.title=D['Mercado Encantado — Lexorune']; intro(); walk(document.body); attrs();
   new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData'){ const v=fix(m.target.nodeValue); if(v!==m.target.nodeValue) m.target.nodeValue=v } else m.addedNodes.forEach(n=>{ if(n.nodeType===1) walk(n); else if(n.nodeType===3){ const v=fix(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v } }) } }).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();

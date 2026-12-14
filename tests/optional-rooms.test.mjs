@@ -172,7 +172,7 @@ test("book completion keeps rating optional and separates review and restart act
 });
 
 
-import {mercadoPreviewGames} from "../src/lib/collections/mercado-encantado.ts";
+import {mercadoPreviewGames,mercadoPhase2Games} from "../src/lib/collections/mercado-encantado.ts";
 test("market prototype is real, sandboxed and editorial only; all engines use immersive viewport",()=>{
  assert.equal(mercadoPreviewGames.length,4);for(const g of mercadoPreviewGames){assert.ok(validCollectionItem(g));assert.ok(g.requiredPhases.includes("island.need"));assert.ok(!collectionCatalogue.some(x=>x.id===g.id));}
  const html=read("public/collections/games/mercado-encantado/index.html");assert.match(html,/textContent=goWord;signal\('start'\)/);assert.match(html,/portrait-capybara/);assert.match(html,/portrait-horse/);assert.match(html,/portrait-sheep/);assert.match(html,/portrait-goose/);
@@ -228,4 +228,14 @@ test("book 2 Whose Bag Is It? covers the whole Vila, has no es-MX and keeps comp
   const gl=book.pages.flat().flatMap(s=>s.glossary??[]);assert.ok(gl.some(x=>!x.phaseId),"complementary terms are clickable");assert.ok(gl.some(x=>x.phaseId));
  }
  assert.equal(whoseBagBooks[0].title,"Whose Bag Is It?");assert.equal(whoseBagBooks[2].title,"¿De quién es la mochila?");
+});
+
+test("Mercado Encantado phase 2 is a separate preview entry for en-GB, en-US and es-ES with pantry/kitchen tabs",()=>{
+ assert.deepEqual(mercadoPhase2Games.map(g=>g.locale),["en-GB","en-US","es-ES"]);
+ for(const g of mercadoPhase2Games){assert.ok(validCollectionItem(g));assert.ok(g.requiredPhases.includes("village.ability"));assert.ok(g.id.includes("-phase2-"));assert.ok(!collectionCatalogue.some(x=>x.id===g.id));}
+ const html=read("public/collections/games/mercado-encantado/index.html");
+ for(const f of ["oven","pot","bowl"])assert.ok(html.includes("art/"+f+".svg"));assert.match(html,/sto\('shelf','shelf','shelf'/);assert.match(html,/sto\('basket','basket','basket'/);
+ for(const f of ["oven","pot","bowl","shelf","basket"])assert.ok(read("public/collections/games/mercado-encantado/art/"+f+".svg").includes("<svg"));
+ assert.match(html,/PH2 = q.get\('phase'\)==='2'/);assert.match(html,/data-pane/);
+ assert.match(read("src/MercadoEncantado.tsx"),/&phase=2/);assert.match(read("src/StudioSpaces.tsx"),/mercadoPhase2Games/);
 });
