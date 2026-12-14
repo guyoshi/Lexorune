@@ -37,16 +37,33 @@ Deno.serve(async req=>{
  if(!contract.data?.enabled||!adult||!provider)return reply({state:!contract.data?.enabled?"calibrating":!adult?"adult_only":"unavailable"});
  const eligible=await admin.rpc("lexorune_guardian_eligible_v2",{p_adventure:b.adventure,p_user:uid,p_locale:locale});if(eligible.error)return reply({error:"unavailable"},503);
  if(eligible.data!==true)return reply({state:"preparation_required"});
- if(b.action==="status")return reply({state:"ready"});
+ if(b.action==="status"){
+  // A read-only resume must never allocate a new attempt or rotate the form.
+  const active=await admin.from("guardian_assessment_runs").select("id").eq("adventure_id",b.adventure).eq("user_id",uid).eq("target_locale",locale).eq("world_id","island").eq("content_revision",officialRevision).is("completed_at",null).maybeSingle();
+  if(active.error)return reply({error:"unavailable"},503);
+  if(active.data)b.run=active.data.id;
+  else {
+   const last=await admin.from("guardian_assessment_runs").select("id").eq("adventure_id",b.adventure).eq("user_id",uid).eq("target_locale",locale).eq("world_id","island").eq("content_revision",officialRevision).not("completed_at","is",null).order("started_at",{ascending:false}).limit(1).maybeSingle();
+   if(last.error)return reply({error:"unavailable"},503);
+   if(!last.data)return reply({state:"ready"});
+   b.run=last.data.id;
+  }
+ }
  if(b.action==="start"){const started=await admin.rpc("lexorune_guardian_begin_v2",{p_adventure:b.adventure,p_user:uid,p_locale:locale});if(started.error||!uuid(started.data))return reply({error:"start_unavailable"},409);b.run=started.data;}
  if(!uuid(b.run))return reply({error:"invalid_run"},400);
  const run=await admin.from("guardian_assessment_runs").select("id,form,completed_at").eq("id",b.run).eq("adventure_id",b.adventure).eq("user_id",uid).eq("target_locale",locale).eq("world_id","island").eq("content_revision",officialRevision).maybeSingle();
  if(run.error||!run.data)return reply({error:"scope"},403);
  const receipts=await admin.from("guardian_assessment_receipts").select("ordinal,result,modality").eq("run_id",b.run).order("ordinal");if(receipts.error||!receipts.data)return reply({error:"unavailable"},503);
  const ordinal=receipts.data.length;if(receipts.data.some((r,i)=>r.ordinal!==i)||ordinal>13)return reply({error:"history"},409);
- if(run.data.completed_at||ordinal===13){return reply({state:"finished",run:b.run,results:receipts.data.map(r=>({...r,phase:officialTask(run.data.form,r.ordinal,locale).phase}))});}
+ if(run.data.completed_at||ordinal===13){
+  // A concurrent final submission may have committed after the first rescue lookup.
+  const confirmed=await admin.from("guardian_rescues").select("run_id").eq("adventure_id",b.adventure).eq("user_id",uid).eq("target_locale",locale).eq("world_id","island").eq("resident_id","rabbit").maybeSingle();
+  if(confirmed.error)return reply({error:"unavailable"},503);
+  if(confirmed.data)return reply({state:"rescued"});
+  return reply({state:"finished",run:b.run,results:receipts.data.map(r=>({...r,phase:officialTask(run.data.form,r.ordinal,locale).phase}))});
+ }
  const f=run.data.form,t=officialTask(f,ordinal,locale),view=()=>reply({state:"task",run:b.run,task:publicTask(f,ordinal,locale)});
- if(b.action==="start"||b.action==="task")return view();
+ if(b.action==="start"||b.action==="task"||b.action==="status")return view();
  if(!Number.isInteger(b.ordinal)||b.ordinal!==ordinal)return reply({error:"stale_step"},409);
  if(b.action==="audio"){
   const phrases=audioPhrases(f,ordinal,locale);if(!phrases.length)return reply({error:"no_audio"},400);
@@ -59,6 +76,10 @@ Deno.serve(async req=>{
  let result:"correct"|"incorrect"|"uncertain",evidence:string;
  if(b.action==="text"){
   if(multipart||t.modality==="speaking")return reply({error:"audio_required"},400);
+  if(t.modality==="listening"){
+   const delivered=await admin.from("guardian_audio_deliveries").select("ordinal").eq("run_id",b.run).eq("ordinal",ordinal).maybeSingle();
+   if(delivered.error||!delivered.data)return reply({error:"audio_required"},409);
+  }
   result=gradeOfficialText(f,ordinal,locale,b.answer);evidence=t.modality==="listening"?"server_audio":"server_text";
  }else{
   const audio=form?.get("audio");
