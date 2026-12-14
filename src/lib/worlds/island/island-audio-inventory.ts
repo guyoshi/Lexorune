@@ -1,3 +1,4 @@
+import {contextualTaskData} from "./contextual-listening.ts";
 import {exerciseVariants} from "../../exercise-library.ts";
 import {greetingSegments} from "./greet-next.ts";
 import {islandReferenceLessons,referenceChunks,referenceActivities} from "./reference-lessons.ts";
@@ -16,6 +17,7 @@ export async function islandAudioInventory(){
   const chunks=id==="island.greet"?greetingSegments(v).flat().map(x=>x.chunk):referenceChunks(id,v);
   for(const c of chunks)await add(v,target(c,v),id,"model");
   for(const mode of ["practice","transfer","retention"] as const)for(const a of id==="island.greet"?contextualGreetingActivities(v,mode):referenceActivities(id,v,mode))if(a.kind==="listen"||a.kind==="discover"||a.kind==="repeat")await add(v,target(a.chunk,v),id,mode);
+  const context=contextualTaskData(id,v);if(context)await add(v,context.sentence,id,"contextual-listening");
   const turns=dialogueTurns(id);
   for(const t of turns)for(const k of t.audio)await add(v,target(dialogueChunk(k,v),v),id,"dialogue");
   if(turns[0]?.kind==="speak")for(const k of turns[0].answers)for(const alias of dialogueAliases(k,v)){
