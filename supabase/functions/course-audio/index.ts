@@ -1,3 +1,4 @@
+import {courseVoicePools,courseVoiceFor,voiceApprovalPayload} from "./voice-policy.ts";
 import {resolveFishModel} from "./model-policy.ts";
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {catalogue} from "./catalog.ts";
@@ -8,7 +9,8 @@ function config(){
  let voices:Record<string,string>={};try{const v=JSON.parse(Deno.env.get("FISH_AUDIO_VOICES_JSON")??"{}");if(v&&typeof v==="object"&&!Array.isArray(v))voices=Object.fromEntries(audioLocales.filter(l=>typeof v[l]==="string"&&/^[a-zA-Z0-9_-]{1,128}$/.test(v[l])).map(l=>[l,v[l]]));}catch{}
  const {model,modelValid,pricePerMillion}=resolveFishModel(Deno.env.get("FISH_AUDIO_MODEL")??"");
  const maxBytes=Number(Deno.env.get("FISH_AUDIO_MAX_TOTAL_BYTES")??"0");
- return {voices,model,modelValid,pricePerMillion,maxBytes,paidConfirmed:Deno.env.get("FISH_AUDIO_PAID_CONFIRMED")==="true",budgetValid:Number.isSafeInteger(maxBytes)&&maxBytes>0&&maxBytes<=10000000,keyPresent:!!Deno.env.get("FISH_AUDIO_API_KEY"),enabled:Deno.env.get("FISH_AUDIO_GENERATION_ENABLED")==="true",approved:Deno.env.get("FISH_AUDIO_APPROVED_CATALOG")??""};
+ const voiceConfig=courseVoicePools(Deno.env.get("FISH_AUDIO_VOICE_POOLS_JSON")??"",voices);
+ return {voices,...voiceConfig,model,modelValid,pricePerMillion,maxBytes,paidConfirmed:Deno.env.get("FISH_AUDIO_PAID_CONFIRMED")==="true",budgetValid:Number.isSafeInteger(maxBytes)&&maxBytes>0&&maxBytes<=10000000,keyPresent:!!Deno.env.get("FISH_AUDIO_API_KEY"),enabled:Deno.env.get("FISH_AUDIO_GENERATION_ENABLED")==="true",approved:Deno.env.get("FISH_AUDIO_APPROVED_CATALOG")??""};
 }
 function adminClient(){
  let secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??"";
@@ -32,17 +34,17 @@ Deno.serve(async req=>{
   const raw=await req.text();if(raw.length>1024)return reply({error:"size"},400);
   const body=JSON.parse(raw);const c=config(),cat=await cache;
   // Approval includes catalogue, voice IDs and model. No paid call without explicit server-side activation.
-  const digest=await sha256(JSON.stringify([cat.digest,c.model,audioLocales.map(l=>c.voices[l]??"")]));
-  const enabled=c.enabled&&c.keyPresent&&c.modelValid&&(c.model==="s3-pro-free"||c.paidConfirmed)&&c.budgetValid&&c.approved===digest&&audioLocales.every(l=>!!c.voices[l]);
+  const digest=await sha256(JSON.stringify([cat.digest,c.model,voiceApprovalPayload(c.pools,c.voices)]));
+  const enabled=c.enabled&&c.keyPresent&&c.modelValid&&(c.model==="s3-pro-free"||c.paidConfirmed)&&c.budgetValid&&c.approved===digest&&c.validConfig&&audioLocales.every(l=>!!c.pools[l]?.length);
   if(body.action==="plan"){
    const ledger=await admin.from("audio_generation_ledger").select("asset_key,state,bytes,model,voice_id").limit(10000);if(ledger.error)return reply({error:"ledger"},503);
    const map=new Map(ledger.data.map(row=>[row.asset_key,row]));
-   return reply({admin:true,enabled,keyConfigured:c.keyPresent,model:c.model,pricePerMillion:c.modelValid?c.pricePerMillion:null,voices:audioLocales.map(l=>({locale:l,configured:!!c.voices[l]})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:cat.rows.map(r=>{const previous=map.get(r.key);return {...r,state:previous?.state??"missing",generatedModel:previous?.model??null,configurationChanged:!!previous&&(previous.model!==c.model||previous.voice_id!==c.voices[r.locale])};})});
+   return reply({admin:true,enabled,keyConfigured:c.keyPresent,model:c.model,pricePerMillion:c.modelValid?c.pricePerMillion:null,voices:audioLocales.map(l=>({locale:l,configured:!!c.pools[l]?.length,count:c.pools[l]?.length??0})),digest,maxBytes:c.budgetValid?c.maxBytes:0,usedBytes:ledger.data.reduce((sum,r)=>sum+Number(r.bytes),0),rows:cat.rows.map(r=>{const previous=map.get(r.key);const plannedVoice=courseVoiceFor(r.key,r.locale,c.pools);return {...r,plannedVoice,state:previous?.state??"missing",generatedModel:previous?.model??null,configurationChanged:!!previous&&(previous.model!==c.model||previous.voice_id!==plannedVoice)};})});
   }
   if(body.action!=="generate"||typeof body.key!=="string"||body.confirm!==true)return reply({error:"action"},400);
   if(!enabled)return reply({error:"generation_disabled"},409);
   const asset=cat.rows.find(r=>r.key===body.key);if(!asset)return reply({error:"not_in_approved_catalogue"},400);
-  const voice=c.voices[asset.locale];
+  const voice=courseVoiceFor(asset.key,asset.locale,c.pools);if(!voice)return reply({error:"voice_unavailable"},409);
   const reservation=await admin.rpc("reserve_course_audio",{p_key:asset.key,p_locale:asset.locale,p_bytes:asset.bytes,p_model:c.model,p_voice:voice,p_budget:c.maxBytes});
   if(reservation.error)return reply({error:"reservation"},503);
   if(reservation.data==="existing")return reply({status:"existing"});
