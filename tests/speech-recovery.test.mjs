@@ -18,3 +18,15 @@ test("speech timeout, successful completion, error, synchronous throw and stale 
 test("discovery advances without model playback; repeat requires recording or explicit skip; audio can stop",()=>{
  const s=readFileSync(new URL("../src/IslandStudy.tsx",import.meta.url),"utf8");assert.match(s,/disabled=\{busy\|\|a.kind==="repeat"&&!recordingReady\} onClick=\{\(\)=>void submit\("continue"\)\}/);assert.match(s,/submit\("skip"\)/);assert.match(s,/audio==="playing"\?pauseAudio:speak/);assert.match(s,/audio==="playing"\?t\("Pausar"\):t\("Ouvir"\)/);assert.match(s,/function pauseAudio\(\)\{cancelAuto\(\);speech\.current\.stop\(\);setAudio\("idle"\);\}/);
 });
+
+test("cold-start network voice retries once without replaying speech already started",async()=>{
+ const originalWindow=globalThis.window,originalUtterance=globalThis.SpeechSynthesisUtterance;
+ const calls=[],states=[];globalThis.window={speechSynthesis:{getVoices:()=>[{lang:"en-GB"}],cancel(){},speak(u){calls.push(u);}}};globalThis.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
+ const p=createSpeechPlayer(1500);
+ try{
+ p.play("Hello","en-GB",s=>states.push(s));calls[0].onerror({error:"network"});assert.equal(states.at(-1),"playing");
+ await new Promise(r=>setTimeout(r,300));assert.equal(calls.length,2);calls[1].onstart();calls[1].onend();assert.equal(states.at(-1),"played");
+ p.play("Hello","en-GB",s=>states.push(s));calls[2].onerror({error:"synthesis-failed"});p.stop();await new Promise(r=>setTimeout(r,300));assert.equal(calls.length,3);
+ p.play("Hello","en-GB",s=>states.push(s));calls[3].onstart();calls[3].onerror({error:"network"});assert.equal(states.at(-1),"fallback");
+ }finally{p.stop();if(originalWindow===undefined)delete globalThis.window;else globalThis.window=originalWindow;if(originalUtterance===undefined)delete globalThis.SpeechSynthesisUtterance;else globalThis.SpeechSynthesisUtterance=originalUtterance;}
+});
