@@ -94,7 +94,7 @@ test("external screenings are locale-scoped, outbound links and phase gated, nev
  const ui=read("src/RoomCollection.tsx");assert.match(ui,/eligibleCinemaSources\(variant,approved,preview\)/);assert.match(read("src/RoomCollection.tsx"),/setExt\(item\)/);assert.doesNotMatch(read("src/RoomCollection.tsx"),/target="_blank"/);assert.match(read("src/ExternalVideoPlayer.tsx"),/youtube-nocookie/);assert.doesNotMatch(ui,/Sessões externas/);assert.match(ui,/groupCinema\(/);assert.match(ui,/cinema-category/);
 });
 
-import {huntRound,huntObjects,huntPhrase,soundHuntGames,huntLocales} from "../src/lib/collections/sound-hunt.ts";
+import {huntRound,huntRound2,soundHunt2Games,huntLocales2,huntRequiredPhases2,huntObjects,huntPhrase,soundHuntGames,huntLocales} from "../src/lib/collections/sound-hunt.ts";
 test("Sound Hunt begins after identification in every locale and recovers only taught chunks",()=>{
  for(const locale of huntLocales){
   const game=soundHuntGames.find(g=>g.locale===locale);
@@ -115,6 +115,20 @@ test("Sound Hunt begins after identification in every locale and recovers only t
  const map=read("src/AdventureView.tsx");assert.match(map,/remote\?\.pack&&!remote.failed&&visualRoute.some\(p=>p.id==="island.identify"&&p.state==="approved"\)/);
 });
 
+test("Sound Hunt 2 draws taught objects with taught colours and sizes, only en-GB/en-US/es-ES",()=>{
+ assert.deepEqual([...huntLocales2],["en-GB","en-US","es-ES"]);
+ assert.equal(soundHunt2Games.length,3);assert.ok(soundHunt2Games.every(g=>validCollectionItem(g)&&g.locale!=="es-MX"));
+ const g=soundHunt2Games[0];
+ assert.equal(eligibleCollection([g],"games",g.locale,["island.identify"],new Set(["sound-hunt"])).length,0);
+ assert.equal(eligibleCollection([g],"games",g.locale,[...huntRequiredPhases2],new Set(["sound-hunt"])).length,1);
+ for(let i=0;i<50;i++){
+  const round=huntRound2();assert.equal(round.length,8);
+  assert.ok(round.every(x=>x.options.length>=3&&new Set(x.options).size===x.options.length&&x.options.includes(x.answer)));
+ }
+ assert.equal(huntPhrase("bag:red:big","en-GB"),"The big red bag.");
+ assert.equal(huntPhrase("bag:red:big","es-ES"),"La mochila roja y grande.");
+ assert.match(read("src/lib/collections/catalogue.ts"),/soundHunt2Games/);
+});
 
 import {bookAudioCue,bookAudioManifest,createRecordedBookPlayer} from "../src/lib/collections/book-audio.ts";
 test("recorded audiobook contract uses distinct regional paths and exact speaker cues",()=>{
