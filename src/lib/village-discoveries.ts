@@ -1,10 +1,11 @@
+import {villageSecretExpressions} from "./natural-expressions.ts";
 import type {VillageLocale} from "./village-preview";
 type Pair=readonly [string,string];
 type Entry={text:string;meaning:Pair;note:Pair};
 const e=(text:string,pt:string,en:string,ptNote:string,enNote:string):Entry=>({text,meaning:[pt,en],note:[ptNote,enNote]});
 const informal=["Informal, entre pessoas conhecidas.","Informal, among people you know."] as const;
 const friendly=["Acolhedor; use em convites informais.","Friendly; use for informal invitations."] as const;
-export function villageExpressions(id:string,locale:VillageLocale):readonly Entry[]{
+function baseVillageExpressions(id:string,locale:VillageLocale):readonly Entry[]{
  const es=locale.startsWith("es");
  if(id==="village.extra.01")return es?[
  e("¿Cómo te va?","Como vão as coisas?","How are things going?",...informal),
@@ -17,6 +18,7 @@ export function villageExpressions(id:string,locale:VillageLocale):readonly Entr
  ]:[e("Make yourself at home.","Sinta-se em casa.","Feel comfortable here.",...friendly),e("Come on in!","Pode entrar!","Come in!",...friendly),locale==="en-GB"?e("Fancy a cuppa?","Quer uma xícara de chá?","Would you like a cup of tea?","Cuppa é uma forma britânica informal, normalmente para chá.","Cuppa is informal British English, usually referring to tea."):e("Want to hang out?","Quer passar um tempo juntos?","Would you like to spend time together?",...friendly)];
  return [];
 }
+export function villageExpressions(id:string,locale:VillageLocale):readonly Entry[]{return [...baseVillageExpressions(id,locale),...villageSecretExpressions(id,locale).map(x=>({text:x.phrase,meaning:x.meaning,note:x.context}))];}
 type Postcard={title:Pair;fact:Pair;words:readonly Entry[];source:string};
 export function villagePostcard(id:string,locale:VillageLocale):Postcard|undefined{
  const es=locale.startsWith("es"),v=(word:string,pt:string,en:string)=>e(word,pt,en,"Palavra neste contexto.","Word in this context.");

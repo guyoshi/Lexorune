@@ -1,0 +1,234 @@
+{
+  "schema": "lexorune.expression-research.v1",
+  "worldId": "island",
+  "locales": {
+    "en-GB": {
+      "phaseReviews": [
+        {
+          "phaseId": "island.courtesy",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "island-expr-permission"
+          ]
+        },
+        {
+          "phaseId": "island.name",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "island-expr-reciprocal"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "island-expr-permission",
+          "expression": "Of course!",
+          "meaning": "Aceitar um pedido ou dar permissão de forma positiva.",
+          "function": "Um viajante pede para passar. Você permite.",
+          "register": "conversacional",
+          "phaseId": "island.courtesy",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/of-course",
+              "accessedOn": "2026-12-14",
+              "finding": "Resposta positiva e permissão.",
+              "limitations": "Não mede frequência."
+            }
+          ],
+          "introduction": "Um viajante pede para passar. Você permite.",
+          "transfer": "Uma colega pede um favor e você aceita.",
+          "review": "Alguém pede para usar sua caneta; você permite.",
+          "priorIds": []
+        },
+        {
+          "id": "island-expr-reciprocal",
+          "expression": "You too!",
+          "meaning": "Retribuir um cumprimento ou desejo positivo.",
+          "function": "Alguém que acabou de conhecer diz que foi um prazer.",
+          "register": "conversacional",
+          "phaseId": "island.name",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "context",
+              "url": "https://learnenglish.britishcouncil.org/comment/224508",
+              "accessedOn": "2026-12-14",
+              "finding": "Resposta recíproca em diálogo de apresentação A1.",
+              "limitations": "Diálogo didático, não corpus espontâneo."
+            }
+          ],
+          "introduction": "Alguém que acabou de conhecer diz que foi um prazer.",
+          "transfer": "Uma pessoa deseja um bom dia. Você retribui.",
+          "review": "Um novo colega diz que foi um prazer conhecer você.",
+          "priorIds": []
+        }
+      ]
+    },
+    "en-US": {
+      "phaseReviews": [
+        {
+          "phaseId": "island.courtesy",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "island-expr-permission"
+          ]
+        },
+        {
+          "phaseId": "island.name",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "island-expr-reciprocal"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "island-expr-permission",
+          "expression": "Of course!",
+          "meaning": "Aceitar um pedido ou dar permissão de forma positiva.",
+          "function": "Um viajante pede para passar. Você permite.",
+          "register": "conversacional",
+          "phaseId": "island.courtesy",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://dictionary.cambridge.org/grammar/british-grammar/of-course",
+              "accessedOn": "2026-12-14",
+              "finding": "Resposta positiva e permissão.",
+              "limitations": "Não mede frequência."
+            }
+          ],
+          "introduction": "Um viajante pede para passar. Você permite.",
+          "transfer": "Uma colega pede um favor e você aceita.",
+          "review": "Alguém pede para usar sua caneta; você permite.",
+          "priorIds": []
+        },
+        {
+          "id": "island-expr-reciprocal",
+          "expression": "You too!",
+          "meaning": "Retribuir um cumprimento ou desejo positivo.",
+          "function": "Alguém que acabou de conhecer diz que foi um prazer.",
+          "register": "conversacional",
+          "phaseId": "island.name",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "context",
+              "url": "https://learnenglish.britishcouncil.org/comment/224508",
+              "accessedOn": "2026-12-14",
+              "finding": "Resposta recíproca em diálogo de apresentação A1.",
+              "limitations": "Diálogo didático, não corpus espontâneo."
+            }
+          ],
+          "introduction": "Alguém que acabou de conhecer diz que foi um prazer.",
+          "transfer": "Uma pessoa deseja um bom dia. Você retribui.",
+          "review": "Um novo colega diz que foi um prazer conhecer você.",
+          "priorIds": []
+        }
+      ]
+    },
+    "es-ES": {
+      "phaseReviews": [
+        {
+          "phaseId": "island.courtesy",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "island-expr-permission"
+          ]
+        },
+        {
+          "phaseId": "island.name",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "island-expr-reciprocal"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "island-expr-permission",
+          "expression": "¡Claro!",
+          "meaning": "Aceitar um pedido ou dar permissão de forma positiva.",
+          "function": "Um viajante pede para passar. Você permite.",
+          "register": "conversacional",
+          "phaseId": "island.courtesy",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "context",
+              "url": "https://reallifelanguage.com/dialogues-for-common-situations-in-spanish/",
+              "accessedOn": "2026-12-14",
+              "finding": "Claro como resposta positiva em diálogo didático.",
+              "limitations": "Não comprova distribuição peninsular."
+            }
+          ],
+          "introduction": "Um viajante pede para passar. Você permite.",
+          "transfer": "Uma colega pede um favor e você aceita.",
+          "review": "Alguém pede para usar sua caneta; você permite.",
+          "priorIds": []
+        },
+        {
+          "id": "island-expr-reciprocal",
+          "expression": "¡Igualmente!",
+          "meaning": "Retribuir um cumprimento ou desejo positivo.",
+          "function": "Alguém que acabou de conhecer diz que foi um prazer.",
+          "register": "conversacional",
+          "phaseId": "island.name",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "context",
+              "url": "https://reallifelanguage.com/dialogues-for-common-situations-in-spanish/",
+              "accessedOn": "2026-12-14",
+              "finding": "Igualmente em diálogo de apresentação.",
+              "limitations": "Não comprova frequência regional."
+            }
+          ],
+          "introduction": "Alguém que acabou de conhecer diz que foi um prazer.",
+          "transfer": "Uma pessoa deseja um bom dia. Você retribui.",
+          "review": "Um novo colega diz que foi um prazer conhecer você.",
+          "priorIds": []
+        }
+      ]
+    }
+  }
+}

@@ -1,9 +1,10 @@
 // World 2 authored core. All examples and assessment cues are original.
 // Each row has an independent PT/EN support prompt, plus separate transfer and retention settings.
 import type {CoreChunk,EarlyPhase,EarlyActivity,TargetLocale,SupportLocale,StudyMode} from "./study/core.ts";
+import {villageCoreExpressions} from "./natural-expressions.ts";
 import {banks,overrides,alternatives,extraAlphabet} from "./worlds/village/content.ts";
 const b=(pt:string,en:string)=>({pt,en});
-export function villageStudyPhases(variant:TargetLocale):EarlyPhase[]{
+export function villageStudyPhases(variant:TargetLocale,edition:"current"|"staged-0.1.0"="current"):EarlyPhase[]{
  const es=variant.startsWith("es");
  return banks.filter(p=>es?p.id!=="village.questions":!["village.agreement","village.presentforms"].includes(p.id)).map(p=>{
  const rows=p.id==="village.alphabet"?[...extraAlphabet(variant),...p.rows]:p.rows;
@@ -12,10 +13,12 @@ export function villageStudyPhases(variant:TargetLocale):EarlyPhase[]{
  const aliases=[model,...(alternatives[id]?.[es?"es":"en"]??[])];
  return {id,en:es?en:model,es:es?model:sp,note:meaningEn,meaning:b(pt,meaningEn),context:b(taskPt,taskEn),aliasesEn:es?[en]:aliases,aliasesEs:es?aliases:[sp]} satisfies CoreChunk;
  });
+ for(const x of edition==="current"?villageCoreExpressions(p.id,variant):[])chunks.push({id:x.id,en:es?"":x.phrase,es:es?x.phrase:"",note:x.meaning[1],meaning:b(...x.meaning),context:b(...x.context),aliasesEn:es?[]:[x.phrase,...x.aliases],aliasesEs:es?[x.phrase,...x.aliases]:[]} satisfies CoreChunk);
  return {id:p.id,title:b(...p.title),objective:b(...p.objective),chunks};
  });
 }
 export function villageAssessmentPrompt(phaseId:string,chunkId:string,variant:TargetLocale,mode:StudyMode,ui:SupportLocale){
+ const expression=villageCoreExpressions(phaseId,variant).find(x=>x.id===chunkId);if(expression)return expression[mode==="practice"?"context":mode==="transfer"?"transfer":"review"][ui==="en-GB"?1:0];
  const bank=banks.find(p=>p.id===phaseId),r=(phaseId==="village.alphabet"?[...extraAlphabet(variant),...(bank?.rows??[])]:bank?.rows)?.find(x=>x[0]===chunkId);
  if(!r)throw Error("missing village assessment cue");
  return r[(mode==="practice"?5:mode==="transfer"?7:9)+(ui==="en-GB"?1:0)];

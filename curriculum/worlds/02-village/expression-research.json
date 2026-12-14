@@ -1,0 +1,339 @@
+{
+  "schema": "lexorune.expression-research.v1",
+  "worldId": "village",
+  "locales": {
+    "en-GB": {
+      "phaseReviews": [
+        {
+          "phaseId": "village.people",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "v-expr-relationship"
+          ]
+        },
+        {
+          "phaseId": "village.questions",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "v-expr-thinking"
+          ]
+        },
+        {
+          "phaseId": "village.identity",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "v-extra-coincidence"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "v-expr-relationship",
+          "expression": "I get on well with my brother.",
+          "meaning": "Ter uma boa relação com seu irmão.",
+          "function": "Fale da boa convivência com seu irmão.",
+          "register": "conversacional",
+          "phaseId": "village.people",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://dictionary.cambridge.org/us/dictionary/learner-english/get-along",
+              "accessedOn": "2026-12-14",
+              "finding": "Distingue preferência britânica get on e americana get along.",
+              "limitations": "Sem medida de frequência regional."
+            }
+          ],
+          "introduction": "Fale da boa convivência com seu irmão.",
+          "transfer": "Na conversa sobre a família, diga que se dá bem com seu irmão.",
+          "review": "Ao falar da família, diga que a relação com seu irmão é boa.",
+          "priorIds": []
+        },
+        {
+          "id": "v-expr-thinking",
+          "expression": "Let me think.",
+          "meaning": "Ganhar um instante para pensar antes de responder.",
+          "function": "Você precisa pensar antes de responder à pergunta.",
+          "register": "conversacional",
+          "phaseId": "village.questions",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://dictionary.cambridge.org/pt/dicionario/ingles/let-s-see",
+              "accessedOn": "2026-12-14",
+              "finding": "Inclui let me see/think como fórmulas relacionadas.",
+              "limitations": "Sem medida de frequência."
+            }
+          ],
+          "introduction": "Você precisa pensar antes de responder à pergunta.",
+          "transfer": "Uma pessoa pergunta seu número e você precisa lembrar.",
+          "review": "Um colega faz uma pergunta e você ainda está pensando.",
+          "priorIds": []
+        },
+        {
+          "id": "v-extra-coincidence",
+          "expression": "It's a small world!",
+          "meaning": "Mostrar surpresa ao descobrir uma ligação inesperada entre pessoas.",
+          "function": "O novo vizinho conhece seu antigo colega.",
+          "register": "conversacional, complementar",
+          "phaseId": "village.identity",
+          "classification": "extra",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://dictionary.cambridge.org/dictionary/english/it-s-a-small-world",
+              "accessedOn": "2026-12-14",
+              "finding": "Expressão de coincidência social.",
+              "limitations": "Sem medida de frequência."
+            }
+          ],
+          "introduction": "O novo vizinho conhece seu antigo colega.",
+          "transfer": "Dois viajantes descobrem um amigo em comum.",
+          "review": "Uma conhecida trabalha no mesmo lugar que seu irmão.",
+          "priorIds": []
+        }
+      ]
+    },
+    "en-US": {
+      "phaseReviews": [
+        {
+          "phaseId": "village.people",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "v-expr-relationship"
+          ]
+        },
+        {
+          "phaseId": "village.questions",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "v-expr-thinking"
+          ]
+        },
+        {
+          "phaseId": "village.identity",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "v-extra-coincidence"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "v-expr-relationship",
+          "expression": "I get along well with my brother.",
+          "meaning": "Ter uma boa relação com seu irmão.",
+          "function": "Fale da boa convivência com seu irmão.",
+          "register": "conversacional",
+          "phaseId": "village.people",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://dictionary.cambridge.org/us/dictionary/learner-english/get-along",
+              "accessedOn": "2026-12-14",
+              "finding": "Distingue preferência britânica get on e americana get along.",
+              "limitations": "Sem medida de frequência regional."
+            }
+          ],
+          "introduction": "Fale da boa convivência com seu irmão.",
+          "transfer": "Na conversa sobre a família, diga que se dá bem com seu irmão.",
+          "review": "Ao falar da família, diga que a relação com seu irmão é boa.",
+          "priorIds": []
+        },
+        {
+          "id": "v-expr-thinking",
+          "expression": "Let me think.",
+          "meaning": "Ganhar um instante para pensar antes de responder.",
+          "function": "Você precisa pensar antes de responder à pergunta.",
+          "register": "conversacional",
+          "phaseId": "village.questions",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://dictionary.cambridge.org/pt/dicionario/ingles/let-s-see",
+              "accessedOn": "2026-12-14",
+              "finding": "Inclui let me see/think como fórmulas relacionadas.",
+              "limitations": "Sem medida de frequência."
+            }
+          ],
+          "introduction": "Você precisa pensar antes de responder à pergunta.",
+          "transfer": "Uma pessoa pergunta seu número e você precisa lembrar.",
+          "review": "Um colega faz uma pergunta e você ainda está pensando.",
+          "priorIds": []
+        },
+        {
+          "id": "v-extra-coincidence",
+          "expression": "It's a small world!",
+          "meaning": "Mostrar surpresa ao descobrir uma ligação inesperada entre pessoas.",
+          "function": "O novo vizinho conhece seu antigo colega.",
+          "register": "conversacional, complementar",
+          "phaseId": "village.identity",
+          "classification": "extra",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://dictionary.cambridge.org/dictionary/english/it-s-a-small-world",
+              "accessedOn": "2026-12-14",
+              "finding": "Expressão de coincidência social.",
+              "limitations": "Sem medida de frequência."
+            }
+          ],
+          "introduction": "O novo vizinho conhece seu antigo colega.",
+          "transfer": "Dois viajantes descobrem um amigo em comum.",
+          "review": "Uma conhecida trabalha no mesmo lugar que seu irmão.",
+          "priorIds": []
+        }
+      ]
+    },
+    "es-ES": {
+      "phaseReviews": [
+        {
+          "phaseId": "village.people",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "v-expr-liking"
+          ]
+        },
+        {
+          "phaseId": "village.agreement",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "v-expr-pause"
+          ]
+        },
+        {
+          "phaseId": "village.identity",
+          "decision": "new",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "candidateIds": [
+            "v-extra-coincidence"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "v-expr-liking",
+          "expression": "Me cae bien tu hermano.",
+          "meaning": "Achar o irmão da outra pessoa simpático.",
+          "function": "Você conheceu o irmão de uma amiga e gostou dele.",
+          "register": "conversacional",
+          "phaseId": "village.people",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://temporalweb.asale.org/diccionario-estudiante/caer",
+              "accessedOn": "2026-12-14",
+              "finding": "Sentido pessoal de causar simpatia, pesquisado como candidato no relatório I-086.",
+              "limitations": "Sem medida regional."
+            }
+          ],
+          "introduction": "Você conheceu o irmão de uma amiga e gostou dele.",
+          "transfer": "Diga a um colega que você acha o irmão dele simpático.",
+          "review": "Na conversa sobre família, diga que o irmão da pessoa lhe causa boa impressão.",
+          "priorIds": []
+        },
+        {
+          "id": "v-expr-pause",
+          "expression": "A ver…",
+          "meaning": "Ganhar um instante para pensar antes de responder.",
+          "function": "Você precisa pensar antes de responder à pergunta.",
+          "register": "conversacional",
+          "phaseId": "village.agreement",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "context",
+              "url": "https://spanish.yabla.com/lessons.php?media_id=17347",
+              "accessedOn": "2026-12-14",
+              "finding": "A ver como marcador conversacional.",
+              "limitations": "Vários sentidos; frequência e distribuição não medidas."
+            }
+          ],
+          "introduction": "Você precisa pensar antes de responder à pergunta.",
+          "transfer": "Uma pessoa pergunta seu número e você precisa lembrar.",
+          "review": "Um colega faz uma pergunta e você ainda está pensando.",
+          "priorIds": []
+        },
+        {
+          "id": "v-extra-coincidence",
+          "expression": "¡Qué casualidad!",
+          "meaning": "Reagir com surpresa quando algo acontece por coincidência.",
+          "function": "A nova vizinha tem o mesmo aniversário que você.",
+          "register": "conversacional, complementar",
+          "phaseId": "village.identity",
+          "classification": "extra",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://temporalweb.asale.org/diccionario-estudiante/casualidad",
+              "accessedOn": "2026-12-14",
+              "finding": "Coincidência como sentido lexical.",
+              "limitations": "Não demonstra por si a fórmula exclamativa nem frequência."
+            }
+          ],
+          "introduction": "A nova vizinha tem o mesmo aniversário que você.",
+          "transfer": "Você encontra um conhecido por acaso em outra cidade.",
+          "review": "Dois colegas descobriram que moravam na mesma rua.",
+          "priorIds": []
+        }
+      ]
+    }
+  }
+}
