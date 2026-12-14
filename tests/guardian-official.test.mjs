@@ -77,7 +77,7 @@ test("Guardian reconnect is read-only and reconciles final rescue before display
 });
 
 test("beta replaces written Guardian checkpoint without bypassing the eleven prior stages or rescue",()=>{
- const sql=read("supabase/migrations/20261214125850_guardian_beta_single_official_checkpoint.sql");
+ const sql=readFileSync(new URL("../supabase/migrations/20261214125850_guardian_beta_single_official_checkpoint.sql",import.meta.url),"utf8");
  assert.match(sql,/i\.phase_id<>'island.boss'\)=11/);
  assert.match(sql,/i\.phase_id<>'island.boss' and not exists/);
  assert.match(sql,/when r\.phase_id='island.boss' then case when exists\(select 1 from public\.guardian_rescues/);
