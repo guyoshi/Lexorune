@@ -11,7 +11,8 @@ function config(){
  const {model,modelValid,pricePerMillion}=resolveFishModel(Deno.env.get("FISH_AUDIO_MODEL")??"");
  const maxBytes=Number(Deno.env.get("FISH_AUDIO_MAX_TOTAL_BYTES")??"0");
  const rawPools=Deno.env.get("FISH_AUDIO_VOICE_POOLS_JSON")??"";
- const voiceConfig=courseVoicePools(rawPools||(!Deno.env.get("FISH_AUDIO_VOICES_JSON")?JSON.stringify(registeredCoursePools(cast.roles)):""),voices);
+ const emptyConfig=(raw:string|undefined)=>!raw?.trim()||/^\{\s*\}$/.test(raw.trim());
+ const voiceConfig=courseVoicePools(emptyConfig(rawPools)&&emptyConfig(Deno.env.get("FISH_AUDIO_VOICES_JSON"))?JSON.stringify(registeredCoursePools(cast.roles)):rawPools,voices);
  return {voices,...voiceConfig,model,modelValid,pricePerMillion,maxBytes,paidConfirmed:Deno.env.get("FISH_AUDIO_PAID_CONFIRMED")==="true",budgetValid:Number.isSafeInteger(maxBytes)&&maxBytes>0&&maxBytes<=10000000,keyPresent:!!Deno.env.get("FISH_AUDIO_API_KEY"),enabled:Deno.env.get("FISH_AUDIO_GENERATION_ENABLED")==="true",approved:Deno.env.get("FISH_AUDIO_APPROVED_CATALOG")??""};
 }
 function adminClient(){
