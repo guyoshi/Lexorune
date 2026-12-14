@@ -6,7 +6,8 @@ import {Typed} from "./Typed";
 const fallback="/mascot/lexo-head-128.webp";
 function onFace(e:SyntheticEvent<HTMLImageElement>){const img=e.currentTarget;if(img.dataset.fb)return;img.dataset.fb="1";img.removeAttribute("srcset");img.src=fallback;}
 // `say` é a fala principal; com `type` ela é escrita letra a letra ({key: só na primeira vez; speed: ms por letra; onDone}).
-export function RuneCompanion({children,say,type,mood="guide",face,side="left",action,onPortraitClick}:{children?:ReactNode;action?:ReactNode;onPortraitClick?:()=>void;say?:string;type?:{key?:string;speed?:number;onDone?:()=>void};mood?:"guide"|"encourage"|"correct";face?:string;side?:"left"|"right"}){
+export function RuneCompanion({children,say,type,mood="guide",face,side="left",action,onPortraitClick,speaker}:{children?:ReactNode;action?:ReactNode;onPortraitClick?:()=>void;say?:string;type?:{key?:string;speed?:number;onDone?:()=>void};mood?:"guide"|"encourage"|"correct";face?:string;side?:"left"|"right";speaker?:{name:string;portrait:string}}){
+ if(speaker)return <div className={"rune-dialogue rune-"+mood} data-speaker="guardian" data-side={side}><div className={"rune-portrait rune-portrait-"+side}><img className="lexo-head guardian-head" src={speaker.portrait} width="48" height="48" alt="" aria-hidden="true" decoding="async" draggable={false}/></div><div className={"rune-bubble rune-side-"+side}><div className="rune-text"><strong className="rune-name">{speaker.name}</strong><div>{say!==undefined&&<p>{type?<Typed text={say} speed={type.speed} seenKey={type.key} onDone={type.onDone}/>:say}</p>}{children}</div></div></div></div>;
  const shown=face??({guide:"happy",encourage:"excited",correct:"thinking"} as const)[mood];
  const src=`/mascot/lexo-head-${shown}.webp`;
  return <div className={"rune-dialogue rune-"+mood} data-speaker="lexo" data-side={side}>

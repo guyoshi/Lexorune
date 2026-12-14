@@ -10,6 +10,7 @@ import type {BetaObservation} from "./GuardianIntentSpeech";
 import {PageHeader} from "./PageHeader";
 import {Tip} from "./Tip";
 import {RuneCompanion} from "./RuneCompanion";
+import {guardianScene} from "./lib/guardian-scenes";
 import type {BetaAsrModel} from "../supabase/functions/_shared/guardian-beta-hybrid";
 import {betaReferenceFixture} from "../supabase/functions/_shared/guardian-beta-reference";
 import "./guardian-audio-beta.css";
@@ -19,6 +20,7 @@ type Entry=BetaObservation&{scenario:string;variant:TargetLocale;expected:string
 export function GuardianAudioBeta({initialVariant,onExit,owner=false,embedded=false}:{initialVariant:string;onExit:()=>void;owner?:boolean;embedded?:boolean}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [variant,setVariant]=useState<TargetLocale>(["en-GB","en-US","es-ES","es-MX"].includes(initialVariant)?initialVariant as TargetLocale:"en-GB"),[index,setIndex]=useState(0),[audio,setAudio]=useState<AudioState>("idle"),[rows,setRows]=useState<Entry[]>([]),[copied,setCopied]=useState(false),[copyFailed,setCopyFailed]=useState(false),[model,setModel]=useState<BetaAsrModel>("whisper-large-v3"),[compare,setCompare]=useState(false),[fishCompare,setFishCompare]=useState(false),[vad,setVad]=useState(true),[autoLanguage,setAutoLanguage]=useState(true),[notice,setNotice]=useState<{text:string;mood:"correct"|"encourage"}|null>(null),noticeTimer=useRef<ReturnType<typeof setTimeout>|null>(null),player=useRef(createCourseAudioPlayer());
+ const gdScene=guardianScene("island").guardian,gdSpeaker=gdScene?.portrait?{name:gdScene.name[variant.startsWith("es")?"es":"en"],portrait:gdScene.portrait}:undefined;
  const s=scenarios[index],task=guardianReference(s.f,variant)[s.o],reference=betaReferenceFixture(s.f,s.o,variant),key=variant+":"+index+":"+model+":"+compare+":"+autoLanguage+":"+fishCompare+":"+vad;
  useEffect(()=>()=>{player.current.stop();if(noticeTimer.current!==null)clearTimeout(noticeTimer.current);},[]);
  function dismissNotice(){if(noticeTimer.current!==null)clearTimeout(noticeTimer.current);noticeTimer.current=null;setNotice(null);}
@@ -50,7 +52,7 @@ export function GuardianAudioBeta({initialVariant,onExit,owner=false,embedded=fa
  {owner&&embedded&&<label className="beta-comparison-toggle"><input type="checkbox" checked={compare} onChange={e=>{dismissNotice();setCompare(e.target.checked);if(e.target.checked)setFishCompare(false);}}/><span>{l("Comparar modelos","Compare models")}</span><small>{l("2 chamadas","2 requests")}</small></label>}
  {owner&&embedded&&<label className="beta-comparison-toggle"><input type="checkbox" checked={false} disabled/><span>{l("Fish (pausado)","Fish (paused)")}</span></label>}
  <GuardianIntentSpeech key={key} beta betaFixtures={owner&&embedded} betaVad={owner&&embedded&&vad} betaFishCompare={owner&&embedded&&fishCompare} betaModel={model} betaCompare={owner&&embedded&&compare} betaAutoLanguage={owner&&embedded?autoLanguage:undefined} betaReference={owner&&embedded?reference?.text:undefined} variant={variant} form={s.f} ordinal={s.o} onBefore={()=>{dismissNotice();player.current.stop();setAudio("idle");}} onResult={()=>{}} onObservation={observe}/>
- {notice&&<div className="beta-lexo-feedback" role="status"><RuneCompanion say={notice.text} mood={notice.mood}/></div>}
+ {notice&&<div className="beta-lexo-feedback" role="status"><RuneCompanion say={notice.text} mood={notice.mood} speaker={gdSpeaker}/></div>}
  {rows.length>0&&<div className="beta-results"><h3>{l("Resultado","Result")}</h3>{resultCard(rows[rows.length-1],rows.length-1)}
  {rows.length>1&&<details className="beta-history"><summary>{l("Testes anteriores","Previous tests")} ({rows.length-1})</summary>{rows.slice(0,-1).map(resultCard)}</details>}
  <button type="button" className="secondary" onClick={()=>void copy()}>{copied?l("Copiado","Copied"):l("Copiar relatório","Copy report")} ({rows.length})</button>

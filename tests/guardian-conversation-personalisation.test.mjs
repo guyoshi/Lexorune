@@ -20,7 +20,7 @@ test("preview does not promote oral fallback or simulated rescue to server evide
  assert.match(ui,/audio==="fallback"\?"reading":"listening"/);
  assert.match(ui,/Simular resgate e próximo mundo/);
  assert.doesNotMatch(cinema,/supabase|\.rpc\(|localStorage|sanctuaryLearnerEnabled/);
- assert.match(cinema,/reducedMotion/);assert.match(cinema,/\/lexovila\/npc\/faces\/rabbit.webp/);
+ assert.match(cinema,/reducedMotion/);assert.match(read("src/lib/guardian-scenes.ts"),/\/lexovila\/npc\/oliver-rescued.webp/);
 });
 test("personal answers remain optional, explicit and target-first",()=>{
  const ui=read("src/LearningMemory.tsx");
