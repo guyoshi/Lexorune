@@ -379,3 +379,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Interiores v3 corrigidos pela numeração de Gui: 3 coelho, 4 gato, 6 cabra, 7 borboleta, 8 lontra, 9 castor, 11 corvo, 13 polvo, 15 coruja, 16 Lexo. Estabelecimentos voltaram à arte anterior; faltam 1, 2, 5, 10, 12, 14.
 - Interiores v3: 1 elefante, 2 cão, 5 camelo, 10 esquilo refeitos. Faltam 12 (papagaio), 14 (lobo).
 - Interiores v3: 12 papagaio e 14 lobo refeitos; as 16 casas têm interior v3.
+- Corrigido: interiores de biblioteca, hotel e oficina estavam com duas salas empilhadas; os 9 estabelecimentos foram recortados de novo da folha original.
