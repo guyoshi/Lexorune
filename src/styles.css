@@ -893,3 +893,8 @@ button.tip-button:focus-visible,button.media-speed-control:focus-visible{outline
 
 /* Essential status/consent messages keep their visible text, with the same small circular glyph. */
 .memory-consent-clarity>.rune-icon,.pronunciation-practice p[role="status"]>.rune-icon{width:18px;height:18px;flex:0 0 18px;vertical-align:middle}
+
+/* First-day lessons are sequential objectives, not two interchangeable links. */
+.daily-objective[data-status=locked]{opacity:.64;cursor:default;box-shadow:none;background:var(--soft);color:var(--muted);border-color:var(--border)}
+.daily-objective[data-status=locked] .daily-objective-dot{opacity:1;border:0}
+.daily-objective[data-status=done]:disabled{opacity:1;cursor:default}
