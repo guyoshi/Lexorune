@@ -1,3 +1,4 @@
+import {StudioExpandedExercises} from "./StudioExpandedExercises";
 import {RetellExercise} from "./RetellExercise";
 import {OverheardDialogue} from "./OverheardDialogue";
 import {taughtDialogueIds} from "./lib/worlds/island/reference-dialogues";
@@ -28,7 +29,7 @@ import "./exercise-library.css";
 
 export function StudioExerciseLibrary(){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const [variant,setVariant]=useState<TargetLocale>("en-GB"),[ui,setUi]=useState<SupportLocale>(locale),[modality,setModality]=useState<ExerciseModality|"all">("all"),[selected,setSelected]=useState<string>(exerciseTemplates[0].id),[run,setRun]=useState(0),[opened,setOpened]=useState(false),[overheardOpen,setOverheardOpen]=useState(false),[storageError,setStorageError]=useState(false);
+ const [variant,setVariant]=useState<TargetLocale>("en-GB"),[ui,setUi]=useState<SupportLocale>(locale),[modality,setModality]=useState<ExerciseModality|"all">("all"),[selected,setSelected]=useState<string>(exerciseTemplates[0].id),[run,setRun]=useState(0),[opened,setOpened]=useState(false),[overheardOpen,setOverheardOpen]=useState(false),[expandedOpen,setExpandedOpen]=useState(false),[storageError,setStorageError]=useState(false);
  const [reviews,setReviews]=useState(()=>{try{return parseExerciseReviews(localStorage.getItem(exerciseReviewStorageKey));}catch{return {};}});
  const [central,setCentral]=useState<Record<string,CentralExerciseReview>>({}),[centralReady,setCentralReady]=useState(false),[centralError,setCentralError]=useState(false),[centralBusy,setCentralBusy]=useState(false),[centralRefresh,setCentralRefresh]=useState(0);
  useEffect(()=>{let alive=true;setCentralReady(false);setCentralError(false);void invokeStudio({action:"exercise_review_list"}).then(r=>{if(r.error||r.data?.admin!==true)throw Error();const rows=parseCentralExerciseReviews(r.data.rows);if(alive){setCentral(rows);setCentralReady(true);}}).catch(()=>{if(alive)setCentralError(true);});return()=>{alive=false;};},[centralRefresh]);
@@ -58,6 +59,7 @@ export function StudioExerciseLibrary(){
  <button disabled={!centralReady||centralBusy} onClick={()=>void saveCentral()}>{l("Salvar decisão central","Save central decision")}</button>
  {centralError&&<><p role="alert">{l("Não foi possível confirmar a decisão no servidor.","Could not confirm the decision on the server.")}</p><button className="secondary" disabled={centralBusy} onClick={()=>setCentralRefresh(x=>x+1)}>{l("Recarregar decisões","Reload decisions")}</button></>}
  </section>
+ <details onToggle={e=>setExpandedOpen(e.currentTarget.open)}><summary>{l("Novos exercícios · Mundos 1 e 2","New exercises · Worlds 1 and 2")}</summary>{expandedOpen&&<UiPreviewScope locale={ui}><StudioExpandedExercises key={variant+":"+ui} variant={variant}/></UiPreviewScope>}</details>
  <details onToggle={e=>setOverheardOpen(e.currentTarget.open)}><summary>{l("Novo protótipo: ouvir duas pessoas conversando","New prototype: listening to two people talking")}</summary><Tip kind="info">{l("Prévia editorial não aprovada: compare escuta com texto de apoio e escuta independente. O repertório é simulado.","Unapproved editorial preview: compare supported and independent listening. Prior learning is simulated.")}</Tip>{overheardOpen&&<UiPreviewScope locale={ui}><OverheardDialogue key={variant+":"+ui} variant={variant} known={taughtDialogueIds("island.need.3",variant)}/></UiPreviewScope>}</details>
  </section>;
 }
