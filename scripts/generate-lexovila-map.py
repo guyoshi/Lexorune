@@ -157,14 +157,14 @@ for l in order:
     if start!=(fx,fy):res=[(fx,fy)]+res
     for x,y in res:network.add((int(round(x/STEP)),int(round(y/STEP))))
     # simplifica
-    pts=list(LineString(res).simplify(STEP*.9).coords)
-    for _ in range(3):
+    pts=list(LineString(res).simplify(STEP*1.6).coords)
+    for _ in range(5):
         q=[pts[0]]
         for a,b in zip(pts,pts[1:]):q+= [(.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]),(.25*a[0]+.75*b[0],.25*a[1]+.75*b[1])]
         q.append(pts[-1]);pts=q
     ls=LineString(pts).simplify(3)
     kind=l['kind']
-    width=70 if kind in('establishment','dock') else 46 if kind in('home',) else 36
+    width=84 if kind in('establishment','dock') else 58 if kind in('home',) else 44
     paths.append(dict(id="path-"+l['id'].replace('lot-',''),from_lot=l['id'],kind="road" if width==70 else "lane" if width==46 else "trail",width=width,points=[[round(x),round(y)] for x,y in ls.coords]))
 # garante porta->frente
 for l in L:
@@ -189,13 +189,21 @@ def hsh(a,m):return int(hashlib.md5(a.encode()).hexdigest(),16)%m
 for p in paths:p['material']="stone" if p['kind']=="road" else ("sand" if p['kind']=="trail" and 'beach' in p['id'] else ("stone" if hsh(p['id'],3)==0 else "dirt"))
 cliff_geo=cliff_ring.buffer(0)
 spawn=dict(x=plaza_c[0],y=plaza_c[1]+plaza_r+46,direction="down")
+river_pts=[(932,545),(962,440),(905,335),(945,235),(905,120),(900,40)]
+_q=list(river_pts)
+for _ in range(4):
+    _n=[_q[0]]
+    for a_,b_ in zip(_q,_q[1:]):_n+=[(.75*a_[0]+.25*b_[0],.75*a_[1]+.25*b_[1]),(.25*a_[0]+.75*b_[0],.25*a_[1]+.75*b_[1])]
+    _n.append(_q[-1]);_q=_n
+river_ls=LineString(_q)
+river_pts=[(x,y) for x,y in cr(river_pts)] if False else river_pts
 excl_parts=[l['poly'].buffer(46 if l['kind'] in('establishment','reserved-establishment') else 36) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']
 excl_parts+=[LineString(p['points']).buffer(p['width']/2+28) for p in paths]
-excl_parts+=[plaza_disk.buffer(60),Point(cplaza[0],cplaza[1]).buffer(cplaza[2]+40),Point(*spawn['x':'y'] if False else (spawn['x'],spawn['y'])).buffer(60),cliff_geo.buffer(34),pier.buffer(60),pier_end.buffer(60)]
+excl_parts+=[river_ls.buffer(70),plaza_disk.buffer(60),Point(cplaza[0],cplaza[1]).buffer(cplaza[2]+40),Point(*spawn['x':'y'] if False else (spawn['x'],spawn['y'])).buffer(60),cliff_geo.buffer(34),pier.buffer(60),pier_end.buffer(60)]
 excl_parts+=[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+46) for q in ponds]
 excl_parts+=[Point(b['x'],b['y']).buffer(b['r']+30) for b in wall_blockers]
 EXCL=prepared.prep(unary_union(excl_parts))
-light=prepared.prep(unary_union([l['poly'].buffer(10) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']+[LineString(p['points']).buffer(p['width']/2+8) for p in paths]+[plaza_disk.buffer(20)]+[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+30) for q in ponds]+[cliff_geo.buffer(12)]))
+light=prepared.prep(unary_union([l['poly'].buffer(10) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']+[LineString(p['points']).buffer(p['width']/2+8) for p in paths]+[plaza_disk.buffer(20),river_ls.buffer(60)]+[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+30) for q in ponds]+[cliff_geo.buffer(12)]))
 grass_in=prepared.prep(grass.buffer(-30));grass_in2=prepared.prep(grass.buffer(-14))
 walk_in=prepared.prep(walk.buffer(-34));grass_p=prepared.prep(grass)
 placed=[]
@@ -275,31 +283,39 @@ def smooth_path(pts):
     return "M"+" L".join(f"{x},{y}" for x,y in pts)
 svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">']
 svg.append(f'<rect width="{W}" height="{H}" fill="#23c4d6"/>')
-for d,c in((170,"#35cfe0"),(110,"#52dbe8"),(64,"#8aeaf1")):svg.append(f'<path d="{pstr(coast.buffer(d))}" fill="{c}"/>')
-svg.append(f'<path d="{pstr(coast.buffer(18))}" fill="#ffffff" opacity=".92"/>')
-svg.append(f'<path d="{pstr(coast)}" fill="#f2d58f"/>')
-svg.append(f'<path d="{pstr(coast.buffer(-14))}" fill="#f9e29c"/>')
-svg.append(f'<path d="{pstr(grass.buffer(26))}" fill="#e9cf8d"/>')
-svg.append(f'<path d="{pstr(grass.buffer(10))}" fill="#6fb82f"/>')
-svg.append(f'<path d="{pstr(grass)}" fill="#8fd142"/>')
-svg.append(f'<path d="{pstr(grass.buffer(-26))}" fill="#97d84b"/>')
+for d,c in((170,"#22c6d6"),(120,"#4fdbe3"),(70,"#86ecee")):svg.append(f'<path d="{pstr(coast.buffer(d))}" fill="{c}"/>')
+svg.append(f'<path d="{pstr(coast.buffer(16))}" fill="#f3fdf7"/>')
+svg.append(f'<path d="{pstr(coast)}" fill="#fdeeb8"/>')
+svg.append(f'<path d="{pstr(coast.buffer(-16))}" fill="#fbe29b"/>')
+pu=unary_union([LineString(q['points']).buffer(q['width']/2+4) for q in paths]).buffer(14).buffer(-14)
+svg.append(f'<path d="{pstr(grass.buffer(5).difference(pu.buffer(-5)))}" fill="#78bd36"/>')
+svg.append(f'<path d="{pstr(grass.difference(pu))}" fill="#8ed03f"/>')
 # tufos
 tr=random.Random(9);tufts=[]
 for _ in range(2600):
     x=tr.uniform(minx,maxx);y=tr.uniform(miny,maxy)
     if grass_in2.contains(Point(x,y)) and not light.contains(Point(x,y)):tufts.append(f'M{x:.0f},{y:.0f}l-5,-9m5,9l0,-12m0,12l5,-9')
+lt=[]
+for _ in range(2200):
+    x=tr.uniform(minx,maxx);y=tr.uniform(miny,maxy)
+    if grass_in2.contains(Point(x,y)) and not light.contains(Point(x,y)):lt.append(f'M{x:.0f},{y:.0f}l-6,-12l6,4l6,-4z')
+svg.append(f'<path d="{" ".join(lt)}" fill="#b6e866"/>')
 svg.append(f'<path d="{" ".join(tufts)}" stroke="#74b934" stroke-width="3" fill="none" stroke-linecap="round"/>')
+# riacho
+rd=smooth_path(list(river_ls.coords))
+svg.append(f'<path d="{rd}" stroke="#f2d58f" stroke-width="66" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="{rd}" stroke="#fff" stroke-width="54" fill="none" stroke-linecap="round" opacity=".9"/><path d="{rd}" stroke="#1db0e0" stroke-width="40" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="{rd}" stroke="#52d3f0" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>')
 # lagoas
-for q in ponds:
-    x,y,rx,ry=q['x'],q['y'],q['rx'],q['ry']
-    svg.append(f'<ellipse cx="{x}" cy="{y}" rx="{rx+26}" ry="{ry+22}" fill="#f2d58f"/><ellipse cx="{x}" cy="{y}" rx="{rx+10}" ry="{ry+8}" fill="#fff" opacity=".9"/><ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="#1db0e0"/><ellipse cx="{x}" cy="{y}" rx="{rx*.7}" ry="{ry*.65}" fill="#35c3ea"/><path d="M{x-30},{y-6}q10,-8 20,0t20,0M{x+10},{y+22}q10,-8 20,0t20,0" stroke="#bff3ff" stroke-width="4" fill="none" stroke-linecap="round"/>')
+def blob(x,y,rx,ry,k,seed):
+    r=random.Random(seed);pts=[]
+    for i in range(18):
+        a=2*math.pi*i/18;f=r.uniform(.86,1.12)*k;pts.append((x+rx*f*math.cos(a)*(1+.12*math.sin(2*a+seed)),y+ry*f*math.sin(a)*(1+.1*math.cos(3*a+seed))))
+    return "M"+" L".join(f"{u:.0f},{v:.0f}" for u,v in cr(pts))+"Z"
+for n,q in enumerate(ponds):
+    x,y,rx,ry=q['x'],q['y'],q['rx'],q['ry'];sd=n*7+3
+    svg.append(f'<path d="{blob(x,y,rx,ry,1.2,sd)}" fill="#f2d58f"/><path d="{blob(x,y,rx,ry,1.1,sd)}" fill="#fff" opacity=".9"/><path d="{blob(x,y,rx,ry,1.0,sd)}" fill="#1db0e0"/><path d="{blob(x,y,rx,ry,.68,sd+1)}" fill="#35c3ea"/><path d="M{x-30},{y-6}q10,-8 20,0t20,0M{x+10},{y+22}q10,-8 20,0t20,0" stroke="#bff3ff" stroke-width="4" fill="none" stroke-linecap="round"/>')
 # caminhos
-mat={"stone":("#8c867c","#cbc6bb","#e9e5db"),"dirt":("#9a6a36","#c99a62","#a87845"),"sand":("#d8be7c","#efd9a2","#f8ecc4")}
-for p in paths:
-    e,f,sp=mat[p['material']];d=smooth_path(p['points']);w=p['width']
-    svg.append(f'<path d="{d}" stroke="{e}" stroke-width="{w+10}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="{d}" stroke="{f}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
-    if p['material']=="stone":svg.append(f'<path d="{d}" stroke="{sp}" stroke-width="{w*.62:.0f}" fill="none" stroke-linecap="round" stroke-dasharray="3 17" stroke-linejoin="round"/>')
-    elif p['material']=="dirt":svg.append(f'<path d="{d}" stroke="{sp}" stroke-width="{w*.5:.0f}" fill="none" stroke-linecap="round" stroke-dasharray="2 26" stroke-linejoin="round"/>')
+mat={"stone":("#ebe1c6","#f4edd9"),"dirt":("#efd08f","#f8e2ad"),"sand":("#f6dd96","#fdeeb8")}
+
 # praças (praça central: lajes, canteiros, fonte e postes; temporário até a arte final)
 px,py,pr=plaza_c[0],plaza_c[1],plaza_r
 pz=[f'<circle cx="{px}" cy="{py}" r="{pr+16}" fill="#7d776d"/><circle cx="{px}" cy="{py}" r="{pr+6}" fill="#cfc7b6"/><circle cx="{px}" cy="{py}" r="{pr-8}" fill="#e6d9b4"/>']
@@ -341,7 +357,7 @@ for l in L:
     lots_out.append(dict(id=l['id'],kind=l['kind'],zone=l['zone'],owners=l.get('owners') or [],anchor={"x":l['x'],"y":l['y']},size={"w":l['w'],"h":l['h']},rect=l['rect'],door=l['door'],front=l['front'],interior=l.get('interior'),nameKey=l.get('name_key'),resident=l.get('resident'),note=l.get('note','')))
 wp=[[round(x),round(y)] for x,y in list(walk.exterior.coords)[:-1]]
 lay=dict(old)
-lay.update(size={"width":W,"height":H},walkablePolygon=wp,waterHoles=[dict(type="ellipse",x=q['x'],y=q['y'],rx=q['rx'],ry=q['ry']) for q in ponds],spawn=spawn,objects=objects,
+lay.update(size={"width":W,"height":H},walkablePolygon=wp,waterHoles=[dict(type="ellipse",x=q['x'],y=q['y'],rx=q['rx'],ry=q['ry']) for q in ponds]+[dict(type="ellipse",x=round(river_ls.interpolate(t).x),y=round(river_ls.interpolate(t).y),rx=30,ry=30) for t in range(0,int(river_ls.length),28)],rivers=[dict(id='river-1',width=34,points=[[x,y] for x,y in river_pts],note='riacho da lagoa noroeste até o mar; colisão por círculos em waterHoles')],spawn=spawn,objects=objects,
  blockers=blockers,lots=lots_out,paths=[{k:v for k,v in p.items() if k!='from_lot'}|{"fromLot":p['from_lot']} for p in paths],zones=zones,
  plaza=dict(x=plaza_c[0],y=plaza_c[1],r=plaza_r),culturalPlaza=dict(x=cplaza[0],y=cplaza[1],r=cplaza[2]),
  expansion=dict(guide="docs/game/LEXOVILA_MAP_LOTS.md",rules="Cada lote tem âncora bottom-center (x,y), caixa rect, porta e frente. Arte nova entra no lote sem mover coordenadas; caminhos, árvores e cercas já respeitam os lotes. Lotes reserved-* são livres para novos estabelecimentos/casas.",generatedBy="scripts/generate-lexovila-map.py"))
