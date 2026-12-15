@@ -14,9 +14,13 @@
 .sanctuary-back{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:5}
 .sanctuary-accessible{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));display:flex;gap:8px;z-index:4}
 .sanctuary-intro,.sanctuary-loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:12px;pointer-events:none}
-.sanctuary-intro h2{color:#fff;text-shadow:0 2px 8px #183840;font-size:clamp(2rem,7vw,4rem)}
+.sanctuary-intro h2{animation:sanctuary-title 2.8s ease both;color:#fff;text-shadow:0 2px 8px #183840;font-size:clamp(2rem,7vw,4rem)}
 .sanctuary-intro button,.sanctuary-loading button{pointer-events:auto}
-.sanctuary-loading{background:#193a45c9;color:white}
+.sanctuary-loading{z-index:30;background:#fff;color:#28333a;font-weight:800;animation:sanctuary-veil-in .35s ease both;transition:opacity .45s ease}
+.sanctuary-loading img{width:96px;height:auto;justify-self:center;animation:mobile-splash-bob 1s ease-in-out infinite alternate}
+.sanctuary-loading p{margin:0}
+.sanctuary-loading-out{opacity:0}
+@keyframes sanctuary-veil-in{from{opacity:0}to{opacity:1}}
 .sanctuary-panel{position:absolute;z-index:6;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 24px));max-height:70dvh;overflow:auto;background:var(--panel,#fffdf3);color:var(--text,#28333a);border-radius:16px;padding:16px;box-shadow:0 4px 24px #0005}
 .sanctuary-panel button{margin:4px 0}.sanctuary-panel dl>div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.sanctuary-panel dd{margin:0;text-align:right}.sanctuary-actions{display:flex;gap:10px}.sanctuary-actions button{flex:1}
 .sanctuary-album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -218,3 +222,6 @@ html[data-perf="lite"] .sanctuary-moon,html[data-perf="lite"] .sanctuary-glows{m
 .sanctuary-shell .sanctuary-profile-head .sanctuary-profile-x{flex:none;width:40px!important;min-width:40px;max-width:40px;height:40px;min-height:40px;margin-left:auto;padding:0!important;border-radius:12px;box-shadow:none;align-self:flex-start}
 .sanctuary-shell,.sanctuary-shell *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 .sanctuary-shell img{-webkit-user-drag:none;pointer-events:auto}
+
+@keyframes sanctuary-title{0%{opacity:0;transform:translateY(8px) scale(.96)}25%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.sanctuary-intro h2{animation:none}}

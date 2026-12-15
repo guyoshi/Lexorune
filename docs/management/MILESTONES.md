@@ -392,3 +392,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Removidos os bancos antigos (atlas) do mapa.
 - Praça central menor (r=90), 4 caminhos saindo dos lados; caminhos todos amarelos, ondulados e mais largos (34/40), desenhados como traço suave (sem tiles); placas menores que os NPCs.
 - Escala pela porta (31.7 px = porta da casa do coelho): casas e lojas redimensionadas pela altura da porta; palmeiras, flores, lampiões, conchas, arco, palco e mesas ajustados. CORREÇÃO: buildings/post, library, hotel, workshop estavam com a arte trocada; recortadas de novo da folha establishments-v3 (grade 3x3: restaurante, café, mercado / biblioteca, hotel, oficina / correio, viagens, observatório).
+- Telas de carregamento: pontinhos animados no splash do Lexo; Lexovila abre com véu branco + Lexo + 'Abrindo a vila…' e fade ao carregar; título do mundo com fade na abertura.

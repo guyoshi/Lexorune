@@ -8,7 +8,7 @@ type Phase="loading"|"fading"|"ready";
 function Splash({phase="loading"}:{phase?:Phase}){
  const {locale}=useUi();
  return <div className="lexo-transition-overlay" data-phase={phase} role="status" aria-live="polite">
- <div className="lexo-transition-character"><img src="/mascot/lexo-head-happy.webp" alt="" width="128" height="128" draggable={false}/><p>{locale==="en-GB"?"I'm getting everything ready…":"Estou preparando tudo…"}</p></div>
+ <div className="lexo-transition-character"><img src="/mascot/lexo-head-happy.webp" alt="" width="128" height="128" draggable={false}/><p>{locale==="en-GB"?"I'm getting everything ready…":"Estou preparando tudo…"}</p><span className="lexo-dots" aria-hidden="true"><i/><i/><i/></span></div>
  </div>;
 }
 // One persistent overlay for authentication, profile, lazy screen and server readiness.
