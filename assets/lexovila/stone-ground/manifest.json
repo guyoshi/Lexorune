@@ -1,0 +1,19 @@
+{
+  "schema": "lexorune.stone-ground.v1",
+  "tileSize": 64,
+  "atlasColumns": 3,
+  "atlasRows": 3,
+  "background": "transparent edge pieces reveal the grass already painted on the island",
+  "arrangement": [
+    "north-west",
+    "north",
+    "north-east",
+    "west",
+    "core",
+    "east",
+    "south-west",
+    "south",
+    "south-east"
+  ],
+  "placement": "Repeat core in the interior. Put edge tiles around it and corner tiles at the corners. The stone region remains an independent overlay; do not bake it into ground.webp."
+}
