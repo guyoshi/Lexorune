@@ -354,3 +354,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 15/12/2026 — Lexovila: 16 casas e 9 estabelecimentos com sprites WebP de Gui (`scripts/cut-lexovila-facades.py`); 25 interiores em arte (`interiors/art/`, `rooms.json` com `assets.background`); toque na casa/loja mostra ícone de entrar, zoom+fade e botão de voltar; pedras e muros em 9 sprites (`rocks/`); 16 itens de props para filmes/missões em `public/lexovila/items/` (fora das casas).
 
 15/12/2026 — Lexovila: praça central em sprite (`plaza/central.webp`), árvores, arbustos, bancos e cercas em sprites de `decor/`; biblioteca de mobília em `furniture/`; blocker da fonte r=74.
+
+15/12/2026 — Lexovila: sprites recortados das folhas originais transparentes (`scripts/cut-lexovila-alpha.py`); barco, palco, arco, postes, placas, piqueniques e conchas no mapa; árvores espelhadas e de tamanhos variados; modo leve/celular mostra metade das árvores e menos flores e culling mais curto.

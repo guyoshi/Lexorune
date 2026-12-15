@@ -285,11 +285,32 @@ def _sp(name,w):
 for o in objects:
     if o['kind']!='nature':continue
     v=o.get('variant');n=int(o['id'].split('-')[-1]);d=None
-    if o['id'].startswith('tree-'):d=_sp(['tree-oak','tree-fruit','palm'][v] if v<3 else 'tree-oak',150 if v<2 else 130)
+    if o['id'].startswith('tree-'):d=_sp(['tree-oak','tree-fruit','palm'][v] if v<3 else 'tree-oak',(118+(n*37)%48) if v<2 else 112+(n*29)%26)
     elif o['id'].startswith('fence-'):d=_sp('fence',78)
-    elif o['id'].startswith('flowers-'):d=_sp(['bush-flower','hydrangea','wildflowers'][n%3],64)
+    elif o['id'].startswith('flowers-'):d=_sp(['bush-flower','hydrangea','wildflowers'][n%3],58) if n%6==0 else None
     elif o['id'].startswith('bench-'):d=_sp('bench',110 if o['id']=='bench-1' else 84)
     if d:o.update(d)
+    if o['id'].startswith('tree-'):o['mirror']=(n%2==0)
+
+# --- extras: barco, conchas, palco, postes, placas, arco, piquenique ---
+def _add(id_,name,w,x,y,fp=None):
+    d=_sp(name,w)
+    if d:objects.append(dict(id=id_,kind="nature",variant=0,x=round(x),y=round(y),footprint=fp,**d))
+_add("boat-1","boat",150,1730,1655)
+_add("stage-1","stage",230,cplaza[0],cplaza[1]+60,dict(type="rect",dx=-90,dy=-40,w=180,h=36))
+_add("arch-1","arch",190,1640,1470)
+_add("picnic-1","picnic",110,cplaza[0]-230,cplaza[1]+150,dict(type="rect",dx=-40,dy=-30,w=80,h=26))
+_add("picnic-2","picnic",110,plaza_c[0]+330,plaza_c[1]-260,dict(type="rect",dx=-40,dy=-30,w=80,h=26))
+for k,(dx,dy) in enumerate([(-300,-30),(300,-30),(-120,300),(120,-300)]):
+    _add(f"signpost-{k+1}","signpost",80,plaza_c[0]+dx,plaza_c[1]+dy,dict(type="circle",dx=0,dy=-6,r=10))
+for k,(x,y) in enumerate([(cplaza[0]-170,cplaza[1]-20),(cplaza[0]+170,cplaza[1]-20),(1600,1530),(1700,1530),(plaza_c[0]-380,plaza_c[1]+120),(plaza_c[0]+380,plaza_c[1]+120)]):
+    _add(f"lamp-{k+1}","lamp",64,x,y,dict(type="circle",dx=0,dy=-6,r=9))
+_sh=coast.buffer(-78).exterior;_n=0
+for t in np.linspace(.03,.97,140):
+    pt=_sh.interpolate(t,normalized=True)
+    if _n>=8:break
+    if (hash((round(pt.x),round(pt.y)))%3)==0 and not any(((pt.x-o['x'])**2+(pt.y-o['y'])**2)<90**2 for o in objects) and pt.y<H-200 and walk.buffer(-18).contains(pt) and not cliff_geo.buffer(70).contains(pt) and pt.distance(river_ls)>120 and not any(Point(q['x'],q['y']).distance(pt)<q['rx']+90 for q in ponds):
+        _n+=1;_add(f"shells-{_n}","shells",92,pt.x,pt.y)
 blockers=wall_blockers+rocks+[dict(id='fountain',type='circle',x=plaza_c[0],y=plaza_c[1],r=74,note='fonte da praça (sprite da praça central)')]
 # =================== chão (SVG vetorial) ===================
 def pstr(poly):
