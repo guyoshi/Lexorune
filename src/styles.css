@@ -890,3 +890,6 @@ button.tip-button, .lesson-fit button.tip-button, .practice button.tip-button{bo
 button.tip-button .rune-icon{width:18px;height:18px;flex:none}
 button.tip-button:focus-visible,button.media-speed-control:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .inline-native-example .native-video-transcript,.inline-native-example .native-video-attribution{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.35}.inline-native-example .native-video-attribution{margin-top:5px;font-size:.75rem}
+
+/* Essential status/consent messages keep their visible text, with the same small circular glyph. */
+.memory-consent-clarity>.rune-icon,.pronunciation-practice p[role="status"]>.rune-icon{width:18px;height:18px;flex:0 0 18px;vertical-align:middle}
