@@ -343,6 +343,17 @@ def build_path_tiles():
             if c not in cells or mat=='stone':cells[c]=mat
             prev=c
     img=I.new("RGBA",(W,H),(0,0,0,0));cache={}
+    SG=os.path.join(TD,"..","stone-ground");sg={}
+    def sgt(n):
+        if n not in sg:sg[n]=I.open(os.path.join(SG,n+".png")).convert("RGBA")
+        return sg[n]
+    ins=lambda cx,cy:(((cx+.5)*TS-PLAT['cx'])/(PLAT['rx']-10))**2+(((cy+.5)*TS-PLAT['cy'])/(PLAT['ry']-10))**2<=1
+    pc={(cx,cy) for cx in range(int((PLAT['cx']-PLAT['rx'])//TS),int((PLAT['cx']+PLAT['rx'])//TS)+2) for cy in range(int((PLAT['cy']-PLAT['ry'])//TS),int((PLAT['cy']+PLAT['ry'])//TS)+2) if ins(cx,cy)}
+    for (cx,cy) in pc:
+        m=[n for n,(dx,dy) in dict(north=(0,-1),south=(0,1),west=(-1,0),east=(1,0)).items() if (cx+dx,cy+dy) not in pc]
+        if len(m)>=2 and not({"north","south"}<=set(m) or {"east","west"}<=set(m)):nm="-".join(sorted(m,key=lambda z:("north","south","west","east").index(z))[:2])
+        else:nm=m[0] if m else "core"
+        img.alpha_composite(sgt(nm),(cx*TS,cy*TS))
     def tile(mat,name):
         k=(mat,name)
         if k not in cache:cache[k]=I.open(os.path.join(TD,mat,name+".png")).convert("RGBA")
@@ -427,7 +438,7 @@ for yy in range(int(pb[1])+30,int(eb[1]),70):
 cl=cliff_geo
 svg.append(f'<path d="{pstr(cl)}" fill="#b7a88e"/><path d="{pstr(cl.buffer(-34))}" fill="#c6b8a0"/><path d="{pstr(cl.buffer(-80))}" fill="#d2c6af"/>')
 # plataforma do observatório
-svg.append(f'<ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]}" ry="{PLAT["ry"]}" fill="#c3b79e"/><ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]-40}" ry="{PLAT["ry"]-30}" fill="#cabfa6"/>')
+pass
 # pedras
 svg.append('</svg>')
 open(os.path.join(OUT,"ground.svg"),"w").write("\n".join(svg))

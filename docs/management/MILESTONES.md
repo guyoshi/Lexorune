@@ -356,3 +356,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 15/12/2026 — Lexovila: praça central em sprite (`plaza/central.webp`), árvores, arbustos, bancos e cercas em sprites de `decor/`; biblioteca de mobília em `furniture/`; blocker da fonte r=74.
 
 15/12/2026 — Lexovila: sprites recortados das folhas originais transparentes (`scripts/cut-lexovila-alpha.py`); barco, palco, arco, postes, placas, piqueniques e conchas no mapa; árvores espelhadas e de tamanhos variados; modo leve/celular mostra metade das árvores e menos flores e culling mais curto.
+
+15/12/2026 — Lexovila: caminhos e platô do observatório montados com os tiles de Gui (path-tiles e stone-ground, camada paths.webp sobre o chão); cais em sprite; perfil do morador com X, chat e lupa.
