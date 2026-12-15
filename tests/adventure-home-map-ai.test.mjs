@@ -42,6 +42,6 @@ test("quick mission has a separate accessible first-use note and reduced-motion 
  assert.match(tip,/seen\(seenKey\)/);
  assert.match(tip,/markSeen\(seenKey\)/);
  assert.match(tip,/aria-label=\{label\?\?/);
- assert.match(css,/\.home-quick-row \.tip-button\{width:44px;height:44px;min-height:44px\}/);
+ assert.match(css,/button\.tip-button, \.lesson-fit button\.tip-button, \.practice button\.tip-button\{[^}]*width:28px;[^}]*height:28px;/);assert.doesNotMatch(css,/\.home-quick-row \.tip-button\{[^}]*44px/);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\.tip-blink\{animation:none/);
 });
