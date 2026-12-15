@@ -5,7 +5,7 @@ Status: vigente. Toda ideia nova do Gui entra aqui no momento em que for apresen
 | I-001 | 09/12/2026 | Reorganizar toda documentação, uma fonte por regra e roteador IA | em execução | 0.3 / estrutura e simulação documental concluídas; validação final pendente |
 | I-002 | 09/12/2026 | Modularizar mundos, recursos e elementos comuns para 10+ línguas, sem perder qualidade | em execução | 0.3 / arte, bancos e planejamento migrados; validação HTTP/CI e expansão por língua pendentes |
 | I-003 | 09/12/2026 | Benchmarking recorrente sistema e conteúdo, com impacto curricular anterior/futuro | implementada | 0.3 / protocolo |
-| I-004 | 09/12/2026 | Protocolo de criação de mundo e gates de qualidade/avaliação | implementada | 0.3 |
+| I-004 | 09/12/2026; refinamento Gui 15/12/2026 | Protocolo de criação de mundo e gates de qualidade/avaliação; dossiê prévio com comparação por aula à referência Cumprimentos, discussão nominal e aprovação específica de jogos/versões, livros e vídeos/curadoria | protocolo e checklist WQC documentados; aplicação/evidência exigidas a cada novo mundo, não autorização de produção ou release | 0.3; [checklist](../standards/WORLD_CREATION_CHECKLIST.md) |
 | I-005 | 09/12/2026 | Marcos verificáveis 0.3–1.0 e promoção de versão sem aprovação numérica separada | implementada | 0.3 / política vigente |
 | I-006 | 09/12/2026 | Registro de toda ideia nova e distinção ideia/aprovada/implementada/validada | implementada | 0.3 |
 | I-007 | 09/12/2026 | Portal narrativo Floresta entre trechos | discussão | 0.4 / [preview](../game/FOREST_CITY_MAP_PREVIEW.md), não autorizado |

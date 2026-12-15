@@ -77,3 +77,28 @@ test("roadmap preserves the full ordered fifteen-world EN/ES curriculum and mono
  }
  assert.deepEqual(rows.at(-1),["1.0","15","134 / 136","30","30","24","11"]);
 });
+
+test("world creation checklist remains mandatory, ordered and routed before authoring",()=>{
+ const path="docs/standards/WORLD_CREATION_CHECKLIST.md";
+ const doc=read(path);
+ const [proposal,execution]=doc.split("## 2. Execução e verificação");
+ const ids=section=>[...section.matchAll(/^- \[ \] \*\*(WQC-\d{2}) —/gm)].map(x=>x[1]);
+ const expected=(from,to)=>Array.from({length:to-from+1},(_,i)=>"WQC-"+String(i+from).padStart(2,"0"));
+ assert.deepEqual(ids(proposal),expected(1,8),"research and editorial decisions must precede implementation");
+ assert.deepEqual(ids(execution),expected(9,12),"quality/evidence checkpoints must be preserved");
+ for(const entry of ["AGENTS.md","docs/00_START_HERE.md","docs/standards/WORLD_CREATION_STANDARD.md","docs/pedagogy/LESSON_AUTHORING_CONTRACT.md","docs/management/MILESTONES.md","docs/management/IDEAS.md","docs/DOCUMENT_INDEX.md"])assert.match(read(entry),/WORLD_CREATION_CHECKLIST\.md/,entry+" must route agents to the checklist");
+ for(const section of ["WQC-05","WQC-06","WQC-07","WQC-08"]){
+  const block=proposal.split("**"+section+" —")[1]?.split("\n- [ ]")[0];
+  assert.ok(block,section);
+  assert.match(block,/Gui/,section+" requires creator discussion");
+  assert.match(block,/aprovaç|aprovação/i,section+" requires explicit approval");
+ }
+ assert.match(proposal,/island\.greet/);
+ assert.match(proposal,/catálogo de código/);
+ assert.match(proposal,/ES-MX congelado/);
+ assert.match(execution,/validat[e]:lessons/);
+ assert.match(execution,/retenção real após 24h\/7d\/30d/);
+ assert.match(doc,/Toda dimensão inferior exige correção/);
+ assert.match(doc,/Um pedido genérico de criação não aprova automaticamente/);
+ // These are governance invariants only. A passing test does not prove a world is authored, approved, or effective.
+});
