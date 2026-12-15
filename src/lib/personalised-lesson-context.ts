@@ -10,3 +10,25 @@ export function personalisedGreetingScene(goal:string,detail:string|null|undefin
  const code=goalSubCode(goal,detail);
  return (code?specific[goal+":"+code]:undefined)??scenes[goal]??fallback;
 }
+
+
+// Authorial pairs: scene and intent change together. Exact IDs, no new
+// vocabulary, no free-text injection, no changes to independent tests.
+export type PracticeContext={goal:string;detail:string;interest?:string|null;interestDetail?:string|null};
+type Cue={scene:string;pt:string;en:string};
+const cue=(scene:string,pt:string,en:string):Cue=>({scene,pt,en});
+const contextualCues:Record<string,Partial<Record<string,Cue>>>={
+ "island-ref-water-please":{travel:cue("station","No café da estação, peça água com educação.","At the station café, politely ask for water."),work:cue("meetup","Durante uma pausa no trabalho, peça água com educação.","During a break at work, politely ask for water."),food:cue("cafe","Antes do pedido, peça água ao atendente.","Before ordering, ask the server for water.")},
+ "island-ref-coffee":{travel:cue("station","Antes de embarcar, peça um café.","Before boarding, order a coffee."),work:cue("cafe","Na pausa do trabalho, peça um café.","During a break at work, order a coffee."),food:cue("bakery","Na padaria, peça um café.","At the bakery, order a coffee.")},
+ "island-ref-where-from":{travel:cue("information","Você conhece outro viajante. Pergunte de onde ele é.","You meet another traveller. Ask where they are from."),work:cue("meetup","Conheceu um colega novo. Pergunte de onde ele é.","You've met a new colleague. Ask where they are from."),study:cue("meetup","Na primeira aula, pergunte a um colega de onde ele é.","In your first class, ask a classmate where they are from.")},
+ "island-ref-moment":{travel:cue("station","O atendente está esperando. Peça um instante.","The ticket clerk is waiting. Ask for a moment."),work:cue("meetup","Um colega aguarda sua resposta. Peça um instante.","A colleague is waiting for your reply. Ask for a moment."),study:cue("information","Você precisa pensar antes de responder. Peça um instante.","You need to think before replying. Ask for a moment.")},
+ "island-ref-price":{travel:cue("station","Você quer saber o valor da passagem. Pergunte o preço.","You want to know the fare. Ask the price."),food:cue("bakery","Você escolheu um produto. Pergunte quanto custa.","You've picked a product. Ask its price.")},
+ "island-ref-card":{travel:cue("station","Na bilheteria, pergunte se pode pagar com cartão.","At the ticket office, ask whether you can pay by card."),food:cue("cafe","Depois de comer, pergunte se pode pagar com cartão.","After eating, ask whether you can pay by card.")},
+ "island-ref-help-please":{travel:cue("station","Você precisa de ajuda na estação. Faça o pedido rapidamente.","You need help at the station. Ask for help quickly."),study:cue("information","Você precisa de ajuda durante os estudos. Faça um pedido breve.","You need help during your studies. Make a brief request.")}
+};
+export function personalisedPracticeCue(context:PracticeContext|undefined,mode:string,chunkId:string,kind:string):Cue|null{
+ if(!context||mode!=="practice"||!(kind==="recall"||kind==="choose"))return null;
+ const choices=contextualCues[chunkId];if(!choices)return null;
+ const interest=context.interest==="food"||context.interestDetail==="local_food"?"food":context.interest==="travel"?"travel":null;
+ return (interest?choices[interest]:undefined)??choices[context.goal]??null;
+}

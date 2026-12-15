@@ -8,7 +8,7 @@ export const capsuleLimitMs=45000;
 export const capsuleLimitBytes=8*1024*1024;
 const levels:readonly CapsuleLevel[]=["A1","A2","B1","B2"];
 // The last four worlds must supply official exit evidence. Stage approval is not CEFR.
-export function capsuleOpen(record:Pick<CapsuleRecord,"level">,verified:readonly CapsuleLevel[]){return verified.some(l=>levels.indexOf(l)>=levels.indexOf(record.level));}
+export function capsuleOpen(record:Pick<CapsuleRecord,"level">,verified:readonly CapsuleLevel[]){return levels.includes(record.level)&&verified.some(l=>levels.includes(l)&&levels.indexOf(l)>=levels.indexOf(record.level));}
 export function capsuleSlots(islandFinished:boolean):CapsuleSlot[]{return [{id:"island-start",level:"A1"},...(islandFinished?[{id:"island-end",level:"A1"} as const]:[])];}
 export function capsuleKey(s:CapsuleScope,slot:string){return [s.user_id,s.id,s.target_locale,slot].join(":");}
 export function validCapsule(row:CapsuleRecord){return typeof row.key==="string"&&row.key===[row.userId,row.adventureId,row.locale,row.slot].join(":")&&/^[a-z][a-z0-9-]{1,60}$/.test(row.slot)&&levels.includes(row.level)&&Number.isFinite(Date.parse(row.createdAt))&&Number.isFinite(row.durationMs)&&row.durationMs>=1000&&row.durationMs<=capsuleLimitMs+3000&&row.blob instanceof Blob&&row.blob.size>0&&row.blob.size<=capsuleLimitBytes&&row.blob.type.startsWith("audio/");}

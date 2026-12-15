@@ -1,6 +1,7 @@
+import {referenceUnit,regionalUnit} from "./lib/worlds/island/reference-units";
 import {useEffect,useMemo,useRef,useState} from "react";
 import type {GameEngineProps} from "./lib/collections/game-engines";
-import {huntRound,huntRound2,huntPhrase,shuffled,isHunt2,parseHunt,huntLabel2} from "./lib/collections/sound-hunt";
+import {huntRoundForPool,huntRound,huntRound2,huntPhrase,shuffled,isHunt2,parseHunt,huntLabel2} from "./lib/collections/sound-hunt";
 import type {HuntObject} from "./lib/collections/sound-hunt";
 import {createCourseAudioPlayer} from "./lib/course-audio";
 import type {AudioState} from "./lib/speech";
@@ -55,12 +56,13 @@ function Scene(){
  <g><ellipse cx="338" cy="256" rx="24" ry="8" fill="#0003"/><path d="M318 218H358L354 254H322Z" fill="#6f8e63"/><circle cx="330" cy="212" r="9" fill="#82ad71"/><circle cx="346" cy="210" r="10" fill="#6c9a5f"/></g>
  </svg>;
 }
-export default function SoundHunt({item,active,onStart,onEnd,onResults,onFinish,onAbort,onExit}:GameEngineProps){
+export default function SoundHunt({item,vocabularyPool,active,onStart,onEnd,onResults,onFinish,onAbort,onExit}:GameEngineProps){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const [stage,setStage]=useState<Stage>("ready"),[count,setCount]=useState(3),[round,setRound]=useState(()=>item.id.startsWith("sound-hunt-2-")?huntRound2():huntRound()),[index,setIndex]=useState(0),[audio,setAudio]=useState<AudioState>("idle"),[textHelp,setTextHelp]=useState(false),[selected,setSelected]=useState<string|null>(null),[found,setFound]=useState(0),[firstTry,setFirstTry]=useState(0),[assisted,setAssisted]=useState(0),[combo,setCombo]=useState(0),[best,setBest]=useState(0),[chip,setChip]=useState<{id:string;ok:boolean}|null>(null);
+ const makeRound=()=>item.id.startsWith("sound-hunt-2-")?huntRound2():vocabularyPool?huntRoundForPool(vocabularyPool):huntRound();
+ const [stage,setStage]=useState<Stage>("ready"),[count,setCount]=useState(3),[round,setRound]=useState(makeRound),[index,setIndex]=useState(0),[audio,setAudio]=useState<AudioState>("idle"),[textHelp,setTextHelp]=useState(false),[selected,setSelected]=useState<string|null>(null),[found,setFound]=useState(0),[firstTry,setFirstTry]=useState(0),[assisted,setAssisted]=useState(0),[combo,setCombo]=useState(0),[best,setBest]=useState(0),[chip,setChip]=useState<{id:string;ok:boolean}|null>(null);
  const player=useRef<ReturnType<typeof createCourseAudioPlayer>|null>(null),lock=useRef(false),wrong=useRef(false),attempt=useRef(0),roundId=useRef(""),callbacks=useRef({onStart,onEnd,onResults,onFinish,onAbort}),auto=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
  callbacks.current={onStart,onEnd,onResults,onFinish,onAbort};
- const current=round[index],phrase=huntPhrase(current.answer,item.locale);
+ const current=round[index],phrase=!item.id.startsWith("sound-hunt-2-")&&isHunt2(current.answer)?(()=>{const chunk=regionalUnit(referenceUnit(current.answer.split(":")[0]),item.locale);return item.locale.startsWith("es")?chunk.es:chunk.en;})():huntPhrase(current.answer,item.locale);
  const spots=useMemo(()=>shuffled([0,1,2,3,4]).slice(0,current.options.length),[round,index]);
  function stop(){clearTimeout(auto.current);player.current?.stop();}
  function abort(){callbacks.current.onAbort?.();stop();lock.current=false;setStage("ready");setAudio("idle");}
@@ -70,7 +72,7 @@ export default function SoundHunt({item,active,onStart,onEnd,onResults,onFinish,
  useEffect(()=>{if(active&&stage==="countdown"&&count>0)playSfx("cdTick");},[count,stage]);
  useEffect(()=>{if(!active||stage!=="end")return;const timer=setTimeout(()=>{callbacks.current.onResults();callbacks.current.onFinish();setStage("results");},1100);return()=>clearTimeout(timer);},[stage,active]);
  useEffect(()=>{if(!active||stage!=="play")return;const t=setTimeout(listen,index===0?500:350);return()=>clearTimeout(t);},[stage,index,active]);
- function begin(){if(!active)return;prepareGameSounds();stop();setRound(item.id.startsWith("sound-hunt-2-")?huntRound2():huntRound());setIndex(0);setFound(0);setFirstTry(0);setAssisted(0);setCombo(0);setBest(0);setChip(null);setSelected(null);setAudio("idle");setTextHelp(false);lock.current=false;wrong.current=false;attempt.current=0;roundId.current=crypto.randomUUID();setCount(3);setStage("countdown");}
+ function begin(){if(!active)return;prepareGameSounds();stop();setRound(makeRound());setIndex(0);setFound(0);setFirstTry(0);setAssisted(0);setCombo(0);setBest(0);setChip(null);setSelected(null);setAudio("idle");setTextHelp(false);lock.current=false;wrong.current=false;attempt.current=0;roundId.current=crypto.randomUUID();setCount(3);setStage("countdown");}
  function listen(){if(!active||stage!=="play"||lock.current)return;player.current??=createCourseAudioPlayer();player.current.play(phrase,item.locale,setAudio);}
  function choose(id:string){
   if(!active||stage!=="play"||lock.current||audio!=="played"&&!textHelp)return;
@@ -91,7 +93,7 @@ export default function SoundHunt({item,active,onStart,onEnd,onResults,onFinish,
  </div>
  <div className="hunt-bottom">
  <button className={"hunt-listen"+(audio==="playing"?" playing":"")} type="button" disabled={audio==="playing"||lock.current} onClick={listen} aria-label={l("Ouvir pista","Listen to clue")}><RuneIcon name="sound"/><span>{l(audio==="playing"?"Ouvindo…":"Ouvir",audio==="playing"?"Listening…":"Listen")}</span><i/><i/><i/></button>
- {chip?<p className={"hunt-chip "+(chip.ok?"ok":"no")} role="status" lang={item.locale}>{huntPhrase(chip.id,item.locale)}<small>{chip.ok?l("Encontrou!","Found it!"):l("Era este! Próxima rodada…","It was this one! Next round…")}</small></p>:textHelp?<p className="hunt-chip" lang={item.locale}>{phrase}</p>:<>{audio==="fallback"&&<p role="status" className="hunt-chip no">{l("Áudio indisponível. Tente de novo ou use texto.","Audio unavailable. Retry or use text.")}</p>}<button className="text-button" onClick={()=>{stop();setAudio("idle");setTextHelp(true);}}>{l("Usar texto","Use text")}</button></>}
+ {chip?<p className={"hunt-chip "+(chip.ok?"ok":"no")} role="status" lang={item.locale}>{chip.id===current.answer?phrase:huntPhrase(chip.id,item.locale)}<small>{chip.ok?l("Encontrou!","Found it!"):l("Era este! Próxima rodada…","It was this one! Next round…")}</small></p>:textHelp?<p className="hunt-chip" lang={item.locale}>{phrase}</p>:<>{audio==="fallback"&&<p role="status" className="hunt-chip no">{l("Áudio indisponível. Tente de novo ou use texto.","Audio unavailable. Retry or use text.")}</p>}<button className="text-button" onClick={()=>{stop();setAudio("idle");setTextHelp(true);}}>{l("Usar texto","Use text")}</button></>}
  </div></div>}
  </section>;
 }

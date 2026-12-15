@@ -1,3 +1,5 @@
+import {activityEligibility} from "../adaptive-knowledge.ts";
+import type {KnowledgeEvidence} from "../adaptive-knowledge.ts";
 import type {CollectionLocale,Game} from "./model.ts";
 import {earlyPhases,variantOverrides} from "../worlds/island/content.ts";
 export const huntObjects=["water","map","ticket"] as const;
@@ -67,3 +69,23 @@ export function huntRound2(random=Math.random){
  return round;
 }
 export const soundHunt2Games:readonly Game[]=huntLocales2.map(locale=>({kind:"games",id:"sound-hunt-2-"+locale.toLowerCase(),version:1,locale,title:locale.startsWith("es")?"Caza de sonidos 2":"Sound Hunt 2",description:["Objetos, cores e tamanhos da Vila.","Objects, colours and sizes from the village."],minutes:3,requiredPhases:[...huntRequiredPhases2],rights:{kind:"original",credit:"Lexorune · jogo e ilustrações originais",reviewedOn:"2026-12-14"},engine:"sound-hunt"}));
+
+
+// Level 1 runtime pool, derived from scoped item evidence; no new phrase or art is generated.
+export const huntPoolItems=[...huntObjects,"book::","key::","phone::","bag::"] as const;
+export type HuntPoolItem=typeof huntPoolItems[number];
+export function huntPoolKnowledgeId(id:HuntPoolItem){return id.includes(":")?"island-ref-"+id.split(":")[0]:id;}
+export function eligibleHuntPool(known:readonly string[],events:readonly {item_id:string;modality:string;result:string;error_kind?:string|null;grammar_error?:string|null;created_at:string}[],locale:string,now=Date.now()){
+ const admitted=new Set(known),latest=new Map<string,(typeof events)[number]>();
+ for(const e of [...events].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)))if(Number.isFinite(Date.parse(e.created_at))&&Date.parse(e.created_at)<=now&&(e.modality==="recognition"||e.modality==="listening"))latest.set(e.item_id+":"+e.modality,e);
+ return huntPoolItems.filter(id=>{if(id==="bag::"&&locale.startsWith("es"))return false;const key=huntPoolKnowledgeId(id);return admitted.has(key)&&["recognition","listening"].some(m=>{const e=latest.get(key+":"+m);return e?.result==="correct"&&!e.error_kind&&!e.grammar_error;});});
+}
+export const huntPoolRequirements={fixed:[],pools:[{id:"object",minimum:3,items:huntPoolItems.map(id=>({id,minimum:"practised" as const}))}]};
+export function huntPoolReady(pool:readonly string[]){const evidence:KnowledgeEvidence=Object.fromEntries(pool.map(id=>[id,"practised"]));return activityEligibility(huntPoolRequirements,evidence).ready;}
+export function huntRoundForPool(pool:readonly string[],random=Math.random){
+ const eligible=[...new Set(pool.filter(id=>huntPoolItems.includes(id as HuntPoolItem)))];
+ if(!huntPoolReady(eligible))throw Error("Not enough taught objects");
+ const first=shuffled(eligible,random).slice(0,3),second=shuffled(eligible,random).slice(0,3);
+ if(second[0]===first[2])[second[0],second[1]]=[second[1],second[0]];
+ return [...first,...second].map(answer=>({answer,options:shuffled([answer,...shuffled(eligible.filter(x=>x!==answer),random).slice(0,2)],random)}));
+}

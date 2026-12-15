@@ -1,0 +1,1 @@
+.room-recommendation{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}.room-recommendation p{margin:0}.room-recommendation>svg{width:24px;height:24px}@media(max-width:480px){.room-recommendation{grid-template-columns:auto 1fr}.room-recommendation button{grid-column:2}}
