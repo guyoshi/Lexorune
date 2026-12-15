@@ -1,3 +1,7 @@
+import {ExerciseAnswer,ExerciseChoices} from "./ExerciseControls";
+import {LessonFeedback} from "./LessonFeedback";
+import {ExpandedExercise} from "./ExpandedExercise";
+import {eligibleExpandedTasks,observedPracticeChunks,expandedModelRevision} from "./lib/expanded-exercises";
 import {SilentToggle,SilentPause,useSilent} from "./SilentMode";
 import {deferSpeech,isSilent} from "./lib/silent-mode";
 import {RoundAudioButton} from "./RoundAudioButton";
@@ -194,5 +198,5 @@ function IslandStudyContent(props:Parameters<typeof LegacyIslandStudy>[0]){
  const fallback=<LegacyIslandStudy {...props}/>;
  if(props.phaseId==="island.boss"&&["en-GB","en-US","es-ES","es-MX"].includes(props.adventure.target_locale))return <OfficialGuardian adventure={props.adventure} onExit={props.onExit} onRescue={props.onAdvance??props.onExit} onReviewPhase={props.onReviewPhase}/>;
  const legacy=props.phaseId==="island.greet"?<GreetingRevisionGate oralBetaAllowed={props.oralBetaAllowed} adventure={props.adventure} minutes={props.minutes??props.adventure.daily_minutes} onExit={props.onExit} onFinish={props.onFinish} onFirstLesson={props.onFirstLesson} fallback={fallback}/>:fallback;
- return revisedIslandLessons(props.phaseId).length>0&&["en-GB","en-US","es-ES","es-MX"].includes(props.adventure.target_locale)?<IslandRevisedLessons adventure={props.adventure} phase={props.phaseId} onAdvance={props.onAdvance} onExit={props.onExit} onFirstLesson={props.onFirstLesson} minutes={props.minutes??props.adventure.daily_minutes} oralBetaAllowed={props.oralBetaAllowed}/>:legacy;
+ return revisedIslandLessons(props.phaseId).length>0&&["en-GB","en-US","es-ES","es-MX"].includes(props.adventure.target_locale)?<IslandRevisedLessons expandedPilot={props.owner===true} adventure={props.adventure} phase={props.phaseId} onAdvance={props.onAdvance} onExit={props.onExit} onFirstLesson={props.onFirstLesson} minutes={props.minutes??props.adventure.daily_minutes} oralBetaAllowed={props.oralBetaAllowed}/>:legacy;
 }
