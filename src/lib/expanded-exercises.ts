@@ -119,7 +119,7 @@ function makeTask(lesson:ExpandedLesson,r:Recipe,v:TargetLocale,index:number):Ex
    "island.repair.1":b("Não entendeu a mensagem. Peça que repitam.","You did not understand the message. Ask them to repeat."),
    "island.identify.2":b("Alguém pergunta de quem é o objeto. Responda à mensagem: é seu.","Someone asks who owns the object. Reply: it is yours."),
    "island.help.2":b("Na recepção, escreva uma mensagem pedindo um médico.","At reception, write a message asking for a doctor."),
-   "village.people":b("Apresente seus amigos em uma mensagem.","Introduce your friends in a message."),
+   "village.people":b("Envie uma mensagem dizendo que eles são amigos de vocês.","Send a message saying they are your group’s friends."),
    "village.profile":b("Escreva uma breve mensagem: você mora e trabalha aqui.","Write a short message: you live and work here.")
   };
   return {...base,mode:"text",open:true,scene:"note",prompt:messages[lesson.id]??c.context};
@@ -131,7 +131,6 @@ function makeTask(lesson:ExpandedLesson,r:Recipe,v:TargetLocale,index:number):Ex
   const prompt=c.id==="v-dog"?b("O cachorro pertence à Ana. Descreva-o.","The dog belongs to Ana. Describe it."):b("Descreva a imagem.","Describe the picture.");
   return {...base,mode:"text",open:true,scene:illustration,prompt};
  }
- }
  case "oral-transformation":return {...base,mode:"oral",open:true,steps:cs.map((x,i)=>({id:id+"."+i,model:r.model,mode:"oral",open:true,required:[x.id],prompt:x.context,expected:aliases(x,v),examples:[forms[i]],scene}))};
  case "oral-retelling":{
   const combinations=cs.length===2?aliases(cs[0],v).flatMap(a=>aliases(cs[1],v).map(b=>a+" "+b)):[...aliases(c,v)];
@@ -140,7 +139,7 @@ function makeTask(lesson:ExpandedLesson,r:Recipe,v:TargetLocale,index:number):Ex
  case "phonetic-contrast":{
   // B/P is a contrast in the names of the taught letters (bee/pee; be/pe).
   // Spanish includes Ñ, so P has a different index in its alphabet.
-  const options=["B","P"],spoken=es?"pe":"pee";
+  const options=["B","P"],spoken="P.";
   const letters=lesson.chunks.filter(x=>x.id.startsWith("v-letter-"));
   const ids=options.map(x=>letters.find(c=>target(c,v).replace(/[.]/g,"")===x)?.id);
   if(ids.some(x=>!x))return null;
