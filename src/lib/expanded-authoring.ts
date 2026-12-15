@@ -2,9 +2,10 @@
 // not change the official bank, revision IDs, or turn optional practice into evidence.
 import type {ManifestStep,Modality} from "./lesson-authoring.ts";
 import type {TargetLocale} from "./study/core.ts";
-import {expandedModels,expandedModelRevision,expandedTasks} from "./expanded-exercises.ts";
+import {expandedTasks} from "./expanded-exercises.ts";
+import {expandedModelRefs,expandedModelRevision} from "./expanded-models.ts";
 
-export const expandedTemplateRefs=expandedModels.map(m=>({id:m.id,version:expandedModelRevision}));
+export const expandedTemplateRefs=expandedModelRefs;
 export function expandedManifestSteps(id:string,locale:TargetLocale):ManifestStep[]{
  return expandedTasks(id,locale).filter(t=>t.mode!=="blocked").map(t=>{
   const modalities:Modality[]=t.mode==="oral"?["speaking"]:t.audio?.length?t.mode==="text"?["listening","writing"]:["listening"]:t.mode==="text"?["writing"]:["reading"];
