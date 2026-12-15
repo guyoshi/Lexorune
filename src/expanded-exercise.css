@@ -1,0 +1,18 @@
+/* Shared I-099 layout: local content does not own styling. */
+.expanded-exercise{display:flex;flex-direction:column;gap:clamp(10px,2vw,16px);width:100%;min-width:0;margin-inline:auto;max-width:680px}
+.expanded-exercise .lesson-prompt{margin:0}
+.expanded-exercise .lesson-prompt-body{display:grid;gap:12px}
+.expanded-exercise .lesson-prompt-body>p{margin:0}
+.expanded-exercise .lesson-primary{margin-block:0}
+.expanded-scene{display:block;width:100%;max-height:172px;border-radius:16px;object-fit:contain}
+.expanded-cue,.expanded-passage{font-size:clamp(1.05rem,3vw,1.35rem);line-height:1.55;font-weight:600;overflow-wrap:anywhere;padding:12px;border:1px solid currentColor;border-radius:14px}
+.expanded-exercise .expanded-audio{justify-content:center;min-height:64px;gap:10px}
+.expanded-comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.expanded-comparison>div{border:1px solid currentColor;border-radius:12px;padding:12px;min-width:0}
+.expanded-comparison p{margin:5px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.expanded-comparison small{opacity:.85}
+.expanded-exercise .text-button{align-self:center}
+.expanded-library-preview{display:grid;gap:12px;min-width:0}
+.expanded-library-preview .studio-fields{margin:0}
+@media(max-width:480px){.expanded-exercise{gap:10px}.expanded-scene{max-height:120px}.expanded-comparison{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.expanded-exercise *{scroll-behavior:auto}}

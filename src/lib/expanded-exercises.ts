@@ -21,10 +21,12 @@ export const expandedModels=[
  {id:"natural-combination",title:b("Combinações naturais","Natural combinations")},
  {id:"oral-retelling",title:b("Reconto oral","Oral retelling")}
 ] as const;
+export const expandedModelRevision=1;
 export type ExpandedModelId=typeof expandedModels[number]["id"];
 export type ExpandedTask={
  id:string;model:ExpandedModelId;prompt:Bilingual;required:readonly string[];
  mode:"text"|"choice"|"oral"|"blocked";
+ stimulus?:string;
  expected:readonly string[];examples:readonly string[];
  open?:boolean;audio?:readonly string[];passage?:string;cue?:string;scene?:string;
  options?:readonly string[];steps?:readonly ExpandedTask[];
@@ -54,7 +56,7 @@ const recipe=(model:ExpandedModelId,...keys:string[]):Recipe=>({model,keys});
 const islandRecipes:Record<string,Recipe[]> = {
  "island.greet":[recipe("smart-dictation","morning")],
  "island.courtesy.1":[recipe("functional-writing","thanks","welcome")],
- "island.courtesy.2":[recipe("oral-transformation","moment","wait","pass")],
+ "island.courtesy.2":[recipe("natural-combination","favour")],
  "island.name.1":[recipe("oral-transformation","my-name","your-name","and-you")],
  "island.name.2":[recipe("global-comprehension","from","yes-ana")],
  "island.repair.1":[recipe("functional-writing","repeat","slowly")],
@@ -67,7 +69,7 @@ const islandRecipes:Record<string,Recipe[]> = {
  "island.have.1":[recipe("global-comprehension","have-map","no-ticket")],
  "island.have.2":[recipe("smart-dictation","three")],
  "island.have.3":[recipe("smart-dictation","eight")],
- "island.need.1":[recipe("oral-transformation","need-water","like-water","want-map")],
+ "island.need.1":[recipe("oral-transformation","need-water","like-water","want-map"),recipe("error-repair","want-map")],
  "island.need.2":[recipe("natural-combination","two-coffees")],
  "island.need.4":[recipe("oral-transformation","apple-please","carrot-please","egg-please")],
  "island.need.3":[recipe("extract-information","two-euros")],
@@ -89,7 +91,7 @@ const villageRecipes:Record<string,Recipe[]> = {
  "village.questions":[recipe("oral-transformation","v-where-live","v-what-do","v-do-speak")],
  "village.agreement":[recipe("oral-transformation","v-ser-origin","v-estar-place","v-formal")],
  "village.presentforms":[recipe("oral-transformation","v-i-work","v-you-work","v-they-work"),recipe("error-repair","v-she-lives")],
- "village.profile":[recipe("global-comprehension","v-profile-language"),recipe("functional-writing","v-profile-home"),recipe("oral-retelling","v-profile-help")]
+ "village.profile":[recipe("global-comprehension","v-profile-language"),recipe("functional-writing","v-profile-home"),recipe("oral-retelling","v-profile-home","v-profile-help")]
 };
 function findChunk(chunks:readonly CoreChunk[],key:string){
  return chunks.find(c=>c.id===key||c.id==="island-ref-"+key);
@@ -102,7 +104,15 @@ function makeTask(lesson:ExpandedLesson,r:Recipe,v:TargetLocale,index:number):Ex
  const base={id,model:r.model,required:cs.map(x=>x.id),expected:aliases(c,v),examples:[forms[0]],prompt:c.context};
  const scene=lesson.world===1?referenceScene(lesson.id,"transfer"):undefined;
  switch(r.model){
- case "smart-dictation":return {...base,mode:"text",prompt:b("Ouça e escreva.","Listen and write."),audio:[forms[0]],expected:[forms[0]]};
+ case "smart-dictation":{
+  const model=forms[0];
+  if(lesson.id==="island.help.3"){
+   const blank=es?"Siéntese":"Sit down";
+   // Use an authored prefix/suffix rather than an arbitrary last-word gap.
+   if(model.startsWith(blank))return {...base,mode:"text",prompt:b("Ouça e complete.","Listen and complete."),audio:[model],cue:"____"+model.slice(blank.length),expected:[blank],examples:[model]};
+  }
+  return {...base,mode:"text",prompt:b("Ouça e escreva.","Listen and write."),audio:[model],expected:[model]};
+ }
  case "functional-writing":return {...base,mode:"text",open:true,scene,prompt:c.context};
  case "scene-description":{
   const scenes:Record<string,string>={"map":"map","island-ref-map":"map","v-dog":"dog","v-blue-pen":"blue-pen","v-on":"book-on-table"};
@@ -112,7 +122,7 @@ function makeTask(lesson:ExpandedLesson,r:Recipe,v:TargetLocale,index:number):Ex
  case "oral-transformation":return {...base,mode:"oral",open:true,steps:cs.map((x,i)=>({id:id+"."+i,model:r.model,mode:"oral",open:true,required:[x.id],prompt:x.context,expected:aliases(x,v),examples:[forms[i]],scene}))};
  case "oral-retelling":{
   const combinations=cs.length===2?aliases(cs[0],v).flatMap(a=>aliases(cs[1],v).map(b=>a+" "+b)):[...aliases(c,v)];
-  return {...base,mode:"oral",open:true,scene,prompt:lesson.world===1?b("Você se perdeu e precisa de ajuda. Conte em duas falas.","You are lost and need help. Say it in two utterances."):c.context,expected:combinations,examples:[forms.join(" ")]};
+  return {...base,mode:"oral",open:true,scene,prompt:b("Conte a situação em duas falas.","Retell the situation in two utterances."),stimulus:forms.join(" "),expected:combinations,examples:[forms.join(" ")]};
  }
  case "phonetic-contrast":return {...base,mode:"choice",prompt:b("Qual expressão você ouviu?","Which phrase did you hear?"),audio:[forms[1]],expected:[forms[1]],examples:[forms[1]],options:forms};
  case "extract-information":{
@@ -130,14 +140,20 @@ function makeTask(lesson:ExpandedLesson,r:Recipe,v:TargetLocale,index:number):Ex
    "village.profile":{prompt:b("Que idioma a pessoa fala?","Which language does the person speak?"),options:es?["Español","Inglés"]:["Spanish","English"],expected:es?"Inglés":"English"}
   };
   const q=choices[lesson.id];if(!q)return null;
-  return {...base,mode:"choice",prompt:q.prompt,audio:forms,options:q.options,expected:[q.expected],examples:[q.expected]};
+  return {...base,required:lesson.id==="village.home"?[...base.required,"v-under"]:base.required,mode:"choice",prompt:q.prompt,audio:forms,options:q.options,expected:[q.expected],examples:[q.expected]};
  }
  case "natural-combination":{
-  const model=forms[0];const match=model.match(/^(.*?)(\S+)([.!?]?)$/);
-  if(!match||!match[1].trim())return null;
-  return {...base,mode:"text",prompt:b("Complete o pedido.","Complete the order."),cue:match[1]+"____"+match[3],expected:[match[2]],examples:[model]};
+  const model=forms[0];
+  // Deliberately target a lexical combination rather than the last word.
+  const part=lesson.id==="island.courtesy.2"?(es?"hacer":v==="en-US"?"do":"do"):(es?"cafés":"coffees");
+  if(!model.includes(part))return null;
+  return {...base,mode:"text",prompt:lesson.id==="island.courtesy.2"?b("Complete o pedido de favor.","Complete the request for a favour."):b("Complete o pedido.","Complete the order."),cue:model.replace(part,"____"),expected:[part],examples:[model]};
  }
- case "error-repair":return {...base,mode:"text",prompt:b("Corrija a frase.","Correct the sentence."),cue:es?"Ella viven en Madrid.":"She live in Madrid.",expected:aliases(c,v)};
+ case "error-repair":{
+  const model=forms[0];
+  const cue=lesson.id==="island.need.1"?(es?"Yo quieres un mapa.":"I wants a map."):(es?"Ella viven en Madrid.":"She live in Madrid.");
+  return {...base,mode:"text",prompt:b("Corrija a frase.","Correct the sentence."),cue,expected:aliases(c,v),examples:[model]};
+ }
  case "shadowing":return {...base,mode:"blocked",prompt:b("Shadowing: validação de áudio pendente.","Shadowing: audio validation pending.")};
  }
 }

@@ -5,13 +5,13 @@ import {createOralCapture,oralAvailable,spokenMatch} from "./lib/oral-review";
 import {useHoldRecording} from "./lib/use-hold-recording";
 import {RuneIcon} from "./RuneIcon";
 import {Tip} from "./Tip";
-export function GreetingSpeechCheck({variant,aliases,onAnswer,onBefore,disabled=false,evaluate,judge,compact=false,wrongCounts=false}:{wrongCounts?:boolean;variant:string;aliases:readonly string[];onAnswer:(answer:string)=>void;onBefore:()=>void;disabled?:boolean;evaluate?:(text:string)=>boolean;judge?:(text:string)=>"correct"|"incorrect"|"inconclusive"|"unassessed";compact?:boolean}){
+export function GreetingSpeechCheck({variant,aliases,onAnswer,onBefore,disabled=false,evaluate,judge,compact=false,wrongCounts=false,reportUnmatched=false}:{wrongCounts?:boolean;reportUnmatched?:boolean;variant:string;aliases:readonly string[];onAnswer:(answer:string)=>void;onBefore:()=>void;disabled?:boolean;evaluate?:(text:string)=>boolean;judge?:(text:string)=>"correct"|"incorrect"|"inconclusive"|"unassessed";compact?:boolean}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const engine=useRef(createOralCapture()),[state,setState]=useState<"idle"|"recording"|"uncertain"|"unavailable">("idle"),[opened,setOpened]=useState(false);
  const active=useRef(true);
  useEffect(()=>{active.current=true;return()=>{active.current=false;engine.current.stop();};},[]);
  function cancel(){engine.current.stop();setState("idle");}
- function begin(){if(disabled)return;onBefore();setState("recording");engine.current.start(variant,(status,text)=>{if(!active.current)return;if(status==="unavailable"||!text){setState("unavailable");return;}const verdict=judge?.(text);if(verdict?verdict==="correct"||verdict==="incorrect":evaluate?evaluate(text):spokenMatch(text,aliases)){setState("idle");onAnswer("speech:"+text);}else if(wrongCounts){setState("idle");onAnswer("speech:unknown");}else setState("uncertain");},aliases);}
+ function begin(){if(disabled)return;onBefore();setState("recording");engine.current.start(variant,(status,text)=>{if(!active.current)return;if(status==="unavailable"||!text){setState("unavailable");return;}const verdict=judge?.(text);if(verdict?verdict==="correct"||verdict==="incorrect":evaluate?evaluate(text):spokenMatch(text,aliases)){setState("idle");onAnswer("speech:"+text);}else if(reportUnmatched){setState("idle");onAnswer("speech:"+text);}else if(wrongCounts){setState("idle");onAnswer("speech:unknown");}else setState("uncertain");},aliases);}
  const hold=useHoldRecording(begin,()=>engine.current.finishCapture(),state==="recording",disabled,cancel);
  if(!oralAvailable())return null;
  const bad=state==="uncertain"||state==="unavailable";
