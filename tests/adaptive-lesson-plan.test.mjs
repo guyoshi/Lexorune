@@ -62,3 +62,25 @@ test("consumer inventory distinguishes explicit knowledge from phase-only covera
  assert.ok(graph.phaseUnits.some(x=>x.key==="en-GB:island.greet"&&x.ids.includes("hello")));
  for(const x of graph.unresolvedConsumers)assert.ok(!graph.inventory.units.some(u=>u.locale===x.locale&&u.id===x.id));
 });
+
+import {personalisedGreetingCue} from "../src/lib/personalised-lesson-context.ts";
+import {greetingContext} from "../src/lib/worlds/island/greeting-context.ts";
+import {greetingFeedback} from "../src/lib/worlds/island/greeting-feedback.ts";
+test("greeting personalisation keeps every communicative cue and independent assessment unchanged",()=>{
+ for(const locale of variants)for(const mode of ["practice","transfer","retention"]){
+  for(const a of contextualGreetingActivities(locale,mode)){
+   const cue=greetingContext(a.chunk.id,locale,mode,a.kind,a.id.endsWith(".extra"));
+   for(const goal of ["travel","work","study","culture","other"]){
+    const personalised=personalisedGreetingCue({goal,detail:""},cue,mode,a.chunk.id);
+    assert.deepEqual({...personalised,scene:cue.scene},cue);
+    if(mode!=="practice")assert.deepEqual(personalised,cue);
+   }
+  }
+ }
+});
+test("greeting inconclusive feedback does not claim that a student was wrong",()=>{
+ const a=contextualGreetingActivities("es-ES","practice").find(a=>a.kind==="recall"&&a.chunk.id==="greet-night")??contextualGreetingActivities("es-ES","practice").find(a=>a.chunk.id==="greet-night");
+ assert.ok(a);
+ const neutral=greetingFeedback(a,"es-ES","",{result:"incorrect",assessment:{verdict:"inconclusive"}});
+ assert.match(neutral.pt,/não significa que você errou/);
+});
