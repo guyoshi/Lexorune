@@ -384,3 +384,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Praça central reduzida (raio 220→170, sprite ~390 px) para ficar proporcional às casas; caminhos, bancos e fonte reajustados.
 - Escala: casas 118 px, lojas ~190 px, árvores/arbustos/decoração ×0,62, pedras menores (NPC 36 px); botão de mira centraliza na praça; X do perfil à direita com largura fixa.
 - NPC cão (Charlie) com folha própria 3×4 (public/lexovila/npc/dog.webp, script build-npc-sheet.py). Toque na casa funciona com mouse (tap tratado no pointerup); ícone acima da casa; zoom de entrada em direção ao objeto; seleção de texto/arrasto desativada no mapa.
+- Removido o disco cinza do chão da praça cultural (o palco já tem base própria).

@@ -436,7 +436,6 @@ for a_ in range(0,360,30):
     c,sn=math.cos(math.radians(a_)),math.sin(math.radians(a_));pz.append(f'<circle cx="{px+c*(pr-2):.0f}" cy="{py+sn*(pr-2):.0f}" r="7" fill="#fff3b0"/>')
 svg.append("".join(pz))
 cx,cy,cr_=cplaza
-svg.append(f'<circle cx="{cx}" cy="{cy}" r="{cr_}" fill="#d9cfb6"/>')
 # cais
 pb=pier.bounds;svg.append(f'<rect x="{pb[0]:.0f}" y="{pb[1]:.0f}" width="{pb[2]-pb[0]:.0f}" height="{pb[3]-pb[1]:.0f}" fill="#b98550"/>')
 svg.append("".join(f'<path d="M{pb[0]:.0f},{y}H{pb[2]:.0f}" stroke="#8a5d33" stroke-width="3"/>' for y in range(int(pb[1])+14,int(pb[3]),22)))
