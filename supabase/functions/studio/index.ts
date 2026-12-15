@@ -91,6 +91,14 @@ Deno.serve(async req=>{
    const v=await q;
    return v.error?reply({error:"delete_failed"},503):reply({admin:true,deleted:true});
   }
+  if(b.action==="content_feedback_groups"||b.action==="content_feedback_details"||b.action==="content_feedback_status"){
+   const offset=Number.isInteger(b.offset)&&b.offset>=0&&b.offset<=10000?b.offset:0;
+   if(b.action==="content_feedback_groups"){const q=await admin.rpc("studio_content_feedback_groups",{p_offset:offset});return q.error?reply({error:"feedback_unavailable"},503):reply({admin:true,report:q.data});}
+   if(!["video","image","exercise"].includes(b.kind)||typeof b.asset!=="string"||!(/^[A-Za-z0-9._:/-]{1,180}$/).test(b.asset))return reply({error:"invalid"},400);
+   if(b.action==="content_feedback_details"){const q=await admin.rpc("studio_content_feedback_details",{p_kind:b.kind,p_asset:b.asset,p_offset:offset});return q.error?reply({error:"feedback_unavailable"},503):reply({admin:true,report:q.data});}
+   if(!["pending","reviewing","resolved"].includes(b.status)||typeof b.through!=="string"||!Number.isFinite(Date.parse(b.through)))return reply({error:"invalid"},400);
+   const q=await admin.rpc("studio_set_content_feedback_status",{p_kind:b.kind,p_asset:b.asset,p_status:b.status,p_through:b.through});return q.error||q.data!==true?reply({error:"feedback_unavailable"},503):reply({admin:true,saved:true});
+  }
   if(b.action==="product_feedback_list"){
    const offset=Number.isInteger(b.offset)&&b.offset>=0&&b.offset<=10000?b.offset:0;
    const q=await admin.rpc("studio_product_feedback",{p_offset:offset});
