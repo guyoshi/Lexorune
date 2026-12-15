@@ -12,9 +12,9 @@ test("voice replies only use a verified text receipt, free model and private cac
 
 test("exercise answers cannot extract, revise or forget personal memory",async()=>{
  const {parseContextualLexoReply,contextualLexoMessages}=await import("../supabase/functions/native-ai-pilot/protocol.ts");
- const x={purpose:"chat",variant:"en-GB",ui:"en-GB",message:"I like music."};
+ const x={purpose:"chat",variant:"en-GB",ui:"en-GB",message:"I like listening to music."};
  const course={variant:"en-GB",ui:"en-GB",goal:"culture",declaredLevel:"beginner",approvedPhases:[],reviewedExamples:[],allowMemory:true,allowInterest:true};
- const raw=JSON.stringify({feedback:"Good example.",outcome:"explain",next:"",newExpression:null,memoryInterest:"music",memoryFacts:[{field:"interests",fact:"I like music."}]});
+ const raw=JSON.stringify({feedback:"Good example.",outcome:"explain",next:"",newExpression:null,memoryInterest:"music",memoryFacts:[{field:"interests",fact:"I like listening to music."}]});
  const chat=parseContextualLexoReply(raw,x,course);assert.equal(chat?.memoryInterest,"music");
  const exercise={...course,activity:{kind:"lesson_help"}};
  const reply=parseContextualLexoReply(raw,x,exercise);assert.equal(reply?.memoryInterest,null);assert.deepEqual(reply?.memoryFacts,[]);
