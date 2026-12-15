@@ -12,3 +12,13 @@ export function nextGuidedStep({practiced,approved,due,oral,create,done}:{practi
  if(create&&!done.create)return "create";
  return "challenge";
 }
+
+ // Local navigation completion must be backed by a real completed practice run.
+ // No local flag is used to grant official approval or retention.
+ export function guidedCompletionAt(adventure:string,variant:string,lesson:string,practice:{runId:string;completedAt:string},now=Date.now()){
+ const done=readPhaseSteps(phaseStepKey(adventure,variant,"island.revised."+lesson,practice.runId));
+ if(!done.oral||!done.create)return null;
+ const serverTime=Date.parse(practice.completedAt),localTime=Date.parse(done.completedAt??practice.completedAt);
+ if(!Number.isFinite(serverTime)||!Number.isFinite(localTime)||serverTime>now||localTime>now)return null;
+ return new Date(Math.max(serverTime,localTime)).toISOString();
+ }
