@@ -29,7 +29,7 @@ type History={id:string;phase_id:string;mode:StudyMode;step_id:string;result:"co
 type Page<T>={data:T[]|null;error:unknown};
 async function pages<T>(get:(from:number,to:number)=>PromiseLike<Page<T>>):Promise<T[]>{const all:T[]=[];for(let from=0;;from+=500){const r=await get(from,from+499);if(r.error||!r.data)throw Error("review history");all.push(...r.data);if(r.data.length<500)return all;}}
 export type ReviewHistory={known:string[];blockKnown:string[];events:LessonEvent[];seeds:LegacySeed[];lastActivity:number|null;reviewAttempts:LessonEvent[];extraCompleted:string[];extraStudied:string[];pendingLearning?:string[];revisedHistoryUnavailable?:boolean};
-export async function loadLessonHistory(adventure:Adventure):Promise<ReviewHistory>{
+export async function loadLessonHistory(adventure:Pick<Adventure,"id"|"target_locale">):Promise<ReviewHistory>{
  const client=supabase;if(!client)throw Error("offline");const variant=adventure.target_locale;
  const [history,attempts,legacy,checkpoint,blocks,revised,contextual]=await Promise.all([
  pages<History>((from,to)=>client.rpc("lexorune_lesson_review_history_v2",{p_adventure_id:adventure.id,p_target_locale:variant,p_route_version:reviewVersion}).order("created_at").order("id").range(from,to)),
