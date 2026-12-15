@@ -29,6 +29,6 @@ export const lessonDialogueRoles:Readonly<Record<string,DialogueRole>>={
  "island.help.2": "woman-2",
  "island.help.3": "man-3"
 };
-export const overheardDialogueRoles:Readonly<Record<string,readonly [DialogueRole,DialogueRole]>>={"greetings":["man-1","woman-2"],"cafe":["woman-3","man-2"]};
+export const overheardDialogueRoles:Readonly<Record<string,readonly [DialogueRole,DialogueRole]>>={"greetings":["man-1","woman-2"],"cafe":["woman-3","man-2"],"courtesy":["woman-1","man-3"],"origins":["man-2","woman-2"],"feelings":["woman-2","man-1"],"directions":["man-3","woman-3"]};
 export function lessonDialogueRole(lesson:string):DialogueRole{return lessonDialogueRoles[lesson]??"woman-1";}
 export function overheardDialogueRole(scene:string,speaker:0|1):DialogueRole{return (overheardDialogueRoles[scene]??["man-1","woman-1"])[speaker];}
