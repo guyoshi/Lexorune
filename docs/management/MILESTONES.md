@@ -377,3 +377,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Interiores v3 lotes 2–3: biblioteca, restaurante, observatório, café; cabra, borboleta, lontra, castor (mapeados por tema; trocar se a ordem estiver errada). Estabelecimentos mostram plaquinha com o nome ao entrar (fade, ~3 s).
 - Interiores v3 lote 4: papagaio (música), corvo (poções), camelo (mapas), coruja (quarto estrelado); mapeados por tema.
 - Interiores v3 corrigidos pela numeração de Gui: 3 coelho, 4 gato, 6 cabra, 7 borboleta, 8 lontra, 9 castor, 11 corvo, 13 polvo, 15 coruja, 16 Lexo. Estabelecimentos voltaram à arte anterior; faltam 1, 2, 5, 10, 12, 14.
+- Interiores v3: 1 elefante, 2 cão, 5 camelo, 10 esquilo refeitos. Faltam 12 (papagaio), 14 (lobo).
