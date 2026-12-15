@@ -102,3 +102,10 @@ html[data-perf="lite"] .sanctuary-moon,html[data-perf="lite"] .sanctuary-glows{m
 .sanctuary-topright{top:16px;right:18px}.sanctuary-topright button{min-width:64px;min-height:64px;border-radius:16px;border:3px solid #412b42;box-shadow:0 4px 0 #412b42}.sanctuary-topright button svg{width:34px;height:34px}
 }
 .sanctuary-shell .sanctuary-q .rune-icon{width:18px;height:18px}
+
+/* Temporary ground-only plaza treatment; final generated art can replace it.
+   No obstacles, interaction, or change to the map manifest / NPC foot positions. */
+.sanctuary-plaza-prototype{position:absolute;left:581px;top:393px;width:278px;height:228px;border-radius:49% 51% 47% 53% / 46% 46% 54% 54%;box-sizing:border-box;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 48% 40%,#fff0c8 0%,#e8c99a 69%,#d1af80 70%,#f0d7a8 75%);border:4px solid #c6a476;box-shadow:0 0 0 5px #e8d2a3,0 0 0 9px #96ad64,0 4px 5px #53652c44;overflow:hidden}
+.sanctuary-plaza-stones{position:absolute;inset:15px;border-radius:inherit;opacity:.21;background:repeating-linear-gradient(0deg,transparent 0 19px,#a5825d 19px 21px),repeating-linear-gradient(90deg,transparent 0 28px,#a5825d 28px 30px);mask-image:radial-gradient(ellipse,#000 0 70%,transparent 73%)}
+.sanctuary-plaza-ring{position:absolute;inset:21px;border-radius:inherit;border:3px solid #b68b65;outline:2px solid #fae4b7;box-shadow:inset 0 0 0 5px #cfab7c;opacity:.75}
+.sanctuary-plaza-emblem{position:absolute;left:50%;top:48%;width:79px;height:79px;transform:translate(-50%,-50%) rotate(45deg);border:2px solid #b7956a;border-radius:12px;background:conic-gradient(from 0deg,#a8bea0 0 12.5%,#f0d7a5 12.5% 25%,#a8bea0 25% 37.5%,#f0d7a5 37.5% 50%,#a8bea0 50% 62.5%,#f0d7a5 62.5% 75%,#a8bea0 75% 87.5%,#f0d7a5 87.5%);box-shadow:0 0 0 5px #e9cfa0,0 0 0 7px #c5a77c;opacity:.85}
