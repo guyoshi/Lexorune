@@ -365,3 +365,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 15/12/2026 — Lexovila: cada caminho com um só material (pedra ou areia; ao se encontrarem, o primeiro mantém); itens no checklist do Studio para perfil do morador e caminhos/platô/cais; quarto do hotel em arte.
 
 15/12/2026 — Lexovila: arte substituída pelo novo conjunto (praça central oval, 9 estabelecimentos, props, 16 casas, pedras e muros); fonte r=90; original em `assets/lexovila/sprites/island-set-v2.png`.
+
+15/12/2026 — Lexovila: cais com passarela longa e plataforma final em sprites (peças pequena, L e cruz guardadas em decor/).
