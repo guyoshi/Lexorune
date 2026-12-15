@@ -252,9 +252,10 @@ jobs:
               await p.getByLabel('Resultado manual').selectOption('passed');
               await p.getByLabel('Observações (sem dados pessoais)').fill('Synthetic validation only');
               await p.getByRole('button',{name:'Salvar resultado'}).click();
-              await p.getByText('1/16 aprovados neste build e filtro').waitFor();
+              const {studioTests}=await import('./src/lib/studio.ts');
+              await p.getByText('1/'+studioTests.length+' aprovados neste build e filtro',{exact:true}).waitFor();
               await p.getByLabel('Variante',{exact:true}).selectOption('en-GB');
-              await p.getByText('0/16 aprovados neste build e filtro').waitFor();
+              await p.getByText('0/'+studioTests.length+' aprovados neste build e filtro',{exact:true}).waitFor();
               await fit();
               await goSection('voice','Voz');
               await p.getByRole('heading',{name:'Laboratório de voz'}).waitFor();
