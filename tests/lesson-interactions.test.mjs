@@ -38,7 +38,7 @@ test("repeat activities require completed recording or explicit skip, never a pr
  for(const name of ["IslandStudy","GreetingRevisionFlow"]){const code=read("src/"+name+".tsx");
  assert.match(code,/recordedStep===recordingStep/);
  assert.match(code,/kind==="repeat"&&value==="continue"&&!recordingReady/);
- assert.match(code,/disabled=\{busy\|\|a.kind==="repeat"&&!recordingReady\}/);
+ assert.match(code,/disabled=\{busy\|\|a.kind==="repeat"&&\(!recordingReady\|\|silent\)\}/);
  assert.match(code,/onRecordingReady=\{ready=>setRecordedStep/);
  assert.match(code,/speech-skip-link/);assert.match(code,/submit\("skip"\)/);
  }
