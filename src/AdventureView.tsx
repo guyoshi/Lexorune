@@ -1,3 +1,4 @@
+import {CapsuleInvite} from "./CapsuleInvite";
 import {SilentToggle,DeferredSpeechHint} from "./SilentMode";
 import {lazy} from "react";
 import {DeferredScreen} from "./DeferredScreen";
@@ -78,7 +79,7 @@ export function AdventureHome({dailyGuide=false,openingSound=false,owner=false,o
  {progress!==null&&progress>0&&<details><summary>{l("Mais opções","More options")}</summary><Progress progress={progress} total={total} progressError={progressError}/><button className="text-button" onClick={onLegacy}>{t("Retomar prática anterior")}</button></details>}
  </div></section><div className="dashboard-aside"><section className="home-lexo"><img className="desktop-only home-lexo-body" src="/mascot/lexo.webp" alt="" aria-hidden="true" decoding="async" draggable={false}/>{!dailyGuide&&<LexoGreeting owner={owner} profile={profile} adventure={adventure} data={data} worldId={inVillage?"village":"island"} onChat={owner?onChat:undefined}/>}</section>{next&&<section className="desktop-only desktop-destination"><small>{l("Próximo destino","Next destination")}</small><h3><RuneIcon name="pin"/> {phasePlace(next.id,locale)??next.id}</h3><button className="secondary icon-action" onClick={onContinue}><RuneIcon name="map"/> {l("Explorar mapa","Explore map")}</button></section>}</div></div></div><Nav target={adventure.target_locale} current="home" onHome={()=>{}} onMap={onMap} onBag={onBag} onSettings={onSettings} onSanctuary={onSanctuary} sanctuaryLocked={sanctuaryLocked}/></div>;
 }
-export function AdventureMap({adventure,progress,total,progressError,onContinue,onPrepare,onStudy,onHome,onBag,onSettings,onSanctuary,sanctuaryLocked,initialFocus,advanceFrom,onFocus,startScope,onScopeStarted,onReview,onQuick}:Shared&{onHome:()=>void;onPrepare:(world?:"island"|"village")=>void;onStudy:(id:string)=>void;initialFocus?:string;advanceFrom?:string;onFocus?:(id:string)=>void;startScope?:"local"|"world";onScopeStarted?:()=>void;onReview:(extra?:boolean)=>void;onQuick:()=>void}){
+export function AdventureMap({profile,adventure,progress,total,progressError,onContinue,onPrepare,onStudy,onHome,onBag,onSettings,onSanctuary,sanctuaryLocked,initialFocus,advanceFrom,onFocus,startScope,onScopeStarted,onReview,onQuick}:Shared&{profile?:Profile;onHome:()=>void;onPrepare:(world?:"island"|"village")=>void;onStudy:(id:string)=>void;initialFocus?:string;advanceFrom?:string;onFocus?:(id:string)=>void;startScope?:"local"|"world";onScopeStarted?:()=>void;onReview:(extra?:boolean)=>void;onQuick:()=>void}){
  const {t,locale}=useUi();
  const daily=useDailyState(adventure),journey=useJourneyOverview(adventure),overview=journey.data,due=overview?dueRetention(overview.approvals):new Set<string>();
  const [extra,setExtra]=useState<MapExtra|null>(null),[revelations,setRevelations]=useState(()=>readExtraReveals(adventure)),[secretAnnouncement,setSecretAnnouncement]=useState(""),[freshExtra,setFreshExtra]=useState<string|null>(null);
@@ -87,7 +88,7 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  useEffect(()=>{onScopeStarted?.();},[]);
  const [localWorld,setLocalWorld]=useState<"island"|"village">("island");
  const [gamesOpen,setGamesOpen]=useState(false);
- const [arrival,setArrival]=useState(false),[worldEntering,setWorldEntering]=useState(false),[worldLeaving,setWorldLeaving]=useState(false);
+ const [arrival,setArrival]=useState(false),[capsuleSlot,setCapsuleSlot]=useState<string|null>(null),[worldEntering,setWorldEntering]=useState(false),[worldLeaving,setWorldLeaving]=useState(false);
  const worldTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>()=>{if(worldTimer.current!==null)clearTimeout(worldTimer.current);},[]);
  const [selectedWorld,setSelectedWorld]=useState<string>("island"),[knowledgeWorld,setKnowledgeWorld]=useState<string|null>(null);
@@ -150,7 +151,8 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
 
  if(missionWorld)return <RealWorldMissions key={missionWorld} adventure={adventure} world={missionWorld} onExit={()=>setMissionWorld(null)}/>;
  if(knowledgeWorld)return <WorldKnowledge key={knowledgeWorld} adventure={adventure} world={knowledgeWorld} title={t(firstJourney.find(w=>w.id===knowledgeWorld)?.title??knowledgeWorld)} onExit={()=>{setKnowledgeWorld(null);journey.retry();}}/>;
- if(scope==="local"&&localWorld==="island"&&arrival)return <WorldArrival world="island" goal={adventure.goal} goalDetail={adventure.goal_detail} variant={adventure.target_locale as TargetLocale} scope={key} onDone={()=>{markArrivalSeen(islandArrivalKey);setArrival(false);}}/>;
+ if(capsuleSlot)return <CapsuleInvite adventure={adventure} profile={profile} slotId={capsuleSlot} onClose={()=>setCapsuleSlot(null)}/>;
+ if(scope==="local"&&localWorld==="island"&&arrival)return <WorldArrival world="island" goal={adventure.goal} goalDetail={adventure.goal_detail} variant={adventure.target_locale as TargetLocale} scope={key} onDone={()=>{markArrivalSeen(islandArrivalKey);setArrival(false);setCapsuleSlot("island-start");}}/>;
  if(scope==="local"&&localWorld==="village"&&canVillage&&arrival)return <WorldArrival world="village" goal={adventure.goal} goalDetail={adventure.goal_detail} variant={adventure.target_locale as TargetLocale} scope={key} onDone={()=>{markArrivalSeen(villageArrivalKey);setArrival(false);}}/>;
  if(scope==="local"&&localWorld==="village"&&canVillage)return <div className="map-screen" data-world-leaving={worldLeaving||undefined}><Nav target={adventure.target_locale} current="map" onHome={onHome} onMap={()=>{}} onBag={onBag} onSettings={onSettings} onSanctuary={onSanctuary} sanctuaryLocked={sanctuaryLocked}/><div className="dashboard-body"><VillageLearnerMap route={allRoute} variant={adventure.target_locale as TargetLocale} pack={!!remote?.villagePack} adventureId={adventure.id} initialFocus={focus} onFocus={id=>{rememberWorldFocus(key,id);onFocus?.(id);}} onStudy={onStudy} onPrepare={()=>onPrepare("village")} onAtlas={leaveWorld}/></div>{worldLeaving&&<div className="world-departure-fade" aria-hidden="true"/>}</div>;
 
