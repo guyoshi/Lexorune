@@ -9,7 +9,40 @@ export const capsuleLimitBytes=8*1024*1024;
 const levels:readonly CapsuleLevel[]=["A1","A2","B1","B2"];
 // The last four worlds must supply official exit evidence. Stage approval is not CEFR.
 export function capsuleOpen(record:Pick<CapsuleRecord,"level">,verified:readonly CapsuleLevel[]){return levels.includes(record.level)&&verified.some(l=>levels.includes(l)&&levels.indexOf(l)>=levels.indexOf(record.level));}
-export function capsuleSlots(islandFinished:boolean):CapsuleSlot[]{return [{id:"island-start",level:"A1"},...(islandFinished?[{id:"island-end",level:"A1"} as const]:[])];}
+// Authored world exit candidates from curriculum/worlds/catalog.json and EN/ES ledgers.
+// Approval is only a capture opportunity; never a level receipt.
+export const capsuleWorlds=[
+ ["island","island.boss","A1","Ilha","Island"],
+ ["village","village.profile","A1","Vila","Village"],
+ ["forest","forest.schedule","A1","Floresta","Forest"],
+ ["city","city.receipt","A1","Cidade","City"],
+ ["desert","desert.a1check","A1","Deserto","Desert"],
+ ["mountains","mountains.story","A2","Montanhas","Mountains"],
+ ["future","future.invitation","A2","Portal","Portal"],
+ ["ocean","ocean.discussion","A2","Oceano","Ocean"],
+ ["kingdom","kingdom.a2check","A2","Reino","Kingdom"],
+ ["crossroads","crossroads.resolve","B1","Vale","Valley"],
+ ["ruins","ruins.narration","B1","Ruínas","Ruins"],
+ ["harbour","harbour.b1check","B1","Porto","Harbour"],
+ ["workshop","workshop.team","B2","Cidade das Invenções","City of Inventions"],
+ ["debate","debate.debatecheck","B2","Ilhas do Debate","Islands of Debate"],
+ ["observatory","observatory.b2check","B2","Observatório","Observatory"]
+] as const;
+export function capsuleSlots(approved:boolean|readonly string[]):CapsuleSlot[]{
+ const exits=new Set(typeof approved==="boolean"?approved?["island.boss"]:[]:approved);
+ return [{id:"island-start",level:"A1"},...capsuleWorlds.filter(w=>exits.has(w[1])).map(w=>({id:w[0]+"-end",level:w[2]}))];
+}
+export function capsuleSlotLabel(id:string,english:boolean){
+ if(id==="island-start")return english?"My first recording":"Minha primeira gravação";
+ const world=capsuleWorlds.find(w=>id===w[0]+"-end");
+ return world?(english?"End of: "+world[4]:"Fim de: "+world[3]):(english?"Recording":"Gravação");
+}
+// Preserve existing recordings even when the route cannot be fetched or changes.
+export function visibleCapsuleSlots(approved:readonly string[],stored:readonly Pick<CapsuleRecord,"slot"|"level">[]){
+ const eligible=capsuleSlots(approved),map=new Map(eligible.map(s=>[s.id,s]));
+ for(const r of stored)if(!map.has(r.slot)&&levels.includes(r.level))map.set(r.slot,{id:r.slot,level:r.level});
+ return [...map.values()];
+}
 export function capsuleKey(s:CapsuleScope,slot:string){return [s.user_id,s.id,s.target_locale,slot].join(":");}
 export function validCapsule(row:CapsuleRecord){return typeof row.key==="string"&&row.key===[row.userId,row.adventureId,row.locale,row.slot].join(":")&&/^[a-z][a-z0-9-]{1,60}$/.test(row.slot)&&levels.includes(row.level)&&Number.isFinite(Date.parse(row.createdAt))&&Number.isFinite(row.durationMs)&&row.durationMs>=1000&&row.durationMs<=capsuleLimitMs+3000&&row.blob instanceof Blob&&row.blob.size>0&&row.blob.size<=capsuleLimitBytes&&row.blob.type.startsWith("audio/");}
 const dbName="lexorune-capsules-v1",store="recordings";
