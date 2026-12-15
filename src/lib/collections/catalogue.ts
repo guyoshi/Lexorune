@@ -1,3 +1,4 @@
+import {mercadoPreviewGames,mercadoPhase2Games} from "./mercado-encantado.ts";
 import {soundHuntGames,soundHunt2Games} from "./sound-hunt.ts";
 import type {Book,Film,Game,CollectionItem} from "./model.ts";
 // Add reviewed, rights-cleared items here. Never publish placeholder titles.
@@ -9,3 +10,6 @@ export const books:readonly Book[]=[...lostTravellerBooks,...whoseBagBooks];
 export const films:readonly Film[]=[...glassOfWaterFilms,...welcomeVillageFilms];
 export const games:readonly Game[]=[...soundHuntGames,...soundHunt2Games];
 export const collectionCatalogue:readonly CollectionItem[]=[...books,...films,...games];
+
+// Editorial previews remain separate from learner release.
+export const collectionPreviewCatalogue:readonly CollectionItem[]=[...collectionCatalogue,...mercadoPreviewGames,...mercadoPhase2Games];
