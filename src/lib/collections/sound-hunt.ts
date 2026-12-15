@@ -1,3 +1,5 @@
+import {activityEligibility} from "../adaptive-knowledge.ts";
+import type {KnowledgeEvidence} from "../adaptive-knowledge.ts";
 import type {CollectionLocale,Game} from "./model.ts";
 import {earlyPhases,variantOverrides} from "../worlds/island/content.ts";
 export const huntObjects=["water","map","ticket"] as const;
@@ -73,12 +75,13 @@ export const soundHunt2Games:readonly Game[]=huntLocales2.map(locale=>({kind:"ga
 export const huntPoolItems=[...huntObjects,"book::","key::","phone::","bag::"] as const;
 export type HuntPoolItem=typeof huntPoolItems[number];
 export function huntPoolKnowledgeId(id:HuntPoolItem){return id.includes(":")?"island-ref-"+id.split(":")[0]:id;}
-export function eligibleHuntPool(known:readonly string[],events:readonly {item_id:string;modality:string;result:string;error_kind?:string|null;grammar_error?:string|null;created_at:string}[],locale:string){
+export function eligibleHuntPool(known:readonly string[],events:readonly {item_id:string;modality:string;result:string;error_kind?:string|null;grammar_error?:string|null;created_at:string}[],locale:string,now=Date.now()){
  const admitted=new Set(known),latest=new Map<string,(typeof events)[number]>();
- for(const e of [...events].sort((a,b)=>a.created_at.localeCompare(b.created_at)))if(Number.isFinite(Date.parse(e.created_at))&&(e.modality==="recognition"||e.modality==="listening"))latest.set(e.item_id+":"+e.modality,e);
+ for(const e of [...events].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)))if(Number.isFinite(Date.parse(e.created_at))&&Date.parse(e.created_at)<=now&&(e.modality==="recognition"||e.modality==="listening"))latest.set(e.item_id+":"+e.modality,e);
  return huntPoolItems.filter(id=>{if(id==="bag::"&&locale.startsWith("es"))return false;const key=huntPoolKnowledgeId(id);return admitted.has(key)&&["recognition","listening"].some(m=>{const e=latest.get(key+":"+m);return e?.result==="correct"&&!e.error_kind&&!e.grammar_error;});});
 }
-export function huntPoolReady(pool:readonly string[]){return new Set(pool.filter(id=>huntPoolItems.includes(id as HuntPoolItem))).size>=3;}
+export const huntPoolRequirements={fixed:[],pools:[{id:"object",minimum:3,items:huntPoolItems.map(id=>({id,minimum:"practised" as const}))}]};
+export function huntPoolReady(pool:readonly string[]){const evidence:KnowledgeEvidence=Object.fromEntries(pool.map(id=>[id,"practised"]));return activityEligibility(huntPoolRequirements,evidence).ready;}
 export function huntRoundForPool(pool:readonly string[],random=Math.random){
  const eligible=[...new Set(pool.filter(id=>huntPoolItems.includes(id as HuntPoolItem)))];
  if(!huntPoolReady(eligible))throw Error("Not enough taught objects");
