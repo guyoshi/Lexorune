@@ -164,17 +164,17 @@ for l in order:
         q.append(pts[-1]);pts=q
     ls=LineString(pts).simplify(3)
     kind=l['kind']
-    width=84 if kind in('establishment','dock') else 58 if kind in('home',) else 44
-    paths.append(dict(id="path-"+l['id'].replace('lot-',''),from_lot=l['id'],kind="road" if width==70 else "lane" if width==46 else "trail",width=width,points=[[round(x),round(y)] for x,y in ls.coords]))
+    width=40 if kind in('establishment','dock') else 28 if kind in('home',) else 22
+    paths.append(dict(id="path-"+l['id'].replace('lot-',''),from_lot=l['id'],kind="road" if width==40 else "lane" if width==28 else "trail",width=width,points=[[round(x),round(y)] for x,y in ls.coords]))
 # garante porta->frente
 for l in L:
     if l['kind'] in('home','establishment','reserved-home','reserved-establishment'):
         for p in paths:
-            if p['from_lot']==l['id']:p['points'].insert(0,[l['door']['x'],l['door']['y']])
+            pass
 # trilhas extras decorativas (voltas): praça cultural, praia, rampa do observatório
-extra=[("trail-cultural",[(cplaza[0]-170,cplaza[1]+80),(cplaza[0],cplaza[1]+170),(cplaza[0]+170,cplaza[1]+80)],36),
-("trail-beach-west",[(round(300*K),round(980*K)),(round(380*K),round(1180*K)),(round(520*K),round(1360*K)),(round(760*K),round(1520*K))],34),
-("trail-beach-east",[(round(2330*K),round(1600*K)),(round(2500*K),round(1640*K)),(round(2680*K),round(1560*K))],34)]
+extra=[("trail-cultural",[(cplaza[0]-170,cplaza[1]+80),(cplaza[0],cplaza[1]+170),(cplaza[0]+170,cplaza[1]+80)],22),
+("trail-beach-west",[(round(300*K),round(980*K)),(round(380*K),round(1180*K)),(round(520*K),round(1360*K)),(round(760*K),round(1520*K))],22),
+("trail-beach-east",[(round(2330*K),round(1600*K)),(round(2500*K),round(1640*K)),(round(2680*K),round(1560*K))],22)]
 for id,pts,w in extra:paths.append(dict(id="path-"+id.replace('trail-',''),from_lot=None,kind="trail",width=w,points=[[int(x),int(y)] for x,y in pts]))
 
 if __name__=="__main__" and "--check" in sys.argv:
@@ -230,17 +230,15 @@ while palms<46 and ptries<40000:
     ptries+=1;x=rng.uniform(minx-60,maxx+60);y=rng.uniform(miny-60,maxy+60);pt=Point(x,y)
     if not walk_in.contains(pt) or grass_p.contains(pt) or EXCL.contains(pt) or not far(x,y,120):continue
     add_tree(x,y,2);palms+=1
-# cercas: jardim em frente de cada casa (deixa o centro livre para o caminho)
-for l in L:
-    if l['kind']!='home':continue
-    for side in(-1,1):
-        for k in range(2):
-            x=l['x']+side*(78+k*50);y=l['y']+34
-            pt=Point(x,y)
-            if not grass_in2.contains(pt):continue
-            if any(LineString(pp['points']).distance(pt)<pp['width']/2+34 for pp in paths):continue
-            if any(abs(x-a)<44 and abs(y-b)<30 for a,b in placed):continue
-            cnt['fence']+=1;objects.append(dict(id=f"fence-{cnt['fence']}",kind="nature",variant=3,x=round(x),y=round(y),footprint=dict(type="rect",dx=-25,dy=-8,w=50,h=10),scale=.5));placed.append((x,y))
+# cercas: trechos curtos de cerca em pastos e jardins, longe das portas (rotas dos moradores) e dos caminhos
+fr=random.Random(77);runs=0;ftries=0
+while runs<14 and ftries<20000:
+    ftries+=1;x0=fr.uniform(minx,maxx);y0=fr.uniform(miny,maxy);seg=[(x0+k*50,y0) for k in range(fr.choice([3,4,5]))]
+    ok=all(grass_in2.contains(Point(x,y)) and not light.contains(Point(x,y)) and not EXCL.contains(Point(x,y)) and all(math.hypot(x-l_['door']['x'],y-l_['door']['y'])>230 for l_ in L if l_['kind'] in('home','reserved-home')) and far(x,y,40) for x,y in seg)
+    if not ok:continue
+    for x,y in seg:
+        cnt['fence']+=1;objects.append(dict(id=f"fence-{cnt['fence']}",kind="nature",variant=3,x=round(x),y=round(y),footprint=dict(type="rect",dx=-25,dy=-8,w=50,h=10),scale=.5));placed.append((x,y))
+    runs+=1
 # flores
 ft=0
 while cnt['flowers']<170 and ft<40000:
@@ -265,7 +263,7 @@ def rock(x,y,r,note):rocks.append(dict(id=f"rock-{len(rocks)+1}",type="circle",x
 for _ in range(900):
     if len(rocks)>=46:break
     x=rr.uniform(minx,maxx);y=rr.uniform(miny,maxy);pt=Point(x,y)
-    if river_ls.distance(pt)<90:continue
+    if river_ls.distance(pt)<90 or any(math.hypot(x-l_['door']['x'],y-l_['door']['y'])<230 for l_ in L if l_['kind']=='home'):continue
     if not walk_in.contains(pt) or EXCL.contains(pt) and not (cliff_geo.buffer(90).contains(pt) and not cliff_geo.buffer(34).contains(pt)):continue
     if any(LineString(pp['points']).distance(pt)<pp['width']/2+30 for pp in paths):continue
     if any((x-a)**2+(y-b)**2<70*70 for a,b in placed):continue
@@ -289,7 +287,6 @@ svg.append(f'<path d="{pstr(coast.buffer(16))}" fill="#f3fdf7"/>')
 svg.append(f'<path d="{pstr(coast)}" fill="#fdeeb8"/>')
 svg.append(f'<path d="{pstr(coast.buffer(-16))}" fill="#fbe29b"/>')
 pu=unary_union([LineString(q['points']).buffer(q['width']/2+4) for q in paths]).buffer(14).buffer(-14)
-svg.append(f'<path d="{pstr(grass.buffer(5).difference(pu.buffer(-5)))}" fill="#78bd36"/>')
 svg.append(f'<path d="{pstr(grass.difference(pu))}" fill="#8ed03f"/>')
 def matgeo(m):
     g=[LineString(q['points']).buffer(q['width']/2+2) for q in paths if q['material']==m]
@@ -327,39 +324,39 @@ def blob(x,y,rx,ry,k,seed):
     return "M"+" L".join(f"{u:.0f},{v:.0f}" for u,v in cr(pts))+"Z"
 for n,q in enumerate(ponds):
     x,y,rx,ry=q['x'],q['y'],q['rx'],q['ry'];sd=n*7+3
-    svg.append(f'<path d="{blob(x,y,rx,ry,1.2,sd)}" fill="#f2d58f"/><path d="{blob(x,y,rx,ry,1.1,sd)}" fill="#fff" opacity=".9"/><path d="{blob(x,y,rx,ry,1.0,sd)}" fill="#1db0e0"/><path d="{blob(x,y,rx,ry,.68,sd+1)}" fill="#35c3ea"/><path d="M{x-30},{y-6}q10,-8 20,0t20,0M{x+10},{y+22}q10,-8 20,0t20,0" stroke="#bff3ff" stroke-width="4" fill="none" stroke-linecap="round"/>')
+    svg.append(f'<path d="{blob(x,y,rx,ry,1.0,sd)}" fill="#1db0e0"/><path d="{blob(x,y,rx,ry,.68,sd+1)}" fill="#35c3ea"/><path d="M{x-30},{y-6}q10,-8 20,0t20,0M{x+10},{y+22}q10,-8 20,0t20,0" stroke="#bff3ff" stroke-width="4" fill="none" stroke-linecap="round"/>')
 # caminhos
 mat={"stone":("#ebe1c6","#f4edd9"),"dirt":("#efd08f","#f8e2ad"),"sand":("#f6dd96","#fdeeb8")}
 
 # praças (praça central: lajes, canteiros, fonte e postes; temporário até a arte final)
 px,py,pr=plaza_c[0],plaza_c[1],plaza_r
-pz=[f'<circle cx="{px}" cy="{py}" r="{pr+16}" fill="#7d776d"/><circle cx="{px}" cy="{py}" r="{pr+6}" fill="#cfc7b6"/><circle cx="{px}" cy="{py}" r="{pr-8}" fill="#e6d9b4"/>']
+pz=[f'<circle cx="{px}" cy="{py}" r="{pr+6}" fill="#d8cfba"/><circle cx="{px}" cy="{py}" r="{pr-8}" fill="#e6d9b4"/>']
 for rad,wd,da in((pr*.86,14,"34 10"),(pr*.62,10,"22 10")):pz.append(f'<circle cx="{px}" cy="{py}" r="{rad:.0f}" fill="none" stroke="#cdbb8c" stroke-width="{wd}" stroke-dasharray="{da}"/>')
 for a_ in range(0,360,45):
     c,sn=math.cos(math.radians(a_)),math.sin(math.radians(a_));pz.append(f'<path d="M{px+c*pr*.3:.0f},{py+sn*pr*.3:.0f}L{px+c*pr*.9:.0f},{py+sn*pr*.9:.0f}" stroke="#d3c295" stroke-width="12" stroke-linecap="round"/>')
 for a_ in range(22,360,90):
     c,sn=math.cos(math.radians(a_)),math.sin(math.radians(a_));qx,qy=px+c*pr*.62,py+sn*pr*.62
-    pz.append(f'<circle cx="{qx:.0f}" cy="{qy:.0f}" r="34" fill="#8c867c"/><circle cx="{qx:.0f}" cy="{qy:.0f}" r="28" fill="#79c13b"/>'+"".join(f'<circle cx="{qx+dx:.0f}" cy="{qy+dy:.0f}" r="6" fill="{col}"/>' for (dx,dy),col in zip(((-12,-8),(10,-12),(0,10),(14,6),(-10,12)),("#ff8fb1","#fff3a0","#ff8fb1","#ffffff","#ffd37a"))))
-pz.append(f'<circle cx="{px}" cy="{py}" r="58" fill="#8c867c"/><circle cx="{px}" cy="{py}" r="50" fill="#cfc7b6"/><circle cx="{px}" cy="{py}" r="40" fill="#1db0e0"/><circle cx="{px}" cy="{py}" r="26" fill="#52d3f0"/><circle cx="{px}" cy="{py}" r="12" fill="#cfc7b6" stroke="#8c867c" stroke-width="4"/><path d="M{px-22},{py+4}q6,-6 12,0t12,0t12,0" stroke="#d9f8ff" stroke-width="3" fill="none" stroke-linecap="round"/>')
+    pz.append(f'<circle cx="{qx:.0f}" cy="{qy:.0f}" r="34" fill="#d3cbb5"/><circle cx="{qx:.0f}" cy="{qy:.0f}" r="28" fill="#79c13b"/>'+"".join(f'<circle cx="{qx+dx:.0f}" cy="{qy+dy:.0f}" r="6" fill="{col}"/>' for (dx,dy),col in zip(((-12,-8),(10,-12),(0,10),(14,6),(-10,12)),("#ff8fb1","#fff3a0","#ff8fb1","#ffffff","#ffd37a"))))
+pz.append(f'<circle cx="{px}" cy="{py}" r="54" fill="#cfc7b6"/><circle cx="{px}" cy="{py}" r="40" fill="#1db0e0"/><circle cx="{px}" cy="{py}" r="26" fill="#52d3f0"/><circle cx="{px}" cy="{py}" r="12" fill="#cfc7b6"/><path d="M{px-22},{py+4}q6,-6 12,0t12,0t12,0" stroke="#d9f8ff" stroke-width="3" fill="none" stroke-linecap="round"/>')
 for a_ in range(0,360,30):
-    c,sn=math.cos(math.radians(a_)),math.sin(math.radians(a_));pz.append(f'<circle cx="{px+c*(pr-2):.0f}" cy="{py+sn*(pr-2):.0f}" r="7" fill="#fff3b0" stroke="#7d776d" stroke-width="3"/>')
+    c,sn=math.cos(math.radians(a_)),math.sin(math.radians(a_));pz.append(f'<circle cx="{px+c*(pr-2):.0f}" cy="{py+sn*(pr-2):.0f}" r="7" fill="#fff3b0"/>')
 svg.append("".join(pz))
 cx,cy,cr_=cplaza
-svg.append(f'<circle cx="{cx}" cy="{cy}" r="{cr_+8}" fill="#8c867c"/><circle cx="{cx}" cy="{cy}" r="{cr_}" fill="#d9cfb6"/><circle cx="{cx}" cy="{cy}" r="{cr_*.55:.0f}" fill="none" stroke="#bdb292" stroke-width="8" stroke-dasharray="20 12"/>')
+svg.append(f'<circle cx="{cx}" cy="{cy}" r="{cr_}" fill="#d9cfb6"/><circle cx="{cx}" cy="{cy}" r="{cr_*.55:.0f}" fill="none" stroke="#bdb292" stroke-width="8" stroke-dasharray="20 12"/>')
 # cais
-pb=pier.bounds;svg.append(f'<rect x="{pb[0]-8:.0f}" y="{pb[1]:.0f}" width="{pb[2]-pb[0]+16:.0f}" height="{pb[3]-pb[1]:.0f}" fill="#6b4524"/><rect x="{pb[0]:.0f}" y="{pb[1]:.0f}" width="{pb[2]-pb[0]:.0f}" height="{pb[3]-pb[1]:.0f}" fill="#b98550"/>')
+pb=pier.bounds;svg.append(f'<rect x="{pb[0]:.0f}" y="{pb[1]:.0f}" width="{pb[2]-pb[0]:.0f}" height="{pb[3]-pb[1]:.0f}" fill="#b98550"/>')
 svg.append("".join(f'<path d="M{pb[0]:.0f},{y}H{pb[2]:.0f}" stroke="#8a5d33" stroke-width="3"/>' for y in range(int(pb[1])+14,int(pb[3]),22)))
-eb=pier_end.bounds;svg.append(f'<rect x="{eb[0]:.0f}" y="{eb[1]:.0f}" width="{eb[2]-eb[0]:.0f}" height="{eb[3]-eb[1]:.0f}" rx="6" fill="#b98550" stroke="#6b4524" stroke-width="8"/>')
+eb=pier_end.bounds;svg.append(f'<rect x="{eb[0]:.0f}" y="{eb[1]:.0f}" width="{eb[2]-eb[0]:.0f}" height="{eb[3]-eb[1]:.0f}" rx="6" fill="#b98550"/>')
 for yy in range(int(pb[1])+30,int(eb[1]),70):
     for xx in(pb[0]-8,pb[2]+8):svg.append(f'<circle cx="{xx:.0f}" cy="{yy}" r="8" fill="#4e321a"/>')
 # penhascos
 cl=cliff_geo
-svg.append(f'<path d="{pstr(cl.buffer(10))}" fill="#6f6252"/><path d="{pstr(cl)}" fill="#9b8a74"/><path d="{pstr(cl.buffer(-16))}" fill="#b3a38b"/><path d="{pstr(cl.buffer(-44))}" fill="#c4b59d"/>')
+svg.append(f'<path d="{pstr(cl)}" fill="#9b8a74"/><path d="{pstr(cl.buffer(-16))}" fill="#b3a38b"/><path d="{pstr(cl.buffer(-44))}" fill="#c4b59d"/>')
 # plataforma do observatório
-svg.append(f'<ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]+14}" ry="{PLAT["ry"]+14}" fill="#6f6252"/><ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]}" ry="{PLAT["ry"]}" fill="#b9ad94"/><ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]-40}" ry="{PLAT["ry"]-30}" fill="#cabfa6"/>')
-for b in wall_blockers:svg.append(f'<circle cx="{b["x"]}" cy="{b["y"]}" r="{b["r"]}" fill="#8f836f" stroke="#5f5445" stroke-width="4"/>')
+svg.append(f'<ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]}" ry="{PLAT["ry"]}" fill="#b9ad94"/><ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]-40}" ry="{PLAT["ry"]-30}" fill="#cabfa6"/>')
+for b in wall_blockers:svg.append(f'<circle cx="{b["x"]}" cy="{b["y"]}" r="{b["r"]}" fill="#9d927d"/>')
 # pedras
-for r_ in rocks:svg.append(f'<ellipse cx="{r_["x"]}" cy="{r_["y"]}" rx="{r_["r"]*1.1:.0f}" ry="{r_["r"]*.85:.0f}" fill="#8f877a" stroke="#5f584e" stroke-width="4"/><ellipse cx="{r_["x"]-r_["r"]*.25:.0f}" cy="{r_["y"]-r_["r"]*.3:.0f}" rx="{r_["r"]*.5:.0f}" ry="{r_["r"]*.3:.0f}" fill="#b4ab9c"/>')
+for r_ in rocks:svg.append(f'<ellipse cx="{r_["x"]}" cy="{r_["y"]}" rx="{r_["r"]*1.1:.0f}" ry="{r_["r"]*.85:.0f}" fill="#8f877a"/><ellipse cx="{r_["x"]-r_["r"]*.25:.0f}" cy="{r_["y"]-r_["r"]*.3:.0f}" rx="{r_["r"]*.5:.0f}" ry="{r_["r"]*.3:.0f}" fill="#b4ab9c"/>')
 svg.append('</svg>')
 open(os.path.join(OUT,"ground.svg"),"w").write("\n".join(svg))
 # =================== layout.json ===================
