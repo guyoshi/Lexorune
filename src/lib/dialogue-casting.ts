@@ -29,6 +29,7 @@ export const lessonDialogueRoles:Readonly<Record<string,DialogueRole>>={
  "island.help.2": "woman-2",
  "island.help.3": "man-3"
 };
-export const overheardDialogueRoles:Readonly<Record<string,readonly [DialogueRole,DialogueRole]>>={"greetings":["man-1","woman-2"],"cafe":["woman-3","man-2"],"courtesy":["woman-1","man-3"],"origins":["man-2","woman-2"],"feelings":["woman-2","man-1"],"directions":["man-3","woman-3"]};
-export function lessonDialogueRole(lesson:string):DialogueRole{return lessonDialogueRoles[lesson]??"woman-1";}
+export const villageLessonDialogueRoles:Readonly<Record<string,DialogueRole>>={"village.identity":"woman-1","village.alphabet":"man-2","village.people":"woman-2","village.description":"man-3","village.objects":"woman-3","village.home":"man-1","village.ability":"woman-1","village.questions":"man-2","village.agreement":"woman-2","village.presentforms":"man-3","village.profile":"woman-3"};
+export const overheardDialogueRoles:Readonly<Record<string,readonly [DialogueRole,DialogueRole]>>={"greetings":["man-1","woman-2"],"cafe":["woman-3","man-2"],"courtesy":["woman-1","man-3"],"origins":["man-2","woman-2"],"feelings":["woman-2","man-1"],"directions":["man-3","woman-3"],"village-origin":["woman-1","man-1"],"village-contact":["man-2","woman-2"],"village-shops":["woman-3","man-3"],"village-skills":["man-1","woman-1"],"village-work":["woman-2","man-2"],"village-speaking":["man-3","woman-3"]};
+export function lessonDialogueRole(lesson:string):DialogueRole{return lessonDialogueRoles[lesson]??villageLessonDialogueRoles[lesson]??"woman-1";}
 export function overheardDialogueRole(scene:string,speaker:0|1):DialogueRole{return (overheardDialogueRoles[scene]??["man-1","woman-1"])[speaker];}

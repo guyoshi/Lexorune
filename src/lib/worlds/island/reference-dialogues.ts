@@ -4,6 +4,8 @@ import {normaliseStudyAnswer} from "../../study/core.ts";
 import {referenceUnit,regionalUnit} from "./reference-units.ts";
 import {greetingSegments,greetingNaturalVariants} from "./greet-next.ts";
 import {gradeClosedOral} from "../../../../supabase/functions/_shared/assessment-evidence.ts";
+import {villageDialogues} from "../village/reference-content.ts";
+import {villageStudyPhases} from "../../village-study.ts";
 import {islandReferenceLessons} from "./reference-lessons.ts";
 type Speak={kind:"speak";audio:string[];answers:string[];cue:Bilingual};
 type Listen={kind:"listen";audio:string[];choices:string[];correct:number;cue:Bilingual};
@@ -38,9 +40,10 @@ export const islandDialogues:Record<string,DialogueTurn[]>={
  "island.help.3":[l(["sit-down","stand-up"],["🧍 🪑","🪑 🧍","🚶 🪑"],1,"Escolha a sequência de ações.","Choose the sequence of actions."),l(["come-in","look-out"],["⚠️ 🚪","🚪 ⚠️","🪑 🚪"],1,"Escolha a sequência de ações.","Choose the sequence of actions."),s(["look-out"],["repeat","slowly","again"],"Você não ouviu bem o aviso.","You didn't hear the warning clearly.")]
 };
 export function dialogueChunk(id:string,locale:TargetLocale):CoreChunk{
+ if(id.startsWith("v-")){const c=villageStudyPhases(locale).flatMap(p=>p.chunks).find(c=>c.id===id);if(!c)throw Error("unknown Village dialogue chunk "+id);return c;}
  return greetingSegments(locale).flat().find(u=>u.chunk.id===id)?.chunk??regionalUnit(referenceUnit(id.startsWith("island-ref-")?id.slice("island-ref-".length):id),locale);
 }
-export function dialogueTurns(id:string){return islandDialogues[id]??[];}
+export function dialogueTurns(id:string){return islandDialogues[id]??villageDialogues[id]??[];}
 // The next prompt may react to a recognised previous answer, never to an
 // unrecognised transcript or a skipped attempt. It uses only already taught chunks.
 export function dialogueTurn(id:string,index:number,locale:TargetLocale,previousAnswer?:string):DialogueTurn|undefined{
@@ -63,6 +66,7 @@ export function taughtDialogueIds(id:string,locale:TargetLocale){
   for(const u of lesson.units)known.add(u.chunk.id);
   if(lesson.id===id)break;
  }
+ if(id.startsWith("village."))for(const phase of villageStudyPhases(locale)){for(const c of phase.chunks)known.add(c.id);if(phase.id===id)break;}
  return known;
 }
 
@@ -82,7 +86,7 @@ export function dialogueIntent(turn:DialogueTurn,locale:TargetLocale,text:unknow
 }
 export function dialoguePlan(id:string,locale:TargetLocale){
  const known=taughtDialogueIds(id,locale),turns=dialogueTurns(id);
- const local=id==="island.greet"?known:new Set(islandReferenceLessons.find(l=>l.id===id)?.units.map(u=>u.chunk.id)??[]);
+ const local=id.startsWith("village.")?new Set(villageStudyPhases(locale).find(p=>p.id===id)?.chunks.map(c=>c.id)??[]):id==="island.greet"?known:new Set(islandReferenceLessons.find(l=>l.id===id)?.units.map(u=>u.chunk.id)??[]);
  const references=new Set(turns.flatMap(t=>[...t.audio,...(t.kind==="speak"?t.answers:[])]).map(id=>dialogueChunk(id,locale).id));
  return {known,turns,prior:[...references].filter(k=>!local.has(k)&&known.has(k)),unlearned:[...references].filter(k=>!known.has(k)),responseTurns:turns.filter(t=>t.kind==="speak"&&t.audio.length>0).length,initiativeTurns:turns.filter(t=>t.kind==="speak"&&!t.audio.length).length,comprehensionTurns:turns.filter(t=>t.kind==="listen").length};
 }

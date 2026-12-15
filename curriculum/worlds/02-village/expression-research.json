@@ -7,7 +7,7 @@
         {
           "phaseId": "village.people",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "v-expr-relationship"
           ]
@@ -15,7 +15,7 @@
         {
           "phaseId": "village.questions",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "v-expr-thinking"
           ]
@@ -23,7 +23,7 @@
         {
           "phaseId": "village.identity",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "v-extra-coincidence"
           ]
@@ -68,7 +68,7 @@
           "status": "selected",
           "frequency": {
             "status": "pending",
-            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes. Revisão de contexto do dia 15: novas fontes registradas; não houve consulta quantitativa nem fechamento regional."
           },
           "evidence": [
             {
@@ -77,6 +77,13 @@
               "accessedOn": "2026-12-14",
               "finding": "Inclui let me see/think como fórmulas relacionadas.",
               "limitations": "Sem medida de frequência."
+            },
+            {
+              "kind": "context",
+              "url": "https://learnenglish.britishcouncil.org/free-resources/speaking/b1/keeping-conversation-going",
+              "accessedOn": "2026-12-15",
+              "finding": "Pausa de pensamento em troca oral contextual.",
+              "limitations": "Curso B1; não determina nível necessário da fórmula isolada ou frequência americana."
             }
           ],
           "introduction": "Você precisa pensar antes de responder à pergunta.",
@@ -118,7 +125,7 @@
         {
           "phaseId": "village.people",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "v-expr-relationship"
           ]
@@ -126,7 +133,7 @@
         {
           "phaseId": "village.questions",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "v-expr-thinking"
           ]
@@ -134,7 +141,7 @@
         {
           "phaseId": "village.identity",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "v-extra-coincidence"
           ]
@@ -179,7 +186,7 @@
           "status": "selected",
           "frequency": {
             "status": "pending",
-            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes. Revisão de contexto do dia 15: novas fontes registradas; não houve consulta quantitativa nem fechamento regional."
           },
           "evidence": [
             {
@@ -188,6 +195,13 @@
               "accessedOn": "2026-12-14",
               "finding": "Inclui let me see/think como fórmulas relacionadas.",
               "limitations": "Sem medida de frequência."
+            },
+            {
+              "kind": "context",
+              "url": "https://learnenglish.britishcouncil.org/free-resources/speaking/b1/keeping-conversation-going",
+              "accessedOn": "2026-12-15",
+              "finding": "Pausa de pensamento em troca oral contextual.",
+              "limitations": "Curso B1; não determina nível necessário da fórmula isolada ou frequência americana."
             }
           ],
           "introduction": "Você precisa pensar antes de responder à pergunta.",
@@ -229,7 +243,7 @@
         {
           "phaseId": "village.people",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "v-expr-liking"
           ]
@@ -237,7 +251,7 @@
         {
           "phaseId": "village.agreement",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "v-expr-pause"
           ]
@@ -245,7 +259,7 @@
         {
           "phaseId": "village.identity",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "v-extra-coincidence"
           ]
@@ -290,7 +304,7 @@
           "status": "selected",
           "frequency": {
             "status": "pending",
-            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes. Revisão de contexto do dia 15: novas fontes registradas; não houve consulta quantitativa nem fechamento regional."
           },
           "evidence": [
             {
@@ -299,6 +313,13 @@
               "accessedOn": "2026-12-14",
               "finding": "A ver como marcador conversacional.",
               "limitations": "Vários sentidos; frequência e distribuição não medidas."
+            },
+            {
+              "kind": "reference",
+              "url": "https://www.rae.es/sites/default/files/Libro_de_estilo_prensa_RAE.pdf#page=13",
+              "accessedOn": "2026-12-15",
+              "finding": "A ver pode ser expressão independente com vários valores; não confundir com haber.",
+              "limitations": "Não confirma frequência nem o sentido específico de ganhar tempo."
             }
           ],
           "introduction": "Você precisa pensar antes de responder à pergunta.",

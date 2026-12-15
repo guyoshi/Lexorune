@@ -65,9 +65,70 @@ const notes:Record<string,Bilingual>={
  "sit-down":b("A pessoa deve sentar; levantar é o movimento inverso.","The person should sit; standing is the opposite movement."),
  "stand-up":b("A pessoa deve levantar; sentar é o movimento inverso.","The person should stand; sitting is the opposite movement.")
 };
-export function referenceConfusion(chunk:CoreChunk,_variant:TargetLocale):Confusion{
+// Targeted notes for the previously generic portions of the Island bank.
+const addedNotes:Record<string,Bilingual>={
+ "water-please":b("Você está pedindo água, não identificando o líquido. Use a fórmula de cortesia.","You are requesting water, not identifying the liquid. Use the polite request."),
+ "okay":b("Aceite o pedido ou confirme que entendeu; não é necessário agradecer ou se desculpar.","Accept the request or confirm understanding; no need to thank or apologise."),
+ "meet":b("Use esta fórmula no primeiro encontro; não é a pergunta do nome.","Use this formula at the first meeting; it is not asking for a name."),
+ "and-you":b("Devolva a mesma pergunta ao interlocutor sem repeti-la por inteiro.","Return the same question to the speaker without repeating it in full."),
+ "are-ana":b("Confirme se a pessoa é Ana; não pergunte seu nome livremente.","Check whether the person is Ana rather than asking their name openly."),
+ "yes-ana":b("A resposta confirma sua identidade em primeira pessoa.","The reply confirms your identity in the first person."),
+ "meaning":b("Peça o significado da expressão; pedir repetição não esclarece necessariamente o sentido.","Ask what the expression means; repetition alone may not clarify meaning."),
+ "again":b("Peça outra repetição, não uma explicação nem mudança de assunto.","Ask to hear it once more, not for an explanation or change of subject."),
+ "help-please":b("Você precisa de auxílio; não está oferecendo ajuda.","You need assistance; you are not offering it."),
+ "speak":b("Explique que ainda não fala bem o idioma; não diga que não entendeu uma fala específica.","Explain that you do not yet speak the language well, rather than that you missed one utterance."),
+ "listen":b("Peça que a outra pessoa ouça você; não peça que ela fale mais alto.","Ask the other person to listen to you, not to speak louder."),
+ "speak-question":b("Pergunte se o interlocutor fala o idioma, não como determinada palavra se diz.","Ask whether the interlocutor speaks the language, not how to say a particular word."),
+ "say":b("Pergunte como se diz algo, não o que uma expressão significa.","Ask how to say something, rather than what an expression means."),
+ "how":b("Pergunte como a pessoa está, não quem ela é ou de onde vem.","Ask how the person is, not who they are or where they come from."),
+ "fine":b("Expresse bem-estar, sem confundir com felicidade intensa ou cansaço.","Express being well, rather than strong happiness or tiredness."),
+ "tired":b("Cansaço é diferente de tristeza, fome ou sede.","Tiredness differs from sadness, hunger and thirst."),
+ "not-well":b("Negue o bem-estar; não é necessário especificar uma doença.","Say you are not well; you need not name an illness."),
+ "happy":b("Expresse alegria, não apenas ausência de problema.","Express happiness, not merely the absence of a problem."),
+ "sad":b("Expresse tristeza, não cansaço físico.","Express sadness rather than physical tiredness."),
+ "are-tired":b("Pergunte sobre o cansaço da outra pessoa; não descreva o seu.","Ask about the other person's tiredness, not your own."),
+ "what-this":b("Pergunte o que é o objeto; não pergunte a quem pertence.","Ask what the object is, not who owns it."),
+ "water":b("Identifique o líquido; para fazer um pedido use a fórmula de cortesia.","Identify the liquid; use a polite request when ordering."),
+ "map":b("Identifique o mapa; um bilhete é usado para a viagem, não para mostrar o caminho.","Identify the map; a ticket is for travel, not showing the route."),
+ "ticket":b("Identifique o bilhete de viagem, não o mapa.","Identify the travel ticket, not the map."),
+ "phone":b("Identifique o aparelho; ainda não precisa explicar como usá-lo.","Identify the device; you need not explain how to use it."),
+ "bag":b("Identifique a bolsa, não seu conteúdo nem dono.","Identify the bag rather than its contents or owner."),
+ "book":b("Identifique um livro, não um mapa ou bilhete.","Identify a book rather than a map or ticket."),
+ "key":b("Identifique a chave, o objeto usado para abrir uma fechadura.","Identify the key, the object used to open a lock."),
+ "have-water":b("Pergunte se a pessoa tem água, não se quer água.","Ask whether the person has water, not whether they want it."),
+ "yes-have":b("Confirme a posse de forma breve; não repita necessariamente o objeto.","Confirm possession briefly; you need not repeat the object."),
+ "no-have":b("Negue a posse. A resposta precisa manter a negação.","Deny possession. The reply must keep the negative."),
+ "what-have":b("Pergunte o que ela tem, não o que ela precisa.","Ask what she has, not what she needs."),
+ "want-map":b("Desejo não é o mesmo que necessidade ou posse. Diga o que quer.","Wanting is different from needing or having. Say what you want."),
+ "need-help-question":b("Pergunte se a outra pessoa precisa de ajuda; não faça um pedido para si.","Ask if the other person needs help, rather than requesting help for yourself."),
+ "coffee":b("Faça um pedido de um café, com cortesia; não use o plural para um só.","Politely order one coffee; don't use the plural for just one."),
+ "what-need":b("Pergunte a necessidade dela, não o que ela já possui.","Ask what she needs, not what she already has."),
+ "bread":b("Peça pão; a expressão indica uma quantidade não especificada.","Order bread; the phrase indicates an unspecified amount."),
+ "food":b("Declare uma necessidade de comida, não peça um alimento específico.","State a need for food, rather than ordering a specific item."),
+ "two-coffees":b("São duas unidades de café: observe o número e o plural.","Order two coffees: pay attention to the number and plural."),
+ "apple-please":b("Peça uma maçã; a quantidade é uma, com cortesia.","Politely ask for one apple."),
+ "carrot-please":b("Peça uma cenoura, não uma maçã nem uma instrução de cozinha.","Ask for a carrot, not an apple or a cooking instruction."),
+ "egg-please":b("Peça um ovo, não vários nem uma instrução de fritura.","Order one egg, not several or a frying instruction."),
+ "milk-please":b("Peça leite sem especificar uma unidade; use a fórmula de pedido.","Order milk without specifying a unit; use the request formula."),
+ "chop":b("A ação é cortar em pedaços, não fritar.","The action is chopping, not frying."),
+ "fry":b("A ação é fritar o ovo, não cortar ou guardar.","The action is frying the egg, not cutting or putting it away."),
+ "fridge":b("A instrução é pôr o item no frigorífico/geladeira, não prepará-lo.","The instruction is to put the item in the fridge, not prepare it."),
+ "buy":b("Declare que deseja comprar este item; não pergunte o preço.","State that you want to buy the item, rather than asking the price."),
+ "takeaway":b("Peça para levar, não consumir no local.","Ask to take it away, rather than eat in."),
+ "two-euros":b("O preço é dois euros; confira a quantidade, não a forma de pagamento.","The price is two euros; check the amount, not the payment method."),
+ "five-euros":b("O preço é cinco euros; confira a quantidade, não a forma de pagamento.","The price is five euros; check the amount, not the payment method."),
+ "where-water":b("Pergunte a localização da água, não peça uma quantidade.","Ask where the water is, rather than requesting an amount."),
+ "hotel":b("Pergunte onde fica o hotel, não a estação.","Ask where the hotel is, rather than the station."),
+ "toilet":b("Pergunte onde fica o banheiro; a intenção é localizar um serviço.","Ask where the toilet is; the intention is finding a facility."),
+ "street":b("Reconheça a rua como lugar; não confunda com uma ordem de direção.","Recognise the street as a place, not a directional instruction."),
+ "look-for":b("Diga o que está procurando; não responda indicando uma direção.","Say what you are looking for, rather than giving a direction."),
+ "help-thanks":b("A ajuda já foi prestada; agradeça em vez de pedir novamente.","Help has already been given; thank the person rather than repeating the request."),
+ "police":b("Solicite contato com a polícia; não confunda com atendimento médico.","Request the police rather than medical assistance."),
+ "emergency":b("Comunique a urgência da situação, sem especificar um serviço errado.","Communicate the emergency without specifying the wrong service.")
+};
+export function referenceConfusion(chunk:CoreChunk,variant:TargetLocale):Confusion{
  const id=chunk.id.replace(/^island-ref-/,"");
- const feedback=notes[id]??b("Observe a intenção da situação: "+chunk.context.pt,"Notice the intended action: "+chunk.context.en);
+ const feedback=notes[id]??(variant==="es-MX"?undefined:addedNotes[id])??(variant!=="es-MX"&&/^(one|two|three|four|five|six|seven|eight|nine|ten)$/.test(id)?b("Observe o valor ou a sequência solicitada; não troque por um número vizinho.","Check the requested value or sequence; do not substitute a neighbouring number."):undefined)??b("Observe a intenção da situação: "+chunk.context.pt,"Notice the intended action: "+chunk.context.en);
  return {trigger:b("Confusão de função ou significado: "+chunk.meaning.pt,"Confusion of function or meaning: "+chunk.meaning.en),feedback,retry:b("Compare a expressão com a situação e tente novamente.","Compare the phrase with the situation and try again.")};
 }
 export function referenceFeedback(a:EarlyActivity,variant:TargetLocale,answer:string,receipt:{result:"correct"|"incorrect"|"ungraded";feedback_note?:string|null;observed_modality?:string;assessment?:{verdict?:string}|null}):Bilingual|undefined{
