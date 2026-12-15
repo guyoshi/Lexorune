@@ -26,3 +26,8 @@ Cada sala tem 3 `npcSlots`. Os donos (`owners`) são moradores que já existem e
 | observatory | 1 | 3 | 1 |
 
 Mínimo: 7 frequentadores novos. Recomendado: 1 em cada um dos 9 estabelecimentos (9 no total); até 2 em restaurant, cafe, market, library, hotel, workshop, post e observatory (16 no total). A travel só comporta frequentadores se os donos não ocuparem os 3 slots ao mesmo tempo.
+
+## Decisão (15/12/2026): 9 frequentadores, desbloqueio em aberto
+- Serão **9 frequentadores**, um por estabelecimento: restaurant, cafe, market, library, hotel, workshop, post, travel e observatory. A travel precisará de vaga, porque hoje os 3 slots são dos donos.
+- **Pendente:** como cada frequentador é desbloqueado. Opções ainda sem decisão: junto com a loja, por marco de progresso do aluno ou por mundo. Não implementar até o Gui decidir.
+- **Pendente:** nomes, espécies, arte e falas de cada um.
