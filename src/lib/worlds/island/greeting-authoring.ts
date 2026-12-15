@@ -8,7 +8,7 @@ import {greetingSegments} from "./greet-next.ts";
 import {contextualGreetingActivities,contextualGreetingRevision,contextualGreetingPrompt,greetingContext} from "./greeting-context.ts";
 import {dialogueTurns} from "./reference-dialogues.ts";
 import {compositionFor} from "./reference-compositions.ts";
-import {referenceReviewClip} from "../../native-review-clips.ts";
+import {referenceReviewClipForSense} from "../../native-review-clips.ts";
 import {nativeClipFor} from "../../native-examples.ts";
 import {greetingVisualFor} from "../../greeting-visuals.ts";
 import {greetingConfusion,greetingGuideLines} from "./greeting-feedback.ts";
@@ -31,7 +31,7 @@ function variantManifest(v:TargetLocale):ManifestVariant{
  const creation:ManifestStep={id:"island.greet.creation",stage:"create",purpose:"practice",chunkIds:unique([...spec.first,...spec.second]),introduces:[],modalities:["writing"],prompt:t(spec.cue.pt,spec.cue.en),context:"information:arrival-and-departure",template:{...proposedTemplate("combine-chunks"),binding:"integrated"},rubric:t("Duas falas na ordem de intenção; formas autoradas válidas.","Two utterances in order of intent; valid authored forms."),answers:unique([...spec.first,...spec.second]),fallback:"none",fallbackGrantsMastery:false};
  const celebrate:ManifestStep={id:"island.greet.celebration",stage:"celebration",purpose:"transition",chunkIds:[],introduces:[],modalities:[],prompt:t("Aula concluída!","Lesson complete!"),context:"transition",template:null,rubric:t("Celebração de prática, não domínio.","Practice celebration, not mastery."),answers:[],fallback:"none",fallbackGrantsMastery:false};
  const media:ManifestMedia[]=units.flatMap(u=>u.senses.map(sense=>{
-  const key={phase:"island.greet",chunk:u.id,variant:v,phrase:u.form},approved=nativeClipFor(key),candidate=referenceReviewClip(key),visual=greetingVisualFor(key.phase,key.chunk);
+  const key={phase:"island.greet",chunk:u.id,variant:v,phrase:u.form},approved=u.senses.length===1?nativeClipFor(key):undefined,candidate=referenceReviewClipForSense(key,sense),visual=greetingVisualFor(key.phase,key.chunk);
   return {chunkId:u.id,sense,audio:{status:"pending" as const,phrase:u.form,role:"man-1",reference:"src/lib/audio-key.ts#courseAudioKey"},video:{status:approved?"approved" as const:candidate?"candidate" as const:"missing" as const,reference:approved?.id??candidate?.id??"",rights:"pending" as const,accent:"pending" as const,context:"pending" as const,playback:"pending" as const,fallback:visual?.photo?"photo:"+visual.photo:"scene:"+(visual?.fallback??"information")}};
  }));
  const confusions:Confusion[]=units.map(u=>{const c=greetingConfusion(u.id,v)!;return {chunkId:u.id,trigger:t(c.trigger.pt,c.trigger.en),feedback:t(c.feedback.pt,c.feedback.en),retry:t(c.retry.pt,c.retry.en),status:"draft"};});
