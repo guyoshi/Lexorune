@@ -75,3 +75,10 @@
 .pack-postmark{position:absolute;right:5px;bottom:5px;border:1px dashed #846b47;background:#fff0cc;color:#886c45;padding:2px 5px;border-radius:2px;font-size:.7rem}
 .pack-postcard-caption{display:flex;flex-direction:column;gap:5px;padding:8px 4px 3px;overflow-wrap:anywhere}
 @media(max-width:350px){.pack-notebook .bag-card-grid{padding:6px;gap:4px}.pack-card-stack .bag-actions{gap:12px}}
+
+.pack-card-stack,.pack-notebook .bag-selected,.pack-notebook .bag-item{--ink:#413c49;--muted:#67574b;--accent:#426e61;--surface:#fff2d6;--surface-2:#fff5e0;--surface-3:#f5e1bd;--border:#c9ab7f;--soft:#f4e3c2;--field:#fffaf0}
+.pack-postcard-picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pack-postmark{z-index:1}
+.pack-postcard-words{font-size:.82rem;margin-top:3px;border-top:1px dashed #c5ab86;padding-top:4px}
+.pack-postcard-words>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#496b60;font-weight:650}
+.pack-postcard-words p{display:flex;flex-direction:column;gap:2px;margin:6px 0!important}
