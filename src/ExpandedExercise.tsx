@@ -36,7 +36,7 @@ export function ExpandedExercise({task,variant,onDone}:{task:ExpandedTask;varian
 }
 function ExpandedExerciseStep({task,variant,onDone,progress}:{task:ExpandedTask;variant:TargetLocale;onDone:()=>void;progress?:[number,number]}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const [answer,setAnswer]=useState(""),[audio,setAudio]=useState<AudioState>("idle"),[result,setResult]=useState<ExpandedVerdict|null>(null),[readFallback,setReadFallback]=useState(false);
+ const [answer,setAnswer]=useState(""),[audio,setAudio]=useState<AudioState>("idle"),[result,setResult]=useState<ExpandedVerdict|null>(null),[readFallback,setReadFallback]=useState(false),[stimulusSeen,setStimulusSeen]=useState(!task.stimulus),[typedAlternative,setTypedAlternative]=useState(false);
  const player=useRef(createCourseAudioPlayer());
  const seq=useRef(0);
  useEffect(()=>()=>{seq.current++;player.current.stop();},[]);
@@ -52,6 +52,7 @@ function ExpandedExerciseStep({task,variant,onDone,progress}:{task:ExpandedTask;
  const ready=!task.audio?.length||audio==="played"||readFallback;
  const isDictation=task.model==="smart-dictation";
  if(task.mode==="blocked")return <div className="expanded-exercise" data-expanded-model={task.model}><LessonPrompt><p>{support(task.prompt,locale)}</p><Tip kind="info" important>{l("A gravação simultânea não está liberada: falta comprovar microfone ativo, sincronização e isolamento do áudio em aparelhos reais. O cancelamento de eco sozinho não garante isso.","Simultaneous recording is disabled until active microphone capture, synchronisation and audio isolation are verified on real devices. Echo cancellation alone cannot guarantee this.")}</Tip></LessonPrompt><p role="status">{l("Validação técnica pendente.","Technical validation pending.")}</p><button className="secondary" onClick={onDone}>{l("Voltar","Back")}</button></div>;
+ if(!stimulusSeen)return <div className="expanded-exercise" data-expanded-model={task.model}><LessonPrompt><p>{l("Leia a situação.","Read the situation.")}</p><p className="expanded-passage" lang={variant}>{task.stimulus}</p></LessonPrompt><button className="lesson-primary" onClick={()=>setStimulusSeen(true)}>{l("Recontar sem modelo","Retell without the model")}</button></div>;
  return <div className="expanded-exercise" data-expanded-model={task.model}>
  {progress&&<progress value={progress[0]} max={progress[1]} aria-label={l("Progresso","Progress")}/>}
  <LessonPrompt>{task.scene&&<Scene id={task.scene}/>}<p>{support(task.prompt,locale)}</p>{task.cue&&<p className="expanded-cue" lang={variant}>{task.cue}</p>}
@@ -62,12 +63,15 @@ function ExpandedExerciseStep({task,variant,onDone,progress}:{task:ExpandedTask;
  </LessonPrompt>
  {!result&&ready&&task.mode==="choice"&&<ExerciseChoices options={(task.options??[]).map(x=>({id:x,content:x,lang:variant}))} selected={answer} onSelect={setAnswer}/>}
  {!result&&ready&&task.mode==="text"&&<ExerciseAnswer value={answer} onChange={setAnswer} label={l("Sua resposta","Your answer")} lang={variant} multiline={!!task.open} rows={2} maxLength={300} onEnter={()=>check(answer)}/>}
- {!result&&ready&&task.mode==="oral"&&<GreetingSpeechCheck variant={variant} aliases={task.expected} reportUnmatched compact onBefore={stop} onAnswer={value=>{if(value==="speech:unknown"){setResult("unassessed");return;}check(value.replace(/^speech:/,""));}}/>}
+ {!result&&ready&&task.mode==="oral"&&!typedAlternative&&<GreetingSpeechCheck variant={variant} aliases={task.expected} reportUnmatched compact onBefore={stop} onAnswer={value=>{if(value==="speech:unknown"){setResult("unassessed");return;}check(value.replace(/^speech:/,""));}}/>}
+ {!result&&task.mode==="oral"&&!typedAlternative&&task.model==="oral-retelling"&&<button className="text-button" onClick={()=>{stop();setTypedAlternative(true);}}>{l("Praticar por escrito","Practise in writing")}</button>}
+ {!result&&typedAlternative&&<><ExerciseAnswer value={answer} onChange={setAnswer} label={l("Seu relato","Your account")} lang={variant} multiline rows={3} maxLength={300}/><button className="lesson-primary" disabled={!answer.trim()} onClick={()=>check(answer)}>{l("Verificar","Check")}</button><small>{l("Prática escrita, não oral.","Written practice, not speaking.")}</small></>}
  {!result&&task.mode!=="oral"&&<button className="lesson-primary" disabled={!ready||!answer.trim()} onClick={()=>check(answer)}>{l("Verificar","Check")}</button>}
  {!result&&(task.mode==="oral"||audio==="fallback")&&<button className="text-button" onClick={()=>{stop();setResult("unassessed");}}>{l("Comparar sem avaliação","Compare without assessment")}</button>}
  {result&&<><LessonFeedback variant={variant} kind={result==="correct"?"correct":result==="incorrect"?"incorrect":"unassessed"} title={result==="compare"?l("Compare sua resposta","Compare your answer"):result==="unassessed"?l("Sem avaliação","Not assessed"):undefined}>
  <div className="expanded-comparison">{answer&&<div><small>{l("Sua resposta","Your answer")}</small><p lang={variant}>{answer}</p></div>}<div><small>{task.open?l("Uma resposta possível","One possible answer"):l("Resposta esperada","Expected answer")}</small>{task.examples.map(x=><p key={x} lang={variant}>{x}</p>)}</div></div>
  {result==="compare"&&<small>{l("Outra resposta pode estar correta. O sistema não conseguiu confirmá-la.","Another answer may be correct. The system could not confirm it.")}</small>}
+ {typedAlternative&&<small>{l("Prática escrita, não evidência oral.","Written practice, not oral evidence.")}</small>}
  {readFallback&&<small>{l("Alternativa em leitura, não escuta.","Reading alternative, not listening.")}</small>}
  </LessonFeedback><button className="lesson-primary" onClick={onDone}>{l("Continuar","Continue")}</button></>}
  </div>;
