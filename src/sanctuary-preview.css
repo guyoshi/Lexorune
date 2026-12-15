@@ -3,7 +3,7 @@
 .sanctuary-viewport{position:absolute;inset:0;z-index:1;isolation:isolate;overflow:hidden;touch-action:none;cursor:grab;outline-offset:-4px}
 .sanctuary-viewport:active{cursor:grabbing}
 .sanctuary-world{position:absolute;left:0;top:0;transform-origin:0 0;background-size:100% 100%;background-repeat:no-repeat;image-rendering:auto}.sanctuary-world .sanctuary-object{image-rendering:pixelated}
-.sanctuary-travel{transition:transform 1.8s ease-in-out}
+.sanctuary-travel{transition:transform 2.6s ease-in-out}
 .sanctuary-object,.sanctuary-resident{position:absolute;background-repeat:no-repeat;image-rendering:pixelated}
 .sanctuary-object{pointer-events:none}
 .sanctuary-house-accent{position:absolute;left:43%;top:52%;width:20px;height:20px;border:2px solid #412b42;border-radius:3px;background-size:60px 80px;background-position:0 0;background-repeat:no-repeat;image-rendering:pixelated;box-shadow:0 2px 0 #f6e5bb;opacity:.98}
