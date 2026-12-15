@@ -4,9 +4,9 @@ import os,sys,cv2,numpy as np,scipy.ndimage as ndi
 from PIL import Image
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")
 S=os.path.join(R,"assets/lexovila/sprites");P=os.path.join(R,"public/lexovila")
-def cut(sheet,names,cols,out,maxw=640,maxh=None):
+def cut(sheet,names,cols,out,maxw=640,maxh=None,close=10):
     im=np.array(Image.open(os.path.join(S,sheet)).convert("RGBA"));al=im[:,:,3]
-    fg=ndi.binary_closing(al>24,iterations=10);lab,n=ndi.label(fg);sz=ndi.sum(fg,lab,range(1,n+1))
+    fg=ndi.binary_closing(al>24,iterations=close) if close else al>24;lab,n=ndi.label(fg);sz=ndi.sum(fg,lab,range(1,n+1))
     idx=np.argsort(sz)[::-1][:len(names)]+1;bx=[]
     for i in idx:
         ys,xs=np.where(lab==i);bx.append((xs.min(),ys.min(),xs.max(),ys.max(),i))

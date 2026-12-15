@@ -363,3 +363,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 15/12/2026 — I-092/P03-01, refinamento visual solicitado por Gui: Missões do mundo sem notas permanentes nem balão redundante; tarefas diretas, detalhes em ?, explicações gerais em i, progresso compacto, cores alternadas do tema e estado realizado verde. Requisitos de repertório e armazenamento local preservados, sem alterar gates. Teste estrutural incluído; CI, publicação e conferência em dispositivo pendentes. Destino primário I-092 permanece 0.4 e próxima unidade global P03-01.
 
 15/12/2026 — Lexovila: cada caminho com um só material (pedra ou areia; ao se encontrarem, o primeiro mantém); itens no checklist do Studio para perfil do morador e caminhos/platô/cais; quarto do hotel em arte.
+
+15/12/2026 — Lexovila: arte substituída pelo novo conjunto (praça central oval, 9 estabelecimentos, props, 16 casas, pedras e muros); fonte r=90; original em `assets/lexovila/sprites/island-set-v2.png`.

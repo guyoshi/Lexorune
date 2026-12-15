@@ -311,7 +311,7 @@ for t in np.linspace(.03,.97,140):
     if _n>=8:break
     if (hash((round(pt.x),round(pt.y)))%3)==0 and not any(((pt.x-o['x'])**2+(pt.y-o['y'])**2)<90**2 for o in objects) and pt.y<H-200 and walk.buffer(-18).contains(pt) and not cliff_geo.buffer(70).contains(pt) and pt.distance(river_ls)>120 and not any(Point(q['x'],q['y']).distance(pt)<q['rx']+90 for q in ponds):
         _n+=1;_add(f"shells-{_n}","shells",92,pt.x,pt.y)
-blockers=wall_blockers+rocks+[dict(id='fountain',type='circle',x=plaza_c[0],y=plaza_c[1],r=74,note='fonte da praça (sprite da praça central)')]
+blockers=wall_blockers+rocks+[dict(id='fountain',type='circle',x=plaza_c[0],y=plaza_c[1],r=90,note='fonte da praça (sprite da praça central)')]
 objects=[o for o in objects if o['kind']=='house' or (walk.contains(Point(o['x'],o['y'])) and not any((o['x']-b['x'])**2+(o['y']-b['y'])**2<(b['r']+26)**2 for b in blockers))]
 # =================== chão (SVG vetorial) ===================
 def pstr(poly):
