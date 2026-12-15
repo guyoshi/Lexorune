@@ -6,7 +6,7 @@ export function knowledgeInventory(manifests:readonly LessonManifest[]){
  const add=<T,>(target:T[],values:readonly T[])=>{for(const value of values)if(!target.includes(value))target.push(value);};
  for(const m of manifests)for(const v of m.variants)for(const u of v.units){
   const locale=v.language.locale,key=locale+":"+u.id;
-  const row=rows.get(key)??{locale,id:u.id,forms:[],aliases:[],senses:[],core:false,declaredIn:[],introducedIn:[],usedIn:[],modalities:[],definitions:[],consumers:[]};
+  const row:InventoryUnit=rows.get(key)??{locale,id:u.id,forms:[],aliases:[],senses:[],core:false,declaredIn:[],introducedIn:[],usedIn:[],modalities:[],definitions:[],consumers:[]};
   add(row.forms,[u.form]);add(row.aliases,u.aliases);add(row.senses,u.senses);add(row.declaredIn,[m.lessonId]);row.core ||= u.classification==="core";row.definitions.push({lessonId:m.lessonId,form:u.form,senses:[...u.senses],meaning:{...u.meaning},function:{...u.function},source:u.source,classification:u.classification});rows.set(key,row);
  }
  for(const m of manifests)for(const v of m.variants)for(const s of v.steps)for(const id of new Set([...s.chunkIds,...s.introduces])){
