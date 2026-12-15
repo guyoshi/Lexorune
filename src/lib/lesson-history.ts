@@ -28,7 +28,7 @@ export function reviewCatalogueFor(variant:TargetLocale){
 type History={id:string;phase_id:string;mode:StudyMode;step_id:string;result:"correct"|"incorrect"|"ungraded";feedback_note:string|null;grammar_error:GrammarError|null;created_at:string;content_revision?:string};
 type Page<T>={data:T[]|null;error:unknown};
 async function pages<T>(get:(from:number,to:number)=>PromiseLike<Page<T>>):Promise<T[]>{const all:T[]=[];for(let from=0;;from+=500){const r=await get(from,from+499);if(r.error||!r.data)throw Error("review history");all.push(...r.data);if(r.data.length<500)return all;}}
-export type ReviewHistory={known:string[];blockKnown:string[];events:LessonEvent[];seeds:LegacySeed[];lastActivity:number|null;reviewAttempts:LessonEvent[];extraCompleted:string[];extraStudied:string[];pendingLearning?:string[];revisedHistoryUnavailable?:boolean};
+export type ReviewHistory={known:string[];blockKnown:string[];events:LessonEvent[];seeds:LegacySeed[];lastActivity:number|null;reviewAttempts:LessonEvent[];extraCompleted:string[];extraStudied:string[];pendingLearning?:string[];revisedHistoryUnavailable?:boolean;practiceCompletions?:Array<{lessonId:string;runId:string;completedAt:string}>};
 export async function loadLessonHistory(adventure:Pick<Adventure,"id"|"target_locale">):Promise<ReviewHistory>{
  const client=supabase;if(!client)throw Error("offline");const variant=adventure.target_locale;
  const [history,attempts,legacy,checkpoint,blocks,revised,contextual]=await Promise.all([
@@ -62,5 +62,5 @@ export async function loadLessonHistory(adventure:Pick<Adventure,"id"|"target_lo
  const reviewAttempts=attempts.filter(x=>known.has(x.item_id));const dates=[...allHistory,...reviewAttempts,...blocks].map(x=>Date.parse(x.created_at)).filter(Number.isFinite);
  if(contextual?.lastActivity!==null&&contextual?.lastActivity!==undefined)dates.push(contextual.lastActivity);
  const blockEvidence:LessonEvent[]=blocks.filter(x=>x.mode==="production"&&x.result!=="ungraded").map(x=>({id:x.id,item_id:"block:"+x.exercise_id,modality:"writing",result:x.result as "correct"|"incorrect",grammar_error:x.grammar_error,error_kind:x.feedback_note==="spelling"?"spelling":x.result==="incorrect"?"unclassified":undefined,created_at:x.created_at}));
- return {known:[...known],blockKnown:[...blockKnown],events:[...events,...reviewAttempts,...blockEvidence],seeds,lastActivity:dates.length?Math.max(...dates):null,reviewAttempts,pendingLearning,revisedHistoryUnavailable:contextual===null,extraCompleted:completedExtraStages([...known],variant),extraStudied:studiedExtraStages([...known],variant)};
+ return {known:[...known],blockKnown:[...blockKnown],events:[...events,...reviewAttempts,...blockEvidence],seeds,lastActivity:dates.length?Math.max(...dates):null,reviewAttempts,pendingLearning,revisedHistoryUnavailable:contextual===null,practiceCompletions:contextual?.practiceCompletions,extraCompleted:completedExtraStages([...known],variant),extraStudied:studiedExtraStages([...known],variant)};
 }
