@@ -14,6 +14,7 @@ on:
       - 'src/IslandReference*.tsx'
       - 'src/OverheardDialogue.tsx'
       - 'src/PronunciationPractice.tsx'
+      - 'src/round-audio.css'
       - 'src/lib/worlds/island/**'
       - 'src/lib/worlds/village/**'
       - 'src/lib/study/**'
@@ -48,3 +49,18 @@ jobs:
           path: lesson-*.png
           if-no-files-found: ignore
           retention-days: 7
+  microphone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          npm install --no-save --package-lock=false playwright@1.55.0
+      - name: Check real MediaRecorder with simulated input devices
+        run: |
+          VITE_SUPABASE_URL=https://studio-fixture.supabase.co VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_studio_fixture npm run dev -- --host 127.0.0.1 > /tmp/lexorune-mic.log 2>&1 &
+          node --experimental-strip-types tests/lesson-browser.mjs mic en-GB

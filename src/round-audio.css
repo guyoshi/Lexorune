@@ -39,6 +39,8 @@ button.round-audio.round-audio-play .rune-icon{width:20px;height:20px}
 
 /* Record target stays fixed; animate only its glyph and an inset activity indicator. */
 button.round-audio.round-audio-record{margin:0;isolation:isolate;overflow:visible;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* Generic pressed-button feedback must not move this hold target. */
+button.round-audio.round-audio-record:not(:disabled):active{transform:none;box-shadow:none}
 button.round-audio.round-audio-record *{pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 button.round-audio.round-audio-record:focus:not(:focus-visible){outline:none;box-shadow:none}
 button.round-audio.round-audio-record[data-pending="true"]:not(:focus-visible){outline:none;border-style:dashed}

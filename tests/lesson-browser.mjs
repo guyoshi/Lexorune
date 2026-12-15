@@ -15,7 +15,7 @@ import {target} from "../src/lib/early-island.ts";
 import {courseAudioKey} from "../src/lib/audio-key.ts";
 import {villageRoute} from "../src/lib/village-preview.ts";
 const [world,variant]=process.argv.slice(2);
-assert.ok(["island","village"].includes(world));
+assert.ok(["island","village","mic"].includes(world));
 assert.ok(["en-GB","en-US","es-ES"].includes(variant));
 const origin="http://127.0.0.1:5173";
 for(let i=0;i<60;i++){try{if((await fetch(origin+"/tests/lesson-browser.html")).ok)break;}catch{}await new Promise(r=>setTimeout(r,500));}
@@ -112,7 +112,7 @@ try{
   await click(p,"Simular revisão de 24h");await runVillageBank(ctx,phase,"retention");await p.getByText("As tentativas não gravam domínio, retenção ou aprovação.",{exact:false}).waitFor();await fit(p);
   await click(p,"Voltar ao mapa de prévia");await p.getByRole("heading",{name:"Fixture complete — no account writes"}).waitFor();
  };
- const items=world==="island"?allIsland:villageStudyPhases(variant);
+ const items=world==="mic"?[]:world==="island"?allIsland:villageStudyPhases(variant);
  // Alternate desktop/light and mobile/dark for the complete course. No fake ASR
  // or actual learner writes; all oral skips must remain without assessment.
  for(const [i,item] of items.entries()){const ctx=contexts[i%2];if(world==="island")await island(ctx,item);else await village(ctx,item);console.log("PASS",world,variant,ctx.name,typeof item==="string"?item:item.id);}
@@ -120,16 +120,24 @@ try{
   const ctx=contexts[0],p=ctx.p;await go(ctx,"village.identity","&map=1");
   for(const phase of villageRoute(variant)){await p.getByRole("button",{name:phase.name[0],exact:true}).click();await p.getByRole("button",{name:"Começar aula",exact:true}).waitFor();await p.getByText("Ferramentas de teste do mapa",{exact:true}).click();await click(p,"Simular aprovação da fase (Studio)");}
   await button(p,"Desafio do Guardião").waitFor();
- }else{
+ }else if(world==="island"){
   // Exercise the real unavailable-media path separately and verify that it cannot
   // be credited as listening. No TTS voices are supplied by the fixture.
   const ctx=contexts[0];ctx.setMissing(true);await go(ctx,"island.greet","&missing=1");await click(ctx.p,"Ouvir conversa");
   await ctx.p.getByText("Áudio indisponível. Tente novamente; não conta como escuta.",{exact:true}).waitFor();await click(ctx.p,"Continuar sem avaliar escuta");await ctx.p.getByRole("heading",{name:"Fixture complete — no account writes"}).waitFor();ctx.setMissing(false);
-  // Chromium fake device records a real MediaRecorder blob, not a human voice.
-  const p=contexts[0].p;await go(contexts[0],"island.greet","&mic=1");
-  const rec=button(p,"Segure para gravar minha voz");await rec.waitFor();const before=await rec.boundingBox();await rec.hover();await p.mouse.down();await button(p,"Solte para parar").waitFor();const during=await button(p,"Solte para parar").boundingBox();assert.ok(before&&during&&Math.abs(before.x-during.x)<2&&Math.abs(before.y-during.y)<2,"microphone moved during capture");
-  await p.waitForTimeout(1000);await p.mouse.up();await button(p,"Ouvir minha gravação").waitFor();await click(p,"Ouvir minha gravação");await button(p,"Pausar gravação").waitFor();await click(p,"Pausar gravação");await click(p,"Apagar gravação");assert.equal(await button(p,"Ouvir minha gravação").count(),0);console.log("PASS",variant,"synthetic microphone capture / replay / deletion; no speech grading");
  }
- for(const ctx of contexts){assert.ok(ctx.requests.length>0,"no recorded audio requested");assert.deepEqual(ctx.writes,[],"preview wrote to server");assert.deepEqual(ctx.errors,[]);await ctx.p.screenshot({path:"lesson-"+world+"-"+variant+"-"+ctx.name+".png",fullPage:true});}
+ if(world==="island"||world==="mic"){
+  // Chromium fake device records a real MediaRecorder blob, not a human voice.
+  for(const mc of world==="mic"?contexts:[contexts[0]]){
+   const p=mc.p;await go(mc,"island.greet","&mic=1");await p.evaluate(()=>document.fonts.ready);
+   const rec=button(p,"Segure para gravar minha voz");await rec.waitFor();await rec.scrollIntoViewIfNeeded();const before=await rec.boundingBox();assert.ok(before);
+   let session=null;if(mc.name==="mobile"){session=await mc.c.newCDPSession(p);await session.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:before.x+before.width/2,y:before.y+before.height/2}]});}else{await rec.hover();await p.mouse.down();}
+   await button(p,"Solte para parar").waitFor();const during=await button(p,"Solte para parar").boundingBox();assert.ok(during&&Math.abs(before.x-during.x)<1&&Math.abs(before.y-during.y)<1,"microphone moved during capture "+JSON.stringify({before,during}));
+   await p.waitForTimeout(1000);if(session){await session.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await session.detach();}else await p.mouse.up();
+   const replay=button(p,"Ouvir minha gravação");await replay.waitFor();const after=await button(p,"Segure para gravar novamente").boundingBox();assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,"microphone moved after capture "+JSON.stringify({before,after}));
+   await replay.click();await button(p,"Pausar gravação").waitFor();await click(p,"Pausar gravação");await click(p,"Apagar gravação");assert.equal(await replay.count(),0);console.log("PASS",variant,mc.name,"synthetic microphone capture / replay / deletion; no speech grading");
+  }
+ }
+ for(const ctx of contexts){if(world!=="mic")assert.ok(ctx.requests.length>0,"no recorded audio requested");assert.deepEqual(ctx.writes,[],"preview wrote to server");assert.deepEqual(ctx.errors,[]);await ctx.p.screenshot({path:"lesson-"+world+"-"+variant+"-"+ctx.name+".png",fullPage:true});}
  console.log("Validated",items.length,"full preview journeys",world,variant,"using synthetic audio, explicit oral skips and simulated retention.");
 }finally{await browser.close();}
