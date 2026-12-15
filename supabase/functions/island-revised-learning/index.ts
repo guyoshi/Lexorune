@@ -3,6 +3,8 @@ import {contract,lessonIds,phaseFor,localeOk,modeOk,uuid,emptyState,status,detai
 import type {State} from "../_shared/island-revised-learning.ts";
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
 const table="island_revised_learning";
+// Navigation metadata from completed server practice runs, never assessment authority.
+function completedPractice(state:State,locale:string,lesson:string){return state.runs.filter(r=>r.mode==="practice"&&r.completed_at&&r.target_locale===locale&&r.phase_id===phaseFor(lesson)).map(r=>({runId:r.id,completedAt:r.completed_at!}));}
 Deno.serve(async req=>{
  const origin=req.headers.get("origin")??"",headers={"Content-Type":"application/json","Cache-Control":"no-store",...(origins.has(origin)?{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}:{})};
  const reply=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers});
@@ -31,11 +33,12 @@ Deno.serve(async req=>{
    const offset=b.offset??0;if(!Number.isInteger(offset)||offset<0||offset>100000)return reply({error:"invalid_offset"},400);
    const rows=await query();if(rows.error)return reply({error:"unavailable"},503);
    const parts=(rows.data??[]).filter(r=>lessonIds.includes(r.lesson_id)).map(r=>memoryProjection(r.lesson_id,locale,r.state as State)),known=[...new Set(parts.flatMap(p=>p.known))],events=parts.flatMap(p=>p.events).sort((a,b)=>a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id)),lastActivity=parts.reduce<number|null>((n,p)=>p.lastActivity===null?n:Math.max(n??p.lastActivity,p.lastActivity),null);
-   return reply({contract,known,events:events.slice(offset,offset+1000),lastActivity,next:offset+1000<events.length?offset+1000:null});
+   const practiceCompletions=(rows.data??[]).filter(r=>lessonIds.includes(r.lesson_id)).flatMap(r=>completedPractice(r.state as State,locale,r.lesson_id).map(p=>({lessonId:r.lesson_id,...p})));
+   return reply({contract,known,events:events.slice(offset,offset+1000),lastActivity,practiceCompletions,next:offset+1000<events.length?offset+1000:null});
   }
   const route=await learner.rpc("lexorune_locale_route",{p_adventure_id:b.adventure});
   if(route.error||!Array.isArray(route.data)||!route.data.some(r=>r.phase_id===phase&&["available","approved"].includes(r.state)))return reply({error:"phase_locked"},403);
-  if(b.action==="overview"){const rs=await query().in("lesson_id",lessonIds.filter(id=>phaseFor(id)===phase));if(rs.error)return reply({error:"unavailable"},503);return reply({contract,lessons:lessonIds.filter(id=>phaseFor(id)===phase).map(id=>({id,...summary((rs.data??[]).find(x=>x.lesson_id===id)?.state??emptyState())}))});}
+  if(b.action==="overview"){const rs=await query().in("lesson_id",lessonIds.filter(id=>phaseFor(id)===phase));if(rs.error)return reply({error:"unavailable"},503);return reply({contract,lessons:lessonIds.filter(id=>phaseFor(id)===phase).map(id=>{const state:State=(rs.data??[]).find(x=>x.lesson_id===id)?.state??emptyState();return {id,...summary(state),practiceCompletions:completedPractice(state,locale,id)};})});}
   const scoped={...scope,lesson_id:lesson};
   let row=await query().eq("lesson_id",lesson).maybeSingle();if(row.error)return reply({error:"unavailable"},503);
   if(!row.data&&b.action==="status")return reply(status(emptyState()));
