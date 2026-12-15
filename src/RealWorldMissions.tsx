@@ -3,7 +3,7 @@ import type {Adventure} from "./lib/onboarding";
 import {loadLessonHistory} from "./lib/lesson-history";
 import type {ReviewHistory} from "./lib/lesson-history";
 import {eligibleWorldMissions,missionsKey,parseMissionChecks,worldMissions} from "./lib/real-world-missions";
-import type {KnowledgeState} from "./lib/adaptive-knowledge";
+import {practisedLexicalEvidence} from "./lib/lexical-evidence";
 import {PageHeader} from "./PageHeader";
 import {Tip} from "./Tip";
 import {RuneIcon} from "./RuneIcon";
@@ -13,7 +13,7 @@ export function RealWorldMissions({adventure,world,onExit}:{adventure:Adventure;
  const {locale}=useUi(),en=locale==="en-GB",l=(pt:string,gb:string)=>en?gb:pt,key=missionsKey(adventure.id,adventure.target_locale,world);
  const [history,setHistory]=useState<ReviewHistory|null>(null),[failed,setFailed]=useState(false),[retry,setRetry]=useState(0),[real,setReal]=useState(false),[checks,setChecks]=useState<string[]>(()=>{try{return parseMissionChecks(JSON.parse(localStorage.getItem(key)??"null"),world);}catch{return [];}});
  useEffect(()=>{let alive=true;setFailed(false);setHistory(null);void loadLessonHistory(adventure).then(h=>{if(alive)setHistory(h);}).catch(()=>{if(alive)setFailed(true);});return()=>{alive=false;};},[adventure.id,adventure.target_locale,retry]);
- const evidence:Record<string,KnowledgeState>={};if(history){for(const id of history.known)evidence[id]="taught";for(const e of history.events)if(e.result==="correct"&&history.known.includes(e.item_id))evidence[e.item_id]="practised";}
+ const evidence=history?practisedLexicalEvidence(history.known,history.events):{};
  const available=eligibleWorldMissions(world,evidence),total=worldMissions.filter(m=>m.world===world).length,completed=available.filter(m=>checks.includes(m.id)).length;
  function toggle(id:string){const next=checks.includes(id)?checks.filter(x=>x!==id):[...checks,id];setChecks(next);try{localStorage.setItem(key,JSON.stringify(next));}catch{}}
  return <section className="practice real-missions">
