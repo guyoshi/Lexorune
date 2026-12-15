@@ -16,3 +16,6 @@ export async function sendFeedback(i:FeedbackInput):Promise<boolean>{
  return !r.error&&r.data===true;
 }
 export function useFeedbackAvailable(setter:(v:boolean)=>void){let alive=true;void feedbackAvailable().then(v=>{if(alive)setter(v);});return()=>{alive=false;};}
+
+import type {ContentReport} from "./content-report";
+export async function sendContentReport(id:string,data:ContentReport,message:string):Promise<boolean>{if(!supabase)return false;const r=await supabase.rpc("lexorune_send_content_report",{p_id:id,p_data:data,p_message:message.trim()});return !r.error&&r.data===true;}
