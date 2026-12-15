@@ -10,7 +10,7 @@ import {ExerciseChoices} from "./ExerciseControls";
 // Practice only; stored course audio first, device fallback; no paid calls from study.
 export function OverheardDialogue({variant,known,lessonId,onDone,required=false}:{variant:TargetLocale;known:ReadonlySet<string>;lessonId?:string;onDone?:()=>void;required?:boolean}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,scenes=lessonId?overheardForLesson(lessonId,variant,known):overheardDialogues(variant,known);
- const [scene,setScene]=useState(scenes[0]?.id),[supported,setSupported]=useState(lessonId?overheardWithText(lessonId):true),[active,setActive]=useState(-1),[state,setState]=useState<"idle"|"playing"|"played"|"fallback">("idle"),[answer,setAnswer]=useState<number|null>(null);
+ const [scene,setScene]=useState(scenes[0]?.id),[supported,setSupported]=useState(lessonId?overheardWithText(lessonId,variant):true),[active,setActive]=useState(-1),[state,setState]=useState<"idle"|"playing"|"played"|"fallback">("idle"),[answer,setAnswer]=useState<number|null>(null);
  const players=useRef([createCourseAudioPlayer({voiceIndex:0}),createCourseAudioPlayer({voiceIndex:1})]),token=useRef(0);
  function stop(){token.current++;players.current.forEach(p=>p.stop());}
  function reset(){stop();setActive(-1);setState("idle");setAnswer(null);}
