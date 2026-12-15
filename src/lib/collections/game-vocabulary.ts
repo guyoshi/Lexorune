@@ -3,17 +3,13 @@ import type {CollectionLocale} from "./model.ts";
 import {huntObjects2,huntColors,huntSizes} from "./sound-hunt.ts";
 import {activityEligibility} from "../adaptive-knowledge.ts";
 import type {KnowledgeEvidence} from "../adaptive-knowledge.ts";
-export type VocabularyEvent={item_id:string;modality:string;result:string;created_at:string;error_kind?:string|null;grammar_error?:string|null};
+import {observedLexicalIds} from "../lexical-evidence.ts";
+import type {LexicalEvent} from "../lexical-evidence.ts";
+export type VocabularyEvent=LexicalEvent;
 // Admission requires actual scoped recognition/listening, not the mere
 // appearance of a form in a sentence or a phase approval.
 export function observedVocabulary(known:readonly string[],events:readonly VocabularyEvent[],now=Date.now()){
- const latest=new Map<string,VocabularyEvent>(),admitted=new Set(known);
- for(const e of [...events].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at))){
-  const t=Date.parse(e.created_at);
-  if(!admitted.has(e.item_id)||!Number.isFinite(t)||t>now||!["recognition","listening"].includes(e.modality))continue;
-  latest.set(e.item_id+":"+e.modality,e);
- }
- return new Set([...latest.values()].filter(e=>e.result==="correct"&&!e.error_kind&&!e.grammar_error).map(e=>e.item_id));
+ return observedLexicalIds(known,events,undefined,now);
 }
 type Term={key:string;ids:readonly string[];unresolved?:string};
 export function hunt2Terms(locale:CollectionLocale){
