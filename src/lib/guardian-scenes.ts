@@ -24,6 +24,12 @@ export const GUARDIAN_SCENES:Record<string,GuardianScene>={
   lines:{en:{greeting:"I guard this place. I have a prisoner.",no:"No!",thanks:"Thank you! A friend is still in another world. I'm going back to Lexoville!"},
    es:{greeting:"Custodio este lugar. Tengo a alguien prisionero.",no:"¡No!",thanks:"¡Gracias! Un amigo sigue en otro mundo. ¡Me vuelvo a Lexovilla!"}},
   next:{pt:"Lexovila",en:"Lexoville",es:"Lexovilla"}
+ },
+ village:{
+  id:"village",background:"/worlds/02-village/map/map-rooms-v2.svg",map:"/worlds/02-village/map/map-rooms-v2.svg",spot:[93,37],
+  resident:{image:"/lexovila/npc/dog.webp",name:{en:"Charlie",es:"Chispín"}},
+  lines:{en:{greeting:"I guard this place. I have a prisoner.",no:"No!",thanks:"Thank you! A friend is still in another world. I’m going back to Lexoville!"},es:{greeting:"Custodio este lugar. Tengo a alguien prisionero.",no:"¡No!",thanks:"¡Gracias! Un amigo sigue en otro mundo. ¡Me vuelvo a Lexovilla!"}},
+  next:{pt:"Lexovila",en:"Lexoville",es:"Lexovilla"}
  }
 };
 export const guardianScene=(id?:string):GuardianScene=>GUARDIAN_SCENES[id||"island"]||GUARDIAN_SCENES.island;

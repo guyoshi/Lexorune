@@ -44,7 +44,7 @@ test("Village shares a wider internal map in Studio and learner view without cha
  const css=readFileSync(new URL("../src/village-preview.css",import.meta.url),"utf8"),src=readFileSync(new URL("../src/VillageLearnerMap.tsx",import.meta.url),"utf8");
  assert.match(css,/\.village-map\{[^}]*width:max\(100%,1150px\)/);
  assert.match(src,/if\(!unlocked\)return/);
- assert.match(src,/spaces.map\(s=><button/);
+ assert.match(src,/spaces.map\(s=>\{/);assert.match(src,/villageSpaces.filter/);
  assert.match(src,/visible.map\(p=>/);
 });
 
@@ -59,5 +59,5 @@ test("Village art is a separate 1600 × 760 image behind unchanged route layers"
  assert.match(landscape,/src="\/worlds\/02-village\/map\/map-rooms-v2\.svg"/);
  assert.match(preview,/<VillageLandscape\/>[\s\S]*className="village-map-paths"/);
  assert.match(learner,/<VillageLandscape\/>[\s\S]*className="village-map-paths"/);
- assert.match(learner,/xy:\[18,15\]/);
+ assert.match(learner,/villageSpaces.filter/);assert.deepEqual(villageSpaces.find(s=>s.kind==="library").xy,[18,15]);
 });

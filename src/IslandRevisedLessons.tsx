@@ -25,7 +25,7 @@ import {supabase} from "./lib/supabase";
 import {officialStageAction} from "./lib/study/official-stage-action";
 import type {OfficialStageProgress} from "./lib/study/official-stage-action";
 export function revisedIslandLessons(phase:string){return phase==="island.greet"?[{id:phase,title:{pt:"Cumprimentos",en:"Greetings"}}]:islandReferenceLessons.filter(l=>l.phase===phase);}
-export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaAllowed=false}:{adventure:Adventure;phase:string;onExit:()=>void;onAdvance?:()=>void;onFirstLesson?:()=>void;minutes:LessonMinutes;oralBetaAllowed?:boolean}){
+export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaAllowed=false,expandedPilot=false}:{adventure:Adventure;phase:string;onExit:()=>void;onAdvance?:()=>void;onFirstLesson?:()=>void;minutes:LessonMinutes;oralBetaAllowed?:boolean;expandedPilot?:boolean}){
  const context=useExchangePreferences(adventure),personal=context.ready&&!context.error&&!context.memoryError&&context.prefs.personalisation_consent;
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
  const lessons=revisedIslandLessons(phase),scope=useMemo(()=>({adventure:adventure.id,locale:variant}),[adventure.id,variant]);
@@ -49,7 +49,7 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaA
  },[scope,phase,selected,officialOpen,reload]);
  if(officialOpen)return <OfficialPhaseChallenge adventure={adventure} phase={phase} onExit={()=>{setOfficialOpen(false);setActive(false);}} onAdvance={onAdvance??onExit}/>;
  if(selected&&transport){
-  return <GreetingRevisionFlow key={selected} learnerPractice autoStartPractice goalContext={{goal:adventure.goal,detail:adventure.goal_detail,interest:personal?context.prefs.interest:null,interestDetail:personal?context.prefs.interest_detail:null}}  referenceId={selected==="island.greet"?undefined:selected} transport={transport} variant={variant} adventureId={adventure.id} oralBetaAllowed={oralBetaAllowed} onActive={setActive} onExit={()=>{setSelected(null);setActive(false);}}/>;
+  return <GreetingRevisionFlow key={selected} expandedPilot={expandedPilot} learnerPractice autoStartPractice goalContext={{goal:adventure.goal,detail:adventure.goal_detail,interest:personal?context.prefs.interest:null,interestDetail:personal?context.prefs.interest_detail:null}}  referenceId={selected==="island.greet"?undefined:selected} transport={transport} variant={variant} adventureId={adventure.id} oralBetaAllowed={oralBetaAllowed} onActive={setActive} onExit={()=>{setSelected(null);setActive(false);}}/>;
  }
  const fullyDone=(id:string)=>!!overview?.find(p=>p.id===id)?.practiceCompletions?.some(p=>guidedCompletionAt(scope.adventure,variant,id,p));
  const ready=!!overview&&lessons.length>0&&lessons.every(x=>fullyDone(x.id));

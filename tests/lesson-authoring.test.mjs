@@ -9,7 +9,7 @@ test("Greetings manifest reflects the contextual bank and reports honest blocker
  assert.deepEqual(m.variants.map(v=>v.units.length),[7,7,6,6]);assert.deepEqual(m.variants.map(v=>v.media.length),[7,7,7,7]);
  for(const code of ["video","assessment"])assert.ok(r.blockers.some(x=>x.code===code),code);
  for(const v of m.variants){assert.equal(Object.keys(v.evidence).length,lessonEvidenceKeys.length);assert.equal(v.steps.filter(s=>s.stage==="celebration").length,1);}
- assert.equal(lessonManifestRegistry.length,25);assert.deepEqual(reportRegisteredLesson("island.greet").report,r);assert.ok(!r.blockers.some(x=>x.code==="approval"));
+ assert.equal(lessonManifestRegistry.filter(x=>x.id.startsWith("island.")).length,25);assert.equal(lessonManifestRegistry.filter(x=>x.id.startsWith("village.")).length,11);assert.deepEqual(reportRegisteredLesson("island.greet").report,r);assert.ok(r.blockers.some(x=>x.code==="approval"&&x.path.includes(".i099.")));
 });
 test("reject missing locales, unknown templates, future knowledge and fabricated fallback",()=>{
  const m=greetingManifest();m.variants.pop();m.variants[0].steps[0].chunkIds.push("unknown");m.variants[0].steps[0].template.version=999;m.variants[0].steps[1].fallbackGrantsMastery=true;

@@ -8,21 +8,10 @@ import {islandReferenceLessons,referenceChunks,referenceScene} from "./worlds/is
 import {villageStudyPhases} from "./village-study.ts";
 
 const b=(pt:string,en:string):Bilingual=>({pt,en});
-export const expandedModels=[
- {id:"smart-dictation",title:b("Ditado inteligente","Smart dictation")},
- {id:"global-comprehension",title:b("Compreensão global","Overall comprehension")},
- {id:"extract-information",title:b("Extrair informações","Extract information")},
- {id:"scene-description",title:b("Descrever uma cena","Describe a scene")},
- {id:"functional-writing",title:b("Escrita funcional","Functional writing")},
- {id:"phonetic-contrast",title:b("Discriminação fonética","Sound discrimination")},
- {id:"shadowing",title:b("Shadowing","Shadowing")},
- {id:"oral-transformation",title:b("Transformação oral","Oral transformation")},
- {id:"error-repair",title:b("Corrigir erros","Repair errors")},
- {id:"natural-combination",title:b("Combinações naturais","Natural combinations")},
- {id:"oral-retelling",title:b("Reconto oral","Oral retelling")}
-] as const;
-export const expandedModelRevision=1;
-export type ExpandedModelId=typeof expandedModels[number]["id"];
+export {expandedModels,expandedModelRevision} from "./expanded-models.ts";
+export type {ExpandedModelId} from "./expanded-models.ts";
+import {expandedModels,expandedModelRevision} from "./expanded-models.ts";
+import type {ExpandedModelId} from "./expanded-models.ts";
 export type ExpandedTask={
  id:string;model:ExpandedModelId;prompt:Bilingual;required:readonly string[];
  mode:"text"|"choice"|"oral"|"blocked";
@@ -73,7 +62,7 @@ const islandRecipes:Record<string,Recipe[]> = {
  "island.need.2":[recipe("natural-combination","two-coffees")],
  "island.need.4":[recipe("oral-transformation","apple-please","carrot-please","egg-please")],
  "island.need.3":[recipe("extract-information","two-euros")],
- "island.location.1":[recipe("phonetic-contrast","here","there")],
+ "island.location.1":[recipe("smart-dictation","where-station")],
  "island.location.2":[recipe("global-comprehension","left","straight")],
  "island.location.3":[recipe("oral-transformation","look-for","where-station","here")],
  "island.help.1":[recipe("oral-retelling","lost","need-help")],
@@ -81,8 +70,8 @@ const islandRecipes:Record<string,Recipe[]> = {
  "island.help.3":[recipe("smart-dictation","sit-down")]
 };
 const villageRecipes:Record<string,Recipe[]> = {
- "village.identity":[recipe("oral-transformation","v-origin","v-origin-q","v-age"),recipe("extract-information","v-age")],
- "village.alphabet":[recipe("extract-information","v-code"),recipe("smart-dictation","v-name-letters")],
+ "village.identity":[recipe("oral-transformation","v-origin","v-origin-q","v-age"),recipe("extract-information","v-origin","v-age")],
+ "village.alphabet":[recipe("extract-information","v-code"),recipe("phonetic-contrast","v-letter-1"),recipe("smart-dictation","v-name-letters")],
  "village.people":[recipe("scene-description","v-dog"),recipe("functional-writing","v-friends")],
  "village.description":[recipe("oral-transformation","v-tall","v-short","v-young")],
  "village.objects":[recipe("scene-description","v-blue-pen"),recipe("oral-transformation","v-your-bag","v-my-books","v-yours")],
@@ -113,23 +102,43 @@ function makeTask(lesson:ExpandedLesson,r:Recipe,v:TargetLocale,index:number):Ex
   }
   return {...base,mode:"text",prompt:b("Ouça e escreva.","Listen and write."),audio:[model],expected:[model]};
  }
- case "functional-writing":return {...base,mode:"text",open:true,scene,prompt:c.context};
+ case "functional-writing":{
+  const messages:Record<string,Bilingual>={
+   "island.courtesy.1":b("Envie uma mensagem agradecendo pela ajuda.","Send a message thanking someone for their help."),
+   "island.repair.1":b("Não entendeu a mensagem. Peça que repitam.","You did not understand the message. Ask them to repeat."),
+   "island.identify.2":b("Alguém pergunta de quem é o objeto. Responda à mensagem: é seu.","Someone asks who owns the object. Reply: it is yours."),
+   "island.help.2":b("Na recepção, escreva uma mensagem pedindo um médico.","At reception, write a message asking for a doctor."),
+   "village.people":b("Envie uma mensagem dizendo que eles são amigos de vocês.","Send a message saying they are your group’s friends."),
+   "village.profile":b("Escreva uma breve mensagem: você mora e trabalha aqui.","Write a short message: you live and work here.")
+  };
+  return {...base,mode:"text",open:true,scene:"note",prompt:messages[lesson.id]??c.context};
+ }
  case "scene-description":{
   const scenes:Record<string,string>={"map":"map","island-ref-map":"map","v-dog":"dog","v-blue-pen":"blue-pen","v-on":"book-on-table"};
   const illustration=scenes[c.id];if(!illustration)return null;
-  return {...base,mode:"text",open:true,scene:illustration,prompt:c.context};
+  // Do not infer ownership of a dog from its appearance: the scenario supplies it.
+  const prompt=c.id==="v-dog"?b("O cachorro pertence à Ana. Descreva-o.","The dog belongs to Ana. Describe it."):b("Descreva a imagem.","Describe the picture.");
+  return {...base,mode:"text",open:true,scene:illustration,prompt};
  }
  case "oral-transformation":return {...base,mode:"oral",open:true,steps:cs.map((x,i)=>({id:id+"."+i,model:r.model,mode:"oral",open:true,required:[x.id],prompt:x.context,expected:aliases(x,v),examples:[forms[i]],scene}))};
  case "oral-retelling":{
   const combinations=cs.length===2?aliases(cs[0],v).flatMap(a=>aliases(cs[1],v).map(b=>a+" "+b)):[...aliases(c,v)];
   return {...base,mode:"oral",open:true,scene,prompt:b("Conte a situação em duas falas.","Retell the situation in two utterances."),stimulus:forms.join(" "),expected:combinations,examples:[forms.join(" ")]};
  }
- case "phonetic-contrast":return {...base,mode:"choice",prompt:b("Qual expressão você ouviu?","Which phrase did you hear?"),audio:[forms[1]],expected:[forms[1]],examples:[forms[1]],options:forms};
+ case "phonetic-contrast":{
+  // B/P is a contrast in the names of the taught letters (bee/pee; be/pe).
+  // Spanish includes Ñ, so P has a different index in its alphabet.
+  const options=["B","P"],spoken="P.";
+  const letters=lesson.chunks.filter(x=>x.id.startsWith("v-letter-"));
+  const ids=options.map(x=>letters.find(c=>target(c,v).replace(/[.]/g,"")===x)?.id);
+  if(ids.some(x=>!x))return null;
+  return {...base,required:ids as string[],mode:"choice",prompt:b("Qual letra você ouviu?","Which letter did you hear?"),audio:[spoken],expected:["P"],examples:["P"],options};
+ }
  case "extract-information":{
   const values:Record<string,string>={"island.need.3":"2","village.identity":"20","village.alphabet":"259"};
   const answer=values[lesson.id];if(!answer)return null;
   const prompt=lesson.id==="island.need.3"?b("Qual é o preço em euros?","What is the price in euros?"):lesson.id==="village.identity"?b("Qual é a idade?","How old is the speaker?"):b("Qual é o número?","What is the number?");
-  return {...base,mode:"text",prompt,audio:[forms[0]],expected:[answer],examples:[answer]};
+  return {...base,mode:"text",prompt,audio:forms,expected:lesson.id==="village.alphabet"?[answer,"2 5 9"]:lesson.id==="island.need.3"?[answer,"2 €","€2"]: [answer],examples:[answer]};
  }
  case "global-comprehension":{
   const choices:Record<string,{prompt:Bilingual;options:string[];expected:string}> = {
@@ -178,3 +187,18 @@ export function expandedDemo(model:ExpandedModelId,variant:TargetLocale):Expande
  }
  return null;
 }
+
+ // An authored model may be tried by the creator in a real lesson; public reuse
+ // requires an explicitly reviewed version in the release list. Nothing here
+ // authorises assessment, mastery, unlocking a world or shadowing.
+ export const releasedExpandedModels:readonly string[]=[];
+ export function eligibleExpandedTasks(lessonId:string,variant:TargetLocale,known:ReadonlySet<string>,options:{pilot?:boolean;silent?:boolean;released?:readonly string[]}={}){
+  const allowed=options.released??releasedExpandedModels;
+  return expandedTasks(lessonId,variant,known).filter(t=>t.mode!=="blocked"&&(!options.silent||t.mode!=="oral")&&(options.pilot===true||allowed.includes(t.model+":v"+expandedModelRevision)));
+ }
+ // Identify actual taught material from a completed, version-matched practice bank.
+ // Never assume all items in today's bank were taught in an old saved run.
+ export function observedPracticeChunks(activities:readonly {id:string;kind:string;chunk:{id:string}}[],receipts:readonly {step_id:string;result:string}[]){
+  const byId=new Map(activities.map(a=>[a.id,a]));
+  return new Set(receipts.flatMap(r=>{const a=byId.get(r.step_id);return a&&(a.kind==="discover"||r.result==="correct")?[a.chunk.id]:[];}));
+ }
