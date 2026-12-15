@@ -55,7 +55,7 @@ export function RoomCollection({kind,variant,adventureId,approved,preview,active
  const pool=huntPool?.scope===adventureId+":"+variant?huntPool.items:undefined;
  const isVariableHunt=(item:CollectionItem)=>item.kind==="games"&&item.engine==="sound-hunt"&&!item.id.startsWith("sound-hunt-2-");
  const canOpen=(item:CollectionItem)=>preview||!isVariableHunt(item)||!!pool&&huntPoolReady(pool);
- const available=selected?catalogue.find(x=>itemKey(x)===itemKey(selected)):undefined;
+ const available=selected?catalogue.find(x=>itemKey(x)===itemKey(selected)&&canOpen(x)):undefined;
  const [gameRunning,setGameRunning]=useState(false),[filmPlaying,setFilmPlaying]=useState(false);
  useEffect(()=>{setGameRunning(false);setFilmPlaying(false);},[available?.id]);
  useRoomJournal(preview?undefined:adventureId,variant,available?.kind,available?itemKey(available):undefined,active&&(available?.kind==="library"||available?.kind==="games"&&gameRunning||available?.kind==="cinema"&&filmPlaying),available?.kind==="cinema");
