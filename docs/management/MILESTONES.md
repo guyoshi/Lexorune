@@ -367,3 +367,7 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 15/12/2026 — Lexovila: arte substituída pelo novo conjunto (praça central oval, 9 estabelecimentos, props, 16 casas, pedras e muros); fonte r=90; original em `assets/lexovila/sprites/island-set-v2.png`.
 
 15/12/2026 — Lexovila: cais com passarela longa e plataforma final em sprites (peças pequena, L e cruz guardadas em decor/).
+
+## 2026-12-15 — Lexovila: cenário reajustado e arte v3
+- Praça e 9 estabelecimentos v3; 16 casas v3 (mesma ordem anterior); decoração única por tipo (inclui cerejeira rosa).
+- Menos árvores (≈47, espaçadas), flores só em sprites (45), palmeiras 16; cais com coordenadas do polígono; sem sprites sobre lotes/praça.

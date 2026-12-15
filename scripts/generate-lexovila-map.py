@@ -202,6 +202,8 @@ excl_parts+=[LineString(p['points']).buffer(p['width']/2+28) for p in paths]
 excl_parts+=[river_ls.buffer(70),plaza_disk.buffer(60),Point(cplaza[0],cplaza[1]).buffer(cplaza[2]+40),Point(*spawn['x':'y'] if False else (spawn['x'],spawn['y'])).buffer(60),cliff_geo.buffer(34),pier.buffer(60),pier_end.buffer(60)]
 excl_parts+=[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+46) for q in ponds]
 excl_parts+=[Point(b['x'],b['y']).buffer(b['r']+30) for b in wall_blockers]
+excl_parts.append(Point(plaza_c[0],plaza_c[1]).buffer(430))
+excl_parts+=[l['poly'].buffer(85) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']
 EXCL=prepared.prep(unary_union(excl_parts))
 light=prepared.prep(unary_union([l['poly'].buffer(10) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']+[LineString(p['points']).buffer(p['width']/2+8) for p in paths]+[plaza_disk.buffer(20),Point(cplaza[0],cplaza[1]).buffer(cplaza[2]+30),river_ls.buffer(60)]+[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+30) for q in ponds]+[cliff_geo.buffer(12)]))
 grass_in=prepared.prep(grass.buffer(-30));grass_in2=prepared.prep(grass.buffer(-14))
@@ -215,7 +217,7 @@ for hid,hobj in sorted(oldhouse.items()):
     hp=os.path.join(OUT,"..","houses",hid+".webp")
     if os.path.exists(hp):
         from PIL import Image as _I
-        iw,ih=_I.open(hp).size;o['sprite']=f"../houses/{hid}.webp";o['w']=156;o['h']=round(156*ih/iw)
+        iw,ih=_I.open(hp).size;o['sprite']=f"../houses/{hid}.webp";o['w']=180;o['h']=round(180*ih/iw)
     o['x']=l['x'];o['y']=l['y'];o['door']={"x":l['door']['x'],"y":l['door']['y']};objects.append(o);placed.append((l['x'],l['y']))
 tid=pid=0;cnt=dict(tree=0,flowers=0,fence=0,bench=0)
 def add_tree(x,y,v):
@@ -224,16 +226,16 @@ def add_tree(x,y,v):
     objects.append(o);placed.append((x,y))
 minx,miny,maxx,maxy=grass.bounds
 tries=0
-while cnt['tree']<115 and tries<60000:
+while cnt['tree']<62 and tries<60000:
     tries+=1;x=rng.uniform(minx,maxx);y=rng.uniform(miny,maxy)
-    if not grass_in.contains(Point(x,y)) or EXCL.contains(Point(x,y)) or not far(x,y,175):continue
+    if not grass_in.contains(Point(x,y)) or EXCL.contains(Point(x,y)) or not far(x,y,240):continue
     v=1 if (x<plaza_c[0]-300 and y<plaza_c[1]-250 and rng.random()<.7) else (0 if rng.random()<.78 else 1)
     add_tree(x,y,v)
 # palmeiras na areia
 ptries=0;palms=0
-while palms<46 and ptries<40000:
+while palms<16 and ptries<40000:
     ptries+=1;x=rng.uniform(minx-60,maxx+60);y=rng.uniform(miny-60,maxy+60);pt=Point(x,y)
-    if not walk_in.contains(pt) or grass_p.contains(pt) or EXCL.contains(pt) or not far(x,y,120):continue
+    if not walk_in.contains(pt) or grass_p.contains(pt) or EXCL.contains(pt) or not far(x,y,260):continue
     add_tree(x,y,2);palms+=1
 # cercas: trechos curtos de cerca em pastos e jardins, longe das portas (rotas dos moradores) e dos caminhos
 fr=random.Random(77);runs=0;ftries=0
@@ -246,7 +248,7 @@ while runs<14 and ftries<20000:
     runs+=1
 # flores
 ft=0
-while cnt['flowers']<170 and ft<40000:
+while cnt['flowers']<45 and ft<40000:
     ft+=1;x=rng.uniform(minx,maxx);y=rng.uniform(miny,maxy);pt=Point(x,y)
     if not grass_in2.contains(pt) or light.contains(pt):continue
     if any((x-a)**2+(y-b)**2<46*46 for a,b in placed):continue
@@ -285,8 +287,8 @@ def _sp(name,w):
 for o in objects:
     if o['kind']!='nature':continue
     v=o.get('variant');n=int(o['id'].split('-')[-1]);d=None
-    if o['id'].startswith('tree-'):d=_sp(['tree-oak','tree-fruit','palm'][v] if v<3 else 'tree-oak',(118+(n*37)%48) if v<2 else 112+(n*29)%26)
-    elif o['id'].startswith('flowers-'):d=_sp(['bush-flower','hydrangea','wildflowers'][n%3],58) if n%6==0 else None
+    if o['id'].startswith('tree-'):d=_sp(('tree-cherry' if (v==0 and n%4==0) else ['tree-oak','tree-fruit','palm'][v]) if v<3 else 'tree-oak',(118+(n*37)%48) if v<2 else 112+(n*29)%26)
+    elif o['id'].startswith('flowers-'):d=_sp(['bush-flower','hydrangea','wildflowers'][n%3],70)
     if d:o.update(d)
     if o['id'].startswith('tree-'):o['mirror']=(n%2==0)
 
@@ -294,18 +296,19 @@ for o in objects:
 def _add(id_,name,w,x,y,fp=None):
     d=_sp(name,w)
     if d:objects.append(dict(id=id_,kind="nature",variant=0,x=round(x),y=round(y),footprint=fp,**d))
-_dp=_sp('pier',64)
-if _dp:objects.append(dict(id='pier-1',kind='nature',variant=0,x=1640,y=1432+_dp['h']-8,footprint=None,**_dp))
-_dq=_sp('pier-platform',200)
-if _dq:objects.append(dict(id='pier-2',kind='nature',variant=0,x=1640,y=1795+_dq['h']-8,footprint=None,**_dq))
-_add("boat-1","boat",150,1790,1700)
+_pb=pier.bounds;_eb=pier_end.bounds;_px=(_pb[0]+_pb[2])/2
+_dp=_sp('pier',round((_pb[2]-_pb[0])*1.0))
+if _dp:objects.append(dict(id='pier-1',kind='nature',variant=0,x=round(_px),y=round(_pb[1]-8+_dp['h']-8),footprint=None,**_dp))
+_dq=_sp('pier-platform',round(_eb[2]-_eb[0]))
+if _dq:objects.append(dict(id='pier-2',kind='nature',variant=0,x=round(_px),y=round(_eb[1]-4+_dq['h']-8),footprint=None,**_dq))
+_add("boat-1","boat",150,_eb[2]+110,_eb[1]-20)
 _add("stage-1","stage",230,cplaza[0],cplaza[1]+60,dict(type="rect",dx=-90,dy=-40,w=180,h=36))
-_add("arch-1","arch",190,1640,1470)
+_add("arch-1","arch",200,_px,_pb[1]+40)
 _add("picnic-1","picnic",110,cplaza[0]-230,cplaza[1]+150,dict(type="rect",dx=-40,dy=-30,w=80,h=26))
 _add("picnic-2","picnic",110,plaza_c[0]+330,plaza_c[1]-260,dict(type="rect",dx=-40,dy=-30,w=80,h=26))
 for k,(dx,dy) in enumerate([(-300,-30),(300,-30),(-120,300),(120,-300)]):
     _add(f"signpost-{k+1}","signpost",80,plaza_c[0]+dx,plaza_c[1]+dy,dict(type="circle",dx=0,dy=-6,r=10))
-for k,(x,y) in enumerate([(cplaza[0]-170,cplaza[1]-20),(cplaza[0]+170,cplaza[1]-20),(1600,1530),(1700,1530),(plaza_c[0]-380,plaza_c[1]+120),(plaza_c[0]+380,plaza_c[1]+120)]):
+for k,(x,y) in enumerate([(cplaza[0]-170,cplaza[1]-20),(cplaza[0]+170,cplaza[1]-20),(_px-90,_pb[1]+90),(_px+90,_pb[1]+90),(plaza_c[0]-380,plaza_c[1]+120),(plaza_c[0]+380,plaza_c[1]+120)]):
     _add(f"lamp-{k+1}","lamp",64,x,y,dict(type="circle",dx=0,dy=-6,r=9))
 _sh=coast.buffer(-78).exterior;_n=0
 for t in np.linspace(.03,.97,140):
