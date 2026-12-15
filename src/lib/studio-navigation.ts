@@ -26,7 +26,7 @@ export const studioTools=[
  {id:"voice-cast",group:"worlds",icon:"wave",pt:"Elenco de vozes",en:"Voice cast",hintPt:"Ouvir, comparar e escolher",hintEn:"Listen, compare and choose"},
  {id:"media-images",group:"worlds",icon:"check",pt:"Imagens externas",en:"External images",hintPt:"Verificar imagens",hintEn:"Check images"},
  {id:"fixed-lexo",group:"worlds",icon:"chat",pt:"Gravações do Lexo",en:"Lexo recordings",hintPt:"Produção futura · 0.8–0.9",hintEn:"Future production · 0.8–0.9"},
- {id:"media",group:"worlds",icon:"sound",pt:"Áudios das aulas",en:"Lesson audio",hintPt:"Gerar e ouvir gravações",hintEn:"Generate and listen"},
+ {id:"media",group:"worlds",icon:"sound",pt:"Áudios do curso e jogos",en:"Course and game audio",hintPt:"Gerar e ouvir gravações",hintEn:"Generate and listen"},
  {id:"quotas",group:"system",icon:"bolt",pt:"IA: cotas e custos",en:"AI: quotas and costs",hintPt:"Consumo, limites e histórico",hintEn:"Usage, limits and history"},
  {id:"ai",group:"system",icon:"plug",pt:"Laboratório de IA",en:"AI lab",hintPt:"Conversa, dúvidas, voz e validadores",hintEn:"Chat, questions, voice and validators"},
  {id:"ai-lab",group:"system",icon:"brain",pt:"Validadores de packs",en:"Pack validators",hintPt:"Validar respostas e packs JSON",hintEn:"Validate JSON replies and packs"},
