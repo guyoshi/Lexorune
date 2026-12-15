@@ -259,6 +259,7 @@ for a in(200,250,340,20,110,160):
     bench_pts.append((plaza_c[0]+(plaza_r+34)*math.cos(math.radians(a)),plaza_c[1]+(plaza_r+34)*math.sin(math.radians(a))))
 for q in ponds:bench_pts.append((q['x'],q['y']+q['ry']+44))
 bench_pts.append((cplaza[0]-cplaza[2]-30,cplaza[1]+30))
+bench_pts=[]  # bancos antigos (atlas) removidos a pedido do Gui
 for (x,y) in bench_pts:
     pt=Point(x,y)
     if not walk_in.contains(pt) or any(Point(*c).distance(pt)<0 for c in []):continue

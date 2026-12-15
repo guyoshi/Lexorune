@@ -389,3 +389,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Gato: frente/costas com 3o quadro = 2o espelhado (folha repetia o mesmo pé). build-npc-sheet.py ganhou --mirror-step.
 - NPC camelo (Sahara) em folha 3×4; frente com passo espelhado (--mirror-front). Feitos: coelho, cão, esquilo, gato, camelo.
 - Camelo: revertido o espelho da frente (a bolsa trocava de lado); arte original precisa de passo frontal com o outro pé.
+- Removidos os bancos antigos (atlas) do mapa.

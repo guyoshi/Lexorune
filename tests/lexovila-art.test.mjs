@@ -57,7 +57,7 @@ test('all 15 residents have distinct directional sprites and homes; side benches
   assert.equal((svg.match(/<g transform="translate\(/g)||[]).length,12,r.id);
   assert.ok(svg.length<25_000,r.id);
  }
- assert.ok(map.objects.filter(o=>o.sideBench).length>=2);
+ assert.equal(map.objects.filter(o=>o.sideBench).length,0);
  assert.ok(map.objects.some(o=>o.id.startsWith('tree-')&&o.mirror));
  assert.match(readFileSync(new URL(map.assets.benchSide,new URL('map/layout.json',root)),'utf8'),/^<svg/);
 });
