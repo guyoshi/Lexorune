@@ -63,6 +63,7 @@ export function GreetingRevisionFlow({transport,variant,onExit,adventureId,previ
  const [creationEvidence,setCreationEvidence]=useState<{runId:string;extra:boolean}|null>(null);
  const [priorReady,setPriorReady]=useState(false),[priorKnown,setPriorKnown]=useState<string[]>([]),[enrich,setEnrich]=useState(false),[oralRecorded,setOralRecorded]=useState(false),[finishedReceipts,setFinishedReceipts]=useState<RevisionReceipt[]>([]);
  const [recordedStep,setRecordedStep]=useState<string|null>(null);
+ useEffect(()=>{if(silent){setRecordedStep(null);setOralRecorded(false);}},[silent]);
  const [answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle"),[feedback,setFeedback]=useState<{activity:EarlyActivity;receipt:RevisionReceipt}|null>(null);
  const guideSeen=useRef(new Set<string>());
  const pending=useRef<PendingReceipt|null>(null),lock=useRef(false),player=useRef(createCourseAudioPlayer());
@@ -103,7 +104,7 @@ export function GreetingRevisionFlow({transport,variant,onExit,adventureId,previ
  const recordingReady=!!recordingStep&&recordedStep===recordingStep;
  async function submit(value:string){
   if(activity?.kind==="repeat"&&isSilent(silentScope)&&value!=="skip")return;
-  if(activity?.kind==="repeat"&&value==="skip"&&silentScope){if(run?.mode!=="practice"&&isSilent(silentScope))return;if(run?.mode==="practice"&&!deferSpeech(silentScope,[activity.chunk.id])){setError(true);return;}}
+  if(!busy&&!lock.current&&!feedback&&activity?.kind==="repeat"&&value==="skip"&&silentScope){if(run?.mode!=="practice"&&isSilent(silentScope))return;if(run?.mode==="practice"&&!deferSpeech(silentScope,[activity.chunk.id])){setError(true);return;}}
   if(!run||!activity||lock.current||busy||feedback||activity.kind==="repeat"&&value==="continue"&&!recordingReady)return;
   const old=run,a=activity;lock.current=true;setBusy(true);setError(false);player.current.stop();
   const previous=pending.current,key=previous&&previous.run_id===old.id&&previous.ordinal===old.cursor?previous:{id:crypto.randomUUID(),run_id:old.id,ordinal:old.cursor,step_id:a.id,revision:old.content_revision};pending.current=key;
