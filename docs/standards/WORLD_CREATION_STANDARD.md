@@ -43,14 +43,14 @@ Inspirar-se na curva de aprendizagem de um bom jogo Nintendo (sem copiar conteú
 13/12/2026 — Antes de autorar, revisar ou replicar aula/mundo/idioma, cumprir o [plano de consolidação e checklist autoral](../management/LESSON_CONSOLIDATION_PLAN.md) e o contrato vigente. O aceite automatizado não dispensa validação pedagógica/humana; modelos de exercício novos exigem aprovação de Gui no Studio.
 
 ## Checklist de personalização do mundo — aprovação de Gui, 15/12/2026 (ADR-0020)
-Todo mundo (e idioma/variante) só conta como pronto quando cada item abaixo estiver marcado. Item desmarcado significa que não foi feito e precisa ser feito.
-- [ ] Chegada: fala do Lexo por categoria do objetivo (`goal-context`), com o nome do aluno.
-- [ ] Início e fim de aula: fala com o nome do aluno, sem repetir a cada exercício (no máximo 1 a cada 5).
-- [ ] Descoberta de palavra nova e acerto depois de erro: nome do aluno em alguns momentos.
-- [ ] Guardião: nome do aluno na abertura, nos resultados e na vitória.
-- [ ] Cenas, missões e exemplos com ambientação por categoria (viagem, trabalho, conversa, estudo, cultura), sem alterar currículo, gabaritos nem áudios-modelo.
-- [ ] Memória do aluno (interesses, projetos) aplicada em ao menos uma oportunidade natural, sempre com consentimento.
-- [ ] O nome e o código da categoria nunca entram em gabaritos, áudios-modelo ou dados enviados à IA.
-- [ ] Áudios das novas falas listados para regeneração.
+Todo mundo (e idioma/variante) só conta como pronto quando cada item abaixo estiver marcado. Item desmarcado significa que não foi feito e precisa ser feito. Estado por mundo: I = Ilha (mundo 1), M = Mercado/Vila (mundo 2).
+- [x] I · [ ] M — Chegada: fala do Lexo por categoria do objetivo (`goal-context`), com o nome do aluno.
+- [x] I · [ ] M — Início e fim de aula: nome do aluno na conclusão ("Aula concluída, Nome!"), sem repetir a cada exercício (1 a cada 5).
+- [x] I · [ ] M — Descoberta de palavra nova e acerto depois de erro: nome do aluno em alguns momentos.
+- [x] I · [ ] M — Guardião: nome do aluno na abertura, no resultado, na vitória e no resgate.
+- [ ] I · [ ] M — Cenas, missões e exemplos com ambientação por categoria (viagem, trabalho, conversa, estudo, cultura), sem alterar currículo, gabaritos nem áudios-modelo. Exige conteúdo autoral aprovado por Gui.
+- [ ] I · [ ] M — Memória do aluno (interesses, projetos) aplicada em ao menos uma oportunidade natural dentro das aulas, sempre com consentimento. Hoje só a saudação da tela inicial usa.
+- [x] I · [x] M — O nome e o código da categoria nunca entram em gabaritos, áudios-modelo ou dados enviados à IA (teste `tests/goal-context.test.mjs`).
+- [x] I · [ ] M — Áudios das novas falas listados para regeneração (nenhuma fala nova com voz fixa até 15/12/2026).
 
-Situação em 15/12/2026: mundo 1 (Ilha) e mundo 2 (Mercado/Vila) com todos os itens desmarcados, exceto a fala da primeira saudação e do assistente por categoria.
+Nota M: o Mercado/Vila ainda não tem falas do Lexo próprias; criar falas e áudios exige aprovação de Gui.

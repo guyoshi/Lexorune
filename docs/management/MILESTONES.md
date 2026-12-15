@@ -304,3 +304,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 15/12/2026 — Checklist de personalização do mundo adicionado a WORLD_CREATION_STANDARD (pedido do Gui): itens desmarcados = pendentes.
 15/12/2026 — I-089: aprendizagem viva aprovada como direção de produto e registrada na Constituição. Benchmark documental atualizado; revisar primeira impressão e contextualização no percurso de 0.3, avaliar transferência e retenção no piloto, sem aprovar automaticamente agenda, missões externas, importação, custos ou novas mecânicas. Nenhum gate, código, release ou dado alterado; P03-01 permanece próxima unidade global.
+
+15/12/2026 — Personalização na Ilha: nome no Guardião, resgate, chegada e conclusão de aula; categoria na chegada; teste que protege gabaritos/áudio/IA. Checklist por mundo atualizado em WORLD_CREATION_STANDARD.
