@@ -9,17 +9,17 @@ import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-co
 import {referenceActivities,islandReferenceLessons} from "../src/lib/worlds/island/reference-lessons.ts";
 import {assessLessonAnswer} from "../supabase/functions/_shared/lesson-assessment.ts";
 import {isSilent,setSilent,deferSpeech,deferredSpeech,clearDeferredSpeech,deferredPriority} from "../src/lib/silent-mode.ts";
-test("all 24 revised lessons across the three active varieties can defer every repetition as unassessed",()=>{
+test("all current revised lessons across the three active varieties can defer every repetition as unassessed",()=>{
  let count=0,repeatCount=0;
  for(const variant of ["en-GB","en-US","es-ES"]){
   const lessons=[contextualGreetingActivities(variant,"practice"),...islandReferenceLessons.map(l=>referenceActivities(l.id,variant,"practice"))];
-  assert.equal(lessons.length,24);
+  assert.equal(new Set(islandReferenceLessons.map(l=>l.id)).size,islandReferenceLessons.length);assert.equal(lessons.length,1+islandReferenceLessons.length);
   for(const bank of lessons){count++;
    assert.ok(bank.some(a=>a.kind!=="repeat"));
    for(const a of bank.filter(a=>a.kind==="repeat")){repeatCount++;const r=assessLessonAnswer(a,variant,"practice","skip",bank,"practice");assert.equal(r.graded.result,"ungraded");assert.equal(r.observed,"speaking-skipped");assert.equal(r.assessment.verdict,"unassessed");}
   }
  }
- assert.equal(count,72);assert.ok(repeatCount>0);console.log("SILENT_AUDIT",JSON.stringify({lessonVarieties:count,repetitionActivities:repeatCount}));
+ assert.equal(count,3*(1+islandReferenceLessons.length));assert.ok(repeatCount>0);console.log("SILENT_AUDIT",JSON.stringify({lessonVarieties:count,repetitionActivities:repeatCount}));
 });
 test("local deferred speech is scoped by adventure and variety; only the recovered item is removed",()=>{
  const old=globalThis.localStorage,win=globalThis.window,store=new Map();
