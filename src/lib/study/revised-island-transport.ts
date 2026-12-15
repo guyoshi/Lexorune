@@ -9,8 +9,23 @@ export type PracticeCompletion={runId:string;completedAt:string};
 export type RevisedLessonSummary={id:string;practiced:boolean;started:boolean;transfer:boolean;retained:boolean;practiceCompletions?:PracticeCompletion[]};
 type Scope={adventure:string;locale:TargetLocale};
 async function call(scope:Scope,body:Record<string,unknown>){if(!supabase)throw Error("offline");const r=await supabase.functions.invoke("island-revised-learning",{body:{...body,...scope,contract:revisedIslandContract}});if(r.error||!r.data)throw Error("practice unavailable");return r.data;}
+export type RevisedSchedule={eligible:string[];recommended:string|null;blocked:Array<{id:string;missing:string[]}>;remaining:number};
+export function parseRevisedSchedule(value:unknown,lessons:readonly RevisedLessonSummary[]):RevisedSchedule|null{
+ if(!value||typeof value!=="object")return null;
+ const x=value as RevisedSchedule,ids=new Set(lessons.filter(l=>!l.practiced).map(l=>l.id));
+ if(!Array.isArray(x.eligible)||!Array.isArray(x.blocked)||x.remaining!==ids.size)return null;
+ if(x.eligible.some(id=>!ids.has(id))||x.blocked.some(b=>!b||!ids.has(b.id)||!Array.isArray(b.missing)||!b.missing.length||b.missing.some(id=>typeof id!=="string")))return null;
+ const all=[...x.eligible,...x.blocked.map(b=>b.id)];
+ if(all.length!==ids.size||new Set(all).size!==all.length||x.recommended!==(x.eligible[0]??null))return null;
+ return x;
+}
+export async function revisedOverviewWithSchedule(scope:Scope,phase:string):Promise<{lessons:RevisedLessonSummary[];schedule:RevisedSchedule|null}>{
+ const d=await call(scope,{action:"overview",phase});if(d.contract!==revisedIslandContract||!Array.isArray(d.lessons))throw Error("overview");
+ const lessons=d.lessons.filter((x:RevisedLessonSummary)=>typeof x.id==="string"&&[x.practiced,x.started,x.transfer,x.retained].every(v=>typeof v==="boolean"));
+ return {lessons,schedule:parseRevisedSchedule(d.schedule,lessons)};
+}
 export async function revisedOverview(scope:Scope,phase:string):Promise<RevisedLessonSummary[]>{
- const d=await call(scope,{action:"overview",phase});if(d.contract!==revisedIslandContract||!Array.isArray(d.lessons))throw Error("overview");return d.lessons.filter((x:RevisedLessonSummary)=>typeof x.id==="string"&&[x.practiced,x.started,x.transfer,x.retained].every(v=>typeof v==="boolean"));
+ return (await revisedOverviewWithSchedule(scope,phase)).lessons;
 }
 export function createRevisedIslandTransport(scope:Scope,lesson:string):RevisionTransport{
  const phase=lesson==="island.greet"?lesson:referenceLesson(lesson)?.phase,revision=lesson==="island.greet"?contextualGreetingRevision:referenceRevisionFor(lesson);
