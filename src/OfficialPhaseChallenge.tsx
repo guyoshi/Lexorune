@@ -79,7 +79,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adven
  {task.modality==="speaking"&&!silent&&<GuardianIntentSpeech key={status.run+":"+task.ordinal} variant={variant} form={0} ordinal={0} officialSubmit={wav=>send("speech",wav)} onBefore={()=>{stop();setUncertain(false);}} onResult={()=>{}}/>}
  {task.modality==="writing"&&<form onSubmit={e=>{e.preventDefault();if(answer.trim())void send("text",answer);}}><input aria-label={l("Sua resposta","Your answer")} lang={variant} autoComplete="off" maxLength={240} value={answer} disabled={busy} onChange={e=>setAnswer(e.target.value)}/><button disabled={busy||!answer.trim()}>{l("Responder","Answer")}</button></form>}
  {uncertain&&<p role="status">{l("Não conseguimos confirmar esta resposta. Tente novamente ou retome depois.","We could not confirm this response. Try again or resume later.")}</p>}
- {!(silent&&task.modality==="speaking")&&<button type="button" className="text-button" disabled={busy} onClick={()=>void send("skip")}>{l("Ainda não sei","I don't know yet")}</button>
+ {!(silent&&task.modality==="speaking")&&<button type="button" className="text-button" disabled={busy} onClick={()=>void send("skip")}>{l("Ainda não sei","I don't know yet")}</button>}
  <button type="button" className="text-button" disabled={busy} onClick={onExit}>{l("Retomar depois","Resume later")}</button></>}
  </section>;
 }
