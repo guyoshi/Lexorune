@@ -1,6 +1,6 @@
 // Authoring source for the isolated Lexovila interior art preview.
 // Run with: node scripts/generate-lexovila-interiors.mjs
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 
@@ -26,19 +26,20 @@ const room=(id,kind,lot,owners,palette,theme,items,extra={})=>{
       interactable:options.interactable??!['chair','rug','plant','lamp','window','curtain','cushion'].includes(type),
       ...options};
   });
-  const solids=objects.filter(o=>o.solid).map(o=>({id:o.id,rect:[o.x,o.y,o.w,o.h]}));
-  const clear=(x,y)=>x>=42&&x<=598&&y>=98&&y<=402&&!solids.some(c=>{const [a,b,w,h]=c.rect;return x+11>a&&x-11<a+w&&y+11>b&&y-11<b+h});
+  const art=existsSync(resolve(out,'art',`${id.replace('interior.','')}.webp`));
+  const solids=art?[]:objects.filter(o=>o.solid).map(o=>({id:o.id,rect:[o.x,o.y,o.w,o.h]}));
+  const clear=(x,y)=>x>=(art?120:42)&&x<=(art?520:598)&&y>=(art?215:98)&&y<=(art?380:402)&&!solids.some(c=>{const [a,b,w,h]=c.rect;return x+11>a&&x-11<a+w&&y+11>b&&y-11<b+h});
   const nearby=(x,y)=>{for(const radius of [0,16,32,48,64,80,112,144,176])for(let angle=0;angle<360;angle+=30){const px=Math.round(x+Math.cos(angle*Math.PI/180)*radius),py=Math.round(y+Math.sin(angle*Math.PI/180)*radius);if(clear(px,py))return {x:px,y:py}}throw Error(`No clear point in ${id}`)};
-  const anchors=objects.filter(o=>o.interactable).map(o=>({id:`anchor.${o.id}`,object:o.id,
+  const anchors=(art?[]:objects).filter(o=>o.interactable).map(o=>({id:`anchor.${o.id}`,object:o.id,
     at:nearby(o.x+o.w/2,Math.max(170,o.y+o.h+23))}));
   const npcSlots=[{id:`${id}.host`,...nearby(420,340)},{id:`${id}.guest`,...nearby(230,342)},{id:`${id}.companion`,...nearby(320,300)}];
   return {id,kind,lot,owners,palette,theme,size:{width:W,height:H},
-    assets:{floor:'shared/floor',walls:'shared/walls',furniture:'./furniture.svg'},
-    entry:{x:320,y:398},exit:{id:`${id}.exit`,rect:[290,416,60,24],toLot:lot},
-    walkable:[30,86,580,328],collisions:[...solids,{id:`${id}.north-wall`,rect:[0,0,640,86]},
+    assets:{floor:'shared/floor',walls:'shared/walls',furniture:'./furniture.svg',...(art?{background:`./art/${id.replace('interior.','')}.webp`}:{})},
+    entry:{x:320,y:art?384:398},exit:{id:`${id}.exit`,rect:art?[285,396,70,40]:[290,416,60,24],toLot:lot},
+    walkable:art?[110,205,420,200]:[30,86,580,328],collisions:art?[{id:`${id}.north-wall`,rect:[0,0,640,205]},{id:`${id}.west-wall`,rect:[0,0,110,440]},{id:`${id}.east-wall`,rect:[530,0,110,440]}]:[...solids,{id:`${id}.north-wall`,rect:[0,0,640,86]},
       {id:`${id}.west-wall`,rect:[0,0,30,440]},{id:`${id}.east-wall`,rect:[610,0,30,440]}],
     npcSlots,
-    anchors,objects,...extra};
+    anchors,objects:art?[]:objects,...extra};
 };
 const P=(type,x,y,options)=>[type,x,y,options];
 const commercial=[

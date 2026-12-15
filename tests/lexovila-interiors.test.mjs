@@ -37,7 +37,7 @@ test('room entries reach NPC positions and a front approach to each interaction'
 test('nine text-free facades align with the current exterior lots and rock art preserves blocker IDs',()=>{
  assert.equal(facades.schema,'lexorune.facades.v1');assert.equal(facades.facades.length,9);
  for(const f of facades.facades){const lot=lots.get(f.lot);assert(lot&&lot.kind==='establishment');assert.deepEqual(f.rect,lot.rect);assert.deepEqual(f.door,lot.door);assert.deepEqual(f.front,lot.front);assert.equal(f.interior,lot.interior);
-  const art=readFileSync(new URL(f.asset.replace('/lexovila/',''),root),'utf8');assert(art.includes('<svg')&&!art.includes('<text'),f.id);
+  const art=readFileSync(new URL(f.asset.replace('/lexovila/',''),root));assert(art.toString('ascii',0,4)==='RIFF'&&art.toString('ascii',8,12)==='WEBP'&&art.length<200_000,f.id);
  }
  assert(map.blockers.some(b=>b.id.startsWith('rock-')));
  assert(readFileSync(new URL('buildings/rock.svg',root),'utf8').includes('<svg'));

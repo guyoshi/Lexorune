@@ -109,3 +109,18 @@ html[data-perf="lite"] .sanctuary-moon,html[data-perf="lite"] .sanctuary-glows{m
 .sanctuary-plaza-stones{position:absolute;inset:15px;border-radius:inherit;opacity:.21;background:repeating-linear-gradient(0deg,transparent 0 19px,#a5825d 19px 21px),repeating-linear-gradient(90deg,transparent 0 28px,#a5825d 28px 30px);mask-image:radial-gradient(ellipse,#000 0 70%,transparent 73%)}
 .sanctuary-plaza-ring{position:absolute;inset:21px;border-radius:inherit;border:3px solid #b68b65;outline:2px solid #fae4b7;box-shadow:inset 0 0 0 5px #cfab7c;opacity:.75}
 .sanctuary-plaza-emblem{position:absolute;left:50%;top:48%;width:79px;height:79px;transform:translate(-50%,-50%) rotate(45deg);border:2px solid #b7956a;border-radius:12px;background:conic-gradient(from 0deg,#a8bea0 0 12.5%,#f0d7a5 12.5% 25%,#a8bea0 25% 37.5%,#f0d7a5 37.5% 50%,#a8bea0 50% 62.5%,#f0d7a5 62.5% 75%,#a8bea0 75% 87.5%,#f0d7a5 87.5%);box-shadow:0 0 0 5px #e9cfa0,0 0 0 7px #c5a77c;opacity:.85}
+
+.sanctuary-object.sanctuary-tappable{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sanctuary-enter{position:absolute;z-index:99999;min-width:48px;min-height:48px;display:grid;place-items:center;border-radius:50%;background:#fff5cb;color:#5b3b1f;border:3px solid #8a5a12;box-shadow:0 3px 8px #0006;transform-origin:50% 50%;animation:sanctuary-pop .18s ease-out}
+@keyframes sanctuary-pop{from{opacity:0;margin-top:8px}to{opacity:1;margin-top:0}}
+.sanctuary-viewport.sanctuary-zoomout .sanctuary-world{transition:opacity .45s ease,filter .45s ease}
+.sanctuary-viewport.sanctuary-zoomout{animation:sanctuary-zoomout .45s ease-in forwards}
+@keyframes sanctuary-zoomout{to{transform:scale(1.5);opacity:0}}
+.sanctuary-room{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#3a2c44,#171120)}
+.sanctuary-room>img{width:100%;max-height:100%;object-fit:contain;user-select:none}
+@media(min-width:900px){.sanctuary-room>img{width:min(70%,640px);max-height:78%}}
+.sanctuary-room-in{animation:sanctuary-room-in .45s ease-out both}.sanctuary-room-leave{animation:sanctuary-room-leave .35s ease-in both}
+@keyframes sanctuary-room-in{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+@keyframes sanctuary-room-leave{to{opacity:0;transform:scale(.94)}}
+.sanctuary-room-back{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));min-width:48px;min-height:48px;display:grid;place-items:center;border-radius:12px;background:#fffdf3;color:#28333a;border:2px solid #8a5a12;box-shadow:0 2px 6px #0006}
+@media(prefers-reduced-motion:reduce){.sanctuary-viewport.sanctuary-zoomout,.sanctuary-room-in,.sanctuary-room-leave,.sanctuary-enter{animation-duration:.01s}}

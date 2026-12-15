@@ -25,9 +25,9 @@ const label=r=>{const key=r.id.slice(9),i=species.indexOf(key);return names[key]
 function stand(x,y){const [a,b,w,h]=room.walkable,r=manifest.avatarRadius;if(x-r<a||x+r>a+w||y-r<b||y+r>b+h)return false;
  return !room.collisions.some(c=>{const [cx,cy,cw,ch]=c.rect;return x+r>cx&&x-r<cx+cw&&y+r>cy&&y-r<cy+ch});}
 function render(){scene.replaceChildren();const [floor,wall,trim]=room.palette;
- scene.append(make('rect',{x:0,y:0,width:640,height:440,fill:'#332c4b'}),make('rect',{x:26,y:80,width:588,height:350,rx:13,fill:floor,stroke:'#6f5364','stroke-width':7}));
+ const bg=room.assets&&room.assets.background;scene.append(make('rect',{x:0,y:0,width:640,height:440,fill:'#332c4b'}));if(bg){scene.append(make('image',{href:bg,x:0,y:0,width:640,height:440,preserveAspectRatio:'xMidYMid meet'}))}else{scene.append(make('rect',{x:26,y:80,width:588,height:350,rx:13,fill:floor,stroke:'#6f5364','stroke-width':7}));
  for(let y=91;y<415;y+=32){scene.append(make('path',{d:`M34 ${y}H606`,stroke:'#fff8df','stroke-opacity':.25,'stroke-width':2}));}
- scene.append(make('rect',{x:26,y:12,width:588,height:77,rx:8,fill:wall,stroke:'#5b455c','stroke-width':6}),make('path',{d:'M29 81H611',stroke:trim,'stroke-width':9}),make('rect',{x:288,y:415,width:64,height:24,rx:4,fill:'#483c60',stroke:'#e9c398','stroke-width':5}));
+ scene.append(make('rect',{x:26,y:12,width:588,height:77,rx:8,fill:wall,stroke:'#5b455c','stroke-width':6}),make('path',{d:'M29 81H611',stroke:trim,'stroke-width':9}),make('rect',{x:288,y:415,width:64,height:24,rx:4,fill:'#483c60',stroke:'#e9c398','stroke-width':5}));}
  // Wall ornaments and rugs precede characters; tall furnishings can occlude by their foot line.
  const back=room.objects.filter(o=>!o.solid),front=room.objects.filter(o=>o.solid);
  const add=o=>{const u=make('use',{href:`./furniture.svg#${o.asset}`,x:o.x,y:o.y,width:o.w,height:o.h,role:'img','aria-label':o.id});u.style.cursor='pointer';u.addEventListener('click',()=>{const a=room.anchors.find(a=>a.object===o.id);status.textContent=`${o.id} � ${a?`�ncora (${Math.round(a.at.x)}, ${Math.round(a.at.y)})`:'decora��o'}`});scene.append(u)};

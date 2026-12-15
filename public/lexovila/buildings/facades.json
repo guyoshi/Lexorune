@@ -5,7 +5,7 @@
     {
       "id": "facade.restaurant",
       "lot": "lot-restaurant",
-      "asset": "/lexovila/buildings/restaurant.svg",
+      "asset": "/lexovila/buildings/restaurant.webp",
       "rect": [
         1433,
         943,
@@ -31,7 +31,7 @@
     {
       "id": "facade.market",
       "lot": "lot-market",
-      "asset": "/lexovila/buildings/market.svg",
+      "asset": "/lexovila/buildings/market.webp",
       "rect": [
         1888,
         790,
@@ -57,7 +57,7 @@
     {
       "id": "facade.cafe",
       "lot": "lot-cafe",
-      "asset": "/lexovila/buildings/cafe.svg",
+      "asset": "/lexovila/buildings/cafe.webp",
       "rect": [
         2380,
         943,
@@ -83,7 +83,7 @@
     {
       "id": "facade.post",
       "lot": "lot-post",
-      "asset": "/lexovila/buildings/post.svg",
+      "asset": "/lexovila/buildings/post.webp",
       "rect": [
         2513,
         1357,
@@ -109,7 +109,7 @@
     {
       "id": "facade.travel",
       "lot": "lot-travel",
-      "asset": "/lexovila/buildings/travel.svg",
+      "asset": "/lexovila/buildings/travel.webp",
       "rect": [
         1313,
         1357,
@@ -135,7 +135,7 @@
     {
       "id": "facade.library",
       "lot": "lot-library",
-      "asset": "/lexovila/buildings/library.svg",
+      "asset": "/lexovila/buildings/library.webp",
       "rect": [
         1453,
         417,
@@ -161,7 +161,7 @@
     {
       "id": "facade.hotel",
       "lot": "lot-hotel",
-      "asset": "/lexovila/buildings/hotel.svg",
+      "asset": "/lexovila/buildings/hotel.webp",
       "rect": [
         2707,
         1923,
@@ -187,7 +187,7 @@
     {
       "id": "facade.workshop",
       "lot": "lot-workshop",
-      "asset": "/lexovila/buildings/workshop.svg",
+      "asset": "/lexovila/buildings/workshop.webp",
       "rect": [
         3107,
         1203,
@@ -213,7 +213,7 @@
     {
       "id": "facade.observatory",
       "lot": "lot-observatory",
-      "asset": "/lexovila/buildings/observatory.svg",
+      "asset": "/lexovila/buildings/observatory.webp",
       "rect": [
         3100,
         530,
@@ -238,4 +238,3 @@
     }
   ]
 }
-

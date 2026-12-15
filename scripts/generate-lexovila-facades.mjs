@@ -37,7 +37,7 @@ function facade(lot,c){const w=lot.size.w,h=lot.size.h,mid=w/2,doorY=h-50,roofY=
 }
 const lots=map.lots.filter(l=>l.kind==='establishment');const manifest={schema:'lexorune.facades.v1',sourceMap:'../map/layout.json',facades:lots.map(l=>{
  const id=l.id.slice(4),c=cfg[id];if(!c)throw Error(`Missing facade for ${l.id}`);
- writeFileSync(resolve(dir,`${id}.svg`),facade(l,c));return {id:`facade.${id}`,lot:l.id,asset:`/lexovila/buildings/${id}.svg`,
+ return {id:`facade.${id}`,lot:l.id,asset:`/lexovila/buildings/${id}.webp`,
   rect:l.rect,door:l.door,front:l.front,footprint:[l.rect[0]+12,l.rect[1]+l.rect[3]-38,l.rect[2]-24,24],interior:l.interior};})};
 writeFileSync(resolve(dir,'facades.json'),JSON.stringify(manifest,null,2)+'\n');
 writeFileSync(resolve(dir,'rock.svg'),seal('<ellipse cx="50" cy="68" rx="44" ry="11" fill="#514d60" opacity=".24"/><path d="M8 58 20 29 44 14 72 22 92 49 83 66 29 69z" fill="#767d85" stroke="#4d5264" stroke-width="5"/><path d="M21 31 44 14l9 23-19 26-21-5z" fill="#b2b4ac"/><path d="m55 36 17-14 20 27-9 17-27-4z" fill="#909ba0"/><path d="m26 54 18 8 15-24" fill="none" stroke="#d5c9ad" stroke-width="3"/>',100,80));

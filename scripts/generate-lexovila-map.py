@@ -211,7 +211,12 @@ def far(x,y,d):return all((x-a)**2+(y-b)**2>=d*d for a,b in placed)
 objects=[]
 for hid,hobj in sorted(oldhouse.items()):
     l=next(l for l in L if l['id']==hid)
-    o=dict(hobj);o['x']=l['x'];o['y']=l['y'];o['door']={"x":l['door']['x'],"y":l['door']['y']};objects.append(o);placed.append((l['x'],l['y']))
+    o=dict(hobj)
+    hp=os.path.join(OUT,"..","houses",hid+".webp")
+    if os.path.exists(hp):
+        from PIL import Image as _I
+        iw,ih=_I.open(hp).size;o['sprite']=f"../houses/{hid}.webp";o['w']=156;o['h']=round(156*ih/iw)
+    o['x']=l['x'];o['y']=l['y'];o['door']={"x":l['door']['x'],"y":l['door']['y']};objects.append(o);placed.append((l['x'],l['y']))
 tid=pid=0;cnt=dict(tree=0,flowers=0,fence=0,bench=0)
 def add_tree(x,y,v):
     cnt['tree']+=1;o=dict(id=f"tree-{cnt['tree']}",kind="nature",variant=v,x=round(x),y=round(y),footprint=dict(type="circle",dx=0,dy=-8,r=12),scale=.85)

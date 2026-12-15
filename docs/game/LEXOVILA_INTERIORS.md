@@ -28,3 +28,8 @@ Os estabelecimentos usam composi��o e fun��es pr�prias: cozinha e mesa
 `node --test tests/lexovila-interiors.test.mjs` valida associa��o com cada lote da main, IDs �nicos, entrada/sa�da, �reas livres, slots para tr�s personagens, �ncoras, colis�o expl�cita e alcance por busca em grelha. A pr�via ainda requer revis�o visual de Gui em telem�vel e desktop, verifica��o de contraste/teclado em navegador real e integra��o das portas no runtime depois do mapa final. O quarto do hotel reutiliza o lote do hotel. A pra�a continua exterior. N�o h� sprites novos, transi��es jog�veis no produto ou di�logos publicados nesta entrega.
 O mesmo teste confere as nove fachadas, arte sem texto, correspond�ncia exata de rect/porta/frente/interior com os lotes e sprite de pedra; tr�s testes passaram localmente em 15/12/2026. N�o houve build completo do aplicativo nesta esta��o porque o checkout de trabalho cont�m apenas um subconjunto dos ficheiros; o CI da main precisa confirmar TypeScript, bundle e pr�via em browser.
 
+
+
+## Arte final (15/12/2026)
+
+Fachadas, casas e interiores agora são WebP recortados das folhas de Gui com `scripts/cut-lexovila-facades.py` (`--kind facades|houses|interiors`; interiores das casas por grade). Salas com `assets.background` usam área caminhável reduzida. Itens soltos (`public/lexovila/items/`) ficam como biblioteca de props para filmes e missões; não compõem as casas.
