@@ -52,3 +52,5 @@ Próxima unidade em [handoff](06_HANDOFF.md). Evidência antiga: [histórico](hi
 15/12/2026 — Aprendizagem viva (I-089) aprovada como diretriz e registrada na [Constituição](01_PROJECT_CHARTER.md); [benchmark competitivo atualizado](business/COMPETITIVE_ANALYSIS.md). Sem implementação ou gate novo; P03-01 permanece próxima unidade global.
 
 15/12/2026 — [Plano de aprendizagem viva](management/LIVING_LEARNING_PLAN.md) registra decisões e propostas I-090–097 e refinamentos de memória/NPC/oralidade; cronograma e contratos referenciam o plano. Implementação e validação pendentes, P03-01 inalterada.
+
+15/12/2026 — [Plano de aprendizagem viva](management/LIVING_LEARNING_PLAN.md) registra decisões e propostas I-090–097 e refinamentos de memória/NPC/oralidade; cronograma e contratos referenciam o plano. Implementação e validação pendentes, P03-01 inalterada.
