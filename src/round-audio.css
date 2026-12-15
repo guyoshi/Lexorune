@@ -59,3 +59,7 @@ button.round-audio-record[data-active="true"] .record-activity i{animation:recor
 .speech-row>.round-audio-record{margin:0;flex:0 0 56px}.speech-row>.round-audio-play{margin:0;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;flex:0 0 44px}
 .speech-result-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.speech-result-actions:empty{display:none}
 .lexo-compose>.chat-action.round-audio-record{margin:0;flex-shrink:0}.lexo-compose>.chat-recording{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Keep the chat's text/timer slot equally flexible; keep hint within the composer. */
+.lexo-compose>textarea,.lexo-compose>.chat-recording{flex:1 1 0;min-width:0}
+.lexo-compose .record-gesture-hint{top:auto;bottom:calc(100% + 4px);left:auto;right:0;transform:none}
