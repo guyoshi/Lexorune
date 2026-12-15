@@ -10,10 +10,10 @@ import {support} from "./lib/study/core";
 import {StudioLessonOralPilot} from "./StudioLessonOralPilot";
 import {useUi} from "./lib/i18n";
 
-export function StudioGreetingRevision(){
+export function StudioGreetingRevision({initialLessonId="island.greet",initialVariant="en-GB"}:{initialLessonId?:string;initialVariant?:TargetLocale}={}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const [variant,setVariant]=useState<TargetLocale>("en-GB"),[opened,setOpened]=useState(false),[reset,setReset]=useState(0),[navigation,setNavigation]=useState<RevisionNavigation>(emptyNavigation),[replay,setReplay]=useState<RevisionReplay|null>(null);
- const [lessonId,setLessonId]=useState("island.greet");
+ const [variant,setVariant]=useState<TargetLocale>(initialVariant),[opened,setOpened]=useState(false),[reset,setReset]=useState(0),[navigation,setNavigation]=useState<RevisionNavigation>(emptyNavigation),[replay,setReplay]=useState<RevisionReplay|null>(null);
+ const [lessonId,setLessonId]=useState(initialLessonId==="island.greet"||islandReferenceLessons.some(x=>x.id===initialLessonId)?initialLessonId:"island.greet");
  const referenceId=lessonId==="island.greet"?undefined:lessonId;
  const cache=useRef(new Map<string,ReturnType<typeof createRevisionPreview>>()),navCache=useRef(new Map<string,RevisionNavigation>());
  const key=variant+":"+lessonId;const preview=useMemo(()=>{let p=cache.current.get(key);if(!p){p=referenceId?createRevisionPreview(variant,()=>Date.now(),"contextual",undefined,referenceId):createRevisionPreview(variant,()=>Date.now(),"contextual");cache.current.set(key,p);}return p;},[key,reset]);

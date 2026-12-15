@@ -19,6 +19,7 @@ import {StudioSpaces} from "./StudioSpaces";
 import {Intro} from "./Intro";
 import {setAudioScene} from "./lib/sfx";
 import {StudioWorldCatalogue} from "./StudioWorldCatalogue";
+import {islandReferenceLessons} from "./lib/worlds/island/reference-lessons";
 import {lazy,Suspense,useEffect,useRef,useState} from "react";
 import {newNpcState} from "./lib/npc/model";
 import type {NpcLocale} from "./lib/npc/model";
@@ -61,6 +62,7 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  const update=(v:Validation)=>setSnapshot(s=>s?{...s,validations:[v,...s.validations.filter(x=>!(x.build_id===v.build_id&&x.test_key===v.test_key&&x.device===v.device&&x.variant===v.variant))]}:s);
  const startLocale:NpcLocale=initialSanctuaryLocale==="en-US"||initialSanctuaryLocale==="es-ES"||initialSanctuaryLocale==="es-MX"?initialSanctuaryLocale:"en-GB";
  const [sanctuary,setSanctuary]=useState(initialSanctuary),[sanctuaryLocale,setSanctuaryLocale]=useState<NpcLocale>(startLocale),[sanctuaryState,setSanctuaryState]=useState(()=>newNpcState("studio-sanctuary-preview",startLocale)),[sanctuaryIntro,setSanctuaryIntro]=useState(false),[sanctuaryAdvanced,setSanctuaryAdvanced]=useState(false),[sanctuaryRescue,setSanctuaryRescue]=useState(true),[sanctuarySecond,setSanctuarySecond]=useState(false),[sanctuaryTime,setSanctuaryTime]=useState<TimeMode>("auto"),[sanctuaryInterest,setSanctuaryInterest]=useState(""),[sanctuaryAll,setSanctuaryAll]=useState(false);
+ const [worldPreview,setWorldPreview]=useState("island"),[lessonPreview,setLessonPreview]=useState("island.greet");
  const group=studioGroupFor(section),activeGroup=studioGroups.find(g=>g.id===group)!,activeModule=studioTools.find(m=>m.id===studioModuleFor(section)),moduleTabs=studioModuleTabs(section);
  function go(page:StudioPage){setSection(page);window.scrollTo({top:0,behavior:"instant"});}
  useBackLayer(snapshot&&!sanctuary&&!replay?(activeModule?2:group==="home"?0:1):0,()=>{go(activeModule?activeGroup.landing:"overview");return true;},8);
@@ -77,12 +79,12 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  {section==="diagnostics"&&<><DeviceDiagnostics/><small>{l("Build","Build")}: {buildId}</small></>}
  {section==="validation"&&<><div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div><ValidationPanel rows={snapshot.validations} onSave={update}/></>}
  {section==="voice"&&<VoiceLab/>}
- {section==="quality"&&<><StudioAuthoringReadiness/><StudioLessonQuality/><StudioLearningMetrics/></>}
- {section==="authoring"&&<StudioLessonAuthoring/>}
+ {section==="quality"&&<><StudioLessonQuality/><StudioLearningMetrics/></>}
+ {section==="authoring"&&<><StudioAuthoringReadiness/><StudioLessonAuthoring/></>}
  {section==="feedback"&&<StudioProductFeedback/>}
- {section==="greetings"&&<StudioGreetingRevision/>}
+ {section==="greetings"&&<StudioGreetingRevision initialLessonId={lessonPreview} initialVariant={sanctuaryLocale}/> }
  {section==="exercises"&&<StudioExerciseLibrary/>}
- {section==="world-two"&&<StudioWorldCatalogue variant={sanctuaryLocale} onVariant={v=>{setSanctuaryLocale(v);setSanctuaryState(newNpcState("studio-sanctuary-preview",v));setSanctuaryIntro(false);}} onLessons={()=>go("greetings")} onGuardian={()=>go("guardian")}/>}
+ {section==="world-two"&&<StudioWorldCatalogue world={worldPreview} onWorld={setWorldPreview} variant={sanctuaryLocale} onVariant={v=>{setSanctuaryLocale(v);setSanctuaryState(newNpcState("studio-sanctuary-preview",v));setSanctuaryIntro(false);}} onLessons={phase=>{setLessonPreview(phase==="island.greet"?phase:islandReferenceLessons.find(x=>x.phase===phase)?.id??"island.greet");go("greetings");}} onGuardian={()=>go("guardian")}/>}
  {section==="guardian"&&<IslandCheckpointPreview variant={sanctuaryLocale}/>}
  {section==="spaces"&&<StudioSpaces onAudio={()=>go("media")} variant={sanctuaryLocale} onVariant={v=>{setSanctuaryLocale(v);setSanctuaryState(newNpcState("studio-sanctuary-preview",v));setSanctuaryIntro(false);}}/>}
  {section==="lexo"&&<StudioLexoCatalogue/>}
@@ -125,7 +127,7 @@ function ValidationPanel({rows,onSave}:{rows:Validation[];onSave:(v:Validation)=
  const [device,setDevice]=useState<Device>("desktop"),[variant,setVariant]=useState<Variant>("all"),[selected,setSelected]=useState(studioTests[0].id);
  const test=studioTests.find(x=>x.id===selected)!;const v=validationFor(rows,buildId,selected,device,variant);
  const count=countPassed(rows,buildId,device,variant);
- return <><h3>{l("Checklist de validação","Validation checklist")}</h3><div className="studio-fields"><label>{l("Aparelho","Device")}<select aria-label={l("Aparelho","Device")} value={device} onChange={e=>setDevice(e.target.value as Device)}>{devices.map(x=><option key={x}>{x}</option>)}</select></label><label>{l("Variante","Variety")}<select aria-label={l("Variante","Variety")} value={variant} onChange={e=>setVariant(e.target.value as Variant)}>{variants.map(x=><option key={x}>{x}</option>)}</select></label></div><p>{count}/{studioTests.length} {l("aprovados neste build e filtro","passed for this build and filter")}</p><progress max={studioTests.length} value={count}/><div className="studio-test-list">{studioTests.map(t=>{const s=validationFor(rows,buildId,t.id,device,variant)?.status??"pending";return <button key={t.id} className={"secondary "+(selected===t.id?"selected":"")} onClick={()=>setSelected(t.id)}><RuneIcon name={s==="passed"?"check":s==="failed"?"alert":s==="blocked"?"lock":"clock"}/><span>{l(...t.title)}</span><small>{statusLabel(s,l)}</small></button>;})}</div><ValidationEditor key={buildId+device+variant+selected+(v?.updated_at??"")} test={test} existing={v} device={device} variant={variant} onSave={onSave}/>
+ return <><h3>{l("Checklist de validação","Validation checklist")}</h3><div className="studio-fields"><label>{l("Aparelho","Device")}<select aria-label={l("Aparelho","Device")} value={device} onChange={e=>setDevice(e.target.value as Device)}>{devices.map(x=><option key={x}>{x}</option>)}</select></label><label>{l("Variante","Variety")}<select aria-label={l("Variante","Variety")} value={variant} onChange={e=>setVariant(e.target.value as Variant)}>{variants.map(x=><option key={x}>{x}</option>)}</select></label></div><p>{count}/{studioTests.length} {l("aprovados neste build e filtro","passed for this build and filter")}</p><progress max={studioTests.length} value={count}/><label>{l("Teste","Check")}<select value={selected} onChange={e=>setSelected(e.target.value as typeof selected)}>{studioTests.map(t=>{const state=validationFor(rows,buildId,t.id,device,variant)?.status??"pending";return <option value={t.id} key={t.id}>{l(...t.title)} · {statusLabel(state,l)}</option>;})}</select></label><ValidationEditor key={buildId+device+variant+selected+(v?.updated_at??"")} test={test} existing={v} device={device} variant={variant} onSave={onSave}/>
  <details><summary>{l("Histórico recente de validação","Recent validation history")} ({rows.length})</summary>{rows.length===0?<Tip kind="info">{l("Sem testes registrados.","No checks recorded.")}</Tip>:rows.map((r,i)=><div className="studio-history" key={r.build_id+r.test_key+r.device+r.variant+i}><strong>{l(...(studioTests.find(t=>t.id===r.test_key)?.title??[r.test_key,r.test_key]))}</strong><small>{r.build_id.slice(0,12)} · {r.device} · {r.variant} · {statusLabel(r.status,l)} · {new Date(r.updated_at).toLocaleString(locale)}</small>{r.note&&<p>{r.note}</p>}</div>)}</details></>;
 }
 function statusLabel(s:TestStatus,l:(a:string,b:string)=>string){return s==="passed"?l("Aprovado","Passed"):s==="failed"?l("Reprovado","Failed"):s==="blocked"?l("Bloqueado","Blocked"):l("Pendente","Pending");}
