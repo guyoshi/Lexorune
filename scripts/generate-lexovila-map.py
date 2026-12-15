@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""Gera a Lexovila ampliada (3072x2048): ground.svg temporario, layout.json e guia de lotes.
+Uso: python3 scripts/generate-lexovila-map.py   (determinístico; preserva IDs home-01..home-16)
+Arte de chão, pedras, falésias e cais são PLACEHOLDERS vetoriais para substituir por assets finais."""
+import json,math,random,heapq,sys
+import numpy as np
+from shapely.geometry import Polygon,Point,box,LineString,MultiPolygon
+from shapely.ops import unary_union
+from shapely import contains_xy
+K=4/3
+W,H=4096,2736
+rnd=random.Random(2612)
+def cr(pts,closed=True,n=14):
+    P=pts if not closed else pts
+    out=[];m=len(P)
+    rng=range(m) if closed else range(m-1)
+    for i in rng:
+        p0=P[(i-1)%m] if closed else P[max(i-1,0)];p1=P[i];p2=P[(i+1)%m] if closed else P[i+1];p3=P[(i+2)%m] if closed else P[min(i+2,m-1)]
+        for k in range(n):
+            t=k/n;t2=t*t;t3=t2*t
+            out.append(tuple(.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3) for j in (0,1)))
+    if not closed:out.append(tuple(P[-1]))
+    return out
+coast_ctrl=[(430,430),(620,200),(900,150),(1150,100),(1420,110),(1700,90),(1980,120),(2230,110),(2500,160),(2780,250),(2900,470),(2800,700),(2900,880),(2850,1100),(2920,1300),(2820,1500),(2650,1640),(2450,1760),(2250,1850),(2060,1830),(1940,1740),(1800,1640),(1700,1560),(1560,1560),(1450,1650),(1380,1780),(1230,1870),(1000,1800),(780,1850),(560,1760),(370,1600),(250,1380),(310,1150),(210,920),(270,690),(380,520)]
+from shapely import affinity
+coast_ctrl=[(x*K,y*K) for x,y in coast_ctrl]
+def wobble(pts,waves,seed):
+    r=random.Random(seed);pts=list(pts);n=len(pts)
+    seg=[math.hypot(pts[(i+1)%n][0]-pts[i][0],pts[(i+1)%n][1]-pts[i][1]) for i in range(n)];tot=sum(seg);acc=0;out=[]
+    ph=[r.uniform(0,6.28) for _ in waves]
+    for i,(x,y) in enumerate(pts):
+        a=pts[(i-1)%n];b=pts[(i+1)%n];tx,ty=b[0]-a[0],b[1]-a[1];L_=math.hypot(tx,ty) or 1;nx,ny=ty/L_,-tx/L_
+        d=0
+        for (amp,lam),f in zip(waves,ph):
+            d+=amp*math.sin(2*math.pi*acc/lam+f)
+        # trechos mais retos: modulação lenta da amplitude
+        d*=.45+.55*abs(math.sin(2*math.pi*acc/1900+ph[0]))
+        out.append((x+nx*d,y+ny*d));acc+=seg[i]
+    return out
+coast=Polygon(wobble(cr(coast_ctrl),[(44,760),(24,400)],7)).buffer(0)
+SC=lambda g:affinity.scale(g,xfact=K,yfact=K,origin=(0,0))
+# ---------- zonas naturais ----------
+beach_zones=SC(unary_union([Point(1600,1700).buffer(300).intersection(box(1200,1500,2100,1950)),Point(560,1600).buffer(230),Point(330,1050).buffer(150),Point(2330,1800).buffer(230),Point(2900,1240).buffer(110)]))
+cliff_area=SC(unary_union([Point(2800,300).buffer(200),Point(450,360).buffer(190),Point(2880,1520).buffer(150)]))
+ring_outer=coast.buffer(-30);ring_inner=coast.buffer(-125)
+cliff_ring=(ring_outer.difference(ring_inner)).intersection(cliff_area)
+_in=coast.buffer(-62)
+if isinstance(_in,MultiPolygon):_in=max(_in.geoms,key=lambda g:g.area)
+grass=Polygon(wobble(list(_in.exterior.coords)[:-1],[(26,520),(12,260)],11)).buffer(0)
+grass=grass.difference(beach_zones.intersection(coast.buffer(-0))).buffer(18).buffer(-18) if False else grass.difference(beach_zones.difference(coast.buffer(-210))).buffer(20).buffer(-20)
+grass=grass.difference(cliff_ring).buffer(10).buffer(-10)
+if isinstance(grass,MultiPolygon):grass=max(grass.geoms,key=lambda g:g.area)
+# ---------- cais ----------
+pier=SC(Polygon([(1618,1440),(1662,1440),(1662,1770),(1618,1770)]))
+pier_end=SC(Polygon([(1590,1740),(1690,1740),(1690,1800),(1590,1800)]))
+walk=unary_union([coast.buffer(-60).difference(cliff_ring.buffer(14)),pier,pier_end]).buffer(6).buffer(-6)
+if isinstance(walk,MultiPolygon):walk=max(walk.geoms,key=lambda g:g.area)
+walk=Polygon(walk.exterior).simplify(2.5)
+ponds=[dict(id="pond-nw",x=round(700*K),y=round(470*K),rx=150,ry=95),dict(id="pond-east",x=round(2490*K),y=round(1285*K),rx=135,ry=84)]
+# plateau do observatório
+PLAT=dict(cx=2480*K,cy=400*K,rx=420,ry=250)
+def arc(th):return (PLAT['cx']+PLAT['rx']*math.cos(math.radians(th)),PLAT['cy']+PLAT['ry']*math.sin(math.radians(th)))
+wall=[arc(t) for t in range(15,176,7) if not 96<=t<=124]
+wall_blockers=[dict(id=f"wall-{i+1}",type="circle",x=round(x),y=round(y),r=17,note="platô do observatório (parede temporária)") for i,(x,y) in enumerate(wall)]
+# ---------- lotes ----------
+plaza_c=(round(1536*K),round(1000*K));plaza_r=220;cplaza=(round(1530*K),round(410*K),140)
+BIG=(320,250);MED=(280,230);HOME=(170,160)
+def lot(id,kind,x,y,size,zone,owners=None,interior=None,name_key=None,resident=None,note=""):
+    x,y=round(x*K),round(y*K);w,h=size;return dict(id=id,kind=kind,zone=zone,x=x,y=y,w=w,h=h,rect=[x-w//2,y-h+40,w,h],door={"x":x,"y":y+3},front={"x":x,"y":y+44},owners=owners or [],interior=interior,nameKey=name_key,resident=resident,note=note)
+L=[]
+E=[("restaurant","Restaurante",["cat"],1180,850,MED,"centro","interior.restaurant"),
+("market","Mercado",["squirrel","butterfly"],1536,750,BIG,"centro","interior.market"),
+("cafe","Café/bar familiar",["goat","squirrel"],1890,850,MED,"centro","interior.cafe"),
+("post","Correios e notícias",["parrot"],1990,1160,MED,"centro","interior.post"),
+("travel","Agência de viagens",["rabbit","camel","wolf"],1090,1160,MED,"centro","interior.travel"),
+("library","Biblioteca",["otter","elephant"],1210,470,BIG,"praca-cultural","interior.library"),
+("hotel","Hotel/pousada",["dog"],2150,1600,BIG,"costa","interior.hotel"),
+("workshop","Loja/oficina",["beaver","octopus"],2450,1060,BIG,"oficinas","interior.workshop"),
+("observatory","Observatório",["owl"],2430,540,MED,"observatorio","interior.observatory")]
+for k,n,o,x,y,s,z,i in E:L.append(lot("lot-"+k,"establishment",x,y,s,z,o,i,"place."+k))
+L.append(lot("lot-plaza","plaza",1536,1060,(440,440),"praca",["butterfly","raven"],"scene.plaza","place.plaza",note="praça de eventos, exterior; centro e raio em plaza"))
+L[-1]['rect']=[plaza_c[0]-plaza_r-10,plaza_c[1]-plaza_r-10,2*plaza_r+20,2*plaza_r+20];L[-1]['door']={"x":plaza_c[0],"y":plaza_c[1]+plaza_r};L[-1]['front']={"x":plaza_c[0],"y":plaza_c[1]+plaza_r}
+L.append(lot("lot-cais","dock",1640,1590,(120,140),"costa",[],None,"place.dock",note="cais de madeira; barcos e viagens futuras"))
+pb=pier.bounds;L[-1]['rect']=[round(pb[0]),round(pb[1]),round(pb[2]-pb[0]),round(pb[3]-pb[1])]
+H_=[("home-01","rabbit",700,960,"island"),("home-02","dog",900,1340,"village"),("home-03","squirrel",620,700,"forest"),("home-04","cat",950,900,"city"),("home-05","camel",960,1660,"desert"),("home-06","goat",480,900,"mountains"),("home-07","butterfly",800,1520,"future"),("home-08","otter",930,660,"ocean"),("home-09","beaver",2170,880,"kingdom"),("home-10","wolf",2250,1300,"crossroads"),("home-11","elephant",930,380,"ruins"),("home-12","parrot",1880,1400,"harbour"),("home-13","octopus",2650,1150,"workshop"),("home-14","raven",2030,560,"debate"),("home-15","owl",2670,620,"observatory"),("home-16","lexo",1340,1330,"lexo")]
+zone_home={"home-01":"residencial-oeste","home-02":"residencial-sul","home-03":"floresta","home-04":"residencial-oeste","home-05":"costa","home-06":"residencial-oeste","home-07":"jardins","home-08":"residencial-oeste","home-09":"oficinas","home-10":"oficinas","home-11":"praca-cultural","home-12":"costa","home-13":"oficinas","home-14":"observatorio","home-15":"observatorio","home-16":"centro"}
+for id,res,x,y,_ in H_:L.append(lot(id,"home",x,y,HOME,zone_home[id],[res],"interior."+("lexo" if res=="lexo" else res),"home."+res,res))
+RES=[("lot-reserve-home-1",640,1440),("lot-reserve-home-2",1980,330),("lot-reserve-home-3",2650,860),("lot-reserve-home-4",2660,1330),("lot-reserve-home-5",740,1150),("lot-reserve-home-6",500,1280)]
+for id,x,y in RES:L.append(lot(id,"reserved-home",x,y,HOME,"reserva",note="lote reservado para futuro morador"))
+L.append(lot("lot-reserve-shop-1","reserved-establishment",1120,1470,MED,"reserva",note="lote reservado para novo estabelecimento"))
+L.append(lot("lot-reserve-shop-2","reserved-establishment",1740,400,MED,"reserva",note="lote reservado para novo estabelecimento"))
+L.append(lot("lot-reserve-shop-3","reserved-establishment",2440,1540,MED,"reserva",note="lote reservado para novo estabelecimento"))
+for l in L:
+    x,y,w,h=l['rect'];l['poly']=box(x,y,x+w,y+h)
+# ---------- validar encaixe ----------
+def check_lots():
+    bad=[]
+    for l in L:
+        if l['id']!='lot-cais' and not grass.buffer(-4).contains(l['poly']):bad.append(("outside",l['id']))
+    for i,a in enumerate(L):
+        for b in L[i+1:]:
+            if a['poly'].buffer(14).intersects(b['poly']):bad.append(("overlap",a['id'],b['id']))
+    return bad
+
+# ================= caminhos (A* em grade, respeitando lotes, lagoas, paredes) =================
+STEP=22
+walk_inner=walk.buffer(-40)
+lot_polys=[l['poly'] for l in L if l['kind']!='plaza' and l['id']!='lot-cais']
+blocked_geoms=[l.buffer(10) for l in lot_polys]+[Point(p['x'],p['y']).buffer(1).buffer(max(p['rx'],p['ry'])+30) for p in ponds]
+from shapely import prepared
+blocked_union=prepared.prep(unary_union(blocked_geoms+[Point(b['x'],b['y']).buffer(b['r']+16) for b in wall_blockers]))
+plaza_disk=Point(*plaza_c).buffer(plaza_r)
+walk_prep=prepared.prep(walk_inner)
+def free(x,y):
+    return walk_prep.contains(Point(x,y)) and not blocked_union.contains(Point(x,y))
+def astar(starts,goal_set,gridfree):
+    gx=lambda x:int(round(x/STEP));
+    open_=[];came={}
+    best={}
+    for s0 in starts:
+        k=(gx(s0[0]),gx(s0[1]));best[k]=0;heapq.heappush(open_,(0,k,None))
+    goals=goal_set
+    while open_:
+        f,cur,dirn=heapq.heappop(open_)
+        if cur in goals:
+            path=[cur]
+            while path[-1] in came:path.append(came[path[-1]])
+            return [(x*STEP,y*STEP) for x,y in reversed(path)]
+        for dx,dy in((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)):
+            nx,ny=cur[0]+dx,cur[1]+dy
+            if not gridfree(nx*STEP,ny*STEP):continue
+            c=best[cur]+(1.414 if dx and dy else 1)+(.35 if dirn and dirn!=(dx,dy) else 0)
+            if c<best.get((nx,ny),1e18):
+                best[(nx,ny)]=c;came[(nx,ny)]=cur
+                # heuristica: distancia ao centro da rede
+                heapq.heappush(open_,(c+0.0,(nx,ny),(dx,dy)))
+    return None
+network=set()
+# semente: anel da praça
+for a in range(0,360,4):
+    network.add((int(round((plaza_c[0]+(plaza_r+6)*math.cos(math.radians(a)))/STEP)),int(round((plaza_c[1]+(plaza_r+6)*math.sin(math.radians(a)))/STEP))))
+def freecell(x,y):
+    if plaza_disk.buffer(30).contains(Point(x,y)):return True
+    return free(x,y)
+paths=[]
+order=sorted([l for l in L if l['id'] not in('lot-plaza',)],key=lambda l:math.hypot(l['front']['x']-plaza_c[0],l['front']['y']-plaza_c[1]))
+for l in order:
+    fx,fy=l['front']['x'],l['front']['y']
+    if l['id']=='lot-cais':fx,fy=l['rect'][0]+l['rect'][2]//2,l['rect'][1]-50
+    start=(fx,fy)
+    if not freecell(fx,fy):
+        cand=[(fx+dx,fy+dy) for dx in range(-320,321,22) for dy in range(-320,321,22) if freecell(fx+dx,fy+dy)]
+        if cand:start=min(cand,key=lambda c:(c[0]-fx)**2+(c[1]-fy)**2)
+    # alvo = qualquer célula da rede; A* multi-destino a partir da frente
+    res=astar([start],network,freecell)
+    if not res:print("sem caminho para",l['id']);continue
+    if start!=(fx,fy):res=[(fx,fy)]+res
+    for x,y in res:network.add((int(round(x/STEP)),int(round(y/STEP))))
+    # simplifica
+    pts=list(LineString(res).simplify(STEP*.9).coords)
+    for _ in range(3):
+        q=[pts[0]]
+        for a,b in zip(pts,pts[1:]):q+= [(.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]),(.25*a[0]+.75*b[0],.25*a[1]+.75*b[1])]
+        q.append(pts[-1]);pts=q
+    ls=LineString(pts).simplify(3)
+    kind=l['kind']
+    width=70 if kind in('establishment','dock') else 46 if kind in('home',) else 36
+    paths.append(dict(id="path-"+l['id'].replace('lot-',''),from_lot=l['id'],kind="road" if width==70 else "lane" if width==46 else "trail",width=width,points=[[round(x),round(y)] for x,y in ls.coords]))
+# garante porta->frente
+for l in L:
+    if l['kind'] in('home','establishment','reserved-home','reserved-establishment'):
+        for p in paths:
+            if p['from_lot']==l['id']:p['points'].insert(0,[l['door']['x'],l['door']['y']])
+# trilhas extras decorativas (voltas): praça cultural, praia, rampa do observatório
+extra=[("trail-cultural",[(cplaza[0]-170,cplaza[1]+80),(cplaza[0],cplaza[1]+170),(cplaza[0]+170,cplaza[1]+80)],36),
+("trail-beach-west",[(round(300*K),round(980*K)),(round(380*K),round(1180*K)),(round(520*K),round(1360*K)),(round(760*K),round(1520*K))],34),
+("trail-beach-east",[(round(2330*K),round(1600*K)),(round(2500*K),round(1640*K)),(round(2680*K),round(1560*K))],34)]
+for id,pts,w in extra:paths.append(dict(id="path-"+id.replace('trail-',''),from_lot=None,kind="trail",width=w,points=[[int(x),int(y)] for x,y in pts]))
+
+if __name__=="__main__" and "--check" in sys.argv:
+    print(check_lots());sys.exit()
+# =================== objetos: árvores, palmeiras, flores, cercas, bancos, pedras ===================
+import json,os,hashlib
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","public","lexovila","map")
+old=json.load(open(os.path.join(OUT,"layout.json")))
+oldhouse={o['id']:o for o in old['objects'] if o['kind']=='house'}
+rng=random.Random(2026)
+def hsh(a,m):return int(hashlib.md5(a.encode()).hexdigest(),16)%m
+for p in paths:p['material']="stone" if p['kind']=="road" else ("sand" if p['kind']=="trail" and 'beach' in p['id'] else ("stone" if hsh(p['id'],3)==0 else "dirt"))
+cliff_geo=cliff_ring.buffer(0)
+spawn=dict(x=plaza_c[0],y=plaza_c[1]+plaza_r+46,direction="down")
+excl_parts=[l['poly'].buffer(46 if l['kind'] in('establishment','reserved-establishment') else 36) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']
+excl_parts+=[LineString(p['points']).buffer(p['width']/2+28) for p in paths]
+excl_parts+=[plaza_disk.buffer(60),Point(cplaza[0],cplaza[1]).buffer(cplaza[2]+40),Point(*spawn['x':'y'] if False else (spawn['x'],spawn['y'])).buffer(60),cliff_geo.buffer(34),pier.buffer(60),pier_end.buffer(60)]
+excl_parts+=[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+46) for q in ponds]
+excl_parts+=[Point(b['x'],b['y']).buffer(b['r']+30) for b in wall_blockers]
+EXCL=prepared.prep(unary_union(excl_parts))
+light=prepared.prep(unary_union([l['poly'].buffer(10) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']+[LineString(p['points']).buffer(p['width']/2+8) for p in paths]+[plaza_disk.buffer(20)]+[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+30) for q in ponds]+[cliff_geo.buffer(12)]))
+grass_in=prepared.prep(grass.buffer(-30));grass_in2=prepared.prep(grass.buffer(-14))
+walk_in=prepared.prep(walk.buffer(-34));grass_p=prepared.prep(grass)
+placed=[]
+def far(x,y,d):return all((x-a)**2+(y-b)**2>=d*d for a,b in placed)
+objects=[]
+for hid,hobj in sorted(oldhouse.items()):
+    l=next(l for l in L if l['id']==hid)
+    o=dict(hobj);o['x']=l['x'];o['y']=l['y'];o['door']={"x":l['door']['x'],"y":l['door']['y']};objects.append(o);placed.append((l['x'],l['y']))
+tid=pid=0;cnt=dict(tree=0,flowers=0,fence=0,bench=0)
+def add_tree(x,y,v):
+    cnt['tree']+=1;o=dict(id=f"tree-{cnt['tree']}",kind="nature",variant=v,x=round(x),y=round(y),footprint=dict(type="circle",dx=0,dy=-8,r=12),scale=.85)
+    if rng.random()<.5:o['mirror']=True
+    objects.append(o);placed.append((x,y))
+minx,miny,maxx,maxy=grass.bounds
+tries=0
+while cnt['tree']<190 and tries<60000:
+    tries+=1;x=rng.uniform(minx,maxx);y=rng.uniform(miny,maxy)
+    if not grass_in.contains(Point(x,y)) or EXCL.contains(Point(x,y)) or not far(x,y,92):continue
+    v=1 if (x<plaza_c[0]-300 and y<plaza_c[1]-250 and rng.random()<.7) else (0 if rng.random()<.78 else 1)
+    add_tree(x,y,v)
+# palmeiras na areia
+ptries=0;palms=0
+while palms<46 and ptries<40000:
+    ptries+=1;x=rng.uniform(minx-60,maxx+60);y=rng.uniform(miny-60,maxy+60);pt=Point(x,y)
+    if not walk_in.contains(pt) or grass_p.contains(pt) or EXCL.contains(pt) or not far(x,y,120):continue
+    add_tree(x,y,2);palms+=1
+# cercas: jardim em frente de cada casa (deixa o centro livre para o caminho)
+for l in L:
+    if l['kind']!='home':continue
+    for side in(-1,1):
+        for k in range(2):
+            x=l['x']+side*(78+k*50);y=l['y']+34
+            pt=Point(x,y)
+            if not grass_in2.contains(pt):continue
+            if any(LineString(pp['points']).distance(pt)<pp['width']/2+34 for pp in paths):continue
+            if any(abs(x-a)<44 and abs(y-b)<30 for a,b in placed):continue
+            cnt['fence']+=1;objects.append(dict(id=f"fence-{cnt['fence']}",kind="nature",variant=3,x=round(x),y=round(y),footprint=dict(type="rect",dx=-25,dy=-8,w=50,h=10),scale=.5));placed.append((x,y))
+# flores
+ft=0
+while cnt['flowers']<170 and ft<40000:
+    ft+=1;x=rng.uniform(minx,maxx);y=rng.uniform(miny,maxy);pt=Point(x,y)
+    if not grass_in2.contains(pt) or light.contains(pt):continue
+    if any((x-a)**2+(y-b)**2<46*46 for a,b in placed):continue
+    cnt['flowers']+=1;objects.append(dict(id=f"flowers-{cnt['flowers']}",kind="nature",variant=4,x=round(x),y=round(y),footprint=None,scale=.35));placed.append((x,y))
+# bancos: anel da praça, lagoas e cais
+bench_pts=[]
+for a in(200,250,340,20,110,160):
+    bench_pts.append((plaza_c[0]+(plaza_r+34)*math.cos(math.radians(a)),plaza_c[1]+(plaza_r+34)*math.sin(math.radians(a))))
+for q in ponds:bench_pts.append((q['x'],q['y']+q['ry']+44))
+bench_pts.append((cplaza[0]-cplaza[2]-30,cplaza[1]+30))
+for (x,y) in bench_pts:
+    pt=Point(x,y)
+    if not walk_in.contains(pt) or any(Point(*c).distance(pt)<0 for c in []):continue
+    cnt['bench']+=1;k=cnt['bench']
+    objects.append(dict(id=f"bench-{k}",kind="nature",variant=5,x=round(x),y=round(y),footprint=dict(type="rect",dx=-6,dy=-31,w=12,h=28),sideBench=True,mirror=k%2==0,scale=.6 if k==1 else .42))
+# pedras (blockers temporários, desenhadas no chão)
+rocks=[];rr=random.Random(5)
+def rock(x,y,r,note):rocks.append(dict(id=f"rock-{len(rocks)+1}",type="circle",x=round(x),y=round(y),r=r,note=note))
+for _ in range(900):
+    if len(rocks)>=46:break
+    x=rr.uniform(minx,maxx);y=rr.uniform(miny,maxy);pt=Point(x,y)
+    if not walk_in.contains(pt) or EXCL.contains(pt) and not (cliff_geo.buffer(90).contains(pt) and not cliff_geo.buffer(34).contains(pt)):continue
+    if any(LineString(pp['points']).distance(pt)<pp['width']/2+30 for pp in paths):continue
+    if any((x-a)**2+(y-b)**2<70*70 for a,b in placed):continue
+    if any((x-q['x'])**2+(y-q['y'])**2<65**2 for q in rocks):continue
+    rock(x,y,rr.choice([16,20,26]),"pedra temporária; substituir por asset");placed.append((x,y))
+blockers=wall_blockers+rocks+[dict(id='fountain',type='circle',x=plaza_c[0],y=plaza_c[1],r=52,note='fonte da praça (temporária)')]
+# =================== chão (SVG vetorial) ===================
+def pstr(poly):
+    out=[]
+    geoms=poly.geoms if hasattr(poly,'geoms') else [poly]
+    for g in geoms:
+        for ring in [g.exterior]+list(g.interiors):
+            c=list(ring.coords);out.append("M"+" L".join(f"{x:.0f},{y:.0f}" for x,y in c)+"Z")
+    return " ".join(out)
+def smooth_path(pts):
+    return "M"+" L".join(f"{x},{y}" for x,y in pts)
+svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">']
+svg.append(f'<rect width="{W}" height="{H}" fill="#23c4d6"/>')
+for d,c in((170,"#35cfe0"),(110,"#52dbe8"),(64,"#8aeaf1")):svg.append(f'<path d="{pstr(coast.buffer(d))}" fill="{c}"/>')
+svg.append(f'<path d="{pstr(coast.buffer(18))}" fill="#ffffff" opacity=".92"/>')
+svg.append(f'<path d="{pstr(coast)}" fill="#f2d58f"/>')
+svg.append(f'<path d="{pstr(coast.buffer(-14))}" fill="#f9e29c"/>')
+svg.append(f'<path d="{pstr(grass.buffer(26))}" fill="#e9cf8d"/>')
+svg.append(f'<path d="{pstr(grass.buffer(10))}" fill="#6fb82f"/>')
+svg.append(f'<path d="{pstr(grass)}" fill="#8fd142"/>')
+svg.append(f'<path d="{pstr(grass.buffer(-26))}" fill="#97d84b"/>')
+# tufos
+tr=random.Random(9);tufts=[]
+for _ in range(2600):
+    x=tr.uniform(minx,maxx);y=tr.uniform(miny,maxy)
+    if grass_in2.contains(Point(x,y)) and not light.contains(Point(x,y)):tufts.append(f'M{x:.0f},{y:.0f}l-5,-9m5,9l0,-12m0,12l5,-9')
+svg.append(f'<path d="{" ".join(tufts)}" stroke="#74b934" stroke-width="3" fill="none" stroke-linecap="round"/>')
+# lagoas
+for q in ponds:
+    x,y,rx,ry=q['x'],q['y'],q['rx'],q['ry']
+    svg.append(f'<ellipse cx="{x}" cy="{y}" rx="{rx+26}" ry="{ry+22}" fill="#f2d58f"/><ellipse cx="{x}" cy="{y}" rx="{rx+10}" ry="{ry+8}" fill="#fff" opacity=".9"/><ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="#1db0e0"/><ellipse cx="{x}" cy="{y}" rx="{rx*.7}" ry="{ry*.65}" fill="#35c3ea"/><path d="M{x-30},{y-6}q10,-8 20,0t20,0M{x+10},{y+22}q10,-8 20,0t20,0" stroke="#bff3ff" stroke-width="4" fill="none" stroke-linecap="round"/>')
+# caminhos
+mat={"stone":("#8c867c","#cbc6bb","#e9e5db"),"dirt":("#9a6a36","#c99a62","#a87845"),"sand":("#d8be7c","#efd9a2","#f8ecc4")}
+for p in paths:
+    e,f,sp=mat[p['material']];d=smooth_path(p['points']);w=p['width']
+    svg.append(f'<path d="{d}" stroke="{e}" stroke-width="{w+10}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="{d}" stroke="{f}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    if p['material']=="stone":svg.append(f'<path d="{d}" stroke="{sp}" stroke-width="{w*.62:.0f}" fill="none" stroke-linecap="round" stroke-dasharray="3 17" stroke-linejoin="round"/>')
+    elif p['material']=="dirt":svg.append(f'<path d="{d}" stroke="{sp}" stroke-width="{w*.5:.0f}" fill="none" stroke-linecap="round" stroke-dasharray="2 26" stroke-linejoin="round"/>')
+# praças (praça central: lajes, canteiros, fonte e postes; temporário até a arte final)
+px,py,pr=plaza_c[0],plaza_c[1],plaza_r
+pz=[f'<circle cx="{px}" cy="{py}" r="{pr+16}" fill="#7d776d"/><circle cx="{px}" cy="{py}" r="{pr+6}" fill="#cfc7b6"/><circle cx="{px}" cy="{py}" r="{pr-8}" fill="#e6d9b4"/>']
+for rad,wd,da in((pr*.86,14,"34 10"),(pr*.62,10,"22 10")):pz.append(f'<circle cx="{px}" cy="{py}" r="{rad:.0f}" fill="none" stroke="#cdbb8c" stroke-width="{wd}" stroke-dasharray="{da}"/>')
+for a_ in range(0,360,45):
+    c,sn=math.cos(math.radians(a_)),math.sin(math.radians(a_));pz.append(f'<path d="M{px+c*pr*.3:.0f},{py+sn*pr*.3:.0f}L{px+c*pr*.9:.0f},{py+sn*pr*.9:.0f}" stroke="#d3c295" stroke-width="12" stroke-linecap="round"/>')
+for a_ in range(22,360,90):
+    c,sn=math.cos(math.radians(a_)),math.sin(math.radians(a_));qx,qy=px+c*pr*.62,py+sn*pr*.62
+    pz.append(f'<circle cx="{qx:.0f}" cy="{qy:.0f}" r="34" fill="#8c867c"/><circle cx="{qx:.0f}" cy="{qy:.0f}" r="28" fill="#79c13b"/>'+"".join(f'<circle cx="{qx+dx:.0f}" cy="{qy+dy:.0f}" r="6" fill="{col}"/>' for (dx,dy),col in zip(((-12,-8),(10,-12),(0,10),(14,6),(-10,12)),("#ff8fb1","#fff3a0","#ff8fb1","#ffffff","#ffd37a"))))
+pz.append(f'<circle cx="{px}" cy="{py}" r="58" fill="#8c867c"/><circle cx="{px}" cy="{py}" r="50" fill="#cfc7b6"/><circle cx="{px}" cy="{py}" r="40" fill="#1db0e0"/><circle cx="{px}" cy="{py}" r="26" fill="#52d3f0"/><circle cx="{px}" cy="{py}" r="12" fill="#cfc7b6" stroke="#8c867c" stroke-width="4"/><path d="M{px-22},{py+4}q6,-6 12,0t12,0t12,0" stroke="#d9f8ff" stroke-width="3" fill="none" stroke-linecap="round"/>')
+for a_ in range(0,360,30):
+    c,sn=math.cos(math.radians(a_)),math.sin(math.radians(a_));pz.append(f'<circle cx="{px+c*(pr-2):.0f}" cy="{py+sn*(pr-2):.0f}" r="7" fill="#fff3b0" stroke="#7d776d" stroke-width="3"/>')
+svg.append("".join(pz))
+cx,cy,cr_=cplaza
+svg.append(f'<circle cx="{cx}" cy="{cy}" r="{cr_+8}" fill="#8c867c"/><circle cx="{cx}" cy="{cy}" r="{cr_}" fill="#d9cfb6"/><circle cx="{cx}" cy="{cy}" r="{cr_*.55:.0f}" fill="none" stroke="#bdb292" stroke-width="8" stroke-dasharray="20 12"/>')
+# cais
+pb=pier.bounds;svg.append(f'<rect x="{pb[0]-8:.0f}" y="{pb[1]:.0f}" width="{pb[2]-pb[0]+16:.0f}" height="{pb[3]-pb[1]:.0f}" fill="#6b4524"/><rect x="{pb[0]:.0f}" y="{pb[1]:.0f}" width="{pb[2]-pb[0]:.0f}" height="{pb[3]-pb[1]:.0f}" fill="#b98550"/>')
+svg.append("".join(f'<path d="M{pb[0]:.0f},{y}H{pb[2]:.0f}" stroke="#8a5d33" stroke-width="3"/>' for y in range(int(pb[1])+14,int(pb[3]),22)))
+eb=pier_end.bounds;svg.append(f'<rect x="{eb[0]:.0f}" y="{eb[1]:.0f}" width="{eb[2]-eb[0]:.0f}" height="{eb[3]-eb[1]:.0f}" rx="6" fill="#b98550" stroke="#6b4524" stroke-width="8"/>')
+for yy in range(int(pb[1])+30,int(eb[1]),70):
+    for xx in(pb[0]-8,pb[2]+8):svg.append(f'<circle cx="{xx:.0f}" cy="{yy}" r="8" fill="#4e321a"/>')
+# penhascos
+cl=cliff_geo
+svg.append(f'<path d="{pstr(cl.buffer(10))}" fill="#6f6252"/><path d="{pstr(cl)}" fill="#9b8a74"/><path d="{pstr(cl.buffer(-16))}" fill="#b3a38b"/><path d="{pstr(cl.buffer(-44))}" fill="#c4b59d"/>')
+# plataforma do observatório
+svg.append(f'<ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]+14}" ry="{PLAT["ry"]+14}" fill="#6f6252"/><ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]}" ry="{PLAT["ry"]}" fill="#b9ad94"/><ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]-40}" ry="{PLAT["ry"]-30}" fill="#cabfa6"/>')
+for b in wall_blockers:svg.append(f'<circle cx="{b["x"]}" cy="{b["y"]}" r="{b["r"]}" fill="#8f836f" stroke="#5f5445" stroke-width="4"/>')
+# pedras
+for r_ in rocks:svg.append(f'<ellipse cx="{r_["x"]}" cy="{r_["y"]}" rx="{r_["r"]*1.1:.0f}" ry="{r_["r"]*.85:.0f}" fill="#8f877a" stroke="#5f584e" stroke-width="4"/><ellipse cx="{r_["x"]-r_["r"]*.25:.0f}" cy="{r_["y"]-r_["r"]*.3:.0f}" rx="{r_["r"]*.5:.0f}" ry="{r_["r"]*.3:.0f}" fill="#b4ab9c"/>')
+svg.append('</svg>')
+open(os.path.join(OUT,"ground.svg"),"w").write("\n".join(svg))
+# =================== layout.json ===================
+def zbox(z):
+    ls=[l for l in L if l['zone']==z];xs=[l['rect'][0] for l in ls]+[l['rect'][0]+l['rect'][2] for l in ls];ys=[l['rect'][1] for l in ls]+[l['rect'][1]+l['rect'][3] for l in ls]
+    return dict(id=z,bbox=[min(xs),min(ys),max(xs)-min(xs),max(ys)-min(ys)],lots=[l['id'] for l in ls])
+zones=[zbox(z) for z in sorted({l['zone'] for l in L})]
+lots_out=[]
+for l in L:
+    lots_out.append(dict(id=l['id'],kind=l['kind'],zone=l['zone'],owners=l.get('owners') or [],anchor={"x":l['x'],"y":l['y']},size={"w":l['w'],"h":l['h']},rect=l['rect'],door=l['door'],front=l['front'],interior=l.get('interior'),nameKey=l.get('name_key'),resident=l.get('resident'),note=l.get('note','')))
+wp=[[round(x),round(y)] for x,y in list(walk.exterior.coords)[:-1]]
+lay=dict(old)
+lay.update(size={"width":W,"height":H},walkablePolygon=wp,waterHoles=[dict(type="ellipse",x=q['x'],y=q['y'],rx=q['rx'],ry=q['ry']) for q in ponds],spawn=spawn,objects=objects,
+ blockers=blockers,lots=lots_out,paths=[{k:v for k,v in p.items() if k!='from_lot'}|{"fromLot":p['from_lot']} for p in paths],zones=zones,
+ plaza=dict(x=plaza_c[0],y=plaza_c[1],r=plaza_r),culturalPlaza=dict(x=cplaza[0],y=cplaza[1],r=cplaza[2]),
+ expansion=dict(guide="docs/game/LEXOVILA_MAP_LOTS.md",rules="Cada lote tem âncora bottom-center (x,y), caixa rect, porta e frente. Arte nova entra no lote sem mover coordenadas; caminhos, árvores e cercas já respeitam os lotes. Lotes reserved-* são livres para novos estabelecimentos/casas.",generatedBy="scripts/generate-lexovila-map.py"))
+lay['notes']=dict(old['notes'],blockers="Campo opcional blockers: círculos com colisão (pedras temporárias e muro do platô do observatório). Substituíveis por assets mantendo id.",lots="Campos opcionais lots, paths, zones, plaza, culturalPlaza, expansion: apenas guia para a arte; não alteram jogabilidade.")
+json.dump(lay,open(os.path.join(OUT,"layout.json"),"w"),ensure_ascii=False,indent=None,separators=(",",":"))
+print("objects",len(objects),"trees",cnt['tree'],"fences",cnt['fence'],"flowers",cnt['flowers'],"benches",cnt['bench'],"rocks",len(rocks),"paths",len(paths))
+# =================== guia de lotes (PNG + markdown) ===================
+import subprocess
+from PIL import Image,ImageDraw
+DOCS=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","docs","game")
+os.makedirs(DOCS,exist_ok=True)
+tmp="/tmp/lexovila-ground.png";subprocess.run(["rsvg-convert","-w",str(W//2),os.path.join(OUT,"ground.svg"),"-o",tmp],check=True)
+im=Image.open(tmp).convert("RGBA");ov=Image.new("RGBA",im.size);d=ImageDraw.Draw(ov);h2=.5
+colk={"home":(40,70,200),"establishment":(210,30,30),"reserved-home":(120,120,230),"reserved-establishment":(230,140,0),"plaza":(255,255,255),"dock":(120,70,20)}
+for l in L:
+    x,y,w,h=[v*h2 for v in l['rect']];c=colk.get(l['kind'],(0,0,0))
+    d.rectangle([x,y,x+w,y+h],outline=c+(255,),fill=c+(40,),width=3)
+    d.ellipse([l['door']['x']*h2-5,l['door']['y']*h2-5,l['door']['x']*h2+5,l['door']['y']*h2+5],fill=(255,255,0,255),outline=(0,0,0,255))
+    d.text((x+4,y+4),l['id'].replace('lot-',''),fill=(0,0,0,255))
+Image.alpha_composite(im,ov).convert("RGB").save(os.path.join(OUT,"lots-guide.png"))
+rows=["| Lote | Tipo | Zona | Âncora (x,y) bottom-center | Tamanho | Porta | Frente | Interior | Moradores |","|---|---|---|---|---|---|---|---|---|"]
+for l in L:rows.append(f"| {l['id']} | {l['kind']} | {l['zone']} | {l['x']},{l['y']} | {l['w']}×{l['h']} | {l['door']['x']},{l['door']['y']} | {l['front']['x']},{l['front']['y']} | {l.get('interior') or '-'} | {', '.join(l.get('owners') or []) or l.get('resident') or '-'} |")
+md=f"""# Lexovila — mapa e lotes para a arte (GPT Work)
+
+Gerado por `scripts/generate-lexovila-map.py` (determinístico). Mapa **{W}×{H}** (layout `public/lexovila/map/layout.json`, versão 1, campos novos opcionais).
+
+![guia](../../public/lexovila/map/lots-guide.png)
+
+## Regras para a arte
+- Cada lote tem **âncora bottom-center** (x,y), caixa `rect` [x,y,w,h], `door` e `front` (onde o caminho chega). Coloque o edifício com a base centrada na âncora; não mova coordenadas.
+- Casas já usam o atlas atual (6 variantes). Estabelecimentos e lotes `reserved-*` estão livres: arte e interior novos entram no lote.
+- Caminhos (`paths`: pedra, terra, areia), árvores, palmeiras, cercas, flores, bancos e pedras já estão dispostos e **não** invadem lotes. Pedras, fonte da praça e muro do platô são `blockers` temporários (círculos com colisão) a serem substituídos por assets com o mesmo id.
+- Praça central (x={plaza_c[0]}, y={plaza_c[1]}, r={plaza_r}) para eventos; praça cultural em ({cplaza[0]},{cplaza[1]}, r={cplaza[2]}); cais ao sul; platô do observatório a nordeste; penhascos NO, NE e SE; faixas de areia a O, S e SE.
+- Campos `lots`, `paths`, `zones`, `plaza`, `culturalPlaza`, `expansion` são só guia: não alteram jogabilidade.
+
+## Lotes
+{chr(10).join(rows)}
+"""
+open(os.path.join(DOCS,"LEXOVILA_MAP_LOTS.md"),"w").write(md)
+print("guia ok")

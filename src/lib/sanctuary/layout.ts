@@ -4,8 +4,9 @@ export type Point={x:number;y:number};
 export type Atlas={columns:number;rows:number;cellWidth:number;cellHeight:number;drawWidth:number;drawHeight:number};
 type Footprint={type:"circle";dx:number;dy:number;r:number}|{type:"rect";dx:number;dy:number;w:number;h:number};
 export type MapObject=Point&{id:string;kind:"house"|"nature";variant:number;footprint?:Footprint;door?:Point;resident?:string;mirror?:boolean;sideBench?:boolean;accent?:string;scale?:number};
+export type Blocker=Point&{id:string;type:"circle";r:number;note?:string};
 export type VillageResident={id:string;home:string;sprite:string};
-export type VillageLayout={version:1;coordinateSystem:"source-pixels";size:{width:number;height:number};assets:Record<"ground"|"buildings"|"nature"|"rabbit"|"benchSide",string>&{dog?:string};atlas:Record<"buildings"|"nature"|"rabbit"|"resident",Atlas>&{dog?:Atlas};walkablePolygon:[number,number][];waterHoles:(Point&{rx:number;ry:number})[];spawn:Point;objects:MapObject[];residents:VillageResident[]};
+export type VillageLayout={version:1;coordinateSystem:"source-pixels";size:{width:number;height:number};assets:Record<"ground"|"buildings"|"nature"|"rabbit"|"benchSide",string>&{dog?:string};atlas:Record<"buildings"|"nature"|"rabbit"|"resident",Atlas>&{dog?:Atlas};walkablePolygon:[number,number][];waterHoles:(Point&{rx:number;ry:number})[];spawn:Point;objects:MapObject[];residents:VillageResident[];blockers?:Blocker[];lots?:unknown[];paths?:unknown[];zones?:unknown[]};
 const positive=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n)&&n>0;
 const finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n);
 const point=(p:any)=>p&&finite(p.x)&&finite(p.y);
@@ -25,6 +26,7 @@ export function parseLayout(raw:unknown):VillageLayout|null{
  if(l.assets.dog||l.atlas.dog){const a=l.atlas.dog;if(!l.assets.dog||!assetPath(l.assets.dog)||!a||![a.columns,a.rows,a.cellWidth,a.cellHeight,a.drawWidth,a.drawHeight].every(positive)||!Number.isInteger(a.columns)||!Number.isInteger(a.rows)||a.columns!==3||a.rows!==4)return null;}
  if(!Array.isArray(l.walkablePolygon)||l.walkablePolygon.length<3||l.walkablePolygon.some(p=>!Array.isArray(p)||p.length!==2||!p.every(finite)))return null;
  if(!Array.isArray(l.waterHoles)||l.waterHoles.some(h=>!point(h)||!positive(h.rx)||!positive(h.ry)))return null;
+ if(l.blockers!==undefined&&(!Array.isArray(l.blockers)||l.blockers.length>500||l.blockers.some(b=>!b||!point(b)||b.type!=="circle"||!positive(b.r))))return null;
  if(!Array.isArray(l.objects)||l.objects.length>2000||new Set(l.objects.map(o=>o?.id)).size!==l.objects.length)return null;
  for(const o of l.objects){if(!point(o)||typeof o.id!=="string"||!["house","nature"].includes(o.kind)||!Number.isInteger(o.variant)||o.variant<0)return null;const a=l.atlas[o.kind==="house"?"buildings":"nature"];if(o.variant>=a.columns*a.rows)return null;const f=o.footprint;if(f&&(!finite(f.dx)||!finite(f.dy)||(f.type==="circle"?!positive(f.r):f.type==="rect"?!(positive(f.w)&&positive(f.h)):true)))return null;if(o.door&&!point(o.door))return null;if(o.mirror!==undefined&&typeof o.mirror!=="boolean")return null;if(o.sideBench&&!(o.kind==="nature"&&o.variant===5))return null;if(o.scale!==undefined&&!(positive(o.scale)&&o.scale<=3))return null;if(o.accent&&!/^#[0-9a-f]{6}$/i.test(o.accent))return null;}
  if(!Array.isArray(l.residents)||l.residents.length!==15||new Set(l.residents.map(r=>r.id)).size!==15||new Set(l.residents.map(r=>r.home)).size!==15)return null;
@@ -38,6 +40,7 @@ export function insidePolygon(x:number,y:number,poly:readonly [number,number][])
 export function canStand(l:VillageLayout,p:Point,r=11):boolean{
  if(![[-r,0],[r,0],[0,-r],[0,r]].every(([dx,dy])=>insidePolygon(p.x+dx,p.y+dy,l.walkablePolygon)))return false;
  if(l.waterHoles.some(h=>((p.x-h.x)/(h.rx+r))**2+((p.y-h.y)/(h.ry+r))**2<1))return false;
+ if(l.blockers?.some(b=>Math.hypot(p.x-b.x,p.y-b.y)<b.r+r))return false;
  return !l.objects.some(o=>{const f=o.footprint;if(!f)return false;return f.type==="circle"?Math.hypot(p.x-o.x-f.dx,p.y-o.y-f.dy)<f.r+r:p.x+r>o.x+f.dx&&p.x-r<o.x+f.dx+f.w&&p.y+r>o.y+f.dy&&p.y-r<o.y+f.dy+f.h;});
 }
 export function clampCamera(center:Point,map:{width:number;height:number},viewport:{width:number;height:number},zoom:number):Point{
