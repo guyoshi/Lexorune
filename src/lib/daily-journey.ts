@@ -46,3 +46,9 @@ export function dailyReviewObjective(review:DailyState["review"],dueCount:number
 export function firstDayGoal(completed:number|undefined,lessonsToday:number|undefined){return completed!==undefined&&completed-(lessonsToday??0)<=0;}
 const dailyGuideMemory=new Set<string>();
 export function claimDailyGuide(a:JourneyScope){const key="lexorune:daily-guide:v1:"+a.id+":"+a.target_locale;if(dailyGuideMemory.has(key))return false;try{if(localStorage.getItem(key)==="seen")return false;localStorage.setItem(key,"seen");}catch{}dailyGuideMemory.add(key);return true;}
+
+// First-day objectives advance in order, from completed practice receipts only.
+export function firstDayLessonStates(lessonsToday:number|undefined):readonly ["pending"|"done","locked"|"pending"|"done"]{
+ const completed=Number.isSafeInteger(lessonsToday)&&lessonsToday!>=0?lessonsToday!:0;
+ return [completed>=1?"done":"pending",completed>=2?"done":completed===1?"pending":"locked"];
+}
