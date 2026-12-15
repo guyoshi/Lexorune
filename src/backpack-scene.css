@@ -82,3 +82,7 @@
 .pack-postcard-words{font-size:.82rem;margin-top:3px;border-top:1px dashed #c5ab86;padding-top:4px}
 .pack-postcard-words>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#496b60;font-weight:650}
 .pack-postcard-words p{display:flex;flex-direction:column;gap:2px;margin:6px 0!important}
+
+/* Long translated labels may wrap rather than exceed the object hit area. */
+.pack-tag{box-sizing:border-box;overflow-wrap:anywhere;min-width:0}
+@media(max-width:350px){.pack-main-compartment{left:15%;right:15%;gap:1%}.pack-tag{padding-inline:1px;font-size:.65rem;letter-spacing:-.04em}}
