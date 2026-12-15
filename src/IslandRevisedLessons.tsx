@@ -1,3 +1,4 @@
+import {useExchangePreferences} from "./ExchangePreferences";
 import {useEffect,useMemo,useState} from "react";
 import {OfficialPhaseChallenge,phaseBetaCall} from "./OfficialPhaseChallenge";
 import type {Adventure} from "./lib/onboarding";
@@ -20,6 +21,7 @@ import {officialStageAction} from "./lib/study/official-stage-action";
 import type {OfficialStageProgress} from "./lib/study/official-stage-action";
 export function revisedIslandLessons(phase:string){return phase==="island.greet"?[{id:phase,title:{pt:"Cumprimentos",en:"Greetings"}}]:islandReferenceLessons.filter(l=>l.phase===phase);}
 export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,onFirstLesson,minutes,oralBetaAllowed=false}:{adventure:Adventure;phase:string;onExit:()=>void;onAdvance?:()=>void;onFirstLesson?:()=>void;minutes:LessonMinutes;oralBetaAllowed?:boolean}){
+ const context=useExchangePreferences(adventure),personal=context.ready&&!context.error&&!context.memoryError&&context.prefs.personalisation_consent;
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
  const lessons=revisedIslandLessons(phase),scope=useMemo(()=>({adventure:adventure.id,locale:variant}),[adventure.id,variant]);
  const [selected,setSelected]=useState<string|null>(null),[officialOpen,setOfficialOpen]=useState(false),[overview,setOverview]=useState<RevisedLessonSummary[]|null>(null),[failed,setFailed]=useState(false),[reload,setReload]=useState(0),[active,setActive]=useState(false),[reviewDone,setReviewDone]=useState(()=>readDaily(adventure).review!=="pending");
@@ -40,7 +42,7 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,onFirstLe
  if(officialOpen)return <OfficialPhaseChallenge adventure={adventure} phase={phase} onExit={()=>{setOfficialOpen(false);setActive(false);}} onAdvance={onAdvance??onExit}/>;
  if(selected&&transport){
   if(!reviewDone)return <LessonReview automatic adventure={adventure} minutes={minutes} onDone={()=>setReviewDone(true)} onExit={()=>{setSelected(null);setActive(false);}}/>;
-  return <GreetingRevisionFlow key={selected} learnerPractice goalContext={{goal:adventure.goal,detail:adventure.goal_detail}}  referenceId={selected==="island.greet"?undefined:selected} transport={transport} variant={variant} adventureId={adventure.id} oralBetaAllowed={oralBetaAllowed} onFirstLesson={onFirstLesson} onActive={setActive} onExit={()=>{setSelected(null);setActive(false);}}/>;
+  return <GreetingRevisionFlow key={selected} learnerPractice goalContext={{goal:adventure.goal,detail:adventure.goal_detail,interest:personal?context.prefs.interest:null,interestDetail:personal?context.prefs.interest_detail:null}}  referenceId={selected==="island.greet"?undefined:selected} transport={transport} variant={variant} adventureId={adventure.id} oralBetaAllowed={oralBetaAllowed} onFirstLesson={onFirstLesson} onActive={setActive} onExit={()=>{setSelected(null);setActive(false);}}/>;
  }
  const ready=!!overview&&lessons.length>0&&lessons.every(x=>overview.some(p=>p.id===x.id&&p.practiced));
  const action=officialStageAction(ready,official);
