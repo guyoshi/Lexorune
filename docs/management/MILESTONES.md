@@ -291,3 +291,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 
 15/12/2026 — Revisão do Studio autorizada pelo criador: módulos por tarefa, catálogo único de mundos, seleção de variante, prévias 1–5, indicação de futuros sem arte, laboratório legado removido da navegação e Guardião escrito anterior retirado. Mantidos dados, permissões, gates, ferramentas de aprovação e geração. Próxima unidade global P03-01 preservada; validação CI/browser e confirmação visual do mapa da Vila pendentes.
+
+15/12/2026 — I-087 / P03-01: refinamento solicitado por Gui. Velocímetro único alterna 1× → 0,7× → 0,85× → 1× em mídia compartilhada, com rótulo acessível; no vídeo da aula fica no canto com Tip de créditos/transcrição. Abertura do original fica somente na revisão editorial (inclusive na prévia didática é removida). Tip compartilhado 28 px, removidas ampliações locais de pronúncia, integração, aula e aventura; corrigidas ajudas literais da prévia da Vila. Testes estruturais adicionados. Sem alterar taxas existentes, currículo, gate, custo, dados ou versão; confirmação de CI, publicação e dispositivo pendente. P03-01 permanece próxima unidade global.
