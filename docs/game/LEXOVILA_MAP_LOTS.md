@@ -14,15 +14,15 @@ Gerado por `scripts/generate-lexovila-map.py` (determinístico). Mapa **4096×27
 ## Lotes
 | Lote | Tipo | Zona | Âncora (x,y) bottom-center | Tamanho | Porta | Frente | Interior | Moradores |
 |---|---|---|---|---|---|---|---|---|
-| lot-restaurant | establishment | centro | 1573,1133 | 190×156 | 1573,1136 | 1573,1177 | interior.restaurant | cat |
-| lot-market | establishment | centro | 2048,1000 | 218×170 | 2048,1003 | 2048,1044 | interior.market | squirrel, butterfly |
-| lot-cafe | establishment | centro | 2520,1133 | 190×156 | 2520,1136 | 2520,1177 | interior.cafe | goat, squirrel |
-| lot-post | establishment | centro | 2653,1547 | 190×156 | 2653,1550 | 2653,1591 | interior.post | parrot |
-| lot-travel | establishment | centro | 1453,1547 | 190×156 | 1453,1550 | 1453,1591 | interior.travel | rabbit, camel, wolf |
-| lot-library | establishment | praca-cultural | 1613,627 | 218×170 | 1613,630 | 1613,671 | interior.library | otter, elephant |
-| lot-hotel | establishment | costa | 2867,2133 | 218×170 | 2867,2136 | 2867,2177 | interior.hotel | dog |
-| lot-workshop | establishment | oficinas | 3267,1413 | 218×170 | 3267,1416 | 3267,1457 | interior.workshop | beaver, octopus |
-| lot-observatory | establishment | observatorio | 3240,720 | 190×156 | 3240,723 | 3240,764 | interior.observatory | owl |
+| lot-restaurant | establishment | centro | 1573,1133 | 136×139 | 1573,1136 | 1573,1177 | interior.restaurant | cat |
+| lot-market | establishment | centro | 2048,1000 | 120×98 | 2048,1003 | 2048,1044 | interior.market | squirrel, butterfly |
+| lot-cafe | establishment | centro | 2520,1133 | 116×109 | 2520,1136 | 2520,1177 | interior.cafe | goat, squirrel |
+| lot-post | establishment | centro | 2653,1547 | 118×104 | 2653,1550 | 2653,1591 | interior.post | parrot |
+| lot-travel | establishment | centro | 1453,1547 | 131×112 | 1453,1550 | 1453,1591 | interior.travel | rabbit, camel, wolf |
+| lot-library | establishment | praca-cultural | 1613,627 | 150×132 | 1613,630 | 1613,671 | interior.library | otter, elephant |
+| lot-hotel | establishment | costa | 2867,2133 | 139×115 | 2867,2136 | 2867,2177 | interior.hotel | dog |
+| lot-workshop | establishment | oficinas | 3267,1413 | 135×107 | 3267,1416 | 3267,1457 | interior.workshop | beaver, octopus |
+| lot-observatory | establishment | observatorio | 3240,720 | 136×111 | 3240,723 | 3240,764 | interior.observatory | owl |
 | lot-plaza | plaza | praca | 2048,1413 | 440×440 | 2048,1423 | 2048,1423 | scene.plaza | butterfly, raven |
 | lot-cais | dock | costa | 2187,2120 | 120×140 | 2187,2123 | 2187,2164 | - | - |
 | home-01 | home | residencial-oeste | 933,1280 | 112×106 | 933,1283 | 933,1324 | interior.rabbit | rabbit |

@@ -77,7 +77,9 @@ E=[("restaurant","Restaurante",["cat"],1180,850,MED,"centro","interior.restauran
 ("hotel","Hotel/pousada",["dog"],2150,1600,BIG,"costa","interior.hotel"),
 ("workshop","Loja/oficina",["beaver","octopus"],2450,1060,BIG,"oficinas","interior.workshop"),
 ("observatory","Observatório",["owl"],2430,540,MED,"observatorio","interior.observatory")]
-for k,n,o,x,y,s,z,i in E:L.append(lot("lot-"+k,"establishment",x,y,s,z,o,i,"place."+k))
+# tamanho de cada loja: a porta tem a mesma altura (31.7 px) que a da casa do coelho
+ESZ={'restaurant': (136, 139), 'cafe': (116, 109), 'market': (120, 98), 'library': (150, 132), 'hotel': (139, 115), 'workshop': (135, 107), 'post': (118, 104), 'travel': (131, 112), 'observatory': (136, 111)}
+for k,n,o,x,y,s,z,i in E:L.append(lot("lot-"+k,"establishment",x,y,ESZ.get(k,s),z,o,i,"place."+k))
 L.append(lot("lot-plaza","plaza",1536,1060,(440,440),"praca",["butterfly","raven"],"scene.plaza","place.plaza",note="praça de eventos, exterior; centro e raio em plaza"))
 L[-1]['rect']=[plaza_c[0]-plaza_r-10,plaza_c[1]-plaza_r-10,2*plaza_r+20,2*plaza_r+20];L[-1]['door']={"x":plaza_c[0],"y":plaza_c[1]+plaza_r};L[-1]['front']={"x":plaza_c[0],"y":plaza_c[1]+plaza_r}
 L.append(lot("lot-cais","dock",1640,1590,(120,140),"costa",[],None,"place.dock",note="cais de madeira; barcos e viagens futuras"))
@@ -223,13 +225,15 @@ walk_in=prepared.prep(walk.buffer(-34));grass_p=prepared.prep(grass)
 placed=[]
 def far(x,y,d):return all((x-a)**2+(y-b)**2>=d*d for a,b in placed)
 objects=[]
+# altura da porta (px da arte) medida em cada casa; a porta da casa do coelho (80) é a referência de tamanho
+DOORH={f'home-{k:02d}':v for k,v in {1: 80, 2: 71, 3: 73, 4: 72, 5: 75, 6: 71, 7: 73, 8: 63, 9: 75, 10: 70, 11: 76, 12: 72, 13: 73, 14: 77, 15: 77, 16: 70}.items()}
 for hid,hobj in sorted(oldhouse.items()):
     l=next(l for l in L if l['id']==hid)
     o=dict(hobj)
     hp=os.path.join(OUT,"..","houses",hid+".webp")
     if os.path.exists(hp):
         from PIL import Image as _I
-        iw,ih=_I.open(hp).size;o['sprite']=f"../houses/{hid}.webp";o['w']=118;o['h']=round(118*ih/iw)
+        iw,ih=_I.open(hp).size;o['sprite']=f"../houses/{hid}.webp";dh=DOORH.get(hid,80);o['w']=round(31.7*iw/dh);o['h']=round(o['w']*ih/iw)
     o['x']=l['x'];o['y']=l['y'];o['door']={"x":l['door']['x'],"y":l['door']['y']};objects.append(o);placed.append((l['x'],l['y']))
 tid=pid=0;cnt=dict(tree=0,flowers=0,fence=0,bench=0)
 def add_tree(x,y,v):
@@ -301,8 +305,8 @@ def _sp(name,w):
 for o in objects:
     if o['kind']!='nature':continue
     v=o.get('variant');n=int(o['id'].split('-')[-1]);d=None
-    if o['id'].startswith('tree-'):d=_sp(('tree-cherry' if (v==0 and n%4==0) else ['tree-oak','tree-fruit','palm'][v]) if v<3 else 'tree-oak',(118+(n*37)%48) if v<2 else 112+(n*29)%26)
-    elif o['id'].startswith('flowers-'):d=_sp(['bush-flower','hydrangea','wildflowers'][n%3],70);o['mirror']=(hsh(o['id'],2)==0)
+    if o['id'].startswith('tree-'):d=_sp(('tree-cherry' if (v==0 and n%4==0) else ['tree-oak','tree-fruit','palm'][v]) if v<3 else 'tree-oak',(118+(n*37)%48) if v<2 else 165+(n*29)%30)
+    elif o['id'].startswith('flowers-'):_fn=['bush-flower','hydrangea','wildflowers'][n%3];d=_sp(_fn,48 if _fn=='wildflowers' else 70);o['mirror']=(hsh(o['id'],2)==0)
     if d:o.update(d)
     if o['id'].startswith('tree-'):o['mirror']=(n%2==0)
 
@@ -316,20 +320,20 @@ if _dp:objects.append(dict(id='pier-1',kind='nature',variant=0,x=round(_px),y=ro
 _dq=_sp('pier-platform',round(_eb[2]-_eb[0]))
 if _dq:objects.append(dict(id='pier-2',kind='nature',variant=0,x=round(_px),y=round(_eb[1]-4+_dq['h']-8),footprint=None,**_dq))
 _add("boat-1","boat",150,_eb[2]+110,_eb[1]-20)
-_add("stage-1","stage",230,cplaza[0],cplaza[1]+60,dict(type="rect",dx=-56,dy=-26,w=112,h=24))
-_add("arch-1","arch",200,_px,_pb[1]+40)
-_add("picnic-1","picnic",110,cplaza[0]-230,cplaza[1]+150,dict(type="rect",dx=-26,dy=-20,w=52,h=17))
-_add("picnic-2","picnic",110,plaza_c[0]+330,plaza_c[1]-260,dict(type="rect",dx=-26,dy=-20,w=52,h=17))
+_add("stage-1","stage",194,cplaza[0],cplaza[1]+60,dict(type="rect",dx=-48,dy=-22,w=96,h=20))
+_add("arch-1","arch",115,_px,_pb[1]+40)
+_add("picnic-1","picnic",60,cplaza[0]-230,cplaza[1]+150,dict(type="rect",dx=-15,dy=-12,w=30,h=10))
+_add("picnic-2","picnic",60,plaza_c[0]+330,plaza_c[1]-260,dict(type="rect",dx=-15,dy=-12,w=30,h=10))
 for k,(dx,dy) in enumerate([(-300,-30),(300,-30),(-120,300),(120,-300)]):
     _add(f"signpost-{k+1}","signpost",37,plaza_c[0]+dx,plaza_c[1]+dy,dict(type="circle",dx=0,dy=-6,r=10))
 for k,(x,y) in enumerate([(cplaza[0]-170,cplaza[1]-20),(cplaza[0]+170,cplaza[1]-20),(_px-90,_pb[1]+90),(_px+90,_pb[1]+90),(plaza_c[0]-380,plaza_c[1]+120),(plaza_c[0]+380,plaza_c[1]+120)]):
-    _add(f"lamp-{k+1}","lamp",64,x,y,dict(type="circle",dx=0,dy=-6,r=9))
+    _add(f"lamp-{k+1}","lamp",50,x,y,dict(type="circle",dx=0,dy=-6,r=9))
 _sh=coast.buffer(-78).exterior;_n=0
 for t in np.linspace(.03,.97,140):
     pt=_sh.interpolate(t,normalized=True)
     if _n>=8:break
     if (hash((round(pt.x),round(pt.y)))%3)==0 and not any(((pt.x-o['x'])**2+(pt.y-o['y'])**2)<90**2 for o in objects) and pt.y<H-200 and walk.buffer(-18).contains(pt) and not cliff_geo.buffer(70).contains(pt) and pt.distance(river_ls)>120 and not any(Point(q['x'],q['y']).distance(pt)<q['rx']+90 for q in ponds):
-        _n+=1;_add(f"shells-{_n}","shells",92,pt.x,pt.y)
+        _n+=1;_add(f"shells-{_n}","shells",26,pt.x,pt.y)
 blockers=wall_blockers+rocks+[dict(id='fountain',type='circle',x=plaza_c[0],y=plaza_c[1],r=26,note='fonte da praça (sprite da praça central)')]
 objects=[o for o in objects if o['kind']=='house' or (walk.contains(Point(o['x'],o['y'])) and not any((o['x']-b['x'])**2+(o['y']-b['y'])**2<(b['r']+26)**2 for b in blockers))]
 # =================== chão (SVG vetorial) ===================
