@@ -82,3 +82,6 @@
 
 .studio-item-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0}.studio-mini-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}.studio-mini-row:last-child{border-bottom:0}.studio-mini-row strong{font-variant-numeric:tabular-nums}
 .studio-chip-grid{display:flex;flex-wrap:wrap;gap:6px}.studio-chip-grid>span{border:1px solid var(--border);background:var(--soft);border-radius:12px;padding:5px 9px;color:var(--ink)}.studio .studio-world-embedded{background:none}.studio .studio-content[data-studio-page=lexo]>section{display:grid;gap:10px;min-width:0}
+
+/* Aba selecionada: nunca texto claro sobre fundo amarelo. */
+.studio .studio-module-tabs [aria-current=page],.studio .studio-module-tabs .selected{background:var(--soft);color:var(--ink);border:2px solid var(--accent)}
