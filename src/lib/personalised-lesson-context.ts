@@ -32,3 +32,13 @@ export function personalisedPracticeCue(context:PracticeContext|undefined,mode:s
  const interest=context.interest==="food"||context.interestDetail==="local_food"?"food":context.interest==="travel"?"travel":null;
  return (interest?choices[interest]:undefined)??choices[context.goal]??null;
 }
+
+
+// Preserve hour and communicative action; only select authored neutral settings.
+// Independent transfer, retention and remediation always keep their own scenes.
+const greetingSettings:Record<string,Partial<Record<string,string>>>={travel:{morning:"station","greet-afternoon":"station","greet-evening":"station","greet-night":"station",bye:"station","greet-day":"station"},work:{morning:"meetup","greet-afternoon":"meetup","greet-evening":"meetup",bye:"meetup","greet-day":"meetup"},study:{morning:"information","greet-afternoon":"information","greet-evening":"information",bye:"information","greet-day":"information"},culture:{morning:"bakery","greet-afternoon":"cafe","greet-evening":"cafe","greet-night":"cafe",bye:"cafe","greet-day":"cafe"}};
+export function personalisedGreetingCue<T extends {scene:string}>(context:PracticeContext|undefined,cue:T,mode:string,chunkId:string):T{
+ if(!context||mode!=="practice")return cue;
+ const scene=chunkId==="hello"?personalisedGreetingScene(context.goal,context.detail,cue.scene,mode,chunkId):greetingSettings[context.goal]?.[chunkId]??cue.scene;
+ return scene===cue.scene?cue:{...cue,scene};
+}

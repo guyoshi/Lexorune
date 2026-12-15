@@ -26,6 +26,19 @@ export function requiredCoverage(units:readonly RequiredUnit[],evidence:Knowledg
 // A deterministic starting point; review scheduling remains owned by FSRS.
 // Only requirements whose prerequisites are ready may be selected.
 export function nextRequiredUnit(units:readonly RequiredUnit[],evidence:KnowledgeEvidence,checkpoint:number,interest:ReadonlySet<string>=new Set()){
+ const deadlines=new Map(units.map(u=>[u.id,u.deadline]));
+ // Propagate deadlines back through prerequisites, even if they were planned
+ // later. Bounded iterations also terminate on malformed cyclic input.
+ for(let pass=0;pass<units.length;pass++){
+  let changed=false;
+  for(const u of units)if(!hasKnowledge(evidence,{id:u.id,minimum:u.minimum}))for(const p of u.prerequisites){
+   if(hasKnowledge(evidence,p)||!deadlines.has(p.id))continue;
+   const earlier=Math.min(deadlines.get(p.id)!,deadlines.get(u.id)!);
+   if(earlier!==deadlines.get(p.id)){deadlines.set(p.id,earlier);changed=true;}
+  }
+  if(!changed)break;
+ }
+ const deadline=(u:RequiredUnit)=>deadlines.get(u.id)??u.deadline;
  return units.filter(u=>!hasKnowledge(evidence,{id:u.id,minimum:u.minimum})&&u.prerequisites.every(r=>hasKnowledge(evidence,r)))
- .sort((a,b)=>Number(b.deadline<=checkpoint)-Number(a.deadline<=checkpoint)||a.deadline-b.deadline||Number(interest.has(b.id))-Number(interest.has(a.id))||a.id.localeCompare(b.id))[0]??null;
+ .sort((a,b)=>Number(deadline(b)<=checkpoint)-Number(deadline(a)<=checkpoint)||deadline(a)-deadline(b)||a.deadline-b.deadline||Number(interest.has(b.id))-Number(interest.has(a.id))||a.id.localeCompare(b.id))[0]??null;
 }
