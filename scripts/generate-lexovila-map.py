@@ -51,7 +51,7 @@ grass=grass.difference(beach_zones.intersection(coast.buffer(-0))).buffer(18).bu
 grass=grass.difference(cliff_ring).buffer(10).buffer(-10)
 if isinstance(grass,MultiPolygon):grass=max(grass.geoms,key=lambda g:g.area)
 # ---------- cais ----------
-pier=SC(Polygon([(1618,1440),(1662,1440),(1662,1770),(1618,1770)]))
+pier=SC(Polygon([(1596,1440),(1684,1440),(1684,1770),(1596,1770)]))
 pier_end=SC(Polygon([(1590,1740),(1690,1740),(1690,1800),(1590,1800)]))
 walk=unary_union([coast.buffer(-60).difference(cliff_ring.buffer(14)),pier,pier_end]).buffer(6).buffer(-6)
 if isinstance(walk,MultiPolygon):walk=max(walk.geoms,key=lambda g:g.area)
@@ -296,6 +296,8 @@ for o in objects:
 def _add(id_,name,w,x,y,fp=None):
     d=_sp(name,w)
     if d:objects.append(dict(id=id_,kind="nature",variant=0,x=round(x),y=round(y),footprint=fp,**d))
+_dp=_sp('pier',100)
+if _dp:objects.append(dict(id='pier-1',kind='nature',variant=0,x=1640,y=1432+_dp['h']-8,footprint=None,**_dp))
 _add("boat-1","boat",150,1730,1655)
 _add("stage-1","stage",230,cplaza[0],cplaza[1]+60,dict(type="rect",dx=-90,dy=-40,w=180,h=36))
 _add("arch-1","arch",190,1640,1470)
@@ -323,18 +325,47 @@ def pstr(poly):
     return " ".join(out)
 def smooth_path(pts):
     return "M"+" L".join(f"{x},{y}" for x,y in pts)
+
+# --- caminhos com os tiles de Gui (assets/lexovila/path-tiles) ---
+def build_path_tiles():
+    from PIL import Image as I
+    TS=64;cells={}
+    TD=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","assets","lexovila","path-tiles")
+    for q in paths:
+        pl=LineString(q['points']);mat='stone' if q['material']=='stone' else 'earth';prev=None
+        for k in range(int(pl.length//8)+2):
+            pt=pl.interpolate(min(k*8,pl.length));c=(int(pt.x//TS),int(pt.y//TS))
+            if (pt.x-plaza_c[0])**2+(pt.y-plaza_c[1])**2<290**2:prev=None;continue
+            if prev and prev!=c:
+                if prev[0]!=c[0] and prev[1]!=c[1]:
+                    m=(c[0],prev[1]);cells[m]=cells.get(m) if cells.get(m)=='stone' else mat
+                    # nao duplicar: ja marcado abaixo
+            if c not in cells or mat=='stone':cells[c]=mat
+            prev=c
+    img=I.new("RGBA",(W,H),(0,0,0,0));cache={}
+    def tile(mat,name):
+        k=(mat,name)
+        if k not in cache:cache[k]=I.open(os.path.join(TD,mat,name+".png")).convert("RGBA")
+        return cache[k]
+    for (cx,cy),mat in cells.items():
+        pr=[d for d,(dx,dy) in dict(n=(0,-1),e=(1,0),s=(0,1),w=(-1,0)).items() if (cx+dx,cy+dy) in cells]
+        key="".join(sorted(pr,key="nesw".index))
+        name={"":"isolated","n":"end-n","e":"end-e","s":"end-s","w":"end-w","ns":"vertical","ew":"horizontal","ne":"corner-ne","es":"corner-es","sw":"corner-sw","nw":"corner-wn","nes":"t-n-e-s","esw":"t-e-s-w","nsw":"t-n-s-w","new":"t-n-e-w","nesw":"cross"}[key]
+        img.alpha_composite(tile(mat,name),(cx*TS,cy*TS))
+    img.save(os.path.join(OUT,"paths.webp"),quality=88,method=4)
+build_path_tiles()
 svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">']
 svg.append(f'<rect width="{W}" height="{H}" fill="#23c4d6"/>')
 for d,c in((170,"#22c6d6"),(120,"#4fdbe3"),(70,"#86ecee")):svg.append(f'<path d="{pstr(coast.buffer(d))}" fill="{c}"/>')
 svg.append(f'<path d="{pstr(coast.buffer(16))}" fill="#f3fdf7"/>')
 svg.append(f'<path d="{pstr(coast)}" fill="#fdeeb8"/>')
 svg.append(f'<path d="{pstr(coast.buffer(-16))}" fill="#fbe29b"/>')
-pu=unary_union([LineString(q['points']).buffer(q['width']/2+4) for q in paths]).buffer(14).buffer(-14)
+pu=Polygon()
 svg.append(f'<path d="{pstr(grass.difference(pu))}" fill="#8ed03f"/>')
 def matgeo(m):
     g=[LineString(q['points']).buffer(q['width']/2+2) for q in paths if q['material']==m]
     return unary_union(g).buffer(10).buffer(-10) if g else None
-for m,col,ops in(("stone","#e4dcc4",(.22,.38,.7)),("dirt","#dfb877",(.22,.38,.65))):
+for m,col,ops in():
     g=matgeo(m)
     if g is None:continue
     for dd,op in zip((16,8,0),ops):svg.append(f'<path d="{pstr(g.buffer(dd).intersection(pu))}" fill="{col}" opacity="{op}"/>')
