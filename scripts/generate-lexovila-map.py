@@ -138,17 +138,21 @@ def astar(starts,goal_set,gridfree):
                 heapq.heappush(open_,(c+0.0,(nx,ny),(dx,dy)))
     return None
 network=set()
-# semente: anel da praça
-for a in range(0,360,4):
-    network.add((int(round((plaza_c[0]+(plaza_r+6)*math.cos(math.radians(a)))/STEP)),int(round((plaza_c[1]+(plaza_r+6)*math.sin(math.radians(a)))/STEP))))
+# semente: só os 4 tocos radiais da praça (N,L,S,O); nenhum outro caminho encosta na praça
+SPOKES=dict(n=(0,-1),l=(1,0),s=(0,1),o=(-1,0))
+stub_cells=set()
+for _nm,(ax,ay) in SPOKES.items():
+    for d in range(plaza_r+4,plaza_r+160,8):
+        stub_cells.add((int(round((plaza_c[0]+ax*d)/STEP)),int(round((plaza_c[1]+ay*d)/STEP))))
+network|=stub_cells
 def freecell(x,y):
-    if plaza_disk.buffer(30).contains(Point(x,y)):return True
+    if plaza_disk.buffer(26).contains(Point(x,y)):return False
     return free(x,y)
 paths=[]
 order=sorted([l for l in L if l['id'] not in('lot-plaza',)],key=lambda l:math.hypot(l['front']['x']-plaza_c[0],l['front']['y']-plaza_c[1]))
 for l in order:
     fx,fy=l['front']['x'],l['front']['y']
-    if l['id']=='lot-cais':fx,fy=l['rect'][0]+l['rect'][2]//2,l['rect'][1]-50
+    if l['id']=='lot-cais':fx,fy=l['rect'][0]+l['rect'][2]//2,l['rect'][1]-110
     start=(fx,fy)
     if not freecell(fx,fy):
         cand=[(fx+dx,fy+dy) for dx in range(-320,321,22) for dy in range(-320,321,22) if freecell(fx+dx,fy+dy)]
@@ -157,6 +161,8 @@ for l in order:
     res=astar([start],network,freecell)
     if not res:print("sem caminho para",l['id']);continue
     if start!=(fx,fy):res=[(fx,fy)]+res
+    if l['id']=='lot-cais':
+        _pbx=(pier.bounds[0]+pier.bounds[2])/2;res=[(_pbx,pier.bounds[1]+45),(_pbx,pier.bounds[1]-10),(_pbx,pier.bounds[1]-60)]+res
     for x,y in res:network.add((int(round(x/STEP)),int(round(y/STEP))))
     # simplifica
     pts=list(LineString(res).simplify(STEP*1.6).coords)
@@ -168,18 +174,33 @@ for l in order:
     kind=l['kind']
     width=40 if kind in('establishment','dock') else 34
     paths.append(dict(id="path-"+l['id'].replace('lot-',''),from_lot=l['id'],kind="road" if width==40 else "lane",width=width,points=[[round(x),round(y)] for x,y in ls.coords]))
-# 4 caminhos retos saindo dos lados da praça (N,L,S,O) até encontrar a rede existente
-base=[LineString(p['points']) for p in paths]
-for nm,(ax,ay) in dict(n=(0,-1),l=(1,0),s=(0,1),o=(-1,0)).items():
-    pts=[(plaza_c[0]+ax*(plaza_r+4),plaza_c[1]+ay*(plaza_r+4))];hit=False
-    for d in range(plaza_r+20,plaza_r+900,10):
+# ---- fecha os 4 caminhos da praça e todas as pontas soltas ----
+def chaikin(pts,n=3):
+    for _ in range(n):
+        q=[pts[0]]
+        for u,v in zip(pts,pts[1:]):q+=[(.75*u[0]+.25*v[0],.75*u[1]+.25*v[1]),(.25*u[0]+.75*v[0],.25*u[1]+.75*v[1])]
+        q.append(pts[-1]);pts=q
+    return pts
+def cells_of(pts):
+    out=set();ls=LineString(pts)
+    for k in range(int(ls.length//(STEP/2))+2):
+        pt=ls.interpolate(min(k*STEP/2,ls.length));out.add((int(round(pt.x/STEP)),int(round(pt.y/STEP))))
+    return out
+for nm,(ax,ay) in SPOKES.items():
+    pts=[]
+    for d in range(plaza_r+4,plaza_r+160,10):
         x,y=plaza_c[0]+ax*d,plaza_c[1]+ay*d
-        if not freecell(x,y):break
-        wv=14*math.sin((d-plaza_r)/55.0)*min(1,(d-plaza_r)/80);pts.append((x-ay*wv,y+ax*wv))
-        if d>plaza_r+60 and any(g.distance(Point(x,y))<10 for g in base):hit=True;break
-    for x,y in pts:network.add((int(round(x/STEP)),int(round(y/STEP))))
-    print("spoke",nm,"len",len(pts)*10,"liga" if hit else "SEM LIGACAO")
-    paths.append(dict(id="path-praca-"+nm,from_lot="lot-plaza",kind="lane",width=34,points=[[round(x),round(y)] for x,y in pts[::3]+[pts[-1]]]))
+        wv=12*math.sin((d-plaza_r)/50.0)*min(1,(d-plaza_r)/90);pts.append((x-ay*wv,y+ax*wv))
+    paths.append(dict(id="path-praca-"+nm,from_lot="lot-plaza",kind="lane",width=34,points=[[round(x),round(y)] for x,y in pts]))
+def near_other(pt,idx,r=16):
+    return any(LineString(q['points']).distance(pt)<r for j,q in enumerate(paths) if j!=idx)
+def at_door(pt):
+    return any(math.hypot(pt.x-l['front']['x'],pt.y-l['front']['y'])<34 or math.hypot(pt.x-l['door']['x'],pt.y-l['door']['y'])<40 for l in L)
+def on_sand(pt):
+    return not grass.buffer(-14).contains(pt)
+def seg_free(a,b):
+    ls=LineString([a,b])
+    return all(free(*ls.interpolate(k*12).coords[0]) for k in range(int(ls.length//12)+1))
 # garante porta->frente
 for l in L:
     if l['kind'] in('home','establishment','reserved-home','reserved-establishment'):
@@ -190,6 +211,39 @@ extra=[("trail-cultural",[(cplaza[0]-170,cplaza[1]+80),(cplaza[0],cplaza[1]+170)
 ("trail-beach-west",[(round(300*K),round(980*K)),(round(380*K),round(1180*K)),(round(520*K),round(1360*K)),(round(760*K),round(1520*K))],34),
 ("trail-beach-east",[(round(2330*K),round(1600*K)),(round(2500*K),round(1640*K)),(round(2680*K),round(1560*K))],34)]
 for id,pts,w in extra:paths.append(dict(id="path-"+id.replace('trail-',''),from_lot=None,kind="trail",width=w,points=[[int(x),int(y)] for x,y in pts]))
+def fix_dead_ends():
+    import os
+    for it in range(3):
+      for idx,q in enumerate(paths):
+        for endi in (0,-1):
+            pts=[tuple(c) for c in q['points']];e=Point(*pts[endi])
+            if os.environ.get('DBG'):print('end',q['id'],endi,round(e.x),round(e.y),near_other(e,idx,12),at_door(e),on_sand(e))
+            if near_other(e,idx,12) or at_door(e) or on_sand(e):continue
+            others=[LineString(r2['points']) for j,r2 in enumerate(paths) if j!=idx]
+            own=LineString(pts)
+            # destino mais próximo: outro caminho (fora do próprio trecho) ou a areia
+            best=None
+            for g in others:
+                pr=g.project(e);t=g.interpolate(pr);d=e.distance(t)
+                if best is None or d<best[0]:best=(d,t,'path')
+            bd=grass.buffer(-14).exterior if not grass.buffer(-14).is_empty else None
+            if bd is not None:
+                t=bd.interpolate(bd.project(e));d=e.distance(t)
+                if d<best[0]*1.25:best=(d,t,'sand')
+            d,t,kind=best
+            route=None
+            if seg_free((e.x,e.y),(t.x,t.y)) or kind=='sand':
+                route=[(e.x,e.y),(t.x,t.y)]
+            else:
+                nets=set()
+                for r2 in others:nets|=cells_of(r2.coords)
+                nets-=cells_of(pts)
+                res=astar([(e.x,e.y)],nets,freecell)
+                route=res if res and len(res)>1 else [(e.x,e.y),(t.x,t.y)]
+            ext=chaikin(route,2) if len(route)>2 else route
+            new=[[round(x),round(y)] for x,y in LineString(ext).simplify(2).coords]
+            q['points']=(q['points']+new) if endi==-1 else (new[::-1]+q['points'])
+fix_dead_ends()
 
 if __name__=="__main__" and "--check" in sys.argv:
     print(check_lots());sys.exit()
@@ -317,7 +371,7 @@ def _add(id_,name,w,x,y,fp=None):
 _pb=pier.bounds;_eb=pier_end.bounds;_px=(_pb[0]+_pb[2])/2
 _dp=_sp('pier',round((_pb[2]-_pb[0])*1.0))
 if _dp:objects.append(dict(id='pier-1',kind='nature',variant=0,x=round(_px),y=round(_pb[1]-8+_dp['h']-8),footprint=None,**_dp))
-_dq=_sp('pier-platform',round(_eb[2]-_eb[0]))
+_dq=_sp('pier-platform',round((_eb[2]-_eb[0])*.7))
 if _dq:objects.append(dict(id='pier-2',kind='nature',variant=0,x=round(_px),y=round(_eb[1]-4+_dq['h']-8),footprint=None,**_dq))
 _add("boat-1","boat",150,_eb[2]+110,_eb[1]-20)
 _add("stage-1","stage",194,cplaza[0],cplaza[1]+60,dict(type="rect",dx=-48,dy=-22,w=96,h=20))
@@ -397,12 +451,11 @@ def build_path_tiles():
             for i,ring in enumerate([g.exterior]+list(g.interiors)):
                 cv2.fillPoly(m,[np.array(ring.coords,np.int32)],255 if i==0 else 0,lineType=cv2.LINE_AA)
         return m
-    ug=unary_union([LineString(q['points']).buffer(q['width']/2,cap_style=1,join_style=1) for q in paths]).buffer(8).buffer(-8)
+    ug=unary_union([LineString(q['points']).buffer(q['width']/2,cap_style=1,join_style=1) for q in paths]).buffer(18).buffer(-18)
     ug=ug.difference(Point(*plaza_c).buffer(plaza_r*.8))
-    edge=stroke(ug.buffer(3));fill=stroke(ug)
-    rgb=np.zeros((H,W,4),np.uint8);rgb[...,:3]=(0xd9,0xbd,0x75);rgb[...,3]=edge
-    inner=np.zeros((H,W,4),np.uint8);inner[...,:3]=(0xef,0xdc,0x9e);inner[...,3]=fill
-    a=I.fromarray(rgb,"RGBA");a.alpha_composite(I.fromarray(inner,"RGBA"))
+    fill=stroke(ug)
+    inner=np.zeros((H,W,4),np.uint8);inner[...,:3]=(251,226,155);inner[...,3]=fill
+    a=I.fromarray(inner,"RGBA")
     img.alpha_composite(a)
     img.save(os.path.join(OUT,"paths.webp"),quality=88,method=4)
 build_path_tiles()
