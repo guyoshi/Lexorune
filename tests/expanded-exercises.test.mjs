@@ -49,3 +49,10 @@ test("all candidates share the same renderer; both world previews remain isolate
  assert.match(ui,/task\.mode==="blocked"/);
  assert.doesNotMatch(ui,/localStorage|sendRevisionReceipt|supabase/);
 });
+
+import {villageGuardianReference,villageResidentId} from "../src/lib/worlds/village/guardian.ts";
+import {villageStudyPhases} from "../src/lib/village-study.ts";
+import {villageManifestIds,villageManifest,villageAuthoringContext} from "../src/lib/worlds/village/authoring.ts";
+import {validateLessonManifest} from "../src/lib/lesson-authoring.ts";
+test("Village Guardian has four independent forms, with taught oral prompts and all modalities",()=>{assert.equal(villageResidentId,"dog");for(const v of activeExpandedLocales){const known=new Set(villageStudyPhases(v).flatMap(p=>p.chunks.map(c=>c.id)));for(let f=0;f<4;f++){const tasks=villageGuardianReference(f,v);assert.equal(tasks.length,13);assert.equal(new Set(tasks.map(x=>x.id)).size,13);assert.deepEqual(["speaking","listening","reading","writing"].map(m=>tasks.filter(t=>t.modality===m).length),[5,4,3,1]);for(const x of tasks.filter(x=>x.modality!=="reading"))assert.ok(known.has(x.chunk.id),x.chunk.id);}}});
+test("Village authoring covers every phase without claiming release",()=>{assert.equal(villageManifestIds.length,11);for(const id of villageManifestIds){const m=villageManifest(id),r=validateLessonManifest(m,villageAuthoringContext(id));assert.deepEqual(r.errors,[],id);assert.equal(r.readyForReview,false);assert.equal(m.state,"draft");assert.ok(m.variants.every(v=>v.steps.some(s=>s.id.includes(".i099."))));}});
