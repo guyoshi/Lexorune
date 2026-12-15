@@ -45,3 +45,8 @@
 /* Play inside a chat bubble: small, left-aligned, never a 56px block. */
 .lexo-bubble button.round-audio.round-audio{flex:0 0 34px;width:34px;min-width:34px;max-width:34px;height:34px;min-height:34px;align-self:flex-start;box-shadow:none}
 .lexo-bubble button.round-audio.round-audio .rune-icon{width:16px;height:16px}
+.lexo-bubble .chat-failed{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#9b1c1c}
+.lexo-bubble .chat-failed small{color:#9b1c1c;font-size:.78rem}
+.lexo-bubble .chat-failed-mark{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#b42318;color:#fff;font-weight:800;font-size:.75rem}
+.lexo-bubble button.chat-resend{min-height:30px;padding:2px 10px;border-radius:15px;font-size:.8rem;border:2px solid #b42318;background:#fff;color:#9b1c1c;box-shadow:none}
+.lexo-bubble button.chat-resend .rune-icon{width:14px;height:14px}
