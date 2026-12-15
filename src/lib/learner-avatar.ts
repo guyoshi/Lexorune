@@ -9,7 +9,14 @@ export function parseAvatar(value:unknown):AvatarChoice{
  const v=value as Partial<AvatarChoice>|null;
  return {face:avatarFaces.includes(v?.face as AvatarFace)?v!.face!:avatarDefault.face,colour:avatarColours.some(c=>c===v?.colour)?v!.colour!:avatarDefault.colour};
 }
-export function avatarPath(face:AvatarFace){return face==="lexo"?"/mascot/lexo-head.webp":"/lexovila/npc/faces/"+face+".webp";}
+// Five columns by three rows in the illustrated portrait atlas.
+export const avatarAtlasCells:Record<Exclude<AvatarFace,"lexo">,readonly [number,number]>={
+ rabbit:[0,0],dog:[1,0],squirrel:[2,0],cat:[3,0],camel:[4,0],
+ goat:[0,1],butterfly:[1,1],otter:[2,1],beaver:[3,1],wolf:[4,1],
+ elephant:[0,2],parrot:[1,2],octopus:[2,2],raven:[3,2],owl:[4,2]
+};
+export function avatarAtlasCell(face:AvatarFace){return face==="lexo"?null:avatarAtlasCells[face];}
+export function avatarPath(face:AvatarFace){return face==="lexo"?"/mascot/lexo-head.webp":"/lexovila/npc/faces/portrait-atlas.png";}
 export function readAvatar(user:string){try{return parseAvatar(JSON.parse(localStorage.getItem(avatarKey(user))??"null"));}catch{return avatarDefault;}}
 export function saveAvatar(user:string,value:AvatarChoice){try{localStorage.setItem(avatarKey(user),JSON.stringify(parseAvatar(value)));window.dispatchEvent(new Event("lexorune:avatar"));return true;}catch{return false;}}
 
