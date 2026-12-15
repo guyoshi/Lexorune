@@ -60,8 +60,8 @@ ponds=[dict(id="pond-nw",x=round(700*K),y=round(470*K),rx=150,ry=95),dict(id="po
 # plateau do observatório
 PLAT=dict(cx=2480*K,cy=400*K,rx=420,ry=250)
 def arc(th):return (PLAT['cx']+PLAT['rx']*math.cos(math.radians(th)),PLAT['cy']+PLAT['ry']*math.sin(math.radians(th)))
-wall=[arc(t) for t in range(15,176,7) if not 96<=t<=124]
-wall_blockers=[dict(id=f"wall-{i+1}",type="circle",x=round(x),y=round(y),r=17,note="platô do observatório (parede temporária)") for i,(x,y) in enumerate(wall)]
+wall=[arc(t) for t in (18,44,70,140,164)]
+wall_blockers=[dict(id=f"wall-{i+1}",type="circle",x=round(x),y=round(y),r=36,note="platô do observatório (parede temporária)") for i,(x,y) in enumerate(wall)]
 # ---------- lotes ----------
 plaza_c=(round(1536*K),round(1000*K));plaza_r=90;cplaza=(round(1530*K),round(410*K),140)
 BIG=(218,170);MED=(190,156);HOME=(112,106)
