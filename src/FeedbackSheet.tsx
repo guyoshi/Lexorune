@@ -3,6 +3,8 @@ import {useUi} from "./lib/i18n";
 import {useBackLayer} from "./lib/use-back-history";
 import {feedbackAvailable,feedbackCategories,feedbackFaces,sendFeedback,useFeedbackAvailable} from "./lib/feedback";
 import type {FeedbackCategory} from "./lib/feedback";
+import {ReportFlag} from "./ReportFlag";
+import {authoredExerciseAsset} from "./lib/content-report";
 type Where={context?:string;phase?:string;variant?:string};
 /** Small bottom sheet: optional 1-5 face rating, category chips and an optional note. */
 export function FeedbackSheet({context,phase,variant,initialRating=null,onClose}:Where&{initialRating?:number|null;onClose:()=>void}){
@@ -30,11 +32,8 @@ export function FeedbackSheet({context,phase,variant,initialRating=null,onClose}
 }
 /** Very quiet round button; hidden until the feedback service is available. */
 export function FeedbackDot({context,phase,variant,className=""}:Where&{className?:string}){
- const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const [available,setAvailable]=useState(false),[open,setOpen]=useState(false);
- useEffect(()=>useFeedbackAvailable(setAvailable),[]);
- if(!available)return null;
- return <>{<button type="button" data-sfx="none" className={"feedback-dot "+className} aria-label={l("Enviar feedback","Send feedback")} title={l("Enviar feedback","Send feedback")} onClick={e=>{e.stopPropagation();setOpen(true);}}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg></button>}{open&&<FeedbackSheet context={context} phase={phase} variant={variant} onClose={()=>setOpen(false)}/>}</>;
+ const where={phase,variant,item:context??"general"};
+ return <ReportFlag kind="exercise" asset={authoredExerciseAsset(where)} where={where} className={"feedback-dot "+className}/>;
 }
 /** End-of-lesson prompt: tap a face to rate in one tap, then optionally add a note. */
 export function LessonRating({phase,variant}:{phase?:string;variant?:string}){
