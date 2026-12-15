@@ -1,4 +1,5 @@
 import {PageHeader} from "./PageHeader";
+import {AvatarPicker} from "./ProfileAvatar";
 import {useState} from "react";
 import type {Profile} from "./lib/onboarding";
 import {validProfile,suggestNativeLanguage} from "./lib/onboarding";
@@ -16,6 +17,7 @@ export function ProfileEditor({initial,onSave,onBack}:{initial:Profile;onSave:(p
  const ok=validProfile(p)&&!(multi&&p.native_language==="other");
  async function save(thenBack=false){if(!ok||busy)return;setBusy(true);setNotice("");try{await onSave({...p,display_name:p.display_name.trim()});setSaved(p);setAsking(false);if(thenBack){onBack();return;}setNotice(l("Perfil salvo.","Profile saved."));}catch{setNotice(l("Não conseguimos salvar. Tente novamente.","We could not save. Try again."));}finally{setBusy(false);}}
  return <section className="profile-editor"><PageHeader title={l("Perfil","Profile")} onBack={()=>dirty?setAsking(true):onBack()} disabled={busy}/>
+ <AvatarPicker user={initial.user_id}/>
  <label htmlFor="pe-name">{l("Nome","Name")}</label><input id="pe-name" maxLength={80} autoComplete="nickname" value={p.display_name} onChange={e=>set({display_name:e.target.value})}/>
  <label htmlFor="pe-birth">{l("Data de nascimento (opcional)","Date of birth (optional)")}</label><input id="pe-birth" type="date" min="1900-01-01" autoComplete="bday" value={p.birth_date??""} onChange={e=>set({birth_date:e.target.value||null})}/><small className="hint">{l("Para os parabéns do Lexo. Não é enviada à IA externa.","For Lexo’s birthday wishes. Not shared with external AI.")}</small>
  <label htmlFor="pe-origin">{l("País de origem","Country of origin")}</label><CountrySelect id="pe-origin" value={p.origin_country} onChange={v=>set({origin_country:v,native_language:suggestNativeLanguage(countryCode(v))})}/>
