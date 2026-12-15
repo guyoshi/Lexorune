@@ -37,8 +37,9 @@ test("local clock only affects eligible greeting and ambient tint, all hours all
  assert.equal(localAmbient("auto",new Date(2026,0,1,7)),"morning");assert.equal(localAmbient("night",new Date(2026,0,1,7)),"night");
  for(const time of ["morning","day","evening","night"])assert.deepEqual(optionalScenes(cat,s,{...c,time}).map(n=>n.id),optionalScenes(cat,s,c).map(n=>n.id));
  const fresh=newNpcState("stage6","en-GB");assert.match(dialogueView(cat,"rabbit.hello",fresh,{...c,time:"night"}).phrase,/Hello!/);
- assert.match(dialogueView(cat,"rabbit.hello",fresh,{...c,time:"night",knownItems:["evening"]}).phrase,/Good evening!/);
- assert.doesNotMatch(dialogueView(cat,"rabbit.hello",fresh,{...c,time:"night",knownItems:["evening"]}).phrase,/Good night/);
+ assert.match(dialogueView(cat,"rabbit.hello",fresh,{...c,time:"night",knownItems:["evening"]}).phrase,/Hello!/); // retired legacy id is not mastery of the current chunk
+ assert.match(dialogueView(cat,"rabbit.hello",fresh,{...c,time:"night",knownItems:["greet-evening"]}).phrase,/Good evening!/);
+ assert.doesNotMatch(dialogueView(cat,"rabbit.hello",fresh,{...c,time:"night",knownItems:["greet-evening"]}).phrase,/Good night/);
 });
 test("population slot agreement, target names and earlier residents' later vocabulary are gated",()=>{
  for(const locale of ["en-GB","en-US","es-ES","es-MX"]){
