@@ -1,3 +1,4 @@
+import {collectionFamiliarity} from "./collections/collection-lexical.ts";
 import {goalSubCode} from "./goal-context.ts";
 import {itemKey,eligibleCollection,validCollectionItem} from "./collections/model.ts";
 import type {CollectionItem,CollectionProgress} from "./collections/model.ts";
@@ -24,11 +25,11 @@ function preferenceTopics(p:Profile):Topic[]{
  if(p.consent){if(p.interest==="reading")out.push("books");if(p.interest==="films")out.push("films");if(p.interest==="food"||p.interestDetail==="local_food")out.push("food");if(p.interest==="travel")out.push("travel");if(p.interest==="nature"||p.interest==="sport"||p.interest==="music"||p.interest==="games"||p.interest==="study")out.push(p.interest);if(p.interestDetail==="adventure"||p.interestDetail==="fantasy")out.push("adventure");}
  return [...new Set(out)];
 }
-export function recommendContent(catalogue:readonly CollectionItem[],locale:string,approved:readonly string[],profile:Profile,progress:CollectionProgress){
+export function recommendContent(catalogue:readonly CollectionItem[],locale:string,approved:readonly string[],profile:Profile,progress:CollectionProgress,observed:ReadonlySet<string>=new Set()){
  const topics=preferenceTopics(profile);
  return (["library","cinema"] as const).flatMap(kind=>eligibleCollection(catalogue,kind,locale,approved)).filter(item=>!progress[itemKey(item)]?.completed).flatMap(item=>{
- const matches=topics.filter(t=>itemTopics(item).includes(t));return matches.length?[{item,reason:reasons[matches[0]],score:matches.length}]:[];
- }).sort((a,b)=>b.score-a.score||a.item.id.localeCompare(b.item.id));
+ const matches=topics.filter(t=>itemTopics(item).includes(t));return matches.length?[{item,reason:reasons[matches[0]],score:matches.length,familiarity:collectionFamiliarity(item,observed)}]:[];
+ }).sort((a,b)=>b.score-a.score||b.familiarity-a.familiarity||a.item.id.localeCompare(b.item.id));
 }
 // Only authorial metadata, never infer interests from private learners or titles.
 export function itemTopics(item:CollectionItem):Topic[]{
