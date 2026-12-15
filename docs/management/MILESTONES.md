@@ -343,3 +343,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 15/12/2026 — Meu diário e Meu passaporte redesenhados (celular e PC): diário com fonte manuscrita (Caveat), linhas de caderno, números em destaque e navegação compacta; passaporte com ícones por habilidade, barras de progresso e o texto de aviso dentro do ?.
 
 15/12/2026 — Cápsulas do tempo (decisão de Gui): a tela só mostra e abre; a gravação vira convite opcional no jogo (fim da chegada na Ilha e depois do Guardião). Selo mostra quando abre (fim de A1/A2/B1/B2); ao concluir o nível há animação do envelope e comparação em sequência de todas as gravações. Ver LIVING_LEARNING_PLAN §17.
+
+15/12/2026 — I-093/I-094 (antecipação visual, sem alterar destino primário 0.4): continuar mochila ilustrada da main. Oito objetos, caderno sem métricas duplicadas (i), atalhos recolhidos, fichas de revisão em baralho, postais culturais visitados/concluídos; álbum com resgates verificados, cápsulas locais, diário e passaporte existentes. Teste estrutural atualizado; validação visual/autenticada e dispositivo pendentes. Sem mudar gates, dados, custo, mapa ou próxima unidade P03-01.
