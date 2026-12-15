@@ -1,6 +1,8 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
+
+**Identidade visual (15/12/2026):** logo livro-raposa de olhos redondos e fundo `#247B9A` canonizado nos ícones SVG/PNG, favicon, cabeçalho e manifest; validação por inspeção dos PNGs e estrutura, publicação e cache em dispositivos pendentes de conferência. Não altera o próximo marco pedagógico.
 **Fonte central de ordem, metas de produção e próxima ação.** Pedido de Gui em 14/12/2026: cronograma vivo e cumulativo, integrar toda ideia aprovada e reservar momento explícito de revisão das ainda não decididas. Preservam-se os gates oficiais deste documento e a [política de versões](../releases/VERSION_POLICY.md). Quantidades abaixo são recomendações editoriais para planejar capacidade, NÃO novos gates, equivalência CEFR, aprovação de cada obra/jogo, autorização de custo ou data de lançamento. O [currículo mestre](../pedagogy/MASTER_CURRICULUM.md) governa conteúdo; [IDEAS](IDEAS.md) governa estado e decisão de cada ideia. Escopo ativo até 1.0: EN (GB/US), ES (ES-ES), interface PT/EN, Pre-A1–B2. ES-MX: concluir apenas o elenco atual de vozes, então congelar a variante e bloquear acesso de aluno até depois da 1.0. C1/C2 e demais línguas depois de 1.0, salvo decisão expressa. Publicação, autorização comercial e promoção da versão são fatos separados.
 
 ### Decisão de escopo ES-MX — 14/12/2026 (I-084)

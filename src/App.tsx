@@ -112,7 +112,7 @@ function AppContent(){
  const inAdventure=Boolean(session&&!recovering);
  const heading=mode==="welcome"?"Um novo idioma. Um novo mundo.":mode==="target"?"Qual idioma quer aprender?":mode==="register"?"Criar conta":mode==="forgot"?"Recuperar senha":mode==="recovery"?"Definir nova senha":mode==="confirm"?"Confirme sua conta":mode==="sent"?"Confira seu e-mail":"Entrar";
  return <main className={"shell "+(inAdventure?"signed-in":"auth-shell"+(mode==="welcome"?" welcome-shell":""))}>
-  <header className="brand"><img src="/icon.svg" alt="" width="58" height="58"/><h1>{brand.name}</h1><p>{t(brand.tagline)}</p>{inAdventure&&<div id="header-actions" className="header-actions"/>}</header>
+  <header className="brand"><img src="/icon.svg?v=20261215" alt="" width="58" height="58"/><h1>{brand.name}</h1><p>{t(brand.tagline)}</p>{inAdventure&&<div id="header-actions" className="header-actions"/>}</header>
   {!inAdventure&&<label className="locale-select"><select aria-label={t("Idioma da interface")} value={locale} onChange={e=>{const v=e.target.value as UiLocale;setRequestedLocale(v);setLocale(v);}}><option lang="pt-BR" value="pt-BR">PT · Português</option><option lang="en-GB" value="en-GB">EN · English</option></select></label>}
   {!inAdventure&&!loading&&<aside className="auth-art"><div className="auth-map"><IslandArt variant="en-GB"/><img className="auth-map-lexo" src="/mascot/lexo.webp" alt="Lexo" decoding="async" draggable={false}/></div><div className="auth-art-copy"><span className="eyebrow">{t("Sua jornada")}</span><h2>{t("Uma jornada começa com uma palavra.")}</h2><p>{t("Aprenda no seu ritmo.")}</p></div></aside>}
   <section className="panel" aria-labelledby="heading">
