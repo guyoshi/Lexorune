@@ -1,3 +1,4 @@
+import {observedLexicalIds} from "./lib/lexical-evidence";
 import {eligibleHunt2Terms,hunt2Ready} from "./lib/collections/game-vocabulary";
 import {eligibleHuntPool,huntPoolReady} from "./lib/collections/sound-hunt";
 import {loadLessonHistory} from "./lib/lesson-history";
@@ -50,7 +51,9 @@ export function RoomCollection({kind,variant,adventureId,approved,preview,active
  const catalogue=useMemo(()=>eligibleCollection(preview?(previewItems??collectionPreviewCatalogue):collectionCatalogue,kind,variant,approved,registeredGameEngines),[kind,variant,approved,preview,previewItems]);
  const [personal,setPersonal]=useState<{scope:string;goal:string;goal_detail:string;consent:boolean;interest:string|null;interestDetail:string|null}|null>(null);
  useEffect(()=>{let alive=true;setPersonal(null);if(preview||!adventureId||kind==="games"||!supabase)return;const client=supabase;void(async()=>{try{const r=await client.from("adventures").select("goal,goal_detail,user_id").eq("id",adventureId).eq("target_locale",variant).single();if(r.error||!r.data)return;const m=await readAccountMemory(r.data.user_id).catch(()=>null);if(alive)setPersonal({scope:adventureId+":"+variant,goal:r.data.goal,goal_detail:r.data.goal_detail,consent:!!m?.personalisation_consent,interest:m?.personalisation_consent?m.interest:null,interestDetail:m?.personalisation_consent?m.interest_detail:null});}catch{}})();return()=>{alive=false;};},[preview,adventureId,variant,kind]);
- const recommendation=personal?.scope===adventureId+":"+variant?recommendContent(catalogue,variant,approved,personal,progress)[0]:undefined;
+ const [lexical,setLexical]=useState<{scope:string;observed:Set<string>}|null>(null);
+ useEffect(()=>{let alive=true;setLexical(null);if(preview||!adventureId||kind==="games")return;const scope=adventureId+":"+variant;void loadLessonHistory({id:adventureId,target_locale:variant}).then(h=>{if(alive)setLexical({scope,observed:observedLexicalIds(h.known,h.events)});}).catch(()=>{});return()=>{alive=false;};},[preview,adventureId,variant,kind]);
+ const recommendation=personal?.scope===adventureId+":"+variant?recommendContent(catalogue,variant,approved,personal,progress,lexical?.scope===adventureId+":"+variant?lexical.observed:undefined)[0]:undefined;
  const [huntPool,setHuntPool]=useState<{scope:string;items:readonly string[];level2:readonly string[]}|null>(null);
  useEffect(()=>{let alive=true;setHuntPool(null);if(preview||!adventureId||kind!=="games")return;const scope=adventureId+":"+variant;void loadLessonHistory({id:adventureId,target_locale:variant}).then(h=>{if(alive){const h2=eligibleHunt2Terms(variant as Game["locale"],h.known,h.events);setHuntPool({scope,items:eligibleHuntPool(h.known,h.events,variant),level2:[...h2.objects,...h2.colours,...h2.sizes]});}}).catch(()=>{if(alive)setHuntPool({scope,items:[],level2:[]});});return()=>{alive=false;};},[preview,adventureId,variant,kind]);
  const pool=huntPool?.scope===adventureId+":"+variant?huntPool.items:undefined;
