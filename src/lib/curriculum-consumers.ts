@@ -1,3 +1,4 @@
+import {collectionLexicalAnchors} from "./collections/collection-lexical.ts";
 import {hunt2Terms,marketTermRequirements} from "./collections/game-vocabulary.ts";
 import {collectionCatalogue,collectionPreviewCatalogue} from "./collections/catalogue.ts";
 import {cinemaSources} from "./collections/cinema-sources.ts";
@@ -14,7 +15,8 @@ export function curriculumConsumers(manifests:readonly LessonManifest[]){
  const inventory=knowledgeInventory(manifests),locales=[...new Set(inventory.units.map(u=>u.locale))],consumers:Consumer[]=[];
  for(const item of collectionCatalogue){
   const pool=item.kind==="games"&&item.engine==="sound-hunt"&&!item.id.startsWith("sound-hunt-2-")?{minimum:3,ids:huntPoolItems.filter(id=>id!=="bag::"||!item.locale.startsWith("es")).map(huntPoolKnowledgeId)}:undefined;
-  consumers.push({locale:item.locale,id:item.id,kind:item.kind,phaseRequirements:item.requiredPhases,unitRequirements:[],...(pool?{pool}:{}),coverage:pool?"explicit-ids":"phase-only"});
+  const anchors=collectionLexicalAnchors(item);
+  consumers.push({locale:item.locale,id:item.id,kind:item.kind,phaseRequirements:item.requiredPhases,unitRequirements:anchors,...(pool?{pool}:{}),coverage:pool?"explicit-ids":anchors.length?"partial-ids":"phase-only"});
  }
  for(const item of cinemaSources)consumers.push({locale:item.locale,id:item.id,kind:"external-cinema",phaseRequirements:item.requiredPhases,unitRequirements:[],coverage:"phase-only"});
  for(const locale of locales){
