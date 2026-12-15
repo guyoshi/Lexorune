@@ -288,3 +288,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - 2026-12-14: Studio enxuto: textos `.hint` viraram ⓘ (Tip), legendas dos botões de menu removidas, ferramentas pouco usadas em "Mais". Guardião: fala ouvida que não bate com o esperado agora conta como errada e segue (antes ficava em "não consegui confirmar" e não avançava); só áudio sem fala/ruído continua em tentar de novo. Preview (Studio) e `guardian-official` (NÃO implantada no Supabase ainda).
 
 - 2026-12-15: ADR-0019 aprovada: resgate do Guardião = escuta/leitura/escrita 100% + fala 4 de 5. Migração `20261215001500` criada, NÃO implantada. Pendente: refazer só as tarefas erradas; tela de conquista; implantar `guardian-official` e a migração.
+
+
+15/12/2026 — Revisão do Studio autorizada pelo criador: módulos por tarefa, catálogo único de mundos, seleção de variante, prévias 1–5, indicação de futuros sem arte, laboratório legado removido da navegação e Guardião escrito anterior retirado. Mantidos dados, permissões, gates, ferramentas de aprovação e geração. Próxima unidade global P03-01 preservada; validação CI/browser e confirmação visual do mapa da Vila pendentes.

@@ -261,9 +261,6 @@ jobs:
               await p.getByLabel('Modelo de referência').selectOption('Good morning!');
               await p.getByRole('button',{name:'Restaurar parâmetros'}).click();
               await fit();
-              await goSection('lessons','Aulas');
-              await p.getByLabel('Modo',{exact:true}).selectOption('retention');
-              await fit();
               await goSection('exercises','Biblioteca de exercícios');
               await p.getByRole('heading',{name:'Biblioteca de exercícios',exact:true}).waitFor();
               await p.getByLabel('Família',{exact:true}).selectOption('contrast');
