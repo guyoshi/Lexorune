@@ -17,11 +17,12 @@ export function greetingConfusion(chunkId:string,variant:TargetLocale):Confusion
  return c;
 }
 // Receipt is authoritative. Select explanation only, never re-grade.
-export function greetingFeedback(a:EarlyActivity,variant:TargetLocale,answer:string,receipt:{result:"correct"|"incorrect"|"ungraded";feedback_note?:string|null;observed_modality?:string}):Bilingual|undefined{
+export function greetingFeedback(a:EarlyActivity,variant:TargetLocale,answer:string,receipt:{result:"correct"|"incorrect"|"ungraded";feedback_note?:string|null;observed_modality?:string;assessment?:{verdict:string}}):Bilingual|undefined{
+ if(receipt.assessment?.verdict==="inconclusive")return p("Não foi possível verificar esta resposta. Compare com o modelo; isso não significa que você errou.","This response could not be verified. Compare it with the example; that does not mean you were wrong.");
  if(receipt.feedback_note==="spelling")return p("A expressão foi reconhecida. Observe a grafia e os acentos no modelo.","The phrase was recognised. Notice the spelling and accents in the model.");
  if(receipt.result==="correct"&&receipt.observed_modality==="reading"&&a.kind==="listen")return p("Você reconheceu pelo texto; a escuta ainda não foi verificada.","You recognised the text; listening has not been checked.");
  if(receipt.result!=="incorrect")return;
- if(a.kind==="recall")return p("Não foi possível confirmar esta forma. Compare com o modelo e a situação.","This form could not be confirmed. Compare it with the model and the situation.");
+ if(a.kind==="recall")return greetingConfusion(a.chunk.id,variant)?.feedback??p("Compare com o modelo e a situação.","Compare with the model and the situation.");
  if((a.kind==="choose"||a.kind==="listen")&&a.options.some(o=>o.id===answer)&&answer!==a.chunk.id)return greetingConfusion(a.chunk.id,variant)?.feedback;
 }
 export const greetingGuideLines={
