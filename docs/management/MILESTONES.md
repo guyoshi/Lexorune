@@ -321,3 +321,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 15/12/2026 — Mochila: removido o botão que abria o quiz na hora (Gui: abrir palavra, ver tradução e revisar não faz sentido). Palavras da mochila já entram na revisão automática (known sem histórico = devida). Opção pendente: Revisar mais cedo.
 
 15/12/2026 — Chat com Lexo: mensagem não enviada mostra '!' e o motivo exato embaixo do balão (espera, limite diário/mensal, IA desligada) com botão Reenviar, como no WhatsApp; o texto não volta mais para o campo.
+
+15/12/2026 — Checklist de validação do Estúdio reescrito (22 itens: área, data, status da IA e nota do que só o aparelho prova). AGENTS.md regra 7b: a IA atualiza o checklist a cada entrega. Função studio aceita qualquer chave válida; precisa de redeploy da função studio.

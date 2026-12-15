@@ -17,7 +17,7 @@ test("announcements match exactly the approved release and do not activate on or
  assert.equal(new Set(catalogue.map(x=>x.version)).size,catalogue.length);
 });
 test("manual validation evidence is scoped to a build, device, variant and test",()=>{
- assert.equal(new Set(studioTests.map(x=>x.id)).size,16);
+ assert.equal(new Set(studioTests.map(x=>x.id)).size,studioTests.length);
  const v={build_id:"aaa",test_key:"audio",device:"desktop",variant:"en-GB",status:"passed",note:"",updated_at:"2026-01-01"};
  assert.equal(countPassed([v],"aaa","desktop","en-GB"),1);
  assert.equal(countPassed([v],"bbb","desktop","en-GB"),0);
