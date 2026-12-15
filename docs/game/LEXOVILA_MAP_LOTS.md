@@ -8,7 +8,7 @@ Gerado por `scripts/generate-lexovila-map.py` (determinístico). Mapa **4096×27
 - Cada lote tem **âncora bottom-center** (x,y), caixa `rect` [x,y,w,h], `door` e `front` (onde o caminho chega). Coloque o edifício com a base centrada na âncora; não mova coordenadas.
 - Casas já usam o atlas atual (6 variantes). Estabelecimentos e lotes `reserved-*` estão livres: arte e interior novos entram no lote.
 - Caminhos (`paths`: pedra, terra, areia), árvores, palmeiras, cercas, flores, bancos e pedras já estão dispostos e **não** invadem lotes. Pedras e muro do platô são `blockers` geométricos (círculos com colisão), desenhados via sprite em camada própria; fonte permanece temporária.
-- Praça central (x=2048, y=1333, r=170) para eventos; praça cultural em (2040,547, r=140); cais ao sul; platô do observatório a nordeste; penhascos NO, NE e SE; faixas de areia a O, S e SE.
+- Praça central (x=2048, y=1333, r=90) para eventos; praça cultural em (2040,547, r=140); cais ao sul; platô do observatório a nordeste; penhascos NO, NE e SE; faixas de areia a O, S e SE.
 - Campos `lots`, `paths`, `zones`, `plaza`, `culturalPlaza`, `expansion` são só guia: não alteram jogabilidade.
 
 ## Lotes
@@ -23,7 +23,7 @@ Gerado por `scripts/generate-lexovila-map.py` (determinístico). Mapa **4096×27
 | lot-hotel | establishment | costa | 2867,2133 | 218×170 | 2867,2136 | 2867,2177 | interior.hotel | dog |
 | lot-workshop | establishment | oficinas | 3267,1413 | 218×170 | 3267,1416 | 3267,1457 | interior.workshop | beaver, octopus |
 | lot-observatory | establishment | observatorio | 3240,720 | 190×156 | 3240,723 | 3240,764 | interior.observatory | owl |
-| lot-plaza | plaza | praca | 2048,1413 | 440×440 | 2048,1503 | 2048,1503 | scene.plaza | butterfly, raven |
+| lot-plaza | plaza | praca | 2048,1413 | 440×440 | 2048,1423 | 2048,1423 | scene.plaza | butterfly, raven |
 | lot-cais | dock | costa | 2187,2120 | 120×140 | 2187,2123 | 2187,2164 | - | - |
 | home-01 | home | residencial-oeste | 933,1280 | 112×106 | 933,1283 | 933,1324 | interior.rabbit | rabbit |
 | home-02 | home | residencial-sul | 1200,1787 | 112×106 | 1200,1790 | 1200,1831 | interior.dog | dog |

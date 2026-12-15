@@ -390,3 +390,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - NPC camelo (Sahara) em folha 3×4; frente com passo espelhado (--mirror-front). Feitos: coelho, cão, esquilo, gato, camelo.
 - Camelo: revertido o espelho da frente (a bolsa trocava de lado); arte original precisa de passo frontal com o outro pé.
 - Removidos os bancos antigos (atlas) do mapa.
+- Praça central menor (r=90), 4 caminhos saindo dos lados; caminhos todos amarelos, ondulados e mais largos (34/40), desenhados como traço suave (sem tiles); placas menores que os NPCs.

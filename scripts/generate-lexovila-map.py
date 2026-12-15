@@ -63,7 +63,7 @@ def arc(th):return (PLAT['cx']+PLAT['rx']*math.cos(math.radians(th)),PLAT['cy']+
 wall=[arc(t) for t in range(15,176,7) if not 96<=t<=124]
 wall_blockers=[dict(id=f"wall-{i+1}",type="circle",x=round(x),y=round(y),r=17,note="platô do observatório (parede temporária)") for i,(x,y) in enumerate(wall)]
 # ---------- lotes ----------
-plaza_c=(round(1536*K),round(1000*K));plaza_r=170;cplaza=(round(1530*K),round(410*K),140)
+plaza_c=(round(1536*K),round(1000*K));plaza_r=90;cplaza=(round(1530*K),round(410*K),140)
 BIG=(218,170);MED=(190,156);HOME=(112,106)
 def lot(id,kind,x,y,size,zone,owners=None,interior=None,name_key=None,resident=None,note=""):
     x,y=round(x*K),round(y*K);w,h=size;return dict(id=id,kind=kind,zone=zone,x=x,y=y,w=w,h=h,rect=[x-w//2,y-h+40,w,h],door={"x":x,"y":y+3},front={"x":x,"y":y+44},owners=owners or [],interior=interior,nameKey=name_key,resident=resident,note=note)
@@ -164,17 +164,29 @@ for l in order:
         q.append(pts[-1]);pts=q
     ls=LineString(pts).simplify(3)
     kind=l['kind']
-    width=40 if kind in('establishment','dock') else 28 if kind in('home',) else 22
-    paths.append(dict(id="path-"+l['id'].replace('lot-',''),from_lot=l['id'],kind="road" if width==40 else "lane" if width==28 else "trail",width=width,points=[[round(x),round(y)] for x,y in ls.coords]))
+    width=40 if kind in('establishment','dock') else 34
+    paths.append(dict(id="path-"+l['id'].replace('lot-',''),from_lot=l['id'],kind="road" if width==40 else "lane",width=width,points=[[round(x),round(y)] for x,y in ls.coords]))
+# 4 caminhos retos saindo dos lados da praça (N,L,S,O) até encontrar a rede existente
+base=[LineString(p['points']) for p in paths]
+for nm,(ax,ay) in dict(n=(0,-1),l=(1,0),s=(0,1),o=(-1,0)).items():
+    pts=[(plaza_c[0]+ax*(plaza_r+4),plaza_c[1]+ay*(plaza_r+4))];hit=False
+    for d in range(plaza_r+20,plaza_r+900,10):
+        x,y=plaza_c[0]+ax*d,plaza_c[1]+ay*d
+        if not freecell(x,y):break
+        wv=14*math.sin((d-plaza_r)/55.0)*min(1,(d-plaza_r)/80);pts.append((x-ay*wv,y+ax*wv))
+        if d>plaza_r+60 and any(g.distance(Point(x,y))<10 for g in base):hit=True;break
+    for x,y in pts:network.add((int(round(x/STEP)),int(round(y/STEP))))
+    print("spoke",nm,"len",len(pts)*10,"liga" if hit else "SEM LIGACAO")
+    paths.append(dict(id="path-praca-"+nm,from_lot="lot-plaza",kind="lane",width=34,points=[[round(x),round(y)] for x,y in pts[::3]+[pts[-1]]]))
 # garante porta->frente
 for l in L:
     if l['kind'] in('home','establishment','reserved-home','reserved-establishment'):
         for p in paths:
             pass
 # trilhas extras decorativas (voltas): praça cultural, praia, rampa do observatório
-extra=[("trail-cultural",[(cplaza[0]-170,cplaza[1]+80),(cplaza[0],cplaza[1]+170),(cplaza[0]+170,cplaza[1]+80)],22),
-("trail-beach-west",[(round(300*K),round(980*K)),(round(380*K),round(1180*K)),(round(520*K),round(1360*K)),(round(760*K),round(1520*K))],22),
-("trail-beach-east",[(round(2330*K),round(1600*K)),(round(2500*K),round(1640*K)),(round(2680*K),round(1560*K))],22)]
+extra=[("trail-cultural",[(cplaza[0]-170,cplaza[1]+80),(cplaza[0],cplaza[1]+170),(cplaza[0]+170,cplaza[1]+80)],34),
+("trail-beach-west",[(round(300*K),round(980*K)),(round(380*K),round(1180*K)),(round(520*K),round(1360*K)),(round(760*K),round(1520*K))],34),
+("trail-beach-east",[(round(2330*K),round(1600*K)),(round(2500*K),round(1640*K)),(round(2680*K),round(1560*K))],34)]
 for id,pts,w in extra:paths.append(dict(id="path-"+id.replace('trail-',''),from_lot=None,kind="trail",width=w,points=[[int(x),int(y)] for x,y in pts]))
 
 if __name__=="__main__" and "--check" in sys.argv:
@@ -202,7 +214,7 @@ excl_parts+=[LineString(p['points']).buffer(p['width']/2+28) for p in paths]
 excl_parts+=[river_ls.buffer(70),plaza_disk.buffer(60),Point(cplaza[0],cplaza[1]).buffer(cplaza[2]+40),Point(*spawn['x':'y'] if False else (spawn['x'],spawn['y'])).buffer(60),cliff_geo.buffer(34),pier.buffer(60),pier_end.buffer(60)]
 excl_parts+=[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+46) for q in ponds]
 excl_parts+=[Point(b['x'],b['y']).buffer(b['r']+30) for b in wall_blockers]
-excl_parts.append(Point(plaza_c[0],plaza_c[1]).buffer(300))
+excl_parts.append(Point(plaza_c[0],plaza_c[1]).buffer(plaza_r+130))
 excl_parts+=[l['poly'].buffer(85) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']
 EXCL=prepared.prep(unary_union(excl_parts))
 light=prepared.prep(unary_union([l['poly'].buffer(10) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']+[LineString(p['points']).buffer(p['width']/2+8) for p in paths]+[plaza_disk.buffer(20),Point(cplaza[0],cplaza[1]).buffer(cplaza[2]+30),river_ls.buffer(60)]+[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+30) for q in ponds]+[cliff_geo.buffer(12)]))
@@ -309,7 +321,7 @@ _add("arch-1","arch",200,_px,_pb[1]+40)
 _add("picnic-1","picnic",110,cplaza[0]-230,cplaza[1]+150,dict(type="rect",dx=-26,dy=-20,w=52,h=17))
 _add("picnic-2","picnic",110,plaza_c[0]+330,plaza_c[1]-260,dict(type="rect",dx=-26,dy=-20,w=52,h=17))
 for k,(dx,dy) in enumerate([(-300,-30),(300,-30),(-120,300),(120,-300)]):
-    _add(f"signpost-{k+1}","signpost",80,plaza_c[0]+dx,plaza_c[1]+dy,dict(type="circle",dx=0,dy=-6,r=10))
+    _add(f"signpost-{k+1}","signpost",37,plaza_c[0]+dx,plaza_c[1]+dy,dict(type="circle",dx=0,dy=-6,r=10))
 for k,(x,y) in enumerate([(cplaza[0]-170,cplaza[1]-20),(cplaza[0]+170,cplaza[1]-20),(_px-90,_pb[1]+90),(_px+90,_pb[1]+90),(plaza_c[0]-380,plaza_c[1]+120),(plaza_c[0]+380,plaza_c[1]+120)]):
     _add(f"lamp-{k+1}","lamp",64,x,y,dict(type="circle",dx=0,dy=-6,r=9))
 _sh=coast.buffer(-78).exterior;_n=0
@@ -318,7 +330,7 @@ for t in np.linspace(.03,.97,140):
     if _n>=8:break
     if (hash((round(pt.x),round(pt.y)))%3)==0 and not any(((pt.x-o['x'])**2+(pt.y-o['y'])**2)<90**2 for o in objects) and pt.y<H-200 and walk.buffer(-18).contains(pt) and not cliff_geo.buffer(70).contains(pt) and pt.distance(river_ls)>120 and not any(Point(q['x'],q['y']).distance(pt)<q['rx']+90 for q in ponds):
         _n+=1;_add(f"shells-{_n}","shells",92,pt.x,pt.y)
-blockers=wall_blockers+rocks+[dict(id='fountain',type='circle',x=plaza_c[0],y=plaza_c[1],r=48,note='fonte da praça (sprite da praça central)')]
+blockers=wall_blockers+rocks+[dict(id='fountain',type='circle',x=plaza_c[0],y=plaza_c[1],r=26,note='fonte da praça (sprite da praça central)')]
 objects=[o for o in objects if o['kind']=='house' or (walk.contains(Point(o['x'],o['y'])) and not any((o['x']-b['x'])**2+(o['y']-b['y'])**2<(b['r']+26)**2 for b in blockers))]
 # =================== chão (SVG vetorial) ===================
 def pstr(poly):
@@ -340,7 +352,7 @@ def build_path_tiles():
         pl=LineString(q['points']);mat='stone' if q['material']=='stone' else 'earth';prev=None
         for k in range(int(pl.length//8)+2):
             pt=pl.interpolate(min(k*8,pl.length));c=(int(pt.x//TS),int(pt.y//TS))
-            if (pt.x-plaza_c[0])**2+(pt.y-plaza_c[1])**2<215**2:prev=None;continue
+            if (pt.x-plaza_c[0])**2+(pt.y-plaza_c[1])**2<(plaza_r*.8)**2:prev=None;continue
             if prev and prev!=c:
                 if prev[0]!=c[0] and prev[1]!=c[1]:
                     m=(c[0],prev[1])
@@ -364,6 +376,7 @@ def build_path_tiles():
         k=(mat,name)
         if k not in cache:cache[k]=I.open(os.path.join(TD,mat,name+".png")).convert("RGBA")
         return cache[k]
+    cells={}
     D4=dict(n=(0,-1),e=(1,0),s=(0,1),w=(-1,0))
     PR={c:"".join(d for d in "nesw" if (c[0]+D4[d][0],c[1]+D4[d][1]) in cells) for c in cells}
     isbend=lambda k:len(k)==2 and k not in("ns","ew")
@@ -373,6 +386,20 @@ def build_path_tiles():
         name={"":"isolated","n":"end-n","e":"end-e","s":"end-s","w":"end-w","ns":"vertical","ew":"horizontal","ne":"corner-ne","es":"corner-es","sw":"corner-sw","nw":"corner-wn","nes":"t-n-e-s","esw":"t-e-s-w","nsw":"t-n-s-w","new":"t-n-e-w","nesw":"cross"}[key]
         if diag:name=name.replace("corner-","diagonal-")
         img.alpha_composite(tile(mat,name),(cx*TS,cy*TS))
+    import cv2,numpy as np
+    def stroke(buf):
+        m=np.zeros((H,W),np.uint8)
+        for g in (buf.geoms if hasattr(buf,'geoms') else [buf]):
+            for i,ring in enumerate([g.exterior]+list(g.interiors)):
+                cv2.fillPoly(m,[np.array(ring.coords,np.int32)],255 if i==0 else 0,lineType=cv2.LINE_AA)
+        return m
+    ug=unary_union([LineString(q['points']).buffer(q['width']/2,cap_style=1,join_style=1) for q in paths]).buffer(8).buffer(-8)
+    ug=ug.difference(Point(*plaza_c).buffer(plaza_r*.8))
+    edge=stroke(ug.buffer(3));fill=stroke(ug)
+    rgb=np.zeros((H,W,4),np.uint8);rgb[...,:3]=(0xd9,0xbd,0x75);rgb[...,3]=edge
+    inner=np.zeros((H,W,4),np.uint8);inner[...,:3]=(0xef,0xdc,0x9e);inner[...,3]=fill
+    a=I.fromarray(rgb,"RGBA");a.alpha_composite(I.fromarray(inner,"RGBA"))
+    img.alpha_composite(a)
     img.save(os.path.join(OUT,"paths.webp"),quality=88,method=4)
 build_path_tiles()
 svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">']
