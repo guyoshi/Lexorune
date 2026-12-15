@@ -1,4 +1,5 @@
-import {collectionCatalogue} from "./collections/catalogue.ts";
+import {hunt2Terms,marketTermRequirements} from "./collections/game-vocabulary.ts";
+import {collectionCatalogue,collectionPreviewCatalogue} from "./collections/catalogue.ts";
 import {cinemaSources} from "./collections/cinema-sources.ts";
 import {npcCatalogue} from "./npc/catalogue.ts";
 import {worldMissions} from "./real-world-missions.ts";
@@ -29,5 +30,10 @@ export function curriculumConsumers(manifests:readonly LessonManifest[]){
  const unresolvedConsumers=consumers.flatMap(c=>[...new Set([...c.unitRequirements,...(c.pool?.ids??[])])].filter(id=>!unitMap.has(c.locale+":"+id)).map(id=>({locale:c.locale,consumer:c.id,id})));
  const phaseIndex=new Map<string,Set<string>>();
  for(const l of inventory.lessons){const phase=referenceLesson(l.lessonId)?.phase??l.lessonId;const key=l.locale+":"+phase,ids=phaseIndex.get(key)??new Set<string>();for(const id of l.coreIds)ids.add(id);phaseIndex.set(key,ids);}
- return {inventory,consumers,unresolvedConsumers,phaseUnits:[...phaseIndex].map(([key,ids])=>({key,ids:[...ids]}))};
+ const gameVocabulary=collectionPreviewCatalogue.filter(item=>item.kind==="games").flatMap(item=>{
+  if(item.id.startsWith("sound-hunt-2-"))return [{id:item.id,locale:item.locale,scope:"gated-village",terms:Object.values(hunt2Terms(item.locale)).flat()}];
+  if(item.engine==="mercado-encantado")return [{id:item.id,locale:item.locale,scope:"editorial-preview",terms:marketTermRequirements(item.id.includes("-phase2-")?2:1,item.locale)}];
+  return [];
+ });
+ return {inventory,consumers,unresolvedConsumers,gameVocabulary,phaseUnits:[...phaseIndex].map(([key,ids])=>({key,ids:[...ids]}))};
 }
