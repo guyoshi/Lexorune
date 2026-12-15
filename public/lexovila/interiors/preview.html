@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lexovila � interiores</title>
+<style>
+:root{font:15px system-ui,sans-serif;color:#302d40;background:#302d40}*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;grid-template-columns:230px minmax(0,1fr)}
+aside{background:#fff1d2;padding:14px;max-height:100dvh;overflow:auto;border-right:4px solid #684b61}h1{font-size:20px;margin:0 0 8px}p{line-height:1.35}nav{display:grid;gap:6px}button,select{font:inherit;color:#302d40;border:2px solid #6d5365;background:#fffaf0;border-radius:8px;min-height:40px;padding:5px 9px;cursor:pointer}button:focus-visible,select:focus-visible,svg:focus-visible{outline:3px solid #206a94;outline-offset:2px}nav button{text-align:left}nav button[aria-current]{background:#e8bc83;font-weight:bold}
+main{min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:#fff1d2}.bar strong{margin-right:auto}.stage{display:grid;place-items:center;overflow:auto;padding:8px;background:radial-gradient(circle,#70667c,#39364f)}svg{display:block;width:min(100%,960px);max-height:calc(100dvh - 125px);height:auto;image-rendering:pixelated;filter:drop-shadow(0 8px 0 #26283b)}footer{background:#fff1d2;padding:8px 12px;min-height:43px}.pad{display:none;position:fixed;bottom:54px;right:13px;grid-template-columns:repeat(3,44px);gap:3px}.pad button:nth-child(1){grid-column:2}.pad button:nth-child(2){grid-column:1;grid-row:2}.pad button:nth-child(3){grid-column:2;grid-row:2}.pad button:nth-child(4){grid-column:3;grid-row:2}
+@media(max-width:720px){body{display:block}aside{max-height:30dvh;border-right:0;border-bottom:3px solid #684b61;padding:8px}aside p{display:none}nav{display:flex;overflow:auto}nav button{white-space:nowrap}main{height:70dvh}.bar{font-size:13px}.stage{padding:3px}svg{max-height:calc(70dvh - 95px)}.pad{display:grid}}
+@media(prefers-reduced-motion:reduce){*{scroll-behaviour:auto!important;animation:none!important}}
+</style></head><body>
+<aside><h1>Lexovila � interiores</h1><p>Pr�via art�stica isolada. Use as setas/WASD ou os bot�es para percorrer. Toque num objeto para ver seu ID e sua �ncora. Nenhum progresso � salvo.</p><nav id="rooms" aria-label="Ambientes"></nav></aside>
+<main><div class="bar"><strong id="title"></strong><label>Variante <select id="locale"><option value="en">EN</option><option value="es">ES</option></select></label><button id="show" aria-pressed="false">Mostrar colis�es</button><button id="reset">Entrada</button></div>
+<div class="stage"><svg id="scene" viewBox="0 0 640 440" role="img" tabindex="0" aria-label="Ambiente naveg�vel"></svg></div><footer id="status" role="status" aria-live="polite"></footer></main>
+<div class="pad" aria-label="Movimenta��o"><button data-dir="up" aria-label="Cima"></button><button data-dir="left" aria-label="Esquerda"></button><button data-dir="down" aria-label="Baixo"></button><button data-dir="right" aria-label="Direita"></button></div>
+<script type="module">
+const manifest=await fetch('./rooms.json').then(r=>{if(!r.ok)throw Error('Manifesto indispon�vel');return r.json()});
+const scene=document.querySelector('#scene'),list=document.querySelector('#rooms'),status=document.querySelector('#status');
+const names={restaurant:['Restaurante','Restaurante'],cafe:['Caf� familiar','Caf� familiar'],market:['Mercado','Mercado'],library:['Biblioteca','Biblioteca'],hotel:['Hotel','Hotel'],'hotel-room':['Quarto do hotel','Quarto do hotel'],workshop:['Oficina e loja','Oficina e loja'],post:['Correios e not�cias','Correos y noticias'],travel:['Ag�ncia de viagens','Agencia de viajes'],observatory:['Observat�rio','Observatorio']};
+const en=['Oliver','Charlie','Hazel','Milo','Sahara','Alina','Nova','Fiona','Baxter','Ash','Atlas','Piper','Octavia','Corbin','Orion','Lexo'];
+const es=['Salt�n','Chisp�n','Avellana','Milo','Duna','Bruma','Alba','Fina','Berto','Fresno','Tromp�n','P�a','Octavia','Cuervo','Ori�n','Lexo'];
+const species=['rabbit','dog','squirrel','cat','camel','goat','butterfly','otter','beaver','wolf','elephant','parrot','octopus','raven','owl','lexo'];
+let room=manifest.rooms[0],player={...room.entry},show=false;
+const NS='http://www.w3.org/2000/svg';const make=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el};
+const label=r=>{const key=r.id.slice(9),i=species.indexOf(key);return names[key]?.[document.querySelector('#locale').value==='es'?1:0]||((document.querySelector('#locale').value==='es'?es:en)[i]+' � casa')};
+function stand(x,y){const [a,b,w,h]=room.walkable,r=manifest.avatarRadius;if(x-r<a||x+r>a+w||y-r<b||y+r>b+h)return false;
+ return !room.collisions.some(c=>{const [cx,cy,cw,ch]=c.rect;return x+r>cx&&x-r<cx+cw&&y+r>cy&&y-r<cy+ch});}
+function render(){scene.replaceChildren();const [floor,wall,trim]=room.palette;
+ scene.append(make('rect',{x:0,y:0,width:640,height:440,fill:'#332c4b'}),make('rect',{x:26,y:80,width:588,height:350,rx:13,fill:floor,stroke:'#6f5364','stroke-width':7}));
+ for(let y=91;y<415;y+=32){scene.append(make('path',{d:`M34 ${y}H606`,stroke:'#fff8df','stroke-opacity':.25,'stroke-width':2}));}
+ scene.append(make('rect',{x:26,y:12,width:588,height:77,rx:8,fill:wall,stroke:'#5b455c','stroke-width':6}),make('path',{d:'M29 81H611',stroke:trim,'stroke-width':9}),make('rect',{x:288,y:415,width:64,height:24,rx:4,fill:'#483c60',stroke:'#e9c398','stroke-width':5}));
+ // Wall ornaments and rugs precede characters; tall furnishings can occlude by their foot line.
+ const back=room.objects.filter(o=>!o.solid),front=room.objects.filter(o=>o.solid);
+ const add=o=>{const u=make('use',{href:`./furniture.svg#${o.asset}`,x:o.x,y:o.y,width:o.w,height:o.h,role:'img','aria-label':o.id});u.style.cursor='pointer';u.addEventListener('click',()=>{const a=room.anchors.find(a=>a.object===o.id);status.textContent=`${o.id} � ${a?`�ncora (${Math.round(a.at.x)}, ${Math.round(a.at.y)})`:'decora��o'}`});scene.append(u)};
+ back.forEach(add);front.filter(o=>o.y+o.h<player.y).forEach(add);
+ const marker=make('g',{'aria-label':'Posi��o do visitante'});marker.append(make('ellipse',{cx:player.x,cy:player.y+3,rx:13,ry:5,fill:'#5a5274',opacity:.35}),make('circle',{cx:player.x,cy:player.y-15,r:12,fill:'#e8a56e',stroke:'#563f64','stroke-width':3}),make('path',{d:`M${player.x-8} ${player.y-2}h16v-10h-16z`,fill:'#c46e68',stroke:'#563f64','stroke-width':2}));scene.append(marker);
+ front.filter(o=>o.y+o.h>=player.y).forEach(add);
+ for(const [index,s] of room.npcSlots.entries()){const g=make('g',{opacity:.7});g.append(make('circle',{cx:s.x,cy:s.y,r:12,fill:index?'#9ac5c0':'#e5bf84',stroke:'#614e6d','stroke-width':3}),make('circle',{cx:s.x,cy:s.y-3,r:3,fill:'#614e6d'}));g.addEventListener('click',()=>status.textContent=s.id);scene.append(g)}
+ if(show){for(const c of room.collisions)scene.append(make('rect',{x:c.rect[0],y:c.rect[1],width:c.rect[2],height:c.rect[3],fill:'#b43f64','fill-opacity':.22,stroke:'#b43f64','stroke-dasharray':'4 3'}));for(const a of room.anchors)scene.append(make('circle',{cx:a.at.x,cy:a.at.y,r:4,fill:'#2b7982'}))}
+ document.querySelector('#title').textContent=label(room);scene.setAttribute('aria-label',`${label(room)}, ${room.objects.length} objetos; ${room.npcSlots.length} posi��es de personagens`);
+ for(const b of list.children)b.setAttribute('aria-current',b.dataset.id===room.id?'page':'false');}
+function select(id){room=manifest.rooms.find(r=>r.id===id)||room;player={...room.entry};status.textContent=`${label(room)} � ${room.size.width} � ${room.size.height} � entrada (${player.x}, ${player.y})`;render()}
+for(const r of manifest.rooms){const b=document.createElement('button');b.dataset.id=r.id;b.onclick=()=>select(r.id);list.append(b)}
+function populate(){for(const b of list.children)b.textContent=label(manifest.rooms.find(r=>r.id===b.dataset.id));render()}
+document.querySelector('#locale').onchange=populate;document.querySelector('#show').onclick=e=>{show=!show;e.currentTarget.setAttribute('aria-pressed',String(show));render()};document.querySelector('#reset').onclick=()=>select(room.id);
+const directions={ArrowUp:[0,-8],ArrowDown:[0,8],ArrowLeft:[-8,0],ArrowRight:[8,0],w:[0,-8],s:[0,8],a:[-8,0],d:[8,0]};
+function move(dx,dy){if(stand(player.x+dx,player.y))player.x+=dx;if(stand(player.x,player.y+dy))player.y+=dy;render();status.textContent=`${label(room)} � (${player.x}, ${player.y})`}
+addEventListener('keydown',e=>{const d=directions[e.key];if(d&&!['SELECT','BUTTON'].includes(document.activeElement.tagName)){e.preventDefault();move(...d)}});
+for(const b of document.querySelectorAll('[data-dir]'))b.onclick=()=>move(...directions['Arrow'+b.dataset.dir[0].toUpperCase()+b.dataset.dir.slice(1)]);
+populate();select(room.id);
+</script></body></html>
+

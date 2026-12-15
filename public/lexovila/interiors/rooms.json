@@ -1,0 +1,8655 @@
+{
+  "schema": "lexorune.interiors.v1",
+  "coordinateSystem": "source-pixels",
+  "avatarRadius": 11,
+  "companionSceneSlots": 3,
+  "sourceMap": "../map/layout.json",
+  "rooms": [
+    {
+      "id": "interior.restaurant",
+      "kind": "commercial",
+      "lot": "lot-restaurant",
+      "owners": [
+        "cat"
+      ],
+      "palette": [
+        "#edb974",
+        "#a23d39",
+        "#fee8b7"
+      ],
+      "theme": "cooking",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.restaurant.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "lot-restaurant"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.restaurant.counter.01",
+          "rect": [
+            374,
+            142,
+            112,
+            42
+          ]
+        },
+        {
+          "id": "interior.restaurant.register.01",
+          "rect": [
+            440,
+            112,
+            35,
+            29
+          ]
+        },
+        {
+          "id": "interior.restaurant.stove.01",
+          "rect": [
+            490,
+            96,
+            62,
+            42
+          ]
+        },
+        {
+          "id": "interior.restaurant.sink.01",
+          "rect": [
+            559,
+            98,
+            49,
+            38
+          ]
+        },
+        {
+          "id": "interior.restaurant.fridge.01",
+          "rect": [
+            556,
+            156,
+            49,
+            42
+          ]
+        },
+        {
+          "id": "interior.restaurant.shelf.01",
+          "rect": [
+            363,
+            94,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.restaurant.dish.01",
+          "rect": [
+            388,
+            116,
+            32,
+            28
+          ]
+        },
+        {
+          "id": "interior.restaurant.fruit.01",
+          "rect": [
+            462,
+            169,
+            35,
+            30
+          ]
+        },
+        {
+          "id": "interior.restaurant.table.01",
+          "rect": [
+            100,
+            155,
+            68,
+            48
+          ]
+        },
+        {
+          "id": "interior.restaurant.chair.01",
+          "rect": [
+            84,
+            209,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.restaurant.chair.02",
+          "rect": [
+            169,
+            209,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.restaurant.table.02",
+          "rect": [
+            215,
+            244,
+            68,
+            48
+          ]
+        },
+        {
+          "id": "interior.restaurant.chair.03",
+          "rect": [
+            196,
+            298,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.restaurant.chair.04",
+          "rect": [
+            280,
+            296,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.restaurant.plant.01",
+          "rect": [
+            44,
+            318,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.restaurant.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.restaurant.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.restaurant.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.restaurant.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.restaurant.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.restaurant.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.restaurant.counter.01",
+          "object": "interior.restaurant.counter.01",
+          "at": {
+            "x": 430,
+            "y": 207
+          }
+        },
+        {
+          "id": "anchor.interior.restaurant.register.01",
+          "object": "interior.restaurant.register.01",
+          "at": {
+            "x": 442,
+            "y": 198
+          }
+        },
+        {
+          "id": "anchor.interior.restaurant.stove.01",
+          "object": "interior.restaurant.stove.01",
+          "at": {
+            "x": 521,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.restaurant.sink.01",
+          "object": "interior.restaurant.sink.01",
+          "at": {
+            "x": 584,
+            "y": 218
+          }
+        },
+        {
+          "id": "anchor.interior.restaurant.fridge.01",
+          "object": "interior.restaurant.fridge.01",
+          "at": {
+            "x": 581,
+            "y": 221
+          }
+        },
+        {
+          "id": "anchor.interior.restaurant.shelf.01",
+          "object": "interior.restaurant.shelf.01",
+          "at": {
+            "x": 424,
+            "y": 198
+          }
+        },
+        {
+          "id": "anchor.interior.restaurant.dish.01",
+          "object": "interior.restaurant.dish.01",
+          "at": {
+            "x": 420,
+            "y": 198
+          }
+        },
+        {
+          "id": "anchor.interior.restaurant.fruit.01",
+          "object": "interior.restaurant.fruit.01",
+          "at": {
+            "x": 480,
+            "y": 222
+          }
+        },
+        {
+          "id": "anchor.interior.restaurant.table.01",
+          "object": "interior.restaurant.table.01",
+          "at": {
+            "x": 134,
+            "y": 226
+          }
+        },
+        {
+          "id": "anchor.interior.restaurant.table.02",
+          "object": "interior.restaurant.table.02",
+          "at": {
+            "x": 249,
+            "y": 315
+          }
+        },
+        {
+          "id": "anchor.interior.restaurant.board.01",
+          "object": "interior.restaurant.board.01",
+          "at": {
+            "x": 287,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.restaurant.window.01",
+          "asset": "window",
+          "x": 52,
+          "y": 24,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.restaurant.curtain.01",
+          "asset": "curtain",
+          "x": 53,
+          "y": 23,
+          "w": 86,
+          "h": 51,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.restaurant.window.02",
+          "asset": "window",
+          "x": 495,
+          "y": 24,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.restaurant.counter.01",
+          "asset": "counter",
+          "x": 374,
+          "y": 142,
+          "w": 112,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.restaurant.register.01",
+          "asset": "register",
+          "x": 440,
+          "y": 112,
+          "w": 35,
+          "h": 29,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.restaurant.stove.01",
+          "asset": "stove",
+          "x": 490,
+          "y": 96,
+          "w": 62,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.restaurant.sink.01",
+          "asset": "sink",
+          "x": 559,
+          "y": 98,
+          "w": 49,
+          "h": 38,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.restaurant.fridge.01",
+          "asset": "fridge",
+          "x": 556,
+          "y": 156,
+          "w": 49,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.restaurant.shelf.01",
+          "asset": "shelf",
+          "x": 363,
+          "y": 94,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.restaurant.dish.01",
+          "asset": "dish",
+          "x": 388,
+          "y": 116,
+          "w": 32,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.restaurant.fruit.01",
+          "asset": "fruit",
+          "x": 462,
+          "y": 169,
+          "w": 35,
+          "h": 30,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.restaurant.table.01",
+          "asset": "table",
+          "x": 100,
+          "y": 155,
+          "w": 68,
+          "h": 48,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.restaurant.chair.01",
+          "asset": "chair",
+          "x": 84,
+          "y": 209,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.restaurant.chair.02",
+          "asset": "chair",
+          "x": 169,
+          "y": 209,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.restaurant.table.02",
+          "asset": "table",
+          "x": 215,
+          "y": 244,
+          "w": 68,
+          "h": 48,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.restaurant.chair.03",
+          "asset": "chair",
+          "x": 196,
+          "y": 298,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.restaurant.chair.04",
+          "asset": "chair",
+          "x": 280,
+          "y": 296,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.restaurant.rug.01",
+          "asset": "rug",
+          "x": 260,
+          "y": 365,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.restaurant.plant.01",
+          "asset": "plant",
+          "x": 44,
+          "y": 318,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.restaurant.board.01",
+          "asset": "board",
+          "x": 246,
+          "y": 38,
+          "w": 82,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        }
+      ]
+    },
+    {
+      "id": "interior.cafe",
+      "kind": "commercial",
+      "lot": "lot-cafe",
+      "owners": [
+        "goat",
+        "squirrel"
+      ],
+      "palette": [
+        "#d7ad9c",
+        "#684454",
+        "#f6d5aa"
+      ],
+      "theme": "music",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.cafe.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "lot-cafe"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.cafe.counter.01",
+          "rect": [
+            385,
+            150,
+            112,
+            42
+          ]
+        },
+        {
+          "id": "interior.cafe.coffee.01",
+          "rect": [
+            500,
+            104,
+            48,
+            42
+          ]
+        },
+        {
+          "id": "interior.cafe.cup.01",
+          "rect": [
+            425,
+            124,
+            25,
+            25
+          ]
+        },
+        {
+          "id": "interior.cafe.shelf.01",
+          "rect": [
+            390,
+            93,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.cafe.table.01",
+          "rect": [
+            85,
+            145,
+            68,
+            48
+          ]
+        },
+        {
+          "id": "interior.cafe.chair.01",
+          "rect": [
+            105,
+            207,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.cafe.table.02",
+          "rect": [
+            243,
+            220,
+            68,
+            48
+          ]
+        },
+        {
+          "id": "interior.cafe.chair.02",
+          "rect": [
+            230,
+            276,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.cafe.sofa.01",
+          "rect": [
+            74,
+            308,
+            106,
+            44
+          ]
+        },
+        {
+          "id": "interior.cafe.piano.01",
+          "rect": [
+            460,
+            300,
+            86,
+            45
+          ]
+        },
+        {
+          "id": "interior.cafe.guitar.01",
+          "rect": [
+            555,
+            261,
+            30,
+            55
+          ]
+        },
+        {
+          "id": "interior.cafe.cup.02",
+          "rect": [
+            275,
+            230,
+            25,
+            25
+          ]
+        },
+        {
+          "id": "interior.cafe.plant.01",
+          "rect": [
+            39,
+            260,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.cafe.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.cafe.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.cafe.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.cafe.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.cafe.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.cafe.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.cafe.counter.01",
+          "object": "interior.cafe.counter.01",
+          "at": {
+            "x": 441,
+            "y": 215
+          }
+        },
+        {
+          "id": "anchor.interior.cafe.coffee.01",
+          "object": "interior.cafe.coffee.01",
+          "at": {
+            "x": 524,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.cafe.cup.01",
+          "object": "interior.cafe.cup.01",
+          "at": {
+            "x": 438,
+            "y": 204
+          }
+        },
+        {
+          "id": "anchor.interior.cafe.shelf.01",
+          "object": "interior.cafe.shelf.01",
+          "at": {
+            "x": 459,
+            "y": 212
+          }
+        },
+        {
+          "id": "anchor.interior.cafe.table.01",
+          "object": "interior.cafe.table.01",
+          "at": {
+            "x": 151,
+            "y": 216
+          }
+        },
+        {
+          "id": "anchor.interior.cafe.table.02",
+          "object": "interior.cafe.table.02",
+          "at": {
+            "x": 277,
+            "y": 291
+          }
+        },
+        {
+          "id": "anchor.interior.cafe.sofa.01",
+          "object": "interior.cafe.sofa.01",
+          "at": {
+            "x": 127,
+            "y": 375
+          }
+        },
+        {
+          "id": "anchor.interior.cafe.piano.01",
+          "object": "interior.cafe.piano.01",
+          "at": {
+            "x": 503,
+            "y": 368
+          }
+        },
+        {
+          "id": "anchor.interior.cafe.guitar.01",
+          "object": "interior.cafe.guitar.01",
+          "at": {
+            "x": 570,
+            "y": 339
+          }
+        },
+        {
+          "id": "anchor.interior.cafe.cup.02",
+          "object": "interior.cafe.cup.02",
+          "at": {
+            "x": 301,
+            "y": 286
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.cafe.window.01",
+          "asset": "window",
+          "x": 45,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.cafe.curtain.01",
+          "asset": "curtain",
+          "x": 45,
+          "y": 23,
+          "w": 86,
+          "h": 51,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.cafe.counter.01",
+          "asset": "counter",
+          "x": 385,
+          "y": 150,
+          "w": 112,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cafe.coffee.01",
+          "asset": "coffee",
+          "x": 500,
+          "y": 104,
+          "w": 48,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cafe.cup.01",
+          "asset": "cup",
+          "x": 425,
+          "y": 124,
+          "w": 25,
+          "h": 25,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cafe.shelf.01",
+          "asset": "shelf",
+          "x": 390,
+          "y": 93,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cafe.table.01",
+          "asset": "table",
+          "x": 85,
+          "y": 145,
+          "w": 68,
+          "h": 48,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cafe.chair.01",
+          "asset": "chair",
+          "x": 105,
+          "y": 207,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.cafe.table.02",
+          "asset": "table",
+          "x": 243,
+          "y": 220,
+          "w": 68,
+          "h": 48,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cafe.chair.02",
+          "asset": "chair",
+          "x": 230,
+          "y": 276,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.cafe.sofa.01",
+          "asset": "sofa",
+          "x": 74,
+          "y": 308,
+          "w": 106,
+          "h": 44,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cafe.piano.01",
+          "asset": "piano",
+          "x": 460,
+          "y": 300,
+          "w": 86,
+          "h": 45,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cafe.guitar.01",
+          "asset": "guitar",
+          "x": 555,
+          "y": 261,
+          "w": 30,
+          "h": 55,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cafe.cup.02",
+          "asset": "cup",
+          "x": 275,
+          "y": 230,
+          "w": 25,
+          "h": 25,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cafe.plant.01",
+          "asset": "plant",
+          "x": 39,
+          "y": 260,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.cafe.rug.01",
+          "asset": "rug",
+          "x": 249,
+          "y": 345,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        }
+      ]
+    },
+    {
+      "id": "interior.market",
+      "kind": "commercial",
+      "lot": "lot-market",
+      "owners": [
+        "squirrel",
+        "butterfly"
+      ],
+      "palette": [
+        "#e1c47b",
+        "#658d72",
+        "#fff0bc"
+      ],
+      "theme": "produce",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.market.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "lot-market"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.market.shelf.01",
+          "rect": [
+            55,
+            115,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.market.shelf.02",
+          "rect": [
+            178,
+            115,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.market.shelf.03",
+          "rect": [
+            300,
+            115,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.market.shelf.04",
+          "rect": [
+            55,
+            218,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.market.shelf.05",
+          "rect": [
+            178,
+            218,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.market.shelf.06",
+          "rect": [
+            300,
+            218,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.market.fruit.01",
+          "rect": [
+            75,
+            130,
+            35,
+            30
+          ]
+        },
+        {
+          "id": "interior.market.fruit.02",
+          "rect": [
+            204,
+            130,
+            35,
+            30
+          ]
+        },
+        {
+          "id": "interior.market.fruit.03",
+          "rect": [
+            335,
+            130,
+            35,
+            30
+          ]
+        },
+        {
+          "id": "interior.market.basket.01",
+          "rect": [
+            92,
+            298,
+            38,
+            32
+          ]
+        },
+        {
+          "id": "interior.market.basket.02",
+          "rect": [
+            185,
+            300,
+            38,
+            32
+          ]
+        },
+        {
+          "id": "interior.market.counter.01",
+          "rect": [
+            440,
+            256,
+            112,
+            42
+          ]
+        },
+        {
+          "id": "interior.market.register.01",
+          "rect": [
+            498,
+            225,
+            35,
+            29
+          ]
+        },
+        {
+          "id": "interior.market.crate.01",
+          "rect": [
+            490,
+            120,
+            45,
+            34
+          ]
+        },
+        {
+          "id": "interior.market.plant.01",
+          "rect": [
+            545,
+            318,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.market.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.market.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.market.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.market.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.market.guest",
+          "x": 246,
+          "y": 342
+        },
+        {
+          "id": "interior.market.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.market.shelf.01",
+          "object": "interior.market.shelf.01",
+          "at": {
+            "x": 100,
+            "y": 172
+          }
+        },
+        {
+          "id": "anchor.interior.market.shelf.02",
+          "object": "interior.market.shelf.02",
+          "at": {
+            "x": 223,
+            "y": 172
+          }
+        },
+        {
+          "id": "anchor.interior.market.shelf.03",
+          "object": "interior.market.shelf.03",
+          "at": {
+            "x": 345,
+            "y": 172
+          }
+        },
+        {
+          "id": "anchor.interior.market.shelf.04",
+          "object": "interior.market.shelf.04",
+          "at": {
+            "x": 100,
+            "y": 275
+          }
+        },
+        {
+          "id": "anchor.interior.market.shelf.05",
+          "object": "interior.market.shelf.05",
+          "at": {
+            "x": 223,
+            "y": 275
+          }
+        },
+        {
+          "id": "anchor.interior.market.shelf.06",
+          "object": "interior.market.shelf.06",
+          "at": {
+            "x": 345,
+            "y": 275
+          }
+        },
+        {
+          "id": "anchor.interior.market.fruit.01",
+          "object": "interior.market.fruit.01",
+          "at": {
+            "x": 93,
+            "y": 183
+          }
+        },
+        {
+          "id": "anchor.interior.market.fruit.02",
+          "object": "interior.market.fruit.02",
+          "at": {
+            "x": 222,
+            "y": 183
+          }
+        },
+        {
+          "id": "anchor.interior.market.fruit.03",
+          "object": "interior.market.fruit.03",
+          "at": {
+            "x": 353,
+            "y": 183
+          }
+        },
+        {
+          "id": "anchor.interior.market.basket.01",
+          "object": "interior.market.basket.01",
+          "at": {
+            "x": 111,
+            "y": 353
+          }
+        },
+        {
+          "id": "anchor.interior.market.basket.02",
+          "object": "interior.market.basket.02",
+          "at": {
+            "x": 204,
+            "y": 355
+          }
+        },
+        {
+          "id": "anchor.interior.market.counter.01",
+          "object": "interior.market.counter.01",
+          "at": {
+            "x": 496,
+            "y": 321
+          }
+        },
+        {
+          "id": "anchor.interior.market.register.01",
+          "object": "interior.market.register.01",
+          "at": {
+            "x": 516,
+            "y": 309
+          }
+        },
+        {
+          "id": "anchor.interior.market.crate.01",
+          "object": "interior.market.crate.01",
+          "at": {
+            "x": 513,
+            "y": 177
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.market.shelf.01",
+          "asset": "shelf",
+          "x": 55,
+          "y": 115,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.shelf.02",
+          "asset": "shelf",
+          "x": 178,
+          "y": 115,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.shelf.03",
+          "asset": "shelf",
+          "x": 300,
+          "y": 115,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.shelf.04",
+          "asset": "shelf",
+          "x": 55,
+          "y": 218,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.shelf.05",
+          "asset": "shelf",
+          "x": 178,
+          "y": 218,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.shelf.06",
+          "asset": "shelf",
+          "x": 300,
+          "y": 218,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.fruit.01",
+          "asset": "fruit",
+          "x": 75,
+          "y": 130,
+          "w": 35,
+          "h": 30,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.fruit.02",
+          "asset": "fruit",
+          "x": 204,
+          "y": 130,
+          "w": 35,
+          "h": 30,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.fruit.03",
+          "asset": "fruit",
+          "x": 335,
+          "y": 130,
+          "w": 35,
+          "h": 30,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.basket.01",
+          "asset": "basket",
+          "x": 92,
+          "y": 298,
+          "w": 38,
+          "h": 32,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.basket.02",
+          "asset": "basket",
+          "x": 185,
+          "y": 300,
+          "w": 38,
+          "h": 32,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.counter.01",
+          "asset": "counter",
+          "x": 440,
+          "y": 256,
+          "w": 112,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.register.01",
+          "asset": "register",
+          "x": 498,
+          "y": 225,
+          "w": 35,
+          "h": 29,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.crate.01",
+          "asset": "crate",
+          "x": 490,
+          "y": 120,
+          "w": 45,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.market.plant.01",
+          "asset": "plant",
+          "x": 545,
+          "y": 318,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.market.window.01",
+          "asset": "window",
+          "x": 474,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        }
+      ]
+    },
+    {
+      "id": "interior.library",
+      "kind": "commercial",
+      "lot": "lot-library",
+      "owners": [
+        "otter",
+        "elephant"
+      ],
+      "palette": [
+        "#c6af87",
+        "#456c75",
+        "#f5e9d1"
+      ],
+      "theme": "reading",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.library.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "lot-library"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.library.bookcase.01",
+          "rect": [
+            45,
+            99,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.library.bookcase.02",
+          "rect": [
+            149,
+            99,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.library.bookcase.03",
+          "rect": [
+            254,
+            99,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.library.bookcase.04",
+          "rect": [
+            360,
+            99,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.library.bookcase.05",
+          "rect": [
+            465,
+            99,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.library.desk.01",
+          "rect": [
+            450,
+            272,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.library.register.01",
+          "rect": [
+            475,
+            250,
+            35,
+            29
+          ]
+        },
+        {
+          "id": "interior.library.table.01",
+          "rect": [
+            190,
+            230,
+            68,
+            48
+          ]
+        },
+        {
+          "id": "interior.library.chair.01",
+          "rect": [
+            207,
+            282,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.library.sofa.01",
+          "rect": [
+            50,
+            305,
+            106,
+            44
+          ]
+        },
+        {
+          "id": "interior.library.shelf.01",
+          "rect": [
+            505,
+            183,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.library.plant.01",
+          "rect": [
+            565,
+            309,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.library.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.library.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.library.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.library.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.library.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.library.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.library.bookcase.01",
+          "object": "interior.library.bookcase.01",
+          "at": {
+            "x": 88,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.library.bookcase.02",
+          "object": "interior.library.bookcase.02",
+          "at": {
+            "x": 192,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.library.bookcase.03",
+          "object": "interior.library.bookcase.03",
+          "at": {
+            "x": 297,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.library.bookcase.04",
+          "object": "interior.library.bookcase.04",
+          "at": {
+            "x": 403,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.library.bookcase.05",
+          "object": "interior.library.bookcase.05",
+          "at": {
+            "x": 508,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.library.desk.01",
+          "object": "interior.library.desk.01",
+          "at": {
+            "x": 492,
+            "y": 338
+          }
+        },
+        {
+          "id": "anchor.interior.library.register.01",
+          "object": "interior.library.register.01",
+          "at": {
+            "x": 509,
+            "y": 330
+          }
+        },
+        {
+          "id": "anchor.interior.library.table.01",
+          "object": "interior.library.table.01",
+          "at": {
+            "x": 256,
+            "y": 301
+          }
+        },
+        {
+          "id": "anchor.interior.library.sofa.01",
+          "object": "interior.library.sofa.01",
+          "at": {
+            "x": 103,
+            "y": 372
+          }
+        },
+        {
+          "id": "anchor.interior.library.shelf.01",
+          "object": "interior.library.shelf.01",
+          "at": {
+            "x": 550,
+            "y": 240
+          }
+        },
+        {
+          "id": "anchor.interior.library.poster.01",
+          "object": "interior.library.poster.01",
+          "at": {
+            "x": 78,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.library.bookcase.01",
+          "asset": "bookcase",
+          "x": 45,
+          "y": 99,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.library.bookcase.02",
+          "asset": "bookcase",
+          "x": 149,
+          "y": 99,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.library.bookcase.03",
+          "asset": "bookcase",
+          "x": 254,
+          "y": 99,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.library.bookcase.04",
+          "asset": "bookcase",
+          "x": 360,
+          "y": 99,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.library.bookcase.05",
+          "asset": "bookcase",
+          "x": 465,
+          "y": 99,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.library.desk.01",
+          "asset": "desk",
+          "x": 450,
+          "y": 272,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.library.register.01",
+          "asset": "register",
+          "x": 475,
+          "y": 250,
+          "w": 35,
+          "h": 29,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.library.table.01",
+          "asset": "table",
+          "x": 190,
+          "y": 230,
+          "w": 68,
+          "h": 48,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.library.chair.01",
+          "asset": "chair",
+          "x": 207,
+          "y": 282,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.library.sofa.01",
+          "asset": "sofa",
+          "x": 50,
+          "y": 305,
+          "w": 106,
+          "h": 44,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.library.shelf.01",
+          "asset": "shelf",
+          "x": 505,
+          "y": 183,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.library.lamp.01",
+          "asset": "lamp",
+          "x": 125,
+          "y": 277,
+          "w": 27,
+          "h": 30,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.library.rug.01",
+          "asset": "rug",
+          "x": 260,
+          "y": 346,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.library.poster.01",
+          "asset": "poster",
+          "x": 54,
+          "y": 23,
+          "w": 47,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.library.plant.01",
+          "asset": "plant",
+          "x": 565,
+          "y": 309,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        }
+      ]
+    },
+    {
+      "id": "interior.hotel",
+      "kind": "commercial",
+      "lot": "lot-hotel",
+      "owners": [
+        "dog"
+      ],
+      "palette": [
+        "#c8d6ba",
+        "#426c7a",
+        "#fff2d5"
+      ],
+      "theme": "welcome",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.hotel.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "lot-hotel"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.hotel.counter.01",
+          "rect": [
+            379,
+            169,
+            112,
+            42
+          ]
+        },
+        {
+          "id": "interior.hotel.register.01",
+          "rect": [
+            430,
+            137,
+            35,
+            29
+          ]
+        },
+        {
+          "id": "interior.hotel.key.01",
+          "rect": [
+            496,
+            143,
+            35,
+            28
+          ]
+        },
+        {
+          "id": "interior.hotel.shelf.01",
+          "rect": [
+            510,
+            94,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.hotel.sofa.01",
+          "rect": [
+            93,
+            274,
+            106,
+            44
+          ]
+        },
+        {
+          "id": "interior.hotel.sofa.02",
+          "rect": [
+            240,
+            274,
+            106,
+            44
+          ]
+        },
+        {
+          "id": "interior.hotel.table.01",
+          "rect": [
+            217,
+            219,
+            68,
+            48
+          ]
+        },
+        {
+          "id": "interior.hotel.plant.01",
+          "rect": [
+            55,
+            324,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.hotel.plant.02",
+          "rect": [
+            558,
+            324,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.hotel.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.hotel.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.hotel.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.hotel.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.hotel.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.hotel.companion",
+          "x": 320,
+          "y": 332
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.hotel.counter.01",
+          "object": "interior.hotel.counter.01",
+          "at": {
+            "x": 435,
+            "y": 234
+          }
+        },
+        {
+          "id": "anchor.interior.hotel.register.01",
+          "object": "interior.hotel.register.01",
+          "at": {
+            "x": 472,
+            "y": 231
+          }
+        },
+        {
+          "id": "anchor.interior.hotel.key.01",
+          "object": "interior.hotel.key.01",
+          "at": {
+            "x": 514,
+            "y": 194
+          }
+        },
+        {
+          "id": "anchor.interior.hotel.shelf.01",
+          "object": "interior.hotel.shelf.01",
+          "at": {
+            "x": 555,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.hotel.sofa.01",
+          "object": "interior.hotel.sofa.01",
+          "at": {
+            "x": 146,
+            "y": 341
+          }
+        },
+        {
+          "id": "anchor.interior.hotel.sofa.02",
+          "object": "interior.hotel.sofa.02",
+          "at": {
+            "x": 293,
+            "y": 341
+          }
+        },
+        {
+          "id": "anchor.interior.hotel.table.01",
+          "object": "interior.hotel.table.01",
+          "at": {
+            "x": 223,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.hotel.board.01",
+          "object": "interior.hotel.board.01",
+          "at": {
+            "x": 307,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.hotel.counter.01",
+          "asset": "counter",
+          "x": 379,
+          "y": 169,
+          "w": 112,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.hotel.register.01",
+          "asset": "register",
+          "x": 430,
+          "y": 137,
+          "w": 35,
+          "h": 29,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.hotel.key.01",
+          "asset": "key",
+          "x": 496,
+          "y": 143,
+          "w": 35,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.hotel.shelf.01",
+          "asset": "shelf",
+          "x": 510,
+          "y": 94,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.hotel.sofa.01",
+          "asset": "sofa",
+          "x": 93,
+          "y": 274,
+          "w": 106,
+          "h": 44,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.hotel.sofa.02",
+          "asset": "sofa",
+          "x": 240,
+          "y": 274,
+          "w": 106,
+          "h": 44,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.hotel.table.01",
+          "asset": "table",
+          "x": 217,
+          "y": 219,
+          "w": 68,
+          "h": 48,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.hotel.plant.01",
+          "asset": "plant",
+          "x": 55,
+          "y": 324,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.hotel.plant.02",
+          "asset": "plant",
+          "x": 558,
+          "y": 324,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.hotel.rug.01",
+          "asset": "rug",
+          "x": 263,
+          "y": 365,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.hotel.window.01",
+          "asset": "window",
+          "x": 48,
+          "y": 23,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.hotel.window.02",
+          "asset": "window",
+          "x": 515,
+          "y": 23,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.hotel.board.01",
+          "asset": "board",
+          "x": 266,
+          "y": 24,
+          "w": 82,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        }
+      ],
+      "linkedRooms": [
+        "interior.hotel-room"
+      ]
+    },
+    {
+      "id": "interior.hotel-room",
+      "kind": "commercial",
+      "lot": "lot-hotel",
+      "owners": [
+        "dog"
+      ],
+      "palette": [
+        "#d2d4bd",
+        "#5b7792",
+        "#f8eaca"
+      ],
+      "theme": "rest",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.hotel-room.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "lot-hotel"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.hotel-room.bed.01",
+          "rect": [
+            72,
+            185,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.hotel-room.bed.02",
+          "rect": [
+            410,
+            185,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.hotel-room.desk.01",
+          "rect": [
+            255,
+            197,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.hotel-room.chair.01",
+          "rect": [
+            284,
+            255,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.hotel-room.suitcase.01",
+          "rect": [
+            66,
+            319,
+            46,
+            42
+          ]
+        },
+        {
+          "id": "interior.hotel-room.plant.01",
+          "rect": [
+            549,
+            313,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.hotel-room.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.hotel-room.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.hotel-room.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.hotel-room.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.hotel-room.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.hotel-room.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.hotel-room.bed.01",
+          "object": "interior.hotel-room.bed.01",
+          "at": {
+            "x": 123,
+            "y": 278
+          }
+        },
+        {
+          "id": "anchor.interior.hotel-room.bed.02",
+          "object": "interior.hotel-room.bed.02",
+          "at": {
+            "x": 461,
+            "y": 278
+          }
+        },
+        {
+          "id": "anchor.interior.hotel-room.desk.01",
+          "object": "interior.hotel-room.desk.01",
+          "at": {
+            "x": 329,
+            "y": 263
+          }
+        },
+        {
+          "id": "anchor.interior.hotel-room.suitcase.01",
+          "object": "interior.hotel-room.suitcase.01",
+          "at": {
+            "x": 89,
+            "y": 384
+          }
+        },
+        {
+          "id": "anchor.interior.hotel-room.poster.01",
+          "object": "interior.hotel-room.poster.01",
+          "at": {
+            "x": 556,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.hotel-room.window.01",
+          "asset": "window",
+          "x": 254,
+          "y": 24,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.hotel-room.curtain.01",
+          "asset": "curtain",
+          "x": 250,
+          "y": 22,
+          "w": 86,
+          "h": 51,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.hotel-room.bed.01",
+          "asset": "bed",
+          "x": 72,
+          "y": 185,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.hotel-room.bed.02",
+          "asset": "bed",
+          "x": 410,
+          "y": 185,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.hotel-room.lamp.01",
+          "asset": "lamp",
+          "x": 48,
+          "y": 181,
+          "w": 27,
+          "h": 30,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.hotel-room.lamp.02",
+          "asset": "lamp",
+          "x": 551,
+          "y": 181,
+          "w": 27,
+          "h": 30,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.hotel-room.desk.01",
+          "asset": "desk",
+          "x": 255,
+          "y": 197,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.hotel-room.chair.01",
+          "asset": "chair",
+          "x": 284,
+          "y": 255,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.hotel-room.suitcase.01",
+          "asset": "suitcase",
+          "x": 66,
+          "y": 319,
+          "w": 46,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.hotel-room.plant.01",
+          "asset": "plant",
+          "x": 549,
+          "y": 313,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.hotel-room.rug.01",
+          "asset": "rug",
+          "x": 266,
+          "y": 348,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.hotel-room.poster.01",
+          "asset": "poster",
+          "x": 532,
+          "y": 26,
+          "w": 47,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        }
+      ]
+    },
+    {
+      "id": "interior.workshop",
+      "kind": "commercial",
+      "lot": "lot-workshop",
+      "owners": [
+        "beaver",
+        "octopus"
+      ],
+      "palette": [
+        "#a8b7ad",
+        "#70535b",
+        "#f2d6a5"
+      ],
+      "theme": "invention",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.workshop.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "lot-workshop"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.workshop.tools.01",
+          "rect": [
+            43,
+            96,
+            70,
+            42
+          ]
+        },
+        {
+          "id": "interior.workshop.tools.02",
+          "rect": [
+            158,
+            96,
+            70,
+            42
+          ]
+        },
+        {
+          "id": "interior.workshop.machine.01",
+          "rect": [
+            488,
+            110,
+            72,
+            54
+          ]
+        },
+        {
+          "id": "interior.workshop.desk.01",
+          "rect": [
+            400,
+            209,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.workshop.machine.02",
+          "rect": [
+            48,
+            243,
+            72,
+            54
+          ]
+        },
+        {
+          "id": "interior.workshop.counter.01",
+          "rect": [
+            170,
+            235,
+            112,
+            42
+          ]
+        },
+        {
+          "id": "interior.workshop.crate.01",
+          "rect": [
+            70,
+            330,
+            45,
+            34
+          ]
+        },
+        {
+          "id": "interior.workshop.crate.02",
+          "rect": [
+            488,
+            301,
+            45,
+            34
+          ]
+        },
+        {
+          "id": "interior.workshop.shelf.01",
+          "rect": [
+            350,
+            95,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.workshop.plant.01",
+          "rect": [
+            560,
+            321,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.workshop.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.workshop.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.workshop.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.workshop.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.workshop.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.workshop.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.workshop.tools.01",
+          "object": "interior.workshop.tools.01",
+          "at": {
+            "x": 78,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.workshop.tools.02",
+          "object": "interior.workshop.tools.02",
+          "at": {
+            "x": 193,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.workshop.machine.01",
+          "object": "interior.workshop.machine.01",
+          "at": {
+            "x": 524,
+            "y": 187
+          }
+        },
+        {
+          "id": "anchor.interior.workshop.desk.01",
+          "object": "interior.workshop.desk.01",
+          "at": {
+            "x": 442,
+            "y": 275
+          }
+        },
+        {
+          "id": "anchor.interior.workshop.machine.02",
+          "object": "interior.workshop.machine.02",
+          "at": {
+            "x": 70,
+            "y": 312
+          }
+        },
+        {
+          "id": "anchor.interior.workshop.counter.01",
+          "object": "interior.workshop.counter.01",
+          "at": {
+            "x": 226,
+            "y": 300
+          }
+        },
+        {
+          "id": "anchor.interior.workshop.crate.01",
+          "object": "interior.workshop.crate.01",
+          "at": {
+            "x": 93,
+            "y": 387
+          }
+        },
+        {
+          "id": "anchor.interior.workshop.crate.02",
+          "object": "interior.workshop.crate.02",
+          "at": {
+            "x": 511,
+            "y": 358
+          }
+        },
+        {
+          "id": "anchor.interior.workshop.shelf.01",
+          "object": "interior.workshop.shelf.01",
+          "at": {
+            "x": 395,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.workshop.board.01",
+          "object": "interior.workshop.board.01",
+          "at": {
+            "x": 290,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.workshop.tools.01",
+          "asset": "tools",
+          "x": 43,
+          "y": 96,
+          "w": 70,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.workshop.tools.02",
+          "asset": "tools",
+          "x": 158,
+          "y": 96,
+          "w": 70,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.workshop.machine.01",
+          "asset": "machine",
+          "x": 488,
+          "y": 110,
+          "w": 72,
+          "h": 54,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.workshop.desk.01",
+          "asset": "desk",
+          "x": 400,
+          "y": 209,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.workshop.machine.02",
+          "asset": "machine",
+          "x": 48,
+          "y": 243,
+          "w": 72,
+          "h": 54,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.workshop.counter.01",
+          "asset": "counter",
+          "x": 170,
+          "y": 235,
+          "w": 112,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.workshop.crate.01",
+          "asset": "crate",
+          "x": 70,
+          "y": 330,
+          "w": 45,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.workshop.crate.02",
+          "asset": "crate",
+          "x": 488,
+          "y": 301,
+          "w": 45,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.workshop.shelf.01",
+          "asset": "shelf",
+          "x": 350,
+          "y": 95,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.workshop.board.01",
+          "asset": "board",
+          "x": 249,
+          "y": 29,
+          "w": 82,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.workshop.lamp.01",
+          "asset": "lamp",
+          "x": 335,
+          "y": 242,
+          "w": 27,
+          "h": 30,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.workshop.plant.01",
+          "asset": "plant",
+          "x": 560,
+          "y": 321,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        }
+      ]
+    },
+    {
+      "id": "interior.post",
+      "kind": "commercial",
+      "lot": "lot-post",
+      "owners": [
+        "parrot"
+      ],
+      "palette": [
+        "#d6b7a3",
+        "#7b5d77",
+        "#f8edcc"
+      ],
+      "theme": "letters",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.post.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "lot-post"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.post.counter.01",
+          "rect": [
+            388,
+            241,
+            112,
+            42
+          ]
+        },
+        {
+          "id": "interior.post.register.01",
+          "rect": [
+            439,
+            210,
+            35,
+            29
+          ]
+        },
+        {
+          "id": "interior.post.letter.01",
+          "rect": [
+            419,
+            225,
+            32,
+            28
+          ]
+        },
+        {
+          "id": "interior.post.bookcase.01",
+          "rect": [
+            40,
+            97,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.post.shelf.01",
+          "rect": [
+            160,
+            97,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.post.shelf.02",
+          "rect": [
+            270,
+            97,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.post.parcel.01",
+          "rect": [
+            67,
+            229,
+            48,
+            34
+          ]
+        },
+        {
+          "id": "interior.post.parcel.02",
+          "rect": [
+            132,
+            277,
+            48,
+            34
+          ]
+        },
+        {
+          "id": "interior.post.parcel.03",
+          "rect": [
+            496,
+            119,
+            48,
+            34
+          ]
+        },
+        {
+          "id": "interior.post.letter.02",
+          "rect": [
+            210,
+            242,
+            32,
+            28
+          ]
+        },
+        {
+          "id": "interior.post.plant.01",
+          "rect": [
+            532,
+            321,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.post.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.post.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.post.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.post.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.post.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.post.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.post.counter.01",
+          "object": "interior.post.counter.01",
+          "at": {
+            "x": 444,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.post.register.01",
+          "object": "interior.post.register.01",
+          "at": {
+            "x": 457,
+            "y": 294
+          }
+        },
+        {
+          "id": "anchor.interior.post.letter.01",
+          "object": "interior.post.letter.01",
+          "at": {
+            "x": 451,
+            "y": 304
+          }
+        },
+        {
+          "id": "anchor.interior.post.bookcase.01",
+          "object": "interior.post.bookcase.01",
+          "at": {
+            "x": 83,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.post.shelf.01",
+          "object": "interior.post.shelf.01",
+          "at": {
+            "x": 205,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.post.shelf.02",
+          "object": "interior.post.shelf.02",
+          "at": {
+            "x": 315,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.post.parcel.01",
+          "object": "interior.post.parcel.01",
+          "at": {
+            "x": 91,
+            "y": 286
+          }
+        },
+        {
+          "id": "anchor.interior.post.parcel.02",
+          "object": "interior.post.parcel.02",
+          "at": {
+            "x": 156,
+            "y": 334
+          }
+        },
+        {
+          "id": "anchor.interior.post.parcel.03",
+          "object": "interior.post.parcel.03",
+          "at": {
+            "x": 520,
+            "y": 176
+          }
+        },
+        {
+          "id": "anchor.interior.post.board.01",
+          "object": "interior.post.board.01",
+          "at": {
+            "x": 426,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.post.letter.02",
+          "object": "interior.post.letter.02",
+          "at": {
+            "x": 226,
+            "y": 293
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.post.counter.01",
+          "asset": "counter",
+          "x": 388,
+          "y": 241,
+          "w": 112,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.post.register.01",
+          "asset": "register",
+          "x": 439,
+          "y": 210,
+          "w": 35,
+          "h": 29,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.post.letter.01",
+          "asset": "letter",
+          "x": 419,
+          "y": 225,
+          "w": 32,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.post.bookcase.01",
+          "asset": "bookcase",
+          "x": 40,
+          "y": 97,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.post.shelf.01",
+          "asset": "shelf",
+          "x": 160,
+          "y": 97,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.post.shelf.02",
+          "asset": "shelf",
+          "x": 270,
+          "y": 97,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.post.parcel.01",
+          "asset": "parcel",
+          "x": 67,
+          "y": 229,
+          "w": 48,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.post.parcel.02",
+          "asset": "parcel",
+          "x": 132,
+          "y": 277,
+          "w": 48,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.post.parcel.03",
+          "asset": "parcel",
+          "x": 496,
+          "y": 119,
+          "w": 48,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.post.board.01",
+          "asset": "board",
+          "x": 385,
+          "y": 28,
+          "w": 82,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.post.letter.02",
+          "asset": "letter",
+          "x": 210,
+          "y": 242,
+          "w": 32,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.post.plant.01",
+          "asset": "plant",
+          "x": 532,
+          "y": 321,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        }
+      ]
+    },
+    {
+      "id": "interior.travel",
+      "kind": "commercial",
+      "lot": "lot-travel",
+      "owners": [
+        "rabbit",
+        "camel",
+        "wolf"
+      ],
+      "palette": [
+        "#b7d5d0",
+        "#486b83",
+        "#f8e9ba"
+      ],
+      "theme": "routes",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.travel.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "lot-travel"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.travel.desk.01",
+          "rect": [
+            420,
+            191,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.travel.globe.01",
+          "rect": [
+            513,
+            151,
+            36,
+            40
+          ]
+        },
+        {
+          "id": "interior.travel.suitcase.01",
+          "rect": [
+            56,
+            276,
+            46,
+            42
+          ]
+        },
+        {
+          "id": "interior.travel.suitcase.02",
+          "rect": [
+            113,
+            283,
+            46,
+            42
+          ]
+        },
+        {
+          "id": "interior.travel.bookcase.01",
+          "rect": [
+            424,
+            96,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.travel.table.01",
+          "rect": [
+            210,
+            235,
+            68,
+            48
+          ]
+        },
+        {
+          "id": "interior.travel.chair.01",
+          "rect": [
+            230,
+            291,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.travel.plant.01",
+          "rect": [
+            540,
+            324,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.travel.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.travel.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.travel.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.travel.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.travel.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.travel.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.travel.map.01",
+          "object": "interior.travel.map.01",
+          "at": {
+            "x": 87,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.travel.map.02",
+          "object": "interior.travel.map.02",
+          "at": {
+            "x": 307,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.travel.desk.01",
+          "object": "interior.travel.desk.01",
+          "at": {
+            "x": 462,
+            "y": 257
+          }
+        },
+        {
+          "id": "anchor.interior.travel.globe.01",
+          "object": "interior.travel.globe.01",
+          "at": {
+            "x": 531,
+            "y": 214
+          }
+        },
+        {
+          "id": "anchor.interior.travel.suitcase.01",
+          "object": "interior.travel.suitcase.01",
+          "at": {
+            "x": 79,
+            "y": 341
+          }
+        },
+        {
+          "id": "anchor.interior.travel.suitcase.02",
+          "object": "interior.travel.suitcase.02",
+          "at": {
+            "x": 136,
+            "y": 348
+          }
+        },
+        {
+          "id": "anchor.interior.travel.poster.01",
+          "object": "interior.travel.poster.01",
+          "at": {
+            "x": 524,
+            "y": 202
+          }
+        },
+        {
+          "id": "anchor.interior.travel.bookcase.01",
+          "object": "interior.travel.bookcase.01",
+          "at": {
+            "x": 467,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.travel.table.01",
+          "object": "interior.travel.table.01",
+          "at": {
+            "x": 276,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.travel.board.01",
+          "object": "interior.travel.board.01",
+          "at": {
+            "x": 198,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.travel.map.01",
+          "asset": "map",
+          "x": 45,
+          "y": 22,
+          "w": 84,
+          "h": 55,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.travel.map.02",
+          "asset": "map",
+          "x": 265,
+          "y": 22,
+          "w": 84,
+          "h": 55,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.travel.desk.01",
+          "asset": "desk",
+          "x": 420,
+          "y": 191,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.travel.globe.01",
+          "asset": "globe",
+          "x": 513,
+          "y": 151,
+          "w": 36,
+          "h": 40,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.travel.suitcase.01",
+          "asset": "suitcase",
+          "x": 56,
+          "y": 276,
+          "w": 46,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.travel.suitcase.02",
+          "asset": "suitcase",
+          "x": 113,
+          "y": 283,
+          "w": 46,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.travel.poster.01",
+          "asset": "poster",
+          "x": 500,
+          "y": 25,
+          "w": 47,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.travel.bookcase.01",
+          "asset": "bookcase",
+          "x": 424,
+          "y": 96,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.travel.table.01",
+          "asset": "table",
+          "x": 210,
+          "y": 235,
+          "w": 68,
+          "h": 48,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.travel.chair.01",
+          "asset": "chair",
+          "x": 230,
+          "y": 291,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.travel.board.01",
+          "asset": "board",
+          "x": 157,
+          "y": 25,
+          "w": 82,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.travel.plant.01",
+          "asset": "plant",
+          "x": 540,
+          "y": 324,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.travel.rug.01",
+          "asset": "rug",
+          "x": 277,
+          "y": 345,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        }
+      ]
+    },
+    {
+      "id": "interior.observatory",
+      "kind": "commercial",
+      "lot": "lot-observatory",
+      "owners": [
+        "owl"
+      ],
+      "palette": [
+        "#8895b5",
+        "#373b67",
+        "#dee7e8"
+      ],
+      "theme": "stars",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.observatory.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "lot-observatory"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.observatory.telescope.01",
+          "rect": [
+            265,
+            154,
+            69,
+            40
+          ]
+        },
+        {
+          "id": "interior.observatory.globe.01",
+          "rect": [
+            89,
+            223,
+            36,
+            40
+          ]
+        },
+        {
+          "id": "interior.observatory.bookcase.01",
+          "rect": [
+            470,
+            95,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.observatory.desk.01",
+          "rect": [
+            402,
+            278,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.observatory.shelf.01",
+          "rect": [
+            54,
+            96,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.observatory.chair.01",
+          "rect": [
+            429,
+            333,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.observatory.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.observatory.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.observatory.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.observatory.host",
+          "x": 412,
+          "y": 354
+        },
+        {
+          "id": "interior.observatory.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.observatory.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.observatory.telescope.01",
+          "object": "interior.observatory.telescope.01",
+          "at": {
+            "x": 300,
+            "y": 217
+          }
+        },
+        {
+          "id": "anchor.interior.observatory.globe.01",
+          "object": "interior.observatory.globe.01",
+          "at": {
+            "x": 107,
+            "y": 286
+          }
+        },
+        {
+          "id": "anchor.interior.observatory.bookcase.01",
+          "object": "interior.observatory.bookcase.01",
+          "at": {
+            "x": 513,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.observatory.desk.01",
+          "object": "interior.observatory.desk.01",
+          "at": {
+            "x": 476,
+            "y": 344
+          }
+        },
+        {
+          "id": "anchor.interior.observatory.star.01",
+          "object": "interior.observatory.star.01",
+          "at": {
+            "x": 228,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.observatory.map.01",
+          "object": "interior.observatory.map.01",
+          "at": {
+            "x": 399,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.observatory.shelf.01",
+          "object": "interior.observatory.shelf.01",
+          "at": {
+            "x": 99,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.observatory.window.01",
+          "asset": "window",
+          "x": 36,
+          "y": 24,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.observatory.window.02",
+          "asset": "window",
+          "x": 521,
+          "y": 24,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.observatory.telescope.01",
+          "asset": "telescope",
+          "x": 265,
+          "y": 154,
+          "w": 69,
+          "h": 40,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.observatory.globe.01",
+          "asset": "globe",
+          "x": 89,
+          "y": 223,
+          "w": 36,
+          "h": 40,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.observatory.bookcase.01",
+          "asset": "bookcase",
+          "x": 470,
+          "y": 95,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.observatory.desk.01",
+          "asset": "desk",
+          "x": 402,
+          "y": 278,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.observatory.star.01",
+          "asset": "star",
+          "x": 210,
+          "y": 34,
+          "w": 35,
+          "h": 35,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.observatory.map.01",
+          "asset": "map",
+          "x": 357,
+          "y": 25,
+          "w": 84,
+          "h": 55,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.observatory.shelf.01",
+          "asset": "shelf",
+          "x": 54,
+          "y": 96,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.observatory.chair.01",
+          "asset": "chair",
+          "x": 429,
+          "y": 333,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.observatory.rug.01",
+          "asset": "rug",
+          "x": 269,
+          "y": 329,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.observatory.lamp.01",
+          "asset": "lamp",
+          "x": 545,
+          "y": 272,
+          "w": 27,
+          "h": 30,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        }
+      ]
+    },
+    {
+      "id": "interior.rabbit",
+      "kind": "home",
+      "lot": "home-01",
+      "owners": [
+        "rabbit"
+      ],
+      "palette": [
+        "#bad7dd",
+        "#527b93",
+        "#fff1d2"
+      ],
+      "theme": "maps",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.rabbit.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-01"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.rabbit.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.rabbit.desk.01",
+          "rect": [
+            62,
+            182,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.rabbit.globe.01",
+          "rect": [
+            148,
+            189,
+            36,
+            40
+          ]
+        },
+        {
+          "id": "interior.rabbit.sofa.01",
+          "rect": [
+            390,
+            242,
+            106,
+            44
+          ]
+        },
+        {
+          "id": "interior.rabbit.plant.01",
+          "rect": [
+            535,
+            309,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.rabbit.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.rabbit.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.rabbit.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.rabbit.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.rabbit.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.rabbit.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.rabbit.bed.01",
+          "object": "interior.rabbit.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.rabbit.map.01",
+          "object": "interior.rabbit.map.01",
+          "at": {
+            "x": 111,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.rabbit.desk.01",
+          "object": "interior.rabbit.desk.01",
+          "at": {
+            "x": 104,
+            "y": 296
+          }
+        },
+        {
+          "id": "anchor.interior.rabbit.globe.01",
+          "object": "interior.rabbit.globe.01",
+          "at": {
+            "x": 198,
+            "y": 252
+          }
+        },
+        {
+          "id": "anchor.interior.rabbit.sofa.01",
+          "object": "interior.rabbit.sofa.01",
+          "at": {
+            "x": 443,
+            "y": 309
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.rabbit.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.rabbit.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.rabbit.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.rabbit.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.rabbit.map.01",
+          "asset": "map",
+          "x": 69,
+          "y": 25,
+          "w": 84,
+          "h": 55,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.rabbit.desk.01",
+          "asset": "desk",
+          "x": 62,
+          "y": 182,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.rabbit.globe.01",
+          "asset": "globe",
+          "x": 148,
+          "y": 189,
+          "w": 36,
+          "h": 40,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.rabbit.sofa.01",
+          "asset": "sofa",
+          "x": 390,
+          "y": 242,
+          "w": 106,
+          "h": 44,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.rabbit.plant.01",
+          "asset": "plant",
+          "x": 535,
+          "y": 309,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        }
+      ],
+      "variant": 1
+    },
+    {
+      "id": "interior.dog",
+      "kind": "home",
+      "lot": "home-02",
+      "owners": [
+        "dog"
+      ],
+      "palette": [
+        "#eed1a3",
+        "#6b7d9a",
+        "#fbefd6"
+      ],
+      "theme": "visits",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.dog.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-02"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.dog.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.dog.ball.01",
+          "rect": [
+            113,
+            280,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.dog.sofa.01",
+          "rect": [
+            389,
+            243,
+            106,
+            44
+          ]
+        },
+        {
+          "id": "interior.dog.table.01",
+          "rect": [
+            241,
+            190,
+            68,
+            48
+          ]
+        },
+        {
+          "id": "interior.dog.chair.01",
+          "rect": [
+            255,
+            244,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.dog.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.dog.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.dog.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.dog.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.dog.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.dog.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.dog.bed.01",
+          "object": "interior.dog.bed.01",
+          "at": {
+            "x": 129,
+            "y": 320
+          }
+        },
+        {
+          "id": "anchor.interior.dog.ball.01",
+          "object": "interior.dog.ball.01",
+          "at": {
+            "x": 127,
+            "y": 331
+          }
+        },
+        {
+          "id": "anchor.interior.dog.sofa.01",
+          "object": "interior.dog.sofa.01",
+          "at": {
+            "x": 442,
+            "y": 310
+          }
+        },
+        {
+          "id": "anchor.interior.dog.table.01",
+          "object": "interior.dog.table.01",
+          "at": {
+            "x": 307,
+            "y": 261
+          }
+        },
+        {
+          "id": "anchor.interior.dog.poster.01",
+          "object": "interior.dog.poster.01",
+          "at": {
+            "x": 92,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.dog.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.dog.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.dog.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.dog.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.dog.ball.01",
+          "asset": "ball",
+          "x": 113,
+          "y": 280,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.dog.sofa.01",
+          "asset": "sofa",
+          "x": 389,
+          "y": 243,
+          "w": 106,
+          "h": 44,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.dog.table.01",
+          "asset": "table",
+          "x": 241,
+          "y": 190,
+          "w": 68,
+          "h": 48,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.dog.chair.01",
+          "asset": "chair",
+          "x": 255,
+          "y": 244,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.dog.poster.01",
+          "asset": "poster",
+          "x": 68,
+          "y": 25,
+          "w": 47,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        }
+      ],
+      "variant": 2
+    },
+    {
+      "id": "interior.squirrel",
+      "kind": "home",
+      "lot": "home-03",
+      "owners": [
+        "squirrel"
+      ],
+      "palette": [
+        "#bdd1a4",
+        "#7d6650",
+        "#fff0ca"
+      ],
+      "theme": "music",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.squirrel.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-03"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.squirrel.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.squirrel.guitar.01",
+          "rect": [
+            84,
+            173,
+            30,
+            55
+          ]
+        },
+        {
+          "id": "interior.squirrel.shelf.01",
+          "rect": [
+            400,
+            115,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.squirrel.piano.01",
+          "rect": [
+            442,
+            268,
+            86,
+            45
+          ]
+        },
+        {
+          "id": "interior.squirrel.basket.01",
+          "rect": [
+            148,
+            277,
+            38,
+            32
+          ]
+        },
+        {
+          "id": "interior.squirrel.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.squirrel.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.squirrel.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.squirrel.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.squirrel.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.squirrel.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.squirrel.bed.01",
+          "object": "interior.squirrel.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.squirrel.guitar.01",
+          "object": "interior.squirrel.guitar.01",
+          "at": {
+            "x": 99,
+            "y": 299
+          }
+        },
+        {
+          "id": "anchor.interior.squirrel.shelf.01",
+          "object": "interior.squirrel.shelf.01",
+          "at": {
+            "x": 445,
+            "y": 172
+          }
+        },
+        {
+          "id": "anchor.interior.squirrel.clock.01",
+          "object": "interior.squirrel.clock.01",
+          "at": {
+            "x": 303,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.squirrel.piano.01",
+          "object": "interior.squirrel.piano.01",
+          "at": {
+            "x": 485,
+            "y": 336
+          }
+        },
+        {
+          "id": "anchor.interior.squirrel.basket.01",
+          "object": "interior.squirrel.basket.01",
+          "at": {
+            "x": 167,
+            "y": 332
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.squirrel.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.squirrel.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.squirrel.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.squirrel.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.squirrel.guitar.01",
+          "asset": "guitar",
+          "x": 84,
+          "y": 173,
+          "w": 30,
+          "h": 55,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.squirrel.shelf.01",
+          "asset": "shelf",
+          "x": 400,
+          "y": 115,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.squirrel.clock.01",
+          "asset": "clock",
+          "x": 287,
+          "y": 27,
+          "w": 32,
+          "h": 32,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.squirrel.piano.01",
+          "asset": "piano",
+          "x": 442,
+          "y": 268,
+          "w": 86,
+          "h": 45,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.squirrel.basket.01",
+          "asset": "basket",
+          "x": 148,
+          "y": 277,
+          "w": 38,
+          "h": 32,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        }
+      ],
+      "variant": 3
+    },
+    {
+      "id": "interior.cat",
+      "kind": "home",
+      "lot": "home-04",
+      "owners": [
+        "cat"
+      ],
+      "palette": [
+        "#e9bdac",
+        "#9d4c50",
+        "#fff0cd"
+      ],
+      "theme": "cooking",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.cat.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-04"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.cat.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.cat.stove.01",
+          "rect": [
+            492,
+            149,
+            62,
+            42
+          ]
+        },
+        {
+          "id": "interior.cat.sink.01",
+          "rect": [
+            412,
+            149,
+            49,
+            38
+          ]
+        },
+        {
+          "id": "interior.cat.shelf.01",
+          "rect": [
+            398,
+            96,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.cat.dish.01",
+          "rect": [
+            298,
+            208,
+            32,
+            28
+          ]
+        },
+        {
+          "id": "interior.cat.table.01",
+          "rect": [
+            226,
+            242,
+            68,
+            48
+          ]
+        },
+        {
+          "id": "interior.cat.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.cat.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.cat.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.cat.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.cat.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.cat.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.cat.bed.01",
+          "object": "interior.cat.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.cat.stove.01",
+          "object": "interior.cat.stove.01",
+          "at": {
+            "x": 523,
+            "y": 214
+          }
+        },
+        {
+          "id": "anchor.interior.cat.sink.01",
+          "object": "interior.cat.sink.01",
+          "at": {
+            "x": 437,
+            "y": 210
+          }
+        },
+        {
+          "id": "anchor.interior.cat.shelf.01",
+          "object": "interior.cat.shelf.01",
+          "at": {
+            "x": 475,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.cat.dish.01",
+          "object": "interior.cat.dish.01",
+          "at": {
+            "x": 314,
+            "y": 259
+          }
+        },
+        {
+          "id": "anchor.interior.cat.table.01",
+          "object": "interior.cat.table.01",
+          "at": {
+            "x": 260,
+            "y": 313
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.cat.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.cat.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cat.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.cat.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.cat.stove.01",
+          "asset": "stove",
+          "x": 492,
+          "y": 149,
+          "w": 62,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cat.sink.01",
+          "asset": "sink",
+          "x": 412,
+          "y": 149,
+          "w": 49,
+          "h": 38,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cat.shelf.01",
+          "asset": "shelf",
+          "x": 398,
+          "y": 96,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cat.dish.01",
+          "asset": "dish",
+          "x": 298,
+          "y": 208,
+          "w": 32,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.cat.table.01",
+          "asset": "table",
+          "x": 226,
+          "y": 242,
+          "w": 68,
+          "h": 48,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        }
+      ],
+      "variant": 4
+    },
+    {
+      "id": "interior.camel",
+      "kind": "home",
+      "lot": "home-05",
+      "owners": [
+        "camel"
+      ],
+      "palette": [
+        "#e5c4a0",
+        "#a37158",
+        "#f8e9c7"
+      ],
+      "theme": "journeys",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.camel.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-05"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.camel.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.camel.suitcase.01",
+          "rect": [
+            90,
+            269,
+            46,
+            42
+          ]
+        },
+        {
+          "id": "interior.camel.globe.01",
+          "rect": [
+            459,
+            195,
+            36,
+            40
+          ]
+        },
+        {
+          "id": "interior.camel.chair.01",
+          "rect": [
+            256,
+            266,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.camel.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.camel.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.camel.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.camel.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.camel.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.camel.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.camel.bed.01",
+          "object": "interior.camel.bed.01",
+          "at": {
+            "x": 121,
+            "y": 322
+          }
+        },
+        {
+          "id": "anchor.interior.camel.map.01",
+          "object": "interior.camel.map.01",
+          "at": {
+            "x": 442,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.camel.suitcase.01",
+          "object": "interior.camel.suitcase.01",
+          "at": {
+            "x": 113,
+            "y": 334
+          }
+        },
+        {
+          "id": "anchor.interior.camel.globe.01",
+          "object": "interior.camel.globe.01",
+          "at": {
+            "x": 477,
+            "y": 258
+          }
+        },
+        {
+          "id": "anchor.interior.camel.poster.01",
+          "object": "interior.camel.poster.01",
+          "at": {
+            "x": 104,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.camel.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.camel.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.camel.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.camel.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.camel.map.01",
+          "asset": "map",
+          "x": 400,
+          "y": 25,
+          "w": 84,
+          "h": 55,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.camel.suitcase.01",
+          "asset": "suitcase",
+          "x": 90,
+          "y": 269,
+          "w": 46,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.camel.globe.01",
+          "asset": "globe",
+          "x": 459,
+          "y": 195,
+          "w": 36,
+          "h": 40,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.camel.poster.01",
+          "asset": "poster",
+          "x": 80,
+          "y": 25,
+          "w": 47,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.camel.chair.01",
+          "asset": "chair",
+          "x": 256,
+          "y": 266,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        }
+      ],
+      "variant": 5
+    },
+    {
+      "id": "interior.goat",
+      "kind": "home",
+      "lot": "home-06",
+      "owners": [
+        "goat"
+      ],
+      "palette": [
+        "#d6c6d9",
+        "#786b86",
+        "#fff1dd"
+      ],
+      "theme": "stories",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.goat.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-06"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.goat.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.goat.sofa.01",
+          "rect": [
+            390,
+            236,
+            106,
+            44
+          ]
+        },
+        {
+          "id": "interior.goat.bookcase.01",
+          "rect": [
+            66,
+            110,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.goat.table.01",
+          "rect": [
+            208,
+            226,
+            68,
+            48
+          ]
+        },
+        {
+          "id": "interior.goat.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.goat.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.goat.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.goat.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.goat.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.goat.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.goat.bed.01",
+          "object": "interior.goat.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.goat.sofa.01",
+          "object": "interior.goat.sofa.01",
+          "at": {
+            "x": 443,
+            "y": 303
+          }
+        },
+        {
+          "id": "anchor.interior.goat.bookcase.01",
+          "object": "interior.goat.bookcase.01",
+          "at": {
+            "x": 109,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.goat.table.01",
+          "object": "interior.goat.table.01",
+          "at": {
+            "x": 242,
+            "y": 297
+          }
+        },
+        {
+          "id": "anchor.interior.goat.poster.01",
+          "object": "interior.goat.poster.01",
+          "at": {
+            "x": 446,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.goat.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.goat.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.goat.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.goat.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.goat.sofa.01",
+          "asset": "sofa",
+          "x": 390,
+          "y": 236,
+          "w": 106,
+          "h": 44,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.goat.bookcase.01",
+          "asset": "bookcase",
+          "x": 66,
+          "y": 110,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.goat.lamp.01",
+          "asset": "lamp",
+          "x": 366,
+          "y": 235,
+          "w": 27,
+          "h": 30,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.goat.table.01",
+          "asset": "table",
+          "x": 208,
+          "y": 226,
+          "w": 68,
+          "h": 48,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.goat.poster.01",
+          "asset": "poster",
+          "x": 422,
+          "y": 25,
+          "w": 47,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        }
+      ],
+      "variant": 6
+    },
+    {
+      "id": "interior.butterfly",
+      "kind": "home",
+      "lot": "home-07",
+      "owners": [
+        "butterfly"
+      ],
+      "palette": [
+        "#f2cbd8",
+        "#9b6b9b",
+        "#fff5d5"
+      ],
+      "theme": "plans",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.butterfly.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-07"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.butterfly.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.butterfly.desk.01",
+          "rect": [
+            405,
+            212,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.butterfly.plant.01",
+          "rect": [
+            88,
+            222,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.butterfly.plant.02",
+          "rect": [
+            523,
+            277,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.butterfly.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.butterfly.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.butterfly.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.butterfly.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.butterfly.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.butterfly.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.butterfly.bed.01",
+          "object": "interior.butterfly.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.butterfly.desk.01",
+          "object": "interior.butterfly.desk.01",
+          "at": {
+            "x": 447,
+            "y": 278
+          }
+        },
+        {
+          "id": "anchor.interior.butterfly.board.01",
+          "object": "interior.butterfly.board.01",
+          "at": {
+            "x": 423,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.butterfly.star.01",
+          "object": "interior.butterfly.star.01",
+          "at": {
+            "x": 152,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.butterfly.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.butterfly.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.butterfly.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.butterfly.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.butterfly.desk.01",
+          "asset": "desk",
+          "x": 405,
+          "y": 212,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.butterfly.board.01",
+          "asset": "board",
+          "x": 382,
+          "y": 26,
+          "w": 82,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.butterfly.plant.01",
+          "asset": "plant",
+          "x": 88,
+          "y": 222,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.butterfly.plant.02",
+          "asset": "plant",
+          "x": 523,
+          "y": 277,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.butterfly.star.01",
+          "asset": "star",
+          "x": 134,
+          "y": 35,
+          "w": 35,
+          "h": 35,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        }
+      ],
+      "variant": 7
+    },
+    {
+      "id": "interior.otter",
+      "kind": "home",
+      "lot": "home-08",
+      "owners": [
+        "otter"
+      ],
+      "palette": [
+        "#afd9d7",
+        "#427f8b",
+        "#f4eacb"
+      ],
+      "theme": "stories",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.otter.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-08"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.otter.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.otter.bookcase.01",
+          "rect": [
+            60,
+            106,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.otter.film.01",
+          "rect": [
+            209,
+            245,
+            35,
+            31
+          ]
+        },
+        {
+          "id": "interior.otter.sofa.01",
+          "rect": [
+            384,
+            252,
+            106,
+            44
+          ]
+        },
+        {
+          "id": "interior.otter.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.otter.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.otter.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.otter.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.otter.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.otter.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.otter.bed.01",
+          "object": "interior.otter.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.otter.bookcase.01",
+          "object": "interior.otter.bookcase.01",
+          "at": {
+            "x": 103,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.otter.film.01",
+          "object": "interior.otter.film.01",
+          "at": {
+            "x": 227,
+            "y": 299
+          }
+        },
+        {
+          "id": "anchor.interior.otter.sofa.01",
+          "object": "interior.otter.sofa.01",
+          "at": {
+            "x": 437,
+            "y": 319
+          }
+        },
+        {
+          "id": "anchor.interior.otter.poster.01",
+          "object": "interior.otter.poster.01",
+          "at": {
+            "x": 422,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.otter.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.otter.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.otter.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.otter.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.otter.bookcase.01",
+          "asset": "bookcase",
+          "x": 60,
+          "y": 106,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.otter.film.01",
+          "asset": "film",
+          "x": 209,
+          "y": 245,
+          "w": 35,
+          "h": 31,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.otter.sofa.01",
+          "asset": "sofa",
+          "x": 384,
+          "y": 252,
+          "w": 106,
+          "h": 44,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.otter.lamp.01",
+          "asset": "lamp",
+          "x": 489,
+          "y": 204,
+          "w": 27,
+          "h": 30,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.otter.poster.01",
+          "asset": "poster",
+          "x": 398,
+          "y": 25,
+          "w": 47,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        }
+      ],
+      "variant": 8
+    },
+    {
+      "id": "interior.beaver",
+      "kind": "home",
+      "lot": "home-09",
+      "owners": [
+        "beaver"
+      ],
+      "palette": [
+        "#ceb5a2",
+        "#765a50",
+        "#f3e8cb"
+      ],
+      "theme": "repairs",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.beaver.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-09"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.beaver.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.beaver.tools.01",
+          "rect": [
+            408,
+            96,
+            70,
+            42
+          ]
+        },
+        {
+          "id": "interior.beaver.desk.01",
+          "rect": [
+            389,
+            237,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.beaver.crate.01",
+          "rect": [
+            86,
+            291,
+            45,
+            34
+          ]
+        },
+        {
+          "id": "interior.beaver.machine.01",
+          "rect": [
+            128,
+            178,
+            72,
+            54
+          ]
+        },
+        {
+          "id": "interior.beaver.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.beaver.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.beaver.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.beaver.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.beaver.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.beaver.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.beaver.bed.01",
+          "object": "interior.beaver.bed.01",
+          "at": {
+            "x": 153,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.beaver.tools.01",
+          "object": "interior.beaver.tools.01",
+          "at": {
+            "x": 443,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.beaver.desk.01",
+          "object": "interior.beaver.desk.01",
+          "at": {
+            "x": 431,
+            "y": 303
+          }
+        },
+        {
+          "id": "anchor.interior.beaver.crate.01",
+          "object": "interior.beaver.crate.01",
+          "at": {
+            "x": 109,
+            "y": 348
+          }
+        },
+        {
+          "id": "anchor.interior.beaver.machine.01",
+          "object": "interior.beaver.machine.01",
+          "at": {
+            "x": 196,
+            "y": 255
+          }
+        },
+        {
+          "id": "anchor.interior.beaver.board.01",
+          "object": "interior.beaver.board.01",
+          "at": {
+            "x": 98,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.beaver.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.beaver.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.beaver.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.beaver.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.beaver.tools.01",
+          "asset": "tools",
+          "x": 408,
+          "y": 96,
+          "w": 70,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.beaver.desk.01",
+          "asset": "desk",
+          "x": 389,
+          "y": 237,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.beaver.crate.01",
+          "asset": "crate",
+          "x": 86,
+          "y": 291,
+          "w": 45,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.beaver.machine.01",
+          "asset": "machine",
+          "x": 128,
+          "y": 178,
+          "w": 72,
+          "h": 54,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.beaver.board.01",
+          "asset": "board",
+          "x": 57,
+          "y": 27,
+          "w": 82,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        }
+      ],
+      "variant": 9
+    },
+    {
+      "id": "interior.wolf",
+      "kind": "home",
+      "lot": "home-10",
+      "owners": [
+        "wolf"
+      ],
+      "palette": [
+        "#c2c8ca",
+        "#5e626a",
+        "#f7eacc"
+      ],
+      "theme": "choices",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.wolf.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-10"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.wolf.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.wolf.desk.01",
+          "rect": [
+            389,
+            220,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.wolf.bookcase.01",
+          "rect": [
+            57,
+            125,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.wolf.chair.01",
+          "rect": [
+            262,
+            267,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.wolf.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.wolf.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.wolf.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.wolf.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.wolf.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.wolf.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.wolf.bed.01",
+          "object": "interior.wolf.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.wolf.map.01",
+          "object": "interior.wolf.map.01",
+          "at": {
+            "x": 136,
+            "y": 178
+          }
+        },
+        {
+          "id": "anchor.interior.wolf.desk.01",
+          "object": "interior.wolf.desk.01",
+          "at": {
+            "x": 431,
+            "y": 286
+          }
+        },
+        {
+          "id": "anchor.interior.wolf.bookcase.01",
+          "object": "interior.wolf.bookcase.01",
+          "at": {
+            "x": 100,
+            "y": 184
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.wolf.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.wolf.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.wolf.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.wolf.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.wolf.map.01",
+          "asset": "map",
+          "x": 80,
+          "y": 26,
+          "w": 84,
+          "h": 55,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.wolf.desk.01",
+          "asset": "desk",
+          "x": 389,
+          "y": 220,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.wolf.bookcase.01",
+          "asset": "bookcase",
+          "x": 57,
+          "y": 125,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.wolf.chair.01",
+          "asset": "chair",
+          "x": 262,
+          "y": 267,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.wolf.lamp.01",
+          "asset": "lamp",
+          "x": 471,
+          "y": 190,
+          "w": 27,
+          "h": 30,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        }
+      ],
+      "variant": 10
+    },
+    {
+      "id": "interior.elephant",
+      "kind": "home",
+      "lot": "home-11",
+      "owners": [
+        "elephant"
+      ],
+      "palette": [
+        "#b7bdd3",
+        "#52607b",
+        "#f3e6cf"
+      ],
+      "theme": "history",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.elephant.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-11"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.elephant.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.elephant.bookcase.01",
+          "rect": [
+            48,
+            100,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.elephant.bookcase.02",
+          "rect": [
+            151,
+            100,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.elephant.desk.01",
+          "rect": [
+            406,
+            222,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.elephant.globe.01",
+          "rect": [
+            283,
+            196,
+            36,
+            40
+          ]
+        },
+        {
+          "id": "interior.elephant.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.elephant.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.elephant.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.elephant.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.elephant.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.elephant.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.elephant.bed.01",
+          "object": "interior.elephant.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.elephant.bookcase.01",
+          "object": "interior.elephant.bookcase.01",
+          "at": {
+            "x": 91,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.elephant.bookcase.02",
+          "object": "interior.elephant.bookcase.02",
+          "at": {
+            "x": 194,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.elephant.desk.01",
+          "object": "interior.elephant.desk.01",
+          "at": {
+            "x": 448,
+            "y": 288
+          }
+        },
+        {
+          "id": "anchor.interior.elephant.map.01",
+          "object": "interior.elephant.map.01",
+          "at": {
+            "x": 456,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.elephant.globe.01",
+          "object": "interior.elephant.globe.01",
+          "at": {
+            "x": 301,
+            "y": 259
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.elephant.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.elephant.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.elephant.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.elephant.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.elephant.bookcase.01",
+          "asset": "bookcase",
+          "x": 48,
+          "y": 100,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.elephant.bookcase.02",
+          "asset": "bookcase",
+          "x": 151,
+          "y": 100,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.elephant.desk.01",
+          "asset": "desk",
+          "x": 406,
+          "y": 222,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.elephant.map.01",
+          "asset": "map",
+          "x": 414,
+          "y": 25,
+          "w": 84,
+          "h": 55,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.elephant.globe.01",
+          "asset": "globe",
+          "x": 283,
+          "y": 196,
+          "w": 36,
+          "h": 40,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        }
+      ],
+      "variant": 11
+    },
+    {
+      "id": "interior.parrot",
+      "kind": "home",
+      "lot": "home-12",
+      "owners": [
+        "parrot"
+      ],
+      "palette": [
+        "#e7b6aa",
+        "#8f6677",
+        "#fff0d4"
+      ],
+      "theme": "news",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.parrot.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-12"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.parrot.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.parrot.desk.01",
+          "rect": [
+            393,
+            237,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.parrot.letter.01",
+          "rect": [
+            108,
+            215,
+            32,
+            28
+          ]
+        },
+        {
+          "id": "interior.parrot.shelf.01",
+          "rect": [
+            71,
+            109,
+            90,
+            34
+          ]
+        },
+        {
+          "id": "interior.parrot.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.parrot.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.parrot.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.parrot.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.parrot.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.parrot.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.parrot.bed.01",
+          "object": "interior.parrot.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.parrot.board.01",
+          "object": "interior.parrot.board.01",
+          "at": {
+            "x": 420,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.parrot.desk.01",
+          "object": "interior.parrot.desk.01",
+          "at": {
+            "x": 435,
+            "y": 303
+          }
+        },
+        {
+          "id": "anchor.interior.parrot.letter.01",
+          "object": "interior.parrot.letter.01",
+          "at": {
+            "x": 140,
+            "y": 294
+          }
+        },
+        {
+          "id": "anchor.interior.parrot.shelf.01",
+          "object": "interior.parrot.shelf.01",
+          "at": {
+            "x": 116,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.parrot.poster.01",
+          "object": "interior.parrot.poster.01",
+          "at": {
+            "x": 136,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.parrot.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.parrot.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.parrot.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.parrot.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.parrot.board.01",
+          "asset": "board",
+          "x": 379,
+          "y": 27,
+          "w": 82,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.parrot.desk.01",
+          "asset": "desk",
+          "x": 393,
+          "y": 237,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.parrot.letter.01",
+          "asset": "letter",
+          "x": 108,
+          "y": 215,
+          "w": 32,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.parrot.shelf.01",
+          "asset": "shelf",
+          "x": 71,
+          "y": 109,
+          "w": 90,
+          "h": 34,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.parrot.poster.01",
+          "asset": "poster",
+          "x": 112,
+          "y": 25,
+          "w": 47,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        }
+      ],
+      "variant": 12
+    },
+    {
+      "id": "interior.octopus",
+      "kind": "home",
+      "lot": "home-13",
+      "owners": [
+        "octopus"
+      ],
+      "palette": [
+        "#c9bbdc",
+        "#6b5890",
+        "#f5e8d7"
+      ],
+      "theme": "experiments",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.octopus.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-13"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.octopus.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.octopus.machine.01",
+          "rect": [
+            63,
+            184,
+            72,
+            54
+          ]
+        },
+        {
+          "id": "interior.octopus.machine.02",
+          "rect": [
+            491,
+            217,
+            72,
+            54
+          ]
+        },
+        {
+          "id": "interior.octopus.tools.01",
+          "rect": [
+            394,
+            98,
+            70,
+            42
+          ]
+        },
+        {
+          "id": "interior.octopus.desk.01",
+          "rect": [
+            228,
+            237,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.octopus.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.octopus.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.octopus.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.octopus.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.octopus.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.octopus.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.octopus.bed.01",
+          "object": "interior.octopus.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.octopus.machine.01",
+          "object": "interior.octopus.machine.01",
+          "at": {
+            "x": 123,
+            "y": 303
+          }
+        },
+        {
+          "id": "anchor.interior.octopus.machine.02",
+          "object": "interior.octopus.machine.02",
+          "at": {
+            "x": 527,
+            "y": 294
+          }
+        },
+        {
+          "id": "anchor.interior.octopus.tools.01",
+          "object": "interior.octopus.tools.01",
+          "at": {
+            "x": 429,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.octopus.desk.01",
+          "object": "interior.octopus.desk.01",
+          "at": {
+            "x": 270,
+            "y": 303
+          }
+        },
+        {
+          "id": "anchor.interior.octopus.board.01",
+          "object": "interior.octopus.board.01",
+          "at": {
+            "x": 95,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.octopus.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.octopus.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.octopus.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.octopus.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.octopus.machine.01",
+          "asset": "machine",
+          "x": 63,
+          "y": 184,
+          "w": 72,
+          "h": 54,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.octopus.machine.02",
+          "asset": "machine",
+          "x": 491,
+          "y": 217,
+          "w": 72,
+          "h": 54,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.octopus.tools.01",
+          "asset": "tools",
+          "x": 394,
+          "y": 98,
+          "w": 70,
+          "h": 42,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.octopus.desk.01",
+          "asset": "desk",
+          "x": 228,
+          "y": 237,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.octopus.board.01",
+          "asset": "board",
+          "x": 54,
+          "y": 25,
+          "w": 82,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        }
+      ],
+      "variant": 13
+    },
+    {
+      "id": "interior.raven",
+      "kind": "home",
+      "lot": "home-14",
+      "owners": [
+        "raven"
+      ],
+      "palette": [
+        "#bec1ca",
+        "#4b4d65",
+        "#f5e8cf"
+      ],
+      "theme": "debate",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.raven.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-14"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.raven.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.raven.sofa.01",
+          "rect": [
+            390,
+            232,
+            106,
+            44
+          ]
+        },
+        {
+          "id": "interior.raven.chair.01",
+          "rect": [
+            108,
+            264,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "interior.raven.table.01",
+          "rect": [
+            229,
+            219,
+            68,
+            48
+          ]
+        },
+        {
+          "id": "interior.raven.bookcase.01",
+          "rect": [
+            63,
+            100,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.raven.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.raven.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.raven.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.raven.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.raven.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.raven.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.raven.bed.01",
+          "object": "interior.raven.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.raven.sofa.01",
+          "object": "interior.raven.sofa.01",
+          "at": {
+            "x": 443,
+            "y": 299
+          }
+        },
+        {
+          "id": "anchor.interior.raven.table.01",
+          "object": "interior.raven.table.01",
+          "at": {
+            "x": 263,
+            "y": 290
+          }
+        },
+        {
+          "id": "anchor.interior.raven.bookcase.01",
+          "object": "interior.raven.bookcase.01",
+          "at": {
+            "x": 106,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.raven.board.01",
+          "object": "interior.raven.board.01",
+          "at": {
+            "x": 460,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.raven.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.raven.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.raven.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.raven.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.raven.sofa.01",
+          "asset": "sofa",
+          "x": 390,
+          "y": 232,
+          "w": 106,
+          "h": 44,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.raven.chair.01",
+          "asset": "chair",
+          "x": 108,
+          "y": 264,
+          "w": 28,
+          "h": 28,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        },
+        {
+          "id": "interior.raven.table.01",
+          "asset": "table",
+          "x": 229,
+          "y": 219,
+          "w": 68,
+          "h": 48,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.raven.bookcase.01",
+          "asset": "bookcase",
+          "x": 63,
+          "y": 100,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.raven.board.01",
+          "asset": "board",
+          "x": 419,
+          "y": 25,
+          "w": 82,
+          "h": 50,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        }
+      ],
+      "variant": 14
+    },
+    {
+      "id": "interior.owl",
+      "kind": "home",
+      "lot": "home-15",
+      "owners": [
+        "owl"
+      ],
+      "palette": [
+        "#9eafce",
+        "#3d4469",
+        "#e9e9d8"
+      ],
+      "theme": "astronomy",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.owl.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-15"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.owl.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.owl.telescope.01",
+          "rect": [
+            395,
+            177,
+            69,
+            40
+          ]
+        },
+        {
+          "id": "interior.owl.bookcase.01",
+          "rect": [
+            61,
+            99,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.owl.desk.01",
+          "rect": [
+            228,
+            231,
+            84,
+            43
+          ]
+        },
+        {
+          "id": "interior.owl.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.owl.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.owl.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.owl.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.owl.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.owl.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.owl.bed.01",
+          "object": "interior.owl.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.owl.telescope.01",
+          "object": "interior.owl.telescope.01",
+          "at": {
+            "x": 430,
+            "y": 240
+          }
+        },
+        {
+          "id": "anchor.interior.owl.bookcase.01",
+          "object": "interior.owl.bookcase.01",
+          "at": {
+            "x": 104,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.owl.desk.01",
+          "object": "interior.owl.desk.01",
+          "at": {
+            "x": 270,
+            "y": 297
+          }
+        },
+        {
+          "id": "anchor.interior.owl.star.01",
+          "object": "interior.owl.star.01",
+          "at": {
+            "x": 412,
+            "y": 162
+          }
+        },
+        {
+          "id": "anchor.interior.owl.map.01",
+          "object": "interior.owl.map.01",
+          "at": {
+            "x": 137,
+            "y": 170
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.owl.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.owl.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.owl.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.owl.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.owl.telescope.01",
+          "asset": "telescope",
+          "x": 395,
+          "y": 177,
+          "w": 69,
+          "h": 40,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.owl.bookcase.01",
+          "asset": "bookcase",
+          "x": 61,
+          "y": 99,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.owl.desk.01",
+          "asset": "desk",
+          "x": 228,
+          "y": 231,
+          "w": 84,
+          "h": 43,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.owl.star.01",
+          "asset": "star",
+          "x": 408,
+          "y": 30,
+          "w": 35,
+          "h": 35,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.owl.map.01",
+          "asset": "map",
+          "x": 95,
+          "y": 27,
+          "w": 84,
+          "h": 55,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        }
+      ],
+      "variant": 15
+    },
+    {
+      "id": "interior.lexo",
+      "kind": "home",
+      "lot": "home-16",
+      "owners": [
+        "lexo"
+      ],
+      "palette": [
+        "#e8c19c",
+        "#ae7055",
+        "#fff0d5"
+      ],
+      "theme": "welcome",
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "assets": {
+        "floor": "shared/floor",
+        "walls": "shared/walls",
+        "furniture": "./furniture.svg"
+      },
+      "entry": {
+        "x": 320,
+        "y": 398
+      },
+      "exit": {
+        "id": "interior.lexo.exit",
+        "rect": [
+          290,
+          416,
+          60,
+          24
+        ],
+        "toLot": "home-16"
+      },
+      "walkable": [
+        30,
+        86,
+        580,
+        328
+      ],
+      "collisions": [
+        {
+          "id": "interior.lexo.bed.01",
+          "rect": [
+            70,
+            213,
+            102,
+            70
+          ]
+        },
+        {
+          "id": "interior.lexo.sofa.01",
+          "rect": [
+            387,
+            231,
+            106,
+            44
+          ]
+        },
+        {
+          "id": "interior.lexo.bookcase.01",
+          "rect": [
+            60,
+            110,
+            86,
+            36
+          ]
+        },
+        {
+          "id": "interior.lexo.table.01",
+          "rect": [
+            226,
+            218,
+            68,
+            48
+          ]
+        },
+        {
+          "id": "interior.lexo.plant.01",
+          "rect": [
+            534,
+            306,
+            32,
+            36
+          ]
+        },
+        {
+          "id": "interior.lexo.north-wall",
+          "rect": [
+            0,
+            0,
+            640,
+            86
+          ]
+        },
+        {
+          "id": "interior.lexo.west-wall",
+          "rect": [
+            0,
+            0,
+            30,
+            440
+          ]
+        },
+        {
+          "id": "interior.lexo.east-wall",
+          "rect": [
+            610,
+            0,
+            30,
+            440
+          ]
+        }
+      ],
+      "npcSlots": [
+        {
+          "id": "interior.lexo.host",
+          "x": 420,
+          "y": 340
+        },
+        {
+          "id": "interior.lexo.guest",
+          "x": 230,
+          "y": 342
+        },
+        {
+          "id": "interior.lexo.companion",
+          "x": 320,
+          "y": 300
+        }
+      ],
+      "anchors": [
+        {
+          "id": "anchor.interior.lexo.bed.01",
+          "object": "interior.lexo.bed.01",
+          "at": {
+            "x": 121,
+            "y": 306
+          }
+        },
+        {
+          "id": "anchor.interior.lexo.sofa.01",
+          "object": "interior.lexo.sofa.01",
+          "at": {
+            "x": 440,
+            "y": 298
+          }
+        },
+        {
+          "id": "anchor.interior.lexo.bookcase.01",
+          "object": "interior.lexo.bookcase.01",
+          "at": {
+            "x": 103,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.lexo.map.01",
+          "object": "interior.lexo.map.01",
+          "at": {
+            "x": 125,
+            "y": 170
+          }
+        },
+        {
+          "id": "anchor.interior.lexo.table.01",
+          "object": "interior.lexo.table.01",
+          "at": {
+            "x": 260,
+            "y": 289
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "interior.lexo.window.01",
+          "asset": "window",
+          "x": 250,
+          "y": 25,
+          "w": 82,
+          "h": 48,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.lexo.bed.01",
+          "asset": "bed",
+          "x": 70,
+          "y": 213,
+          "w": 102,
+          "h": 70,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.lexo.rug.01",
+          "asset": "rug",
+          "x": 265,
+          "y": 347,
+          "w": 110,
+          "h": 58,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.lexo.cushion.01",
+          "asset": "cushion",
+          "x": 506,
+          "y": 319,
+          "w": 30,
+          "h": 26,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": false
+        },
+        {
+          "id": "interior.lexo.sofa.01",
+          "asset": "sofa",
+          "x": 387,
+          "y": 231,
+          "w": 106,
+          "h": 44,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.lexo.bookcase.01",
+          "asset": "bookcase",
+          "x": 60,
+          "y": 110,
+          "w": 86,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.lexo.map.01",
+          "asset": "map",
+          "x": 83,
+          "y": 25,
+          "w": 84,
+          "h": 55,
+          "layer": "furniture",
+          "solid": false,
+          "interactable": true
+        },
+        {
+          "id": "interior.lexo.table.01",
+          "asset": "table",
+          "x": 226,
+          "y": 218,
+          "w": 68,
+          "h": 48,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": true
+        },
+        {
+          "id": "interior.lexo.plant.01",
+          "asset": "plant",
+          "x": 534,
+          "y": 306,
+          "w": 32,
+          "h": 36,
+          "layer": "furniture",
+          "solid": true,
+          "interactable": false
+        }
+      ],
+      "variant": 16
+    }
+  ]
+}
+

@@ -16,13 +16,16 @@ canvas{display:block;width:100vw;height:100dvh;touch-action:none;image-rendering
 </head>
 <body>
 <canvas id="scene" role="img" aria-label="Prévia da Lexovila: ilha com casas, árvores, jardins, caminhos e o coelho Oliver. Use as setas ou os botões para percorrer."></canvas>
-<div class="hud"><strong>Lexovila · prévia de arte</strong><small>Setas/WASD movem Oliver. Casas, árvores e cercas têm colisões. Nenhum progresso é salvo.</small><button id="zoomOut" aria-label="Diminuir zoom">−</button> <button id="zoomIn" aria-label="Aumentar zoom">+</button></div>
+<div class="hud"><strong>Lexovila · prévia de arte</strong><a href="./interiors/preview.html">Inspecionar interiores</a><small>Setas/WASD movem Oliver. Casas, árvores e cercas têm colisões. Nenhum progresso é salvo.</small><button id="zoomOut" aria-label="Diminuir zoom">−</button> <button id="zoomIn" aria-label="Aumentar zoom">+</button></div>
 <div class="pad" aria-label="Controles de movimento"><button data-dir="up" aria-label="Andar para cima">↑</button><button data-dir="left" aria-label="Andar para a esquerda">←</button><button data-dir="down" aria-label="Andar para baixo">↓</button><button data-dir="right" aria-label="Andar para a direita">→</button></div>
 <script type="module">
 const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d',{alpha:false});
 ctx.imageSmoothingEnabled=false;
 const layout=await fetch('./layout.json').then(r=>{if(!r.ok)throw Error('Mapa indisponível');return r.json()});
 const loaded=await Promise.all(Object.entries(layout.assets).map(async([key,path])=>{const img=new Image();img.src=new URL(path,new URL('./map/layout.json',location.href)).href;await img.decode();return [key,img]}));
+const facades=await fetch('./buildings/facades.json').then(r=>r.json());
+const facadeArt=Object.fromEntries(await Promise.all(facades.facades.map(async f=>{const img=new Image();img.src=f.asset;await img.decode();return [f.id,img]})));
+const rockArt=new Image();rockArt.src='./buildings/rock.svg';await rockArt.decode();
 const art=Object.fromEntries(loaded),keys=new Set(),hero={...layout.spawn},motion={frame:0,walk:false},camera={zoom:1.55};
 const colliders=layout.objects.filter(o=>o.footprint),W=layout.size.width,H=layout.size.height;
 function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.imageSmoothingEnabled=false}
@@ -42,6 +45,8 @@ function canStand(x,y){
   const r=11;
   for(const [dx,dy] of [[-r,0],[r,0],[0,-r],[0,r]])if(!insidePolygon(x+dx,y+dy,layout.walkablePolygon))return false;
   if(layout.waterHoles.some(h=>((x-h.x)/(h.rx+r))**2+((y-h.y)/(h.ry+r))**2<1))return false;
+  if((layout.blockers||[]).some(b=>Math.hypot(x-b.x,y-b.y)<b.r+r))return false;
+  if(facades.facades.some(f=>{const [a,b,w,h]=f.footprint;return x+r>a&&x-r<a+w&&y+r>b&&y-r<b+h}))return false;
   return !colliders.some(o=>{const f=o.footprint;if(f.type==='circle')return Math.hypot(x-o.x-f.dx,y-o.y-f.dy)<f.r+r;
     return x+r>o.x+f.dx&&x-r<o.x+f.dx+f.w&&y+r>o.y+f.dy&&y-r<o.y+f.dy+f.h});
 }
@@ -64,7 +69,12 @@ function render(now){
   const ox=Math.max(0,Math.min(W-viewW,hero.x-viewW/2)),oy=Math.max(0,Math.min(H-viewH,hero.y-viewH/2));
   ctx.setTransform(dpr*zoom,0,0,dpr*zoom,-ox*dpr*zoom,-oy*dpr*zoom);
   ctx.fillStyle='#22c5cc';ctx.fillRect(ox,oy,viewW,viewH);ctx.drawImage(art.ground,0,0,W,H);
-  for(const o of [...layout.objects,{kind:'rabbit',x:hero.x,y:hero.y}].sort((a,b)=>a.y-b.y))o.kind==='rabbit'?rabbit():sprite(o);
+  const facadeItems=facades.facades.map(f=>({...f,kind:'facade',x:f.rect[0],y:f.rect[1]+f.rect[3]}));
+  const rockItems=(layout.blockers||[]).filter(b=>b.id.startsWith('rock-')||b.id.startsWith('wall-')).map(b=>({...b,kind:'rock'}));
+  for(const o of [...layout.objects,...facadeItems,...rockItems,{kind:'rabbit',x:hero.x,y:hero.y}].sort((a,b)=>a.y-b.y)){
+    if(o.kind==='rabbit')rabbit();else if(o.kind==='facade')ctx.drawImage(facadeArt[o.id],o.rect[0],o.rect[1],o.rect[2],o.rect[3]);
+    else if(o.kind==='rock')ctx.drawImage(rockArt,o.x-o.r*1.35,o.y-o.r*1.1,o.r*2.7,o.r*2.2);else sprite(o);
+  }
   requestAnimationFrame(render)
 }
 requestAnimationFrame(render);
