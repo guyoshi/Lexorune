@@ -3,9 +3,10 @@ import type {ButtonHTMLAttributes} from "react";
 import {RuneIcon} from "./RuneIcon";
 import {useUi} from "./lib/i18n";
 import "./round-audio.css";
-type Props=Omit<ButtonHTMLAttributes<HTMLButtonElement>,"children"|"aria-label"|"aria-pressed"> & {kind:"record"|"play";label:string;active?:boolean;pending?:boolean};
+type Props=Omit<ButtonHTMLAttributes<HTMLButtonElement>,"children"|"aria-label"|"aria-pressed"> & {kind:"record"|"play";label:string;active?:boolean;pending?:boolean;"data-record-mode"?:"hold"|"tap";"data-record-hint"?:string};
 export function RoundAudioButton({kind,label,active=false,pending=false,className="",...props}:Props){
- return <button {...props} type="button" className={"round-audio round-audio-"+kind+(kind==="record"?" hold-record":"")+" "+className} aria-label={label} title={label} aria-pressed={active} aria-busy={pending||undefined} data-active={active?"true":"false"} data-pending={pending?"true":"false"} data-sfx="none"><RuneIcon name={kind==="record"?"mic":active?"pause":"play"}/></button>;
+ const {locale}=useUi(),tap=kind==="record"&&props["data-record-mode"]==="tap",name=tap?(active||pending?(locale==="en-GB"?"Tap to stop":"Toque para parar"):(locale==="en-GB"?"Tap to record":"Toque para gravar")):label;
+ return <button {...props} type="button" className={"round-audio round-audio-"+kind+(kind==="record"?" hold-record":"")+" "+className} aria-label={name} title={kind==="play"?label:undefined} aria-description={props["data-record-hint"]} aria-pressed={active} aria-busy={pending||undefined} data-active={active?"true":"false"} data-pending={pending?"true":"false"} data-sfx="none"><RuneIcon name={kind==="record"?"mic":active?"pause":"play"}/>{kind==="record"&&<span className="record-activity" aria-hidden="true"><i/><i/><i/></span>}{props["data-record-hint"]&&<span className="record-gesture-hint" role="status">{props["data-record-hint"]}</span>}</button>;
 }
 export function LocalAudioButton({src,label}:{src:string;label?:string}){
  const {locale}=useUi(),en=locale==="en-GB",ref=useRef<HTMLAudioElement>(null),[playing,setPlaying]=useState(false),[error,setError]=useState(false);
