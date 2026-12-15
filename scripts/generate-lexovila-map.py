@@ -569,11 +569,21 @@ lots_out=[]
 for l in L:
     lots_out.append(dict(id=l['id'],kind=l['kind'],zone=l['zone'],owners=l.get('owners') or [],anchor={"x":l['x'],"y":l['y']},size={"w":l['w'],"h":l['h']},rect=l['rect'],door=l['door'],front=l['front'],interior=l.get('interior'),nameKey=l.get('name_key'),resident=l.get('resident'),note=l.get('note','')))
 wp=[[round(x),round(y)] for x,y in list(walk.exterior.coords)[:-1]]
+# pontos na água para brilhos do mar e rotas de peixes (só vida ambiente)
+_wr=random.Random(77);_sea=coast.buffer(300).difference(coast.buffer(40)).difference(pier.buffer(60)).difference(pier_end.buffer(80));_mn=_sea.bounds;_sp_=[]
+while len(_sp_)<70:
+    _q=Point(_wr.uniform(_mn[0],_mn[2]),_wr.uniform(_mn[1],_mn[3]))
+    if _sea.contains(_q) and 0<_q.x<W and 0<_q.y<H:_sp_.append([round(_q.x),round(_q.y)])
+_fish=[];_ring=coast.buffer(120).exterior
+for _k in range(14):
+    _t=_ring.interpolate(_wr.uniform(0,_ring.length));_u=_ring.interpolate(min(_ring.length,_ring.project(_t)+_wr.uniform(120,220)))
+    if _sea.contains(_t) and _sea.contains(_u):_fish.append([round(_t.x),round(_t.y),round(_u.x),round(_u.y)])
+WATER=dict(sparkles=_sp_,fish=_fish)
 lay=dict(old)
 lay['residents']=[dict(r,sprite=(f"../npc/{r['id']}.webp" if os.path.exists(os.path.join(OUT,'..','npc',r['id']+'.webp')) else r['sprite'])) for r in old['residents']]
 lay.update(size={"width":W,"height":H},walkablePolygon=wp,waterHoles=[dict(type="ellipse",x=q['x'],y=q['y'],rx=q['rx'],ry=q['ry']) for q in ponds]+[dict(type="ellipse",x=round(river_ls.interpolate(t).x),y=round(river_ls.interpolate(t).y),rx=30,ry=30) for t in range(0,int(river_ls.length),28)],rivers=[dict(id='river-1',width=34,points=[[x,y] for x,y in river_pts],note='riacho da lagoa noroeste até o mar; colisão por círculos em waterHoles')],spawn=spawn,objects=objects,
  blockers=blockers,lots=lots_out,paths=[{k:v for k,v in p.items() if k!='from_lot'}|{"fromLot":p['from_lot']} for p in paths],zones=zones,
- plaza=dict(x=plaza_c[0],y=plaza_c[1],r=plaza_r),culturalPlaza=dict(x=cplaza[0],y=cplaza[1],r=cplaza[2]),
+ water=WATER,plaza=dict(x=plaza_c[0],y=plaza_c[1],r=plaza_r),culturalPlaza=dict(x=cplaza[0],y=cplaza[1],r=cplaza[2]),
  expansion=dict(guide="docs/game/LEXOVILA_MAP_LOTS.md",rules="Cada lote tem âncora bottom-center (x,y), caixa rect, porta e frente. Arte nova entra no lote sem mover coordenadas; caminhos, árvores e cercas já respeitam os lotes. Lotes reserved-* são livres para novos estabelecimentos/casas.",generatedBy="scripts/generate-lexovila-map.py"))
 lay['notes']=dict(old['notes'],blockers="Campo opcional blockers: círculos com colisão (pedras temporárias e muro do platô do observatório). Substituíveis por assets mantendo id.",lots="Campos opcionais lots, paths, zones, plaza, culturalPlaza, expansion: apenas guia para a arte; não alteram jogabilidade.")
 json.dump(lay,open(os.path.join(OUT,"layout.json"),"w"),ensure_ascii=False,indent=None,separators=(",",":"))

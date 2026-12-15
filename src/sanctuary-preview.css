@@ -225,3 +225,42 @@ html[data-perf="lite"] .sanctuary-moon,html[data-perf="lite"] .sanctuary-glows{m
 
 @keyframes sanctuary-title{0%{opacity:0;transform:translateY(8px) scale(.96)}25%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.sanctuary-intro h2{animation:none}}
+
+/* ---- vida ambiente (LexovilaLife) ---- */
+.lv-water,.lv-air{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.lv-water{z-index:1}.lv-air{z-index:40000}
+.lv-air i,.lv-water i,.lv-bird{position:absolute;display:block}
+.lv-spark{width:7px;height:2px;margin:-1px 0 0 -3px;border-radius:2px;background:#fff;opacity:0;animation:lv-spark 3s ease-in-out infinite}
+@keyframes lv-spark{0%,100%{opacity:0;transform:scaleX(.3)}50%{opacity:.85;transform:scaleX(1)}}
+.lv-fish{width:24px;height:8px;margin:-4px 0 0 -12px;border-radius:50%;background:#0b4f5c;opacity:.22;animation:lv-fish 16s ease-in-out infinite alternate}
+@keyframes lv-fish{from{translate:0 0}to{translate:var(--dx) var(--dy)}}
+.lv-drop{width:4px;height:5px;margin:-2px;border-radius:50% 50% 55% 55%;background:#cdeeff;opacity:0;animation:lv-drop 1.8s ease-out infinite}
+@keyframes lv-drop{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}55%{transform:translate(calc(var(--dx)*.7),-16px);opacity:.9}100%{opacity:0;transform:translate(var(--dx),8px)}}
+.lv-petal{width:6px;height:4px;margin:-2px;border-radius:60% 40% 60% 40%;background:#ffc2da;opacity:0;animation:lv-fall 7s linear infinite}
+@keyframes lv-fall{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.95}85%{opacity:.8}100%{opacity:0;transform:translate(46px,86px) rotate(300deg)}}
+.lv-puff{width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(circle,#fff 0,#e8edf2 60%,transparent 72%);opacity:0;animation:lv-puff 4.5s ease-out infinite}
+@keyframes lv-puff{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.8}100%{opacity:0;transform:translate(10px,-34px) scale(2.2)}}
+.lv-butterfly,.lv-bee{margin:-5px 0 0 -6px}
+.lv-butterfly svg{display:block;animation:lv-wing .22s ease-in-out infinite alternate}
+@keyframes lv-wing{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+.lv-path1{animation:lv-p1 9s ease-in-out infinite}.lv-path2{animation:lv-p2 11s ease-in-out infinite}.lv-path3{animation:lv-p3 5s ease-in-out infinite}
+@keyframes lv-p1{0%,100%{transform:translate(0,0)}25%{transform:translate(34px,-14px)}50%{transform:translate(8px,-30px)}75%{transform:translate(-30px,-8px)}}
+@keyframes lv-p2{0%,100%{transform:translate(0,0)}30%{transform:translate(-36px,-18px)}60%{transform:translate(-6px,-34px)}80%{transform:translate(28px,-10px)}}
+@keyframes lv-p3{0%,100%{transform:translate(0,0)}20%{transform:translate(16px,-8px)}40%{transform:translate(4px,-16px)}60%{transform:translate(-14px,-6px)}80%{transform:translate(-6px,-14px)}}
+.lv-fly{animation:lv-fly linear forwards}
+@keyframes lv-fly{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+.lv-bird span{position:absolute;left:0;top:0;display:block;margin:-6px 0 0 -9px}
+.lv-flap{display:block;animation:lv-flap .3s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes lv-flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+.lv-perch{animation:lv-hop 1.6s ease-in-out infinite}
+@keyframes lv-hop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-4px)}86%{transform:translateY(0)}}
+.lv-glow{border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,206,120,.55),rgba(255,160,70,.18) 45%,transparent 70%);mix-blend-mode:screen;animation:lv-flick 3.4s ease-in-out infinite alternate}
+.lv-glow-shop{background:radial-gradient(ellipse,rgba(255,200,110,.38),transparent 68%)}
+@keyframes lv-flick{from{opacity:.8}to{opacity:1}}
+.lv-sway{rotate:0deg;transform-origin:50% 100%;animation:lv-sway 5.5s ease-in-out infinite alternate}
+.lv-sway:nth-child(3n){animation-duration:6.7s;animation-delay:-2s}.lv-sway:nth-child(5n){animation-duration:4.9s;animation-delay:-3.3s}
+@keyframes lv-sway{from{rotate:-.9deg}to{rotate:.9deg}}
+.lv-bob{animation:lv-bob 3.4s ease-in-out infinite}
+@keyframes lv-bob{0%,100%{translate:0 0;rotate:-1.6deg}50%{translate:0 -3px;rotate:1.6deg}}
+html[data-perf="lite"] .lv-sway,html[data-perf="lite"] .lv-glow{animation:none}
+@media(prefers-reduced-motion:reduce){.lv-sway,.lv-bob,.lv-glow{animation:none}}

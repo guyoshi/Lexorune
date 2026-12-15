@@ -402,3 +402,8 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Platô do observatório: só 5 pedras grandes (r=36) em vez de 23 pequenas em fila.
 
 15/12/2026 — I-099: Gui aprovou as 11 propostas (Shadowing condicionado à prova física) e pediu autoria dos Mundos 1 e 2 por modelos reutilizáveis. Catálogo de candidatos, renderer e CSS centrais, exemplos e seleção editorial por aula/fase integrados às prévias Studio da Ilha e Vila. Commits e7c03c1, 883276c, 1b95ee2, f38d1b8, 5d68599, c6c46c6. Testes novos registrados; sem afirmar validação ou publicação. [Plano e limites](LESSON_CONSOLIDATION_PLAN.md#expansão-da-biblioteca-de-exercícios--decisões-de-gui-15122026-i-099-complementa-i-080i-083). Próxima unidade pedagógica global P03-01 preservada; revisar candidatos/CI e migrar elegibilidade/manifestos antes da substituição efetiva, sem reescrever recibos.
+
+## 2026-12-15 — Lexovila: vida ambiente (SVG/CSS)
+- Novo `src/LexovilaLife.tsx` + CSS `.lv-*`: pássaros/gaivotas (voam, pousam em árvores/pier, saem), borboletas e abelhas, pétalas de cerejeira, fumaça de chaminés, gotas da fonte, brilho e sombras de peixe no mar (`layout.water` gerado em `generate-lexovila-map.py`), barco balançando, balanço leve de árvores (sprite inteiro), luz local de lampiões e comércios à noite.
+- Tudo só visual, `pointer-events:none`; limitado à área visível; modo leve reduz (2 aves, sem partículas) e `reducedMotion()` desliga.
+- Limite honesto: copas/folhas são PNG/WebP; o balanço é do sprite inteiro, sutil.
