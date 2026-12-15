@@ -6,8 +6,8 @@ Gerado por `scripts/generate-lexovila-map.py` (determinístico). Mapa **4096×27
 
 ## Regras para a arte
 - Cada lote tem **âncora bottom-center** (x,y), caixa `rect` [x,y,w,h], `door` e `front` (onde o caminho chega). Coloque o edifício com a base centrada na âncora; não mova coordenadas.
-- Casas já usam o atlas atual (6 variantes). Estabelecimentos e lotes `reserved-*` estão livres: arte e interior novos entram no lote.
-- Caminhos (`paths`: pedra, terra, areia), árvores, palmeiras, cercas, flores, bancos e pedras já estão dispostos e **não** invadem lotes. Pedras, fonte da praça e muro do platô são `blockers` temporários (círculos com colisão) a serem substituídos por assets com o mesmo id.
+- Casas já usam o atlas atual (6 variantes). As nove fachadas SVG agora ocupam os lotes de estabelecimentos; `reserved-*` continuam livres. Interiores e arte em [LEXOVILA_INTERIORS](LEXOVILA_INTERIORS.md).
+- Caminhos (`paths`: pedra, terra, areia), árvores, palmeiras, cercas, flores, bancos e pedras já estão dispostos e **não** invadem lotes. Pedras e muro do platô são `blockers` geométricos desenhados via sprite em camada própria, com IDs e colisão preservados. A fonte continua temporária.
 - Praça central (x=2048, y=1333, r=220) para eventos; praça cultural em (2040,547, r=140); cais ao sul; platô do observatório a nordeste; penhascos NO, NE e SE; faixas de areia a O, S e SE.
 - Campos `lots`, `paths`, `zones`, `plaza`, `culturalPlaza`, `expansion` são só guia: não alteram jogabilidade.
 

@@ -1,0 +1,241 @@
+{
+  "schema": "lexorune.facades.v1",
+  "sourceMap": "../map/layout.json",
+  "facades": [
+    {
+      "id": "facade.restaurant",
+      "lot": "lot-restaurant",
+      "asset": "/lexovila/buildings/restaurant.svg",
+      "rect": [
+        1433,
+        943,
+        280,
+        230
+      ],
+      "door": {
+        "x": 1573,
+        "y": 1136
+      },
+      "front": {
+        "x": 1573,
+        "y": 1177
+      },
+      "footprint": [
+        1445,
+        1135,
+        256,
+        24
+      ],
+      "interior": "interior.restaurant"
+    },
+    {
+      "id": "facade.market",
+      "lot": "lot-market",
+      "asset": "/lexovila/buildings/market.svg",
+      "rect": [
+        1888,
+        790,
+        320,
+        250
+      ],
+      "door": {
+        "x": 2048,
+        "y": 1003
+      },
+      "front": {
+        "x": 2048,
+        "y": 1044
+      },
+      "footprint": [
+        1900,
+        1002,
+        296,
+        24
+      ],
+      "interior": "interior.market"
+    },
+    {
+      "id": "facade.cafe",
+      "lot": "lot-cafe",
+      "asset": "/lexovila/buildings/cafe.svg",
+      "rect": [
+        2380,
+        943,
+        280,
+        230
+      ],
+      "door": {
+        "x": 2520,
+        "y": 1136
+      },
+      "front": {
+        "x": 2520,
+        "y": 1177
+      },
+      "footprint": [
+        2392,
+        1135,
+        256,
+        24
+      ],
+      "interior": "interior.cafe"
+    },
+    {
+      "id": "facade.post",
+      "lot": "lot-post",
+      "asset": "/lexovila/buildings/post.svg",
+      "rect": [
+        2513,
+        1357,
+        280,
+        230
+      ],
+      "door": {
+        "x": 2653,
+        "y": 1550
+      },
+      "front": {
+        "x": 2653,
+        "y": 1591
+      },
+      "footprint": [
+        2525,
+        1549,
+        256,
+        24
+      ],
+      "interior": "interior.post"
+    },
+    {
+      "id": "facade.travel",
+      "lot": "lot-travel",
+      "asset": "/lexovila/buildings/travel.svg",
+      "rect": [
+        1313,
+        1357,
+        280,
+        230
+      ],
+      "door": {
+        "x": 1453,
+        "y": 1550
+      },
+      "front": {
+        "x": 1453,
+        "y": 1591
+      },
+      "footprint": [
+        1325,
+        1549,
+        256,
+        24
+      ],
+      "interior": "interior.travel"
+    },
+    {
+      "id": "facade.library",
+      "lot": "lot-library",
+      "asset": "/lexovila/buildings/library.svg",
+      "rect": [
+        1453,
+        417,
+        320,
+        250
+      ],
+      "door": {
+        "x": 1613,
+        "y": 630
+      },
+      "front": {
+        "x": 1613,
+        "y": 671
+      },
+      "footprint": [
+        1465,
+        629,
+        296,
+        24
+      ],
+      "interior": "interior.library"
+    },
+    {
+      "id": "facade.hotel",
+      "lot": "lot-hotel",
+      "asset": "/lexovila/buildings/hotel.svg",
+      "rect": [
+        2707,
+        1923,
+        320,
+        250
+      ],
+      "door": {
+        "x": 2867,
+        "y": 2136
+      },
+      "front": {
+        "x": 2867,
+        "y": 2177
+      },
+      "footprint": [
+        2719,
+        2135,
+        296,
+        24
+      ],
+      "interior": "interior.hotel"
+    },
+    {
+      "id": "facade.workshop",
+      "lot": "lot-workshop",
+      "asset": "/lexovila/buildings/workshop.svg",
+      "rect": [
+        3107,
+        1203,
+        320,
+        250
+      ],
+      "door": {
+        "x": 3267,
+        "y": 1416
+      },
+      "front": {
+        "x": 3267,
+        "y": 1457
+      },
+      "footprint": [
+        3119,
+        1415,
+        296,
+        24
+      ],
+      "interior": "interior.workshop"
+    },
+    {
+      "id": "facade.observatory",
+      "lot": "lot-observatory",
+      "asset": "/lexovila/buildings/observatory.svg",
+      "rect": [
+        3100,
+        530,
+        280,
+        230
+      ],
+      "door": {
+        "x": 3240,
+        "y": 723
+      },
+      "front": {
+        "x": 3240,
+        "y": 764
+      },
+      "footprint": [
+        3112,
+        722,
+        256,
+        24
+      ],
+      "interior": "interior.observatory"
+    }
+  ]
+}
+

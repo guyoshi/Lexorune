@@ -259,7 +259,7 @@ for (x,y) in bench_pts:
     if not walk_in.contains(pt) or any(Point(*c).distance(pt)<0 for c in []):continue
     cnt['bench']+=1;k=cnt['bench']
     objects.append(dict(id=f"bench-{k}",kind="nature",variant=5,x=round(x),y=round(y),footprint=dict(type="rect",dx=-6,dy=-31,w=12,h=28),sideBench=True,mirror=k%2==0,scale=.6 if k==1 else .42))
-# pedras (blockers temporários, desenhadas no chão)
+# pedras (blockers geométricos, sprites em camada própria no renderer)
 rocks=[];rr=random.Random(5)
 def rock(x,y,r,note):rocks.append(dict(id=f"rock-{len(rocks)+1}",type="circle",x=round(x),y=round(y),r=r,note=note))
 for _ in range(900):
@@ -357,9 +357,7 @@ cl=cliff_geo
 svg.append(f'<path d="{pstr(cl.buffer(10))}" fill="#6f6252"/><path d="{pstr(cl)}" fill="#9b8a74"/><path d="{pstr(cl.buffer(-16))}" fill="#b3a38b"/><path d="{pstr(cl.buffer(-44))}" fill="#c4b59d"/>')
 # plataforma do observatório
 svg.append(f'<ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]+14}" ry="{PLAT["ry"]+14}" fill="#6f6252"/><ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]}" ry="{PLAT["ry"]}" fill="#b9ad94"/><ellipse cx="{PLAT["cx"]:.0f}" cy="{PLAT["cy"]:.0f}" rx="{PLAT["rx"]-40}" ry="{PLAT["ry"]-30}" fill="#cabfa6"/>')
-for b in wall_blockers:svg.append(f'<circle cx="{b["x"]}" cy="{b["y"]}" r="{b["r"]}" fill="#8f836f" stroke="#5f5445" stroke-width="4"/>')
 # pedras
-for r_ in rocks:svg.append(f'<ellipse cx="{r_["x"]}" cy="{r_["y"]}" rx="{r_["r"]*1.1:.0f}" ry="{r_["r"]*.85:.0f}" fill="#8f877a" stroke="#5f584e" stroke-width="4"/><ellipse cx="{r_["x"]-r_["r"]*.25:.0f}" cy="{r_["y"]-r_["r"]*.3:.0f}" rx="{r_["r"]*.5:.0f}" ry="{r_["r"]*.3:.0f}" fill="#b4ab9c"/>')
 svg.append('</svg>')
 open(os.path.join(OUT,"ground.svg"),"w").write("\n".join(svg))
 # =================== layout.json ===================
@@ -404,7 +402,7 @@ Gerado por `scripts/generate-lexovila-map.py` (determinístico). Mapa **{W}×{H}
 ## Regras para a arte
 - Cada lote tem **âncora bottom-center** (x,y), caixa `rect` [x,y,w,h], `door` e `front` (onde o caminho chega). Coloque o edifício com a base centrada na âncora; não mova coordenadas.
 - Casas já usam o atlas atual (6 variantes). Estabelecimentos e lotes `reserved-*` estão livres: arte e interior novos entram no lote.
-- Caminhos (`paths`: pedra, terra, areia), árvores, palmeiras, cercas, flores, bancos e pedras já estão dispostos e **não** invadem lotes. Pedras, fonte da praça e muro do platô são `blockers` temporários (círculos com colisão) a serem substituídos por assets com o mesmo id.
+- Caminhos (`paths`: pedra, terra, areia), árvores, palmeiras, cercas, flores, bancos e pedras já estão dispostos e **não** invadem lotes. Pedras e muro do platô são `blockers` geométricos (círculos com colisão), desenhados via sprite em camada própria; fonte permanece temporária.
 - Praça central (x={plaza_c[0]}, y={plaza_c[1]}, r={plaza_r}) para eventos; praça cultural em ({cplaza[0]},{cplaza[1]}, r={cplaza[2]}); cais ao sul; platô do observatório a nordeste; penhascos NO, NE e SE; faixas de areia a O, S e SE.
 - Campos `lots`, `paths`, `zones`, `plaza`, `culturalPlaza`, `expansion` são só guia: não alteram jogabilidade.
 

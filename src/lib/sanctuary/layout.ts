@@ -6,6 +6,10 @@ type Footprint={type:"circle";dx:number;dy:number;r:number}|{type:"rect";dx:numb
 export type MapObject=Point&{id:string;kind:"house"|"nature";variant:number;footprint?:Footprint;door?:Point;resident?:string;mirror?:boolean;sideBench?:boolean;accent?:string;scale?:number};
 export type Blocker=Point&{id:string;type:"circle";r:number;note?:string};
 export type VillageResident={id:string;home:string;sprite:string};
+export type FacadeLot={id:string;kind:"establishment";rect:[number,number,number,number];door:Point;front:Point;interior:string};
+export const facadeIds=["restaurant","market","cafe","post","travel","library","hotel","workshop","observatory"] as const;
+export function facadeLots(l:{lots?:unknown[]}):FacadeLot[]{return (l.lots??[]).filter((v):v is FacadeLot=>{if(!v||typeof v!=="object")return false;const x=v as FacadeLot;return x.kind==="establishment"&&facadeIds.some(id=>x.id===`lot-${id}`)&&Array.isArray(x.rect)&&x.rect.length===4&&x.rect.every(Number.isFinite)&&point(x.door)&&point(x.front)&&typeof x.interior==="string";});}
+export function facadeFootprint(l:FacadeLot):[number,number,number,number]{const [x,y,w,h]=l.rect;return [x+12,y+h-38,w-24,24];}
 export type VillageLayout={version:1;coordinateSystem:"source-pixels";size:{width:number;height:number};assets:Record<"ground"|"buildings"|"nature"|"rabbit"|"benchSide",string>&{dog?:string};atlas:Record<"buildings"|"nature"|"rabbit"|"resident",Atlas>&{dog?:Atlas};walkablePolygon:[number,number][];waterHoles:(Point&{rx:number;ry:number})[];spawn:Point;objects:MapObject[];residents:VillageResident[];blockers?:Blocker[];lots?:unknown[];paths?:unknown[];zones?:unknown[]};
 const positive=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n)&&n>0;
 const finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n);
@@ -41,6 +45,7 @@ export function canStand(l:VillageLayout,p:Point,r=11):boolean{
  if(![[-r,0],[r,0],[0,-r],[0,r]].every(([dx,dy])=>insidePolygon(p.x+dx,p.y+dy,l.walkablePolygon)))return false;
  if(l.waterHoles.some(h=>((p.x-h.x)/(h.rx+r))**2+((p.y-h.y)/(h.ry+r))**2<1))return false;
  if(l.blockers?.some(b=>Math.hypot(p.x-b.x,p.y-b.y)<b.r+r))return false;
+ if(facadeLots(l).some(lot=>{const [x,y,w,h]=facadeFootprint(lot);return p.x+r>x&&p.x-r<x+w&&p.y+r>y&&p.y-r<y+h;}))return false;
  return !l.objects.some(o=>{const f=o.footprint;if(!f)return false;return f.type==="circle"?Math.hypot(p.x-o.x-f.dx,p.y-o.y-f.dy)<f.r+r:p.x+r>o.x+f.dx&&p.x-r<o.x+f.dx+f.w&&p.y+r>o.y+f.dy&&p.y-r<o.y+f.dy+f.h;});
 }
 export function clampCamera(center:Point,map:{width:number;height:number},viewport:{width:number;height:number},zoom:number):Point{
