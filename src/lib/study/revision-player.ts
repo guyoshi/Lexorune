@@ -81,7 +81,7 @@ export async function sendRevisionReceipt(transport:RevisionTransport,run:Revisi
  try{return await transport.submit(run,key,answer);}catch(error){const recovered=await transport.recover(run,key);if(recovered)return recovered;throw error;}
 }
 export type RevisionStep="lesson"|"oral"|"create"|"challenge"|"retention"|"waiting"|"complete";
-export type RevisionNavigation={oral:boolean;create:boolean;creationIndex?:number};
+export type RevisionNavigation={oral:boolean;create:boolean;creationIndex?:number;completedAt?:string};
 export type RevisionReplay="lesson"|"oral"|"create"|"challenge"|"retention";
 export function availableRevisionReplays(status:RevisionStatus,done:RevisionNavigation):RevisionReplay[]{const result:RevisionReplay[]=[];if(status.runs.some(r=>isCandidate(r)&&r.mode==="practice"&&r.completed_at))result.push("lesson");if(done.oral)result.push("oral");if(done.create)result.push("create");if(status.revision_evidence)result.push("challenge");if(status.revision_evidence?.retained_at)result.push("retention");return result;}
 export const emptyNavigation:RevisionNavigation={oral:false,create:false};
@@ -147,3 +147,13 @@ export function revisionAssessmentSummary(detail:RevisionDetail){
  const rows:ScopedObservation[]=detail.receipts.flatMap(x=>x.assessment&&x.assessment.authority!=="official"&&required.some(q=>q.ordinal===x.ordinal&&q.stepId===x.step_id)?[{id:x.id,runId:x.run_id,revision:r.content_revision,locale:r.target_locale,ordinal:x.ordinal,stepId:x.step_id,observation:x.assessment}]:[]);
  return summarizeAssessment({runId:r.id,revision:r.content_revision,locale:r.target_locale,mode},required,rows);
 }
+
+ // Guided learner navigation must never select the optional practice check/retention
+ // merely because an old preview/practice result exists. Official phase authority is separate.
+ export function learnerLessonNext(status:RevisionStatus,done:RevisionNavigation):RevisionStep{
+ const runs=status.runs.filter(isCandidate);
+ if(runs.some(r=>r.mode==="practice"&&!r.completed_at)||!runs.some(r=>r.mode==="practice"&&r.completed_at))return "lesson";
+ if(!done.oral)return "oral";
+ if(!done.create)return "create";
+ return "complete";
+ }
