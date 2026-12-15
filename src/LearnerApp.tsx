@@ -1,3 +1,4 @@
+import {deleteUserCapsules} from "./lib/time-capsules";
 import {BackButton} from "./PageHeader";
 import {BackHistoryContext,useScreenHistory,useBackLayer} from "./lib/use-back-history";
 import {adultMemoryEligible} from "./lib/personal-memory";
@@ -221,7 +222,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied,init
  async function preference(change:Partial<Profile>){if(!profile||!supabase||saving)return;const patch=preferencePatch(change);if(!Object.keys(patch).length)return;if(patch.sound_enabled!==undefined)setSfxEnabled(patch.sound_enabled);setSaving(true);setNotice('');try{const result=await supabase.from('profiles').update(patch).eq('user_id',userId).select().single();if(result.error||!result.data)throw result.error??Error();const saved={...profile,...result.data,interface_locale:normaliseUi(result.data.interface_locale)} as Profile;setProfile(saved);setLocale(saved.interface_locale);}catch{if(patch.sound_enabled!==undefined)setSfxEnabled(profile.sound_enabled);setNotice(t("Não conseguimos salvar a configuração."));}finally{setSaving(false);}}
  async function resetAllData():Promise<boolean>{
   if(!supabase||saving)return false;setSaving(true);setNotice("");
-  try{const r=await supabase.rpc("lexorune_reset_my_data",{p_confirmation:RESET_CONFIRMATION});if(r.error||!Array.isArray(r.data))throw Error();
+  try{if(typeof indexedDB!=="undefined")await deleteUserCapsules(userId);const r=await supabase.rpc("lexorune_reset_my_data",{p_confirmation:RESET_CONFIRMATION});if(r.error||!Array.isArray(r.data))throw Error();
    const ids=[...new Set([...adventures.map(a=>a.id),...r.data.filter((x:unknown):x is string=>typeof x==="string")])];
    clearResetStorage(userId,ids);markFirstTargetReset(userId);writePendingTarget("");try{localStorage.setItem("lexorune:ui-locale",locale);}catch{}setFirstTarget("");setAdventures([]);setProfile(defaultProfile(userId));setSelected("");setMapMemory(null);setGoalOpen(false);setView("home");
    // Old registration metadata must not preselect a target after reset.
