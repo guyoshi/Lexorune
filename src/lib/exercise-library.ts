@@ -1,3 +1,4 @@
+import {expandedModelRefs} from "./expanded-models.ts";
 import type {TargetLocale,SupportLocale,Bilingual} from "./study/core.ts";
 export const exerciseVariants=["en-GB","en-US","es-ES","es-MX"] as const;
 export const exerciseModalities=["listening","speaking","reading","writing"] as const;
@@ -43,7 +44,7 @@ export function parseCentralExerciseReviews(raw:unknown):Record<string,CentralEx
  if(!Array.isArray(raw))throw Error("Invalid reviews");
  const result:Record<string,CentralExerciseReview>={};
  for(const r of raw){
-  if(!r||!exerciseTemplates.some(t=>t.id===r.template_id&&t.version===r.template_version)||!exerciseReviewStates.includes(r.status)||!exerciseVariants.includes(r.reviewed_variant)||!["pt-BR","en-GB"].includes(r.reviewed_interface)||typeof r.updated_at!=="string")continue;
+  if(!r||![...exerciseTemplates,...expandedModelRefs].some(t=>t.id===r.template_id&&t.version===r.template_version)||!exerciseReviewStates.includes(r.status)||!exerciseVariants.includes(r.reviewed_variant)||!["pt-BR","en-GB"].includes(r.reviewed_interface)||typeof r.updated_at!=="string")continue;
   result[centralExerciseKey(r.template_id,r.template_version)]=r;
  }
  return result;
@@ -58,10 +59,10 @@ export const creatorExerciseApproval={date:"2026-12-13",source:"creator-conversa
 export type EffectiveExerciseReview={status:ExerciseReviewState;source:"creator-conversation"|"studio"};
 export function effectiveExerciseReviews(central:Readonly<Record<string,{status:ExerciseReviewState}>>={}):Record<string,EffectiveExerciseReview>{
  const result:Record<string,EffectiveExerciseReview>={};
- for(const t of exerciseTemplates){const key=centralExerciseKey(t.id,t.version);
+ for(const t of [...exerciseTemplates,...expandedModelRefs]){const key=centralExerciseKey(t.id,t.version);
   if((creatorExerciseApproval.keys as readonly string[]).includes(key))result[key]={status:"approved",source:"creator-conversation"};
   // An explicit central decision can request revision/revoke approval. A missing row is not a decision.
-  if(central[key])result[key]={status:central[key].status,source:"studio"};
+  if(central[key]&&!(t.id==="shadowing"&&central[key].status==="approved"))result[key]={status:central[key].status,source:"studio"};
  }
  return result;
 }
