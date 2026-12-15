@@ -358,10 +358,14 @@ def build_path_tiles():
         k=(mat,name)
         if k not in cache:cache[k]=I.open(os.path.join(TD,mat,name+".png")).convert("RGBA")
         return cache[k]
+    D4=dict(n=(0,-1),e=(1,0),s=(0,1),w=(-1,0))
+    PR={c:"".join(d for d in "nesw" if (c[0]+D4[d][0],c[1]+D4[d][1]) in cells) for c in cells}
+    isbend=lambda k:len(k)==2 and k not in("ns","ew")
     for (cx,cy),mat in cells.items():
-        pr=[d for d,(dx,dy) in dict(n=(0,-1),e=(1,0),s=(0,1),w=(-1,0)).items() if (cx+dx,cy+dy) in cells]
-        key="".join(sorted(pr,key="nesw".index))
+        key=PR[(cx,cy)]
+        diag=isbend(key) and any(isbend(PR.get((cx+D4[d][0],cy+D4[d][1]),"")) for d in key)
         name={"":"isolated","n":"end-n","e":"end-e","s":"end-s","w":"end-w","ns":"vertical","ew":"horizontal","ne":"corner-ne","es":"corner-es","sw":"corner-sw","nw":"corner-wn","nes":"t-n-e-s","esw":"t-e-s-w","nsw":"t-n-s-w","new":"t-n-e-w","nesw":"cross"}[key]
+        if diag:name=name.replace("corner-","diagonal-")
         img.alpha_composite(tile(mat,name),(cx*TS,cy*TS))
     img.save(os.path.join(OUT,"paths.webp"),quality=88,method=4)
 build_path_tiles()
