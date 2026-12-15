@@ -89,10 +89,10 @@ jobs:
               assert.equal(await main.locator('.studio-cast article').count(),1);
               await main.getByText("I'd like a glass of water, please. I'll take the last bus to the park.",{exact:true}).waitFor();
               await main.getByLabel('Variante',{exact:true}).selectOption('es-MX');
-              await main.getByText('Quiero un vaso de agua, por favor. Cerca de casa hay cinco cerezas y una taza azul.',{exact:true}).waitFor();
+              await main.getByText('En casa de Cecilia, puse cinco tazas azules sobre la mesa. ¿Has visto el zumo? La caza no es lo mismo que la casa.',{exact:true}).waitFor();
               await main.getByLabel('Personagem',{exact:true}).selectOption('girl-child');
               assert.equal(await main.locator('.studio-cast article').count(),1);
-              assert.ok(await main.getByRole('link',{name:/Ouvir no Fish/}).isVisible());
+              assert.ok(await main.getByRole('button',{name:/Ouvir voz/}).isVisible());
               assert.equal(await main.getByText('ID ou link do modelo Fish',{exact:true}).count(),0);
               await fit();await p.screenshot({path:'studio-nav-'+name+'-cast.png',fullPage:true});
               await group('home');

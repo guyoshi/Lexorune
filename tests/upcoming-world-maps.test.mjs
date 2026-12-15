@@ -25,7 +25,8 @@ test("optional spaces match editorial facilities; Studio preview is not a learne
  const e=[...editorial.units,...editorial.facilities].find(y=>y.id===x.id);assert.ok(e);assert.equal(x.anchor,e.anchor);
  }
  }
- assert.match(read("src/Studio.tsx"),/<UpcomingWorldPreview\/>/);
+ assert.match(read("src/Studio.tsx"),/<StudioWorldCatalogue\b/);
+ assert.match(read("src/StudioWorldCatalogue.tsx"),/<UpcomingWorldPreview\b/);
  assert.doesNotMatch(read("src/AdventureView.tsx"),/UpcomingWorldPreview/);
  assert.doesNotMatch(read("src/UpcomingWorldPreview.tsx"),/supabase|onStudy|rpc\(/);
 });
