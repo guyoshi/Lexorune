@@ -47,7 +47,7 @@ Deno.serve(async req=>{
  const fishChatEnabled=enabled&&!!fishKey&&fishVoiceConfigured&&Deno.env.get("LEXORUNE_FISH_CHAT_ENABLED")==="true"&&Deno.env.get("LEXORUNE_FISH_CHAT_FREE_CONFIRMED")==="true"&&Date.now()<chatFreeEnds;
  const realVoiceEnabled=fishChatEnabled&&Deno.env.get("LEXORUNE_FISH_CHAT_REAL_CONFIRMED")==="true";
  if(b.action==="status"){
-  const [summary,recent,history,chatAudio,asr]=await Promise.all([admin.rpc("lexorune_ai_pilot_summary"),admin.from("lexorune_ai_pilot_usage").select("purpose,created_at,reserved_tokens,input_tokens,output_tokens,status,elapsed_ms").order("created_at",{ascending:false}).limit(10),admin.rpc("lexorune_ai_cost_history"),admin.rpc("lexorune_chat_audio_summary"),admin.rpc("lexorune_asr_summary")]);
+  const [summary,recent,history,chatAudio,asr]=await Promise.all([admin.rpc("lexorune_ai_pilot_summary"),admin.from("lexorune_ai_pilot_usage").select("purpose,model,created_at,reserved_tokens,input_tokens,output_tokens,status,elapsed_ms").order("created_at",{ascending:false}).limit(30),admin.rpc("lexorune_ai_cost_history"),admin.rpc("lexorune_chat_audio_summary"),admin.rpc("lexorune_asr_summary")]);
   if(summary.error||recent.error||history.error||chatAudio.error||asr.error||!summary.data||!history.data)return reply({error:"ledger_unavailable"},503);
   return reply({enabled,keyConfigured:!!key,fishKeyConfigured:!!fishKey,fishVoiceConfigured,fishChatEnabled,realVoiceEnabled,asrEnabled,asrHistory:asr.data??[],chatAudioHistory:chatAudio.data??[],model:pilotModel,ownerDevelopment:true,limits:{completion:pilotMaxCompletion},...summary.data,costHistory:history.data,recent:recent.data??[]});
  }
