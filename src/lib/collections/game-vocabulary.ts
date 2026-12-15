@@ -1,3 +1,4 @@
+import {marketOrders1,marketOrders2} from "./game-audio.ts";
 import type {CollectionLocale} from "./model.ts";
 import {huntObjects2,huntColors,huntSizes} from "./sound-hunt.ts";
 import {activityEligibility} from "../adaptive-knowledge.ts";
@@ -57,4 +58,20 @@ export function marketTermRequirements(phase:1|2,locale:CollectionLocale){
  ];
  if(phase===1)return core;
  return [...core,...["redTomato","greenTomato","bakedBig","bakedSmall","boiledEgg","mixed","oven","pot","bowl","plural-order"].map(key=>({key,ids:[],unresolved:"Village exact authored request, instruction or contrast and scoped evidence required"}))];
+}
+
+
+// Order-specific requirements in addition to the basic controls. The exact
+// prepared-food form has to be taught; raw ingredient evidence is insufficient.
+const orderIngredients:Record<string,string[]>={apple:["apple"],bread:["bread"],choppedCarrot:["carrot","chop","choppedCarrot"],friedEgg:["egg","fry","friedEgg"],coldMilk:["milk","fridge","coldMilk"],redTomato:["redTomato"],greenTomato:["greenTomato"],bakedBig:["bakedBig","oven"],bakedSmall:["bakedSmall","oven"],boiledEgg:["egg","boiledEgg","pot"],mixed:["carrot","mixed","bowl"]};
+export function eligibleMarketOrders(phase:1|2,locale:CollectionLocale,known:readonly string[],events:readonly VocabularyEvent[],now=Date.now()){
+ if(phase===2&&locale==="es-MX")return [];
+ const observed=observedVocabulary(known,events,now),terms=marketTermRequirements(phase,locale),ready=new Set(terms.filter(t=>!t.unresolved&&t.ids.length>0&&t.ids.every(id=>observed.has(id))).map(t=>t.key));
+ const mandatory=["cupboard","fridge",...(locale.startsWith("es")?["order-frame"]:[])];
+ if(mandatory.some(k=>!ready.has(k)))return [];
+ return (phase===1?marketOrders1:marketOrders2).filter(order=>{
+  const requirements=[...new Set(order.flatMap(k=>orderIngredients[k]??["unmapped:"+k]))];
+  if(new Set(order).size!==order.length)requirements.push("plural-order");
+  return requirements.every(k=>ready.has(k));
+ });
 }
