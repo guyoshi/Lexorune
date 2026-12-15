@@ -35,7 +35,7 @@ export function parseLayout(raw:unknown):VillageLayout|null{
  for(const o of l.objects){if(o&&o.sprite!==undefined&&(!assetPath(o.sprite)||!positive(o.w)||!positive(o.h)))return null;if(!point(o)||typeof o.id!=="string"||!["house","nature"].includes(o.kind)||!Number.isInteger(o.variant)||o.variant<0)return null;const a=l.atlas[o.kind==="house"?"buildings":"nature"];if(o.variant>=a.columns*a.rows)return null;const f=o.footprint;if(f&&(!finite(f.dx)||!finite(f.dy)||(f.type==="circle"?!positive(f.r):f.type==="rect"?!(positive(f.w)&&positive(f.h)):true)))return null;if(o.door&&!point(o.door))return null;if(o.mirror!==undefined&&typeof o.mirror!=="boolean")return null;if(o.sideBench&&!(o.kind==="nature"&&o.variant===5))return null;if(o.scale!==undefined&&!(positive(o.scale)&&o.scale<=3))return null;if(o.accent&&!/^#[0-9a-f]{6}$/i.test(o.accent))return null;}
  if(!Array.isArray(l.residents)||l.residents.length!==15||new Set(l.residents.map(r=>r.id)).size!==15||new Set(l.residents.map(r=>r.home)).size!==15)return null;
  const homes=new Map(l.objects.filter(o=>o.kind==="house").map(o=>[o.id,o]));
- if(homes.size!==16||l.residents.some(r=>!r||!r.id||homes.get(r.home)?.resident!==r.id||assetPath(r.sprite)!==`/lexovila/npc/${r.id}.${r.id==='rabbit'?'webp':r.id==='octopus'?'png':'svg'}`))return null;
+ if(homes.size!==16||l.residents.some(r=>!r||!r.id||homes.get(r.home)?.resident!==r.id||![`/lexovila/npc/${r.id}.webp`,`/lexovila/npc/${r.id}.png`,`/lexovila/npc/${r.id}.svg`].includes(assetPath(r.sprite)??"")))return null;
  return canStand(l,l.spawn)?l:null;
 }
 export function insidePolygon(x:number,y:number,poly:readonly [number,number][]):boolean{

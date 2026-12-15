@@ -461,6 +461,7 @@ for l in L:
     lots_out.append(dict(id=l['id'],kind=l['kind'],zone=l['zone'],owners=l.get('owners') or [],anchor={"x":l['x'],"y":l['y']},size={"w":l['w'],"h":l['h']},rect=l['rect'],door=l['door'],front=l['front'],interior=l.get('interior'),nameKey=l.get('name_key'),resident=l.get('resident'),note=l.get('note','')))
 wp=[[round(x),round(y)] for x,y in list(walk.exterior.coords)[:-1]]
 lay=dict(old)
+lay['residents']=[dict(r,sprite=(f"../npc/{r['id']}.webp" if os.path.exists(os.path.join(OUT,'..','npc',r['id']+'.webp')) else r['sprite'])) for r in old['residents']]
 lay.update(size={"width":W,"height":H},walkablePolygon=wp,waterHoles=[dict(type="ellipse",x=q['x'],y=q['y'],rx=q['rx'],ry=q['ry']) for q in ponds]+[dict(type="ellipse",x=round(river_ls.interpolate(t).x),y=round(river_ls.interpolate(t).y),rx=30,ry=30) for t in range(0,int(river_ls.length),28)],rivers=[dict(id='river-1',width=34,points=[[x,y] for x,y in river_pts],note='riacho da lagoa noroeste até o mar; colisão por círculos em waterHoles')],spawn=spawn,objects=objects,
  blockers=blockers,lots=lots_out,paths=[{k:v for k,v in p.items() if k!='from_lot'}|{"fromLot":p['from_lot']} for p in paths],zones=zones,
  plaza=dict(x=plaza_c[0],y=plaza_c[1],r=plaza_r),culturalPlaza=dict(x=cplaza[0],y=cplaza[1],r=cplaza[2]),

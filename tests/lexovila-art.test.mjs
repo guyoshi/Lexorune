@@ -43,6 +43,7 @@ test('all 15 residents have distinct directional sprites and homes; side benches
  for(const r of map.residents){
   assert.equal(homes.filter(h=>h.id===r.home&&h.resident===r.id).length,1,r.id);
   if(r.id==='rabbit'){assert.ok(r.sprite.endsWith('rabbit.webp'));continue;}
+  if(r.sprite.endsWith('.webp')){const w=readFileSync(new URL(r.sprite,new URL('map/layout.json',root)));assert.equal(w.toString('ascii',0,4),'RIFF');assert.equal(w.toString('ascii',8,12),'WEBP');continue;}
   if(r.id==='octopus'){
    assert.ok(r.sprite.endsWith('octopus.png'));
    const png=readFileSync(new URL(r.sprite,new URL('map/layout.json',root)));
