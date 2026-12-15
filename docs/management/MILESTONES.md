@@ -381,3 +381,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Interiores v3: 12 papagaio e 14 lobo refeitos; as 16 casas têm interior v3.
 - Corrigido: interiores de biblioteca, hotel e oficina estavam com duas salas empilhadas; os 9 estabelecimentos foram recortados de novo da folha original.
 - Interior: botão voltar agora sutil à esquerda (igual aos demais, 44 px, sem barra larga); plaquinha do nome do estabelecimento fica visível por cima.
+- Praça central reduzida (raio 220→170, sprite ~390 px) para ficar proporcional às casas; caminhos, bancos e fonte reajustados.

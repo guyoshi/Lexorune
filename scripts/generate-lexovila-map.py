@@ -63,7 +63,7 @@ def arc(th):return (PLAT['cx']+PLAT['rx']*math.cos(math.radians(th)),PLAT['cy']+
 wall=[arc(t) for t in range(15,176,7) if not 96<=t<=124]
 wall_blockers=[dict(id=f"wall-{i+1}",type="circle",x=round(x),y=round(y),r=17,note="platô do observatório (parede temporária)") for i,(x,y) in enumerate(wall)]
 # ---------- lotes ----------
-plaza_c=(round(1536*K),round(1000*K));plaza_r=220;cplaza=(round(1530*K),round(410*K),140)
+plaza_c=(round(1536*K),round(1000*K));plaza_r=170;cplaza=(round(1530*K),round(410*K),140)
 BIG=(320,250);MED=(280,230);HOME=(170,160)
 def lot(id,kind,x,y,size,zone,owners=None,interior=None,name_key=None,resident=None,note=""):
     x,y=round(x*K),round(y*K);w,h=size;return dict(id=id,kind=kind,zone=zone,x=x,y=y,w=w,h=h,rect=[x-w//2,y-h+40,w,h],door={"x":x,"y":y+3},front={"x":x,"y":y+44},owners=owners or [],interior=interior,nameKey=name_key,resident=resident,note=note)
@@ -202,7 +202,7 @@ excl_parts+=[LineString(p['points']).buffer(p['width']/2+28) for p in paths]
 excl_parts+=[river_ls.buffer(70),plaza_disk.buffer(60),Point(cplaza[0],cplaza[1]).buffer(cplaza[2]+40),Point(*spawn['x':'y'] if False else (spawn['x'],spawn['y'])).buffer(60),cliff_geo.buffer(34),pier.buffer(60),pier_end.buffer(60)]
 excl_parts+=[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+46) for q in ponds]
 excl_parts+=[Point(b['x'],b['y']).buffer(b['r']+30) for b in wall_blockers]
-excl_parts.append(Point(plaza_c[0],plaza_c[1]).buffer(430))
+excl_parts.append(Point(plaza_c[0],plaza_c[1]).buffer(300))
 excl_parts+=[l['poly'].buffer(85) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']
 EXCL=prepared.prep(unary_union(excl_parts))
 light=prepared.prep(unary_union([l['poly'].buffer(10) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']+[LineString(p['points']).buffer(p['width']/2+8) for p in paths]+[plaza_disk.buffer(20),Point(cplaza[0],cplaza[1]).buffer(cplaza[2]+30),river_ls.buffer(60)]+[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+30) for q in ponds]+[cliff_geo.buffer(12)]))
@@ -316,7 +316,7 @@ for t in np.linspace(.03,.97,140):
     if _n>=8:break
     if (hash((round(pt.x),round(pt.y)))%3)==0 and not any(((pt.x-o['x'])**2+(pt.y-o['y'])**2)<90**2 for o in objects) and pt.y<H-200 and walk.buffer(-18).contains(pt) and not cliff_geo.buffer(70).contains(pt) and pt.distance(river_ls)>120 and not any(Point(q['x'],q['y']).distance(pt)<q['rx']+90 for q in ponds):
         _n+=1;_add(f"shells-{_n}","shells",92,pt.x,pt.y)
-blockers=wall_blockers+rocks+[dict(id='fountain',type='circle',x=plaza_c[0],y=plaza_c[1],r=90,note='fonte da praça (sprite da praça central)')]
+blockers=wall_blockers+rocks+[dict(id='fountain',type='circle',x=plaza_c[0],y=plaza_c[1],r=48,note='fonte da praça (sprite da praça central)')]
 objects=[o for o in objects if o['kind']=='house' or (walk.contains(Point(o['x'],o['y'])) and not any((o['x']-b['x'])**2+(o['y']-b['y'])**2<(b['r']+26)**2 for b in blockers))]
 # =================== chão (SVG vetorial) ===================
 def pstr(poly):
@@ -338,7 +338,7 @@ def build_path_tiles():
         pl=LineString(q['points']);mat='stone' if q['material']=='stone' else 'earth';prev=None
         for k in range(int(pl.length//8)+2):
             pt=pl.interpolate(min(k*8,pl.length));c=(int(pt.x//TS),int(pt.y//TS))
-            if (pt.x-plaza_c[0])**2+(pt.y-plaza_c[1])**2<290**2:prev=None;continue
+            if (pt.x-plaza_c[0])**2+(pt.y-plaza_c[1])**2<215**2:prev=None;continue
             if prev and prev!=c:
                 if prev[0]!=c[0] and prev[1]!=c[1]:
                     m=(c[0],prev[1])
