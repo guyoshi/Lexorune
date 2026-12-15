@@ -34,9 +34,12 @@ try{
    if(i===1&&variant==="en-GB"&&ui==="pt-BR"){
     // Real MediaRecorder in Chrome with a synthetic microphone, not a human pronunciation validation.
     const rec=card.locator(".round-audio-record");await rec.scrollIntoViewIfNeeded();const box=await rec.boundingBox();assert.ok(box);assert.equal(await rec.innerText(),"");assert.equal(Math.round(box.width),Math.round(box.height));const idleColor=await rec.evaluate(el=>getComputedStyle(el).backgroundColor);
+    const assertFixed=async()=>{const current=await rec.boundingBox();assert.ok(current);assert.ok(Math.abs(current.x-box.x)<2&&Math.abs(current.y-box.y)<2,"microphone moved during the same activity");};
+    for(let tap=1;tap<=3;tap++){await rec.click({delay:35});assert.equal(await rec.getAttribute("data-active"),"false");if(tap<3)assert.equal(await rec.locator(".record-gesture-hint").count(),0);}
+    await rec.locator(".record-gesture-hint").waitFor({state:"attached"});assert.ok(await rec.locator(".record-gesture-hint").isVisible());await assertFixed();
     await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();
-    await card.getByRole("button",{name:"Solte para parar"}).waitFor();assert.equal(await rec.getAttribute("data-active"),"true");await p.waitForTimeout(1400);assert.notEqual(await rec.evaluate(el=>getComputedStyle(el).backgroundColor),idleColor);await p.mouse.up();
-    await card.getByRole("button",{name:"Apagar gravação"}).waitFor();assert.equal(await rec.getAttribute("data-active"),"false");
+    await card.getByRole("button",{name:"Solte para parar"}).waitFor();assert.equal(await rec.getAttribute("data-active"),"true");assert.equal(await rec.locator(".record-gesture-hint").count(),0);await assertFixed();await p.waitForTimeout(1400);assert.notEqual(await rec.evaluate(el=>getComputedStyle(el).backgroundColor),idleColor);await p.mouse.up();
+    await card.getByRole("button",{name:"Apagar gravação"}).waitFor();assert.equal(await rec.getAttribute("data-active"),"false");await assertFixed();
     await p.waitForFunction(()=>!document.querySelector(".lesson-primary").disabled);
     await click("Apagar gravação","Delete recording");await p.waitForFunction(()=>document.querySelector(".lesson-primary").disabled);
    }

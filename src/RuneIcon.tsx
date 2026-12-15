@@ -1,5 +1,6 @@
 // Small original line icons, no font or external dependency.
 const paths:Record<string,string>={
+ "speed-1":"M3 16a9 9 0 0 1 18 0 M5 16h.01 M12 7h.01 M19 16h.01 M12 16l-5-3 M12 16h.01","speed-2":"M3 16a9 9 0 0 1 18 0 M5 16h.01 M12 7h.01 M19 16h.01 M12 16V10 M12 16h.01","speed-3":"M3 16a9 9 0 0 1 18 0 M5 16h.01 M12 7h.01 M19 16h.01 M12 16l5-3 M12 16h.01",
  dice:"M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M7 7h.01 M17 7h.01 M12 12h.01 M7 17h.01 M17 17h.01", cinema:"M3 9h18v12H3z M3 9l-1-5 18-3 1 5z M7 3l3 5 M13 2l3 5",
  captions:"M3 5h18v14H3z M10.5 10.3a2 2 0 1 0 0 3.4 M16.5 10.3a2 2 0 1 0 0 3.4",
  send:"M22 2 9 15 M22 2l-7 20-6-7-7-6z",back:"M19 12H5 M11 6l-6 6 6 6",chevronback:"M15 5l-7 7 7 7",

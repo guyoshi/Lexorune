@@ -1,7 +1,12 @@
-/* A single compact, accessible control, visible before playback. */
-select.media-speed-control{box-sizing:border-box;display:inline-block;width:64px;min-width:64px;max-width:64px;min-height:44px;height:44px;padding:0 3px;margin:0;border:1px solid currentColor;border-radius:8px;box-shadow:none;background:transparent;color:inherit;font:inherit;font-size:.78rem;text-align:center;flex:none}
-select.media-speed-control:disabled{opacity:.55}
-select.media-speed-control option{background:var(--paper,#fff);color:var(--ink,#252338)}
-.room-film select.media-speed-control{color:#f6eee6;background:#ffffff14;border-color:#ffffff33;border-radius:999px}
-.room-film select.media-speed-control option{color:#252338;background:#fff}
-.inline-native-example .media-speed-control{margin:4px 0}
+/* One small, icon-led cycling action. Numeric rate is available to assistive technology and on hover. */
+button.media-speed-control,.practice button.media-speed-control,.lesson-fit button.media-speed-control{box-sizing:border-box;display:inline-grid;place-items:center;position:relative;width:28px;min-width:28px;max-width:28px;height:28px;min-height:28px;max-height:28px;padding:0;margin:0;border:1px solid currentColor;border-radius:50%;box-shadow:none;background:transparent;color:inherit;flex:none;line-height:1}
+button.media-speed-control .rune-icon{width:20px;height:20px}
+button.media-speed-control:disabled{opacity:.55}
+.media-speed-value{display:none;position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.7rem;padding:3px 5px;border-radius:5px;background:#17212b;color:#fff;pointer-events:none}
+button.media-speed-control:is(:hover,:focus-visible) .media-speed-value{display:block}
+.room-film button.media-speed-control{color:#f6eee6;background:#ffffff14;border-color:#ffffff60}
+.inline-native-example{position:relative}
+.native-video-tools{position:absolute;right:6px;bottom:6px;display:flex;align-items:center;gap:4px;z-index:2}
+.inline-native-example .native-video-tools button.media-speed-control{color:#fff;background:#17212be0;border-color:#ffffffb3}
+.inline-native-example .native-video-tools button.tip-button{color:#fff;background:#17212be0;border-color:#ffffffb3}
+.inline-native-example .native-video-tools .tip-box{color:var(--ink);background:var(--surface);text-align:left}

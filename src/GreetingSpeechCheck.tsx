@@ -11,7 +11,7 @@ export function GreetingSpeechCheck({variant,aliases,onAnswer,onBefore,disabled=
  const active=useRef(true);
  useEffect(()=>{active.current=true;return()=>{active.current=false;engine.current.stop();};},[]);
  function cancel(){engine.current.stop();setState("idle");}
- function begin(){if(disabled)return;onBefore();setState("recording");engine.current.start(variant,(status,text)=>{if(!active.current)return;if(status==="unavailable"||!text){setState("unavailable");return;}const verdict=judge?.(text);if(verdict?verdict==="correct"||verdict==="incorrect":evaluate?evaluate(text):spokenMatch(text,aliases)){setState("idle");onAnswer("speech:"+text);}else if(wrongCounts){setState("idle");onAnswer("speech:unknown");}else setState("uncertain");});}
+ function begin(){if(disabled)return;onBefore();setState("recording");engine.current.start(variant,(status,text)=>{if(!active.current)return;if(status==="unavailable"||!text){setState("unavailable");return;}const verdict=judge?.(text);if(verdict?verdict==="correct"||verdict==="incorrect":evaluate?evaluate(text):spokenMatch(text,aliases)){setState("idle");onAnswer("speech:"+text);}else if(wrongCounts){setState("idle");onAnswer("speech:unknown");}else setState("uncertain");},aliases);}
  const hold=useHoldRecording(begin,()=>engine.current.finishCapture(),state==="recording",disabled,cancel);
  if(!oralAvailable())return null;
  const bad=state==="uncertain"||state==="unavailable";

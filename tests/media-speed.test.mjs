@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {mediaSpeeds,mediaSpeed,applyMediaSpeed} from "../src/lib/media-speed.ts";
+import {mediaSpeeds,mediaSpeed,applyMediaSpeed,nextMediaSpeed,mediaSpeedLevel} from "../src/lib/media-speed.ts";
 import {createRecordedBookPlayer} from "../src/lib/collections/book-audio.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("three optional playback speeds preserve pitch and reject unknown settings",()=>{
@@ -18,4 +18,9 @@ test("reader, local film and native clips expose controls without changing media
  const room=read("src/RoomCollection.tsx");assert.ok(room.includes("<MediaSpeedControl rate={rate}"));assert.ok(room.includes("recorded.current.setRate(rateRef.current)"));assert.ok(room.includes("book.locale,notify,rateRef.current"));assert.ok(room.includes("<MediaSpeedControl rate={filmRate}"));assert.equal(room.split("applyMediaSpeed(v,filmRate)").length-1,2);assert.ok(room.includes("p.render(video.current?.currentTime??0)"));assert.ok(room.includes("cueAt(cues,now)"));
  assert.ok(read("src/InlineNativeVideo.tsx").includes("applyMediaSpeed(v,rate)"));assert.ok(read("src/ExternalVideoPlayer.tsx").includes('embed.kind==="mp4"&&<MediaSpeedControl'));
  const course=read("src/lib/course-audio.ts");assert.ok(course.includes("if(context&&rate===1)"));assert.ok(course.includes("applyMediaSpeed(player,rate)"));assert.ok(read("src/lib/speech.ts").includes("utterance.rate=.85*mediaSpeed(rate)"));
+});
+
+test("single speed icon cycles normal, slow, medium, normal and is not a select",()=>{
+ let rate=1;assert.equal(mediaSpeedLevel(rate),3);rate=nextMediaSpeed(rate);assert.equal(rate,.7);assert.equal(mediaSpeedLevel(rate),1);rate=nextMediaSpeed(rate);assert.equal(rate,.85);assert.equal(mediaSpeedLevel(rate),2);assert.equal(nextMediaSpeed(rate),1);
+ const control=read("src/MediaSpeedControl.tsx");assert.match(control,/onClick=\{\(\)=>onChange\(next\)\}/);assert.match(control,/aria-label=\{label\}/);assert.doesNotMatch(control,/<select/);assert.match(read("src/InlineNativeVideo.tsx"),/className="native-video-tools"><MediaSpeedControl/);
 });
