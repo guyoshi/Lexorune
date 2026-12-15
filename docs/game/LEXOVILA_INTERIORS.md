@@ -32,4 +32,4 @@ O mesmo teste confere as nove fachadas, arte sem texto, correspond�ncia exata 
 
 ## Arte final (15/12/2026)
 
-Fachadas, casas e interiores agora são WebP recortados das folhas de Gui com `scripts/cut-lexovila-facades.py` (`--kind facades|houses|interiors`; interiores das casas por grade). Salas com `assets.background` usam área caminhável reduzida. Itens soltos (`public/lexovila/items/`) ficam como biblioteca de props para filmes e missões; não compõem as casas.
+Fachadas, casas e interiores agora são WebP recortados das folhas de Gui com `scripts/cut-lexovila-alpha.py` (corte por canal alfa das folhas originais em `assets/lexovila/sprites/`). Salas com `assets.background` usam área caminhável reduzida. Itens soltos (`public/lexovila/items/`) ficam como biblioteca de props para filmes e missões; não compõem as casas.
