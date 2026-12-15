@@ -415,3 +415,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-15 — Frequentadores: 9 registrados
 - `LEXOVILA_FREQUENTADORES.md`: definidos 9 frequentadores (um por estabelecimento); desbloqueio, nomes e arte pendentes de decisão do Gui.
+
+## 2026-12-15 — Frequentadores → donos
+- `LEXOVILA_FREQUENTADORES.md`: os 9 NPCs novos são os donos dos estabelecimentos; os 15 moradores viram visitantes. `rooms.json` ainda não alterado.

@@ -1,4 +1,4 @@
-# Lexovila — frequentadores dos estabelecimentos
+# Lexovila — donos dos estabelecimentos (sem casa)
 
 > Decisão do Gui, 15/12/2026. Complementa `NPC_CATALOG.md` e `LEXOVILA_INTERIORS.md` sem alterá-los.
 
@@ -31,3 +31,9 @@ Mínimo: 7 frequentadores novos. Recomendado: 1 em cada um dos 9 estabelecimento
 - Serão **9 frequentadores**, um por estabelecimento: restaurant, cafe, market, library, hotel, workshop, post, travel e observatory. A travel precisará de vaga, porque hoje os 3 slots são dos donos.
 - **Pendente:** como cada frequentador é desbloqueado. Opções ainda sem decisão: junto com a loja, por marco de progresso do aluno ou por mundo. Não implementar até o Gui decidir.
 - **Pendente:** nomes, espécies, arte e falas de cada um.
+
+## Correção (15/12/2026): os 9 novos são os DONOS
+- Os **9 NPCs novos são os donos** dos 9 estabelecimentos, um por loja. Os 15 moradores com casa **deixam de ser donos** e passam a ser clientes/frequentadores que visitam os estabelecimentos.
+- Isso substitui a tabela de capacidade acima: cada loja passa a ter 1 dono novo, e os 3 `npcSlots` ficam para o dono e visitantes. O problema de vagas da travel deixa de existir.
+- A loja aparece quando o **dono** dela é desbloqueado (forma de desbloqueio ainda pendente).
+- **Mudança futura de dados (não feita):** o campo `owners` de `public/lexovila/interiors/rooms.json` hoje lista moradores como donos (travel tem 3). Passará a apontar para o dono novo de cada loja. O arquivo é da outra sessão; só alterar com combinação.
