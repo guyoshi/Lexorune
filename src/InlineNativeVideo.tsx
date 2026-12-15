@@ -6,10 +6,12 @@ import type {ReactNode} from "react";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
 import {Tip} from "./Tip";
-type Props={src:string;phrase:string;variant:string;start?:number;end?:number;captions?:string;transcript:string;credit:ReactNode;onPlay?:()=>void;onUnavailable?:()=>void;onPlaybackStarted?:()=>void;onPlaybackEnd?:()=>void};
+import {ReportFlag} from "./ReportFlag";
+import type {ContentReportTarget} from "./lib/content-report";
+type Props={src:string;phrase:string;variant:string;start?:number;end?:number;captions?:string;transcript:string;credit:ReactNode;onPlay?:()=>void;onUnavailable?:()=>void;onPlaybackStarted?:()=>void;onPlaybackEnd?:()=>void;report?:ContentReportTarget};
 // Visible in the discovery screen immediately. One play/pause control, no autoplay.
 // A video error or stalled download removes only the optional media, never the expression.
-export function InlineNativeVideo({src,phrase,variant,start=0,end,captions,transcript,credit,onPlay,onUnavailable,onPlaybackStarted,onPlaybackEnd}:Props){
+export function InlineNativeVideo({src,phrase,variant,start=0,end,captions,transcript,credit,onPlay,onUnavailable,onPlaybackStarted,onPlaybackEnd,report}:Props){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [failed,setFailed]=useState(false),[playing,setPlaying]=useState(false);
  const [rate,setRate]=useState<MediaSpeed>(1);
@@ -30,6 +32,6 @@ export function InlineNativeVideo({src,phrase,variant,start=0,end,captions,trans
    <video ref={video} playsInline preload="auto" src={src+(end!==undefined?"#t="+start+","+end:"")} aria-label={phrase} onLoadedMetadata={e=>{const v=e.currentTarget;applyMediaSpeed(v,rate);if(end!==undefined&&(!Number.isFinite(v.duration)||v.duration+.05<end)){fail();return;}if(v.currentTime<start-.05)v.currentTime=start;}} onLoadedData={()=>{if(!requested.current)clear();}} onPlaying={()=>{clear();requested.current=true;setPlaying(true);onPlaybackStarted?.();}} onPause={()=>{requested.current=false;clear();setPlaying(false);}} onEnded={()=>{requested.current=false;clear();setPlaying(false);onPlaybackEnd?.();}} onTimeUpdate={e=>{const v=e.currentTarget;if(end!==undefined&&v.currentTime>=end){requested.current=false;v.pause();v.currentTime=start;onPlaybackEnd?.();}}} onWaiting={arm} onStalled={e=>{if(e.currentTarget.readyState<2)arm();}} onError={fail}>{captions&&<track kind="captions" src={captions} srcLang={variant} label={variant} default/>}</video>
    <button type="button" className="native-video-play" aria-label={playing?l("Pausar vídeo","Pause video"):l("Reproduzir vídeo","Play video")} onClick={toggle}><RuneIcon name={playing?"pause":"play"}/></button>
   </div>
-  <div className="native-video-tools"><MediaSpeedControl rate={rate} onChange={changeRate}/><Tip kind="info" label={l("Créditos e transcrição","Credits and transcript")}><span className="native-video-transcript" lang={variant}>{transcript}</span><small className="native-video-attribution">{credit}</small></Tip></div>
+  <div className="native-video-tools"><MediaSpeedControl rate={rate} onChange={changeRate}/><Tip kind="info" label={l("Créditos e transcrição","Credits and transcript")}><span className="native-video-transcript" lang={variant}>{transcript}</span><small className="native-video-attribution">{credit}</small></Tip>{report&&<ReportFlag kind="video" asset={report.asset} where={report} onOpen={()=>{requested.current=false;video.current?.pause();clear();}}/>}</div>
  </div>;
 }
