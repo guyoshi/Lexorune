@@ -23,3 +23,4 @@ ADRs são registros de decisões, não snapshots do estado do produto. Para impl
 | [0017 limpeza documental](0017-active-documentation-cleanup.md) | vigente; remover obsoletos, preservar histórico de mudanças |
 
 | [0018 IA nativa e gate comercial](0018-native-ai-default-and-commercial-cost-gate.md) | decisão aprovada, implementação incremental; não autoriza cobrança ou oferta pública |
+| [0019 Critério de resgate do Guardião](0019-guardian-mastery-threshold.md) | aprovada; 8 escritas/escuta 100% e fala 4 de 5; migração não implantada |
