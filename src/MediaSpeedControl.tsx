@@ -1,8 +1,12 @@
 import {useUi} from "./lib/i18n";
-import {mediaSpeeds,mediaSpeed} from "./lib/media-speed";
+import {mediaSpeedLevel,nextMediaSpeed} from "./lib/media-speed";
 import type {MediaSpeed} from "./lib/media-speed";
+import {RuneIcon} from "./RuneIcon";
 import "./media-speed.css";
 export function MediaSpeedControl({rate,onChange,disabled=false}:{rate:MediaSpeed;onChange:(rate:MediaSpeed)=>void;disabled?:boolean}){
- const {locale}=useUi(),label=locale==="en-GB"?"Playback speed":"Velocidade de reprodução";
- return <select className="media-speed-control" aria-label={label} title={label} value={rate} disabled={disabled} onChange={e=>onChange(mediaSpeed(Number(e.target.value)))}>{mediaSpeeds.map(n=><option key={n} value={n}>{n===1?"1×":(locale==="en-GB"?String(n):String(n).replace(".",","))+"×"}</option>)}</select>;
+ const {locale}=useUi(),en=locale==="en-GB",level=mediaSpeedLevel(rate),next=nextMediaSpeed(rate);
+ const describe=(r:MediaSpeed)=>r===1?(en?"Normal":"Normal"):r===.85?(en?"Medium":"Média"):(en?"Slow":"Lenta");
+ const value=(r:MediaSpeed)=>(en?String(r):String(r).replace(".",","))+"×";
+ const label=(en?"Playback speed: ":"Velocidade de reprodução: ")+describe(rate)+" ("+value(rate)+"). "+(en?"Next: ":"Próximo toque: ")+describe(next);
+ return <button type="button" className="media-speed-control" data-speed-level={level} aria-label={label} title={label} disabled={disabled} onClick={()=>onChange(next)}><RuneIcon name={"speed-"+level}/><span className="media-speed-value" aria-hidden="true">{value(rate)}</span></button>;
 }
