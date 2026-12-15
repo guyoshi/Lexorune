@@ -491,90 +491,37 @@
       "assets": {
         "floor": "shared/floor",
         "walls": "shared/walls",
-        "furniture": "./furniture.svg"
+        "furniture": "./furniture.svg",
+        "background": "./art/hotel-room.webp"
       },
       "entry": {
         "x": 320,
-        "y": 398
+        "y": 384
       },
       "exit": {
         "id": "interior.hotel-room.exit",
         "rect": [
-          290,
-          416,
-          60,
-          24
+          285,
+          396,
+          70,
+          40
         ],
         "toLot": "lot-hotel"
       },
       "walkable": [
-        30,
-        86,
-        580,
-        328
+        110,
+        205,
+        420,
+        200
       ],
       "collisions": [
-        {
-          "id": "interior.hotel-room.bed.01",
-          "rect": [
-            72,
-            185,
-            102,
-            70
-          ]
-        },
-        {
-          "id": "interior.hotel-room.bed.02",
-          "rect": [
-            410,
-            185,
-            102,
-            70
-          ]
-        },
-        {
-          "id": "interior.hotel-room.desk.01",
-          "rect": [
-            255,
-            197,
-            84,
-            43
-          ]
-        },
-        {
-          "id": "interior.hotel-room.chair.01",
-          "rect": [
-            284,
-            255,
-            28,
-            28
-          ]
-        },
-        {
-          "id": "interior.hotel-room.suitcase.01",
-          "rect": [
-            66,
-            319,
-            46,
-            42
-          ]
-        },
-        {
-          "id": "interior.hotel-room.plant.01",
-          "rect": [
-            549,
-            313,
-            32,
-            36
-          ]
-        },
         {
           "id": "interior.hotel-room.north-wall",
           "rect": [
             0,
             0,
             640,
-            86
+            205
           ]
         },
         {
@@ -582,16 +529,16 @@
           "rect": [
             0,
             0,
-            30,
+            110,
             440
           ]
         },
         {
           "id": "interior.hotel-room.east-wall",
           "rect": [
-            610,
+            530,
             0,
-            30,
+            110,
             440
           ]
         }
@@ -613,182 +560,8 @@
           "y": 300
         }
       ],
-      "anchors": [
-        {
-          "id": "anchor.interior.hotel-room.bed.01",
-          "object": "interior.hotel-room.bed.01",
-          "at": {
-            "x": 123,
-            "y": 278
-          }
-        },
-        {
-          "id": "anchor.interior.hotel-room.bed.02",
-          "object": "interior.hotel-room.bed.02",
-          "at": {
-            "x": 461,
-            "y": 278
-          }
-        },
-        {
-          "id": "anchor.interior.hotel-room.desk.01",
-          "object": "interior.hotel-room.desk.01",
-          "at": {
-            "x": 329,
-            "y": 263
-          }
-        },
-        {
-          "id": "anchor.interior.hotel-room.suitcase.01",
-          "object": "interior.hotel-room.suitcase.01",
-          "at": {
-            "x": 89,
-            "y": 384
-          }
-        },
-        {
-          "id": "anchor.interior.hotel-room.poster.01",
-          "object": "interior.hotel-room.poster.01",
-          "at": {
-            "x": 556,
-            "y": 170
-          }
-        }
-      ],
-      "objects": [
-        {
-          "id": "interior.hotel-room.window.01",
-          "asset": "window",
-          "x": 254,
-          "y": 24,
-          "w": 82,
-          "h": 48,
-          "layer": "furniture",
-          "solid": false,
-          "interactable": false
-        },
-        {
-          "id": "interior.hotel-room.curtain.01",
-          "asset": "curtain",
-          "x": 250,
-          "y": 22,
-          "w": 86,
-          "h": 51,
-          "layer": "furniture",
-          "solid": false,
-          "interactable": false
-        },
-        {
-          "id": "interior.hotel-room.bed.01",
-          "asset": "bed",
-          "x": 72,
-          "y": 185,
-          "w": 102,
-          "h": 70,
-          "layer": "furniture",
-          "solid": true,
-          "interactable": true
-        },
-        {
-          "id": "interior.hotel-room.bed.02",
-          "asset": "bed",
-          "x": 410,
-          "y": 185,
-          "w": 102,
-          "h": 70,
-          "layer": "furniture",
-          "solid": true,
-          "interactable": true
-        },
-        {
-          "id": "interior.hotel-room.lamp.01",
-          "asset": "lamp",
-          "x": 48,
-          "y": 181,
-          "w": 27,
-          "h": 30,
-          "layer": "furniture",
-          "solid": false,
-          "interactable": false
-        },
-        {
-          "id": "interior.hotel-room.lamp.02",
-          "asset": "lamp",
-          "x": 551,
-          "y": 181,
-          "w": 27,
-          "h": 30,
-          "layer": "furniture",
-          "solid": false,
-          "interactable": false
-        },
-        {
-          "id": "interior.hotel-room.desk.01",
-          "asset": "desk",
-          "x": 255,
-          "y": 197,
-          "w": 84,
-          "h": 43,
-          "layer": "furniture",
-          "solid": true,
-          "interactable": true
-        },
-        {
-          "id": "interior.hotel-room.chair.01",
-          "asset": "chair",
-          "x": 284,
-          "y": 255,
-          "w": 28,
-          "h": 28,
-          "layer": "furniture",
-          "solid": true,
-          "interactable": false
-        },
-        {
-          "id": "interior.hotel-room.suitcase.01",
-          "asset": "suitcase",
-          "x": 66,
-          "y": 319,
-          "w": 46,
-          "h": 42,
-          "layer": "furniture",
-          "solid": true,
-          "interactable": true
-        },
-        {
-          "id": "interior.hotel-room.plant.01",
-          "asset": "plant",
-          "x": 549,
-          "y": 313,
-          "w": 32,
-          "h": 36,
-          "layer": "furniture",
-          "solid": true,
-          "interactable": false
-        },
-        {
-          "id": "interior.hotel-room.rug.01",
-          "asset": "rug",
-          "x": 266,
-          "y": 348,
-          "w": 110,
-          "h": 58,
-          "layer": "furniture",
-          "solid": false,
-          "interactable": false
-        },
-        {
-          "id": "interior.hotel-room.poster.01",
-          "asset": "poster",
-          "x": 532,
-          "y": 26,
-          "w": 47,
-          "h": 50,
-          "layer": "furniture",
-          "solid": false,
-          "interactable": true
-        }
-      ]
+      "anchors": [],
+      "objects": []
     },
     {
       "id": "interior.workshop",
