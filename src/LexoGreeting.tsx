@@ -15,6 +15,7 @@ import {countryCode} from "./lib/countries";
 import {useExchangePreferences} from "./ExchangePreferences";
 import {readLineState,saveLineState,selectLine,readImportedLines} from "./lib/lexo-lines";
 import type {LexoLine,LexoContext} from "./lib/lexo-lines";
+import {firstDayGoal} from "./lib/daily-journey";
 import {goalLexoLine} from "./lib/goal-context";
 import {RuneCompanion} from "./RuneCompanion";
 import {synchroniseGreeting} from "./lib/lexo-sync";
@@ -29,7 +30,7 @@ export function LexoGreeting({profile,adventure,data,worldId,owner=false,action,
  const eraInterest=interest??(specific?.split("; ").some(f=>localActivityFragment(f,"pt-BR")==="ouvir música")?"music":specific?.split("; ").some(f=>localActivityFragment(f,"pt-BR")==="estudar")?"study":null);
  const personalLines=[...activities,...eraLines(profile.birth_date,consent,eraInterest,locale,adventure.target_locale,date)];
  const personalKey=JSON.stringify(personalLines.map(x=>[x.id,x.text,x.targetText]));
- const ctx:LexoContext={worldId,dueCount:data?.dueCount??0,locale,country:countryCode(profile.residence_country||profile.origin_country),birthDate:profile.birth_date,interest,interestDetail,practised:data?.practised??[],completed:data?.completed??0,target:adventure.target_locale,immersionIds:data?.immersionIds??[],personalLines};
+ const ctx:LexoContext={worldId,dueCount:firstDayGoal(data?.completed,data?.lessonsToday)?0:data?.dueCount??0,locale,country:countryCode(profile.residence_country||profile.origin_country),birthDate:profile.birth_date,interest,interestDetail,practised:data?.practised??[],completed:data?.completed??0,target:adventure.target_locale,immersionIds:data?.immersionIds??[],personalLines};
  useEffect(()=>{const refresh=()=>setDate(new Date());const t=setInterval(refresh,60000);window.addEventListener("focus",refresh);document.addEventListener("visibilitychange",refresh);return()=>{clearInterval(t);window.removeEventListener("focus",refresh);document.removeEventListener("visibilitychange",refresh);};},[]);
  useEffect(()=>{if(!data||!ready&&!error){const fallbackScope=scope+":fallback";const picked=selectLine(ctx,date,scope,readLineState(fallbackScope,locale));saveLineState(fallbackScope,locale,picked.state);setLine(picked.line);return;}
   let alive=true;const local=()=>{const imports=readImportedLines(scope,locale).filter(x=>x.category!=="interest"||!!prefs.personalisation_consent);const picked=selectLine(ctx,date,scope,readLineState(scope,locale),imports);saveLineState(scope,locale,picked.state);if(alive)setLine(picked.line);};
