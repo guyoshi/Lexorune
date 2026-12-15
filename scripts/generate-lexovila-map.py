@@ -265,6 +265,7 @@ def rock(x,y,r,note):rocks.append(dict(id=f"rock-{len(rocks)+1}",type="circle",x
 for _ in range(900):
     if len(rocks)>=46:break
     x=rr.uniform(minx,maxx);y=rr.uniform(miny,maxy);pt=Point(x,y)
+    if river_ls.distance(pt)<90:continue
     if not walk_in.contains(pt) or EXCL.contains(pt) and not (cliff_geo.buffer(90).contains(pt) and not cliff_geo.buffer(34).contains(pt)):continue
     if any(LineString(pp['points']).distance(pt)<pp['width']/2+30 for pp in paths):continue
     if any((x-a)**2+(y-b)**2<70*70 for a,b in placed):continue
@@ -315,8 +316,8 @@ svg.append(f'<path d="{" ".join(lt)}" fill="#b6e866"/>')
 svg.append(f'<path d="{" ".join(tufts)}" stroke="#74b934" stroke-width="3" fill="none" stroke-linecap="round"/>')
 # riacho (sem contorno; termina no mar com fade)
 rd=smooth_path(list(river_ls.coords))
-fy0=min(y for _,y in river_ls.coords);fy1=fy0+210
-svg.append(f'<defs><linearGradient id="rfade" gradientUnits="userSpaceOnUse" x1="0" y1="{fy0:.0f}" x2="0" y2="{fy1:.0f}"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="rmask"><rect width="{W}" height="{H}" fill="url(#rfade)"/></mask></defs>')
+_ix=coast.exterior.intersection(river_ls);_pts=list(_ix.geoms) if hasattr(_ix,'geoms') else [_ix];fy1=min(pt_.y for pt_ in _pts)+30;fy0=fy1-190
+svg.append(f'<defs><linearGradient id="rfade" gradientUnits="userSpaceOnUse" x1="0" y1="{fy0:.0f}" x2="0" y2="{fy1:.0f}"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="rmask"><rect width="{W}" height="{H}" fill="url(#rfade)"/></mask></defs>')
 svg.append(f'<g mask="url(#rmask)"><path d="{rd}" stroke="#1db0e0" stroke-width="54" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="{rd}" stroke="#52d3f0" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/></g>')
 # lagoas
 def blob(x,y,rx,ry,k,seed):
