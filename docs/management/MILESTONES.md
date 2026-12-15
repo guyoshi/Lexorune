@@ -408,3 +408,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Tudo só visual, `pointer-events:none`; limitado à área visível; modo leve reduz (2 aves, sem partículas) e `reducedMotion()` desliga.
 - Limite honesto: copas/folhas são PNG/WebP; o balanço é do sprite inteiro, sutil.
 15/12/2026 — Gui pediu conclusão integral de Ilha e Vila (incluindo extras, segredos, Guardiões e resgates). I-099/P03-04: prática compartilhada integrada em piloto; manifestos e revisão central v2 em código; descoberta/postais e Guardião da Vila em prévia, sem resgate oficial de Charlie. Ver plano de consolidação. Sem mudança dos gates, sem evidência fabricada; P03-01 segue próxima unidade global, fechar dependências de áudio/voz, avaliação e retenção, depois servidor da Vila e resgate. CI final ainda não confirmada.
+
+## 2026-12-15 — Lexovila: frequentadores sem casa
+- Novo `docs/game/LEXOVILA_FREQUENTADORES.md`: moradores futuros não têm casa; são frequentadores que aparecem só dentro dos estabelecimentos, sem ficha de resgate. Sem mudança de código nem de `layout.json`.
