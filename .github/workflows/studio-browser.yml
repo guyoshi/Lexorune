@@ -434,7 +434,7 @@ jobs:
                   assert.equal(await soundScene(),'library');
                   assert.equal(await p.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('lexorune:collections:v1:'))),false);
                 }else if(title==='Salão de Jogos'){
-                  await room.getByRole('button',{name:/Sound Hunt/}).click();
+                  await room.getByRole('button',{name:/^Sound Hunt(?:\s+Novo)?\s+Encontre os objetos/}).click();
                   await room.locator('.room-playing').waitFor();assert.equal(await room.locator('.room-background').isVisible(),false);assert.equal(await room.locator('.room-header').isVisible(),false);
                   await room.getByRole('button',{name:'Jogar',exact:true}).click();
                   await room.getByRole('status').filter({hasText:'3'}).waitFor();
