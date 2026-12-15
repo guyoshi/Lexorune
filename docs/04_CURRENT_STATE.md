@@ -50,3 +50,5 @@ Próxima unidade em [handoff](06_HANDOFF.md). Evidência antiga: [histórico](hi
 10/12/2026 — [Etapa 7 parcial](game/LEXOVILA_VALIDATION.md): roteiro percorrido, 514/514, testes SQL descartáveis Guardião/NPC e replay, preview visual 15 habitantes; integração real e gates incompletos. Versão 0.2.0. Próxima unidade G03-2 Ilha, não nova etapa numerada Lexovila.
 
 15/12/2026 — Aprendizagem viva (I-089) aprovada como diretriz e registrada na [Constituição](01_PROJECT_CHARTER.md); [benchmark competitivo atualizado](business/COMPETITIVE_ANALYSIS.md). Sem implementação ou gate novo; P03-01 permanece próxima unidade global.
+
+15/12/2026 — [Plano de aprendizagem viva](management/LIVING_LEARNING_PLAN.md) registra decisões e propostas I-090–097 e refinamentos de memória/NPC/oralidade; cronograma e contratos referenciam o plano. Implementação e validação pendentes, P03-01 inalterada.
