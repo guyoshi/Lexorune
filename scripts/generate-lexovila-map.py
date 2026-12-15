@@ -203,7 +203,7 @@ excl_parts+=[river_ls.buffer(70),plaza_disk.buffer(60),Point(cplaza[0],cplaza[1]
 excl_parts+=[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+46) for q in ponds]
 excl_parts+=[Point(b['x'],b['y']).buffer(b['r']+30) for b in wall_blockers]
 EXCL=prepared.prep(unary_union(excl_parts))
-light=prepared.prep(unary_union([l['poly'].buffer(10) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']+[LineString(p['points']).buffer(p['width']/2+8) for p in paths]+[plaza_disk.buffer(20),river_ls.buffer(60)]+[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+30) for q in ponds]+[cliff_geo.buffer(12)]))
+light=prepared.prep(unary_union([l['poly'].buffer(10) for l in L if l['kind']!='plaza' and l['id']!='lot-cais']+[LineString(p['points']).buffer(p['width']/2+8) for p in paths]+[plaza_disk.buffer(20),Point(cplaza[0],cplaza[1]).buffer(cplaza[2]+30),river_ls.buffer(60)]+[Point(q['x'],q['y']).buffer(max(q['rx'],q['ry'])+30) for q in ponds]+[cliff_geo.buffer(12)]))
 grass_in=prepared.prep(grass.buffer(-30));grass_in2=prepared.prep(grass.buffer(-14))
 walk_in=prepared.prep(walk.buffer(-34));grass_p=prepared.prep(grass)
 placed=[]
@@ -224,9 +224,9 @@ def add_tree(x,y,v):
     objects.append(o);placed.append((x,y))
 minx,miny,maxx,maxy=grass.bounds
 tries=0
-while cnt['tree']<190 and tries<60000:
+while cnt['tree']<115 and tries<60000:
     tries+=1;x=rng.uniform(minx,maxx);y=rng.uniform(miny,maxy)
-    if not grass_in.contains(Point(x,y)) or EXCL.contains(Point(x,y)) or not far(x,y,92):continue
+    if not grass_in.contains(Point(x,y)) or EXCL.contains(Point(x,y)) or not far(x,y,175):continue
     v=1 if (x<plaza_c[0]-300 and y<plaza_c[1]-250 and rng.random()<.7) else (0 if rng.random()<.78 else 1)
     add_tree(x,y,v)
 # palmeiras na areia
@@ -312,6 +312,7 @@ for t in np.linspace(.03,.97,140):
     if (hash((round(pt.x),round(pt.y)))%3)==0 and not any(((pt.x-o['x'])**2+(pt.y-o['y'])**2)<90**2 for o in objects) and pt.y<H-200 and walk.buffer(-18).contains(pt) and not cliff_geo.buffer(70).contains(pt) and pt.distance(river_ls)>120 and not any(Point(q['x'],q['y']).distance(pt)<q['rx']+90 for q in ponds):
         _n+=1;_add(f"shells-{_n}","shells",92,pt.x,pt.y)
 blockers=wall_blockers+rocks+[dict(id='fountain',type='circle',x=plaza_c[0],y=plaza_c[1],r=74,note='fonte da praça (sprite da praça central)')]
+objects=[o for o in objects if o['kind']=='house' or (walk.contains(Point(o['x'],o['y'])) and not any((o['x']-b['x'])**2+(o['y']-b['y'])**2<(b['r']+26)**2 for b in blockers))]
 # =================== chão (SVG vetorial) ===================
 def pstr(poly):
     out=[]
@@ -384,7 +385,7 @@ for a_ in range(0,360,30):
     c,sn=math.cos(math.radians(a_)),math.sin(math.radians(a_));pz.append(f'<circle cx="{px+c*(pr-2):.0f}" cy="{py+sn*(pr-2):.0f}" r="7" fill="#fff3b0"/>')
 svg.append("".join(pz))
 cx,cy,cr_=cplaza
-svg.append(f'<circle cx="{cx}" cy="{cy}" r="{cr_}" fill="#d9cfb6"/><circle cx="{cx}" cy="{cy}" r="{cr_*.55:.0f}" fill="none" stroke="#bdb292" stroke-width="8" stroke-dasharray="20 12"/>')
+svg.append(f'<circle cx="{cx}" cy="{cy}" r="{cr_}" fill="#d9cfb6"/>')
 # cais
 pb=pier.bounds;svg.append(f'<rect x="{pb[0]:.0f}" y="{pb[1]:.0f}" width="{pb[2]-pb[0]:.0f}" height="{pb[3]-pb[1]:.0f}" fill="#b98550"/>')
 svg.append("".join(f'<path d="M{pb[0]:.0f},{y}H{pb[2]:.0f}" stroke="#8a5d33" stroke-width="3"/>' for y in range(int(pb[1])+14,int(pb[3]),22)))
