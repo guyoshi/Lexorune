@@ -1,10 +1,11 @@
 import {goalSubCode} from "./goal-context.ts";
-import {itemKey,eligibleCollection} from "./collections/model.ts";
+import {itemKey,eligibleCollection,validCollectionItem} from "./collections/model.ts";
 import type {CollectionItem,CollectionProgress} from "./collections/model.ts";
+import type {ExternalSource} from "./collections/cinema-sources.ts";
 import type {DueApproval} from "./study-session";
 import type {RoutePhase} from "./locale-route";
 type Pair=readonly [string,string];
-type Topic="travel"|"everyday"|"work"|"study"|"culture"|"films"|"books"|"food"|"adventure"|"social";
+type Topic="travel"|"everyday"|"work"|"study"|"culture"|"films"|"books"|"food"|"adventure"|"social"|"nature"|"sport"|"music"|"games";
 type Profile={goal:string;goal_detail?:string|null;interest?:string|null;interestDetail?:string|null;consent:boolean};
 // Explicit editorial mappings only; unknown content receives no invented tags.
 const tags:readonly {prefix:string;topics:readonly Topic[]}[]=[
@@ -14,24 +15,38 @@ const tags:readonly {prefix:string;topics:readonly Topic[]}[]=[
  {prefix:"welcome-to-our-village-",topics:["everyday","social","films","culture"]}
 ];
 export function contentTopics(id:string){return tags.find(t=>id.startsWith(t.prefix))?.topics??[];}
-const reasons:Record<Topic,Pair>={travel:["seu objetivo de viagem","your travel goal"],everyday:["seu objetivo de conversar no dia a dia","your everyday conversation goal"],work:["seu objetivo profissional","your work goal"],study:["seu objetivo de estudar","your study goal"],culture:["seu interesse por outras culturas","your interest in other cultures"],films:["seu interesse por filmes","your interest in films"],books:["seu interesse por livros","your interest in books"],food:["seu interesse por comida","your interest in food"],adventure:["seu interesse por aventuras","your interest in adventure"],social:["seu objetivo de conversar com pessoas","your goal of talking to people"]};
+const reasons:Record<Topic,Pair>={travel:["seu objetivo de viagem","your travel goal"],everyday:["seu objetivo de conversar no dia a dia","your everyday conversation goal"],work:["seu objetivo profissional","your work goal"],study:["seu objetivo de estudar","your study goal"],culture:["seu interesse por outras culturas","your interest in other cultures"],films:["seu interesse por filmes","your interest in films"],books:["seu interesse por livros","your interest in books"],food:["seu interesse por comida","your interest in food"],adventure:["seu interesse por aventuras","your interest in adventure"],social:["seu objetivo de conversar com pessoas","your goal of talking to people"],nature:["seu interesse pela natureza","your interest in nature"],sport:["seu interesse por esportes","your interest in sport"],music:["seu interesse por música","your interest in music"],games:["seu interesse por jogos","your interest in games"]};
 function preferenceTopics(p:Profile):Topic[]{
  const out:Topic[]=[];const sub=goalSubCode(p.goal,p.goal_detail);
- if(sub==="films"||sub==="books")out.push(sub);
+ if(sub==="films"||sub==="books"||sub==="music")out.push(sub);
  if(["friends","social","family","partner"].includes(sub??""))out.push("social");
  if(["travel","everyday","work","study","culture"].includes(p.goal))out.push(p.goal as Topic);
- if(p.consent){if(p.interest==="reading")out.push("books");if(p.interest==="films")out.push("films");if(p.interest==="food"||p.interestDetail==="local_food")out.push("food");if(p.interest==="travel")out.push("travel");if(p.interestDetail==="adventure"||p.interestDetail==="fantasy")out.push("adventure");}
+ if(p.consent){if(p.interest==="reading")out.push("books");if(p.interest==="films")out.push("films");if(p.interest==="food"||p.interestDetail==="local_food")out.push("food");if(p.interest==="travel")out.push("travel");if(p.interest==="nature"||p.interest==="sport"||p.interest==="music"||p.interest==="games"||p.interest==="study")out.push(p.interest);if(p.interestDetail==="adventure"||p.interestDetail==="fantasy")out.push("adventure");}
  return [...new Set(out)];
 }
 export function recommendContent(catalogue:readonly CollectionItem[],locale:string,approved:readonly string[],profile:Profile,progress:CollectionProgress){
  const topics=preferenceTopics(profile);
  return (["library","cinema"] as const).flatMap(kind=>eligibleCollection(catalogue,kind,locale,approved)).filter(item=>!progress[itemKey(item)]?.completed).flatMap(item=>{
- const matches=topics.filter(t=>contentTopics(item.id).includes(t));return matches.length?[{item,reason:reasons[matches[0]],score:matches.length}]:[];
+ const matches=topics.filter(t=>itemTopics(item).includes(t));return matches.length?[{item,reason:reasons[matches[0]],score:matches.length}]:[];
  }).sort((a,b)=>b.score-a.score||a.item.id.localeCompare(b.item.id));
 }
-export function recommendationCoverage(items:readonly CollectionItem[],locale:string){
- const rows=items.filter(i=>i.locale===locale&&i.kind!=="games");
- return Object.keys(reasons).map(topic=>({topic,count:rows.filter(i=>contentTopics(i.id).includes(topic as Topic)).length}));
+// Only authorial metadata, never infer interests from private learners or titles.
+export function itemTopics(item:CollectionItem):Topic[]{
+ if(item.kind==="games")return [];
+ const topics:Topic[]=[...contentTopics(item.id),item.kind==="library"?"books":"films"];
+ if(item.kind==="library"){if(item.genre==="adventure")topics.push("adventure");if(item.genre==="culture")topics.push("culture");if(item.genre==="humour")topics.push("everyday");}
+ if(item.kind==="cinema"){if(item.category==="introductions"||item.category==="communication")topics.push("social");if(item.category==="daily-life")topics.push("everyday");}
+ return [...new Set(topics)];
+}
+export const recommendationTopicLabels:Record<Topic,Pair>={travel:["Viagens","Travel"],everyday:["Cotidiano","Everyday life"],work:["Trabalho","Work"],study:["Estudos","Study"],culture:["Cultura","Culture"],films:["Cinema","Films"],books:["Leitura","Books"],food:["Comida","Food"],adventure:["Aventura","Adventure"],social:["Vida social","Social life"],nature:["Natureza","Nature"],sport:["Esportes","Sport"],music:["Música","Music"],games:["Jogos (tema)","Games (theme)"]};
+export function recommendationCoverage(items:readonly CollectionItem[],locale:string,external:readonly ExternalSource[]=[]){
+ const rows=items.filter(i=>i.locale===locale&&i.kind!=="games"&&validCollectionItem(i));
+ const ext=external.filter(i=>i.locale===locale&&i.status==="in-app"&&!!i.embed);
+ const extTopics=(i:ExternalSource):Topic[]=>i.category==="introductions"||i.category==="communication"?["films","social"]:i.category==="daily-life"||i.category==="objects"?["films","everyday"]:["films"];
+ return (Object.keys(reasons) as Topic[]).map(topic=>{
+  const matching=rows.filter(i=>itemTopics(i).includes(topic));
+  return {topic,count:matching.length,library:matching.filter(i=>i.kind==="library").length,cinema:matching.filter(i=>i.kind==="cinema").length,external:ext.filter(i=>extTopics(i).includes(topic)).length};
+ });
 }
 // A limited, truthful milestone, not a claim that the person's goal or CEFR is attained.
 const goalMilestones:Record<string,{phases:string[];message:Pair}>={
