@@ -8,7 +8,7 @@ export const backpackObjects=[
  {id:"passport",pt:"Passaporte",en:"Passport",ptHint:"Habilidades e progresso",enHint:"Abilities and progress"},
  {id:"capsules",pt:"Cápsulas",en:"Capsules",ptHint:"Cápsulas do tempo",enHint:"Time capsules"},
  {id:"review",pt:"Fichas",en:"Cards",ptHint:"Revisar conhecimentos",enHint:"Review knowledge"},
- {id:"residents",pt:"Moradores",en:"Residents",ptHint:"Visitar moradores na Lexovila",enHint:"Visit residents in Lexoville"},
+ {id:"residents",pt:"Álbum",en:"Album",ptHint:"Meus moradores resgatados",enHint:"My rescued residents"},
  {id:"discoveries",pt:"Postais",en:"Postcards",ptHint:"Minhas descobertas",enHint:"My discoveries"},
  {id:"goal",pt:"Bússola",en:"Compass",ptHint:"Meu objetivo",enHint:"My goal"},
 ] as const;
@@ -61,7 +61,7 @@ export function BackpackScene({onOpen,due,hasResidents,returnFocus}:Props){
   </svg>
   <div className="pack-main-compartment">{backpackObjects.slice(0,6).map(button)}</div>
   <div className="pack-front-compartment">{backpackObjects.slice(6).map(button)}</div>
- </div><p className="pack-caption">{l("Escolha um objeto para abrir.","Choose an object to open.")}</p></div>;
+ </div></div>;
 }
 
 function PackObjectArt({item}:{item:BackpackObject}){
