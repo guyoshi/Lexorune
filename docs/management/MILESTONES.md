@@ -387,3 +387,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Removido o disco cinza do chão da praça cultural (o palco já tem base própria).
 - NPCs esquilo (Hazel) e gato (Milo) com folhas próprias 3×4 (npc/*.webp). Já feitos: coelho, cão, esquilo, gato.
 - Gato: frente/costas com 3o quadro = 2o espelhado (folha repetia o mesmo pé). build-npc-sheet.py ganhou --mirror-step.
+- NPC camelo (Sahara) em folha 3×4; frente com passo espelhado (--mirror-front). Feitos: coelho, cão, esquilo, gato, camelo.
