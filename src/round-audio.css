@@ -36,3 +36,26 @@ button.round-audio.round-audio-play .rune-icon{width:20px;height:20px}
 .tip-box[style*="fixed"]{z-index:60;box-sizing:border-box}
 .audio-row button.round-audio.round-audio,.speech-row button.round-audio.round-audio{width:56px;min-width:56px;max-width:56px;height:56px;min-height:56px;flex:0 0 56px}
 .speech-row .speech-skip{margin-left:auto}
+
+/* Record target stays fixed; animate only its glyph and an inset activity indicator. */
+button.round-audio.round-audio-record{margin:0;isolation:isolate;overflow:visible;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button.round-audio.round-audio-record *{pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button.round-audio.round-audio-record:focus:not(:focus-visible){outline:none;box-shadow:none}
+button.round-audio.round-audio-record[data-pending="true"]:not(:focus-visible){outline:none;border-style:dashed}
+button.round-audio.round-audio-record[data-active="true"] .rune-icon{animation:record-mic-pulse 1.35s ease-in-out infinite;transform-origin:center}
+.record-activity{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);height:7px;display:flex;align-items:center;gap:2px;visibility:hidden}
+.record-activity i{width:2px;height:7px;border-radius:2px;background:currentColor;transform:scaleY(.5)}
+button.round-audio-record[data-active="true"] .record-activity{visibility:visible}
+button.round-audio-record[data-active="true"] .record-activity i{animation:record-indicator .9s ease-in-out infinite alternate}
+.record-activity i:nth-child(2){animation-delay:-.3s!important}.record-activity i:nth-child(3){animation-delay:-.6s!important}
+.record-gesture-hint{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);width:max-content;max-width:148px;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:.72rem;line-height:1.2;font-weight:400;white-space:normal;text-align:center;z-index:5}
+@keyframes record-mic-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@keyframes record-indicator{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){button.round-audio.round-audio-record[data-active="true"] .rune-icon,button.round-audio-record[data-active="true"] .record-activity i{animation:none}.record-activity i{transform:none}}
+/* Always reserve the same model, mic, replay and delete slots. */
+.pronunciation-practice .pronunciation-actions{display:grid;grid-template-columns:44px 56px 44px 44px;grid-template-rows:64px;justify-content:center;align-items:center;gap:8px;min-height:64px;min-width:0}
+.pronunciation-actions>.round-audio-play:first-child{grid-column:1;grid-row:1}.pronunciation-actions>.round-audio-record{grid-column:2;grid-row:1}.pronunciation-actions>.round-audio-record+.round-audio-play{grid-column:3;grid-row:1}.pronunciation-actions>.pronunciation-delete{grid-column:4;grid-row:1;box-sizing:border-box;width:44px;min-width:44px;min-height:44px;height:44px;padding:0}
+.pronunciation-actions>.record-slot{grid-row:1;visibility:hidden;pointer-events:none}.pronunciation-actions>.record-slot-model{grid-column:1}
+.speech-row>.round-audio-record{margin:0;flex:0 0 56px}.speech-row>.round-audio-play{margin:0;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;flex:0 0 44px}
+.speech-result-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.speech-result-actions:empty{display:none}
+.lexo-compose>.chat-action.round-audio-record{margin:0;flex-shrink:0}.lexo-compose>.chat-recording{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
