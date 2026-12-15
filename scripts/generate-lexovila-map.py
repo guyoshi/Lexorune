@@ -331,16 +331,17 @@ def build_path_tiles():
     from PIL import Image as I
     TS=64;cells={}
     TD=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","assets","lexovila","path-tiles")
-    for q in paths:
+    for q in sorted(paths,key=lambda q:q['material']!='stone'):
         pl=LineString(q['points']);mat='stone' if q['material']=='stone' else 'earth';prev=None
         for k in range(int(pl.length//8)+2):
             pt=pl.interpolate(min(k*8,pl.length));c=(int(pt.x//TS),int(pt.y//TS))
             if (pt.x-plaza_c[0])**2+(pt.y-plaza_c[1])**2<290**2:prev=None;continue
             if prev and prev!=c:
                 if prev[0]!=c[0] and prev[1]!=c[1]:
-                    m=(c[0],prev[1]);cells[m]=cells.get(m) if cells.get(m)=='stone' else mat
+                    m=(c[0],prev[1])
+                    if m not in cells:cells[m]=mat
                     # nao duplicar: ja marcado abaixo
-            if c not in cells or mat=='stone':cells[c]=mat
+            if c not in cells:cells[c]=mat
             prev=c
     img=I.new("RGBA",(W,H),(0,0,0,0));cache={}
     SG=os.path.join(TD,"..","stone-ground");sg={}
