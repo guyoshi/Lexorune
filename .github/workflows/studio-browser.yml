@@ -464,7 +464,7 @@ jobs:
                   await room.locator('.hunt-result').getByRole('button',{name:'Voltar ao salão'}).click();
                   // Moving targets pulse indefinitely; exercise the real game in its supported reduced-motion mode.
                   await p.emulateMedia({reducedMotion:'reduce'});
-                  await room.getByRole('button',{name:/Mercado Encantado|Enchanted Market/}).click();
+                  await room.getByRole('button',{name:/^(?:Mercado Encantado|Enchanted Market)(?!\s*2\b)/}).click();
                   const market=room.frameLocator('iframe.market-game-frame');
                   await market.locator('#begin').waitFor();
                   await market.locator('#begin').click();
@@ -695,7 +695,8 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           const origin='https://lexorune.pages.dev';
-          let found=false;
+          let found=false,missing=[];
+          const required=['Lexorune Studio','release_notice_seen','Diagnóstico técnico local','Aprender esta expressão','Laboratório de IA e personalização','Optional spaces','Listen to book'];
           for(let i=0;i<16;i++){
             try{
               const html=await (await fetch(origin+'/?studio-smoke='+i,{cache:'no-store',signal:AbortSignal.timeout(15000)})).text();
@@ -710,13 +711,16 @@ jobs:
                 for(const match of code.matchAll(/(?:\.\/|\/assets\/|assets\/)([A-Za-z0-9_-]+\.js)/g))queue.push(new URL('/assets/'+match[1],origin).href);
               }
               const js=parts.join('');
-              found=js.includes('Lexorune Studio')&&js.includes('release_notice_seen')&&js.includes('Diagnóstico técnico local')&&js.includes('Aprender esta expressão')&&js.includes('Laboratório de IA e personalização')&&js.includes('Optional spaces')&&js.includes('Listen to book');
+              missing=required.filter(marker=>!js.includes(marker));
+              found=missing.length===0;
               if(found)break;
             }catch{}
             await new Promise(r=>setTimeout(r,10000));
           }
-          assert.ok(found,'Studio markers absent from live bundle');
+          if(!found)console.error('Studio markers absent from live bundle:',JSON.stringify(missing));
           const deny=await fetch('https://lhggfbxrwkgjeqpzdbzp.supabase.co/functions/v1/studio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'snapshot'}),signal:AbortSignal.timeout(15000)});
           assert.ok([401,403].includes(deny.status),'unexpected unauthenticated status '+deny.status);
-          console.log('Studio bundle markers published, unauthenticated endpoint rejected',deny.status);
+          console.log('Unauthenticated endpoint rejected',deny.status);
+          assert.ok(found,'Studio markers absent from live bundle: '+JSON.stringify(missing));
+          console.log('Studio bundle markers published');
           JS
