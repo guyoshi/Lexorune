@@ -380,3 +380,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Interiores v3: 1 elefante, 2 cão, 5 camelo, 10 esquilo refeitos. Faltam 12 (papagaio), 14 (lobo).
 - Interiores v3: 12 papagaio e 14 lobo refeitos; as 16 casas têm interior v3.
 - Corrigido: interiores de biblioteca, hotel e oficina estavam com duas salas empilhadas; os 9 estabelecimentos foram recortados de novo da folha original.
+- Interior: botão voltar agora sutil à esquerda (igual aos demais, 44 px, sem barra larga); plaquinha do nome do estabelecimento fica visível por cima.
