@@ -214,3 +214,5 @@ html[data-perf="lite"] .sanctuary-moon,html[data-perf="lite"] .sanctuary-glows{m
 .sanctuary-shell .sanctuary-room-back svg{width:30px;height:30px}
 .sanctuary-shell .sanctuary-room-back:focus{outline:none}.sanctuary-shell .sanctuary-room-back:focus-visible{filter:drop-shadow(0 0 4px #fff)}
 .sanctuary-room-name{z-index:4}
+.sanctuary-shell .sanctuary-profile-head h3{flex:1;min-width:0;overflow-wrap:anywhere}
+.sanctuary-shell .sanctuary-profile-head .sanctuary-profile-x{flex:none;width:40px!important;min-width:40px;max-width:40px;height:40px;min-height:40px;margin-left:auto;padding:0!important;border-radius:12px;box-shadow:none;align-self:flex-start}

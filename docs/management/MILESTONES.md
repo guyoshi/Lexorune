@@ -382,3 +382,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Corrigido: interiores de biblioteca, hotel e oficina estavam com duas salas empilhadas; os 9 estabelecimentos foram recortados de novo da folha original.
 - Interior: botão voltar agora sutil à esquerda (igual aos demais, 44 px, sem barra larga); plaquinha do nome do estabelecimento fica visível por cima.
 - Praça central reduzida (raio 220→170, sprite ~390 px) para ficar proporcional às casas; caminhos, bancos e fonte reajustados.
+- Escala: casas 118 px, lojas ~190 px, árvores/arbustos/decoração ×0,62, pedras menores (NPC 36 px); botão de mira centraliza na praça; X do perfil à direita com largura fixa.

@@ -7,10 +7,10 @@
       "lot": "lot-restaurant",
       "asset": "/lexovila/buildings/restaurant.webp",
       "rect": [
-        1433,
-        943,
-        280,
-        230
+        1478,
+        1017,
+        190,
+        156
       ],
       "door": {
         "x": 1573,
@@ -21,9 +21,9 @@
         "y": 1177
       },
       "footprint": [
-        1445,
+        1490,
         1135,
-        256,
+        166,
         24
       ],
       "interior": "interior.restaurant"
@@ -33,10 +33,10 @@
       "lot": "lot-market",
       "asset": "/lexovila/buildings/market.webp",
       "rect": [
-        1888,
-        790,
-        320,
-        250
+        1939,
+        870,
+        218,
+        170
       ],
       "door": {
         "x": 2048,
@@ -47,9 +47,9 @@
         "y": 1044
       },
       "footprint": [
-        1900,
+        1951,
         1002,
-        296,
+        194,
         24
       ],
       "interior": "interior.market"
@@ -59,10 +59,10 @@
       "lot": "lot-cafe",
       "asset": "/lexovila/buildings/cafe.webp",
       "rect": [
-        2380,
-        943,
-        280,
-        230
+        2425,
+        1017,
+        190,
+        156
       ],
       "door": {
         "x": 2520,
@@ -73,9 +73,9 @@
         "y": 1177
       },
       "footprint": [
-        2392,
+        2437,
         1135,
-        256,
+        166,
         24
       ],
       "interior": "interior.cafe"
@@ -85,10 +85,10 @@
       "lot": "lot-post",
       "asset": "/lexovila/buildings/post.webp",
       "rect": [
-        2513,
-        1357,
-        280,
-        230
+        2558,
+        1431,
+        190,
+        156
       ],
       "door": {
         "x": 2653,
@@ -99,9 +99,9 @@
         "y": 1591
       },
       "footprint": [
-        2525,
+        2570,
         1549,
-        256,
+        166,
         24
       ],
       "interior": "interior.post"
@@ -111,10 +111,10 @@
       "lot": "lot-travel",
       "asset": "/lexovila/buildings/travel.webp",
       "rect": [
-        1313,
-        1357,
-        280,
-        230
+        1358,
+        1431,
+        190,
+        156
       ],
       "door": {
         "x": 1453,
@@ -125,9 +125,9 @@
         "y": 1591
       },
       "footprint": [
-        1325,
+        1370,
         1549,
-        256,
+        166,
         24
       ],
       "interior": "interior.travel"
@@ -137,10 +137,10 @@
       "lot": "lot-library",
       "asset": "/lexovila/buildings/library.webp",
       "rect": [
-        1453,
-        417,
-        320,
-        250
+        1504,
+        497,
+        218,
+        170
       ],
       "door": {
         "x": 1613,
@@ -151,9 +151,9 @@
         "y": 671
       },
       "footprint": [
-        1465,
+        1516,
         629,
-        296,
+        194,
         24
       ],
       "interior": "interior.library"
@@ -163,10 +163,10 @@
       "lot": "lot-hotel",
       "asset": "/lexovila/buildings/hotel.webp",
       "rect": [
-        2707,
-        1923,
-        320,
-        250
+        2758,
+        2003,
+        218,
+        170
       ],
       "door": {
         "x": 2867,
@@ -177,9 +177,9 @@
         "y": 2177
       },
       "footprint": [
-        2719,
+        2770,
         2135,
-        296,
+        194,
         24
       ],
       "interior": "interior.hotel"
@@ -189,10 +189,10 @@
       "lot": "lot-workshop",
       "asset": "/lexovila/buildings/workshop.webp",
       "rect": [
-        3107,
-        1203,
-        320,
-        250
+        3158,
+        1283,
+        218,
+        170
       ],
       "door": {
         "x": 3267,
@@ -203,9 +203,9 @@
         "y": 1457
       },
       "footprint": [
-        3119,
+        3170,
         1415,
-        296,
+        194,
         24
       ],
       "interior": "interior.workshop"
@@ -215,10 +215,10 @@
       "lot": "lot-observatory",
       "asset": "/lexovila/buildings/observatory.webp",
       "rect": [
-        3100,
-        530,
-        280,
-        230
+        3145,
+        604,
+        190,
+        156
       ],
       "door": {
         "x": 3240,
@@ -229,9 +229,9 @@
         "y": 764
       },
       "footprint": [
-        3112,
+        3157,
         722,
-        256,
+        166,
         24
       ],
       "interior": "interior.observatory"

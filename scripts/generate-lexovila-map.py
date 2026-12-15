@@ -64,7 +64,7 @@ wall=[arc(t) for t in range(15,176,7) if not 96<=t<=124]
 wall_blockers=[dict(id=f"wall-{i+1}",type="circle",x=round(x),y=round(y),r=17,note="platô do observatório (parede temporária)") for i,(x,y) in enumerate(wall)]
 # ---------- lotes ----------
 plaza_c=(round(1536*K),round(1000*K));plaza_r=170;cplaza=(round(1530*K),round(410*K),140)
-BIG=(320,250);MED=(280,230);HOME=(170,160)
+BIG=(218,170);MED=(190,156);HOME=(112,106)
 def lot(id,kind,x,y,size,zone,owners=None,interior=None,name_key=None,resident=None,note=""):
     x,y=round(x*K),round(y*K);w,h=size;return dict(id=id,kind=kind,zone=zone,x=x,y=y,w=w,h=h,rect=[x-w//2,y-h+40,w,h],door={"x":x,"y":y+3},front={"x":x,"y":y+44},owners=owners or [],interior=interior,nameKey=name_key,resident=resident,note=note)
 L=[]
@@ -217,7 +217,7 @@ for hid,hobj in sorted(oldhouse.items()):
     hp=os.path.join(OUT,"..","houses",hid+".webp")
     if os.path.exists(hp):
         from PIL import Image as _I
-        iw,ih=_I.open(hp).size;o['sprite']=f"../houses/{hid}.webp";o['w']=180;o['h']=round(180*ih/iw)
+        iw,ih=_I.open(hp).size;o['sprite']=f"../houses/{hid}.webp";o['w']=118;o['h']=round(118*ih/iw)
     o['x']=l['x'];o['y']=l['y'];o['door']={"x":l['door']['x'],"y":l['door']['y']};objects.append(o);placed.append((l['x'],l['y']))
 tid=pid=0;cnt=dict(tree=0,flowers=0,fence=0,bench=0)
 def add_tree(x,y,v):
@@ -283,6 +283,7 @@ _dec={}
 def _sp(name,w):
     f=os.path.join(OUT,"..","decor",name+".webp")
     if not os.path.exists(f):return None
+    w=w if name.startswith('pier') else round(w*.62)
     iw,ih=_I.open(f).size;return dict(sprite=f"../decor/{name}.webp",w=w,h=round(w*ih/iw))
 for o in objects:
     if o['kind']!='nature':continue
@@ -302,10 +303,10 @@ if _dp:objects.append(dict(id='pier-1',kind='nature',variant=0,x=round(_px),y=ro
 _dq=_sp('pier-platform',round(_eb[2]-_eb[0]))
 if _dq:objects.append(dict(id='pier-2',kind='nature',variant=0,x=round(_px),y=round(_eb[1]-4+_dq['h']-8),footprint=None,**_dq))
 _add("boat-1","boat",150,_eb[2]+110,_eb[1]-20)
-_add("stage-1","stage",230,cplaza[0],cplaza[1]+60,dict(type="rect",dx=-90,dy=-40,w=180,h=36))
+_add("stage-1","stage",230,cplaza[0],cplaza[1]+60,dict(type="rect",dx=-56,dy=-26,w=112,h=24))
 _add("arch-1","arch",200,_px,_pb[1]+40)
-_add("picnic-1","picnic",110,cplaza[0]-230,cplaza[1]+150,dict(type="rect",dx=-40,dy=-30,w=80,h=26))
-_add("picnic-2","picnic",110,plaza_c[0]+330,plaza_c[1]-260,dict(type="rect",dx=-40,dy=-30,w=80,h=26))
+_add("picnic-1","picnic",110,cplaza[0]-230,cplaza[1]+150,dict(type="rect",dx=-26,dy=-20,w=52,h=17))
+_add("picnic-2","picnic",110,plaza_c[0]+330,plaza_c[1]-260,dict(type="rect",dx=-26,dy=-20,w=52,h=17))
 for k,(dx,dy) in enumerate([(-300,-30),(300,-30),(-120,300),(120,-300)]):
     _add(f"signpost-{k+1}","signpost",80,plaza_c[0]+dx,plaza_c[1]+dy,dict(type="circle",dx=0,dy=-6,r=10))
 for k,(x,y) in enumerate([(cplaza[0]-170,cplaza[1]-20),(cplaza[0]+170,cplaza[1]-20),(_px-90,_pb[1]+90),(_px+90,_pb[1]+90),(plaza_c[0]-380,plaza_c[1]+120),(plaza_c[0]+380,plaza_c[1]+120)]):
