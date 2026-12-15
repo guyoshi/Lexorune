@@ -211,6 +211,30 @@ extra=[("trail-cultural",[(cplaza[0]-170,cplaza[1]+80),(cplaza[0],cplaza[1]+170)
 ("trail-beach-west",[(round(300*K),round(980*K)),(round(380*K),round(1180*K)),(round(520*K),round(1360*K)),(round(760*K),round(1520*K))],34),
 ("trail-beach-east",[(round(2330*K),round(1600*K)),(round(2500*K),round(1640*K)),(round(2680*K),round(1560*K))],34)]
 for id,pts,w in extra:paths.append(dict(id="path-"+id.replace('trail-',''),from_lot=None,kind="trail",width=w,points=[[int(x),int(y)] for x,y in pts]))
+NO2=set()
+def close_loops():
+    """cada casa/loja fica no meio de um caminho que passa por ela (sem beco sem saída, mesmo se a casa estiver oculta)"""
+    import os
+    for q in list(paths):
+        lid=q.get('from_lot')
+        if not lid or lid in('lot-plaza','lot-cais'):continue
+        l=next(x for x in L if x['id']==lid);fr=Point(l['front']['x'],l['front']['y'])
+        pts=[tuple(c) for c in q['points']]
+        if Point(*pts[0]).distance(fr)>Point(*pts[-1]).distance(fr):pts=pts[::-1]
+        far=Point(*pts[-1]);own=cells_of(pts)
+        nets=set()
+        for r2 in paths:
+            if r2 is q or r2['id']==q['id']+'-b':continue
+            for c in cells_of(r2['points']):
+                if math.hypot(c[0]*STEP-far.x,c[1]*STEP-far.y)>260:nets.add(c)
+        nets-=own
+        # sai da frente da casa para o lado oposto ao da 1a ligação
+        st=pts[0]
+        res=astar([st],nets,freecell)
+        if not res or len(res)<3:print("sem 2a ligacao",lid);NO2.add(q["id"]);continue
+        if LineString(res).length>1100:print("2a ligacao longa",lid,round(LineString(res).length));continue
+        ext=chaikin(res,3);new=[[round(x),round(y)] for x,y in LineString(ext).simplify(2).coords]
+        paths.append(dict(id=q['id']+'-b',from_lot=lid,kind='lane',width=34,points=new))
 def fix_dead_ends():
     import os
     for it in range(3):
@@ -218,7 +242,7 @@ def fix_dead_ends():
         for endi in (0,-1):
             pts=[tuple(c) for c in q['points']];e=Point(*pts[endi])
             if os.environ.get('DBG'):print('end',q['id'],endi,round(e.x),round(e.y),near_other(e,idx,12),at_door(e),on_sand(e))
-            if near_other(e,idx,12) or at_door(e) or on_sand(e):continue
+            if near_other(e,idx,12) or (at_door(e) and q['id'] not in NO2) or on_sand(e):continue
             others=[LineString(r2['points']) for j,r2 in enumerate(paths) if j!=idx]
             own=LineString(pts)
             # destino mais próximo: outro caminho (fora do próprio trecho) ou a areia
@@ -243,6 +267,7 @@ def fix_dead_ends():
             ext=chaikin(route,2) if len(route)>2 else route
             new=[[round(x),round(y)] for x,y in LineString(ext).simplify(2).coords]
             q['points']=(q['points']+new) if endi==-1 else (new[::-1]+q['points'])
+close_loops()
 fix_dead_ends()
 
 if __name__=="__main__" and "--check" in sys.argv:
