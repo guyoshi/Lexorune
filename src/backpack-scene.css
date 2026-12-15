@@ -42,3 +42,36 @@
 @media(forced-colors:active){.pack-tag{background:Canvas;color:CanvasText;border:1px solid CanvasText}.pack-stage .pack-object:focus-visible{outline:3px solid Highlight}}
 
 .pack-resident-album{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:12px auto 24px}.pack-resident-photo{width:min(100%,184px);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 12px 16px;background:#fff2d6;color:#413c49;border:2px solid #c8a572;border-radius:6px;box-shadow:4px 5px 0 #ad895a;transform:rotate(-2deg)}.pack-rabbit-portrait{display:block;width:100%;aspect-ratio:1;background:#d6e7dc url('/lexovila/npc/faces/portrait-atlas.png') no-repeat 0 0;background-size:500% 300%;border-radius:4px}.pack-resident-photo small{color:#67574b;text-align:center}
+
+/* Inside the objects: paper and collectible cards, not another metrics dashboard. */
+.pack-notebook .pack-notebook-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+.pack-notebook-heading h3{margin:0;font-size:1.04rem}
+.pack-notebook .pack-shortcuts{margin:8px 0;color:var(--ink);font-size:.85rem}
+.pack-notebook .pack-shortcuts>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.pack-notebook .bag-card-grid{background:repeating-linear-gradient(0deg,#fff5de 0px,#fff5de 29px,#e6d5b8 30px,#fff5de 31px);border:1px solid #c9ab7f;border-left:7px solid #b58b5e;border-radius:4px 12px 12px 4px;padding:8px 10px;gap:6px;box-shadow:2px 3px 0 #bba38166}
+.pack-notebook .bag-card-grid .bag-card{background:#fffaed;border:1px solid #d5bd98;border-radius:5px;box-shadow:none;color:#44372e}
+.pack-notebook .bag-card-grid .bag-card.selected{background:#f7e5bf;border-color:#96714d;box-shadow:inset 0 0 0 1px #96714d}
+.pack-notebook .bag-card-grid .bag-select,.pack-notebook .bag-card-grid .bag-select small{color:#44372e}
+.pack-notebook .bag-card-grid .bag-card-audio{background:#f2e5ca;color:#4a665a;border:1px solid #cdb58c}
+.pack-notebook .bag-selected,.pack-notebook .bag-item{border-color:#c9ab7f;border-radius:6px;background:#fff2d6;color:#413c49}
+.pack-notebook .bag-selected small,.pack-notebook .bag-item small,.pack-notebook .bag-detail .hint{color:#67574b}
+.pack-notebook .bag-selected .bag-skill{border-color:#d9c4a0}
+.pack-notebook .bag-item summary{color:#413c49}
+.pack-card-stack{position:relative;isolation:isolate;width:min(100%,480px);margin:18px auto 22px;padding:16px 12px;background:#fff2d6;border:2px solid #b89a6f;border-radius:9px;color:#413c49;box-shadow:3px 4px 0 #ad895a}
+.pack-card-stack::before,.pack-card-stack::after{content:"";position:absolute;inset:0;border:1px solid #ae926a;border-radius:8px;z-index:-1;pointer-events:none}
+.pack-card-stack::before{background:#b3d3cc;transform:rotate(-2deg) translateY(-4px)}
+.pack-card-stack::after{background:#fff2d6}
+.pack-card-stack-title{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.pack-card-stack-title>.rune-icon{width:30px;height:30px;color:#507d72}
+.pack-card-stack-title small{color:#67574b}
+.pack-card-stack .bag-actions{justify-content:center;flex-wrap:wrap}
+.pack-postcard{padding:7px;gap:0;min-height:0;overflow:hidden}
+.pack-postcard-picture{min-height:84px;aspect-ratio:16/10;position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;border-radius:2px;background:#b9dce1}
+.pack-postcard-picture::before,.pack-postcard-picture::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.pack-postcard-picture::before{inset:44% -12% -24%;background:#76a190;border-radius:50% 50% 0 0;transform:rotate(-7deg)}
+.pack-postcard-picture::after{width:21%;aspect-ratio:1;right:13%;top:12%;border-radius:50%;background:#f7d486}
+.pack-postcard-picture.coast::before{inset:48% -15% -18%;background:#648f9f;transform:rotate(5deg)}
+.pack-postcard-picture>.rune-icon{width:34px;height:34px;color:#385f59;filter:drop-shadow(0 1px #f7e6bf)}
+.pack-postmark{position:absolute;right:5px;bottom:5px;border:1px dashed #846b47;background:#fff0cc;color:#886c45;padding:2px 5px;border-radius:2px;font-size:.7rem}
+.pack-postcard-caption{display:flex;flex-direction:column;gap:5px;padding:8px 4px 3px;overflow-wrap:anywhere}
+@media(max-width:350px){.pack-notebook .bag-card-grid{padding:6px;gap:4px}.pack-card-stack .bag-actions{gap:12px}}
