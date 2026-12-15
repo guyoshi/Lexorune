@@ -292,7 +292,7 @@ jobs:
               await revised.getByLabel('Variante da nova aula').selectOption(name==='mobile'?'es-MX':'en-GB');
               await revised.getByRole('button',{name:'Experimentar nova aula'}).click();
               await revised.locator('.lesson-guide').waitFor();
-              await revised.getByRole('button',{name:'Iniciar missão'}).click();
+              await revised.getByRole('button',{name:'Iniciar aula'}).click();
               await revised.locator('[data-kind="discover"]').waitFor();
               await revised.getByRole('button',{name:'Continuar',exact:true}).click();
               await revised.locator('[data-kind="repeat"]').waitFor();

@@ -1,0 +1,133 @@
+// Physical microphone and human retention are NOT simulated evidence.
+// This tests real React UI, Web Audio decoding of a synthetic WAV, MediaRecorder
+// with Chromium's fake capture device, and a preview clock (not learner receipts).
+import assert from "node:assert/strict";
+import {chromium,devices} from "playwright";
+import {islandReferenceLessons,referenceActivities} from "../src/lib/worlds/island/reference-lessons.ts";
+import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-context.ts";
+import {villageStudyPhases} from "../src/lib/village-study.ts";
+import {villageReferenceActivities} from "../src/lib/worlds/village/reference-activities.ts";
+import {islandLessonExpressions} from "../src/lib/natural-expressions.ts";
+import {overheardForLesson,requiresOverheard} from "../src/lib/worlds/island/overheard-dialogues.ts";
+import {dialogueChunk,dialoguePlan,taughtDialogueIds} from "../src/lib/worlds/island/reference-dialogues.ts";
+import {compositionFor,checkComposition} from "../src/lib/worlds/island/reference-compositions.ts";
+import {target} from "../src/lib/early-island.ts";
+import {courseAudioKey} from "../src/lib/audio-key.ts";
+import {villageRoute} from "../src/lib/village-preview.ts";
+const [world,variant]=process.argv.slice(2);
+assert.ok(["island","village"].includes(world));
+assert.ok(["en-GB","en-US","es-ES"].includes(variant));
+const origin="http://127.0.0.1:5173";
+for(let i=0;i<60;i++){try{if((await fetch(origin+"/tests/lesson-browser.html")).ok)break;}catch{}await new Promise(r=>setTimeout(r,500));}
+const wav=Buffer.alloc(44+1600*2);
+wav.write("RIFF",0);wav.writeUInt32LE(wav.length-8,4);wav.write("WAVEfmt ",8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(16000,24);wav.writeUInt32LE(32000,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write("data",36);wav.writeUInt32LE(wav.length-44,40);
+for(let i=0;i<1600;i++)wav.writeInt16LE(Math.round(1800*Math.sin(i*2*Math.PI*440/16000)),44+i*2);
+const browser=await chromium.launch({channel:"chrome",headless:true,args:["--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream"]});
+const contexts=[];
+try{
+ for(const [name,opts] of [["desktop",{viewport:{width:1366,height:768}}],["mobile",devices["Pixel 7"]]]){
+  const c=await browser.newContext({...opts,locale:"pt-BR",permissions:["microphone"]});
+  await c.addInitScript(()=>{localStorage.setItem("lexorune:ui-locale","pt-BR");Object.defineProperty(window,"speechSynthesis",{value:{getVoices:()=>[],cancel:()=>{}},configurable:true});});
+  const requests=[],writes=[],errors=[];let missing=false;
+  await c.route("https://**/*",route=>route.abort());
+  await c.route("https://studio-fixture.supabase.co/**",async route=>{
+   const request=route.request(),path=new URL(request.url()).pathname,headers={"access-control-allow-origin":origin,"access-control-allow-methods":"GET,OPTIONS","access-control-allow-headers":"*"};
+   if(request.method()==="OPTIONS")return route.fulfill({status:204,headers});
+   if(request.method()==="GET"&&path.startsWith("/storage/v1/object/")){requests.push(path);return missing?route.fulfill({status:404,headers,json:{error:"synthetic missing clip"}}):route.fulfill({status:200,headers:{...headers,"content-type":"audio/wav"},body:wav});}
+   if(request.method()!=="GET")writes.push(path);
+   return route.fulfill({status:403,headers,json:{error:"fixture rejects all other calls"}});
+  });
+  const p=await c.newPage();p.setDefaultTimeout(12000);p.on("pageerror",e=>errors.push(e.message));contexts.push({c,p,name,requests,writes,errors,setMissing:v=>{missing=v;}});
+ }
+ const button=(p,name)=>p.getByRole("button",{name,exact:true});
+ const click=async(p,name)=>button(p,name).click();
+ const fit=async(p)=>{const d=await p.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.w+2,JSON.stringify(d));};
+ const go=async(ctx,id,more="")=>{await ctx.p.goto(origin+"/tests/lesson-browser.html?variant="+variant+"&id="+id+"&theme="+(ctx.name==="mobile"?"dark":"light")+more);};
+ const choice=async(p,a)=>{const i=a.options.findIndex(x=>x.id===a.chunk.id);assert.ok(i>=0,a.id);await p.locator(".choices.exercise-choices .choice").nth(i).click();};
+ const compose=async(p,id)=>{
+  const spec=compositionFor(id),forms=spec.first.flatMap(a=>spec.second.filter(b=>!spec.distinct||a!==b).map(b=>[target(dialogueChunk(a,variant),variant),target(dialogueChunk(b,variant),variant)])),answer=forms.find(lines=>checkComposition(id,variant,lines));
+  assert.ok(answer,id+" composition");await p.getByLabel("Sua resposta",{exact:true}).fill(answer.join("\n"));await click(p,"Verificar");await p.getByText("Combinação reconhecida!",{exact:true}).waitFor();await click(p,"Continuar");
+ };
+ const overheard=async(ctx,id)=>{
+  if(!requiresOverheard(id,variant))return;
+  const scene=overheardForLesson(id,variant)[0];assert.ok(scene,id);
+  await click(ctx.p,"Ouvir conversa");
+  await ctx.p.locator(".choices.exercise-choices .choice").nth(scene.correct).click();
+  await ctx.p.getByRole("status").filter({hasText:"Correto!"}).waitFor();
+  await click(ctx.p,"Continuar");
+ };
+ const conversation=async(p,id)=>{
+  const plan=dialoguePlan(id,variant);assert.ok(plan.turns.length>=2,id);
+  for(const turn of plan.turns){if(turn.kind==="listen"){await click(p,"Ouvir interlocutor");await p.locator(".choices.exercise-choices .choice").nth(turn.correct).click();}else await click(p,"Não posso gravar agora");}
+  await p.getByText("Interações verificadas:",{exact:false}).waitFor();await click(p,"Continuar");
+ };
+ const allIsland=["island.greet",...islandReferenceLessons.map(l=>l.id)];
+ const runIslandBank=async(ctx,id,mode)=>{
+  const p=ctx.p,bank=id==="island.greet"?contextualGreetingActivities(variant,mode):referenceActivities(id,variant,mode);
+  for(const [i,a] of bank.entries()){
+   await p.locator('.practice[data-kind="'+a.kind+'"] progress[value="'+i+'"]').waitFor();
+   if(a.kind==="discover"){if(i===0&&mode==="practice"){const key=await courseAudioKey(variant,target(a.chunk,variant)),start=ctx.requests.length;await click(p,"Ouvir");await p.waitForFunction(()=>!!document.querySelector("button[aria-label=\'Parar áudio\']")||!!document.querySelector("button[aria-label=\'Ouvir\']"));for(let n=0;n<40&&!ctx.requests.slice(start).some(x=>x.endsWith(key));n++)await p.waitForTimeout(25);assert.ok(ctx.requests.slice(start).some(x=>x.endsWith(key)),id+" actual course key request");await button(p,"Ouvir").waitFor();}await click(p,"Continuar");continue;}
+   if(a.kind==="repeat"){await click(p,"Não posso gravar agora");continue;}
+   if(a.kind==="listen"){await click(p,"Ouvir");await choice(p,a);}
+   else if(a.kind==="choose")await choice(p,a);
+   else await p.getByLabel("Sua resposta",{exact:true}).fill(target(a.chunk,variant));
+   await click(p,mode==="practice"?"Verificar":"Continuar");
+   if(mode==="practice"){await p.locator('[data-feedback="true"]').waitFor();await click(p,"Continuar");}
+  }
+  await click(p,mode==="practice"?"Vamos praticar":"Continuar");
+ };
+ const island=async(ctx,id)=>{
+  const p=ctx.p;await go(ctx,id);await click(p,"Experimentar nova aula");await click(p,"Iniciar aula");await runIslandBank(ctx,id,"practice");await overheard(ctx,id);
+  for(const _ of islandLessonExpressions(id,variant))await click(p,"Continuar sem registrar esta prática");
+  await conversation(p,id);await compose(p,id);
+  const optional=button(p,"Pular reforço opcional"),challenge=button(p,"Fazer desafio");
+  await optional.or(challenge).first().waitFor();if(await optional.isVisible())await optional.click();
+  await challenge.click();await runIslandBank(ctx,id,"transfer");
+  await p.getByRole("heading",{name:"Prévia concluída",exact:true}).waitFor();await p.getByText("Sem aprovação oficial por esta verificação.",{exact:false}).waitFor();await click(p,"Continuar");
+  assert.equal(await button(p,"Revisão de 24h").count(),0,id+" retention starts early");
+  await click(p,"Simular 24h (apenas teste)");await click(p,"Revisão de 24h");await runIslandBank(ctx,id,"retention");
+  await p.getByRole("heading",{name:"Prévia concluída",exact:true}).waitFor();await click(p,"Continuar");await fit(p);
+  assert.equal(await p.locator(".phase-checklist .is-done").count(),5);
+ };
+ const runVillageBank=async(ctx,phase,mode)=>{
+  const p=ctx.p,bank=villageReferenceActivities(phase,variant,mode);
+  for(const [i,a] of bank.entries()){
+   await p.locator('[data-village-reference-stage="'+mode+'"] > progress[value="'+i+'"]').waitFor();
+   if(a.kind==="discover"){await click(p,"Continuar");continue;}
+   if(a.kind==="repeat"){await click(p,"Continuar sem avaliar fala");continue;}
+   if(a.kind==="listen"){await click(p,"Ouvir");await choice(p,a);}
+   else if(a.kind==="choose")await choice(p,a);
+   else await p.getByLabel("Sua resposta",{exact:true}).fill(target(a.chunk,variant));
+   await click(p,"Verificar");await click(p,"Continuar");
+  }
+ };
+ const village=async(ctx,phase)=>{
+  const p=ctx.p;await go(ctx,phase.id);await click(p,"Começar aula");await runVillageBank(ctx,phase,"practice");
+  await overheard(ctx,phase.id);await conversation(p,phase.id);await compose(p,phase.id);
+  const optional=button(p,"Pular reforço opcional"),challenge=button(p,"Iniciar desafio");
+  await optional.or(challenge).first().waitFor();if(await optional.isVisible())await optional.click();
+  await challenge.click();await runVillageBank(ctx,phase,"transfer");await p.getByText("Sem aprovação real.",{exact:false}).waitFor();
+  await click(p,"Simular revisão de 24h");await runVillageBank(ctx,phase,"retention");await p.getByText("As tentativas não gravam domínio, retenção ou aprovação.",{exact:false}).waitFor();await fit(p);
+  await click(p,"Voltar ao mapa de prévia");await p.getByRole("heading",{name:"Fixture complete — no account writes"}).waitFor();
+ };
+ const items=world==="island"?allIsland:villageStudyPhases(variant);
+ // Alternate desktop/light and mobile/dark for the complete course. No fake ASR
+ // or actual learner writes; all oral skips must remain without assessment.
+ for(const [i,item] of items.entries()){const ctx=contexts[i%2];if(world==="island")await island(ctx,item);else await village(ctx,item);console.log("PASS",world,variant,ctx.name,typeof item==="string"?item:item.id);}
+ if(world==="village"){
+  const ctx=contexts[0],p=ctx.p;await go(ctx,"village.identity","&map=1");
+  for(const phase of villageRoute(variant)){await p.getByRole("button",{name:phase.name[0],exact:true}).click();await p.getByRole("button",{name:"Começar aula",exact:true}).waitFor();await p.getByText("Ferramentas de teste do mapa",{exact:true}).click();await click(p,"Simular aprovação da fase (Studio)");}
+  await button(p,"Desafio do Guardião").waitFor();
+ }else{
+  // Exercise the real unavailable-media path separately and verify that it cannot
+  // be credited as listening. No TTS voices are supplied by the fixture.
+  const ctx=contexts[0];ctx.setMissing(true);await go(ctx,"island.greet","&missing=1");await click(ctx.p,"Ouvir conversa");
+  await ctx.p.getByText("Áudio indisponível. Tente novamente; não conta como escuta.",{exact:true}).waitFor();await click(ctx.p,"Continuar sem avaliar escuta");await ctx.p.getByRole("heading",{name:"Fixture complete — no account writes"}).waitFor();ctx.setMissing(false);
+  // Chromium fake device records a real MediaRecorder blob, not a human voice.
+  const p=contexts[0].p;await go(contexts[0],"island.greet","&mic=1");
+  const rec=button(p,"Segure para gravar minha voz");await rec.waitFor();const before=await rec.boundingBox();await rec.hover();await p.mouse.down();await button(p,"Solte para parar").waitFor();const during=await button(p,"Solte para parar").boundingBox();assert.ok(before&&during&&Math.abs(before.x-during.x)<2&&Math.abs(before.y-during.y)<2,"microphone moved during capture");
+  await p.waitForTimeout(1000);await p.mouse.up();await button(p,"Ouvir minha gravação").waitFor();await click(p,"Ouvir minha gravação");await button(p,"Pausar gravação").waitFor();await click(p,"Pausar gravação");await click(p,"Apagar gravação");assert.equal(await button(p,"Ouvir minha gravação").count(),0);console.log("PASS",variant,"synthetic microphone capture / replay / deletion; no speech grading");
+ }
+ for(const ctx of contexts){assert.ok(ctx.requests.length>0,"no recorded audio requested");assert.deepEqual(ctx.writes,[],"preview wrote to server");assert.deepEqual(ctx.errors,[]);await ctx.p.screenshot({path:"lesson-"+world+"-"+variant+"-"+ctx.name+".png",fullPage:true});}
+ console.log("Validated",items.length,"full preview journeys",world,variant,"using synthetic audio, explicit oral skips and simulated retention.");
+}finally{await browser.close();}
