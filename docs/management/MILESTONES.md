@@ -411,3 +411,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-15 — Lexovila: frequentadores sem casa
 - Novo `docs/game/LEXOVILA_FREQUENTADORES.md`: moradores futuros não têm casa; são frequentadores que aparecem só dentro dos estabelecimentos, sem ficha de resgate. Sem mudança de código nem de `layout.json`.
+15/12/2026 — I-100: ReportFlag compartilhado, contexto autoral nos fluxos principais, fallback de mídia reportável, painel agrupado e status no Studio. Migração 20261215192111 aplicada no Lexorune; permissões RPC e RLS conferidas; Edge Studio v22 ativo com ações novas e autenticação preservada. Testes estruturais e de motivos adicionados; conferir CI, publicação frontend, envio autenticado e aparelhos. Cobertura de demais superfícies futuras por reutilização, não certificação de toda mídia. Sem alterar gates, custo, versão ou ordem P03-01.
