@@ -288,7 +288,7 @@ for o in objects:
     if o['kind']!='nature':continue
     v=o.get('variant');n=int(o['id'].split('-')[-1]);d=None
     if o['id'].startswith('tree-'):d=_sp(('tree-cherry' if (v==0 and n%4==0) else ['tree-oak','tree-fruit','palm'][v]) if v<3 else 'tree-oak',(118+(n*37)%48) if v<2 else 112+(n*29)%26)
-    elif o['id'].startswith('flowers-'):d=_sp(['bush-flower','hydrangea','wildflowers'][n%3],70)
+    elif o['id'].startswith('flowers-'):d=_sp(['bush-flower','hydrangea','wildflowers'][n%3],70);o['mirror']=(hsh(o['id'],2)==0)
     if d:o.update(d)
     if o['id'].startswith('tree-'):o['mirror']=(n%2==0)
 
