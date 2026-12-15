@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Converte uma folha 3x4 de NPC (linhas: frente, costas, esquerda, direita; colunas: parado, passo, passo)
-em public/lexovila/npc/<id>.webp (384x512, células 128). Uso: build-npc-sheet.py <id> <folha.png>"""
+em public/lexovila/npc/<id>.webp (384x512, células 128). Uso: build-npc-sheet.py <id> <folha.png> [--mirror-step]
+--mirror-step: frente/costas usam o 2o passo espelhado como 3o (quando a folha repete o mesmo pe)."""
 import sys,os
 import numpy as np,cv2
 from PIL import Image
@@ -14,6 +15,9 @@ for r in range(4):
         cand=[j for j in range(1,n) if c*W/3<=cen[j][0]<(c+1)*W/3 and r*H/4<=cen[j][1]<(r+1)*H/4 and st[j,4]>1500]
         j=max(cand,key=lambda j:st[j,4]);x,y,w,h=st[j][:4]
         s=arr[y:y+h,x:x+w].copy();s[:,:,3]=np.where(lab[y:y+h,x:x+w]==j,s[:,:,3],0);cells.append(Image.fromarray(s))
+if "--mirror-step" in sys.argv:
+    from PIL import ImageOps
+    for r in (0,1): cells[r*3+2]=ImageOps.mirror(cells[r*3+1])
 k=116/max(c.height for c in cells)
 out=Image.new('RGBA',(384,512))
 for i,c in enumerate(cells):
