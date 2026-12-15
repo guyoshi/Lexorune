@@ -11,11 +11,11 @@ import {LessonFeedback} from "./LessonFeedback";
 import {createCourseAudioPlayer} from "./lib/course-audio";
 import type {AudioState} from "./lib/speech";
 import {microTask} from "./lib/exercise-micro-tasks";
-import type {MicroTaskId,Direction} from "./lib/exercise-micro-tasks";
+import type {MicroTaskId,Direction,MicroTask} from "./lib/exercise-micro-tasks";
 const arrows:Record<Direction,string>={straight:"↑",left:"←",right:"→"};
 // Reusable, controlled teaching interaction: no account, receipt, grading authority or storage.
-export function ExerciseMicroTask({id,variant,onDone,lessonId}:{id:MicroTaskId;variant:TargetLocale;onDone:()=>void;lessonId?:string}){
- const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,t=microTask(id,variant,lessonId);
+export function ExerciseMicroTask({id,variant,onDone,lessonId,task}:{id?:MicroTaskId;variant:TargetLocale;onDone:()=>void;lessonId?:string;task?:MicroTask}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,t=task??microTask(id!,variant,lessonId);
  const [audio,setAudio]=useState<AudioState>("idle"),[answer,setAnswer]=useState(""),[result,setResult]=useState<"correct"|"incorrect"|null>(null),[route,setRoute]=useState<Direction[]>([]),[readingAttempt,setReadingAttempt]=useState(false);
  const player=useRef(createCourseAudioPlayer());
  useEffect(()=>()=>player.current.stop(),[]);
@@ -24,7 +24,7 @@ export function ExerciseMicroTask({id,variant,onDone,lessonId}:{id:MicroTaskId;v
  const listening=t.kind==="listen"||t.kind==="route"&&!t.readRoute,ready=!listening||audio==="played"||audio==="fallback";
  const pos=route.reduce((p,d)=>({x:p.x+(d==="left"?-1:d==="right"?1:0),y:p.y-(d==="straight"?1:0)}),{x:2,y:2});
  function check(){if(!ready||result)return;const correct=t.kind==="route"?route.length===t.route?.length&&route.every((d,i)=>d===t.route?.[i]):t.activity&&gradeActivity(t.activity,variant,answer)==="correct";setReadingAttempt(audio==="fallback");setResult(correct?"correct":"incorrect");}
- return <><LessonPrompt report={{phase:lessonId?.split(".").slice(0,2).join("."),lesson:lessonId,item:id,variant,phrase:t.model}}><p>{support(t.prompt,locale)} <Tip>{support(t.help,locale)}</Tip></p>{t.model&&<LessonExpression phrase={t.model} variant={variant}/>}
+ return <><LessonPrompt report={{phase:lessonId?.split(".").slice(0,2).join("."),lesson:lessonId,item:t.activity?.id??id,variant,phrase:t.model}}><p>{support(t.prompt,locale)} <Tip>{support(t.help,locale)}</Tip></p>{t.model&&<LessonExpression phrase={t.model} variant={variant}/>}
  {listening&&<><div className="audio-row" style={{justifyContent:"center"}}><RoundAudioButton kind="play" active={audio==="playing"} label={audio==="playing"?l("Parar áudio","Stop audio"):l("Ouvir","Listen")} disabled={!!result&&!t.contextual} onClick={()=>{if(audio==="playing"){player.current.stop();setAudio("idle");}else play();}}/></div>{!ready&&!result&&<button className="text-button" onClick={()=>{player.current.stop();setAudio("fallback");}}>{l("Usar alternativa em texto","Use text alternative")}</button>}{audio==="fallback"&&<p role="status">{l("Alternativa em leitura, não escuta.","Reading alternative, not listening.")}</p>}</>}
  {(t.readRoute||audio==="fallback")&&<p lang={variant}>{t.audio?.join(" ")}</p>}
  </LessonPrompt>

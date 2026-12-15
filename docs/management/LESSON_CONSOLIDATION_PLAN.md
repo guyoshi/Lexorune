@@ -188,3 +188,52 @@ Destino: 0.3/P03-02, execução paralela explicitamente pedida por Gui; preserva
 
 ### Fechamento solicitado dos mundos 1–2 (15/12/2026)
 Gui solicita fechar ambos os mundos integralmente, incluindo práticas regulares, reforços, segredos, Guardiões e resgate do personagem. Entrega parcial em main: modelos I-099 v2, seleção de prática opcional no percurso da Ilha/Vila restrita a conhecimento confirmado e piloto/versões liberadas; controles de resposta compartilhados. Manifestos das 25 aulas da Ilha e 11 IDs de fases da Vila (9 EN/10 ES) incluem candidatos; Vila tem manifestos draft e evidências pendentes. Studio tem revisão central de versão (requer publicação/verificação da função atualizada; sem aprovação automática). Descobertas/postais da Vila usam componente comum com escolha auditiva e recuperação escrita, sem gravar FSRS; biblioteca e cinema preservam requisitos. Guardião da Vila em Studio possui quatro versões de 13 tarefas (5 fala, 4 escuta, 3 leitura, 1 escrita), cena de resgate de Charlie/Chispín (dog), sem concessão de resgate oficial. Arte provisória do mapa e retrato existente. A avaliação oficial e persistência de resgate ainda são da Ilha; faltam contrato/autoridade de servidor para Vila, associação do residente em Lexovila e teste autenticado de ponta a ponta. Não ativar Vila por prévia ou alteração local. Permanecem pendentes auditoria de áudio e direitos, teste físico, calibração oral, retenção 24h, integração do FSRS de extras da Vila, acervo e gate. Shadowing permanece bloqueado. Nenhum custo, publicação de geração ou progresso artificial autorizado. CI intermediária apresentou falhas; não considerar conclusão até confirmar suite, build e navegador na revisão final.
+
+## Auditoria comparativa de ensino: Cumprimentos × todas as aulas/fases dos mundos 1–2 (15/12/2026)
+
+Escopo: 25 aulas/microaulas autoradas da Ilha (fase inicial e 24 seguintes) e 11 IDs de fase da Vila (9 EN, 10 ES; três variantes ativas EN-GB/EN-US/ES-ES). O livro/Guardião são atividades integradoras, não aulas novas. ES-MX congelado. Comparação de código, manifestos resolvidos, conteúdo e tarefas; não teste longitudinal de aluno, nível certificado, autorização de release ou prova de áudio. Baseline Cumprimentos: 7 unidades EN / 6 ES, 29/25 passos de aprendizagem, dois turnos na vida real, criação, sete verificações de transferência e sete de revisão; quatro modalidades, confusões, contraste de sentidos, conversa ouvida guiada. Esses números são referência descritiva, não quota.
+
+| Aula/competência | Auditoria de qualidade e decisão |
+|---|---|
+| island.greet | Referência: manter contraste chegada/horário/despedida, apoio decrescente. Áudio e prova real ainda pendentes. |
+| island.courtesy.1 | Agradecer, licença, desculpa; feedback distinto do pedido de água; melhorar iniciativa na futura revisão de conversa. |
+| island.courtesy.2 | Favor, passagem e espera; explicar confirmação vs agradecimento; preservar fórmulas e repertório. |
+| island.name.1 | Nome, reciprocidade, confirmação; feedback pergunta/identidade/resposta; manter apresentação independente. |
+| island.name.2 | Origem e identidade; diferenciar perguntar/confirmar; conversa de origem com duas pessoas. |
+| island.repair.1 | Repetição, ritmo e significado; distinguir problema de escuta do semântico; três turnos. |
+| island.repair.2 | Reconhecimento de palavra/frase/pergunta/resposta; compreensão é objetivo, não forçar conversa livre. |
+| island.repair.3 | Falar, ouvir, dizer; distinguir pedido de escuta, idioma e significado. |
+| island.state.1 | Bem-estar; explicitar estados distintos e ação conversacional; manter resposta contextual. |
+| island.state.2 | Necessidades físicas; distinguir cansaço, fome, sede e temperatura; não confundir pergunta/resposta. |
+| island.identify.1 | Objetos de viagem; separar identificar, pedir e localizar; feedback map/ticket/phone/water. |
+| island.identify.2 | Objetos e posse; separar identificar de indagar dono; feedback bag/book/key. |
+| island.have.1 | Posse afirmativa/negativa, pergunta; contrastar ter/querer/precisar. |
+| island.have.2 | Números 1–5; recuperar valor e ordem auditivamente, sem adicionar gramática. |
+| island.have.3 | Números 6–10; aplicar sequência e contraste com vizinhos; retenção espiral. |
+| island.need.1 | Necessidade, desejo e pedido; distinguir função; gramática funcional e transformação disponíveis. |
+| island.need.2 | Pedir comida e quantidade; unidade/plural e quantidade não especificada. |
+| island.need.4 | Cozinha e mercado; distinguir pedido/ordem, picar/fritar/guardar, ingredientes e quantidade. |
+| island.need.3 | Preço, compra, cartão e conta; distinguir preço de pedido e pagamento; escutar conversa de café. |
+| island.location.1 | Serviços e localização; distinguir perguntar localização de pedir item; contexto visual. |
+| island.location.2 | Direções, distância e ação; compreensão de sequência sem exigir tradução. |
+| island.location.3 | Buscar caminho; distinguir procurar de indicar direção, reintegrar reparo. |
+| island.help.1 | Perda/ajuda e gratidão; pedido vs agradecimento posterior; retomar instruções. |
+| island.help.2 | Médico, polícia, emergência e ação; distinguir serviço sem confusão, sem inventar cenário clínico. |
+| island.help.3 | Comandos/avisos e escuta de sequência; não confundir aviso e ação. |
+| village.identity | Antes 50 passos repetitivos e uma recuperação oral planejada; agora 40 passos, conversa com perguntas de origem/idade, iniciativa profissão, criação, compreensão entre terceiros. |
+| village.alphabet | 53 EN/54 ES unidades, 213/216 passos legados; candidato 134/136 ações, grupos de até cinco letras/números/contatos, recuperação de letras no desafio; soletração, código de reserva, perguntas de contato fictício. Ainda grande; medir em sessões reais e dividir no ritmo do aluno. |
+| village.people | Família/posse e relações; ouvir quem é dono, apresentar irmã/irmão, criar duas falas; relação get on/get along/me cae bien permanece núcleo existente. |
+| village.description | De quantidade/atributos a compreensão e descrição responsável; distinguir altura, cabelo e personalidade; cuidado com older/old. |
+| village.objects | Achados e perdidos: perguntas de posse, cor ouvida, demonstrativos e resposta do dono. |
+| village.home | Existência vs posição; conversa sobre lojas, compreensão de quantidade e localização; criação pergunta/resposta. |
+| village.ability | Habilidades e ajuda: conversa de jantar, iniciativa e afirmação/negação; saber + infinitivo ES e can + base EN. |
+| village.questions (EN) | Pergunta real de residência/ocupação, escuta e iniciativa sobre idioma; distinguir be/do/does. |
+| village.agreement (ES) | Ser/estar, tú/usted e vosotros; tratamento formal e informal em situações distintas; manter adaptação espanhola. |
+| village.presentforms (ES) | Quem realiza ação: interlocução com trabalho/idioma, escuta entre terceiros e criação; não exigir tradução EN. |
+| village.profile | Integrar perfil fictício com habilidades, residência, trabalho, idioma, apresentação e mensagem; combinar duas falas e praticar sem gabarito prévio. |
+
+Implementação: notas de confusões específicas adicionadas às lacunas da Ilha (sem alterar respostas, ID de aula ou banco congelado ES-MX). Vila: nova revisão **village-reference-preview-2** ligada ao mapa do Studio para EN-GB/US/ES-ES, toda unidade apresentada antes de exercício, grupos menores no alfabeto e números, três turnos de aplicação por fase, uma composição situacional, reforços I-099 já disponíveis, seis cenas adicionais de escuta entre terceiros onde há turnos naturais, desafios e revisão candidatos com reconhecimento auditivo, recuperação oral, leitura funcional e escrita. Confusões específicas por função e comparação neutra em produção não reconhecida. Reutiliza LessonPrompt, LessonExpression, LessonGuide, ExerciseMicroTask, IslandReferenceDialogue, IslandReferenceCreation, OverheardDialogue e ExpandedExercise; orquestração sem motor paralelo de notas. Registro dos 11 manifestos atualizado em rascunho. Separar teste de mapa (simulação explícita) da aula completa; nenhuma aprovação/FSRS/recibo, sem geração paga. Rota fixa antiga da Vila e autoridade do servidor permanecem inalteradas; áudio ausente e microfone indisponível não conferem evidência. Revisão simulada ≠ 24h reais.
+
+Benchmark/pesquisa em 15/12/2026 (leitura das páginas, não teste completo de concorrentes): [CEFR descritores de interação](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search), [British Council A1 speaking](https://learnenglish.britishcouncil.org/free-resources/speaking/a1), [VOA Level 1](https://learningenglish.voanews.com/p/5644.html), [PCIC funções A1–A2](https://cvc.cervantes.es/ENSENANZA/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_a1-a2.htm), [VideoEle Conhecer pessoas](https://www.youtube.com/watch?v=G8XcMo49eus). Adoptar interação contextual com retomada, ensino antes de produção e objetivos próprios da língua; CEFR/PCIC são descritores e inventário, aulas didáticas não são corpus espontâneo. Sem transcrever/copiá-las nem presumir licenças de mídia. Nenhuma expressão nova selecionada nesta intervenção; núcleo, reforço e extras existentes preservados. Os relatórios de expressão registram fontes adicionais para candidatos já existentes (permissão, reciprocidade, pausa), **41 pendências na Ilha / 34 na Vila** após verificador local; continuam sem pesquisa regional integral, sem classificação nova nem pretendida aprovação. Livro e Guardião preservados como atividades dependentes; não substituir núcleo ou prova oficial. Cobertura dos 203 registros auditados ainda não equivale à integração total. 
+
+Validação local do subconjunto de fontes da main: 6/6 testes comparativos (75 instâncias de aula da Ilha e 28 de fase da Vila nas variantes ativas), manifestos 36 IDs sem erros estruturais, validadores de expressão sem erros estruturais e com pendências acima; todos os IDs atuais da Vila ensinados antes do uso nos candidatos. Não é build da aplicação nem execução autenticada. CI integral e browser ainda precisam ser conferidos. Testar no Studio, mobile/desktop e nos dois temas, reprodução, microfone, retomada, ajuda, acessibilidade, modos silenciosos e seleção legítima; validar diversidade de falantes, retenção 24h/7d/30d e desempenho real. P03-01 segue próxima unidade global; P03-04 parcial, Vila desligada, versão 0.2.0 preservada.

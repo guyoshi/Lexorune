@@ -7,7 +7,7 @@
         {
           "phaseId": "island.courtesy",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "island-expr-permission"
           ]
@@ -15,7 +15,7 @@
         {
           "phaseId": "island.name",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "island-expr-reciprocal"
           ]
@@ -33,7 +33,7 @@
           "status": "selected",
           "frequency": {
             "status": "pending",
-            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes. Revisão de contexto do dia 15: novas fontes registradas; não houve consulta quantitativa nem fechamento regional."
           },
           "evidence": [
             {
@@ -42,6 +42,13 @@
               "accessedOn": "2026-12-14",
               "finding": "Resposta positiva e permissão.",
               "limitations": "Não mede frequência."
+            },
+            {
+              "kind": "context",
+              "url": "https://learnenglish.britishcouncil.org/free-resources/speaking/a1/talking-about-where-youre?page=15",
+              "accessedOn": "2026-12-15",
+              "finding": "Fórmula de consentimento em diálogo didático contextual (pedido de permissão ou empréstimo).",
+              "limitations": "Não é amostra de conversa espontânea nem frequência regional."
             }
           ],
           "introduction": "Um viajante pede para passar. Você permite.",
@@ -60,7 +67,7 @@
           "status": "selected",
           "frequency": {
             "status": "pending",
-            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes. Revisão de contexto do dia 15: novas fontes registradas; não houve consulta quantitativa nem fechamento regional."
           },
           "evidence": [
             {
@@ -69,6 +76,20 @@
               "accessedOn": "2026-12-14",
               "finding": "Resposta recíproca em diálogo de apresentação A1.",
               "limitations": "Diálogo didático, não corpus espontâneo."
+            },
+            {
+              "kind": "reference",
+              "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/too-enough",
+              "accessedOn": "2026-12-15",
+              "finding": "Too marca adição; respostas breves coloquiais são função relacionada.",
+              "limitations": "A página não demonstra por si a fórmula recíproca em despedida."
+            },
+            {
+              "kind": "context",
+              "url": "https://learnenglish.britishcouncil.org/free-resources/speaking/a1/meeting-new-people?page=0",
+              "accessedOn": "2026-12-15",
+              "finding": "Resposta recíproca a apresentação em diálogo A1.",
+              "limitations": "Diálogo didático, não frequência."
             }
           ],
           "introduction": "Alguém que acabou de conhecer diz que foi um prazer.",
@@ -83,7 +104,7 @@
         {
           "phaseId": "island.courtesy",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "island-expr-permission"
           ]
@@ -91,7 +112,7 @@
         {
           "phaseId": "island.name",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "island-expr-reciprocal"
           ]
@@ -109,7 +130,7 @@
           "status": "selected",
           "frequency": {
             "status": "pending",
-            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes. Revisão de contexto do dia 15: novas fontes registradas; não houve consulta quantitativa nem fechamento regional."
           },
           "evidence": [
             {
@@ -118,6 +139,13 @@
               "accessedOn": "2026-12-14",
               "finding": "Resposta positiva e permissão.",
               "limitations": "Não mede frequência."
+            },
+            {
+              "kind": "context",
+              "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-46-may-i-borrow-that/3723588.html",
+              "accessedOn": "2026-12-15",
+              "finding": "Fórmula de consentimento em diálogo didático contextual (pedido de permissão ou empréstimo).",
+              "limitations": "Não é amostra de conversa espontânea nem frequência regional."
             }
           ],
           "introduction": "Um viajante pede para passar. Você permite.",
@@ -136,7 +164,7 @@
           "status": "selected",
           "frequency": {
             "status": "pending",
-            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes."
+            "note": "Seleção inicial por função; frequência oral regional e confirmação independente ainda pendentes. Revisão de contexto do dia 15: novas fontes registradas; não houve consulta quantitativa nem fechamento regional."
           },
           "evidence": [
             {
@@ -145,6 +173,20 @@
               "accessedOn": "2026-12-14",
               "finding": "Resposta recíproca em diálogo de apresentação A1.",
               "limitations": "Diálogo didático, não corpus espontâneo."
+            },
+            {
+              "kind": "reference",
+              "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/too-enough",
+              "accessedOn": "2026-12-15",
+              "finding": "Too marca adição; respostas breves coloquiais são função relacionada.",
+              "limitations": "A página não demonstra por si a fórmula recíproca em despedida."
+            },
+            {
+              "kind": "context",
+              "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-46-may-i-borrow-that/3723588.html",
+              "accessedOn": "2026-12-15",
+              "finding": "Resposta recíproca a desejo de bom dia em diálogo didático americano.",
+              "limitations": "Roteirizado, não mede frequência."
             }
           ],
           "introduction": "Alguém que acabou de conhecer diz que foi um prazer.",
@@ -159,7 +201,7 @@
         {
           "phaseId": "island.courtesy",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "island-expr-permission"
           ]
@@ -167,7 +209,7 @@
         {
           "phaseId": "island.name",
           "decision": "new",
-          "note": "Aplicação inicial solicitada, não auditoria completa da fase.",
+          "note": "Aplicação inicial solicitada, não auditoria completa da fase. Revisão de qualidade 15/12: manter na classificação atual; sem nova expressão nesta intervenção; frequência e validação regional seguem pendentes.",
           "candidateIds": [
             "island-expr-reciprocal"
           ]

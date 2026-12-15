@@ -415,3 +415,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-15 — Frequentadores: 9 registrados
 - `LEXOVILA_FREQUENTADORES.md`: definidos 9 frequentadores (um por estabelecimento); desbloqueio, nomes e arte pendentes de decisão do Gui.
+
+15/12/2026 — P03-01/02/04: auditoria comparativa das 25 aulas da Ilha e 11 fases da Vila frente a Cumprimentos; feedback específico da Ilha ampliado e candidato multimodal completo da Vila ligado ao Studio (grupos menores, três turnos por fase, composição, escuta, desafio/revisão simulados). [Matriz e evidências](LESSON_CONSOLIDATION_PLAN.md#auditoria-comparativa-de-ensino-cumprimentos--todas-as-aulasfases-dos-mundos-12-15122026). Teste local 6/6 e 36 manifestos estruturalmente válidos; pesquisa de expressões ainda pendente, CI/build, mídia, dispositivo, retenção e servidor por verificar. P03-04 permanece parcial; P03-01 segue próxima unidade global. Preservados versão, gates, ES-MX congelado, autoridade e custos.
