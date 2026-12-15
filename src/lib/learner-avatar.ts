@@ -1,0 +1,14 @@
+// Cosmetic, account-scoped device preference; never use for access or identity.
+export const avatarFaces=["lexo","rabbit","dog","squirrel","cat","camel","goat","butterfly","otter","beaver","wolf","elephant","parrot","raven","octopus","owl"] as const;
+export type AvatarFace=typeof avatarFaces[number];
+export const avatarColours=["#D9D4F5","#CFE5F3","#D6EBD4","#F9DDCF","#F6D6E6","#F5E9BE","#D4E8E7","#E4E1E9"] as const;
+export type AvatarChoice={face:AvatarFace;colour:string};
+export const avatarDefault:AvatarChoice={face:"lexo",colour:avatarColours[0]};
+export const avatarKey=(user:string)=>"lexorune:avatar:v1:"+user;
+export function parseAvatar(value:unknown):AvatarChoice{
+ const v=value as Partial<AvatarChoice>|null;
+ return {face:avatarFaces.includes(v?.face as AvatarFace)?v!.face!:avatarDefault.face,colour:avatarColours.some(c=>c===v?.colour)?v!.colour!:avatarDefault.colour};
+}
+export function avatarPath(face:AvatarFace){return face==="lexo"?"/mascot/lexo-head.webp":"/lexovila/npc/faces/"+face+".webp";}
+export function readAvatar(user:string){try{return parseAvatar(JSON.parse(localStorage.getItem(avatarKey(user))??"null"));}catch{return avatarDefault;}}
+export function saveAvatar(user:string,value:AvatarChoice){try{localStorage.setItem(avatarKey(user),JSON.stringify(parseAvatar(value)));window.dispatchEvent(new Event("lexorune:avatar"));return true;}catch{return false;}}

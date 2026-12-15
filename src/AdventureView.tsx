@@ -28,6 +28,7 @@ import {IslandArt} from "./WorldArt";
 import {RuneCompanion} from "./RuneCompanion";
 import {LexoGreeting} from "./LexoGreeting";
 import {WorldKnowledge} from "./WorldKnowledge";
+import {RealWorldMissions} from "./RealWorldMissions";
 import {useEffect,useRef,useState} from "react";
 import {ArchipelagoMap} from "./ArchipelagoMap";
 import {chartFocus,nextChartFocus,revealedChart,isOpen,chartBeforeApproval} from "./lib/archipelago";
@@ -89,9 +90,11 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  const worldTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>()=>{if(worldTimer.current!==null)clearTimeout(worldTimer.current);},[]);
  const [selectedWorld,setSelectedWorld]=useState<string>("island"),[knowledgeWorld,setKnowledgeWorld]=useState<string|null>(null);
+ const [missionWorld,setMissionWorld]=useState<string|null>(null);
  useBackLayer(scope==="world"?1:0,()=>{if(worldEntering)return false;setScope("local");return true;},10);
  useBackLayer(sheet==="full"&&scope==="local"?1:0,()=>{setSheet("peek");return true;},15);
  useBackLayer(extra?1:0,()=>{setExtra(null);return true;},25);
+ useBackLayer(missionWorld?1:0,()=>{setMissionWorld(null);return true;},25);
  useBackLayer(knowledgeWorld?1:0,()=>{setKnowledgeWorld(null);return true;},25);
  const [focus,setFocus]=useState<string>(initialFocus??""),[opening,setOpening]=useState(false),[travelling,setTravelling]=useState(false),[revealAfter,setRevealAfter]=useState(false);
  const openTimer=useRef<ReturnType<typeof setTimeout>|null>(null),moveTimer=useRef<ReturnType<typeof setTimeout>|null>(null),revealTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
@@ -144,6 +147,7 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
  const world=firstJourney.find(w=>w.id===selectedWorld)??firstJourney[0];
  const phaseLabel=current?.state==="approved"?"Aplicação escrita aprovada":current?.state==="available"?"Disponível":current?.state==="locked"?"Bloqueada":"Em preparação";
 
+ if(missionWorld)return <RealWorldMissions key={missionWorld} adventure={adventure} world={missionWorld} onExit={()=>setMissionWorld(null)}/>;
  if(knowledgeWorld)return <WorldKnowledge key={knowledgeWorld} adventure={adventure} world={knowledgeWorld} title={t(firstJourney.find(w=>w.id===knowledgeWorld)?.title??knowledgeWorld)} onExit={()=>{setKnowledgeWorld(null);journey.retry();}}/>;
  if(scope==="local"&&localWorld==="island"&&arrival)return <WorldArrival world="island" goal={adventure.goal} goalDetail={adventure.goal_detail} variant={adventure.target_locale as TargetLocale} scope={key} onDone={()=>{markArrivalSeen(islandArrivalKey);setArrival(false);}}/>;
  if(scope==="local"&&localWorld==="village"&&canVillage&&arrival)return <WorldArrival world="village" goal={adventure.goal} goalDetail={adventure.goal_detail} variant={adventure.target_locale as TargetLocale} scope={key} onDone={()=>{markArrivalSeen(villageArrivalKey);setArrival(false);}}/>;
@@ -151,7 +155,7 @@ export function AdventureMap({adventure,progress,total,progressError,onContinue,
 
  if(extra&&extras.some(s=>s.id===extra.id))return <div className="extra-session" data-no-page-swipe>{extra.id===islandPhoneticSlot.id?<PhoneticDiscovery key={extra.id} adventure={adventure} onExit={()=>{setExtra(null);journey.retry();}}/>:<ExpressionDiscovery key={extra.id} adventure={adventure} stage={extra} onExit={()=>{setExtra(null);journey.retry();}}/>}</div>;
  return <div className="map-screen" data-world-leaving={worldLeaving||undefined}><Nav target={adventure.target_locale} current="map" onHome={onHome} onMap={()=>{}} onBag={onBag} onSettings={onSettings} onSanctuary={onSanctuary} sanctuaryLocked={sanctuaryLocked}/><div className="dashboard-body">
- {worldLeaving&&<div className="world-departure-fade" aria-hidden="true"/>}<div className="map-heading"><div><span className="eyebrow">{scope==="local"?t("Prólogo")+" · A0":t("Jornada da Independência")+" · A0–B2"}</span><h2 id="heading">{scope==="local"?t("Arquipélago das Primeiras Palavras"):atlasName(locale)}</h2></div><TargetDisplay code={adventure.target_locale}/>{!firstDayGoal(overview?.completed,overview?.lessonsToday)&&<RecommendedReview compact review={daily.review} dueCount={overview?.dueCount??null} knownCount={overview?.knownCount} onReview={onReview}/>}<button type="button" className="secondary knowledge-open" aria-label={locale==="en-GB"?"World knowledge":"Conhecimentos do mundo"} title={locale==="en-GB"?"World knowledge":"Conhecimentos do mundo"} onClick={()=>{setKnowledgeWorld(scope==="local"?"island":selectedWorld);window.scrollTo(0,0);}}><RuneIcon name="book"/></button></div>
+ {worldLeaving&&<div className="world-departure-fade" aria-hidden="true"/>}<div className="map-heading"><div><span className="eyebrow">{scope==="local"?t("Prólogo")+" · A0":t("Jornada da Independência")+" · A0–B2"}</span><h2 id="heading">{scope==="local"?t("Arquipélago das Primeiras Palavras"):atlasName(locale)}</h2></div><TargetDisplay code={adventure.target_locale}/>{!firstDayGoal(overview?.completed,overview?.lessonsToday)&&<RecommendedReview compact review={daily.review} dueCount={overview?.dueCount??null} knownCount={overview?.knownCount} onReview={onReview}/>}<button type="button" className="secondary knowledge-open" aria-label={locale==="en-GB"?"World knowledge":"Conhecimentos do mundo"} title={locale==="en-GB"?"World knowledge":"Conhecimentos do mundo"} onClick={()=>{setKnowledgeWorld(scope==="local"?"island":selectedWorld);window.scrollTo(0,0);}}><RuneIcon name="book"/></button>{scope==="local"&&localWorld==="island"&&<button type="button" className="secondary knowledge-open" aria-label={locale==="en-GB"?"World missions":"Missões do mundo"} title={locale==="en-GB"?"World missions":"Missões do mundo"} onClick={()=>{setMissionWorld("island");window.scrollTo(0,0);}}><RuneIcon name="check"/></button>}</div>
  {scope==="world"?<>
  {worldEntering&&<div className="world-entry-fade" aria-hidden="true"/>}
  <WorldAtlas selected={selectedWorld} currentWorld={localWorld} entering={worldEntering} onSelect={id=>{if(!worldEntering)setSelectedWorld(id);}} info={<><span className="eyebrow">{world.chapter.toUpperCase()} · {t(world.id==="island"||world.id==="village"&&canVillage?"Mundo atual":"Em preparação")}</span><h3>{t(world.title)}</h3></>}/>

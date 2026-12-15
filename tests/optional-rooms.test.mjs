@@ -82,7 +82,7 @@ test("game sounds follow actual round lifecycle once and use creator-selected fi
  for(const event of ["start","start","end","end","results","results","start","end","results"])signal(event);
  assert.deepEqual(events,["start","end","results","start","end","results"]);
  for(const event of ["start","end","results"])assert.equal(roomPresentation.games.effects[event],"/audio/sfx/games-"+event+".mp3");
- const room=read("src/RoomCollection.tsx");assert.match(room,/onStart=\{\(\)=>\{if\(active\)lifecycle.current\("start"\)/);assert.match(room,/onEnd=\{\(\)=>\{if\(active\)lifecycle.current\("end"\)/);assert.match(room,/onResults=\{\(\)=>\{if\(active\)lifecycle.current\("results"\)/);
+ const room=read("src/RoomCollection.tsx");assert.match(room,/onStart=\{\(\)=>\{if\(active\)\{onRunning\?\.\(true\);lifecycle.current\("start"\)/);assert.match(room,/onEnd=\{\(\)=>\{onRunning\?\.\(false\);if\(active\)lifecycle.current\("end"\)/);assert.match(room,/onAbort=\{\(\)=>\{onRunning\?\.\(false\);/);assert.match(room,/onResults=\{\(\)=>\{if\(active\)lifecycle.current\("results"\)/);
 });
 
 import {cinemaSources,cinemaSourcesFor,eligibleCinemaSources} from "../src/lib/collections/cinema-sources.ts";

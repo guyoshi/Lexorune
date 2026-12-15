@@ -47,3 +47,11 @@ export function referenceReviewClip(key:NativeExampleKey){
  const expected=candidate?referenceReviewPhrases[candidate.id]:undefined;
  return candidate&&expected&&transcriptContainsExpression(key.phrase,candidate.transcript)&&transcriptContainsExpression(expected,key.phrase)&&transcriptContainsExpression(key.phrase,expected)?candidate:undefined;
 }
+
+// A phrase can have more than one communicative function. The existing Spanish
+// night clip is a greeting only, not a farewell. Never infer sense from text alone.
+export function referenceReviewClipForSense(key:NativeExampleKey,sense:string){
+ if(key.chunk==="greet-night"&&key.variant.startsWith("es")&&sense!=="night-arrival")return undefined;
+ if(key.chunk==="greet-night"&&key.variant.startsWith("en")&&sense!=="night-farewell")return undefined;
+ return referenceReviewClip(key);
+}
