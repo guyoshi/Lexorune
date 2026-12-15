@@ -374,3 +374,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Pedras e muros do platô trocados pelas v3 (5 pedras + 3 muros); folha completa (cercas de pedra, arcos, tiles) guardada em assets/lexovila/sprites/stones-walls-tiles-v3.png.
 - Limpeza: removidos recortes legados (móveis não usados, fonte antiga, script de fachadas por captura de tela).
 - Interiores v3 (lote 1): elefante/cão/coelho/gato (casas 01–04, ordem da folha de exteriores). Flores e arbustos agora também espelhados para variar.
+- Interiores v3 lotes 2–3: biblioteca, restaurante, observatório, café; cabra, borboleta, lontra, castor (mapeados por tema; trocar se a ordem estiver errada). Estabelecimentos mostram plaquinha com o nome ao entrar (fade, ~3 s).
+- Interiores v3 lote 4: papagaio (música), corvo (poções), camelo (mapas), coruja (quarto estrelado); mapeados por tema.
