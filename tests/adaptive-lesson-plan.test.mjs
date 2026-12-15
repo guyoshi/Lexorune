@@ -84,3 +84,40 @@ test("greeting inconclusive feedback does not claim that a student was wrong",()
  const neutral=greetingFeedback(a,"es-ES","",{result:"incorrect",assessment:{verdict:"inconclusive"}});
  assert.match(neutral.pt,/não significa que você errou/);
 });
+
+import {phaseLessonSchedule} from "../src/lib/adaptive-lesson-plan.ts";
+import {readFileSync} from "node:fs";
+test("adaptive schedule accounts for all unfinished authored lessons and excludes other phases",()=>{
+ for(const locale of variants)for(const goal of ["travel","work","study","other"]){
+  const ids=["island.greet",...islandReferenceLessons.map(l=>l.id)];
+  const phases=["island.greet",...new Set(islandReferenceLessons.map(l=>l.phase))];
+  const known=new Set(),progress=ids.map(id=>({id,started:false,practiced:false}));
+  for(const phase of phases){
+   const phaseIds=ids.filter(id=>id==="island.greet"?phase===id:islandReferenceLessons.find(l=>l.id===id)?.phase===phase);
+   const completed=new Set();
+   while(completed.size<phaseIds.length){
+    const schedule=phaseLessonSchedule(phase,locale,ids,progress,[...known],[],{goal,detail:""},now);
+    assert.equal(schedule.remaining,phaseIds.length-completed.size);
+    assert.deepEqual([...schedule.eligible,...schedule.blocked.map(b=>b.id)].sort(),phaseIds.filter(id=>!completed.has(id)).sort());
+    assert.ok(schedule.recommended,locale+":"+phase+" missing "+JSON.stringify(schedule.blocked));
+    assert.ok(completed.add(schedule.recommended));
+    const bank=schedule.recommended==="island.greet"?contextualGreetingActivities(locale,"practice"):referenceActivities(schedule.recommended,locale,"practice");
+    for(const id of practiceDependencies(bank).teaches)known.add(id);
+    progress.find(p=>p.id===schedule.recommended).practiced=true;
+   }
+   assert.equal(phaseLessonSchedule(phase,locale,ids,progress,[...known],[],undefined,now).remaining,0);
+  }
+  assert.ok(progress.every(p=>p.practiced));
+ }
+});
+test("server schedule reads scoped rows only after verifying available phase; client never uses it for official approval",()=>{
+ const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+ const server=read("supabase/functions/island-revised-learning/index.ts");
+ assert.ok(server.includes('.eq("user_id",uid)'));assert.ok(server.includes('target_locale:locale,contract'));
+ assert.ok(server.indexOf('return reply({error:"phase_locked"},403)')<server.indexOf("const schedule=phaseLessonSchedule("));
+ assert.ok(server.includes("memoryProjection(r.lesson_id,locale,r.state as State)"));
+ const client=read("src/IslandRevisedLessons.tsx");
+ assert.ok(client.includes("schedule.eligible.includes(p.id)"));
+ assert.ok(client.includes("lessons.every(x=>fullyDone(x.id))"));
+ assert.ok(client.includes("officialStageAction(ready,official)"));
+});

@@ -1,6 +1,7 @@
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {contract,lessonIds,phaseFor,localeOk,modeOk,uuid,emptyState,status,detail,summary,publicRun,startRun,submit,taughtChunks,memoryProjection} from "../_shared/island-revised-learning.ts";
 import type {State} from "../_shared/island-revised-learning.ts";
+import {phaseLessonSchedule} from "../../../src/lib/adaptive-lesson-plan.ts";
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
 const table="island_revised_learning";
 // Navigation metadata from completed server practice runs, never assessment authority.
@@ -25,7 +26,7 @@ Deno.serve(async req=>{
   if(!b||b.contract!==contract||!uuid(b.adventure)||!localeOk(b.locale)||!["overview","status","start","get","recover","submit","history"].includes(b.action))return reply({error:"invalid"},400);
   const locale=b.locale,lesson=b.lesson,phase=b.action==="overview"?b.phase:typeof lesson==="string"?phaseFor(lesson):undefined;
   if(b.action!=="history"&&(typeof phase!=="string"||!lessonIds.some(id=>phaseFor(id)===phase)))return reply({error:"invalid_phase"},400);
-  const a=await learner.from("adventures").select("id,target_locale").eq("id",b.adventure).eq("user_id",uid).maybeSingle();
+  const a=await learner.from("adventures").select("id,target_locale,goal,goal_detail").eq("id",b.adventure).eq("user_id",uid).maybeSingle();
   if(a.error||!a.data||a.data.target_locale!==locale)return reply({error:"scope"},403);
   const scope={adventure_id:b.adventure,user_id:uid,target_locale:locale,contract};
   const query=()=>admin.from(table).select("lesson_id,state,version").match(scope);
@@ -38,7 +39,18 @@ Deno.serve(async req=>{
   }
   const route=await learner.rpc("lexorune_locale_route",{p_adventure_id:b.adventure});
   if(route.error||!Array.isArray(route.data)||!route.data.some(r=>r.phase_id===phase&&["available","approved"].includes(r.state)))return reply({error:"phase_locked"},403);
-  if(b.action==="overview"){const rs=await query().in("lesson_id",lessonIds.filter(id=>phaseFor(id)===phase));if(rs.error)return reply({error:"unavailable"},503);return reply({contract,lessons:lessonIds.filter(id=>phaseFor(id)===phase).map(id=>{const state:State=(rs.data??[]).find(x=>x.lesson_id===id)?.state??emptyState();return {id,...summary(state),practiceCompletions:completedPractice(state,locale,id)};})});}
+  if(b.action==="overview"){
+   // Only the owner, locale and server-authorised phase can reach this snapshot.
+   // Planning is navigation metadata, not assessment authority.
+   const rs=await query();if(rs.error)return reply({error:"unavailable"},503);
+   const scopedRows=(rs.data??[]).filter(r=>lessonIds.includes(r.lesson_id));
+   const ids=lessonIds.filter(id=>phaseFor(id)===phase);
+   const lessons=ids.map(id=>{const state:State=scopedRows.find(x=>x.lesson_id===id)?.state??emptyState();return {id,...summary(state),practiceCompletions:completedPractice(state,locale,id)};});
+   const parts=scopedRows.map(r=>memoryProjection(r.lesson_id,locale,r.state as State));
+   const goal=typeof a.data.goal==="string"?a.data.goal:"",detail=typeof a.data.goal_detail==="string"?a.data.goal_detail:"";
+   const schedule=phaseLessonSchedule(phase,locale,ids,lessons,[...new Set(parts.flatMap(p=>p.known))],parts.flatMap(p=>p.events),{goal,detail},Date.now());
+   return reply({contract,lessons,schedule});
+  }
   const scoped={...scope,lesson_id:lesson};
   let row=await query().eq("lesson_id",lesson).maybeSingle();if(row.error)return reply({error:"unavailable"},503);
   if(!row.data&&b.action==="status")return reply(status(emptyState()));

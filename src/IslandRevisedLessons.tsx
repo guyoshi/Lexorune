@@ -10,8 +10,8 @@ import {support} from "./lib/study/core";
 import {ApplicationScene} from "./ApplicationScene";
 import {islandReferenceLessons} from "./lib/worlds/island/reference-lessons";
 import {earlyPhases} from "./lib/early-island";
-import {createRevisedIslandTransport,revisedOverview} from "./lib/study/revised-island-transport";
-import type {RevisedLessonSummary} from "./lib/study/revised-island-transport";
+import {createRevisedIslandTransport,revisedOverviewWithSchedule} from "./lib/study/revised-island-transport";
+import type {RevisedLessonSummary,RevisedSchedule} from "./lib/study/revised-island-transport";
 import {GreetingRevisionFlow} from "./GreetingRevisionFlow";
 import {useUi} from "./lib/i18n";
 import {useActiveStudy} from "./lib/use-daily-journey";
@@ -30,13 +30,14 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaA
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
  const lessons=revisedIslandLessons(phase),scope=useMemo(()=>({adventure:adventure.id,locale:variant}),[adventure.id,variant]);
  const [selected,setSelected]=useState<string|null>(null),[officialOpen,setOfficialOpen]=useState(false),[overview,setOverview]=useState<RevisedLessonSummary[]|null>(null),[failed,setFailed]=useState(false),[reload,setReload]=useState(0),[active,setActive]=useState(false);
+ const [schedule,setSchedule]=useState<RevisedSchedule|null>(null);
  const [history,setHistory]=useState<ReviewHistory|null>(null);
  const [official,setOfficial]=useState<OfficialStageProgress|null>(null);
  const transport=useMemo(()=>selected?createRevisedIslandTransport(scope,selected):null,[scope,selected]);
  useActiveStudy(adventure,!!selected&&!officialOpen&&active);
- useEffect(()=>{if(selected||officialOpen)return;let alive=true;setFailed(false);setOverview(null);setOfficial(null);setHistory(null);
+ useEffect(()=>{if(selected||officialOpen)return;let alive=true;setFailed(false);setOverview(null);setOfficial(null);setHistory(null);setSchedule(null);
   if(lessons.length>1)void loadLessonHistory(adventure).then(h=>{if(alive&&!h.revisedHistoryUnavailable)setHistory(h);}).catch(()=>{});
-  void revisedOverview(scope,phase).then(x=>{if(alive)setOverview(x);}).catch(()=>{if(alive)setFailed(true);});
+  void revisedOverviewWithSchedule(scope,phase).then(x=>{if(alive){setOverview(x.lessons);setSchedule(x.schedule);}}).catch(()=>{if(alive)setFailed(true);});
   void (async()=>{try{if(!supabase)throw Error("offline");
    const [approval,runs]=await Promise.all([
     supabase.from("locale_phase_approvals").select("transfer_at,retained_at").eq("adventure_id",scope.adventure).eq("target_locale",scope.locale).eq("route_version","0.1.0").eq("phase_id",phase).maybeSingle(),
@@ -53,7 +54,11 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaA
  const fullyDone=(id:string)=>!!overview?.find(p=>p.id===id)?.practiceCompletions?.some(p=>guidedCompletionAt(scope.adventure,variant,id,p));
  const ready=!!overview&&lessons.length>0&&lessons.every(x=>fullyDone(x.id));
  const action=officialStageAction(ready,official);
- const recommended=overview&&history?planPhaseLessons(phase,variant,lessons.map(x=>x.id),overview,history.known,history.events,{goal:adventure.goal,detail:adventure.goal_detail,interest:personal?context.prefs.interest:null,interestDetail:personal?context.prefs.interest_detail:null},Date.now())[0]?.id:undefined;
+ // Finish an interrupted guided sequence first; no additional evidence is granted.
+ const guidedPending=lessons.find(x=>overview?.find(p=>p.id===x.id)?.practiced&&!fullyDone(x.id))?.id;
+ const localPlan=overview&&history?planPhaseLessons(phase,variant,lessons.map(x=>x.id),overview,history.known,history.events,{goal:adventure.goal,detail:adventure.goal_detail,interest:personal?context.prefs.interest:null,interestDetail:personal?context.prefs.interest_detail:null},Date.now()):[];
+ const recommended=guidedPending??(schedule?localPlan.find(p=>schedule.eligible.includes(p.id))?.id??schedule.recommended??undefined:localPlan[0]?.id);
+ // Older servers and incomplete history preserve the authored order, not a new gate.
  const ordered= recommended?[...lessons].sort((a,b)=>Number(b.id===recommended)-Number(a.id===recommended)):lessons;
  const title=earlyPhases.find(x=>x.id===phase)?.title;
  return <section className="practice revised-island-lessons"><PageHeader title={title?support(title,locale):l("Aulas","Lessons")} onBack={onExit}/>
