@@ -6,7 +6,7 @@ import {curriculumConsumers} from "../src/lib/curriculum-consumers.ts";
 // Planning and authored units are separate layers. Matching text is only a
 // candidate for editorial reconciliation, never an identity or mastery claim.
 export function universalInventory(){
- const {inventory:authored,consumers,unresolvedConsumers,phaseUnits}=curriculumConsumers(lessonManifestRegistry.map(x=>x.build()));
+ const {inventory:authored,consumers,unresolvedConsumers,gameVocabulary,phaseUnits}=curriculumConsumers(lessonManifestRegistry.map(x=>x.build()));
  const index=new Map();
  const normalise=s=>s.normalize("NFC").trim().toLocaleLowerCase();
  for(const u of authored.units)for(const form of new Set([...u.forms,...u.aliases].map(normalise))){
@@ -24,9 +24,9 @@ export function universalInventory(){
   }));
   return {language,locales:ledger.locales,worlds,counts:{worlds:worlds.length,phases:worlds.reduce((n,w)=>n+w.phaseCount,0),distinctPlannedForms:new Set(worlds.flatMap(w=>w.phases.flatMap(p=>p.plannedForms.map(f=>f.form)))).size}};
  });
- return {schema:"lexorune.universal-knowledge-inventory.v1",scope:"editorial planning and authored content; no learner evidence; text matches require sense review",languages,authored,consumers,unresolvedConsumers,phaseUnits};
+ return {schema:"lexorune.universal-knowledge-inventory.v1",scope:"editorial planning and authored content; no learner evidence; text matches require sense review",languages,authored,consumers,unresolvedConsumers,gameVocabulary,phaseUnits};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const data=universalInventory();
- console.log(JSON.stringify(process.argv.includes("--summary")?{schema:data.schema,scope:data.scope,languages:data.languages.map(x=>({language:x.language,...x.counts})),authoredUnits:data.authored.units.length,unresolved:data.authored.unresolved,consumers:data.consumers.length,phaseOnlyConsumers:data.consumers.filter(x=>x.coverage==="phase-only").length,unresolvedConsumerIds:data.unresolvedConsumers}:data,null,2));
+ console.log(JSON.stringify(process.argv.includes("--summary")?{schema:data.schema,scope:data.scope,languages:data.languages.map(x=>({language:x.language,...x.counts})),authoredUnits:data.authored.units.length,unresolved:data.authored.unresolved,consumers:data.consumers.length,phaseOnlyConsumers:data.consumers.filter(x=>x.coverage==="phase-only").length,unresolvedConsumerIds:data.unresolvedConsumers,gameVocabularyGaps:data.gameVocabulary.map(g=>({id:g.id,locale:g.locale,scope:g.scope,missing:g.terms.filter(t=>t.unresolved).map(t=>t.key)}))}:data,null,2));
 }
