@@ -55,6 +55,14 @@ Todo mundo (e idioma/variante) só conta como pronto quando cada item abaixo est
 
 Nota M: o Mercado/Vila ainda não tem falas do Lexo próprias; criar falas e áudios exige aprovação de Gui.
 
+## Checklist de custo de IA do mundo — aprovação de Gui, 15/12/2026 (ADR-0021)
+Todo mundo novo só conta como pronto com estes itens marcados. Marcar só depois de conferido no código.
+- [ ] Nenhuma ajuda, feedback ou fala do mundo depende de IA para funcionar: existe texto autoral ou regra fixa.
+- [ ] Se o mundo usa IA, cada chamada tem finalidade registrada em `src/lib/ai-uses.ts` e aparece no Estúdio.
+- [ ] Preparação do mundo com IA acontece no máximo uma vez por aventura e o resultado fica guardado.
+- [ ] Nenhum erro dispara nova chamada automática; reenvio é ação do aluno.
+- [ ] Nenhuma voz de IA nova sem decisão de custo aprovada por Gui.
+
 ## Idioma dos NPCs — aprovação de Gui, 15/12/2026
 - NPCs falam sempre no idioma-alvo (inglês ou espanhol), desde a primeira fala; o português fica só no Lexo (instruções, explicações, dicas).
 - A tradução do NPC fica sob demanda no botão de tradução (ícone próprio, não "?"). O "?" continua reservado para ajuda.

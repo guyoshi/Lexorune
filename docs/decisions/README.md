@@ -25,3 +25,4 @@ ADRs são registros de decisões, não snapshots do estado do produto. Para impl
 | [0018 IA nativa e gate comercial](0018-native-ai-default-and-commercial-cost-gate.md) | decisão aprovada, implementação incremental; não autoriza cobrança ou oferta pública |
 | [0019 Critério de resgate do Guardião](0019-guardian-mastery-threshold.md) | aprovada; 8 escritas/escuta 100% e fala 4 de 5; migração não implantada |
 | [0020 Objetivo em duas camadas e nome](0020-goal-two-layers-and-name-address.md) | aprovada; categoria em goal_detail, falas do Lexo por categoria |
+| [0021 Regras de custo da IA](0021-ai-cost-rules.md) | aprovada; texto e cache primeiro, chat opcional com limite por aluno, custo por aluno com alerta |

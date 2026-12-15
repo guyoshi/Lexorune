@@ -171,5 +171,6 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [decisions/0018-native-ai-default-and-commercial-cost-gate.md](decisions/0018-native-ai-default-and-commercial-cost-gate.md)
 - [decisions/0019-guardian-mastery-threshold.md](decisions/0019-guardian-mastery-threshold.md)
 - [decisions/0020-goal-two-layers-and-name-address.md](decisions/0020-goal-two-layers-and-name-address.md)
+- [decisions/0021-ai-cost-rules.md](decisions/0021-ai-cost-rules.md)
 - [management/LESSON_CONSOLIDATION_PLAN.md](management/LESSON_CONSOLIDATION_PLAN.md)
 - [management/LIVING_LEARNING_PLAN.md](management/LIVING_LEARNING_PLAN.md)
