@@ -1,3 +1,4 @@
+import {goalProgress,claimLivingMessage} from "./lib/living-learning-recommendations";
 import {claimRecovery,recoveryMessage,recoverySeenKey} from "./lib/learning-recovery";
 import {authoredLexoLine} from "./lib/lexo-fixed-audio";
 import {LexoFixedVoice} from "./LexoFixedVoice";
@@ -22,6 +23,7 @@ import {RuneCompanion} from "./RuneCompanion";
 import {synchroniseGreeting} from "./lib/lexo-sync";
 export function LexoGreeting({profile,adventure,data,worldId,owner=false,action,onChat}:{onChat?:()=>void;action?:ReactNode;profile:Profile;adventure:Adventure;data:JourneyOverview|null;worldId?:string;owner?:boolean}){
  const {locale}=useUi(),{prefs,ready,error,memoryError,revision}=useExchangePreferences(adventure),[line,setLine]=useState<LexoLine|null>(null),[date,setDate]=useState(()=>new Date());
+ const [goalRecognition,setGoalRecognition]=useState<{scope:string;message:string}|null>(null);
  const [recovery,setRecovery]=useState<{scope:string;message:string}|null>(null);
  const scope=adventure.id+":"+adventure.target_locale,day=date.toDateString(),interest=ready&&prefs.personalisation_consent?prefs.interest:null,interestDetail=ready&&prefs.personalisation_consent?prefs.interest_detail:null;
  const [slotCache,setSlotCache]=useState<{user:string;revision:number;rows:ActivityFragment[]}|null>(null);
@@ -41,8 +43,10 @@ export function LexoGreeting({profile,adventure,data,worldId,owner=false,action,
  // Keep language discoveries, immersion, important occasions and owner controls intact.
  // Only compact long ordinary greetings on small screens; the original remains one tap away.
  useEffect(()=>{if(!data?.recoveries?.length||!line||["birthday","holiday","discovery"].includes(line.category))return;const row=claimRecovery(recoverySeenKey(adventure.id,adventure.target_locale),data.recoveries,new Date());if(row){const item=data.recoveries.find(x=>x.id===row.id);if(item)setRecovery({scope:scope+":"+locale+":"+day,message:recoveryMessage(row,item.phrase,locale==="en-GB")});}},[scope,locale,day,line?.category,data?.recoveries?.map(r=>r.id).join(",")]);
+ useEffect(()=>{if(!data||!line||line.immersion||line.phrase||["birthday","holiday","discovery"].includes(line.category)||recovery?.scope===scope+":"+locale+":"+day)return;const milestone=goalProgress(adventure.goal,data.route,data.approvals,date);if(milestone&&claimLivingMessage(scope,"goal:"+milestone.id,date))setGoalRecognition({scope:scope+":"+locale+":"+day,message:milestone.message[locale==="en-GB"?1:0]});},[scope,locale,day,adventure.goal,data?.approvals,line?.id,recovery?.scope]);
  const goalLine=data&&data.completed===0?goalLexoLine(adventure.goal,adventure.goal_detail,locale):null;
  if(recovery?.scope===scope+":"+locale+":"+day&&!["birthday","holiday","discovery"].includes(line?.category??""))return <RuneCompanion onPortraitClick={owner?onChat:undefined} action={action} face="happy" say={recovery.message}/>;
+ if(goalRecognition?.scope===scope+":"+locale+":"+day&&line&&!line.immersion&&!line.phrase&&!["birthday","holiday","discovery"].includes(line.category))return <RuneCompanion onPortraitClick={owner?onChat:undefined} action={action} face="happy" say={goalRecognition.message}/>;
  if(goalLine&&!line?.immersion&&!line?.phrase&&!["birthday","holiday","discovery"].includes(line?.category??""))return <RuneCompanion onPortraitClick={owner?onChat:undefined} action={action} face="happy" say={addressLearner(goalLine+".",profile.display_name)}/>;
  if(line?.id.startsWith("personal:")&&!personalLines.some(x=>x.id===line.id&&x.text===line.text))return <RuneCompanion action={action} say={addressLearner(locale==="en-GB"?"Ready to explore?":"Vamos explorar?",profile.display_name)}/>;
  if(line?.personalTargetText)return <RuneCompanion onPortraitClick={owner?onChat:undefined} action={action} face="happy"><p>{addressLearner(line.text,profile.display_name,date.getDate()%3===0)} {line.personalTargetText!==line.text&&<Tip label={locale==="en-GB"?"In your target language":"No idioma estudado"}><span lang={adventure.target_locale}>{line.personalTargetText}</span></Tip>}</p></RuneCompanion>;
