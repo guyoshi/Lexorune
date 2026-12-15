@@ -274,7 +274,23 @@ for _ in range(900):
     if any((x-a)**2+(y-b)**2<70*70 for a,b in placed):continue
     if any((x-q['x'])**2+(y-q['y'])**2<65**2 for q in rocks):continue
     rock(x,y,rr.choice([16,20,26]),"pedra temporária; substituir por asset");placed.append((x,y))
-blockers=wall_blockers+rocks+[dict(id='fountain',type='circle',x=plaza_c[0],y=plaza_c[1],r=52,note='fonte da praça (temporária)')]
+
+# --- decoracao em sprite (arte de Gui em public/lexovila/decor) ---
+from PIL import Image as _I
+_dec={}
+def _sp(name,w):
+    f=os.path.join(OUT,"..","decor",name+".webp")
+    if not os.path.exists(f):return None
+    iw,ih=_I.open(f).size;return dict(sprite=f"../decor/{name}.webp",w=w,h=round(w*ih/iw))
+for o in objects:
+    if o['kind']!='nature':continue
+    v=o.get('variant');n=int(o['id'].split('-')[-1]);d=None
+    if o['id'].startswith('tree-'):d=_sp(['tree-oak','tree-fruit','palm'][v] if v<3 else 'tree-oak',150 if v<2 else 130)
+    elif o['id'].startswith('fence-'):d=_sp('fence',78)
+    elif o['id'].startswith('flowers-'):d=_sp(['bush-flower','hydrangea','wildflowers'][n%3],64)
+    elif o['id'].startswith('bench-'):d=_sp('bench',110 if o['id']=='bench-1' else 84)
+    if d:o.update(d)
+blockers=wall_blockers+rocks+[dict(id='fountain',type='circle',x=plaza_c[0],y=plaza_c[1],r=74,note='fonte da praça (sprite da praça central)')]
 # =================== chão (SVG vetorial) ===================
 def pstr(poly):
     out=[]

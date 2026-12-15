@@ -352,3 +352,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 15/12/2026 — Lexovila: sem contornos (grama, praia, penhascos, caminhos, lagos); caminhos de areia/pedra/terra finos e sem terminações nas casas; riacho que termina no mar; zoom afasta até a ilha inteira; desempenho: objetos fora da tela não são renderizados e flores/cercas somem no zoom afastado; animação de primeira entrada sai da praça central e chega perto da casa do primeiro morador resgatado.
 
 15/12/2026 — Lexovila: 16 casas e 9 estabelecimentos com sprites WebP de Gui (`scripts/cut-lexovila-facades.py`); 25 interiores em arte (`interiors/art/`, `rooms.json` com `assets.background`); toque na casa/loja mostra ícone de entrar, zoom+fade e botão de voltar; pedras e muros em 9 sprites (`rocks/`); 16 itens de props para filmes/missões em `public/lexovila/items/` (fora das casas).
+
+15/12/2026 — Lexovila: praça central em sprite (`plaza/central.webp`), árvores, arbustos, bancos e cercas em sprites de `decor/`; biblioteca de mobília em `furniture/`; blocker da fonte r=74.
