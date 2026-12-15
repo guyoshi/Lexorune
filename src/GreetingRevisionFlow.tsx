@@ -14,7 +14,7 @@ import {useStudioActiveTiming} from "./lib/study/studio-active-timing";
 import {IslandReferenceCreation} from "./IslandReferenceCreation";
 import {IslandReferenceDialogue} from "./IslandReferenceDialogue";
 import {ApplicationScene} from "./ApplicationScene";
-import {referenceLesson,referenceLessonFromRevision,referenceApplications,referenceScene} from "./lib/worlds/island/reference-lessons";
+import {referenceLesson,referenceLessonFromRevision,referenceApplications,referenceScene,referenceActivities} from "./lib/worlds/island/reference-lessons";
 import {support} from "./lib/study/core";
 import {GreetingSpeechCheck} from "./GreetingSpeechCheck";
 import {useConfirmExit} from "./ConfirmExit";
@@ -122,7 +122,7 @@ export function GreetingRevisionFlow({transport,variant,onExit,adventureId,previ
  if(run&&activity&&silent&&silentScope&&activity.kind==="repeat"&&run.mode!=="practice"&&!feedback)return <section className="practice"><SilentPause scope={silentScope} onExit={onExit}/></section>;
  if(run&&activity){
   const a=activity,study=run.mode==="practice",contextualRun=run.content_revision===contextualGreetingRevision||!!refLesson,reading=contextualRun&&!study&&a.kind==="choose",speaking=contextualRun&&!study&&a.kind==="repeat",visualChoices=contextualRun&&(a.kind==="listen"||reading),ung=a.kind==="discover"||a.kind==="repeat",choices=a.kind==="choose"||a.kind==="listen"&&(audio==="played"||audio==="fallback"),instruction=speaking?l("Fale.","Speak."):reading?l("Leia e escolha.","Read and choose."):a.kind==="discover"?l("Conheça a expressão.","Discover the phrase."):a.kind==="repeat"?l("Ouça e repita.","Listen and say it aloud."):a.kind==="listen"?audio==="fallback"?l("Leia e escolha o significado.","Read and choose the meaning."):l("Ouça e escolha.","Listen and choose."):a.kind==="choose"?l("Escolha o que diria.","Choose what you would say."):l("Escreva.","Write.");
-  const remediation=study&&!!run.activity_order&&run.cursor>=contextualGreetingActivities(variant,"practice").length&&!refLesson&&contextualRun;
+  const remediation=study&&!!run.activity_order&&contextualRun&&run.cursor>=(refLesson?referenceActivities(refLesson.id,variant,"practice"):contextualGreetingActivities(variant,"practice")).length;
   const contextMode=remediation?"transfer":run.mode;
   const personalCue=refLesson&&!previewClock?personalisedPracticeCue(goalContext,contextMode,a.chunk.id,a.kind):null;
   const lessonAudio=<RoundAudioButton kind="play" active={audio==="playing"} label={audio==="playing"?l("Parar áudio","Stop audio"):l("Ouvir","Listen")} disabled={busy} onClick={()=>{if(audio==="playing"){player.current.stop();setAudio("idle");}else player.current.play(phrase,variant,setAudio);}}/>;
