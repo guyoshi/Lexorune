@@ -1,4 +1,5 @@
-import {greetingReleaseEnabled,greetingSegments} from "./worlds/island/greet-next.ts";
+import {greetingSegments} from "./worlds/island/greet-next.ts";
+import {islandReferenceLessons,referenceChunks} from "./worlds/island/reference-lessons.ts";
 import {earlyPhases,target,support} from "./early-island.ts";
 import type {TargetLocale,SupportLocale} from "./early-island.ts";
 import {lexicalCatalogue} from "./island-lexical.ts";
@@ -13,7 +14,8 @@ export function worldKnowledge(world:string,variant:TargetLocale,ui:SupportLocal
  for(const p of earlyPhases)for(const c of p.chunks){if(seen.has(c.id))continue;seen.add(c.id);out.push({id:c.id,phase:p.id,title:support(p.title,ui),phrase:target(c,variant),meaning:support(c.meaning,ui),context:support(c.context,ui),aliases:[target(c,variant),...(variant.startsWith("es")?c.aliasesEs:c.aliasesEn)],note:c.note&&ui==="en-GB"?c.note:undefined});}
  for(const e of lexicalCatalogue(variant))if(!seen.has(e.id)){seen.add(e.id);out.push({id:e.id,phase:e.phase,title:support(earlyPhases.find(p=>p.id===e.phase)?.title??{pt:"Vocabulário",en:"Vocabulary"},ui),phrase:e.phrase,meaning:e.meaning[n],context:e.cloze??e.meaning[n],aliases:e.aliases,example:e.example,translation:n===0?e.translationPt:undefined,note:e.note[n],cloze:e.cloze});}
  // New phrase IDs stay distinct from old word-level supplemental items. Reveal only after scoped evidence.
- if(greetingReleaseEnabled)for(const {chunk:c} of greetingSegments(variant).flat())if(known.includes(c.id)&&!seen.has(c.id)){seen.add(c.id);out.push({id:c.id,phase:"island.greet",title:ui==="en-GB"?"Greetings":"Cumprimentos",phrase:target(c,variant),meaning:support(c.meaning,ui),context:support(c.context,ui),aliases:variant.startsWith("es")?c.aliasesEs:c.aliasesEn});}
+ for(const {chunk:c} of greetingSegments(variant).flat())if(known.includes(c.id)&&!seen.has(c.id)){seen.add(c.id);out.push({id:c.id,phase:"island.greet",title:ui==="en-GB"?"Greetings":"Cumprimentos",phrase:target(c,variant),meaning:support(c.meaning,ui),context:support(c.context,ui),aliases:variant.startsWith("es")?c.aliasesEs:c.aliasesEn});}
+ for(const lesson of islandReferenceLessons)for(const c of referenceChunks(lesson.id,variant))if(known.includes(c.id)&&!seen.has(c.id)){seen.add(c.id);out.push({id:c.id,phase:lesson.phase,title:support(earlyPhases.find(p=>p.id===lesson.phase)?.title??{pt:"Vocabulário",en:"Vocabulary"},ui),phrase:target(c,variant),meaning:support(c.meaning,ui),context:support(c.context,ui),aliases:variant.startsWith("es")?c.aliasesEs:c.aliasesEn});}
  // Optional content appears only after genuine discovery/practice. Never expose a hidden stage through this catalogue.
  for(const e of extraCatalogue(variant))if(known.includes(e.id)&&!seen.has(e.id)){seen.add(e.id);out.push({id:e.id,phase:e.stageId,title:ui==="en-GB"?"Discovered expressions":"Expressões descobertas",phrase:e.entry.phrase,meaning:e.entry.meaning[n],context:e.entry.context[n],aliases:[e.entry.phrase],optional:true});}
  return out;
