@@ -308,3 +308,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 15/12/2026 — Personalização na Ilha: nome no Guardião, resgate, chegada e conclusão de aula; categoria na chegada; teste que protege gabaritos/áudio/IA. Checklist por mundo atualizado em WORLD_CREATION_STANDARD.
 15/12/2026 — [Plano de aprendizagem viva](LIVING_LEARNING_PLAN.md): I-090–097 registrados e roteados; I-013/I-063/I-064/I-066/I-080 refinados. Revisão obrigatória por mundo/marco com evidência, pendências e próximo passo; prototipar adaptatividade sem lacunas na aula-modelo, manter P03-01 próxima unidade global, preservar gates, versão e mapas. Nenhuma implementação, custo ou teste runtime novo nesta entrega.
+
+15/12/2026 — Regra aprovada: NPCs sempre no idioma-alvo (EN/ES), português só no Lexo; botão de tradução do NPC trocou ? por ícone translate (SanctuaryPreview).

@@ -54,3 +54,9 @@ Todo mundo (e idioma/variante) só conta como pronto quando cada item abaixo est
 - [x] I · [ ] M — Áudios das novas falas listados para regeneração (nenhuma fala nova com voz fixa até 15/12/2026).
 
 Nota M: o Mercado/Vila ainda não tem falas do Lexo próprias; criar falas e áudios exige aprovação de Gui.
+
+## Idioma dos NPCs — aprovação de Gui, 15/12/2026
+- NPCs falam sempre no idioma-alvo (inglês ou espanhol), desde a primeira fala; o português fica só no Lexo (instruções, explicações, dicas).
+- A tradução do NPC fica sob demanda no botão de tradução (ícone próprio, não "?"). O "?" continua reservado para ajuda.
+- Nas primeiras aulas, o Lexo apresenta a fala antes ("Ela vai te cumprimentar. Vamos ouvir?"). A tradução automática na primeira escuta de cada NPC é opcional, ainda não decidida.
+- [ ] Verificar em cada mundo novo que nenhum NPC fala português.

@@ -101,3 +101,4 @@ html[data-perf="lite"] .sanctuary-moon,html[data-perf="lite"] .sanctuary-glows{m
 .sanctuary-shell .sanctuary-back{width:64px!important;max-width:64px;min-height:64px;top:12px;left:14px}.sanctuary-shell .sanctuary-back svg{width:44px;height:44px}
 .sanctuary-topright{top:16px;right:18px}.sanctuary-topright button{min-width:64px;min-height:64px;border-radius:16px;border:3px solid #412b42;box-shadow:0 4px 0 #412b42}.sanctuary-topright button svg{width:34px;height:34px}
 }
+.sanctuary-shell .sanctuary-q .rune-icon{width:18px;height:18px}
