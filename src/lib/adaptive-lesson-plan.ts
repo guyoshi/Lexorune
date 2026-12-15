@@ -44,3 +44,16 @@ export function planPhaseLessons(phase:string,locale:TargetLocale,ids:readonly s
  }
  return rows.sort((a,b)=>b.priority-a.priority||ids.indexOf(a.id)-ids.indexOf(b.id));
 }
+
+/** A plan for a single authorised phase, including prerequisites which the
+ * catalogue cannot currently satisfy. Never treats exposure as mastery. */
+export function phaseLessonSchedule(phase:string,locale:TargetLocale,ids:readonly string[],progress:readonly LessonProgress[],known:readonly string[],events:readonly ScopedEvidence[],context:PracticeContext|undefined,now:number){
+ const rows=planPhaseLessons(phase,locale,ids,progress,known,events,context,now);
+ const admitted=new Set(known),eligible=new Set(rows.map(r=>r.id));
+ const remaining=ids.filter(id=>(id==="island.greet"?id:referenceLesson(id)?.phase)===phase&&progress.some(p=>p.id===id&&!p.practiced));
+ const blocked=remaining.filter(id=>!eligible.has(id)).map(id=>{
+  const bank=id==="island.greet"?contextualGreetingActivities(locale,"practice"):referenceActivities(id,locale,"practice");
+  return {id,missing:practiceDependencies(bank).requiredBefore.filter(k=>!admitted.has(k))};
+ });
+ return {eligible:rows.map(r=>r.id),recommended:rows[0]?.id??null,blocked,remaining:remaining.length};
+}
