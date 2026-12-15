@@ -371,3 +371,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 ## 2026-12-15 — Lexovila: cenário reajustado e arte v3
 - Praça e 9 estabelecimentos v3; 16 casas v3 (mesma ordem anterior); decoração única por tipo (inclui cerejeira rosa).
 - Menos árvores (≈47, espaçadas), flores só em sprites (45), palmeiras 16; cais com coordenadas do polígono; sem sprites sobre lotes/praça.
+- Pedras e muros do platô trocados pelas v3 (5 pedras + 3 muros); folha completa (cercas de pedra, arcos, tiles) guardada em assets/lexovila/sprites/stones-walls-tiles-v3.png.
