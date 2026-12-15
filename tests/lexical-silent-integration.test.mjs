@@ -1,0 +1,6 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {observedLexicalIds,practisedLexicalEvidence} from "../src/lib/lexical-evidence.ts";
+import {mergeSilentOperations} from "../src/lib/silent-mode.ts";
+test("lexical evidence requires scoped admission, exact ID, current clean result and modality",()=>{const e=(item_id,modality,result,created_at,error_kind)=>({item_id,modality,result,created_at,error_kind});const rows=[e("a","listening","correct","2026-01-01"),e("a","listening","incorrect","2026-01-02"),e("b","speaking","correct","2026-01-02"),e("c","recognition","correct","2026-01-02","spelling"),e("d","recognition","correct","2026-01-02"),e("e","recognition","correct","2030-01-01")];const known=["a","b","c","e"],now=Date.parse("2026-12-15");assert.equal(observedLexicalIds(known,rows,undefined,now).size,0);const p=practisedLexicalEvidence(known,rows,now);assert.equal(p.a,"taught");assert.equal(p.b,"practised");assert.equal(p.c,"taught");assert.equal(p.d,undefined);});
+test("silent queue clear tombstone defeats old device writes without affecting other pending items",()=>{const old={item_key:"hello",pending:true,changed_ms:1,operation_id:"a"},clear={...old,pending:false,changed_ms:2,operation_id:"b"},other={...old,item_key:"bye"};assert.deepEqual(mergeSilentOperations([clear],[old,other]),[clear,other]);});
