@@ -1,3 +1,5 @@
+import {SilentPause,useSilent} from "./SilentMode";
+import {isSilent} from "./lib/silent-mode";
 import {useEffect,useRef,useState} from "react";
 import type {ComponentProps} from "react";
 import type {Adventure} from "./lib/onboarding";
@@ -22,6 +24,7 @@ export async function phaseBetaCall(adventure:string,phase:string,body:Record<st
  if(r.error||!r.data)throw Error("request");return r.data;
 }
 export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adventure:Adventure;phase:string;onExit:()=>void;onAdvance:()=>void}){
+ const silent=useSilent(adventure);
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
  const [status,setStatus]=useState<PhaseBetaStatus|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false),[uncertain,setUncertain]=useState(false),[answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
  const player=useRef(createCourseAudioPlayer()),live=useRef(false),lock=useRef(false),epoch=useRef(0);
@@ -44,7 +47,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adven
   }catch{if(id===epoch.current&&live.current)setAudio("fallback");}
  }
  async function send(action:"text"|"skip"|"speech",value?:string|number|Blob):Promise<"recorded"|"retry">{
-  const t=status?.task,run=status?.run;if(!t||!run||lock.current||action==="text"&&t.modality==="listening"&&audio!=="played")return "retry";
+  const t=status?.task,run=status?.run;if(!t||!run||lock.current||t.modality==="speaking"&&isSilent(adventure)||action==="text"&&t.modality==="listening"&&audio!=="played")return "retry";
   lock.current=true;setBusy(true);setError(false);setUncertain(false);
   try{
    let body:Record<string,unknown>|FormData={action,run,ordinal:t.ordinal,answer:value};
@@ -72,10 +75,11 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adven
  {task.passage&&<p lang={variant} className="greeting-reading-text">{task.passage}</p>}
  {task.modality==="listening"&&<><RoundAudioButton kind="play" active={audio==="playing"} label={audio==="playing"?l("Parar áudio","Stop audio"):l("Ouvir","Listen")} disabled={busy} onClick={()=>void listen()}/>{audio==="fallback"&&<p role="status">{l("Áudio indisponível. Tente novamente ou retome depois.","Audio unavailable. Try again or resume later.")}</p>}</>}
  {(task.modality==="reading"||task.modality==="listening"&&audio==="played")&&task.options.map((o,i)=><button className="secondary" key={i} disabled={busy} onClick={()=>void send("text",i)}>{support(o,locale)}</button>)}
- {task.modality==="speaking"&&<GuardianIntentSpeech key={status.run+":"+task.ordinal} variant={variant} form={0} ordinal={0} officialSubmit={wav=>send("speech",wav)} onBefore={()=>{stop();setUncertain(false);}} onResult={()=>{}}/>}
+ {task.modality==="speaking"&&silent&&<SilentPause scope={adventure} onExit={onExit}/>}
+ {task.modality==="speaking"&&!silent&&<GuardianIntentSpeech key={status.run+":"+task.ordinal} variant={variant} form={0} ordinal={0} officialSubmit={wav=>send("speech",wav)} onBefore={()=>{stop();setUncertain(false);}} onResult={()=>{}}/>}
  {task.modality==="writing"&&<form onSubmit={e=>{e.preventDefault();if(answer.trim())void send("text",answer);}}><input aria-label={l("Sua resposta","Your answer")} lang={variant} autoComplete="off" maxLength={240} value={answer} disabled={busy} onChange={e=>setAnswer(e.target.value)}/><button disabled={busy||!answer.trim()}>{l("Responder","Answer")}</button></form>}
  {uncertain&&<p role="status">{l("Não conseguimos confirmar esta resposta. Tente novamente ou retome depois.","We could not confirm this response. Try again or resume later.")}</p>}
- <button type="button" className="text-button" disabled={busy} onClick={()=>void send("skip")}>{l("Ainda não sei","I don't know yet")}</button>
+ {!(silent&&task.modality==="speaking")&&<button type="button" className="text-button" disabled={busy} onClick={()=>void send("skip")}>{l("Ainda não sei","I don't know yet")}</button>
  <button type="button" className="text-button" disabled={busy} onClick={onExit}>{l("Retomar depois","Resume later")}</button></>}
  </section>;
 }
