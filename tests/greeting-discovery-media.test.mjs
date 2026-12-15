@@ -22,8 +22,8 @@ test("video and photo do not duplicate; errors leave the model and discovery vis
  const ui=read("src/LessonDiscoveryMedia.tsx");
  assert.match(ui,/if\(!failed&&\(nativeClipFor\(example\)\|\|released\.length\)\)return/);
  assert.match(ui,/if\(!failed&&preview&&referenceReviewClip\(example\)\)return/);
- assert.match(ui,/return <GreetingDiscoveryPhoto/);
- assert.match(ui,/onUnavailable=\{\(\)=>setFailed\(true\)\}/);
+ assert.match(ui,/:<GreetingDiscoveryPhoto/);assert.match(ui,/kind="video" asset=\{failed\}/);
+ assert.match(ui,/onUnavailable=\{asset=>setFailed\(asset\?\?"native:"\+example.chunk\)\}/);
  assert.match(ui,/referrerPolicy="no-referrer"/);
  assert.match(read("src/InlineNativeVideo.tsx"),/onUnavailable\?\.\(\)/);
  for(const p of ["IslandStudy","GreetingRevisionFlow"])assert.match(read("src/"+p+".tsx"),/nativeExample=\{a.kind==="discover"&&study/);
