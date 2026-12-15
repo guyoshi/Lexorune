@@ -290,6 +290,18 @@ svg.append(f'<path d="{pstr(coast.buffer(-16))}" fill="#fbe29b"/>')
 pu=unary_union([LineString(q['points']).buffer(q['width']/2+4) for q in paths]).buffer(14).buffer(-14)
 svg.append(f'<path d="{pstr(grass.buffer(5).difference(pu.buffer(-5)))}" fill="#78bd36"/>')
 svg.append(f'<path d="{pstr(grass.difference(pu))}" fill="#8ed03f"/>')
+def matgeo(m):
+    g=[LineString(q['points']).buffer(q['width']/2+2) for q in paths if q['material']==m]
+    return unary_union(g).buffer(10).buffer(-10) if g else None
+for m,col,ops in(("stone","#e4dcc4",(.22,.38,.7)),("dirt","#dfb877",(.22,.38,.65))):
+    g=matgeo(m)
+    if g is None:continue
+    for dd,op in zip((16,8,0),ops):svg.append(f'<path d="{pstr(g.buffer(dd).intersection(pu))}" fill="{col}" opacity="{op}"/>')
+    sp=[];rs=random.Random(hsh(m,99));gi=g.buffer(-8)
+    for _ in range(700):
+        gb=g.bounds;x=rs.uniform(gb[0],gb[2]);y=rs.uniform(gb[1],gb[3])
+        if gi.contains(Point(x,y)):sp.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{rs.uniform(4,8):.0f}" ry="{rs.uniform(2.5,5):.0f}"/>' )
+    svg.append(f'<g fill="{"#c9bfa3" if m=="stone" else "#c79a5c"}" opacity=".75">'+"".join(sp)+'</g>')
 # tufos
 tr=random.Random(9);tufts=[]
 for _ in range(2600):
@@ -301,9 +313,11 @@ for _ in range(2200):
     if grass_in2.contains(Point(x,y)) and not light.contains(Point(x,y)):lt.append(f'M{x:.0f},{y:.0f}l-6,-12l6,4l6,-4z')
 svg.append(f'<path d="{" ".join(lt)}" fill="#b6e866"/>')
 svg.append(f'<path d="{" ".join(tufts)}" stroke="#74b934" stroke-width="3" fill="none" stroke-linecap="round"/>')
-# riacho
+# riacho (sem contorno; termina no mar com fade)
 rd=smooth_path(list(river_ls.coords))
-svg.append(f'<path d="{rd}" stroke="#f2d58f" stroke-width="66" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="{rd}" stroke="#fff" stroke-width="54" fill="none" stroke-linecap="round" opacity=".9"/><path d="{rd}" stroke="#1db0e0" stroke-width="40" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="{rd}" stroke="#52d3f0" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>')
+fy0=min(y for _,y in river_ls.coords);fy1=fy0+210
+svg.append(f'<defs><linearGradient id="rfade" gradientUnits="userSpaceOnUse" x1="0" y1="{fy0:.0f}" x2="0" y2="{fy1:.0f}"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="rmask"><rect width="{W}" height="{H}" fill="url(#rfade)"/></mask></defs>')
+svg.append(f'<g mask="url(#rmask)"><path d="{rd}" stroke="#1db0e0" stroke-width="54" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="{rd}" stroke="#52d3f0" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/></g>')
 # lagoas
 def blob(x,y,rx,ry,k,seed):
     r=random.Random(seed);pts=[]
