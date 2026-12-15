@@ -1,0 +1,190 @@
+{
+  "schema": "lexorune.path-tiles.v1",
+  "tileSize": 64,
+  "columns": 5,
+  "rows": 4,
+  "background": "transparent; place over grass or beach sand",
+  "earthBeach": "earth shares the beach sand palette; use an end tile at a beach approach, then reveal the existing beach beneath",
+  "edgeRule": "Connect opposite cardinal ports; diagonal tiles have cardinal mouths.",
+  "tiles": [
+    {
+      "id": "horizontal",
+      "column": 0,
+      "row": 0,
+      "ports": [
+        "e",
+        "w"
+      ]
+    },
+    {
+      "id": "vertical",
+      "column": 1,
+      "row": 0,
+      "ports": [
+        "n",
+        "s"
+      ]
+    },
+    {
+      "id": "diagonal-ne",
+      "column": 2,
+      "row": 0,
+      "ports": [
+        "n",
+        "e"
+      ]
+    },
+    {
+      "id": "diagonal-es",
+      "column": 3,
+      "row": 0,
+      "ports": [
+        "e",
+        "s"
+      ]
+    },
+    {
+      "id": "diagonal-sw",
+      "column": 4,
+      "row": 0,
+      "ports": [
+        "s",
+        "w"
+      ]
+    },
+    {
+      "id": "diagonal-wn",
+      "column": 0,
+      "row": 1,
+      "ports": [
+        "w",
+        "n"
+      ]
+    },
+    {
+      "id": "corner-ne",
+      "column": 1,
+      "row": 1,
+      "ports": [
+        "n",
+        "e"
+      ]
+    },
+    {
+      "id": "corner-es",
+      "column": 2,
+      "row": 1,
+      "ports": [
+        "e",
+        "s"
+      ]
+    },
+    {
+      "id": "corner-sw",
+      "column": 3,
+      "row": 1,
+      "ports": [
+        "s",
+        "w"
+      ]
+    },
+    {
+      "id": "corner-wn",
+      "column": 4,
+      "row": 1,
+      "ports": [
+        "w",
+        "n"
+      ]
+    },
+    {
+      "id": "t-n-e-s",
+      "column": 0,
+      "row": 2,
+      "ports": [
+        "n",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "id": "t-e-s-w",
+      "column": 1,
+      "row": 2,
+      "ports": [
+        "e",
+        "s",
+        "w"
+      ]
+    },
+    {
+      "id": "t-n-s-w",
+      "column": 2,
+      "row": 2,
+      "ports": [
+        "n",
+        "s",
+        "w"
+      ]
+    },
+    {
+      "id": "t-n-e-w",
+      "column": 3,
+      "row": 2,
+      "ports": [
+        "n",
+        "e",
+        "w"
+      ]
+    },
+    {
+      "id": "cross",
+      "column": 4,
+      "row": 2,
+      "ports": [
+        "n",
+        "e",
+        "s",
+        "w"
+      ]
+    },
+    {
+      "id": "end-n",
+      "column": 0,
+      "row": 3,
+      "ports": [
+        "n"
+      ]
+    },
+    {
+      "id": "end-e",
+      "column": 1,
+      "row": 3,
+      "ports": [
+        "e"
+      ]
+    },
+    {
+      "id": "end-s",
+      "column": 2,
+      "row": 3,
+      "ports": [
+        "s"
+      ]
+    },
+    {
+      "id": "end-w",
+      "column": 3,
+      "row": 3,
+      "ports": [
+        "w"
+      ]
+    },
+    {
+      "id": "isolated",
+      "column": 4,
+      "row": 3,
+      "ports": []
+    }
+  ]
+}
