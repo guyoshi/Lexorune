@@ -34,6 +34,8 @@ try{
    const request=route.request(),path=new URL(request.url()).pathname,headers={"access-control-allow-origin":origin,"access-control-allow-methods":"GET,OPTIONS","access-control-allow-headers":"*"};
    if(request.method()==="OPTIONS")return route.fulfill({status:204,headers});
    if(request.method()==="GET"&&path.startsWith("/storage/v1/object/")){requests.push(path);return missing?route.fulfill({status:404,headers,json:{error:"synthetic missing clip"}}):route.fulfill({status:200,headers:{...headers,"content-type":"audio/wav"},body:wav});}
+   // This RPC is a verified read-only capability probe (SQL SELECT); all other POSTs remain forbidden.
+   if(request.method()==="POST"&&path==="/rest/v1/rpc/lexorune_feedback_available"){const body=request.postDataJSON();assert.ok(body===null||Object.keys(body).length===0);return route.fulfill({status:200,headers,json:false});}
    if(request.method()!=="GET")writes.push(path);
    return route.fulfill({status:403,headers,json:{error:"fixture rejects all other calls"}});
   });

@@ -333,6 +333,12 @@ jobs:
                 await revised.getByRole('button',{name:mode==='practice'?'Vamos praticar':'Continuar',exact:true}).click();
               };
               await runBank('practice',2);
+              if(targetLocale!=='es-MX'){
+                await revised.getByRole('button',{name:'Ouvir conversa',exact:true}).click();
+                const skip=revised.getByRole('button',{name:'Continuar sem avaliar escuta',exact:true}),answer=revised.locator('.choices').getByRole('button',{name:'De manhã',exact:true});
+                await skip.or(answer).first().waitFor();
+                if(await skip.isVisible())await skip.click();else{await answer.click();await revised.getByRole('button',{name:'Continuar',exact:true}).click();}
+              }
               await revised.getByRole('heading',{name:'Na vida real',exact:true}).waitFor();
               assert.equal(await revised.getByRole('button',{name:'Ouvir interlocutor'}).isEnabled(),true);
               for(let i=0;i<2;i++)await revised.getByRole('button',{name:'Não posso gravar agora',exact:true}).click();
