@@ -1,3 +1,4 @@
+import "./room-recommendation.css";
 import {recommendContent} from "./lib/living-learning-recommendations";
 import {readAccountMemory} from "./lib/account-memory";
 import {supabase} from "./lib/supabase";
