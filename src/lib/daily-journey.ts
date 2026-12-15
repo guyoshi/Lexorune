@@ -52,3 +52,10 @@ export function firstDayLessonStates(lessonsToday:number|undefined):readonly ["p
  const completed=Number.isSafeInteger(lessonsToday)&&lessonsToday!>=0?lessonsToday!:0;
  return [completed>=1?"done":"pending",completed>=2?"done":completed===1?"pending":"locked"];
 }
+
+export function dailyLessonCounts(legacy:readonly {phase_id:string;completed_at:string|null}[],revised:readonly {lessonId:string;completedAt:string|null}[],now=new Date()){
+ const complete=new Map<string,string>();
+ for(const [id,date] of [...legacy.map(x=>[x.phase_id,x.completed_at] as const),...revised.map(x=>[x.lessonId,x.completedAt] as const)])if(date&&Number.isFinite(Date.parse(date))&&Date.parse(date)<=+now&&(!complete.has(id)||Date.parse(date)<Date.parse(complete.get(id)!)))complete.set(id,date);
+ const dates=[...complete.values()].sort((a,b)=>Date.parse(b)-Date.parse(a));
+ return {completed:dates.length,lessonsToday:dates.filter(d=>sameLocalDay(d,now)).length,lastLessonAt:dates[0]??null,hasEarlierLesson:dates.some(d=>Date.parse(d)<=+now-86400000)};
+}

@@ -5,7 +5,8 @@ import {resumeGreetingActivities} from "./greeting-revision";
 import {referenceLesson,referenceRevisionFor} from "../worlds/island/reference-lessons";
 import {contextualGreetingRevision} from "../worlds/island/greeting-context";
 export const revisedIslandContract="island-revised-learning-v1";
-export type RevisedLessonSummary={id:string;practiced:boolean;started:boolean;transfer:boolean;retained:boolean};
+export type PracticeCompletion={runId:string;completedAt:string};
+export type RevisedLessonSummary={id:string;practiced:boolean;started:boolean;transfer:boolean;retained:boolean;practiceCompletions?:PracticeCompletion[]};
 type Scope={adventure:string;locale:TargetLocale};
 async function call(scope:Scope,body:Record<string,unknown>){if(!supabase)throw Error("offline");const r=await supabase.functions.invoke("island-revised-learning",{body:{...body,...scope,contract:revisedIslandContract}});if(r.error||!r.data)throw Error("practice unavailable");return r.data;}
 export async function revisedOverview(scope:Scope,phase:string):Promise<RevisedLessonSummary[]>{
@@ -32,14 +33,15 @@ export function createRevisedIslandTransport(scope:Scope,lesson:string):Revision
 }
 
 import type {LessonEvent} from "../review";
-export async function revisedIslandHistory(scope:Scope):Promise<{known:string[];events:LessonEvent[];lastActivity:number|null}>{
- const known=new Set<string>(),events=new Map<string,LessonEvent>();let offset=0,lastActivity:number|null=null;
+export async function revisedIslandHistory(scope:Scope):Promise<{known:string[];events:LessonEvent[];lastActivity:number|null;practiceCompletions:Array<PracticeCompletion&{lessonId:string}>}>{
+ const known=new Set<string>(),events=new Map<string,LessonEvent>(),completions=new Map<string,PracticeCompletion&{lessonId:string}>();let offset=0,lastActivity:number|null=null;
  for(;;){const d=await call(scope,{action:"history",offset});
   if(d.contract!==revisedIslandContract||!Array.isArray(d.known)||!Array.isArray(d.events)||d.events.length>1000||!(d.next===null||d.next===offset+1000))throw Error("invalid revised history");
   for(const id of d.known)if(typeof id==="string"&&/^[a-z0-9][a-z0-9-]{0,119}$/.test(id))known.add(id);
   for(const e of d.events)if(e&&typeof e.id==="string"&&typeof e.item_id==="string"&&["writing","recognition","listening"].includes(e.modality)&&["correct","incorrect"].includes(e.result)&&Number.isFinite(Date.parse(e.created_at)))events.set(e.id,{id:e.id,item_id:e.item_id,modality:e.modality,result:e.result,created_at:e.created_at,error_kind:e.error_kind==="spelling"||e.error_kind==="unclassified"?e.error_kind:undefined});
+  if(Array.isArray(d.practiceCompletions))for(const p of d.practiceCompletions)if(p&&typeof p.runId==="string"&&typeof p.lessonId==="string"&&typeof p.completedAt==="string"&&Number.isFinite(Date.parse(p.completedAt)))completions.set(p.runId,p);
   if(typeof d.lastActivity==="number"&&Number.isFinite(d.lastActivity))lastActivity=Math.max(lastActivity??d.lastActivity,d.lastActivity);
   if(d.next===null)break;offset=d.next;
  }
- return {known:[...known],events:[...events.values()],lastActivity};
+ return {known:[...known],events:[...events.values()],lastActivity,practiceCompletions:[...completions.values()]};
 }
