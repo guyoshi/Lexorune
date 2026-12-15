@@ -1,0 +1,42 @@
+/* Main backpack is a scene, not the vocabulary dashboard. Only real buttons
+   receive pointer events; decorative canvas scales with the compartments. */
+.pack-entrance{width:100%;display:flex;flex-direction:column;align-items:center;margin:0 auto 8px;min-width:0}
+.pack-stage{position:relative;isolation:isolate;width:min(100%,510px);aspect-ratio:600/690;container-type:inline-size}
+.pack-shell{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pack-flap{transform-origin:300px 208px;animation:pack-unfold .48s cubic-bezier(.2,.7,.25,1) both}
+.pack-main-compartment,.pack-front-compartment{position:absolute;display:grid;align-items:stretch;justify-items:stretch;gap:2%;z-index:1}
+.pack-main-compartment{inset:30.2% 17.5% 29.5%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.pack-front-compartment{inset:74.5% 22% 10.1%;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pack-stage .pack-object{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;min-height:44px;width:100%;height:100%;padding:0 1px;margin:0;border:0;border-radius:12px;background:none;color:#332e3b;box-shadow:none;transform:none;font-family:inherit;cursor:pointer;touch-action:manipulation;transition:background .16s ease}
+.pack-object-art{position:relative;display:block;width:100%;min-height:0;flex:1 1 0;max-height:85px;filter:drop-shadow(1px 3px 1.5px #0e1a234d);transition:transform .18s ease;animation:pack-appear .35s ease-out both}
+.pack-object-art>svg{display:block;width:100%;height:100%;overflow:visible}
+.pack-tag{display:block;flex:none;max-width:100%;color:#362e37;background:#fff2d6;border:1px solid #aa956d;border-radius:5px;padding:2px 4px;box-shadow:0 2px 1px #14192645;font-size:clamp(.65rem,3.8cqi,.92rem);font-weight:750;line-height:1.15;letter-spacing:-.025em;white-space:normal;overflow-wrap:normal;text-align:center}
+.pack-object:nth-child(2) .pack-object-art{animation-delay:40ms}
+.pack-object:nth-child(3) .pack-object-art{animation-delay:70ms}
+.pack-object:nth-child(4) .pack-object-art{animation-delay:100ms}
+.pack-object:nth-child(5) .pack-object-art{animation-delay:130ms}
+.pack-object:nth-child(6) .pack-object-art{animation-delay:160ms}
+.pack-stage .pack-object:focus-visible{outline:3px solid #ffdc85;outline-offset:1px;background:#fff4d51f;box-shadow:none}
+.pack-stage .pack-object:active .pack-object-art{transform:translateY(-3px) scale(.97)}
+@media(hover:hover){.pack-stage .pack-object:not(:disabled):hover{background:#fff4d512;color:#362e37;transform:none;box-shadow:none}.pack-stage .pack-object:not(:disabled):hover .pack-object-art{transform:translateY(-5px) rotate(-2deg)}}
+.pack-stage .pack-object:disabled{opacity:.55;cursor:default}
+.pack-due{position:absolute;top:3%;right:5%;display:grid;place-items:center;min-width:24px;min-height:24px;padding:1px 4px;border:2px solid #fff1cc;border-radius:50px;background:#b85845;color:#fff;font-size:.73rem;font-weight:800;line-height:1}
+.pack-caption{font-size:.82rem;text-align:center;color:var(--muted);margin:0!important}
+.pack-home .pack-header{margin-bottom:0}
+.pack-home .pack-status{font-size:.85rem;margin:4px 0;max-width:510px}
+.pack-inner .pack-inner-header{margin-bottom:14px}
+.pack-goal-sheet{width:min(100%,450px);margin:12px auto;padding:24px 20px;background:#fff2d6;color:#413c49;border:2px solid #c8a572;border-radius:9px 22px 22px 9px;box-shadow:inset 6px 0 #e7cca1,4px 5px 0 #ad895a;font-size:1.05rem;text-align:center;overflow-wrap:anywhere}
+.pack-goal-sheet .rune-icon{display:block;width:42px;height:42px;margin:0 auto 14px;color:#527a76}
+.pack-goal-sheet h3{margin:0 0 8px;font-size:1.3rem}
+.pack-goal-sheet small{color:#67574b}
+.pack-postcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:14px 0}
+.pack-postcard{padding:10px 12px;min-width:0;min-height:100px;border:2px solid #bca27b;background:#fff2d6;color:#413c49;border-radius:6px;box-shadow:3px 3px 0 #aa936b;display:flex;flex-direction:column;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
+.pack-postcard small{color:#65574b}
+.pack-postcard .rune-icon{width:24px;height:24px;color:#628c81}
+@keyframes pack-unfold{from{transform:scaleY(.5);opacity:.7}to{transform:scaleY(1);opacity:1}}
+@keyframes pack-appear{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+@media(max-width:999px){.pack-stage{width:min(100%,460px)}.pack-home .pack-header{margin-bottom:0}.pack-caption{font-size:.76rem}}
+@media(max-width:350px){.pack-tag{padding:2px 2px;letter-spacing:-.045em}.pack-main-compartment{left:16.5%;right:16.5%}}
+@media(prefers-reduced-motion:reduce){.pack-flap,.pack-object-art{animation:none;transition:none}.pack-stage .pack-object{transition:none}.pack-stage .pack-object .pack-object-art{transform:none!important}}
+/* Keep paper labels and focus rings legible even when the shell is dark. */
+@media(forced-colors:active){.pack-tag{background:Canvas;color:CanvasText;border:1px solid CanvasText}.pack-stage .pack-object:focus-visible{outline:3px solid Highlight}}
