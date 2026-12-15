@@ -1,3 +1,4 @@
+import {observedLexicalIds} from "../lexical-evidence.ts";
 import {activityEligibility} from "../adaptive-knowledge.ts";
 import type {KnowledgeEvidence} from "../adaptive-knowledge.ts";
 import type {CollectionLocale,Game} from "./model.ts";
@@ -80,9 +81,8 @@ export const huntPoolItems=[...huntObjects,"book::","key::","phone::","bag::"] a
 export type HuntPoolItem=typeof huntPoolItems[number];
 export function huntPoolKnowledgeId(id:HuntPoolItem){return id.includes(":")?"island-ref-"+id.split(":")[0]:id;}
 export function eligibleHuntPool(known:readonly string[],events:readonly {item_id:string;modality:string;result:string;error_kind?:string|null;grammar_error?:string|null;created_at:string}[],locale:string,now=Date.now()){
- const admitted=new Set(known),latest=new Map<string,(typeof events)[number]>();
- for(const e of [...events].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)))if(Number.isFinite(Date.parse(e.created_at))&&Date.parse(e.created_at)<=now&&(e.modality==="recognition"||e.modality==="listening"))latest.set(e.item_id+":"+e.modality,e);
- return huntPoolItems.filter(id=>{if(id==="bag::"&&locale.startsWith("es"))return false;const key=huntPoolKnowledgeId(id);return admitted.has(key)&&["recognition","listening"].some(m=>{const e=latest.get(key+":"+m);return e?.result==="correct"&&!e.error_kind&&!e.grammar_error;});});
+ const observed=observedLexicalIds(known,events,undefined,now);
+ return huntPoolItems.filter(id=>(id!=="bag::"||!locale.startsWith("es"))&&observed.has(huntPoolKnowledgeId(id)));
 }
 export const huntPoolRequirements={fixed:[],pools:[{id:"object",minimum:3,items:huntPoolItems.map(id=>({id,minimum:"practised" as const}))}]};
 export function huntPoolReady(pool:readonly string[]){const evidence:KnowledgeEvidence=Object.fromEntries(pool.map(id=>[id,"practised"]));return activityEligibility(huntPoolRequirements,evidence).ready;}

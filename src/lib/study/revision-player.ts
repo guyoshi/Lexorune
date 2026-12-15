@@ -81,7 +81,7 @@ export async function sendRevisionReceipt(transport:RevisionTransport,run:Revisi
  try{return await transport.submit(run,key,answer);}catch(error){const recovered=await transport.recover(run,key);if(recovered)return recovered;throw error;}
 }
 export type RevisionStep="lesson"|"oral"|"create"|"challenge"|"retention"|"waiting"|"complete";
-export type RevisionNavigation={oral:boolean;create:boolean;creationIndex?:number;completedAt?:string};
+export type RevisionNavigation={oral:boolean;create:boolean;overheard?:boolean;creationIndex?:number;completedAt?:string};
 export type RevisionReplay="lesson"|"oral"|"create"|"challenge"|"retention";
 export function availableRevisionReplays(status:RevisionStatus,done:RevisionNavigation):RevisionReplay[]{const result:RevisionReplay[]=[];if(status.runs.some(r=>isCandidate(r)&&r.mode==="practice"&&r.completed_at))result.push("lesson");if(done.oral)result.push("oral");if(done.create)result.push("create");if(status.revision_evidence)result.push("challenge");if(status.revision_evidence?.retained_at)result.push("retention");return result;}
 export const emptyNavigation:RevisionNavigation={oral:false,create:false};
