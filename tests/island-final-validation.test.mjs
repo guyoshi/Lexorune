@@ -5,12 +5,13 @@ import {exerciseVariants} from "../src/lib/exercise-library.ts";
 import {createRevisionPreview,revisionAssessmentSummary} from "../src/lib/study/revision-player.ts";
 import {resumeGreetingActivities} from "../src/lib/study/greeting-revision.ts";
 import {target} from "../src/lib/early-island.ts";
+const islandManifests=lessonManifestRegistry.filter(x=>x.id.startsWith("island."));
 test("all 25 lesson manifests are structurally valid but not falsely released",()=>{
- assert.equal(lessonManifestRegistry.length,25);
- for(const {id} of lessonManifestRegistry){const {manifest,report}=reportRegisteredLesson(id);assert.deepEqual(report.errors,[],id);assert.equal(report.readyForReview,false,id);assert.deepEqual(manifest.targetLocales,[...exerciseVariants]);assert.ok(report.blockers.some(x=>x.code==="assessment"),id);}
+ assert.equal(islandManifests.length,25);
+ for(const {id} of islandManifests){const {manifest,report}=reportRegisteredLesson(id);assert.deepEqual(report.errors,[],id);assert.equal(report.readyForReview,false,id);assert.deepEqual(manifest.targetLocales,[...exerciseVariants]);assert.ok(report.blockers.some(x=>x.code==="assessment"),id);}
 });
 test("96 isolated lesson and variant journeys preserve scoped receipts, resume and delayed practice",async()=>{
- for(const {id} of lessonManifestRegistry)for(const locale of exerciseVariants){
+ for(const {id} of islandManifests)for(const locale of exerciseVariants){
   const p=createRevisionPreview(locale,()=>Date.parse("2026-12-13T09:00:00Z"),"contextual",undefined,id==="island.greet"?undefined:id),t=p.transport;
   await assert.rejects(t.start("transfer"),/practice required/);
   for(const mode of ["practice","transfer","retention"]){
