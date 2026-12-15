@@ -49,22 +49,26 @@ export function huntLabel2(id:string){
  const en=[size,color,en2[obj]].filter(Boolean).join(" ");
  return [pt[0].toUpperCase()+pt.slice(1),en[0].toUpperCase()+en.slice(1)] as const;
 }
-export function huntRound2(random=Math.random){
+export function huntRound2(random=Math.random,pool?:readonly string[]){
+ const objects=pool?huntObjects2.filter(x=>pool.includes(x)):huntObjects2;
+ const colours=pool?huntColors.filter(x=>pool.includes(x)):huntColors;
+ const sizes=pool?huntSizes.filter(x=>pool.includes(x)):huntSizes;
+ if(objects.length<4||colours.length<2||sizes.length<2)throw Error("Not enough taught objects, colours or sizes");
  const pick=<T,>(a:readonly T[]):T=>a[Math.min(a.length-1,Math.floor(random()*a.length))];
  const others=<T,>(a:readonly T[],x:T)=>a.filter(y=>y!==x);
  const round:{answer:string;options:string[]}[]=[];
- const objs=shuffled(huntObjects2,random);
+ const chosen=shuffled(objects,random),objs=Array.from({length:8},(_,i)=>chosen[i%chosen.length]);
  const mk=(answer:string,opts:string[])=>({answer,options:shuffled([answer,...[...new Set(opts)].filter(x=>x!==answer).slice(0,3)],random)});
  // 1–2: só objeto
- for(let i=0;i<2;i++){const o=objs[i];round.push(mk(huntKey(o),shuffled(others(huntObjects2,o),random).slice(0,3).map(x=>huntKey(x))));}
+ for(let i=0;i<2;i++){const o=objs[i];round.push(mk(huntKey(o),shuffled(others(objects,o),random).slice(0,3).map(x=>huntKey(x))));}
  // 3–5: cor + objeto (distratores variam cor ou objeto)
- for(let i=0;i<3;i++){const o=objs[2+i],c=pick(huntColors),c2=pick(others(huntColors,c)),o2=pick(others(huntObjects2,o)),c3=pick(others(huntColors,c));
+ for(let i=0;i<3;i++){const o=objs[2+i],c=pick(colours),c2=pick(others(colours,c)),o2=pick(others(objects,o)),c3=pick(others(colours,c));
   round.push(mk(huntKey(o,c),[huntKey(o,c2),huntKey(o2,c),huntKey(o2,c3)]));}
  // 6–7: tamanho + objeto (grande/pequeno do mesmo objeto e de outro)
- for(let i=0;i<2;i++){const o=objs[5+i],s=pick(huntSizes),s2=s==="big"?"small":"big",o2=pick(others(huntObjects2,o));
+ for(let i=0;i<2;i++){const o=objs[5+i],s=pick(sizes),s2=s==="big"?"small":"big",o2=pick(others(objects,o));
   round.push(mk(huntKey(o,"",s),[huntKey(o,"",s2),huntKey(o2,"",s),huntKey(o2,"",s2)]));}
  // 8: tamanho + cor + objeto
- {const o=objs[7],c=pick(huntColors),c2=pick(others(huntColors,c)),s=pick(huntSizes),s2=s==="big"?"small":"big";
+ {const o=objs[7],c=pick(colours),c2=pick(others(colours,c)),s=pick(sizes),s2=s==="big"?"small":"big";
   round.push(mk(huntKey(o,c,s),[huntKey(o,c2,s),huntKey(o,c,s2),huntKey(o,c2,s2)]));}
  return round;
 }
