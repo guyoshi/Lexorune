@@ -1,3 +1,6 @@
+import {planPhaseLessons} from "./lib/adaptive-lesson-plan";
+import {loadLessonHistory} from "./lib/lesson-history";
+import type {ReviewHistory} from "./lib/lesson-history";
 import {useExchangePreferences} from "./ExchangePreferences";
 import {useEffect,useMemo,useState} from "react";
 import {OfficialPhaseChallenge,phaseBetaCall} from "./OfficialPhaseChallenge";
@@ -25,10 +28,12 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,onFirstLe
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
  const lessons=revisedIslandLessons(phase),scope=useMemo(()=>({adventure:adventure.id,locale:variant}),[adventure.id,variant]);
  const [selected,setSelected]=useState<string|null>(null),[officialOpen,setOfficialOpen]=useState(false),[overview,setOverview]=useState<RevisedLessonSummary[]|null>(null),[failed,setFailed]=useState(false),[reload,setReload]=useState(0),[active,setActive]=useState(false),[reviewDone,setReviewDone]=useState(()=>readDaily(adventure).review!=="pending");
+ const [history,setHistory]=useState<ReviewHistory|null>(null);
  const [official,setOfficial]=useState<OfficialStageProgress|null>(null);
  const transport=useMemo(()=>selected?createRevisedIslandTransport(scope,selected):null,[scope,selected]);
  useActiveStudy(adventure,!!selected&&!officialOpen&&active&&reviewDone);
- useEffect(()=>{if(selected||officialOpen)return;let alive=true;setFailed(false);setOverview(null);setOfficial(null);
+ useEffect(()=>{if(selected||officialOpen)return;let alive=true;setFailed(false);setOverview(null);setOfficial(null);setHistory(null);
+  if(lessons.length>1)void loadLessonHistory(adventure).then(h=>{if(alive&&!h.revisedHistoryUnavailable)setHistory(h);}).catch(()=>{});
   void revisedOverview(scope,phase).then(x=>{if(alive)setOverview(x);}).catch(()=>{if(alive)setFailed(true);});
   void (async()=>{try{if(!supabase)throw Error("offline");
    const [approval,runs]=await Promise.all([
@@ -46,9 +51,11 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,onFirstLe
  }
  const ready=!!overview&&lessons.length>0&&lessons.every(x=>overview.some(p=>p.id===x.id&&p.practiced));
  const action=officialStageAction(ready,official);
+ const recommended=overview&&history?planPhaseLessons(phase,variant,lessons.map(x=>x.id),overview,history.known,history.events,{goal:adventure.goal,detail:adventure.goal_detail,interest:personal?context.prefs.interest:null,interestDetail:personal?context.prefs.interest_detail:null},Date.now())[0]?.id:undefined;
+ const ordered= recommended?[...lessons].sort((a,b)=>Number(b.id===recommended)-Number(a.id===recommended)):lessons;
  const title=earlyPhases.find(x=>x.id===phase)?.title;
  return <section className="practice revised-island-lessons"><PageHeader title={title?support(title,locale):l("Aulas","Lessons")} onBack={onExit}/><p className="hint">{l("Aprenda com as novas aulas. Seu progresso anterior continua salvo.","Learn with the new lessons. Your previous progress is preserved.")}</p>
- {lessons.map((lesson,i)=>{const p=overview?.find(x=>x.id===lesson.id);return <button key={lesson.id} className="secondary" onClick={()=>setSelected(lesson.id)}><RuneIcon name={p?.retained?"check":p?.started?"play":"book"}/> {i+1}. {support(lesson.title,locale)}{p?.retained?" ✓":p?.transfer?" · "+l("Revisão","Review"):p?.practiced?" · "+l("Continuar","Continue"):""}</button>;})}
+ {ordered.map(lesson=>{const p=overview?.find(x=>x.id===lesson.id);return <button key={lesson.id} className={lesson.id===recommended?"":"secondary"} onClick={()=>setSelected(lesson.id)}><RuneIcon name={p?.retained?"check":p?.started?"play":"book"}/> {lessons.findIndex(x=>x.id===lesson.id)+1}. {support(lesson.title,locale)}{lesson.id===recommended?" · "+l("Sugerida","Suggested"):""}{p?.retained?" ✓":p?.transfer?" · "+l("Revisão","Review"):p?.practiced?" · "+l("Continuar","Continue"):""}</button>;})}
  {failed&&<><p role="status">{l("Não conseguimos carregar o histórico. Recarregue ou abra uma aula.","Could not load history. Reload or open a lesson.")}</p><button className="text-button" onClick={()=>setReload(x=>x+1)}>{l("Recarregar","Reload")}</button></>}
  {action&&<button onClick={()=>{setActive(false);if(action==="passed"){(onAdvance??onExit)();return;}setOfficialOpen(true);}}>{action==="resume"?l("Retomar desafio oficial","Resume official challenge"):action==="review"?l("Revisão oficial da fase","Official stage review"):action==="passed"?l("Fase aprovada · continuar","Stage passed · continue"):l("Desafio oficial da fase","Official stage challenge")}</button>}
  <details><summary>{l("Progresso da fase","Stage progress")}</summary><p className="hint">{l("Conclua as aulas e faça um único desafio multimodal. A revisão de 24 horas e o progresso anterior continuam válidos.","Complete the lessons and take one multimodal challenge. The 24-hour review and previous progress remain valid.")}</p></details>
