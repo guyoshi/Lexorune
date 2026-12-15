@@ -58,7 +58,7 @@ function Scene(){
 }
 export default function SoundHunt({item,vocabularyPool,active,onStart,onEnd,onResults,onFinish,onAbort,onExit}:GameEngineProps){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const makeRound=()=>item.id.startsWith("sound-hunt-2-")?huntRound2():vocabularyPool?huntRoundForPool(vocabularyPool):huntRound();
+ const makeRound=()=>item.id.startsWith("sound-hunt-2-")?huntRound2(Math.random,vocabularyPool):vocabularyPool?huntRoundForPool(vocabularyPool):huntRound();
  const [stage,setStage]=useState<Stage>("ready"),[count,setCount]=useState(3),[round,setRound]=useState(makeRound),[index,setIndex]=useState(0),[audio,setAudio]=useState<AudioState>("idle"),[textHelp,setTextHelp]=useState(false),[selected,setSelected]=useState<string|null>(null),[found,setFound]=useState(0),[firstTry,setFirstTry]=useState(0),[assisted,setAssisted]=useState(0),[combo,setCombo]=useState(0),[best,setBest]=useState(0),[chip,setChip]=useState<{id:string;ok:boolean}|null>(null);
  const player=useRef<ReturnType<typeof createCourseAudioPlayer>|null>(null),lock=useRef(false),wrong=useRef(false),attempt=useRef(0),roundId=useRef(""),callbacks=useRef({onStart,onEnd,onResults,onFinish,onAbort}),auto=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
  callbacks.current={onStart,onEnd,onResults,onFinish,onAbort};
