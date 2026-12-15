@@ -9,3 +9,17 @@ test("specific personal details are absent from all default exchanges and requir
 test("chat sends one bounded text exchange and intentional release triggers consented audio processing",()=>{const s=read("src/StudioLexoChat.tsx"),w=read("src/WhatsLexo.tsx");assert.match(s,/send\(text,previous.current\)/);assert.match(s,/URL.createObjectURL\(blob\)/);assert.match(s,/const cap=12/);assert.match(s,/getTracks\(\).forEach/);assert.match(s,/URL.revokeObjectURL/);assert.doesNotMatch(s,/functions.invoke|FormData|useRecording\(|"Transcribe"/);assert.match(s,/if\(!learner\|\|!transcribe\|\|!consent\|\|!enabled/);assert.match(s,/if\(learner\)void processAudio\(blob,id\)/);assert.match(s,/await transcribe\(blob\)/);assert.match(s,/await respond\(text,true\)/);assert.match(s,/intentional.current&&!document.hidden/);assert.match(s,/fromAudio&&learner&&autoVoice&&m.speechRequestId/);assert.match(s,/await respond\(text,false\)/);assert.match(w,/autoVoice=\{false\}/);assert.match(w,/confirm:true/);});
 
 test("voice replies only use a verified text receipt, free model and private cache",async()=>{const {chatSpeechText,chatAudioKey,chatFreeEnds}=await import("../supabase/functions/native-ai-pilot/protocol.ts");assert.equal(chatSpeechText("Hello\n there"),"Hello there");assert.equal(chatSpeechText("[whisper] Hello"),null);assert.equal(chatFreeEnds,Date.UTC(2027,0,1));assert.equal(await chatAudioKey("a","en-GB","Hello"),await chatAudioKey("a","en-GB","Hello"));assert.notEqual(await chatAudioKey("a","en-GB","Hello"),await chatAudioKey("b","en-GB","Hello"));const s=read("supabase/functions/native-ai-pilot/index.ts"),c=read("src/StudioLexoChat.tsx");assert.match(s,/receipt.data.reply_audio_hash!==await chatReplyHash/);assert.match(s,/Date.now\(\)<chatFreeEnds/);assert.match(s,/model:"s3-pro-free"/);assert.match(s,/createSignedUrl\(path,120\)/);assert.match(c,/speak\(m.speechRequestId,m.text\)/);assert.match(c,/voiceUrls.current.forEach/);});
+
+test("exercise answers cannot extract, revise or forget personal memory",async()=>{
+ const {parseContextualLexoReply,contextualLexoMessages}=await import("../supabase/functions/native-ai-pilot/protocol.ts");
+ const x={purpose:"chat",variant:"en-GB",ui:"en-GB",message:"I like music."};
+ const course={variant:"en-GB",ui:"en-GB",goal:"culture",declaredLevel:"beginner",approvedPhases:[],reviewedExamples:[],allowMemory:true,allowInterest:true};
+ const raw=JSON.stringify({feedback:"Good example.",outcome:"explain",next:"",newExpression:null,memoryInterest:"music",memoryFacts:[{field:"interests",fact:"I like music."}]});
+ const chat=parseContextualLexoReply(raw,x,course);assert.equal(chat?.memoryInterest,"music");
+ const exercise={...course,activity:{kind:"lesson_help"}};
+ const reply=parseContextualLexoReply(raw,x,exercise);assert.equal(reply?.memoryInterest,null);assert.deepEqual(reply?.memoryFacts,[]);
+ assert.match(contextualLexoMessages(x,exercise)[0].content,/Do not extract, change or forget personal memory/);
+ const source=read("supabase/functions/native-ai-pilot/index.ts");
+ assert.match(source,/const allowMemory=consent&&b\.action==="whatslexo"/);
+ assert.match(source,/if\(allowMemory\)\{const forget=explicitForget/);
+});
