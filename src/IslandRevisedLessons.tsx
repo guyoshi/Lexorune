@@ -17,6 +17,7 @@ import {useUi} from "./lib/i18n";
 import {useActiveStudy} from "./lib/use-daily-journey";
 import {guidedCompletionAt} from "./lib/phase-steps";
 import {Tip} from "./Tip";
+import {GreetingContext} from "./GreetingContext";
 import type {LessonMinutes} from "./lib/review";
 import {PageHeader} from "./PageHeader";
 import {RuneIcon} from "./RuneIcon";
@@ -47,7 +48,7 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaA
  },[scope,phase,selected,officialOpen,reload]);
  if(officialOpen)return <OfficialPhaseChallenge adventure={adventure} phase={phase} onExit={()=>{setOfficialOpen(false);setActive(false);}} onAdvance={onAdvance??onExit}/>;
  if(selected&&transport){
-  return <GreetingRevisionFlow key={selected} learnerPractice autoStartPractice goalContext={{goal:adventure.goal,detail:adventure.goal_detail,interest:personal?context.prefs.interest:null,interestDetail:personal?context.prefs.interest_detail:null}}  referenceId={selected==="island.greet"?undefined:selected} transport={transport} variant={variant} adventureId={adventure.id} oralBetaAllowed={oralBetaAllowed} onFirstLesson={undefined} onActive={setActive} onExit={()=>{setSelected(null);setActive(false);}}/>;
+  return <GreetingRevisionFlow key={selected} learnerPractice autoStartPractice goalContext={{goal:adventure.goal,detail:adventure.goal_detail,interest:personal?context.prefs.interest:null,interestDetail:personal?context.prefs.interest_detail:null}}  referenceId={selected==="island.greet"?undefined:selected} transport={transport} variant={variant} adventureId={adventure.id} oralBetaAllowed={oralBetaAllowed} onActive={setActive} onExit={()=>{setSelected(null);setActive(false);}}/>;
  }
  const fullyDone=(id:string)=>!!overview?.find(p=>p.id===id)?.practiceCompletions?.some(p=>guidedCompletionAt(scope.adventure,variant,id,p));
  const ready=!!overview&&lessons.length>0&&lessons.every(x=>fullyDone(x.id));
@@ -57,8 +58,8 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaA
  const title=earlyPhases.find(x=>x.id===phase)?.title;
  return <section className="practice revised-island-lessons"><PageHeader title={title?support(title,locale):l("Aulas","Lessons")} onBack={onExit}/>
  {!overview&&!failed&&<p role="status">{l("Carregando…","Loading…")}</p>}
- {overview&&ordered.map(lesson=>{const p=overview.find(x=>x.id===lesson.id),done=fullyDone(lesson.id),ref=islandReferenceLessons.find(x=>x.id===lesson.id),objective=ref?support(ref.objective,locale):l("Cumprimente e despeça-se em diferentes momentos do dia.","Greet and say goodbye at different times of day.");return <article className="lesson-entry-card" key={lesson.id}>{lessons.length>1&&<h3>{support(lesson.title,locale)}</h3>}{!done&&<>{ref&&<ApplicationScene id={ref.scenes[0]}/>}<p>{objective}</p><button className="lesson-entry-action" onClick={()=>setSelected(lesson.id)}><RuneIcon name={p?.started?"play":"book"}/> {p?.started?l("Continuar aula","Resume lesson"):l("Iniciar aula","Start lesson")}</button></>}{done&&<p className="lesson-entry-complete"><RuneIcon name="check"/> {l("Aula concluída","Lesson complete")}</p>}</article>;})}
- {failed&&<><p role="status">{l("Não conseguimos carregar o histórico. Recarregue ou abra uma aula.","Could not load history. Reload or open a lesson.")}</p><button className="text-button" onClick={()=>setReload(x=>x+1)}>{l("Recarregar","Reload")}</button></>}
+ {overview&&ordered.map(lesson=>{const p=overview.find(x=>x.id===lesson.id),done=fullyDone(lesson.id),ref=islandReferenceLessons.find(x=>x.id===lesson.id),objective=ref?support(ref.objective,locale):l("Cumprimente e despeça-se em diferentes momentos do dia.","Greet and say goodbye at different times of day.");return <article className="lesson-entry-card" key={lesson.id}>{lessons.length>1&&<h3>{support(lesson.title,locale)}</h3>}{!done&&<>{ref?<ApplicationScene id={ref.scenes[0]}/>:<GreetingContext cue={{scene:"cafe",hour:"08:00",action:"arrive"}}/>}<p>{objective}</p><button className="lesson-entry-action" onClick={()=>setSelected(lesson.id)}><RuneIcon name={p?.started?"play":"book"}/> {p?.started?l("Continuar aula","Resume lesson"):l("Iniciar aula","Start lesson")}</button></>}{done&&<p className="lesson-entry-complete"><RuneIcon name="check"/> {l("Aula concluída","Lesson complete")}</p>}</article>;})}
+ {failed&&<><p role="status">{l("Não conseguimos carregar o histórico.","Could not load history.")}</p><button className="text-button" onClick={()=>setReload(x=>x+1)}>{l("Recarregar","Reload")}</button></>}
  {action&&<button onClick={()=>{setActive(false);if(action==="passed"){(onAdvance??onExit)();return;}setOfficialOpen(true);}}>{action==="resume"?l("Retomar desafio oficial","Resume official challenge"):action==="review"?l("Revisão oficial da fase","Official stage review"):action==="passed"?l("Fase aprovada · continuar","Stage passed · continue"):l("Desafio oficial da fase","Official stage challenge")}</button>}
  <Tip kind="info">{l("Conclua as aulas e faça um único desafio multimodal. A avaliação de retenção fica disponível após 24 horas da aprovação da fase.","Complete the lessons and take one multimodal challenge. Retention assessment is available 24 hours after stage approval.")}</Tip>
  </section>;
