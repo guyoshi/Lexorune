@@ -56,11 +56,13 @@ Ambos originais da casa, sem direitos externos; áudio por frase/personagem só 
 ## WQC-08 — Decisões pendentes (estado `proposto` = aguarda Gui)
 | Item | Estado |
 |---|---|
-| Plano de 9 fases EN / 9 ES (WQC-03) | proposto |
-| Hazel + Guardião da Floresta + mapa de trilhas | proposto (Gui perguntou o que falta; ver resposta no chat, 16/12) |
+| Plano de 9 fases EN / 9 ES (WQC-03) | aprovado (16/12) |
+| Hazel + Guardião da Floresta | aprovado (16/12); desenho do Guardião fica a critério da IA, Gui gera a imagem |
+| Mapa de trilhas | já existe (`public/worlds/03-forest/map/map.webp` e `upcoming-world-maps.ts`); só analisar e ligar às fases |
 | Runas da Memória e Corrente de Frases estreiam na Floresta | aprovado (16/12, só a posição; desenvolvimento depois) |
-| Portas Encantadas nível 2 e Caça ao Som nível 3 | aprovado (16/12); desenho detalhado a fazer com o vocabulário até a Floresta |
-| Mercado sem nível novo | proposto |
+| Portas Encantadas nível 2 (eixo dia/hora) | aprovado (16/12) |
+| Caça ao Som nível 3 | aprovado (16/12) com palavras combinadas e pares parecidos (work/walk etc.), usando só itens já praticados |
+| Mercado sem nível novo | aprovado (16/12, implícito) |
 | Livros: A manhã de Hazel; O dia do parque | aprovado (16/12); clássicos de domínio público não entram na Floresta |
 | Curta: O relógio atrasado | aprovado (16/12); versão ES em discussão |
 | Vídeo externo | proposto: pesquisar candidatos e trazer lista |
