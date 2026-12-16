@@ -1,3 +1,4 @@
+import {RepeatExcerpt} from "./RepeatExcerpt";
 import {MediaSpeedControl} from "./MediaSpeedControl";
 import {applyMediaSpeed} from "./lib/media-speed";
 import type {MediaSpeed} from "./lib/media-speed";
@@ -34,7 +35,7 @@ export function ExternalVideoPlayer({item,onClose,onPlayingChange}:{item:Externa
    :<video key={retry} ref={video} controls controlsList="nodownload" playsInline preload="metadata" src={src} onLoadedMetadata={e=>applyMediaSpeed(e.currentTarget,rate)} onPlaying={()=>onPlayingChange?.(true)} onPause={()=>onPlayingChange?.(false)} onWaiting={()=>onPlayingChange?.(false)} onSeeking={()=>onPlayingChange?.(false)} onSeeked={e=>{const v=e.currentTarget;onPlayingChange?.(!v.paused&&!v.ended&&v.readyState>=3);}} onEnded={()=>onPlayingChange?.(false)} onError={()=>{onPlayingChange?.(false);setError(true);}}/>}
   </div>
   {error&&<div role="alert" className="film-error"><p>{l("Não foi possível carregar o vídeo.","Could not load the video.")}</p><button type="button" className="secondary" onClick={()=>{setError(false);setRetry(n=>n+1);}}>{l("Tentar novamente","Retry")}</button></div>}
-  <div className="film-controls">{embed.kind==="mp4"&&<MediaSpeedControl rate={rate} onChange={changeRate}/>}<SeekButtons onSeek={seek}/></div>
+  <div className="film-controls">{embed.kind==="mp4"&&<MediaSpeedControl rate={rate} onChange={changeRate}/>}{embed.kind==="mp4"?<RepeatExcerpt media={video}/>:<button type="button" className="film-toggle" onClick={()=>{seek(-5);frame.current?.contentWindow?.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*");}}>{l("Reouvir 5 s","Replay 5 s")}</button>}<SeekButtons onSeek={seek}/></div>
   <small className="film-credit">{item.credit}</small>
  </article>;
 }

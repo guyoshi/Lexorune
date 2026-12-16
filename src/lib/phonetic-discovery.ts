@@ -15,6 +15,22 @@ const es:readonly Contrast[]=[
 ];
 export function phoneticContrasts(locale:string):readonly Contrast[]{return locale==="en-GB"||locale==="en-US"?en:locale==="es-ES"||locale==="es-MX"?es:[];}
 type Scope={id:string;target_locale:string};
+// Voluntary sound reviews stay out of graded word cards and Guardian evidence.
+const transfer:Record<string,Pair>={theta:["thank","tank"],eth:["they","day"],"kit-fleece":["sit","seat"]};
+export function dueSounds(locale:string,profile:PhoneticProfile,now=Date.now()):Contrast[]{
+ if(!profile.revealed)return [];
+ return phoneticContrasts(locale).flatMap(c=>{
+  const events=profile.perception.filter(o=>o.skill===c.id&&o.result!=="unavailable"&&Date.parse(o.at)<=now)
+    .sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+  if(!events.length)return [];
+  const miss=events.findIndex(o=>o.result==="incorrect");
+  const streak=miss<0?events.length:miss;
+  const wait=[1,1,3,7,14,30][Math.min(5,streak)]*86400000;
+  if(now-Date.parse(events[0].at)<wait)return [];
+  const pair=locale.startsWith("en")&&streak%2===1?transfer[c.id]:null;
+  return [pair?{...c,words:pair}:c];
+ });
+}
 export function phoneticKey(a:Scope){return "lexorune:phonetics:v1:"+a.id+":"+a.target_locale;}
 export function phoneticEligible(route:readonly {id:string;state:string}[],pack:boolean,locale:string){return pack&&phoneticContrasts(locale).length>0&&route.some(p=>p.id===islandPhoneticSlot.anchor&&p.state==="approved");}
 export type Perception="correct"|"incorrect"|"unavailable";
