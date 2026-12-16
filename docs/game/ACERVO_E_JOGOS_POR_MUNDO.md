@@ -1,6 +1,6 @@
 # Acervo e jogos por mundo — análise e proposta
 
-> **Status (16/12/2026): proposta para decisão de Gui, não autorização de produção.** Parte das metas cumulativas já aprovadas em [MILESTONES](../management/MILESTONES.md) e do vocabulário planejado em `curriculum/worlds/*/en.json`. Só a seção "Onde cada espaço aparece" descreve o que existe hoje no código. Fichas de jogos novos continuam exigindo aprovação individual ([catálogo](MINIGAMES_CATALOG.md)). Nada aqui altera gates, versão ou a tabela de ordem dos jogos de MILESTONES até Gui aprovar.
+> **Status (16/12/2026): regra de jogos até o Mundo 6, totais de níveis, livros e filmes APROVADOS por Gui. Música (seção 7) é proposta.** Antes: proposta para decisão de Gui, não autorização de produção. Parte das metas cumulativas já aprovadas em [MILESTONES](../management/MILESTONES.md) e do vocabulário planejado em `curriculum/worlds/*/en.json`. Só a seção "Onde cada espaço aparece" descreve o que existe hoje no código. Fichas de jogos novos continuam exigindo aprovação individual ([catálogo](MINIGAMES_CATALOG.md)). Nada aqui altera gates, versão ou a tabela de ordem dos jogos de MILESTONES até Gui aprovar.
 
 ## 1. Onde cada espaço aparece (estado atual)
 | Espaço | Mundo | Abre quando | Hoje |
@@ -66,8 +66,28 @@ Fases: 1 `routine` · 2 `thirdperson` · 3 `time` · 4 `frequency` · 5 `likes` 
 Opcionais já aprovados: expressões `forest.extra.01` (O relógio atrasado: Hang on a sec / In a minute) e `forest.extra.02` (O dia corrido: I'm in a hurry / I'm running late); descoberta fonética `forest.secret.phonetics.01` (relógio de madeira, ancorada em `forest.time`); 2 postais previstos.
 Acervo do mundo: 2 livros, 1 filme próprio + 1 externo, nível 3 de Caça ao Som, nível 2 de Portas Encantadas, estreia de Runas da Memória e Corrente da Memória.
 
-## 6. Decisões que preciso de você
-1. Aprovar a regra "todos os jogos até o Mundo 6" (muda a ordem hoje em MILESTONES).
-2. Aprovar ou ajustar os totais de níveis por jogo (seção 4).
-3. Aprovar a distribuição de livros e filmes (seção 2), que mantém as metas cumulativas.
-4. Depois disso, montar a Floresta pelo checklist WQC e a discussão prévia exigidos, com livros, vídeos e jogos nomeados um a um antes da produção.
+## 4b. Fase que libera cada jogo e cada nível (aprovado 16/12/2026)
+Um jogo abre quando a fase indicada é aprovada (`requiredPhases`). Desenvolvimento pode ser depois; esta tabela fixa onde e quando aparece.
+| Jogo | Nível → fase que libera |
+|---|---|
+| Caça ao Som | 1 `island.identify` · 2 `village.objects` · 3 `forest.weather` · 4 `city.health` · 5 `desert.transport` · 6 `mountains.experience` |
+| Mercado Encantado | 1 `island.need` · 2 `village.ability` · 3 `city.quantity` · 4 `city.quantitycontrast` · 5 `desert.reservation` · 6 Reino (fase de mudanças/`change`, a definir) |
+| Portas Encantadas | 1 `village.home` · 2 `forest.frequency` · 3 `city.places` · 4 `desert.directions` · 5 `mountains.sequence` |
+| Runas da Memória | estreia `forest.routine` (Floresta, fase 1) |
+| Corrente da Memória | estreia `forest.likes` (Floresta, fase 5) |
+| Mercador Misterioso | estreia `city.shopping` (Cidade, fase 3) |
+| Ponte das Respostas | estreia `city.requests` (Cidade, fase 4; depende de ASR) |
+| Laboratório dos Sons | estreia `desert.directions` (Deserto, fase 1; exige `forest.pronunciation`) |
+| Palavras Cruzadas e Runas | estreia `desert.transport` (Deserto, fase 2) |
+| Rádio dos Ecos | estreia `mountains.pastbe` (Montanhas, fase 1) |
+| Detetive de Lexoland | estreia `mountains.pastquestions` (Montanhas, fase 4; casos de depoimento) |
+Níveis seguintes dos jogos novos: mundos da tabela da seção 4, sempre pela primeira fase do mundo cujo vocabulário o sustenta (a fixar na ficha de cada jogo).
+
+## 6. Decisões (16/12/2026)
+Aprovadas por Gui: regra "todos os jogos até o Mundo 6", totais de níveis por jogo, distribuição de livros e filmes. Próximo: montar a Floresta pelo checklist WQC, nomeando livros, vídeos e jogos antes da produção.
+
+## 7. Música — Discoteca (proposta, I-076)
+Espaço musical temático (discoteca / Music Hall, nome a definir), opcional. Entrar abre a mesma tela de seleção em carrossel dos livros/filmes; cada faixa abre ouvir com letra sincronizada e lacunas graduais (I-076). Coleção global por aventura, como as demais.
+**Onde:** Cidade (Mundo 4), cenário de vida noturna; abre após `city.places` (o vocabulário de rotina, gostos, comida e lugares da Floresta e da Cidade já cobre letras simples). Alternativa: Floresta, após `forest.likes` (Lexo gosta de música), mas com repertório muito curto.
+**Quantas por língua (metas aprovadas de MILESTONES: 4/8/16/24 nos marcos 0.4/0.5/0.6/0.7):** Cidade 2 · Deserto 2 (4) · Montanhas 1 · Portal 1 · Oceano 1 · Reino 1 (8) · Vale 3 · Ruínas 3 · Porto 2 (16) · Invenções 3 · Debate 3 · Observatório 2 (24). Mix: 12 originais + 12 domínio público/licenciadas.
+Condições: faixa só abre quando as palavras da letra foram ensinadas; direitos verificados item a item; nada implementado nem contratado sem ficha de faixa e aprovação específica.

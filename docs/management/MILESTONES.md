@@ -452,3 +452,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Análise de acervo e jogos por mundo
 - Novo `docs/game/ACERVO_E_JOGOS_POR_MUNDO.md`: proposta de livros/filmes por mundo, níveis por jogo e jogos novos até o Mundo 6, mais resumo da Floresta. Aguarda decisão de Gui; ordem de jogos acima não alterada.
+
+## 2026-12-16 — Decisões de acervo/jogos e proposta de música
+- Gui aprovou a regra de todos os jogos até o Mundo 6, os totais de níveis por jogo e a distribuição de livros/filmes. `ACERVO_E_JOGOS_POR_MUNDO.md` ganhou a fase de liberação de cada jogo/nível (4b) e a proposta da Discoteca musical (7, I-076): Cidade após `city.places`, 24 faixas por língua distribuídas por mundo.
