@@ -1,3 +1,4 @@
+import {LexoLoading} from "./LexoTransition";
 import {RoundAudioButton} from "./RoundAudioButton";
 import {useBackLayer} from "./lib/use-back-history";
 import {writingFeedback} from "./lib/writing-feedback";
@@ -75,7 +76,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
  const leave=()=>{speech.current.stop();onExit();},exit=useConfirmExit(leave);
  useBackLayer(!loading&&!loadFailed&&step?1:0,()=>{if(!busy){if(exit.open)exit.dismiss();else exit.ask();}return false;},50);
  const wasActive=useRef(false);useEffect(()=>{if(loading||loadFailed)return;if(step){wasActive.current=true;}else if(wasActive.current){wasActive.current=false;playSfxOnce("complete","legacy:"+adventure.id+":"+revision);}},[loading,loadFailed,step,revision,adventure.id]);
- if(loading)return <h2 id="heading" role="status">{t("Carregando prática…")}</h2>;
+ if(loading)return <LexoLoading/>;
  if(loadFailed)return <><p role="alert">{error}</p><button onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button><button className="secondary" onClick={leave}>{t("Voltar")}</button></>;
  if(!step)return <><div className="completion-art"><RuneMedal/><span className="eyebrow">{t("Primeira descoberta")}</span></div><h2 id="heading">{text.finished}</h2><RuneCompanion mood="encourage"><p>{text.finishNote}</p><p>{text.reviewNote}</p></RuneCompanion><p>{t("Respostas corretas")}: {snapshot.outcomes.filter(o=>o.result==="correct").length}/{snapshot.outcomes.filter(o=>["correct","incorrect"].includes(o.result)).length}</p>{onMission&&<button onClick={onMission}>WhatsLexo</button>}<button className="secondary" onClick={onPersonalise}>{t("Continuar aventura")}</button><button className="text-button" onClick={leave}>{t("Voltar à aventura")}</button></>;
  const target=phrase(step.chunk,adventure.target_locale),translation=meaning(step.chunk,locale,adventure.target_locale);
