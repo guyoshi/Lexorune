@@ -4,6 +4,8 @@ import {createPortal} from "react-dom";
 import type {Adventure} from "./lib/onboarding";
 import {useUi} from "./lib/i18n";
 import {TargetDisplay} from "./TargetDisplay";
+import {targetDisplay} from "./lib/target-display";
+const flagFiles:Record<string,string>={"en-GB":"gb","en-US":"us","es-ES":"es","es-MX":"mx"};
 import {RuneIcon} from "./RuneIcon";
 // Single settings/account menu in the header (slot #header-actions, rendered by App).
 export function AccountMenu({adventures,activeId,onSelect,onNew,onLogout,onStudio,onSettings,settingsCurrent=false}:{adventures:Adventure[];activeId?:string;onSelect:(id:string)=>void;onNew:()=>void;onLogout:()=>void;onStudio?:()=>void;onSettings?:()=>void;settingsCurrent?:boolean}){
@@ -19,7 +21,9 @@ export function AccountMenu({adventures,activeId,onSelect,onNew,onLogout,onStudi
  },[open]);
  if(!slot)return null;
  const others=adventures.filter(a=>a.id!==activeId),run=(fn:()=>void)=>()=>{setOpen(false);fn();};
+ const activeTarget=adventures.find(a=>a.id===activeId)?.target_locale;
  return createPortal(<div className="account-menu" ref={ref}>
+  {activeTarget&&<span className="header-flag" role="img" aria-label={targetDisplay(activeTarget).name}>{Object.hasOwn(flagFiles,activeTarget)?<img src={"/flags/"+flagFiles[activeTarget]+".svg"} alt="" width={24} height={18}/>:targetDisplay(activeTarget).flag}</span>}
   <button type="button" className="menu-button header-settings" aria-haspopup="menu" aria-expanded={open} aria-label={t("Configurações")} title={t("Configurações")} data-settings-current={settingsCurrent} onClick={()=>setOpen(o=>!o)}><RuneIcon name="settings"/></button>
   {open&&<div className="menu-panel" role="menu">
    {onSettings&&<button type="button" role="menuitem" className="secondary icon-action" aria-current={settingsCurrent?"page":undefined} onClick={run(onSettings)}><RuneIcon name="settings"/>{t("Configurações")}</button>}

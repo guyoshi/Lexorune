@@ -2,6 +2,7 @@
 ## 16/12/2026 — Ajustes de cadastro, mapa e ajudas (lote 1)
 - Cadastro: subopções do objetivo em bloco separado; opção marcada em amarelo; "Continuar sem memória pessoal" vira link discreto; resumo mostra o rótulo da subcategoria (não `cat:social`).
 - Mapa: a preparação do mundo 1 começa sozinha ao abrir (sem botão extra); removida a dica "toque na fase iluminada"; dica de zoom conforme o aparelho (dois dedos / roda do mouse).
+- Mapa: primeira fase nunca aparece com cadeado antes do preparo; bandeira do idioma passou para o cabeçalho, ao lado de Configurações.
 - Ajudas "?"/"!": som de fechar (inverso do de abrir), ícone some depois de lida, caixa renderizada no `body` (não corta mais), textos óbvios removidos.
 ## 16/12/2026 — Salão de Jogos: introdução padrão
 - Setinha do Salão toca o som e muda o número no toque (antes esperava a rolagem).
