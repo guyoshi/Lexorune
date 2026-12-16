@@ -152,6 +152,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [technical/DEPLOYMENT.md](technical/DEPLOYMENT.md)
 - [technical/DRIVE_SETUP.md](technical/DRIVE_SETUP.md)
 - [technical/EXTERNAL_MEDIA.md](technical/EXTERNAL_MEDIA.md)
+- [technical/FOREST_SERVER_ROUTE.md](technical/FOREST_SERVER_ROUTE.md)
 - [technical/FISH_AUDIO.md](technical/FISH_AUDIO.md)
 - [technical/GITHUB_SETUP.md](technical/GITHUB_SETUP.md)
 - [technical/HISTORY_CLEANUP.md](technical/HISTORY_CLEANUP.md)

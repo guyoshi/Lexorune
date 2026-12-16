@@ -516,3 +516,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Motores `ForestDoors` e `SoundHunt3` registrados em `game-engines.tsx`, jogos no catálogo (en-GB, en-US, es-ES), áudio inventariado (`gameAudioRows`), instruções "Como jogar" e dois itens no checklist do Studio. Pares es-ES (pero/perro, caro/carro) aprovados por Gui.
 - "¿Qué tiempo hace?" e "Me levanto a las siete." ganharam fontes independentes (RAE, videoele, Open University); pendências do validador caíram de 33 para 31.
 - Livros da Hazel e roteiro do curta aprovados por Gui (sem mudanças).
+
+## 2026-12-16 — Floresta: rota de servidor preparada (desativada)
+- `scripts/generate-forest-seed.mjs` e duas migrações em estágio (dados e portões). Mundo continua desativado; nada executado no servidor. Falta o Guardião no servidor e o mapa do aluno (ver `docs/technical/FOREST_SERVER_ROUTE.md`).
