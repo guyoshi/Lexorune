@@ -8,7 +8,7 @@ import type {AudioState} from "./lib/speech";
 import {playFeedback,playSfx,prepareGameSounds} from "./lib/sfx";
 import {RuneIcon} from "./RuneIcon";
 import {perfLite} from "./lib/performance";
-import {howToSeen,markHowToSeen} from "./lib/collections/game-howto";
+import {markHowToSeenAccount as markHowToSeen} from "./lib/collections/game-howto-account";
 import "./sound-hunt.css";
 import "./enchanted-doors.css";
 
@@ -28,7 +28,7 @@ export default function EnchantedDoors(props:GameEngineProps){
  const {active,item,onExit}=props,cb=useRef(props);cb.current=props;
  const {locale}=useUi(),ui=locale==="en-GB"?0:2,target=item.locale==="es-ES"?1:0;
  const l=(pt:string,en:string)=>ui===0?en:pt;
- const [stage,setStage]=useState<Stage>(()=>howToSeen("enchanted-doors")?"ready":"learn"),[page,setPage]=useState(0),[count,setCount]=useState(3);
+ const [stage,setStage]=useState<Stage>(()=>props.firstTime?"learn":"ready"),[page,setPage]=useState(0),[count,setCount]=useState(3);
  const [recognised,setRecognised]=useState(new Set<number>()),[training,setTraining]=useState<number|null>(null),[hint,setHint]=useState(false);
  const [run,setRun]=useState(()=>doorRun()),[room,setRoom]=useState(0),[index,setIndex]=useState(0);
  const [lives,setLives]=useState(3),[clean,setClean]=useState(0),[helped,setHelped]=useState(0);

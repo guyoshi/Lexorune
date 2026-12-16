@@ -1,6 +1,7 @@
 import {useState} from "react";
 import {useUi} from "./lib/i18n";
-import {howToSlides,markHowToSeen} from "./lib/collections/game-howto";
+import {howToSlides} from "./lib/collections/game-howto";
+import {markHowToSeenAccount as markHowToSeen} from "./lib/collections/game-howto-account";
 import "./game-howto.css";
 export function GameHowTo({engine,onDone}:{engine:string;onDone:()=>void}){
  const {locale}=useUi(),ui=locale==="en-GB"?1:0,l=(pt:string,en:string)=>ui?en:pt;

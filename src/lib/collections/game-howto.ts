@@ -1,8 +1,6 @@
 // Introdução padrão dos jogos: aparece sozinha na primeira vez; depois só pelo botão "Como jogar".
 export type HowToSlide={art:string;title:readonly [string,string];text:readonly [string,string]};
 export const howToKey=(engine:string)=>"lexorune:howto:v1:"+engine;
-export function howToSeen(engine:string){try{return localStorage.getItem(howToKey(engine))==="1";}catch{return false;}}
-export function markHowToSeen(engine:string){try{localStorage.setItem(howToKey(engine),"1");}catch{/* preferência local opcional */}}
 export const howToSlides:Readonly<Record<string,readonly HowToSlide[]>>={
  "sound-hunt":[
   {art:"🔊",title:["Ouça","Listen"],text:["Cada rodada toca uma palavra ou frase em áudio.","Each round plays a word or phrase."]},

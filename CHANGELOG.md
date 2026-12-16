@@ -1,7 +1,7 @@
 # Changelog
 ## 16/12/2026 — Salão de Jogos: introdução padrão
 - Setinha do Salão toca o som e muda o número no toque (antes esperava a rolagem).
-- Introdução padrão nos 3 jogos: automática na 1ª vez (Pular disponível), depois só tela inicial com "Como jogar". Enchanted Doors ganha Jogar direto, Pular no praticar, play no card e botões Pistas/Ouvir/Texto/Tradução com rótulo e liga/desliga.
+- Introdução padrão nos 3 jogos: automática na 1ª vez, guardada na conta (`profiles.game_howto_seen`, migração `20261216120000_game_howto_seen.sql` pendente de aplicar; sem ela vale o cache local) (Pular disponível), depois só tela inicial com "Como jogar". Enchanted Doors ganha Jogar direto, Pular no praticar, play no card e botões Pistas/Ouvir/Texto/Tradução com rótulo e liga/desliga.
 ## 16/12/2026 — Versão 0.3.0
 - Marco 0.3.0 promovido por decisão do criador (nota em `docs/releases/0.3.0.md`). Sem anúncio ao usuário.
 ## 16/12/2026 — Portas Encantadas
