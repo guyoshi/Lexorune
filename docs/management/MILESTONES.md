@@ -436,3 +436,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Salão de jogos: um card por jogo, níveis dentro
 - `RoomCollection.tsx`: jogos agrupados por `engine`; card só com arte, nome, "novo" e estado; tela do jogo com descrição curta, seletor de nível (cadeado + dica), abre no nível novo mais alto liberado. Corrigido erro de sintaxe pré-existente nas legendas do filme (chave duplicada).
+
+## 2026-12-16 — Cinema: card de filme mais simples
+- Card de filme mostra só arte, nome, minutos e estado; a descrição saiu do card (fica como dica ao pairar/leitor de tela).
