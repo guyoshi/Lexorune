@@ -2,15 +2,15 @@
 // Presentation/data only: the phase comes from the learner's server route (approved), never a click or visit.
 export type ShopId="restaurant"|"market"|"cafe"|"post"|"travel"|"library"|"hotel"|"workshop"|"observatory";
 export type ShopMilestone={shop:ShopId;owner:string;world:string;phase:string;forms:readonly string[]};
-// One owner per world, spread across worlds 1-9 (Gui, 16/12/2026). Owner names/species are not decided yet.
+// One owner per world, worlds 2-9 only: world 1 releases no owner (Gui, 16/12/2026). Owner names/species are not decided yet.
 export const shopMilestones:readonly ShopMilestone[]=[
- {shop:"travel",owner:"travel",world:"01-island",phase:"island.location",forms:["where","near","next to","between"]},
- {shop:"restaurant",owner:"restaurant",world:"01-island",phase:"island.need",forms:["need","want","please","would like"]},
  {shop:"market",owner:"market",world:"02-village",phase:"village.description",forms:["has","looks","tall","small"]},
  {shop:"library",owner:"library",world:"02-village",phase:"village.objects",forms:["this","that","mine","yours"]},
  {shop:"cafe",owner:"cafe",world:"03-forest",phase:"forest.time",forms:["at","on","o'clock","half past"]},
  {shop:"post",owner:"post",world:"04-city",phase:"city.requests",forms:["can","could","may","here you are"]},
  {shop:"hotel",owner:"hotel",world:"05-desert",phase:"desert.reservation",forms:["book","reserve","free","full"]},
+ {shop:"travel",owner:"travel",world:"06-mountains",phase:"mountains.experience",forms:["ever","just","already","yet"]},
+ {shop:"restaurant",owner:"restaurant",world:"07-future",phase:"future.invitations",forms:["would you like","let's","how about","I'd love to"]},
  {shop:"observatory",owner:"observatory",world:"08-ocean",phase:"ocean.media",forms:["I think","I agree","recommend","review"]},
  {shop:"workshop",owner:"workshop",world:"09-kingdom",phase:"kingdom.problem",forms:["broken","fix","repair","refund"]}
 ];

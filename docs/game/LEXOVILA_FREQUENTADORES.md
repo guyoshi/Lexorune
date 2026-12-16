@@ -41,21 +41,24 @@ Mínimo: 7 frequentadores novos. Recomendado: 1 em cada um dos 9 estabelecimento
 
 ## Decisão (16/12/2026, Gui): loja oculta até o marco de vocabulário do dono
 - **Tabela aprovada por Gui (16/12/2026):** o mapa loja → dono → mundo → fase-âncora abaixo foi aprovado e substitui a forma de desbloqueio que estava pendente desde 15/12 ("junto com a loja, por marco de progresso do aluno ou por mundo"). "Marco de vocabulário" = fase-âncora aprovada no servidor; não é clique, visita nem progresso genérico.
+- **Mundo 1 não libera nenhuma loja/dono (Gui, 16/12/2026, 2ª decisão):** a primeira tabela colocava travel e restaurant na Ilha. Nenhum dono é liberado pelo mundo 1 — os 9 donos ficam espalhados do mundo 2 ao 9, um por mundo (a Vila tem 2: market e library; os outros 7 mundos, 1 cada). Quem termina a Ilha continua sem loja na Lexovila.
 - **Loja oculta:** nenhuma loja aparece na Lexovila do aluno enquanto o dono dela não for liberado. Lote, fachada, porta e interior não existem no mundo visível (`visibleLayout`/`facadeLots` em `src/lib/sanctuary/layout.ts`). Quem ainda não tem o marco vê o mapa sem essas lojas. O dono do Studio (prévia) vê todas, como já acontece com `previewAll`.
-- **Gatilho = marco de vocabulário:** cada loja tem um **dono** e uma **fase-âncora** por mundo, espalhada pelos mundos 1–9 (não todas na Vila). Mapa aprovado em `src/lib/sanctuary/shop-unlock.ts` (`shopMilestones`):
+- **Gatilho = marco de vocabulário:** cada loja tem um **dono** e uma **fase-âncora** por mundo, espalhada pelos mundos 2–9 (não todas na Vila; nenhuma no mundo 1). Mapa aprovado em `src/lib/sanctuary/shop-unlock.ts` (`shopMilestones`):
 
 | Loja | Mundo | Fase-âncora | Formas documentadas |
 |---|---|---|---|
-| travel | 01-island | `island.location` | where, near, next to, between |
-| restaurant | 01-island | `island.need` | need, want, please, would like |
 | market | 02-village | `village.description` | has, looks, tall, small |
 | library | 02-village | `village.objects` | this, that, mine, yours |
 | cafe | 03-forest | `forest.time` | at, on, o'clock, half past |
 | post | 04-city | `city.requests` | can, could, may, here you are |
 | hotel | 05-desert | `desert.reservation` | book, reserve, free, full |
+| travel | 06-mountains | `mountains.experience` | ever, just, already, yet |
+| restaurant | 07-future | `future.invitations` | would you like, let's, how about, I'd love to |
 | observatory | 08-ocean | `ocean.media` | I think, I agree, recommend, review |
 | workshop | 09-kingdom | `kingdom.problem` | broken, fix, repair, refund |
 
-- **Evidência mínima:** a fase-âncora aprovada na rota do servidor (`lexorune_locale_route`, estado `approved`). Nunca clique, visita ou tentativa local; as formas listadas ficam documentadas e não são inferidas de digitação. Mundos 06 e 07 e os mundos 10–15 não têm dono neste mapa.
+_Substitui a tabela anterior (travel/restaurant em `01-island`), retirada por decisão de Gui de 16/12: o mundo 1 não libera nenhum dono._
+
+- **Evidência mínima:** a fase-âncora aprovada na rota do servidor (`lexorune_locale_route`, estado `approved`). Nunca clique, visita ou tentativa local; as formas listadas ficam documentadas e não são inferidas de digitação. Os mundos 10–15 não têm dono neste mapa; o mundo 1 fica de fora por decisão acima.
 - **Notificação (confirmada por Gui):** ao liberar um dono, aparece uma vez **"Há um morador novo na Lexovila"** (EN "There's a new resident in Lexoville", ES "Hay un residente nuevo en Lexovilla") seguindo o padrão visual de `ReleaseNotice` (`dialog.release-dialog` + `.release-card`, `useBackLayer`), em `src/ShopUnlockNotice.tsx`. Primeira leitura é silenciosa; não força navegação (o botão leva à Lexovila, fechar mantém onde está). Nome, espécie e arte do dono continuam pendentes e não são revelados pela loja oculta.
 - **Sem mudança de música:** `sanctuaryTrack` continua por faixa de moradores resgatados; a liberação de donos não altera o contrato. `rooms.json.owners` (troca para os 9 donos) segue pertencendo à outra sessão.

@@ -10,24 +10,31 @@ test("nine shops, one owner per shop, one milestone per world, forms authored",(
  assert.equal(shopMilestones.length,9);assert.deepEqual(new Set(shopIds),new Set(facadeIds));
  assert.deepEqual(parseShopMilestones(shopMilestones),shopMilestones);
  assert.equal(new Set(shopMilestones.map(m=>m.owner)).size,9);assert.equal(new Set(shopMilestones.map(m=>m.phase)).size,9);
- // Two owners arrive in world 1, two in world 2, then one per world; the Village is not the single hub.
- assert.ok(new Set(shopMilestones.map(m=>m.world)).size>=7);
+ // One owner per world from world 2 to world 9. World 1 releases no owner at all (Gui, 16/12/2026).
+ const perWorld=shopMilestones.map(m=>m.world);
+ assert.equal(new Set(perWorld).size,8);
+ assert.deepEqual([...new Set(perWorld)].sort(),["02-village","03-forest","04-city","05-desert","06-mountains","07-future","08-ocean","09-kingdom"]);
+ assert.ok(shopMilestones.every(m=>!m.world.startsWith("01-")));
+ assert.equal(perWorld.filter(w=>w==="02-village").length,2);
  for(const m of shopMilestones)assert.ok(m.forms.length>=1&&m.forms.every(f=>f.trim()===f&&f.length>0),m.shop);
  assert.equal(parseShopMilestones([...shopMilestones.slice(0,8),shopMilestones[0]]),null);
  assert.equal(parseShopMilestones(shopMilestones.slice(1)),null);
 });
 test("every milestone phase exists in its world curriculum",()=>{
- const worlds={"01-island":"island","02-village":"village","03-forest":"forest","04-city":"city","05-desert":"desert","08-ocean":"ocean","09-kingdom":"kingdom"};
+ const worlds={"02-village":"village","03-forest":"forest","04-city":"city","05-desert":"desert","06-mountains":"mountains","07-future":"future","08-ocean":"ocean","09-kingdom":"kingdom"};
  const ids=new Set();for(const w of Object.keys(worlds)){const j=JSON.parse(read("curriculum/worlds/"+w+"/en.json"));for(const p of j.phases)ids.add(p.shared.id);}
  for(const m of shopMilestones){assert.ok(worlds[m.world],m.shop+" "+m.world);assert.ok(m.phase.startsWith(worlds[m.world]+"."),m.shop+" "+m.world);assert.ok(ids.has(m.phase),m.shop+" "+m.phase);}
- assert.ok(Object.keys(worlds).length>=7);
+ assert.equal(Object.keys(worlds).length,8);
 });
 test("server-approved phases unlock exactly their shop; nothing else does",()=>{
  assert.deepEqual(unlockedShops([]),[]);
- assert.deepEqual(unlockedShops(["island.greet","island.name","village.people"]),[]);
- assert.deepEqual(unlockedShops(["island.location"]),["travel"]);
- assert.deepEqual(unlockedShops(["island.location","island.need","village.description"]),["travel","restaurant","market"]);
- assert.deepEqual(lockedShops(["travel"]),["restaurant","market","library","cafe","post","hotel","observatory","workshop"]);
+ assert.deepEqual(unlockedShops(["island.greet","island.name","island.location","island.need","village.people"]),[]);
+ assert.deepEqual(unlockedShops(["village.description"]),["market"]);
+ assert.deepEqual(unlockedShops(["village.objects"]),["library"]);
+ assert.deepEqual(unlockedShops(["mountains.experience"]),["travel"]);
+ assert.deepEqual(unlockedShops(["future.invitations"]),["restaurant"]);
+ assert.deepEqual(unlockedShops(["village.description","forest.time","city.requests"]),["market","cafe","post"]);
+ assert.deepEqual(lockedShops(["travel"]),shopIds.filter(x=>x!=="travel"));
  assert.equal(lockedShops([]).length,9);
 });
 test("locked shops do not exist in the learner world: facade, door and interior are removed",()=>{
@@ -85,4 +92,5 @@ test("approved milestone table is recorded in the editorial decision and no stal
  assert.doesNotMatch(doc,/forma de desbloqueio ainda pendente/);
  assert.doesNotMatch(doc,/desbloqueio em aberto\)/);
  for(const m of shopMilestones){assert.ok(doc.includes("| "+m.shop+" | "+m.world+" | `"+m.phase+"` |"),m.shop+" row missing from the decision doc");assert.ok(doc.includes(m.forms.join(", ")),m.shop+" forms missing");}
+ assert.match(doc,/mundo 1 n[ãa]o libera/i);
 });
