@@ -4,3 +4,5 @@
 [data-exercise-template]{min-width:0}
 .exercise-choices .choice.selected,.lesson-fit .choices.exercise-choices .choice.selected{background:var(--feedback-correct-bg,#e4f4e9);color:var(--feedback-correct-fg,#155437);border:2px solid var(--feedback-correct-fg,#155437)}
 .exercise-choices .choice.selected.feedback-incorrect,.lesson-fit .choices.exercise-choices .choice.selected.feedback-incorrect{background:var(--feedback-incorrect-bg,#ffedf0);color:var(--feedback-incorrect-fg,#852034)}
+.greeting-speech-check summary.summary-static{list-style:none;cursor:default;pointer-events:none}.greeting-speech-check summary.summary-static::-webkit-details-marker{display:none}
+.official-skills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}.official-skill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:2px solid var(--border);border-radius:999px;font-size:.85rem}.official-skill[data-mark=best]{border-color:var(--feedback-correct-fg,#155437)}.official-skill[data-mark=worst]{border-color:var(--feedback-note-fg,#704200)}

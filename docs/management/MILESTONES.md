@@ -540,3 +540,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - ADR-0021: limites por aluno definidos (20 chamadas e 70 000 tokens por dia; teto da casa 140 000). Falta estender as travas a todos os alunos antes de abrir a IA.
 - ADR-0019 (limiar do Guardião): Gui confirmou que já está implantado.
 - I-039 (16/12/2026): lote 3 parte 1 (alternativas, gravação, teclado); restante do lote 3 em andamento.
+- I-040 (16/12/2026): lote 4 parte 1 (desafio direto, gravar não recolhível, autorização na conta, resultado do Lexo).

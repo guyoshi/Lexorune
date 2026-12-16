@@ -1,6 +1,8 @@
 import {SilentPause,useSilent} from "./SilentMode";
 import {isSilent} from "./lib/silent-mode";
 import {useEffect,useRef,useState} from "react";
+import {RuneIcon} from "./RuneIcon";
+import {RuneCompanion} from "./RuneCompanion";
 import type {ComponentProps} from "react";
 import type {Adventure} from "./lib/onboarding";
 import type {TargetLocale,Bilingual} from "./lib/study/core";
@@ -58,17 +60,22 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adven
   }catch{try{const recovered=await refresh(run);if(recovered.state==="passed"||recovered.state==="finished"||recovered.state==="task"&&recovered.run===run&&!!recovered.task&&recovered.task.ordinal>t.ordinal)return "recorded";}catch{}if(live.current)setError(true);return "retry";}
   finally{lock.current=false;if(live.current)setBusy(false);}
  }
+ const autoStarted=useRef(false);
+ // O desafio começa sozinho quando está pronto: sem clique extra em "Iniciar".
+ useEffect(()=>{if(status?.state==="ready"&&!busy&&!autoStarted.current){autoStarted.current=true;void request("start");}if(status?.state!=="ready")autoStarted.current=false;},[status?.state,busy]);
  const task=status?.task,modalities:Modality[]=["speaking","listening","reading","writing"],names:Record<Modality,string>={speaking:l("Fala","Speaking"),listening:l("Escuta","Listening"),reading:l("Leitura","Reading"),writing:l("Escrita","Writing")};
  return <section className="practice official-guardian"><PageHeader title={status?.mode==="retention"?l("Revisão oficial da fase","Official stage review"):l("Desafio oficial da fase","Official stage challenge")} onBack={onExit} disabled={busy}/>
- <small className="hint">{l("Beta · avaliação de comunicação, sem nota de pronúncia.","Beta · communication assessment, no pronunciation score.")}</small>
  {error&&<><p role="alert">{l("Não conseguimos confirmar o estado. Seu progresso permanece salvo.","Could not confirm the state. Your progress remains saved.")}</p><button className="secondary" disabled={busy} onClick={()=>void request(status?.run?"task":"status")}>{l("Retomar","Resume")}</button></>}
  {!status&&!error&&<p role="status">{l("Verificando…","Checking…")}</p>}
- {status?.state==="ready"&&<button disabled={busy} onClick={()=>void request("start")}>{status.mode==="retention"?l("Iniciar revisão","Start review"):l("Iniciar desafio","Start challenge")}</button>}
+ {status?.state==="ready"&&error&&<button disabled={busy} onClick={()=>void request("start")}>{status.mode==="retention"?l("Iniciar revisão","Start review"):l("Iniciar desafio","Start challenge")}</button>}
  {status?.state==="preparation_required"&&<><p>{l("Conclua as aulas desta fase primeiro.","Complete this stage's lessons first.")}</p><button onClick={onExit}>{l("Voltar às aulas","Back to lessons")}</button></>}
  {status?.state==="adult_only"&&<p>{l("A avaliação online ainda está limitada a adultos.","Online assessment is currently limited to adults.")}</p>}
  {status?.state==="unavailable"&&<><p>{l("Avaliação oral temporariamente indisponível. Seu progresso está salvo.","Oral assessment temporarily unavailable. Your progress is saved.")}</p><button disabled={busy} onClick={()=>void request("status")}>{l("Verificar novamente","Check again")}</button></>}
  {(status?.state==="passed"||status?.state==="finished")&&<><h2>{status.state==="passed"?l("Fase aprovada!","Stage passed!"):l("Vamos reforçar?","Let's practise more?")}</h2>
- {status.results&&modalities.map(m=>{const rows=status.results!.filter(r=>r.modality===m);return <p key={m}>{names[m]} · {rows.filter(r=>r.result==="correct").length}/{rows.length}</p>;})}
+ {(()=>{const icons:Record<Modality,string>={speaking:"mic",listening:"sound",reading:"book",writing:"edit"},rate=(m:Modality)=>{const rows=(status.results??[]).filter(r=>r.modality===m);return rows.length?rows.filter(r=>r.result==="correct").length/rows.length:null;},scored=modalities.map(m=>({m,r:rate(m)})).filter((x):x is {m:Modality;r:number}=>x.r!==null),best=scored.length?scored.reduce((a,b)=>b.r>a.r?b:a):null,worst=scored.length?scored.reduce((a,b)=>b.r<a.r?b:a):null,spread=!!best&&!!worst&&best.r>worst.r;
+ // O Lexo só comenta a melhor e a pior habilidade, e só quando há diferença entre elas.
+ const say=spread&&best&&worst?l(`Você foi melhor em ${names[best.m].toLowerCase()}. Vale reforçar ${names[worst.m].toLowerCase()}.`,`You did best in ${names[best.m].toLowerCase()}. Worth practising ${names[worst.m].toLowerCase()}.`):status.state==="passed"?l("Muito bem! Você foi bem em tudo.","Well done! You did well across the board."):l("Vamos reforçar um pouco e tentar de novo.","Let's practise a little and try again.");
+ return <><RuneCompanion say={say}/><div className="official-skills" role="list">{scored.map(x=><span role="listitem" className="official-skill" data-mark={spread&&best&&worst?(x.m===best.m?"best":x.m===worst.m?"worst":undefined):undefined} key={x.m}><RuneIcon name={icons[x.m]}/><span className="official-skill-name">{names[x.m]}</span></span>)}</div></>;})()}
  {status.state==="passed"?<button onClick={onAdvance}>{l("Continuar aventura","Continue adventure")}</button>:<><p>{l("Reforce as competências não confirmadas antes de tentar novamente.","Revisit the unconfirmed skills before trying again.")}</p><button onClick={onExit}>{l("Voltar às aulas","Back to lessons")}</button><button className="secondary" disabled={busy} onClick={()=>void request("start")}>{l("Tentar novamente","Try again")}</button></>}</>}
  {status?.state==="task"&&task&&<><progress value={task.ordinal} max={status.total??1} aria-label={l("Progresso","Progress")}/><p>{task.ordinal+1}/{status.total} · {names[task.modality]}</p>
  {(task.modality==="speaking"||task.modality==="writing")&&<>{task.cue?<GreetingContext cue={task.cue}/>:task.scene?<ApplicationScene id={task.scene}/>:null}{task.prompt&&<p>{support(task.prompt,locale)}</p>}</>}

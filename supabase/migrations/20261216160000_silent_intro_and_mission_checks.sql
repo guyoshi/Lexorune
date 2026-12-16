@@ -2,7 +2,7 @@
 alter table public.profiles drop constraint if exists profile_game_howto_seen_valid;
 alter table public.profiles add constraint profile_game_howto_seen_valid check (
  cardinality(game_howto_seen)<=20 and
- game_howto_seen <@ array['sound-hunt','mercado-encantado','enchanted-doors','silent-mode']::text[]);
+ game_howto_seen <@ array['sound-hunt','mercado-encantado','enchanted-doors','silent-mode','oral-consent']::text[]);
 -- 2) Marcas das missões do mundo (prática com pessoas reais) vivem na conta, não só no aparelho.
 -- Chave: "<adventure_id>:<world>" -> lista de ids de missão. Preferência do aluno; nunca concede acesso nem maestria.
 alter table public.profiles

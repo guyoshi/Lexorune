@@ -1,4 +1,9 @@
 # Changelog
+## 16/12/2026 — Desafio oficial (lote 4, parte 1)
+- Desafio começa sozinho quando pronto (sem "Iniciar desafio"); removida a linha "Beta · avaliação de comunicação…".
+- "Gravar e avaliar" deixa de ser recolhível; sem texto óbvio; a autorização de envio à Groq é pedida uma vez e guardada na conta (`game_howto_seen` valor `oral-consent`; migração `20261216160000` atualizada).
+- Resultado: Lexo comenta só a melhor e a pior habilidade (só se houver diferença), com ícones de fala, escuta, leitura e escrita.
+- Falas do Lexo: "sem modelo" trocado por "Agora é com você." / "Agora vamos recuperar expressões anteriores." (áudio ainda não gerado).
 ## 16/12/2026 — Exercícios padrão (lote 3, parte 1)
 - Alternativas (`ExerciseChoices`, base de todos os exercícios com opções) embaralham a posição a cada pergunta; marcada fica verde, igual para todas até a verificação.
 - Gravação: botão amarelo só enquanto segura; removido "Aguardando microfone" e a mensagem "ainda não há análise para este modelo".
