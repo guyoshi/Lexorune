@@ -2,8 +2,9 @@
 // Uso: node scripts/world-kit.mjs <id> [--folder 04-city] [--run] [--scaffold]
 import {readFileSync,existsSync,writeFileSync,mkdirSync,readdirSync,statSync} from "node:fs";
 import {dirname,join} from "node:path";
+import {fileURLToPath} from "node:url";
 import {spawnSync} from "node:child_process";
-const root=new URL("..",import.meta.url).pathname;
+const root=fileURLToPath(new URL("..",import.meta.url));
 export const parseChecklist=text=>[...text.matchAll(/^- \[( |x)\] \*\*(WQC-\d+[a-z]?) — ([^*]+?)\.?\*\*(.*)$/gm)].map(m=>({id:m[2],done:m[1]==="x",title:m[3].trim(),text:m[4].trim()}));
 export const fill=(s,w)=>s.replaceAll("{id}",w.id).replaceAll("{ID}",w.id.toUpperCase()).replaceAll("{NN}",w.folder.split("-")[0]).replaceAll("{folder}",w.folder);
 export function folderFor(id){const dir=join(root,"curriculum/worlds");return readdirSync(dir).find(f=>f.replace(/^\d+-/,"")===id&&statSync(join(dir,f)).isDirectory())??null;}
@@ -39,7 +40,7 @@ export function brief(world,rows){
  out.push("","Faltando: "+(todo.join(", ")||"nada automático")+". Itens manuais exigem decisão do Gui.");
  return out.join("\n");
 }
-if(process.argv[1]===new URL(import.meta.url).pathname){
+if(process.argv[1]===fileURLToPath(import.meta.url)){
  const a=process.argv.slice(2),id=a[0];
  if(!id||!/^[a-z][a-z0-9-]*$/.test(id)){console.error("Uso: node scripts/world-kit.mjs <id> [--folder NN-id] [--run] [--scaffold]");process.exit(1);}
  const fi=a.indexOf("--folder"),folder=fi>=0?a[fi+1]:folderFor(id);
