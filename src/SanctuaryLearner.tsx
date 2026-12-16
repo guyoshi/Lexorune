@@ -9,6 +9,7 @@ import type {Adventure} from "./lib/onboarding";
 import type {NpcContext,NpcLocale,NpcState} from "./lib/npc/model";
 import {replayNpcEvents} from "./lib/npc/replay";
 import {sanctuaryNpcAdapter as npc} from "./lib/sanctuary/npc-adapter";
+import {unlockedShops} from "./lib/sanctuary/shop-unlock";
 import {SanctuaryPreview} from "./SanctuaryPreview";
 import {sanctuaryName} from "./lib/sanctuary/access";
 import {parseRoute} from "./lib/locale-route";
@@ -35,7 +36,9 @@ export function SanctuaryLearner({adventure,onExit}:{adventure:Adventure;onExit:
   };
   const [route,stream,history,extras]=await Promise.all([client.rpc("lexorune_locale_route",{p_adventure_id:adventure.id}),client.rpc("lexorune_sanctuary_read_v1",args),revisedIslandHistory({adventure:adventure.id,locale:adventure.target_locale as TargetLocale}).catch(()=>null),receipts()]);
   if(route.error||stream.error||!stream.data||stream.data.locale!==adventure.target_locale||typeof stream.data.introSeen!=="boolean")throw Error("scope");
-  const current:Context={adventureId:adventure.id,locale:adventure.target_locale as NpcLocale,residents:["rabbit"],knownItems:[...new Set([...(history?.known??[]),...extras])],evidence:parseRoute(route.data).filter(p=>p.state==="approved").map(p=>p.id)};
+  const approved=parseRoute(route.data).filter(p=>p.state==="approved").map(p=>p.id);
+  // Shops only exist in the learner's world after the owner's milestone is proven by the server route.
+  const current:Context={adventureId:adventure.id,locale:adventure.target_locale as NpcLocale,residents:["rabbit"],knownItems:[...new Set([...(history?.known??[]),...extras])],evidence:approved,unlocked:unlockedShops(approved)};
   const replay=replayNpcEvents(npc.cat,{...current,time:"day"},stream.data);
   if(!replay.ok)throw Error("history");
   return {context:current,state:replay.state,introSeen:stream.data.introSeen};

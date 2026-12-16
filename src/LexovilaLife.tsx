@@ -43,7 +43,7 @@ export function LexovilaLife({layout,world,ambient,camera,halfW,halfH,lite}:{lay
  const inV=(x:number,y:number,m=0)=>Math.abs(x-camera.x)<halfW+m&&Math.abs(y-camera.y)<halfH+m;
  const cherries=lite?[]:layout.objects.filter(o=>o.sprite?.includes("tree-cherry")&&inV(o.x,o.y,60)).slice(0,6);
  const homes=lite?[]:world.objects.filter(o=>o.kind==="house"&&o.sprite&&inV(o.x,o.y)).flatMap(o=>{const f=CHIMNEY[(o.sprite!.match(/home-\d+/)||[""])[0]];return f?[{o,f}]:[];});
- const shopWorkshop=lite?undefined:facadeLots(layout).find(l=>l.id==="lot-workshop"&&inV(l.rect[0]+l.rect[2]/2,l.rect[1]+l.rect[3]/2));
+ const shopWorkshop=lite?undefined:facadeLots(world,world.unlocked).find(l=>l.id==="lot-workshop"&&inV(l.rect[0]+l.rect[2]/2,l.rect[1]+l.rect[3]/2));
  const flowers=lite?[]:layout.objects.filter(o=>o.id.startsWith("flowers-")&&inV(o.x,o.y)).sort((a,b)=>hash(a.id)-hash(b.id)).slice(0,4);
  const sparks=lite?[]:(layout.water?.sparkles??[]).filter(([x,y])=>inV(x,y)).slice(0,16);
  const fish=lite?[]:(layout.water?.fish??[]).filter(([x,y])=>inV(x,y,120)).slice(0,4);

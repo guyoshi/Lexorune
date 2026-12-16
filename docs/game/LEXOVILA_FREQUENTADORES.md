@@ -38,3 +38,23 @@ Mínimo: 7 frequentadores novos. Recomendado: 1 em cada um dos 9 estabelecimento
 - Isso substitui a tabela de capacidade acima: cada loja passa a ter 1 dono novo, e os 3 `npcSlots` ficam para o dono e visitantes. O problema de vagas da travel deixa de existir.
 - A loja aparece quando o **dono** dela é desbloqueado (forma de desbloqueio ainda pendente).
 - **Mudança futura de dados (não feita):** o campo `owners` de `public/worlds/02-village/lexovila/interiors/rooms.json` hoje lista moradores como donos (travel tem 3). Passará a apontar para o dono novo de cada loja. O arquivo é da outra sessão; só alterar com combinação.
+
+## Decisão (16/12/2026, Gui): loja oculta até o marco de vocabulário do dono
+- **Loja oculta:** nenhuma loja aparece na Lexovila do aluno enquanto o dono dela não for liberado. Lote, fachada, porta e interior não existem no mundo visível (`visibleLayout`/`facadeLots` em `src/lib/sanctuary/layout.ts`). Quem ainda não tem o marco vê o mapa sem essas lojas. O dono do Studio (prévia) vê todas, como já acontece com `previewAll`.
+- **Gatilho = marco de vocabulário:** cada loja tem um **dono** e uma **fase-âncora** por mundo, espalhada pelos mundos 1–9 (não todas na Vila). Mapa aprovado em `src/lib/sanctuary/shop-unlock.ts` (`shopMilestones`):
+
+| Loja | Mundo | Fase-âncora | Formas documentadas |
+|---|---|---|---|
+| travel | 01-island | `island.location` | where, near, next to, between |
+| restaurant | 01-island | `island.need` | need, want, please, would like |
+| market | 02-village | `village.description` | has, looks, tall, small |
+| library | 02-village | `village.objects` | this, that, mine, yours |
+| cafe | 03-forest | `forest.time` | at, on, o'clock, half past |
+| post | 04-city | `city.requests` | can, could, may, here you are |
+| hotel | 05-desert | `desert.reservation` | book, reserve, free, full |
+| observatory | 08-ocean | `ocean.media` | I think, I agree, recommend, review |
+| workshop | 09-kingdom | `kingdom.problem` | broken, fix, repair, refund |
+
+- **Evidência mínima:** a fase-âncora aprovada na rota do servidor (`lexorune_locale_route`, estado `approved`). Nunca clique, visita ou tentativa local; as formas listadas ficam documentadas e não são inferidas de digitação. Mundos 06 e 07 e os mundos 10–15 não têm dono neste mapa.
+- **Notificação (confirmada por Gui):** ao liberar um dono, aparece uma vez **"Há um morador novo na Lexovila"** (EN "There's a new resident in Lexoville", ES "Hay un residente nuevo en Lexovilla") seguindo o padrão visual de `ReleaseNotice` (`dialog.release-dialog` + `.release-card`, `useBackLayer`), em `src/ShopUnlockNotice.tsx`. Primeira leitura é silenciosa; não força navegação (o botão leva à Lexovila, fechar mantém onde está). Nome, espécie e arte do dono continuam pendentes e não são revelados pela loja oculta.
+- **Sem mudança de música:** `sanctuaryTrack` continua por faixa de moradores resgatados; a liberação de donos não altera o contrato. `rooms.json.owners` (troca para os 9 donos) segue pertencendo à outra sessão.
