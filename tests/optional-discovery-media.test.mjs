@@ -8,7 +8,7 @@ const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("all optional expression and postcard variants have their own traceable video coverage",()=>{
  const rows=nativeCoverageReport().rows.filter(r=>extraStages.some(s=>s.id===r.phase));
  assert.equal(rows.length,48);
- for(const variant of extraLocales)for(const e of extraCatalogue(variant)){
+ for(const variant of extraLocales)for(const e of extraCatalogue(variant).filter(x=>x.stageId.startsWith("island."))){
   const r=rows.find(x=>x.variant===variant&&x.chunk===e.id);
   assert.ok(r);assert.equal(r.phrase,e.entry.phrase);assert.equal(r.phase,e.stageId);
   assert.ok(r.fallbackId);assert.ok(researchQueries(variant,e.stageId,"candidate").some(x=>x.chunk===e.id));

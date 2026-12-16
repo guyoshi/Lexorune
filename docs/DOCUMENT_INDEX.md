@@ -37,6 +37,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [decisions/0015-visual-identity-sticker-pastel.md](decisions/0015-visual-identity-sticker-pastel.md)
 - [decisions/0016-governance-and-milestone-versioning.md](decisions/0016-governance-and-milestone-versioning.md)
 - [game/COMPANION_PROPOSAL.md](game/COMPANION_PROPOSAL.md)
+- [game/CULTURAL_POSTCARD_FILMS.md](game/CULTURAL_POSTCARD_FILMS.md)
 - [game/DESERT_MAP_ART.md](game/DESERT_MAP_ART.md)
 - [game/LEXOVILA_MAP_LOTS.md](game/LEXOVILA_MAP_LOTS.md)
 - [game/LEXOVILA_MUSIC_FLOW.md](game/LEXOVILA_MUSIC_FLOW.md)
