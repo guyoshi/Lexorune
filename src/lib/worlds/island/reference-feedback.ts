@@ -146,5 +146,5 @@ export function referenceGuide(id:string,stage:"intro"|"apply"|"practiceDone"):B
  const lesson=referenceLesson(id);if(!lesson)throw Error("unknown reference lesson");
  if(stage==="intro")return b("Hoje: "+lesson.objective.pt+" Observe a situação, ouça e experimente falar.","Today: "+lesson.objective.en+" Look at the situation, listen and try speaking.");
  if(stage==="apply")return b("Agora use o que acabou de praticar em outra situação.","Now use what you've just practised in another situation.");
- return b("Boa prática! Vamos tentar sem modelo e recuperar expressões anteriores.","Good practice! Let's try without a model and recall earlier phrases.");
+ return b("Boa prática! Agora vamos recuperar expressões anteriores.","Good practice! Now let's recall earlier phrases.");
 }

@@ -28,7 +28,7 @@ export function greetingFeedback(a:EarlyActivity,variant:TargetLocale,answer:str
 export const greetingGuideLines={
  intro:p("Vamos conhecer alguém! Primeiro, observe e ouça; depois, experimente falar.","Let's meet someone! First, look and listen; then try speaking."),
  apply:p("Agora vamos usar essas expressões numa conversa.","Now let's use these phrases in a conversation."),
- practiceDone:p("Boa! Você praticou cumprimentos e despedidas. Vamos experimentar sem modelo.","Nice! You've practised greetings and farewells. Let's try without a model."),
+ practiceDone:p("Boa! Você praticou cumprimentos e despedidas. Agora é com você.","Nice! You've practised greetings and farewells. Now it's your turn."),
  verified:p("Você já consegue cumprimentar e se despedir sozinho!","You can now greet people and say goodbye on your own!"),
  partial:p("Cada tentativa ajuda. Continue praticando o que ainda falta verificar.","Every attempt helps. Keep practising what still needs checking."),
  preview:p("Este teste mostra o percurso, não comprova domínio real.","This preview shows the journey; it does not establish real mastery.")

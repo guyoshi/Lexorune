@@ -24,12 +24,12 @@ export const fixedGreetingLines=[
   {
     "id": "lesson:greet:practiceDone",
     "locale": "pt-BR",
-    "text": "Boa! Você praticou cumprimentos e despedidas. Vamos experimentar sem modelo."
+    "text": "Boa! Você praticou cumprimentos e despedidas. Agora é com você."
   },
   {
     "id": "lesson:greet:practiceDone",
     "locale": "en-GB",
-    "text": "Nice! You've practised greetings and farewells. Let's try without a model."
+    "text": "Nice! You've practised greetings and farewells. Now it's your turn."
   },
   {
     "id": "lesson:greet:verified",
