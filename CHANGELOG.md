@@ -1,4 +1,6 @@
 # Changelog
+## 16/12/2026 — Versão 0.3.0
+- Marco 0.3.0 promovido por decisão do criador (nota em `docs/releases/0.3.0.md`). Sem anúncio ao usuário.
 ## 16/12/2026 — Portas Encantadas
 - Salão de Jogos da Vila em prévia, prática guiada, cinco salas, três corações e Lexo fugindo da galinha. Reutiliza a contagem e os sons do Salão. [Ficha](docs/game/MINIGAMES_CATALOG.md).
 ## 11/12/2026 — Feedback, voltar padrão, vídeos no app

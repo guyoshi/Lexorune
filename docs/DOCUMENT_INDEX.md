@@ -126,6 +126,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [releases/0.0.6-dev.md](releases/0.0.6-dev.md)
 - [releases/0.0.7-dev.md](releases/0.0.7-dev.md)
 - [releases/0.1.1.md](releases/0.1.1.md)
+- [releases/0.3.0.md](releases/0.3.0.md)
 - [releases/0.2.0.md](releases/0.2.0.md)
 - [releases/COMMERCIAL_READINESS.md](releases/COMMERCIAL_READINESS.md)
 - [releases/VERSION_POLICY.md](releases/VERSION_POLICY.md)
