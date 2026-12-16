@@ -1,0 +1,40 @@
+import type {Adventure} from "./lib/onboarding";
+import {useEffect,useRef,useState} from "react";
+import {useUi} from "./lib/i18n";
+import {RuneIcon} from "./RuneIcon";
+import {VillageLandscape} from "./VillageLandscape";
+import {VillageDiscovery} from "./VillageDiscovery";
+import {forestRoute,forestSpacePosition} from "./lib/forest-preview";
+import {forestSpaces,forestEligible} from "./lib/forest-discoveries";
+import {worldRoute,forestUnlocked} from "./lib/world-route";
+import type {TargetLocale} from "./lib/early-island";
+import type {RoutePhase} from "./lib/locale-route";
+import "./forest-map.css";
+// World 3 learner map. Mirrors the Village map: phases come from the server route; optional spaces
+// unlock only after their parent phase is approved and the pack exists. Reveals are local navigation
+// preferences, never approvals or learning receipts.
+export function ForestLearnerMap({route,variant,pack,adventureId,adventure,knownSecrets=[],initialFocus,onFocus,onStudy,onPrepare,onAtlas}:{route:readonly RoutePhase[];variant:TargetLocale;pack:boolean;adventureId:string;adventure?:Adventure;knownSecrets?:readonly string[];initialFocus?:string;onFocus?:(id:string)=>void;onStudy:(id:string)=>void;onPrepare:()=>void;onAtlas:()=>void}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
+ const phases=worldRoute(route,"forest"),unlocked=forestUnlocked(route),layout=forestRoute(variant);
+ const next=phases.find(p=>p.state==="available")??phases.filter(p=>p.state==="approved").at(-1);
+ const [focus,setFocus]=useState(initialFocus??""),[discovery,setDiscovery]=useState<string|null>(null),[revealed,setRevealed]=useState<string[]>([]),[scopeReady,setScopeReady]=useState("");
+ const scroll=useRef<HTMLDivElement>(null);
+ const visible=layout.filter(p=>phases.some(r=>r.id===p.id&&["available","approved"].includes(r.state))),current=phases.find(p=>p.id===focus&&["approved","available"].includes(p.state))??next;
+ const key="lexorune:forest-rooms:"+adventureId+":"+variant,approved=route.filter(p=>p.state==="approved").map(p=>p.id);
+ const eligible=unlocked&&pack?forestSpaces.filter(s=>forestEligible(s.parent,approved,true)&&variant!=="es-MX"):[];
+ const discovered=[...new Set([...revealed,...knownSecrets])];
+ const spaces=eligible.filter(s=>discovered.includes(s.id)||s.id===eligible.find(x=>!discovered.includes(x.id))?.id);
+ useEffect(()=>{setDiscovery(null);let saved:unknown=[];try{saved=JSON.parse(localStorage.getItem(key+":revealed")??"[]");}catch{}setRevealed(Array.isArray(saved)?saved.filter((id):id is string=>typeof id==="string"&&forestSpaces.some(s=>s.id===id)):[]);setScopeReady(key);},[key]);
+ function visit(id:string){const s=spaces.find(x=>x.id===id);if(!s||scopeReady!==key)return;
+  if(!discovered.includes(id)){const n=[...discovered,id];setRevealed(n);try{localStorage.setItem(key+":revealed",JSON.stringify(n));}catch{}return;}
+  setDiscovery(s.id);
+ }
+ useEffect(()=>{const pos=layout.find(p=>p.id===current?.id);if(pos&&scroll.current)scroll.current.scrollLeft=Math.max(0,scroll.current.scrollWidth*pos.xy[0]/100-scroll.current.clientWidth/2);},[current?.id,variant]);
+ if(!unlocked)return <section><p>{l("Conclua a Vila para acessar a Floresta.","Complete the Village to access the Forest.")}</p><button className="secondary" onClick={onAtlas}>{l("Voltar ao mapa","Back to map")}</button></section>;
+ if(scopeReady===key&&discovery&&eligible.some(s=>s.id===discovery))return <VillageDiscovery key={key+":"+discovery} id={discovery} variant={variant} adventureId={adventureId} onDone={()=>setDiscovery(null)} onExit={()=>setDiscovery(null)}/>;
+ return <section className="village-preview forest-preview"><div className="tip-row"><h2>{l("Floresta do Relógio","Clockwood Forest")}</h2><button className="secondary" onClick={onAtlas} aria-label={l("Mapa do mundo","World map")}><RuneIcon name="map"/></button></div><div className="village-map-scroll" ref={scroll}><div className="village-map forest-map"><VillageLandscape/>
+ {pack&&<svg className="village-map-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{visible.length>1&&<><polyline className="village-route-border" points={visible.map(p=>p.xy.join(",")).join(" ")}/><polyline className="village-route-line" points={visible.map(p=>p.xy.join(",")).join(" ")}/></>}</svg>}
+ {pack&&visible.map(p=>{const state=phases.find(r=>r.id===p.id)!.state;return <button type="button" className={"village-node "+(state==="approved"?"done":"")} key={p.id} style={{left:p.xy[0]+"%",top:p.xy[1]+"%"}} aria-pressed={p.id===current?.id} aria-label={l(...p.name)} onClick={()=>{setFocus(p.id);onFocus?.(p.id);}}>{state==="approved"?"✓":layout.indexOf(p)+1}</button>;})}
+ {scopeReady===key&&spaces.map((s,i)=>{const open=discovered.includes(s.id),xy=forestSpacePosition(s.parent,variant,i);return <button type="button" key={s.id} className={"village-node village-secret"+(open?" revealed":"")} style={{left:xy[0]+"%",top:xy[1]+"%"}} aria-label={open?l("Descoberta","Discovery"):l("Detalhe do cenário","Scenery detail")} onClick={()=>visit(s.id)}>{open?"✦":"·"}</button>;})}
+ </div></div>{!pack?<button type="button" onClick={onPrepare}>{l("Preparar a Floresta","Prepare the Forest")}</button>:current?<><h3>{l(...(layout.find(p=>p.id===current.id)?.name??[current.id,current.id]))}</h3><button type="button" onClick={()=>{onFocus?.(current.id);onStudy(current.id);}}>{current.state==="approved"?l("Rever fase","Review stage"):l("Continuar missão","Continue mission")}</button></>:<p>{l("Nenhuma fase disponível agora.","No stage available right now.")}</p>}</section>;
+}

@@ -145,7 +145,7 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied,init
  const [studioAccess,setStudioAccess]=useState<"checking"|"allowed"|"ordinary"|"unavailable">("checking");
  const [studioRetry,setStudioRetry]=useState(0),[allowLearnerFallback,setAllowLearnerFallback]=useState(false);
  useEffect(()=>{let alive=true;setStudioAccess("checking");const timeout=setTimeout(()=>{if(alive)setStudioAccess(x=>x==="checking"?"unavailable":x);},8000);void checkStudioAccess().then(access=>{if(!alive)return;clearTimeout(timeout);setStudioAccess(access);if(access==="allowed")setView(v=>v==="home"?"studio":v);});return()=>{alive=false;clearTimeout(timeout);};},[userId,studioRetry]);
- const [packWorld,setPackWorld]=useState<"island"|"village">("island");
+ const [packWorld,setPackWorld]=useState<"island"|"village"|"forest">("island");
  const [studyPhase,setStudyPhase]=useState("island.greet"),[studyMinutes,setStudyMinutes]=useState<5|15|30|null>(null);
  const [mapMemory,setMapMemory]=useState<{key:string;id:string;advance?:boolean}|null>(null),introMap=useRef(false); // depois da abertura, o mapa começa em Lexoland, onde a câmera parou
  const [selected,setSelected]=useState(()=>readDraft('lexorune:active:'+userId,{id:''}).id);

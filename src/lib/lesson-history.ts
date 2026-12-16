@@ -13,6 +13,8 @@ import type {StudyMode} from "./early-island";
 import {legacySeed,discovered} from "./review";
 import type {LessonEvent,ReviewRow,LegacySeed,GrammarError} from "./review";
 import {validSnapshot} from "./practice";
+import {villageStudyPhases} from "./village-study";
+import {forestStudyPhases} from "./forest-study";
 export const reviewVersion="0.1.0";
 export const reviewCatalogue=new Map<string,CoreChunk>(earlyPhases.flatMap(p=>p.chunks.map(c=>[c.id,c] as const)));
 for(const locale of extraLocales)for(const {id,entry} of extraCatalogue(locale))reviewCatalogue.set(id,{id,en:entry.phrase,es:entry.phrase,meaning:{pt:entry.meaning[0],en:entry.meaning[1]},context:{pt:entry.context[0],en:entry.context[1]},aliasesEn:[entry.phrase],aliasesEs:[entry.phrase]});
@@ -23,6 +25,8 @@ export function reviewCatalogueFor(variant:TargetLocale){
  for(const chunk of [...greetingSegments(variant).flat().map(x=>x.chunk),...islandReferenceLessons.flatMap(l=>referenceChunks(l.id,variant))]){
   const old=map.get(chunk.id);map.set(chunk.id,old?{...chunk,aliasesEn:[...new Set([...old.aliasesEn,...chunk.aliasesEn])],aliasesEs:[...new Set([...old.aliasesEs,...chunk.aliasesEs])]}:chunk);
  }
+ // ADR-0022: every taught Village and Forest chunk can hold a review schedule (ids are prefixed v-, f-, f3-, f-r-).
+ for(const chunk of [...villageStudyPhases(variant).flatMap(p=>p.chunks),...forestStudyPhases(variant).flatMap(p=>p.chunks)])if(!map.has(chunk.id))map.set(chunk.id,chunk);
  return map;
 }
 type History={id:string;phase_id:string;mode:StudyMode;step_id:string;result:"correct"|"incorrect"|"ungraded";feedback_note:string|null;grammar_error:GrammarError|null;created_at:string;content_revision?:string};

@@ -19,4 +19,4 @@ export const phasePlaces:Readonly<Record<string,readonly [string,string]>>=Objec
  "village.identity":["Portão dos Vizinhos","Neighbours' Gate"],"village.alphabet":["Correio dos Nomes","Name Post Office"],"village.people":["Jardim das Famílias","Family Garden"],"village.description":["Praça dos Retratos","Portrait Square"],"village.objects":["Oficina dos Achados","Lost and Found Workshop"],"village.home":["Rua das Janelas","Window Lane"],"village.ability":["Casa dos Ofícios","House of Skills"],"village.questions":["Ponte das Perguntas","Question Bridge"],"village.agreement":["Ponte dos Encontros","Meeting Bridge"],"village.presentforms":["Torre das Vozes","Tower of Voices"],"village.profile":["Salão dos Moradores","Residents' Hall"]
 });
 export function phasePlace(id:string,locale:string){return Object.hasOwn(phasePlaces,id)?phasePlaces[id][locale==="en-GB"?1:0]:undefined;}
-export function worldNumber(phaseId:string){return phaseId.startsWith("village.")?2:1;}
+export function worldNumber(phaseId:string){return phaseId.startsWith("forest.")?3:phaseId.startsWith("village.")?2:1;}

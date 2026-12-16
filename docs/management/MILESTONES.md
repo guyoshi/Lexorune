@@ -527,3 +527,8 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - I-037 (16/12/2026): lote 1 de ajustes de cadastro, mapa e ajudas (ver CHANGELOG).
 
 16/12/2026 — I-101: 45 versões audiovisuais incorporadas ao player do Cinema. Roteiro, créditos, áudio Opus, imagens reais, VTT, pergunta cultural e export MP4. Correção de diagnóstico: as quatro descobertas da Vila já existiam no componente VillageDiscovery, fora do catálogo da Ilha; faltavam os recibos e a janela de ecos. Auditoria passa a reconhecer os catálogos reais, com revisão dos itens opcionais observados e sons voluntários da Vila (migração 20261216134336). Floresta mantém seus gates e pendências. Ver [contrato](../game/CULTURAL_POSTCARD_FILMS.md). Não alegar eficácia, publicação PWA ou narração humana. Próxima unidade global preservada.
+
+## 2026-12-16 — Floresta: Guardião no servidor, fila de revisão e mapa do aluno (tudo fechado)
+- Guardião da Floresta no servidor: função `guardian-forest`, módulo compartilhado, migração `20261216160000` com contrato desligado. Fala por transcrição + comparação fechada, sem juiz generativo. Falta a tela do app chamar a função e a calibração.
+- Revisão espaçada: o catálogo de revisão do aluno agora admite todo chunk da Vila e da Floresta (`reviewCatalogueFor`). A fila de revisão do app já era genérica; os itens entram quando houver evidência de cada mundo.
+- Mapa e rota do aluno da Floresta: `ForestLearnerMap`, `forestUnlocked`, `IslandStudy` e `TeachingPack` aceitam a Floresta. Só abre quando o servidor listar fases da Floresta e a Vila estiver aprovada.
