@@ -75,7 +75,7 @@ test("roadmap preserves the full ordered fifteen-world EN/ES curriculum and mono
  for(const row of rows){const values=[1,3,4,5,6].map(i=>Number(row[i].match(/^\d+/)[0]));assert.ok(values.every((v,i)=>v>=previous[i]),"cumulative targets cannot decrease without explicit revised plan");previous=values;
   const n=worlds.filter(w=>Number(w[4])<=Number(row[0]));assert.equal(Number(row[1]),n.length);assert.equal(row[2],n.reduce((sum,w)=>sum+Number(w[2]),0)+" / "+n.reduce((sum,w)=>sum+Number(w[3]),0));
  }
- assert.deepEqual(rows.at(-1),["1.0","15","134 / 136","30","30","24","11"]);
+ assert.deepEqual(rows.at(-1),["1.0","15","134 / 136","30","30","30","11"]);
 });
 
 test("world creation checklist remains mandatory, ordered and routed before authoring",()=>{
