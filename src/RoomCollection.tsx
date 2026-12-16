@@ -213,7 +213,7 @@ export function FilmPlayer({film,initial,save,active,onClose,onPlayingChange,pre
  <div className="film-controls">
   <MediaSpeedControl rate={filmRate} onChange={changeFilmRate}/>
   <button type="button" className="film-toggle" aria-pressed={prefs.on} onClick={()=>setPref({on:!prefs.on})}><RuneIcon name="captions"/>{l("Legenda","Subtitles")}</button>
-  {supportSrc&&<button type="button" className="film-toggle" aria-pressed={prefs.on&&prefs.translate} disabled={!prefs.on} onClick={()=>setPref({translate:!prefs.translate,supportOnly:false})}><RuneIcon name="globe"/>{l("Tradução","Translation")}</button>}
+  {supportSrc&&<button type="button" className="film-toggle" aria-pressed={prefs.on&&prefs.translate} disabled={!prefs.on} onClick={()=>setPref({translate:!prefs.translate,supportOnly:false})}><RuneIcon name="translate"/>{l("Tradução","Translation")}</button>}
   {film.supportCaptions?.pt&&film.supportCaptions?.en&&filmLang!=="en"&&<label>{l("Idioma de tradução","Translation language")} <select value={supportLang} onChange={e=>setSupportLang(e.target.value)}><option value="pt">Português</option><option value="en">English</option></select></label>}
   {supportSrc&&support.length>0&&<button type="button" className="film-toggle" aria-pressed={prefs.on&&prefs.supportOnly} onClick={()=>setPref({on:true,translate:true,supportOnly:!prefs.supportOnly})}>{supportLang==="pt"?l("Só português","Portuguese only"):l("Só inglês","English only")}</button>}
   <button type="button" className="film-toggle" aria-pressed={transcriptOpen} aria-expanded={transcriptOpen} onClick={()=>setTranscriptOpen(o=>!o)}><RuneIcon name="list"/>{l("Transcrição","Transcript")}</button>
