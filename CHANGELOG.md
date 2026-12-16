@@ -1,4 +1,6 @@
 # Changelog
+## 16/12/2026 — Carregamento
+- "Estou preparando tudo…" aparece só na abertura do app; nos carregamentos normais ficam só o Lexo e os três pontos.
 ## 16/12/2026 — Lote 3 e 4, restos
 - Aula: "i" ao lado do título na tela inicial; "Não posso ouvir agora" continua visível após tocar o áudio.
 - Ícone de tradução padrão na coleção de filmes; relógio ao lado da hora ("8 horas") nas dicas de saudação.
