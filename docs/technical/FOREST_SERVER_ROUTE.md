@@ -14,7 +14,7 @@ A primeira fase da Floresta exige a última fase da Vila (`village.profile`). Ca
 
 ## Guardião da Floresta (preparado e desligado)
 - Função de borda `supabase/functions/guardian-forest` (cópia do Guardião da Ilha, só Floresta, personagem Hazel) e módulo `supabase/functions/_shared/guardian-forest.ts` (15 tarefas por forma, 4 formas).
-- Migração `20261216160000_stage_forest_guardian_disabled.sql`: contrato `forest-guardian-audio-v1` desligado nos 4 locais, tabelas `forest_guardian_receipts` e `forest_guardian_deliveries`, funções `lexorune_forest_guardian_eligible/begin/commit/finalize`. Não toca nas tabelas da Ilha.
+- Migração `20261216165000_stage_forest_guardian_disabled.sql`: contrato `forest-guardian-audio-v1` desligado nos 4 locais, tabelas `forest_guardian_receipts` e `forest_guardian_deliveries`, funções `lexorune_forest_guardian_eligible/begin/commit/finalize`. Não toca nas tabelas da Ilha.
 - Fala: mesma transcrição do Guardião da Ilha (Groq, mesmas travas de cota) e comparação fechada com a resposta esperada; resposta fora do esperado conta como errada. Nenhum juiz generativo (ADR-0021).
 - Falta antes de ligar: calibração com falas reais, pergunta de OK seu para abrir ao aluno, e o cliente chamar a função (a tela do Guardião da Floresta ainda não chama o servidor).
 
@@ -29,7 +29,7 @@ A primeira fase da Floresta exige a última fase da Vila (`village.profile`). Ca
 ## Ordem para você rodar (quando decidir)
 1. `supabase db push` com as duas migrações novas (nada fica visível: o mundo continua desativado).
 2. Conferir no painel: 10 fases, 36 rotas, chaves da Floresta, `enabled=false`.
-3. Rodar também a migração do Guardião (`20261216160000`; deploy da função `guardian-forest` por você).
+3. Rodar também a migração do Guardião (`20261216165000`; deploy da função `guardian-forest` por você).
 4. Migração de ativação, escrita por mim e rodada por você.
 
 Nenhum comando de `db push`, `migration repair` ou `db pull` foi executado por mim.
