@@ -934,3 +934,9 @@ html[data-perf="lite"] .secret-found-bubble{animation:secret-hold 2s linear both
 @media(prefers-reduced-motion:reduce){.unlock-news{animation:unlock-news-hold 3.2s linear both}}
 html[data-perf="lite"] .unlock-news{animation:unlock-news-hold 3.2s linear both}
 @keyframes unlock-news-hold{0%,92%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+/* Seleção amarela em todo o sistema, subopções separadas, ação discreta */
+.choice.selected,.choice[aria-pressed=true]{background:var(--cta);color:var(--on-cta);border-color:var(--gold)}
+.goal-subs{position:relative;margin-top:26px;padding:18px 10px 10px;border:2px dashed var(--border);border-radius:16px}
+.goal-subs::before{content:attr(aria-label);position:absolute;top:-11px;left:14px;padding:0 8px;background:var(--bg);color:var(--muted,var(--ink));font-size:.82rem}
+.goal-subs .choice{padding:8px 30px 8px 12px;font-size:.92rem}
+.quiet-link{text-align:center}.quiet-link button{background:none;border:0;box-shadow:none;text-decoration:underline;font-size:.85rem;min-height:36px;padding:4px 8px;opacity:.85}

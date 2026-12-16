@@ -24,6 +24,7 @@ export function villageExamples(phase:Phase,locale:VillageLocale):readonly Examp
  return [...list,...villageCoreExpressions(phase.id,locale).map(x=>ex(x.phrase,x.meaning[0],...x.context))].map(e=>{let target=e.target;if(locale==="en-GB"&&target==="I have a brother.")target="I've got a brother.";if(locale==="es-MX"&&target==="No sé conducir.")target="No sé manejar.";if(locale==="es-ES"&&target==="¿Hablan español?")target="¿Habláis español?";return {...e,target};});
 }
 export const villageSpaces=[
+{id:"village.secret.phonetics.01",parent:"village.description",xy:[52,53],kind:"phonetics"},
 {id:"village.extra.01",parent:"village.identity",xy:[20,27],kind:"expression"},
 {id:"village.extra.02",parent:"village.home",xy:[60,24],kind:"expression"},
 {id:"village.postcard.01",parent:"village.identity",xy:[13,83],kind:"postcard"},

@@ -1,3 +1,5 @@
+import type {Adventure} from "./lib/onboarding";
+import {PhoneticDiscovery} from "./PhoneticDiscovery";
 import {roomNames} from "./lib/collections/model";
 import type {RoomKind} from "./lib/collections/model";
 import {useEffect,useRef,useState} from "react";
@@ -13,7 +15,7 @@ import {roomAnchors} from "./lib/collections/model";
 import {worldRoute,villageUnlocked} from "./lib/world-route";
 import type {TargetLocale} from "./lib/early-island";
 import type {RoutePhase} from "./lib/locale-route";
-export function VillageLearnerMap({route,variant,pack,adventureId,initialFocus,onFocus,onStudy,onPrepare,onAtlas}:{route:readonly RoutePhase[];variant:TargetLocale;pack:boolean;adventureId:string;initialFocus?:string;onFocus?:(id:string)=>void;onStudy:(id:string)=>void;onPrepare:()=>void;onAtlas:()=>void}){
+export function VillageLearnerMap({route,variant,pack,adventureId,adventure,initialFocus,onFocus,onStudy,onPrepare,onAtlas}:{route:readonly RoutePhase[];variant:TargetLocale;pack:boolean;adventureId:string;adventure?:Adventure;initialFocus?:string;onFocus?:(id:string)=>void;onStudy:(id:string)=>void;onPrepare:()=>void;onAtlas:()=>void}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const phases=worldRoute(route,"village"),unlocked=villageUnlocked(route),next=phases.find(p=>p.state==="available")??phases.filter(p=>p.state==="approved").at(-1),[focus,setFocus]=useState(initialFocus??""),[room,setRoom]=useState<RoomKind|null>(null),[discovery,setDiscovery]=useState<string|null>(null),[revealed,setRevealed]=useState<string[]>([]),[scopeReady,setScopeReady]=useState("");
  const scroll=useRef<HTMLDivElement>(null),layout=villageRoute(variant),visible=layout.filter(p=>phases.some(r=>r.id===p.id&&["available","approved"].includes(r.state))),current=phases.find(p=>p.id===focus&&["approved","available"].includes(p.state))??next;
@@ -21,7 +23,7 @@ export function VillageLearnerMap({route,variant,pack,adventureId,initialFocus,o
  const approved=route.filter(p=>p.state==="approved").map(p=>p.id);
  // Same locations and prerequisites as the Studio. A reveal is a local navigation
  // preference, not a phase approval or a learning receipt.
- const eligible=unlocked&&pack?villageSpaces.filter(s=>approved.includes(s.parent)&&(variant!=="es-MX"||s.kind==="library"||s.kind==="cinema")):[];
+ const eligible=unlocked&&pack?villageSpaces.filter(s=>(s.kind!=="phonetics"||!!adventure)&&approved.includes(s.parent)&&(variant!=="es-MX"||s.kind==="library"||s.kind==="cinema")):[];
  const spaces=eligible.filter(s=>revealed.includes(s.id)||s.id===eligible.find(x=>!revealed.includes(x.id))?.id);
  useEffect(()=>{setRoom(null);setDiscovery(null);let saved:unknown=[];try{saved=JSON.parse(localStorage.getItem(key+":revealed")??"[]");}catch{}setRevealed(Array.isArray(saved)?saved.filter((id):id is string=>typeof id==="string"&&villageSpaces.some(s=>s.id===id)):[]);setScopeReady(key);},[key]);
  function visit(id:string){const s=spaces.find(x=>x.id===id);if(!s||scopeReady!==key)return;
@@ -31,7 +33,8 @@ export function VillageLearnerMap({route,variant,pack,adventureId,initialFocus,o
  useEffect(()=>{const pos=layout.find(p=>p.id===current?.id);if(pos&&scroll.current)scroll.current.scrollLeft=Math.max(0,scroll.current.scrollWidth*pos.xy[0]/100-scroll.current.clientWidth/2);},[current?.id,variant]);
  if(!unlocked)return <section><p>{l("Conclua o Guardião da Ilha para acessar a Vila.","Complete the Island Guardian to access the Village.")}</p><button className="secondary" onClick={onAtlas}>{l("Voltar ao mapa","Back to map")}</button></section>;
 
- if(scopeReady===key&&discovery&&eligible.some(s=>s.id===discovery))return <VillageDiscovery key={key+":"+discovery} id={discovery} variant={variant} onDone={()=>setDiscovery(null)} onExit={()=>setDiscovery(null)}/>;
+ if(scopeReady===key&&adventure&&discovery==="village.secret.phonetics.01"&&eligible.some(s=>s.id===discovery))return <PhoneticDiscovery adventure={adventure} world="village" onExit={()=>setDiscovery(null)}/>;
+ if(scopeReady===key&&discovery&&eligible.some(s=>s.id===discovery))return <VillageDiscovery key={key+":"+discovery} id={discovery} variant={variant} adventureId={adventureId} onDone={()=>setDiscovery(null)} onExit={()=>setDiscovery(null)}/>;
  return <section className="village-preview"><div className="tip-row"><h2>{l("Vila das Conexões","Village of Connections")}</h2><button className="secondary" onClick={onAtlas} aria-label={l("Mapa do mundo","World map")}><RuneIcon name="map"/></button></div><div className="village-map-scroll" ref={scroll}><div className="village-map"><VillageLandscape/>
  {pack&&<svg className="village-map-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{visible.length>1&&<><polyline className="village-route-border" points={visible.map(p=>p.xy.join(",")).join(" ")}/><polyline className="village-route-line" points={visible.map(p=>p.xy.join(",")).join(" ")}/></>}{spaces.map(s=><line key={s.id} className="village-side-path" x1={layout.find(p=>p.id===s.parent)?.xy[0]} y1={layout.find(p=>p.id===s.parent)?.xy[1]} x2={s.xy[0]} y2={s.xy[1]}/>)}</svg>}
  {pack&&visible.map(p=>{const state=phases.find(r=>r.id===p.id)!.state;return <button type="button" className={"village-node "+(state==="approved"?"done":"")} key={p.id} style={{left:p.xy[0]+"%",top:p.xy[1]+"%"}} aria-pressed={p.id===current?.id} aria-label={l(...p.name)} onClick={()=>{setFocus(p.id);onFocus?.(p.id);}}>{state==="approved"?"✓":layout.indexOf(p)+1}</button>;})}

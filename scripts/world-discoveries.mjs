@@ -1,10 +1,13 @@
+import {postcardFilms} from "../src/lib/collections/postcard-films.ts";
+import {laterDiscoveryIds,laterDiscoveryItems} from "../src/lib/later-discovery-items.ts";
+import {villageSpaces} from "../src/lib/village-preview.ts";
 // Authoring only. Never grants access or credit to learners.
 import {readFileSync} from "node:fs";
 import {activeExpressionLocales} from "./expression-research.mjs";
 import {extraStages, extraItems, extraItemId, extraChoiceSet, eligibleExtras,
   isExtraItemId, postcardSource} from "../src/lib/expression-extras.ts";
 import {forestSpaces,forestEligible,forestSpaceItems,forestSpacePostcard} from "../src/lib/forest-discoveries.ts";
-import {islandPhoneticSlot, phoneticEligible, phoneticContrasts} from "../src/lib/phonetic-discovery.ts";
+import {villagePhoneticSlot,villagePhoneticContrasts,islandPhoneticSlot, phoneticEligible, phoneticContrasts} from "../src/lib/phonetic-discovery.ts";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const json = path => JSON.parse(read(path));
@@ -55,6 +58,27 @@ export function auditDiscoveries(id) {
         if (!items.length) fail("empty activity");
         items.forEach((x, i) => { if (!x?.text || !x.meaning?.every(Boolean) || !x.note?.every(Boolean)) fail("incomplete item " + i); });
         if (slot.world && !forestSpacePostcard(slot.id, locale)?.source) fail("missing cultural source");
+        continue;
+      }
+      if(slot.en){
+        const film=postcardFilms.find(x=>x.slot===slot.id&&x.film.locale===locale);
+        if(!film)issues.add(slot.id+" "+locale+": missing cultural film");
+        else for(const asset of [film.film.video,film.film.live.data,film.film.live.timing,film.film.captions,film.film.supportCaptions.pt]){
+         try{readFileSync(new URL("../public"+asset,import.meta.url));}catch{issues.add(slot.id+" "+locale+": missing "+asset);}
+        }
+      }
+      if(slot.id===villagePhoneticSlot.id){
+        const space=villageSpaces.find(s=>s.id===slot.id);
+        if(!space||!parents.has(space.parent)||space.parent!==slot.anchor||!villagePhoneticContrasts(locale).length)issues.add(slot.id+" "+locale+": incomplete sounds or parent");
+        continue;
+      }
+      if(laterDiscoveryIds.includes(slot.id)){
+        const entries=laterDiscoveryItems(slot.id,locale);
+        if(!entries.length||entries.some(e=>!e.entry.phrase||!e.entry.meaning.every(Boolean)||!isExtraItemId(e.id))) issues.add(slot.id+" "+locale+": incomplete playable items");
+        if(id==="village"){
+          const space=villageSpaces.find(s=>s.id===slot.id);
+          if(!space||!parents.has(space.parent)||(slot.anchor&&space.parent!==slot.anchor))issues.add(slot.id+" "+locale+": invalid map parent");
+        }else issues.add(slot.id+": verify actual learner route and pack gate before acceptance");
         continue;
       }
       const matches = (slot.sound ? [islandPhoneticSlot] : extraStages).filter(s => s.id === slot.id);
