@@ -1,0 +1,52 @@
+.ed-game{flex:1;display:grid;place-items:center;box-sizing:border-box;padding: max(56px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom));text-align:center;color:#fff4d6;background:radial-gradient(ellipse at 50% 34%,#74518266,transparent 58%),linear-gradient(90deg,#18152ce6,transparent 30% 70%,#18152ce6),repeating-linear-gradient(#413455 0 42px,#352b49 42px 45px);font-weight:650;isolation:isolate}
+.ed-game>*{width:min(100%,660px);min-width:0}
+.ed-game :is(h2,h3,p){color:inherit;margin:0;line-height:1.28}
+.ed-game :is(h2,h3){color:#ffe8a8;font-size:clamp(1.3rem,4vw,2rem);text-shadow:0 2px #3a1434}
+.ed-game .hunt-result h3{color:#412746;text-shadow:none}
+.ed-game .hunt-count{color:#ffdc75;text-shadow:0 6px #803f36;font-size:clamp(4rem,14vw,8rem)}
+.ed-game :is(.ed-intro,.ed-lesson,.ed-play){display:grid;justify-items:center;align-content:center;gap:clamp(7px,2dvh,17px)}
+.ed-game button{touch-action:manipulation;min-height:44px;margin:0;cursor:pointer}
+.ed-game :is(.ed-intro,.ed-play)>button,.ed-lesson>div button{font-weight:850;background:linear-gradient(#ffeb92,#ffbc48);color:#472439;border:2px solid #6c3a36;box-shadow:0 3px #8f5036;border-radius:16px;padding:8px 18px}
+.ed-game button:focus-visible{outline:3px solid #5affec;outline-offset:3px}
+.ed-intro p{max-width:38ch;text-wrap:pretty}
+.ed-row{display:flex;align-items:end;justify-content:center;gap:clamp(4px,2vw,16px);width:100%;padding-top:5px}
+.ed-game .ed-choice,.ed-game .ed-choice:disabled,.ed-intro .ed-portal{display:grid;justify-items:center;min-width:0;flex:1;max-width:156px;padding:0;border:0;background:none;color:#fff2c8;box-shadow:none;opacity:1;filter:none;gap:9px}
+.ed-game .ed-choice:disabled{cursor:default}
+.ed-index{font-size:clamp(10px,2.9vw,15px);font-weight:700;line-height:1.1}
+.ed-game .ed-portal{position:relative;display:block;width:100%;aspect-ratio: .59;max-height:38dvh;border-radius:60% 60% 5% 5% / 38% 38% 4% 4%;background:repeating-linear-gradient(45deg,#c59e74 0 12px,#937162 13px 15px);box-shadow:0 5px 0 #211a35,inset 0 2px 2px #ffe5b6;container-type:inline-size}
+.ed-leaf{position:absolute;inset:6% 8% 2%;border-radius:inherit;background:linear-gradient(#ffffff25,#1a102b55),repeating-linear-gradient(90deg,transparent 0 17%,#24153138 17% 20%),var(--door);box-shadow:inset 0 0 0 3px #3c2540,inset 0 0 0 5px #ffd78490;transform-origin:left;transition:transform .35s}
+.ed-c0{--door:#d43845}.ed-c1{--door:#227bca}.ed-c2{--door:#168361}.ed-c3{--door:#f1b11c}
+.ed-leaf b{position:absolute;display:grid;place-items:center;inset:10% 16% auto;aspect-ratio:1;border-radius:50%;font-size:min(37cqw,9dvh);background:#fff1cf;box-shadow:0 0 0 3px #f4bc5e,0 4px 0 3px #573541}
+.ed-leaf i{position:absolute;right:9%;top:52%;width:14%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fffbc5,#ffbd31 50%,#87442f);box-shadow:0 2px 0 1px #63322c}
+.ed-furniture{display:inline-block;position:relative;width:52px;height:60px;vertical-align:middle;container-type:inline-size}
+.ed-portal .ed-furniture{position:absolute;width:78%;height:47%;bottom:0;left:11%}
+.ed-furniture i{position:absolute;inset:48% 9% 2%;border:5px solid #7d4326;border-top:8px solid #f6b26a;border-bottom:0;filter:drop-shadow(0 1px 1px #20112e)}
+.ed-furniture.chair i{inset-inline:18%}
+.ed-furniture.chair i:before{content:"";position:absolute;inset:-85% -5px 105%;border:5px solid #d4894f;background:#9b542b}
+.ed-furniture b{position:absolute;left:0;right:0;font-size:min(38cqw,6dvh);line-height:1;text-align:center;filter:drop-shadow(0 1px 1px #311b28)}
+.ed-furniture .above{bottom:51%}.ed-furniture .below{bottom:0}
+.ed-choice:enabled:hover .ed-portal{box-shadow:0 0 16px #f8d980}
+.ed-choice.missed .ed-leaf{filter:grayscale(1)}
+.ed-choice.missed .ed-portal:after,.ed-choice.treasure .ed-portal:after{content:"✕";color:#fff;font-size:46cqw;position:absolute;inset:25% 0 auto;text-shadow:0 2px 6px #392343}
+.ed-choice.treasure .ed-portal{background:radial-gradient(#fff9be,#f3a836);box-shadow:0 0 25px #ffcf5a}
+.ed-choice.treasure .ed-leaf{transform:perspective(260px) rotateY(-80deg)}
+.ed-choice.treasure .ed-portal:after{content:"💎"}
+.ed-hud{display:flex;gap:20px;align-items:center;font-size:1.1rem}
+.ed-tools{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.ed-game .ed-tools button,.ed-game .ed-lesson>button{display:flex;justify-content:center;align-items:center;gap:5px;padding:5px;min-width:44px;border:1px solid #ddbc88;border-radius:13px;background:#fff2d6;color:#35223d;box-shadow:0 2px #241a35}
+.ed-game .ed-tools button[aria-pressed=true]{background:#ffcb54;box-shadow:0 0 0 2px #fff3cc}
+.ed-tools svg,.ed-lesson svg{width:21px;height:21px}
+.ed-clue{min-height:2.5em;max-width:36ch;line-height:1.25}
+.ed-game small{display:block;color:inherit;font-weight:500;line-height:1.25;margin-top:3px}
+.ed-game .ed-lesson>button{width:min(100%,455px);display:grid;grid-template-columns:55px 1fr 26px;text-align:left;line-height:1.2;font-size:clamp(.85rem,3.8vw,1.05rem);padding:7px}
+.ed-lesson>button>span:first-child{text-align:center;font-size:1.35rem}
+.ed-game .ed-chase{height:min(14dvh,118px);width:auto;object-fit:contain;animation:ed-dash .7s ease-out}
+@keyframes ed-dash{from{transform:translateX(-22%) rotate(-7deg)}to{transform:none}}
+@media(max-height:650px){.ed-game .ed-portal{max-height:31dvh}.ed-game .ed-lesson>button{padding:3px}.ed-game .ed-lesson{gap:6px}}
+@media(orientation:landscape) and (max-height:520px){.ed-game{padding:10px 12px 10px 60px}.ed-game .ed-play,.ed-game .ed-intro{grid-template-columns:1fr 1fr;gap:6px}.ed-row{grid-row:1/7;grid-column:1;gap:5px}.ed-game .ed-portal{max-height:58dvh}.ed-game .ed-lesson,.ed-game .hunt-result{grid-template-columns:1fr 1fr;gap:5px;padding:6px}.ed-lesson h3,.ed-lesson>div,.ed-game .hunt-result-stats{grid-column:1/-1}.ed-game .hunt-result h3{font-size:1rem}.ed-furniture b{font-size:min(38cqw,9dvh)}}
+@media(prefers-reduced-motion:reduce){.ed-game *{animation:none!important;transition:none!important}}
+.ed-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ed-game .ed-lesson.check{grid-template-columns:repeat(2,1fr);max-width:460px}
+.ed-lesson.check>div,.ed-lesson.check>h3{grid-column:1/-1}
+.ed-game .ed-lesson.check>button{display:flex;justify-content:center;min-height:64px}
+.ed-lesson.check>div svg{vertical-align:middle}

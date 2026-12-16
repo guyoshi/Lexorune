@@ -1,0 +1,34 @@
+name: Enchanted Doors browser
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/doors.yml'
+      - 'tests/doors*'
+      - 'src/EnchantedDoors.tsx'
+      - 'src/enchanted-doors.css'
+      - 'src/lib/collections/enchanted-doors.ts'
+permissions:
+  contents: read
+jobs:
+  doors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          npm install --no-save --package-lock=false playwright@1.55.0
+      - run: |
+          VITE_SUPABASE_URL=https://studio-fixture.supabase.co VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_studio_fixture npm run dev -- --host 127.0.0.1 > /tmp/doors.log 2>&1 &
+          node --experimental-strip-types tests/doors-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: door-checks
+          path: doors-*.png
+          retention-days: 3
