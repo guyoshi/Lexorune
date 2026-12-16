@@ -1,3 +1,4 @@
+import {nativeClipFor,researchQueries} from "../src/lib/native-examples.ts";
 import {postcardFilms} from "../src/lib/collections/postcard-films.ts";
 import {laterDiscoveryIds,laterDiscoveryItems} from "../src/lib/later-discovery-items.ts";
 import {villageSpaces} from "../src/lib/village-preview.ts";
@@ -61,6 +62,7 @@ export function auditDiscoveries(id) {
       if(laterDiscoveryIds.includes(slot.id)){
         const entries=laterDiscoveryItems(slot.id,locale);
         if(!entries.length||entries.some(e=>!e.entry.phrase||!e.entry.meaning.every(Boolean)||!isExtraItemId(e.id))) issues.add(slot.id+" "+locale+": incomplete playable items");
+        if(slot.id.includes(".extra.")){for(const row of researchQueries(locale,slot.id,"candidate"))if(!nativeClipFor(row))issues.add(row.chunk+": verified phrase-level video pending; temporary spoken model only");}
         if(id==="village"){
           const space=villageSpaces.find(s=>s.id===slot.id);
           if(!space||!parents.has(space.parent)||(slot.anchor&&space.parent!==slot.anchor))issues.add(slot.id+" "+locale+": invalid map parent");

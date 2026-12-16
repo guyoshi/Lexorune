@@ -166,7 +166,7 @@ function BookReader({book,initial,save,active,onClose,onReviewPhase,onReadingCha
  </article>;
 }
 const captionKey="lexorune.cinema.captions";
-function readCaptionPrefs(){try{const v=JSON.parse(localStorage.getItem(captionKey)??"null");if(!v)return {on:true,translate:false,supportOnly:false};return {on:v?.on!==false,translate:v?.translate!==false,supportOnly:v?.supportOnly===true};}catch{return {on:true,translate:false,supportOnly:false};}}
+function readCaptionPrefs(preferSupport=false){try{const v=JSON.parse(localStorage.getItem(captionKey)??"null");if(!v)return {on:true,translate:preferSupport,supportOnly:preferSupport};return {on:v?.on!==false,translate:v?.translate!==false,supportOnly:v?.supportOnly===true};}catch{return {on:true,translate:preferSupport,supportOnly:preferSupport};}}
 function useCues(src:string|undefined){
  const [cues,setCues]=useState<readonly Cue[]>([]);
  useEffect(()=>{setCues([]);if(!src)return;let live=true;fetch(src).then(r=>r.ok?r.text():"").then(t=>{if(live)setCues(parseVtt(t));}).catch(()=>{});return()=>{live=false;};},[src]);
@@ -175,7 +175,7 @@ function useCues(src:string|undefined){
 export function FilmPlayer({film,initial,save,active,onClose,onPlayingChange,preferSupport=false}:{film:Film;preferSupport?:boolean;initial:ItemProgress;save:Save;active:boolean;onClose:()=>void;onPlayingChange?:(playing:boolean)=>void}){
  const {locale}=useUi(),l:L=(pt,en)=>locale==="en-GB"?en:pt;
  const stage=useRef<HTMLDivElement>(null),video=useRef<HTMLMediaElement|null>(null),canvas=useRef<HTMLDivElement>(null),livePlayer=useRef<{render(t:number):void}|null>(null),track=useRef<HTMLTrackElement>(null),release=useRef<(()=>void)|null>(null),last=useRef(initial.position),nativeFs=useRef(false);
- const [audioSrc,setAudioSrc]=useState(film.video),[error,setError]=useState(false),[retry,setRetry]=useState(0),[finished,setFinished]=useState(initial.completed),[now,setNow]=useState(0),[prefs,setPrefs]=useState(()=>preferSupport?{on:true,translate:true,supportOnly:true}:readCaptionPrefs()),[transcriptOpen,setTranscriptOpen]=useState(false),[pseudoFs,setPseudoFs]=useState(false),[nativeFsOn,setNativeFsOn]=useState(false);
+ const [audioSrc,setAudioSrc]=useState(film.video),[error,setError]=useState(false),[retry,setRetry]=useState(0),[finished,setFinished]=useState(initial.completed),[now,setNow]=useState(0),[prefs,setPrefs]=useState(()=>readCaptionPrefs(preferSupport&&(locale!=="en-GB"||!film.locale.startsWith("en")))),[transcriptOpen,setTranscriptOpen]=useState(false),[pseudoFs,setPseudoFs]=useState(false),[nativeFsOn,setNativeFsOn]=useState(false);
  const [filmRate,setFilmRate]=useState<MediaSpeed>(1);
  function changeFilmRate(value:MediaSpeed){setFilmRate(value);applyMediaSpeed(video.current,value);}
  const filmLang=film.locale.slice(0,2),[supportLang,setSupportLang]=useState(()=>locale==="en-GB"&&filmLang!=="en"?"en":"pt"),uiLang=supportLang,supportSrc=film.supportCaptions?.[supportLang];

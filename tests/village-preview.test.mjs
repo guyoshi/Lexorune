@@ -18,7 +18,7 @@ test("Library and cinema need their respective stages and valid pack",()=>{
  assert.equal(villageEligible(villageLibrary.parent,["village.identity"],false),false);
  assert.equal(villageEligible(villageLibrary.parent,["village.home"],true),false);
  assert.equal(villageEligible(villageLibrary.parent,["village.identity"],true),true);
- assert.equal(villageSpaces.length,6);assert.ok(villageSpaces.some(x=>x.kind==="cinema"&&x.parent==="village.ability"));
+ assert.equal(villageSpaces.length,7);assert.ok(villageSpaces.some(x=>x.kind==="phonetics"&&x.parent==="village.description"));assert.ok(villageSpaces.some(x=>x.kind==="cinema"&&x.parent==="village.ability"));
 });
 test("Studio preview has no server persistence or public course activation",()=>{
  const src=readFileSync(new URL("../src/VillagePreview.tsx",import.meta.url),"utf8");
