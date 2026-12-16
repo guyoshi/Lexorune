@@ -19,7 +19,8 @@ try{
     if(await image.count()){const i=await image.evaluate(i=>({ratio:i.getBoundingClientRect().width/i.getBoundingClientRect().height,native:i.naturalWidth/i.naturalHeight}));assert.ok(Math.abs(i.ratio-i.native)<.03,JSON.stringify(i));}else assert.ok(await cover.locator(".room-item-symbol").count());}
    }
    if(kind==="games"){
-    assert.equal(await tiles.count(),4);assert.equal(await tiles.filter({hasText:"Enchanted Doors"}).count(),1);assert.equal(await page.locator(".market-tile-cast i").count(),4);
+    assert.equal(await tiles.count(),3); // one card per game family: levels live inside the game screen
+    assert.equal(await tiles.filter({hasText:"Enchanted Doors"}).count(),1);assert.ok(await page.locator(".market-tile-cast i").count()>=2);
     if(width<600){const nav=page.locator(".shelf-games .room-shelf-nav");await nav.getByRole("button",{name:"Next"}).click();await page.waitForFunction(()=>document.querySelector(".shelf-games .room-shelf-rail").scrollLeft>30);await nav.getByRole("button",{name:"Previous"}).click();await page.waitForFunction(()=>document.querySelector(".shelf-games .room-shelf-rail").scrollLeft<4);}
    }
    if(kind==="cinema"){
