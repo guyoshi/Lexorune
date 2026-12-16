@@ -2,11 +2,11 @@ import type {Adventure} from "./lib/onboarding";
 import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
-import {VillageLandscape} from "./VillageLandscape";
 import {VillageDiscovery} from "./VillageDiscovery";
 import {forestRoute,forestSpacePosition} from "./lib/forest-preview";
 import {forestSpaces,forestEligible} from "./lib/forest-discoveries";
 import {worldRoute,forestUnlocked} from "./lib/world-route";
+import {guardianScene} from "./lib/guardian-scenes";
 import type {TargetLocale} from "./lib/early-island";
 import type {RoutePhase} from "./lib/locale-route";
 import "./forest-map.css";
@@ -32,9 +32,10 @@ export function ForestLearnerMap({route,variant,pack,adventureId,adventure,known
  useEffect(()=>{const pos=layout.find(p=>p.id===current?.id);if(pos&&scroll.current)scroll.current.scrollLeft=Math.max(0,scroll.current.scrollWidth*pos.xy[0]/100-scroll.current.clientWidth/2);},[current?.id,variant]);
  if(!unlocked)return <section><p>{l("Conclua a Vila para acessar a Floresta.","Complete the Village to access the Forest.")}</p><button className="secondary" onClick={onAtlas}>{l("Voltar ao mapa","Back to map")}</button></section>;
  if(scopeReady===key&&discovery&&eligible.some(s=>s.id===discovery))return <VillageDiscovery key={key+":"+discovery} id={discovery} variant={variant} adventureId={adventureId} onDone={()=>setDiscovery(null)} onExit={()=>setDiscovery(null)}/>;
- return <section className="village-preview forest-preview"><div className="tip-row"><h2>{l("Floresta do Relógio","Clockwood Forest")}</h2><button className="secondary" onClick={onAtlas} aria-label={l("Mapa do mundo","World map")}><RuneIcon name="map"/></button></div><div className="village-map-scroll" ref={scroll}><div className="village-map forest-map"><VillageLandscape/>
+ return <section className="village-preview forest-preview"><div className="tip-row"><h2>{l("Floresta do Relógio","Clockwood Forest")}</h2><button className="secondary" onClick={onAtlas} aria-label={l("Mapa do mundo","World map")}><RuneIcon name="map"/></button></div><div className="village-map-scroll" ref={scroll}><div className="village-map forest-map"><img className="village-landscape" src="/worlds/03-forest/map/map.webp" width={1672} height={941} alt="" aria-hidden="true" draggable={false}/>
  {pack&&<svg className="village-map-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{visible.length>1&&<><polyline className="village-route-border" points={visible.map(p=>p.xy.join(",")).join(" ")}/><polyline className="village-route-line" points={visible.map(p=>p.xy.join(",")).join(" ")}/></>}</svg>}
  {pack&&visible.map(p=>{const state=phases.find(r=>r.id===p.id)!.state;return <button type="button" className={"village-node "+(state==="approved"?"done":"")} key={p.id} style={{left:p.xy[0]+"%",top:p.xy[1]+"%"}} aria-pressed={p.id===current?.id} aria-label={l(...p.name)} onClick={()=>{setFocus(p.id);onFocus?.(p.id);}}>{state==="approved"?"✓":layout.indexOf(p)+1}</button>;})}
+ {pack&&(()=>{const b=phases.find(r=>r.id==="forest.boss");if(!b||!["available","approved"].includes(b.state))return null;const sp=guardianScene("forest").spot;return <button type="button" className={"village-node village-secret revealed"+(b.state==="approved"?" done":"")} style={{left:sp[0]+"%",top:sp[1]+"%"}} aria-pressed={current?.id==="forest.boss"} aria-label={l("Guardião do Relógio","Clock Keeper")} onClick={()=>{setFocus("forest.boss");onFocus?.("forest.boss");}}>{b.state==="approved"?"✓":"⚔"}</button>;})()}
  {scopeReady===key&&spaces.map((s,i)=>{const open=discovered.includes(s.id),xy=forestSpacePosition(s.parent,variant,i);return <button type="button" key={s.id} className={"village-node village-secret"+(open?" revealed":"")} style={{left:xy[0]+"%",top:xy[1]+"%"}} aria-label={open?l("Descoberta","Discovery"):l("Detalhe do cenário","Scenery detail")} onClick={()=>visit(s.id)}>{open?"✦":"·"}</button>;})}
- </div></div>{!pack?<button type="button" onClick={onPrepare}>{l("Preparar a Floresta","Prepare the Forest")}</button>:current?<><h3>{l(...(layout.find(p=>p.id===current.id)?.name??[current.id,current.id]))}</h3><button type="button" onClick={()=>{onFocus?.(current.id);onStudy(current.id);}}>{current.state==="approved"?l("Rever fase","Review stage"):l("Continuar missão","Continue mission")}</button></>:<p>{l("Nenhuma fase disponível agora.","No stage available right now.")}</p>}</section>;
+ </div></div>{!pack?<button type="button" onClick={onPrepare}>{l("Preparar a Floresta","Prepare the Forest")}</button>:current?<><h3>{l(...(layout.find(p=>p.id===current.id)?.name??(current.id==="forest.boss"?["Guardião do Relógio","Clock Keeper"] as const:[current.id,current.id] as const)))}</h3><button type="button" onClick={()=>{onFocus?.(current.id);onStudy(current.id);}}>{current.state==="approved"?l("Rever fase","Review stage"):l("Continuar missão","Continue mission")}</button></>:<p>{l("Nenhuma fase disponível agora.","No stage available right now.")}</p>}</section>;
 }

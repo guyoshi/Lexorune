@@ -33,7 +33,7 @@ export const GUARDIAN_SCENES:Record<string,GuardianScene>={
   next:{pt:"Lexovila",en:"Lexoville",es:"Lexovilla"}
  },
  forest:{
-  id:"forest",background:"/worlds/03-forest/backgrounds/guardian-light.webp",map:"/worlds/03-forest/map/map.webp",spot:[92,44],
+  id:"forest",background:"/worlds/03-forest/backgrounds/guardian-light.webp",map:"/worlds/03-forest/map/map.webp",spot:[91,24],
   guardian:{image:"/worlds/03-forest/guardian/guardian.webp",portrait:"/worlds/03-forest/guardian/guardian-portrait.webp",name:{en:"The Clock Keeper",es:"El Guardián del Reloj"}},
   resident:{image:"/worlds/03-forest/guardian/hazel-rescued.webp",name:{en:"Hazel",es:"Avellana"}},
   lines:{en:{greeting:"I keep this clock. I have a prisoner.",no:"No!",thanks:"Thank you! Now the clock can move again!"},es:{greeting:"Cuido este reloj. Tengo a alguien prisionero.",no:"¡No!",thanks:"¡Gracias! ¡Ahora el reloj puede andar otra vez!"}},

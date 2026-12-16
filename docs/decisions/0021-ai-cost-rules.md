@@ -22,5 +22,6 @@ Chat aberto sem teto, voz após a promoção e loops de erro são os caminhos re
 - **Alerta:** o Estúdio avisa a 80% de qualquer teto; ao chegar a 100% a IA para e o app segue com texto autoral.
 - Os valores se revisam quando entrar o primeiro aluno que não seja Gui ou Tainara.
 
-## Pendências
-- Estender as travas de `lexorune_ai_pilot_reserve` (hoje só a conta do dono) a todos os alunos e aplicar os limites acima. Vale antes de abrir a IA a qualquer aluno: ainda não foi feito, e nenhum aluno está ligado à IA.
+## Implementação
+- Migração `20261216185000_ai_limits_all_students.sql`: `lexorune_ai_pilot_reserve` deixa de ser só da conta do dono e passa a recusar com `user_limit`, `user_tokens` e `house_tokens` (as funções de borda devolvem 429 com o código). `lexorune_ai_limits_today()` alimenta o painel do Estúdio (alerta a 80%, parada a 100%).
+- Pendente: rodar a migração (Gui) e mostrar `lexorune_ai_limits_today()` no painel do Estúdio. Nenhum aluno está ligado à IA; abrir a IA a alguém continua sendo decisão do Gui.

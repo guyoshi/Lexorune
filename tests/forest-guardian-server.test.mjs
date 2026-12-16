@@ -32,3 +32,12 @@ test("Forest guardian edge function and SQL stay staged and Forest-only",()=>{
  assert.equal(officialRevision,"forest-guardian-audio-v1");assert.ok(sql.includes("'forest-guardian-audio-v1'")&&sql.includes("false from unnest")&&sql.includes("must stay disabled"));
  assert.ok(!/guardian_assessment_receipts|update public\.guardian_assessment_contracts/.test(sql));
 });
+
+test("a tela do Guardião chama guardian-forest na Floresta e abre pela fase forest.boss", async () => {
+  const { readFileSync } = await import("node:fs");
+  const ui = readFileSync("src/OfficialGuardian.tsx", "utf8"), study = readFileSync("src/IslandStudy.tsx", "utf8"), map = readFileSync("src/ForestLearnerMap.tsx", "utf8");
+  assert.match(ui, /world==="forest"\?"guardian-forest":world==="village"\?"guardian-village":"guardian-official"/);
+  assert.match(ui, /total=world==="island"\?13:15/);
+  assert.match(study, /phaseId==="forest\.boss"[\s\S]{0,200}OfficialGuardian world="forest"/);
+  assert.match(map, /forest\.boss/);
+});

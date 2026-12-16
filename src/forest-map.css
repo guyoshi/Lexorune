@@ -1,2 +1,2 @@
-/* World 3 map reuses the Village map layout; only the landscape tint differs. */
-.forest-map>svg:first-child,.forest-map>.village-landscape{filter:hue-rotate(-55deg) saturate(1.15) brightness(.92)}
+/* World 3 map: own landscape art (public/worlds/03-forest/map/map.webp) on the shared Village map layout. */
+.village-map.forest-map{aspect-ratio:1672/941}
