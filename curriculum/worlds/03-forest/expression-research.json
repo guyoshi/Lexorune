@@ -1,0 +1,276 @@
+{
+  "schema": "lexorune.expression-research.v1",
+  "worldId": "forest",
+  "locales": {
+    "en-GB": {
+      "phaseReviews": [
+        {
+          "phaseId": "forest.time",
+          "decision": "new",
+          "note": "Revisão limitada às extras aprovadas; sem auditoria completa da fase. Frequência e validação regional pendentes.",
+          "candidateIds": [
+            "forest.extra.01"
+          ]
+        },
+        {
+          "phaseId": "forest.routine",
+          "decision": "new",
+          "note": "Revisão limitada às extras aprovadas; sem auditoria completa da fase. Frequência e validação regional pendentes.",
+          "candidateIds": [
+            "forest.extra.02"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "forest.extra.01",
+          "expression": "Hang on a sec.",
+          "meaning": "Pedir ao outro que espere um instante.",
+          "function": "Alguém chama enquanto você termina de ler as horas do relógio de madeira.",
+          "register": "informal, conversacional",
+          "phaseId": "forest.time",
+          "classification": "extra",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção por função e por dicionários; frequência oral regional ainda não medida em corpus."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.oxfordlearnersdictionaries.com/definition/english/hang-on",
+              "accessedOn": "2026-12-16",
+              "finding": "Entrada de dicionário: hang on, informal, esperar um instante.",
+              "limitations": "Dicionário; sem medida de frequência nem validação oral regional."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.dictionary.com/browse/hang%20on",
+              "accessedOn": "2026-12-16",
+              "finding": "Exemplos de uso de hang on em frases.",
+              "limitations": "Fonte americana usada só como contexto de uso; sem validação britânica."
+            }
+          ],
+          "introduction": "Um amigo chama e você pede um instante.",
+          "transfer": "Peça a um colega para esperar um minuto antes de sair.",
+          "review": "Responda a alguém que pergunta a hora enquanto você procura o relógio.",
+          "priorIds": []
+        },
+        {
+          "id": "forest.extra.02",
+          "expression": "I'm in a hurry.",
+          "meaning": "Dizer que se tem pressa ou que se está atrasado.",
+          "function": "O ônibus está para sair e você precisa ir.",
+          "register": "conversacional",
+          "phaseId": "forest.routine",
+          "classification": "extra",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção por função e por dicionários; frequência oral regional ainda não medida em corpus."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.oxfordlearnersdictionaries.com/definition/english/hurry_2",
+              "accessedOn": "2026-12-16",
+              "finding": "Entrada: in a hurry, com exemplos.",
+              "limitations": "Dicionário; sem medida de frequência nem validação oral regional."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.merriam-webster.com/dictionary/run%20late",
+              "accessedOn": "2026-12-16",
+              "finding": "Entrada: run late, com exemplos de uso.",
+              "limitations": "Cobre running late; não mede frequência."
+            }
+          ],
+          "introduction": "Você avisa que está com pressa antes de uma aula.",
+          "transfer": "Explique a um amigo que está atrasado para o trabalho.",
+          "review": "Diga a um colega que está com pressa de manhã.",
+          "priorIds": []
+        }
+      ]
+    },
+    "en-US": {
+      "phaseReviews": [
+        {
+          "phaseId": "forest.time",
+          "decision": "new",
+          "note": "Revisão limitada às extras aprovadas; sem auditoria completa da fase. Frequência e validação regional pendentes.",
+          "candidateIds": [
+            "forest.extra.01"
+          ]
+        },
+        {
+          "phaseId": "forest.routine",
+          "decision": "new",
+          "note": "Revisão limitada às extras aprovadas; sem auditoria completa da fase. Frequência e validação regional pendentes.",
+          "candidateIds": [
+            "forest.extra.02"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "forest.extra.01",
+          "expression": "Hang on a sec.",
+          "meaning": "Pedir ao outro que espere um instante.",
+          "function": "Alguém chama enquanto você termina de ler as horas do relógio de madeira.",
+          "register": "informal, conversacional",
+          "phaseId": "forest.time",
+          "classification": "extra",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção por função e por dicionários; frequência oral regional ainda não medida em corpus."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.merriam-webster.com/dictionary/hold%2Fhang%20on%20a%20minute",
+              "accessedOn": "2026-12-16",
+              "finding": "Entrada: hold/hang on a minute, informal.",
+              "limitations": "Dicionário; sem medida de frequência nem validação oral regional."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.dictionary.com/browse/hang%20on",
+              "accessedOn": "2026-12-16",
+              "finding": "Exemplos de uso de hang on em frases.",
+              "limitations": "Sem medida de frequência."
+            }
+          ],
+          "introduction": "Um amigo chama e você pede um instante.",
+          "transfer": "Peça a um colega para esperar um minuto antes de sair.",
+          "review": "Responda a alguém que pergunta a hora enquanto você procura o relógio.",
+          "priorIds": []
+        },
+        {
+          "id": "forest.extra.02",
+          "expression": "I'm in a hurry.",
+          "meaning": "Dizer que se tem pressa ou que se está atrasado.",
+          "function": "O ônibus está para sair e você precisa ir.",
+          "register": "conversacional",
+          "phaseId": "forest.routine",
+          "classification": "extra",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção por função e por dicionários; frequência oral regional ainda não medida em corpus."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.merriam-webster.com/dictionary/in%20a%20hurry",
+              "accessedOn": "2026-12-16",
+              "finding": "Entrada: in a hurry.",
+              "limitations": "Dicionário; sem medida de frequência nem validação oral regional."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.oxfordlearnersdictionaries.com/definition/english/hurry_2",
+              "accessedOn": "2026-12-16",
+              "finding": "Exemplos de in a hurry em frases.",
+              "limitations": "Dicionário britânico usado só como contexto; sem medida de frequência."
+            }
+          ],
+          "introduction": "Você avisa que está com pressa antes de uma aula.",
+          "transfer": "Explique a um amigo que está atrasado para o trabalho.",
+          "review": "Diga a um colega que está com pressa de manhã.",
+          "priorIds": []
+        }
+      ]
+    },
+    "es-ES": {
+      "phaseReviews": [
+        {
+          "phaseId": "forest.time",
+          "decision": "new",
+          "note": "Revisão limitada às extras aprovadas; sem auditoria completa da fase. Frequência e validação regional pendentes.",
+          "candidateIds": [
+            "forest.extra.01"
+          ]
+        },
+        {
+          "phaseId": "forest.routine",
+          "decision": "new",
+          "note": "Revisão limitada às extras aprovadas; 'Se me hace tarde' está documentada, mas o uso na Espanha não foi confirmado: a extra ensina 'Tengo prisa' como núcleo e 'Se me hace tarde' só como variante a validar.",
+          "candidateIds": [
+            "forest.extra.02"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "id": "forest.extra.01",
+          "expression": "Un momentito.",
+          "meaning": "Pedir ao outro que espere um instante.",
+          "function": "Alguém chama enquanto você termina de ler as horas do relógio de madeira.",
+          "register": "conversacional, diminutivo afetuoso",
+          "phaseId": "forest.time",
+          "classification": "extra",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção por função e por dicionários; frequência oral regional ainda não medida em corpus."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.rae.es/dpd/enseguida",
+              "accessedOn": "2026-12-16",
+              "finding": "DPD/RAE: 'enseguida' como advérbio de tempo imediato (par da extra).",
+              "limitations": "Cobre 'enseguida', não 'momentito'."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.spanishdict.com/translate/momentito",
+              "accessedOn": "2026-12-16",
+              "finding": "Tradução e exemplos de 'momentito'.",
+              "limitations": "Dicionário bilíngue; sem medida de frequência nem confirmação regional de ES-ES."
+            }
+          ],
+          "introduction": "Um amigo chama e você pede um instante.",
+          "transfer": "Peça a um colega para esperar um momento antes de sair.",
+          "review": "Responda a quem pergunta a hora enquanto você procura o relógio.",
+          "priorIds": []
+        },
+        {
+          "id": "forest.extra.02",
+          "expression": "Tengo prisa.",
+          "meaning": "Dizer que se tem pressa; 'Se me hace tarde' diz que está ficando tarde.",
+          "function": "O ônibus está para sair e você precisa ir.",
+          "register": "conversacional",
+          "phaseId": "forest.routine",
+          "classification": "extra",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Seleção por função e por dicionários; frequência oral regional ainda não medida em corpus."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.rae.es/diccionario-estudiante/prisa",
+              "accessedOn": "2026-12-16",
+              "finding": "Diccionario del estudiante (RAE): 'Me voy, que tengo prisa.'",
+              "limitations": "Cobre 'tengo prisa'; não cobre 'se me hace tarde'."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.spanishdict.com/translate/se%20me%20hace%20tarde",
+              "accessedOn": "2026-12-16",
+              "finding": "Tradução e exemplos de 'se me hace tarde'.",
+              "limitations": "Fonte única para essa variante; uso na Espanha não confirmado, validação regional pendente."
+            }
+          ],
+          "introduction": "Você avisa que está com pressa antes de uma aula.",
+          "transfer": "Explique a um amigo que está atrasado para o trabalho.",
+          "review": "Diga a um colega que está com pressa de manhã.",
+          "priorIds": []
+        }
+      ]
+    }
+  }
+}
