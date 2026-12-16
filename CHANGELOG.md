@@ -1,4 +1,7 @@
 # Changelog
+## 16/12/2026 — Som de abertura só na tela da aventura
+- O som de abrir do app (`app-opening`) agora só toca quando a tela da aventura carrega com os dados da jornada; cadastro, criação de aventura e login não armam mais o som.
+- `LearnerApp` deixou de armar o som; `AdventureHome` continua armando depois de dois frames, uma vez por carregamento e sem repetição ao navegar. Teste `tests/learner-opening.test.mjs` atualizado; conferir o som no aparelho (item "Som de abertura só na tela da aventura" no checklist do Estúdio).
 ## 16/12/2026 — Documentação: teste passa a exigir a linha de status
 - `tests/documentation-governance.test.mjs` ganhou o teste “every active docs page states its status”: toda página ativa de `docs/` (fora `docs/history/`) precisa de uma linha `Status:`/`Estado` com `:` ou `—` entre as dez primeiras linhas; contraprova feita com um documento temporário sem status, que falhou com “needs a Status line under the title”.
 - `DOCUMENTATION_STANDARD` (Verificações automatizadas) registra a nova verificação; nenhum documento normativo de conteúdo mudou.
