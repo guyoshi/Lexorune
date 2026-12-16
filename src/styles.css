@@ -943,3 +943,5 @@ html[data-perf="lite"] .unlock-news{animation:unlock-news-hold 3.2s linear both}
 .quiet-link{text-align:center}.quiet-link button{background:none;border:0;box-shadow:none;text-decoration:underline;font-size:.85rem;min-height:36px;padding:4px 8px;opacity:.85}
 .header-flag{display:inline-flex;align-items:center;margin-right:6px}.header-flag img{border-radius:3px;display:block}
 .adventure-dashboard .world-info>h3{order:-1}
+.map-heading .map-daily-review{order:-1;margin-right:auto}
+.adventure-dashboard .home-lexo{min-height:92px}
