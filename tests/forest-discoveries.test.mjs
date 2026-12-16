@@ -22,6 +22,6 @@ test("phonetic secret only reuses sentences already taught in the forest banks",
 });
 test("researched expressions are the ones taught in the extras",()=>{
  const r=JSON.parse(readFileSync("curriculum/worlds/03-forest/expression-research.json","utf8"));
- for(const l of active){const ids=r.locales[l].candidates.map(c=>c.id);assert.deepEqual(ids.sort(),["forest.extra.01","forest.extra.02"]);
-  for(const c of r.locales[l].candidates){assert.ok(forestExpressions(c.id,l).some(x=>x.text.replace(/[.!?]/g,"").toLowerCase()===c.expression.replace(/[.!?]/g,"").toLowerCase()),l+c.id);}}
+ for(const l of active){const extras=r.locales[l].candidates.filter(c=>c.classification==="extra");assert.deepEqual(extras.map(c=>c.id).sort(),["forest.extra.01","forest.extra.02"]);
+  for(const c of extras){assert.ok(forestExpressions(c.id,l).some(x=>x.text.replace(/[.!?]/g,"").toLowerCase()===c.expression.replace(/[.!?]/g,"").toLowerCase()),l+c.id);}}
 });

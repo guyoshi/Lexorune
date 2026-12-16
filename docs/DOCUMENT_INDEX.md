@@ -151,6 +151,7 @@ Base Git d48e76dd50d2dc99c7f1d374a215f50303db2c23; inventário de caminhos, não
 - [technical/FISH_AUDIO.md](technical/FISH_AUDIO.md)
 - [technical/GITHUB_SETUP.md](technical/GITHUB_SETUP.md)
 - [technical/HISTORY_CLEANUP.md](technical/HISTORY_CLEANUP.md)
+- [management/PRE_LAUNCH_CHECKLIST.md](management/PRE_LAUNCH_CHECKLIST.md)
 - [technical/LEGACY_AUDIT.md](technical/LEGACY_AUDIT.md)
 - [technical/LEXO_CHAT_AND_MEMORY.md](technical/LEXO_CHAT_AND_MEMORY.md)
 - [technical/MCP_LEXORUNE.md](technical/MCP_LEXORUNE.md)

@@ -19,6 +19,36 @@
           "candidateIds": [
             "forest.extra.02"
           ]
+        },
+        {
+          "phaseId": "forest.now",
+          "decision": "new",
+          "note": "Revisão limitada a um candidato; fase não auditada por completo.",
+          "candidateIds": [
+            "f-core-waiting"
+          ]
+        },
+        {
+          "phaseId": "forest.weather",
+          "decision": "new",
+          "note": "Revisão limitada a um candidato; fase não auditada por completo.",
+          "candidateIds": [
+            "f-core-weather"
+          ]
+        },
+        {
+          "phaseId": "forest.schedule",
+          "decision": "new",
+          "note": "Revisão limitada a um candidato; fase não auditada por completo.",
+          "candidateIds": [
+            "f-core-finish"
+          ]
+        },
+        {
+          "phaseId": "forest.pronunciation",
+          "decision": "no-new",
+          "note": "Fase de sons (-s, schwa, -teen/-ty): não ensina expressão nova; as frases usadas já são ensinadas nas fases anteriores.",
+          "candidateIds": []
         }
       ],
       "candidates": [
@@ -89,6 +119,108 @@
           "transfer": "Explique a um amigo que está atrasado para o trabalho.",
           "review": "Diga a um colega que está com pressa de manhã.",
           "priorIds": []
+        },
+        {
+          "id": "f-core-waiting",
+          "expression": "I'm waiting for the bus.",
+          "meaning": "Dizer que se espera o ônibus agora.",
+          "function": "Você está no ponto e avisa o que está fazendo.",
+          "register": "neutro",
+          "phaseId": "forest.now",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. 'wait for' é a preposição correta em ambas as variedades."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.oxfordlearnersdictionaries.com/definition/english/wait_1",
+              "accessedOn": "2026-12-16",
+              "finding": "Entrada wait: 'wait for somebody/something' e o exemplo 'to wait for a bus'.",
+              "limitations": "Dicionário britânico; sem medida de frequência."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.merriam-webster.com/simple/wait",
+              "accessedOn": "2026-12-16",
+              "finding": "Dicionário de aprendizes: 'while waiting for the bus' e 'Wait for me!'.",
+              "limitations": "Fonte americana; sem medida de frequência."
+            }
+          ],
+          "introduction": "Você está no ponto e diz o que está fazendo.",
+          "transfer": "Um amigo liga e você diz que espera o ônibus.",
+          "review": "Na conversa sobre o dia, diga que espera alguém ou algo.",
+          "priorIds": []
+        },
+        {
+          "id": "f-core-weather",
+          "expression": "What's the weather like?",
+          "meaning": "Perguntar como está o tempo.",
+          "function": "Antes de sair, você pergunta ao amigo como está lá fora.",
+          "register": "neutro",
+          "phaseId": "forest.weather",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.oxfordlearnersdictionaries.com/definition/english/weather?q=weather",
+              "accessedOn": "2026-12-16",
+              "finding": "Entrada weather com o exemplo 'What's the weather like?'.",
+              "limitations": "Sem medida de frequência."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.cambridgeenglish.org/learning-english/parents-and-children/activities-for-children/a1-level/m-rw-05-whats-the-weather-like",
+              "accessedOn": "2026-12-16",
+              "finding": "Atividade Cambridge English nível A1 intitulada 'What's the weather like?'.",
+              "limitations": "Confirma o nível A1; a página mostra só o título, não exemplos de uso."
+            }
+          ],
+          "introduction": "Antes de sair, você pergunta como está o tempo.",
+          "transfer": "Um colega está em outra cidade e você pergunta o tempo lá.",
+          "review": "Na conversa de manhã, pergunte o tempo e responda.",
+          "priorIds": []
+        },
+        {
+          "id": "f-core-finish",
+          "expression": "What time does it finish?",
+          "meaning": "Perguntar a que horas algo termina.",
+          "function": "Você pergunta a hora do fim de uma aula ou filme.",
+          "register": "neutro",
+          "phaseId": "forest.schedule",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. 'end' também é aceito; em contexto de evento ambos servem."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://learnercraft.github.io/docugrammar/english-grammar/egt/easily-confused-words/Endorfinish",
+              "accessedOn": "2026-12-16",
+              "finding": "Exemplo 'What time does the film finish?' para eventos que terminam; end e finish são intercambiáveis aí.",
+              "limitations": "Cópia de gramática de aprendizes em site de terceiros; confirmar na fonte original."
+            },
+            {
+              "kind": "context",
+              "url": "https://eslbuzz.com/the-difference-between-end-and-finish/",
+              "accessedOn": "2026-12-16",
+              "finding": "Explica que um evento agendado 'ends' e que 'finish' marca a conclusão de uma tarefa.",
+              "limitations": "Material didático não acadêmico; sem medida de frequência."
+            }
+          ],
+          "introduction": "Você pergunta a hora de fim de uma aula.",
+          "transfer": "Pergunte ao organizador a que horas o evento termina.",
+          "review": "No horário do parque, pergunte quando o evento termina.",
+          "priorIds": []
         }
       ]
     },
@@ -109,6 +241,36 @@
           "candidateIds": [
             "forest.extra.02"
           ]
+        },
+        {
+          "phaseId": "forest.now",
+          "decision": "new",
+          "note": "Revisão limitada a um candidato; fase não auditada por completo.",
+          "candidateIds": [
+            "f-core-waiting"
+          ]
+        },
+        {
+          "phaseId": "forest.weather",
+          "decision": "new",
+          "note": "Revisão limitada a um candidato; fase não auditada por completo.",
+          "candidateIds": [
+            "f-core-weather"
+          ]
+        },
+        {
+          "phaseId": "forest.schedule",
+          "decision": "new",
+          "note": "Revisão limitada a um candidato; fase não auditada por completo.",
+          "candidateIds": [
+            "f-core-finish"
+          ]
+        },
+        {
+          "phaseId": "forest.pronunciation",
+          "decision": "no-new",
+          "note": "Fase de sons (-s, schwa, -teen/-ty): não ensina expressão nova; as frases usadas já são ensinadas nas fases anteriores.",
+          "candidateIds": []
         }
       ],
       "candidates": [
@@ -179,6 +341,108 @@
           "transfer": "Explique a um amigo que está atrasado para o trabalho.",
           "review": "Diga a um colega que está com pressa de manhã.",
           "priorIds": []
+        },
+        {
+          "id": "f-core-waiting",
+          "expression": "I'm waiting for the bus.",
+          "meaning": "Dizer que se espera o ônibus agora.",
+          "function": "Você está no ponto e avisa o que está fazendo.",
+          "register": "neutro",
+          "phaseId": "forest.now",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. 'wait for' é a preposição correta em ambas as variedades."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.oxfordlearnersdictionaries.com/definition/english/wait_1",
+              "accessedOn": "2026-12-16",
+              "finding": "Entrada wait: 'wait for somebody/something' e o exemplo 'to wait for a bus'.",
+              "limitations": "Dicionário britânico; sem medida de frequência."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.merriam-webster.com/simple/wait",
+              "accessedOn": "2026-12-16",
+              "finding": "Dicionário de aprendizes: 'while waiting for the bus' e 'Wait for me!'.",
+              "limitations": "Fonte americana; sem medida de frequência."
+            }
+          ],
+          "introduction": "Você está no ponto e diz o que está fazendo.",
+          "transfer": "Um amigo liga e você diz que espera o ônibus.",
+          "review": "Na conversa sobre o dia, diga que espera alguém ou algo.",
+          "priorIds": []
+        },
+        {
+          "id": "f-core-weather",
+          "expression": "What's the weather like?",
+          "meaning": "Perguntar como está o tempo.",
+          "function": "Antes de sair, você pergunta ao amigo como está lá fora.",
+          "register": "neutro",
+          "phaseId": "forest.weather",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.oxfordlearnersdictionaries.com/definition/english/weather?q=weather",
+              "accessedOn": "2026-12-16",
+              "finding": "Entrada weather com o exemplo 'What's the weather like?'.",
+              "limitations": "Sem medida de frequência."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.cambridgeenglish.org/learning-english/parents-and-children/activities-for-children/a1-level/m-rw-05-whats-the-weather-like",
+              "accessedOn": "2026-12-16",
+              "finding": "Atividade Cambridge English nível A1 intitulada 'What's the weather like?'.",
+              "limitations": "Confirma o nível A1; a página mostra só o título, não exemplos de uso."
+            }
+          ],
+          "introduction": "Antes de sair, você pergunta como está o tempo.",
+          "transfer": "Um colega está em outra cidade e você pergunta o tempo lá.",
+          "review": "Na conversa de manhã, pergunte o tempo e responda.",
+          "priorIds": []
+        },
+        {
+          "id": "f-core-finish",
+          "expression": "What time does it finish?",
+          "meaning": "Perguntar a que horas algo termina.",
+          "function": "Você pergunta a hora do fim de uma aula ou filme.",
+          "register": "neutro",
+          "phaseId": "forest.schedule",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. 'end' também é aceito; em contexto de evento ambos servem."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://learnercraft.github.io/docugrammar/english-grammar/egt/easily-confused-words/Endorfinish",
+              "accessedOn": "2026-12-16",
+              "finding": "Exemplo 'What time does the film finish?' para eventos que terminam; end e finish são intercambiáveis aí.",
+              "limitations": "Cópia de gramática de aprendizes em site de terceiros; confirmar na fonte original."
+            },
+            {
+              "kind": "context",
+              "url": "https://eslbuzz.com/the-difference-between-end-and-finish/",
+              "accessedOn": "2026-12-16",
+              "finding": "Explica que um evento agendado 'ends' e que 'finish' marca a conclusão de uma tarefa.",
+              "limitations": "Material didático não acadêmico; sem medida de frequência."
+            }
+          ],
+          "introduction": "Você pergunta a hora de fim de uma aula.",
+          "transfer": "Pergunte ao organizador a que horas o evento termina.",
+          "review": "No horário do parque, pergunte quando o evento termina.",
+          "priorIds": []
         }
       ]
     },
@@ -199,6 +463,44 @@
           "candidateIds": [
             "forest.extra.02"
           ]
+        },
+        {
+          "phaseId": "forest.frequency",
+          "decision": "new",
+          "note": "Revisão limitada a um candidato; fase não auditada por completo.",
+          "candidateIds": [
+            "f-core-once"
+          ]
+        },
+        {
+          "phaseId": "forest.likes",
+          "decision": "new",
+          "note": "Revisão limitada a um candidato; fase não auditada por completo.",
+          "candidateIds": [
+            "f-core-metoo"
+          ]
+        },
+        {
+          "phaseId": "forest.weather",
+          "decision": "new",
+          "note": "Revisão limitada a um candidato com evidência ainda insuficiente.",
+          "candidateIds": [
+            "f-core-weather-es"
+          ]
+        },
+        {
+          "phaseId": "forest.reflexive",
+          "decision": "new",
+          "note": "Revisão limitada a um candidato com evidência ainda insuficiente.",
+          "candidateIds": [
+            "f-core-reflexive"
+          ]
+        },
+        {
+          "phaseId": "forest.thirdperson",
+          "decision": "no-new",
+          "note": "Sem expressão nova selecionada: o candidato 'coger el autobús' ficou adiado (decisão de Gui sobre tomar/coger em es-ES).",
+          "candidateIds": []
         }
       ],
       "candidates": [
@@ -268,6 +570,162 @@
           "introduction": "Você avisa que está com pressa antes de uma aula.",
           "transfer": "Explique a um amigo que está atrasado para o trabalho.",
           "review": "Diga a um colega que está com pressa de manhã.",
+          "priorIds": []
+        },
+        {
+          "id": "f-core-once",
+          "expression": "Una vez por semana.",
+          "meaning": "Dizer quantas vezes por semana se faz algo.",
+          "function": "Alguém pergunta com que frequência você estuda.",
+          "register": "neutro",
+          "phaseId": "forest.frequency",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. 'Una vez a la semana' e 'por semana' são ambas válidas segundo a RAE."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.rae.es/gtg/adverbio-de-frecuencia",
+              "accessedOn": "2026-12-16",
+              "finding": "Gramática RAE: 'dos días a la semana (o por semana)' expressa frequência.",
+              "limitations": "Cobre a estrutura geral; não mede frequência de uso."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.spanishdict.com/translate/una%20vez%20a%20la%20semana",
+              "accessedOn": "2026-12-16",
+              "finding": "'Una vez a la semana' e 'una vez por semana' aparecem como traduções de once a week, com exemplos.",
+              "limitations": "Dicionário bilíngue; sem medida de frequência. Ambas as formas são válidas; 'a la semana' é a mais citada."
+            }
+          ],
+          "introduction": "Alguém pergunta com que frequência você estuda.",
+          "transfer": "Diga ao amigo quantas vezes por semana vai ao parque.",
+          "review": "Na rotina da semana, diga uma frequência com 'una vez'.",
+          "priorIds": []
+        },
+        {
+          "id": "f-core-metoo",
+          "expression": "¡A mí también!",
+          "meaning": "Concordar com o gosto de outra pessoa.",
+          "function": "Alguém diz que gosta de música e você concorda.",
+          "register": "conversacional",
+          "phaseId": "forest.likes",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.rae.es/dpd/tambi%C3%A9n",
+              "accessedOn": "2026-12-16",
+              "finding": "DPD: 'también' indica que algo se soma ao que foi dito antes.",
+              "limitations": "Não descreve a fórmula 'a mí también' em si."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.dictionary.com/culture/translations/yo-tambien",
+              "accessedOn": "2026-12-16",
+              "finding": "'Yo también' funciona como concordância ('me too', 'same here'); usada por falantes de todas as idades.",
+              "limitations": "Descreve 'yo también' e cita uso em países americanos; 'a mí también' é a forma com preposição para gosto, não coberta por essa fonte."
+            }
+          ],
+          "introduction": "Alguém diz que gosta de música e você concorda.",
+          "transfer": "Um colega diz que odeia madrugar e você concorda.",
+          "review": "Na conversa de gostos, concorde duas vezes.",
+          "priorIds": []
+        },
+        {
+          "id": "f-core-weather-es",
+          "expression": "¿Qué tiempo hace?",
+          "meaning": "Perguntar como está o tempo.",
+          "function": "Antes de sair, você pergunta como está lá fora.",
+          "register": "neutro",
+          "phaseId": "forest.weather",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. Evidência independente ainda insuficiente."
+          },
+          "evidence": [
+            {
+              "kind": "context",
+              "url": "https://www.spanishdict.com/translate/What's%20the%20weather%20like%3F",
+              "accessedOn": "2026-12-16",
+              "finding": "Traduz 'What's the weather like?' como '¿Qué tiempo hace?', com exemplo 'Hace sol'.",
+              "limitations": "Fonte única; falta referência normativa independente (RAE ou equivalente)."
+            }
+          ],
+          "introduction": "Antes de sair, você pergunta como está o tempo.",
+          "transfer": "Um colega está em outra cidade e você pergunta o tempo.",
+          "review": "Na conversa de manhã, pergunte e responda sobre o tempo.",
+          "priorIds": []
+        },
+        {
+          "id": "f-core-reflexive",
+          "expression": "Me levanto a las siete.",
+          "meaning": "Dizer a hora em que se levanta da cama.",
+          "function": "Você conta a hora em que acorda e se levanta.",
+          "register": "neutro",
+          "phaseId": "forest.reflexive",
+          "classification": "core",
+          "status": "selected",
+          "frequency": {
+            "status": "pending",
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. Evidência independente ainda insuficiente."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.rae.es/gtg/verbo-pronominal",
+              "accessedOn": "2026-12-16",
+              "finding": "Gramática RAE: 'levantarse' é pronominal; 'Yo me canso' ilustra o pronome concordando com o sujeito.",
+              "limitations": "A página usa 'cansarse' como modelo, não 'levantarse'; o par levantar/levantarse é citado como exemplo de verbo com uso pronominal e não pronominal."
+            }
+          ],
+          "introduction": "Você conta a hora em que se levanta.",
+          "transfer": "Pergunte a um amigo a que horas se levanta.",
+          "review": "Na rotina, diga que se levanta e que ela se levanta mais cedo.",
+          "priorIds": []
+        },
+        {
+          "id": "f-core-bus-es",
+          "expression": "Él coge el autobús.",
+          "meaning": "Dizer que alguém usa o ônibus; na Espanha o verbo usual é coger, e tomar é a alternativa neutra.",
+          "function": "Você conta como ele vai ao trabalho.",
+          "register": "neutro",
+          "phaseId": "forest.thirdperson",
+          "classification": "core",
+          "status": "deferred",
+          "frequency": {
+            "status": "pending",
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. Decisão pendente de Gui: o conteúdo atual diz 'toma el autobús' (neutro e entendido na Espanha); 'coge' é o verbo usual lá segundo a RAE e dicionários, mas é evitado na América (es-MX congelado)."
+          },
+          "evidence": [
+            {
+              "kind": "reference",
+              "url": "https://www.rae.es/diccionario-estudiante/coger",
+              "accessedOn": "2026-12-16",
+              "finding": "Diccionario del estudiante (RAE): acepção 'hacer uso de un vehículo', exemplo 'Suele coger el autobús de las siete y media'.",
+              "limitations": "A entrada não marca a restrição regional do verbo; usada aqui só como evidência da construção."
+            },
+            {
+              "kind": "context",
+              "url": "https://www.spanishdict.com/compare/ride%20the%20bus/take%20the%20bus",
+              "accessedOn": "2026-12-16",
+              "finding": "Mostra 'coger el autobús' e 'tomar el autobús' como equivalentes de take the bus.",
+              "limitations": "Fonte bilíngue; as notas sobre o uso na Espanha vêm de fóruns e blogs e não foram aceitas como evidência."
+            }
+          ],
+          "introduction": "Você conta como ele vai ao trabalho.",
+          "transfer": "Diga como sua colega chega à escola.",
+          "review": "Na rotina dele, diga como vai ao trabalho.",
           "priorIds": []
         }
       ]
