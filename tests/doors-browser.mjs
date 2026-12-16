@@ -6,6 +6,17 @@ for(let n=0;n<40;n++){try{if((await fetch(url)).ok)break;}catch{}await new Promi
 const browser=await chromium.launch({channel:"chrome",headless:true});
 try{await Promise.all(["en-GB","en-US","es-ES"].map(async(locale,k)=>{
  const p=await browser.newPage({viewport:k===1?{width:1280,height:800}:{width:360,height:640},reducedMotion:"reduce"});
+ await p.addInitScript(()=>{
+  const names=new WeakMap(),raw=Response.prototype.arrayBuffer,decode=AudioContext.prototype.decodeAudioData,start=AudioBufferSourceNode.prototype.start;
+  window.gameCues=[];
+  Response.prototype.arrayBuffer=async function(){const bytes=await raw.call(this);names.set(bytes,this.url.split("/").pop());return bytes;};
+  AudioContext.prototype.decodeAudioData=async function(bytes,...args){const result=await decode.call(this,bytes,...args);names.set(result,names.get(bytes));return result;};
+  AudioBufferSourceNode.prototype.start=function(...args){
+   const name=names.get(this.buffer);
+   if(["cd-tick.mp3","games-start.mp3","games-end.mp3","games-results.mp3"].includes(name))window.gameCues.push(name);
+   return start.apply(this,args);
+  };
+ });
  const errors=[];p.on("pageerror",e=>errors.push(e.message));
  p.setDefaultTimeout(9000);
  await p.route("https://**/*",r=>r.abort());
@@ -63,6 +74,8 @@ try{await Promise.all(["en-GB","en-US","es-ES"].map(async(locale,k)=>{
  }
  await p.getByText("Fim!",{exact:true}).waitFor();await p.getByText("1/5",{exact:true}).waitFor();
  await p.locator(".hunt-result .secondary").click();await p.locator("button.room-item").first().waitFor();
+ const sequence=["cd-tick.mp3","cd-tick.mp3","cd-tick.mp3","games-start.mp3","games-end.mp3","games-results.mp3"];
+ assert.deepEqual(await p.evaluate(()=>window.gameCues),[...sequence,...sequence]);
  assert.deepEqual(errors,[]);console.log("PASS",locale,"learning, countdown, five rooms, replay, loss, artwork, results, exit");
  }catch(e){console.error(locale,await p.locator("body").innerText(),errors);await p.screenshot({path:"doors-"+locale+".png"});throw e;}
 }));}finally{await browser.close();}

@@ -1,4 +1,6 @@
 # Changelog
+## 16/12/2026 — Portas Encantadas
+- Salão de Jogos da Vila em prévia, prática guiada, cinco salas, três corações e Lexo fugindo da galinha. Reutiliza a contagem e os sons do Salão. [Ficha](docs/game/MINIGAMES_CATALOG.md).
 ## 11/12/2026 — Feedback, voltar padrão, vídeos no app
 - Cinema (filmes ao vivo): ±5 s não reinicia mais (o áudio é carregado como Blob, sem depender de Range do servidor); voltar (chevron) também na tela cheia real; ao entrar em tela cheia o app trava a orientação em horizontal onde o navegador permite, e na tela cheia simulada (iOS) em pé o filme gira para deitado.
 - Filme "Welcome to our village": falas do Lexo (L01, L16) agora com a voz oficial do Lexo (en-US e es-MX; es-MX usa por ora a voz es-ES). Sons dos filmes em `assets/films/_shared/audio` (Opus/WebM, reutilizáveis).
