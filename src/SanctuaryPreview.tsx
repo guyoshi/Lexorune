@@ -118,9 +118,9 @@ export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,
 type Face={style:CSSProperties};
 const portraitOrder:ResidentId[]=["rabbit","dog","squirrel","cat","camel","goat","butterfly","otter","beaver","wolf","elephant","parrot","octopus","raven","owl"];
 function faceOf(id:ResidentId):Face{
- if(id==="octopus")return {style:{backgroundImage:'url("/worlds/02-village/lexovila/npc/faces/octopus-portrait.png")',backgroundSize:"cover",backgroundPosition:"center"}};
+ if(id==="octopus")return {style:{backgroundImage:'url("/worlds/02-village/lexovila/npc/faces/octopus-portrait.webp")',backgroundSize:"cover",backgroundPosition:"center"}};
  const cell=portraitOrder.indexOf(id);
- return {style:{backgroundImage:'url("/worlds/02-village/lexovila/npc/faces/portrait-atlas.png")',backgroundSize:"500% 300%",backgroundPosition:`${(cell%5)*25}% ${Math.floor(cell/5)*50}%`}};
+ return {style:{backgroundImage:'url("/worlds/02-village/lexovila/npc/faces/portrait-atlas.webp")',backgroundSize:"500% 300%",backgroundPosition:`${(cell%5)*25}% ${Math.floor(cell/5)*50}%`}};
 }
 function Actor({world,resident,atlas,src,paused,picked,zoom,label,relevant,onSelect,onTalk,onInfo,talkLabel,infoLabel,positionRef}:{world:VillageLayout;resident:VillageResident;atlas:Atlas;src:string;paused:boolean;picked:boolean;zoom:number;label:string;relevant:boolean;onSelect:()=>void;onTalk:()=>void;onInfo:()=>void;talkLabel:string;infoLabel:string;positionRef?:{current:Point}}){
  const route=useMemo(()=>residentRoute(world,resident),[world,resident]),time=useRef(routePhase(resident.id)),[pose,setPose]=useState(()=>patrolPosition(route,time.current));

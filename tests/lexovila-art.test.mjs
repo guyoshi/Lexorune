@@ -43,15 +43,8 @@ test('all 15 residents have distinct directional sprites and homes; side benches
  for(const r of map.residents){
   assert.equal(homes.filter(h=>h.id===r.home&&h.resident===r.id).length,1,r.id);
   if(r.id==='rabbit'){assert.ok(r.sprite.endsWith('rabbit.webp'));continue;}
-  if(r.sprite.endsWith('.webp')){const w=readFileSync(new URL(r.sprite,new URL('map/layout.json',root)));assert.equal(w.toString('ascii',0,4),'RIFF');assert.equal(w.toString('ascii',8,12),'WEBP');continue;}
-  if(r.id==='octopus'){
-   assert.ok(r.sprite.endsWith('octopus.png'));
-   const png=readFileSync(new URL(r.sprite,new URL('map/layout.json',root)));
-   assert.equal(png.toString('hex',0,8),'89504e470d0a1a0a');
-   assert.equal(png.readUInt32BE(16),1086);
-   assert.equal(png.readUInt32BE(20),1448);
-   continue;
-  }
+  if(r.sprite.endsWith('.webp')){const w=readFileSync(new URL(r.sprite,new URL('map/layout.json',root)));assert.equal(w.toString('ascii',0,4),'RIFF');assert.equal(w.toString('ascii',8,12),'WEBP');if(r.id==='octopus'){assert.ok(r.sprite.endsWith('octopus.webp'));assert.equal(w.toString('ascii',12,16),'VP8X');assert.equal(w.readUIntLE(24,3)+1,1086);assert.equal(w.readUIntLE(27,3)+1,1448);}continue;}
+
   const svg=readFileSync(new URL(r.sprite,new URL('map/layout.json',root)),'utf8');
   assert.match(svg,/width="192" height="256"/);
   assert.equal((svg.match(/<g transform="translate\(/g)||[]).length,12,r.id);

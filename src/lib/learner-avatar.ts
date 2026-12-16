@@ -16,7 +16,7 @@ export const avatarAtlasCells:Record<Exclude<AvatarFace,"lexo">,readonly [number
  elephant:[0,2],parrot:[1,2],octopus:[2,2],raven:[3,2],owl:[4,2]
 };
 export function avatarAtlasCell(face:AvatarFace){return face==="lexo"?null:avatarAtlasCells[face];}
-export function avatarPath(face:AvatarFace){return face==="lexo"?"/mascot/lexo-head.webp":"/worlds/02-village/lexovila/npc/faces/portrait-atlas.png";}
+export function avatarPath(face:AvatarFace){return face==="lexo"?"/mascot/lexo-head.webp":"/worlds/02-village/lexovila/npc/faces/portrait-atlas.webp";}
 export function readAvatar(user:string){try{return parseAvatar(JSON.parse(localStorage.getItem(avatarKey(user))??"null"));}catch{return avatarDefault;}}
 export function saveAvatar(user:string,value:AvatarChoice){try{localStorage.setItem(avatarKey(user),JSON.stringify(parseAvatar(value)));window.dispatchEvent(new Event("lexorune:avatar"));return true;}catch{return false;}}
 

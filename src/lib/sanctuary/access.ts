@@ -16,4 +16,17 @@ export function eligibleSanctuaryLayers(count:number,layers:readonly SanctuaryLa
  return approved.some(l=>l.id==="base"&&l.minimum===1)?approved:[];
 }
 
+// Trilha por faixa de moradores resgatados: cada arquivo é uma mixagem completa (-14 LUFS), então toca UMA por vez (troca com crossfade), nunca empilhada.
+export type SanctuaryTrack={id:"base"|"harmony"|"rhythm"|"full";minimum:number;url:string};
+export const sanctuaryTracks:readonly SanctuaryTrack[]=[
+ {id:"base",minimum:1,url:"/audio/music/lexovila/base.webm"},
+ {id:"harmony",minimum:4,url:"/audio/music/lexovila/harmony.webm"},
+ {id:"rhythm",minimum:7,url:"/audio/music/lexovila/rhythm.webm"},
+ {id:"full",minimum:12,url:"/audio/music/lexovila/full.webm"}
+];
+export function sanctuaryTrack(count:number,tracks:readonly SanctuaryTrack[]=sanctuaryTracks){
+ if(!Number.isInteger(count)||count<1)return null;
+ return [...tracks].reverse().find(t=>t.minimum<=count)??null;
+}
+
 export function hasVerifiedFirstRescue(rows:unknown,locale:string){return Array.isArray(rows)&&rows.some(r=>r&&typeof r==="object"&&r.world_id==="island"&&r.resident_id==="rabbit"&&r.target_locale===locale&&r.next_world_id==="village"&&typeof r.rescued_at==="string"&&Number.isFinite(Date.parse(r.rescued_at)));}
