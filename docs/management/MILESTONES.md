@@ -457,3 +457,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Gui aprovou a regra de todos os jogos até o Mundo 6, os totais de níveis por jogo e a distribuição de livros/filmes. `ACERVO_E_JOGOS_POR_MUNDO.md` ganhou a fase de liberação de cada jogo/nível (4b) e a proposta da Discoteca musical (7, I-076): Cidade após `city.places`, 24 faixas por língua distribuídas por mundo.
 
 - Nomes PT alterados para evitar repetição/confusão: Corrente da Memória → Corrente de Frases; Mercador Misterioso → Baú das Charadas (Runas da Memória mantém). EN/ES só mudam se ficarem parecidos. Meta de músicas por língua: 30 (6/10/18/30 nos marcos 0.4/0.5/0.6/0.7); Discoteca na Cidade, repertório existente em domínio público primeiro, originais só para complementar.
+
+## 2026-12-16 — Dossiê da Floresta (WQC-01 a 08)
+- Novo `docs/game/WORLD_03_FLORESTA_DOSSIE.md`: plano de 9 fases EN/ES, Hazel, jogos, livros e curta nomeados como `proposto`. `validate:expressions --world forest`: 0 erros estruturais, 6 pendências (pesquisa e 5 descobertas). Autoria (WQC-09 a 12) aguarda aprovação de Gui.

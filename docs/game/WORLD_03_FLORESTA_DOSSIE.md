@@ -1,0 +1,68 @@
+# Dossiê do Mundo 3 — Floresta da Rotina (WQC-01 a WQC-08)
+
+> **Status (16/12/2026): dossiê preparado para decisão de Gui. Nada autorado, gravado ou gerado.** Segue o [checklist](../standards/WORLD_CREATION_CHECKLIST.md). Itens criativos abaixo estão `proposto` até aprovação nominal. Base: `curriculum/worlds/03-forest/{en,es}.json`, [acervo e jogos por mundo](ACERVO_E_JOGOS_POR_MUNDO.md) (aprovado 16/12), catálogos reais na main.
+
+## WQC-01 — Continuidade, nível e escopo
+Floresta da Rotina, A1, depois da Vila. Tema: rotinas, tempo, preferências, clima. Escopo ativo: EN-GB/EN-US e ES-ES (ES-MX congelado, I-084). **EN 9 fases, ES 9 fases**, não traduzidas uma da outra: EN tem `forest.pronunciation` (terminações -s, formas fracas), ES tem `forest.reflexive` (reflexivos na rotina).
+Macro-habilidades: `forest.s1` (descrever e comparar rotinas), `forest.s2` (ouvir e ler tempo/previsão), `forest.s3` (interagir sobre gostos e frequência). Pré-requisito: Vila concluída; revisão em espiral de Vila e Ilha. Vocabulário novo planejado: EN 158 formas, ES equivalente por variante.
+Repercussão em outros mundos: acervo (seção WQC-05–07), Lexovila (retomadas de Oliver e Charlie, Hazel candidata), Studio, marcos.
+Pendência registrada: auditoria de interrogativos abertos da Vila (why/when, 3ª pessoa) em G03-2/G03-4 deve ser considerada ao ensinar `forest.thirdperson` e `forest.schedule`.
+
+## WQC-02 — Pesquisa curricular e linguística (estado)
+`npm run validate:expressions -- --world forest` hoje: **0 erros estruturais, 6 pendências** (pesquisa de expressões da Floresta ausente; ausentes do catálogo jogável `forest.extra.01`, `forest.extra.02`, `forest.postcard.01`, `forest.postcard.02`, `forest.secret.phonetics.01`). `validate:lessons` baseline: pendências de mídia/evidência existentes (templates, áudio, vídeo, voz) que não são da Floresta.
+A fazer na autoria: `expression-research.json` da Floresta (como o da Vila), fontes e frequência por fase, matriz núcleo/reforço/extra, inventário novo/anterior/combinado. Não feito agora para não antecipar decisões.
+
+## WQC-03 — Plano de fases (EN) e diferenças ES
+| # | ID | Situação / tarefa final | Gramática | Novas formas |
+|---|---|---|---|---:|
+| 1 | forest.routine | Descrever um dia próprio ou fictício em sequência | present simple I/you/we/they; do/don't | 30 |
+| 2 | forest.thirdperson | Comparar a rotina de duas personagens, perguntar horários | 3ª pessoa -s; does/doesn't | 12 |
+| 3 | forest.time | Ouvir horários e marcar três compromissos | cardinais 21–1000; ordinais; at/on/in | 38 |
+| 4 | forest.frequency | Entrevistar colega e relatar hábitos | always/often/usually/sometimes/never; how often; before/after | 13 |
+| 5 | forest.likes | Achar interesse comum e sugerir atividade | like/love/hate + noun/-ing; prefer; pronomes objeto | 21 |
+| 6 | forest.now | Comparar imagem de agora com a rotina | present continuous; simple vs continuous | 14 |
+| 7 | forest.weather | Interpretar previsão e escolher roupa e atividade | it's raining; adjetivos; wear | 19 |
+| 8 | forest.pronunciation | Distinguir por áudio pessoa e ação; repetir de modo inteligível | -s /s z ɪz/; contrações; formas fracas | 11 |
+| 9 | forest.schedule | Ler agenda, ouvir mudança de horário e transmiti-la (mediação) | first/then; perguntas; conectivos | 0 (integra) |
+ES: mesmas funções com gramática própria (presente -ar/-er/-ir e irregulares, es la/son las, gustar/encantar, estar + gerundio, hacer frío/llover) e fase 8 `forest.reflexive` (levantarse, ducharse; 9 formas). Contagem ES: 28/11/37/14/21/11/18/9/0.
+Cada fase deve cumprir o quadro de qualidade da seção 3 do checklist (comparação com `island.greet`) na autoria; nada disso foi autorado.
+
+## WQC-04 — Mapa, história e personagens
+- Personagem do mundo: esquilo **Hazel / Avellana** (rotina, horários, lazer, música), já no elenco v1 do [NPC_CATALOG](NPC_CATALOG.md). Resgate e Guardião das Runas da Floresta (figura de pedra/madeira/luz do bioma) pelo mesmo motor comum de Guardiões; detalhes visuais e falas ainda por propor.
+- Descobertas já aprovadas para o mundo: expressões `forest.extra.01` (O relógio atrasado) e `forest.extra.02` (O dia corrido), 2 postais, 1 descoberta fonética `forest.secret.phonetics.01` (relógio de madeira, pai `forest.time`). Âncoras de conhecimento do mundo: parques de Londres (bench) e Lake District (EN), Chapultepec e Patagônia (ES).
+- Lexovila: retomadas de Oliver (mapas/gostos) e Charlie (bola/gostos); Hazel e a árvore dela continuam candidatas.
+- **Proposto:** mapa de trilhas do parque ligando as 9 fases em ordem; arte nova só do mapa e do Guardião (custo de imagem exige aprovação).
+
+## WQC-05 — Jogos (nominal)
+| Jogo | Edição na Floresta | Libera por | Decisão |
+|---|---|---|---|
+| Caça ao Som | nível 3 (roupas, clima) | `forest.weather` | proposto |
+| Portas Encantadas | nível 2 (rotina e tempo nas pistas) | `forest.frequency` | proposto |
+| Mercado Encantado | sem nível novo (cardápio fica na Cidade) | — | proposto: não ampliar |
+| Runas da Memória | estreia nível 1 | `forest.routine` | proposto (ficha e aprovação própria) |
+| Corrente de Frases | estreia nível 1 | `forest.likes` | proposto (ficha e aprovação própria) |
+Mecânica nova: nenhuma além das já aprovadas em conceito; Runas e Corrente exigem ficha e aprovação específica antes de código.
+
+## WQC-06 — Biblioteca (2 livros novos, acumulado 4)
+Rever primeiro: O viajante perdido e De quem é a bolsa? (Vila) continuam. Títulos **provisórios** a discutir:
+1. **A manhã de Hazel / Hazel's Morning** (EN) · **La mañana de Avellana** (ES): história curta original sobre o dia do esquilo (rotina, horas), abre depois de `forest.time`; ~90% repertório conhecido.
+2. **O dia do parque / The Park Day** (EN) · **Un día en el parque** (ES): original de clima e roupas com mudança de plano, abre depois de `forest.weather`.
+Ambos originais da casa, sem direitos externos; áudio por frase/personagem só com orçamento aprovado. Alternativa: um clássico legal curto no lugar de um (a pesquisar item a item).
+
+## WQC-07 — Cinema (1 curta própria + 1 externo)
+- **Curta própria (proposto):** **O relógio atrasado / The Late Clock** (EN) · **El reloj atrasado** (ES): Hazel perde o horário, mostra `Hang on a sec`, `I'm running late` (liga aos extras). ~2 min, abre depois de `forest.time`; produção segue o [padrão de filme](../standards/FILM_PRODUCTION_STANDARD.md); custo a estimar.
+- **Externo:** candidato a pesquisar (sotaque variado, rotina/gostos), por título e URL oficial; não fixo ainda. Nada será baixado nem copiado; só link/incorporação permitida.
+
+## WQC-08 — Decisões pendentes (estado `proposto` = aguarda Gui)
+| Item | Estado |
+|---|---|
+| Plano de 9 fases EN / 9 ES (WQC-03) | proposto |
+| Hazel + Guardião da Floresta + mapa de trilhas | proposto |
+| Jogos: Caça ao Som 3, Portas 2, Runas e Corrente estreiam; Mercado não amplia | proposto |
+| Livros: A manhã de Hazel; O dia do parque | proposto |
+| Curta: O relógio atrasado | proposto |
+| Vídeo externo | proposto: pesquisar candidatos e trazer lista |
+| Custo de áudio (Fish), imagem e vídeo | **sem aprovação**; estimativas só depois |
+
+## Estado dos WQC
+WQC-01 a 04: preparado nesta rodada (documental), WQC-04 depende de arte. WQC-05 a 08: proposto, sem decisão. **WQC-09 a 12: pendente** (autoria, mídia, validação, eficácia); só começam após as aprovações acima.
