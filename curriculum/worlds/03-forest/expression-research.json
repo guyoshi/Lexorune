@@ -498,9 +498,11 @@
         },
         {
           "phaseId": "forest.thirdperson",
-          "decision": "no-new",
-          "note": "Sem expressão nova selecionada: o candidato 'coger el autobús' ficou adiado (decisão de Gui sobre tomar/coger em es-ES).",
-          "candidateIds": []
+          "decision": "new",
+          "note": "Revisão limitada a um candidato: 'coger el autobús' é o modelo es-ES (decisão de Gui, 16/12).",
+          "candidateIds": [
+            "f-core-bus-es"
+          ]
         }
       ],
       "candidates": [

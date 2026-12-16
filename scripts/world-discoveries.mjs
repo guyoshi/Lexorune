@@ -3,6 +3,7 @@ import {readFileSync} from "node:fs";
 import {activeExpressionLocales} from "./expression-research.mjs";
 import {extraStages, extraItems, extraItemId, extraChoiceSet, eligibleExtras,
   isExtraItemId, postcardSource} from "../src/lib/expression-extras.ts";
+import {forestSpaces,forestEligible,forestSpaceItems,forestSpacePostcard} from "../src/lib/forest-discoveries.ts";
 import {islandPhoneticSlot, phoneticEligible, phoneticContrasts} from "../src/lib/phonetic-discovery.ts";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
@@ -43,6 +44,19 @@ export function auditDiscoveries(id) {
       });
     }
     for (const slot of plan) {
+      if (id === "forest") {
+        // The Forest has its own playable catalogue (forestSpaces); same checks as the Island, world-specific data.
+        const spaces = forestSpaces.filter(s => s.id === slot.id);
+        if (spaces.length !== 1) { issues.add(slot.id + (spaces.length ? " duplicate registration" : " missing from playable catalogue")); continue; }
+        const space = spaces[0], fail = why => issues.add(slot.id + " " + locale + ": " + why);
+        if (!parents.has(space.parent) || (slot.anchor && slot.anchor !== space.parent)) fail("invalid parent");
+        if (!forestEligible(space.parent, [space.parent], true) || forestEligible(space.parent, [], true) || forestEligible(space.parent, [space.parent], false)) fail("eligibility");
+        const items = forestSpaceItems(slot.id, locale);
+        if (!items.length) fail("empty activity");
+        items.forEach((x, i) => { if (!x?.text || !x.meaning?.every(Boolean) || !x.note?.every(Boolean)) fail("incomplete item " + i); });
+        if (slot.world && !forestSpacePostcard(slot.id, locale)?.source) fail("missing cultural source");
+        continue;
+      }
       const matches = (slot.sound ? [islandPhoneticSlot] : extraStages).filter(s => s.id === slot.id);
       if (matches.length !== 1) {
         issues.add(slot.id + (matches.length ? " duplicate registration" : " missing from playable catalogue"));

@@ -34,3 +34,17 @@ export function forestPostcard(id:string,locale:VillageLocale):Postcard|undefine
  if(id==="forest.postcard.02")return es?{title:["Patagônia e suas trilhas","Patagonia and its trails"],fact:["O Parque Nacional Los Glaciares, na Patagônia argentina, é Patrimônio Mundial da UNESCO e tem trilhas até o Cerro Fitz Roy (3.405 m).","Los Glaciares National Park in Argentine Patagonia is a UNESCO World Heritage Site with trails to Cerro Fitz Roy (3,405 m)."],words:[v("viento","vento","wind"),v("montaña","montanha","mountain"),v("sendero","trilha","trail")],source:"https://argentina.gob.ar/sites/default/files/2019/06/folleto_senderos_zona_norte_pnlg_ingles_2024.pdf"}:{title:["Lake District e caminhadas","Lake District and walking"],fact:["Em 2017, a UNESCO reconheceu o Lake District, no noroeste da Inglaterra, como paisagem cultural; caminhar pelas colinas faz parte da sua tradição.","In 2017 UNESCO recognised the Lake District in north-west England as a cultural landscape; walking the fells is part of its tradition."],words:[v("hill","colina","hill"),v("rain","chuva","rain"),v("trail","trilha","trail")],source:"https://whc.unesco.org/en/decisions/6902"};
  return undefined;
 }
+
+// Playable catalogue of the Forest's optional discoveries. Each space opens only after its parent phase is approved
+// in a valid world pack (same rule as the Village). The learner map reads this list; the audit checks it.
+export const forestSpaces=[
+ {id:"forest.extra.01",parent:"forest.time",kind:"expression"},
+ {id:"forest.extra.02",parent:"forest.schedule",kind:"expression"},
+ {id:"forest.postcard.01",parent:"forest.routine",kind:"postcard"},
+ {id:"forest.postcard.02",parent:"forest.weather",kind:"postcard"},
+ {id:"forest.secret.phonetics.01",parent:"forest.time",kind:"sound"}
+] as const;
+export function forestEligible(parent:string,completed:readonly string[],validPack:boolean){return validPack&&completed.includes(parent);}
+/** Items a space teaches in this variant (postcard words, expressions or sound examples). */
+export function forestSpaceItems(id:string,locale:VillageLocale):readonly ForestEntry[]{return forestPostcard(id,locale)?.words??forestExpressions(id,locale);}
+export {forestPostcard as forestSpacePostcard};
