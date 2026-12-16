@@ -106,11 +106,14 @@ export function installSfx(){
   const kind=target.dataset.sfx==="none"?"none":target.dataset.sfx==="tip"?"tip":target.dataset.sfx==="help"?"help":target.matches(".archipelago-node,.atlas-node")?"map":target.matches(".corner-exit,.intro-skip")||target.dataset.sfx==="back"?"back":target.closest(".rune-nav")?"nav":"normal";
   const closing=target.getAttribute("aria-expanded")==="true"&&(kind==="help"||kind==="tip");const name=closing?(kind==="help"?"helpClose":"tipClose"):buttonSound(target.getAttribute("aria-label")??target.textContent??"",kind);if(name)playSfx(name);
  };
+ // Com o teclado aberto, tocar no botão principal não tira o foco do campo: evita o layout pular e exigir um segundo toque.
+ const keepFocus=(e:Event)=>{const t=e.target instanceof Element?e.target.closest("button"):null,a=document.activeElement;if(t&&a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA")&&t.closest(".practice,.lesson-fit,.expanded-exercise")&&!t.matches(".secondary,.text-button,.corner-exit"))e.preventDefault();};
+ document.addEventListener("mousedown",keepFocus);
  const onKey=(e:KeyboardEvent)=>{if(e.isTrusted&&!e.repeat&&(e.key==="Enter"||e.key===" "))unlock();};
  const onVisibility=()=>{if(document.hidden){stopShots();stopTracks();}else {reconcileSoon();tryOpening();}};
  const selector='[role="alertdialog"],[data-sfx-popup="true"]',seen=new WeakSet<Element>();
  const observer=new MutationObserver(records=>{for(const record of records)for(const node of Array.from(record.addedNodes)){if(!(node instanceof Element))continue;for(const el of [node,...Array.from(node.querySelectorAll(selector))])if(el.matches(selector)&&!seen.has(el)){seen.add(el);playSfx("popup");}}});
  document.addEventListener("click",onClick,true);document.addEventListener("keydown",onKey,true);document.addEventListener("visibilitychange",onVisibility);
  observer.observe(document.body,{childList:true,subtree:true});
- return()=>{document.removeEventListener("click",onClick,true);document.removeEventListener("keydown",onKey,true);document.removeEventListener("visibilitychange",onVisibility);observer.disconnect();stopShots();stopTracks();};
+ return()=>{document.removeEventListener("mousedown",keepFocus);document.removeEventListener("click",onClick,true);document.removeEventListener("keydown",onKey,true);document.removeEventListener("visibilitychange",onVisibility);observer.disconnect();stopShots();stopTracks();};
 }

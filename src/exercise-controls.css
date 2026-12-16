@@ -2,3 +2,5 @@
 .exercise-choices{min-width:0;width:100%}.exercise-choices .choice{min-height:44px;overflow-wrap:anywhere}
 .exercise-answer{min-width:0;width:100%;font-size:16px;box-sizing:border-box}
 [data-exercise-template]{min-width:0}
+.exercise-choices .choice.selected,.lesson-fit .choices.exercise-choices .choice.selected{background:var(--feedback-correct-bg,#e4f4e9);color:var(--feedback-correct-fg,#155437);border:2px solid var(--feedback-correct-fg,#155437)}
+.exercise-choices .choice.selected.feedback-incorrect,.lesson-fit .choices.exercise-choices .choice.selected.feedback-incorrect{background:var(--feedback-incorrect-bg,#ffedf0);color:var(--feedback-incorrect-fg,#852034)}

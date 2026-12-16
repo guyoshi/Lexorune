@@ -65,3 +65,4 @@ button.round-audio-record[data-active="true"] .record-activity i{animation:recor
 /* Keep the chat's text/timer slot equally flexible; keep hint within the composer. */
 .lexo-compose>textarea,.lexo-compose>.chat-recording{flex:1 1 0;min-width:0}
 .lexo-compose .record-gesture-hint{top:auto;bottom:calc(100% + 4px);left:auto;right:0;transform:none}
+button.round-audio.round-audio-record[data-active="true"]{background:var(--cta,#f5c542);border-color:var(--gold,#d9a400);color:var(--on-cta,#2b2433)}
