@@ -9,7 +9,7 @@ Status: checklist, não auditoria concluída. A versão oficial é a de package.
 | Áudio e mídia | Direitos/licenças, vozes regionais, atribuição, fallback, custo e acessibilidade |
 | Distribuição | Web estável; apps nativos somente se aprovados e testados; requisitos de lojas revalidados |
 | Operação | Marca/domínio, termos, suporte, monitoramento, custos e distribuição; autorizações específicas de operação e publicação |
-G09/G10 são critérios cumulativos, não calendário. Não ativar pagamentos ou lançar comercialmente só porque código/CI está pronto.
+G09/G10 são critérios cumulativos, não calendário. Não ativar pagamentos ou lançar comercialmente só porque código/CI está pronto. Itens que só se fazem perto do lançamento (repositório privado, limpeza de histórico, proteção de senha vazada, isolamento/exclusão reais) estão em [checklist pré-lançamento](../management/PRE_LAUNCH_CHECKLIST.md), todos dependentes de autorização expressa do Gui.
 
 ## Gate obrigatório pré-1.0 — inventário e decisão comercial de IA (G09-3/G10-2)
 **Bloqueante, não cumprido.** Decisão expressa de Gui em 09/12/2026. Não avançar para 1.0 nem definir/ativar oferta de preço sem apresentar ao criador inventário verificável e decisão explícita sobre preço, custos e cotas para plano gratuito e pago. Desenvolvimento owner-only sem cotas internas de volume não se transfere aos alunos.

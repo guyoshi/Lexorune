@@ -6,8 +6,7 @@ Versão de planejamento 2026-12-06.2. Escopo: 15 mundos existentes, 46 macrocomp
 
 ## 1. Documentos e fontes de verdade
 - [Revisão de fluência funcional de 11/12/2026](FUNCTIONAL_FLUENCY_ROADMAP.md): antecipação de sobrevivência comunicativa e ajustes editoriais dos 15 mundos; reconciliar com inventário antes de ativar.
-- [Inglês — fases e tarefas](CURRICULUM_EN_PREA1_B2.md)
-- [Espanhol — fases e tarefas](CURRICULUM_ES_PREA1_B2.md)
+- [Vistas por língua — fases, tarefas e inventário](CURRICULUM_VIEWS.md)
 - [Auditoria transversal](CURRICULUM_COVERAGE.md)
 - Fonte de planejamento e inventário por mundo/língua: [catálogo](../../curriculum/worlds/catalog.json) e curriculum/worlds/<NN-slug>/<idioma>.json; consulta via scripts/curriculum-view.mjs. Catálogos transversais: curriculum/planning/coverage-map.json, en-lexical-anchors.json e es-lexical-anchors.json. São especificações de autoramento, nunca autoridade de desbloqueio.
 - Currículo ativo e histórico permanecem em curriculum/v1 e banco. Toda nova fase só será ativada por versão/migração após conteúdo, validação, testes e autorização de implantação.

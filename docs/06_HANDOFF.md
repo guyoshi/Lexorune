@@ -14,9 +14,12 @@ Retratos Lexovila (11/12/2026): 15 rostos mais detalhados associados por ID ao d
 Arte Lexovila (10/12/2026): coelho aprovado; 14 folhas direcionais adicionais, 15 casas de animais mais a construção de Lexo, bancos laterais, árvores espelhadas e patrulhas que evitam obstáculos na prévia do Studio. O controle “Mostrar todos os animais” é apenas de inspeção autoral. Ver [entrega artística](game/LEXOVILA_ART_DELIVERY.md); Vila permanece bloqueada para alunos reais. Revisar visualmente em telemóvel/desktop e integrar resgates reais apenas na etapa própria.
 Status: 09/12/2026. CI final da governança aprovado (48338220077); G03-1 ainda exige verificar HTTP real das imagens. Triagem G03-2 de 203 registros por língua concluída como proposta editorial, não integração ou eficácia. [Auditoria do núcleo](pedagogy/ISLAND_CORE_AUDIT.md); Entrega consolidada de Cumprimentos com CI, SQL, HTTP local, concorrência e browser aprovados.
 ## Próxima unidade
-1. Conferir CI e validar `node scripts/check-world-art-live.mjs` em ambiente com acesso a lexorune.pages.dev. Se indisponível, manter bloqueio HTTP; não inferir falha do site.
-2. [Entrega consolidada de Cumprimentos](pedagogy/ISLAND_CORE_AUDIT.md#integração-08--entrega-consolidada-do-motor-e-percurso-jogável-09122026): motor e jornada completa implementados; Studio > Aulas > Nova aula de Cumprimentos. Testes automáticos, HTTP/JWT local, concorrência e browser aprovados. Próxima entrega de produto: validar experiência/piloto físico, revisar instalação e ativação controladas e reaproveitar a estrutura em Cortesia, Esclarecimento e demais fases. Não aplicar ao banco real nem liberar candidato ou Vila antes da revisão de ativação. Versão 0.2.0.
-3. Atualizar estado/marcos com evidência, sem promover 0.3 até cumprir todos os gates.
+A ordem, a próxima unidade global e o destino de cada ideia estão em [marcos](management/MILESTONES.md): **P03-01**, terminar a aula-modelo de Cumprimentos e a integração dos essenciais da Ilha. Versão oficial 0.3.0 desde 16/12, com G03-1–G03-5 no ledger de marcos; a promoção seguinte segue a [política de versões](releases/VERSION_POLICY.md).
+
+Continuidade desta frente, ainda aberta:
+1. `node scripts/check-world-art-live.mjs` em ambiente com acesso a lexorune.pages.dev; se indisponível, manter o bloqueio HTTP e não inferir falha do site.
+2. [Entrega consolidada de Cumprimentos](pedagogy/ISLAND_CORE_AUDIT.md#integração-08--entrega-consolidada-do-motor-e-percurso-jogável-09122026): validar experiência/piloto físico, revisar instalação e ativação controladas e reaproveitar a estrutura em Cortesia, Esclarecimento e demais fases.
+3. Registrar estado/evidência em [estado](04_CURRENT_STATE.md) e [marcos](management/MILESTONES.md) a cada entrega; não promover versão antes dos gates.
 Leia [AGENTS](../AGENTS.md), [roteador](00_START_HERE.md), [estado](04_CURRENT_STATE.md) e [marcos](management/MILESTONES.md).
 ## Trabalho paralelo: desempenho
 Consultar [auditoria](technical/PERFORMANCE_AUDIT.md), preservar mudanças, medir aparelho/tráfego antes de otimizar áudio, CSS, histórico/sync; manter Pronunciada sob demanda.

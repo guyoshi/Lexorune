@@ -20,7 +20,7 @@ O relógio de madeira da Casa da Manhã parou às 7:30 e a trilha ficou presa na
 As falas de `Chegada` e `Final` usam texto novo e entram só depois de aprovadas; o banco ensinado cobre as demais.
 
 ## Avaliação
-`src/lib/worlds/forest/guardian.ts` (`forestGuardianReference`): 4 formas por variante, 15 tarefas cada (fala, escuta, escrita, leitura, mais 2 de recuperação de conhecimento da Ilha e da Vila). Candidatas apenas: sem escrita de aluno, sem autoridade e sem portão. Falta o contrato de servidor (migração em estágio desativado) e o inventário de áudio.
+`src/lib/worlds/forest/guardian.ts` (`forestGuardianReference`): 4 formas por variante, 15 tarefas cada (fala, escuta, escrita, leitura, mais 2 de recuperação de conhecimento da Ilha e da Vila). Contrato de servidor e tela prontos e **desligados** (migrações `20261216165000` e `20261216180000`, função `guardian-forest`, fase `forest.boss` e cena em `guardian-scenes.ts`). [Rota de servidor](../technical/FOREST_SERVER_ROUTE.md). Falta rodar as migrações, calibrar com falas reais e o inventário de áudio.
 
 ## Imagem (para Gui gerar)
 Sugestão de pedido: *"Guardião de madeira em forma de relógio solar, galhos longos como ponteiros, olhos de luz âmbar, ambiente de floresta de parque ao amanhecer, estilo ilustrado 2D colorido do mundo Lexoland, sem texto na imagem, fundo transparente."* Estilo igual ao do Guardião da Vila e da Ilha; conferir elenco e formato antes de aceitar.

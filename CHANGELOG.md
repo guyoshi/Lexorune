@@ -1,4 +1,9 @@
 # Changelog
+## 16/12/2026 — Documentação: vistas de currículo unificadas e estado atualizado
+- Quatro apontadores iguais (`PHASE_CONTENT_EN/ES.md`, `CURRICULUM_EN/ES_PREA1_B2.md`) viram um só documento: `docs/pedagogy/CURRICULUM_VIEWS.md`, com os comandos de consulta por língua e vista.
+- Documentos ligados às rotas onde estavam órfãos: kit de mundo, modo de desempenho e checklist pré-lançamento no roteador; rota de servidor a partir do Guardião da Floresta.
+- Estado atualizado: Floresta e Guardião (escrita e autorizada, desligada), Vila em beta condicional com autoria incompleta, desempenho após carregamento sob demanda, versão 0.3.0, próxima unidade em marcos (P03-01), próximo ADR livre após 0022.
+- Índice de documentos reordenado; nenhum documento normativo ou gate alterado.
 ## 16/12/2026 — Abertura mais leve do aluno
 - Mapa da aventura, aula, revisão, pacote de ensino, mochila e memória passam a carregar sob demanda; a primeira tela não baixa mais o código dessas telas.
 - Grafo inicial local caiu de 982 kB para 761 kB brutos (293 → 230 kB gzip), com React e FSRS em arquivos próprios que o navegador guarda por mais tempo.

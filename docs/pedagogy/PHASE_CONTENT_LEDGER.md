@@ -5,8 +5,7 @@
 
 Planejamento, não publicação. Mantém as 12 fases ativas da Ilha e o grafo de desbloqueio. As formas escritas incluem flexões, chunks e variantes: **não são contagens de famílias/lemmas**. Os 4.000 alvos receptivos internos B2 permanecem um orçamento, não preenchimento comprovado. A frequência, os sentidos, as licenças de fontes e a cobertura de fala natural devem ser auditados antes de autorar cada mundo.
 
-- [Inglês: inventário legível por fase](PHASE_CONTENT_EN.md)
-- [Espanhol: inventário legível por fase](PHASE_CONTENT_ES.md)
+- [Vistas por língua — plano e inventário](CURRICULUM_VIEWS.md)
 
 ## Consulta por mundo
 

@@ -1,5 +1,5 @@
 # Decisões arquiteturais — índice vigente
-ADRs são registros de decisões, não snapshots do estado do produto. Para implementar, ler Constituição e contrato atual; consultar ADR apenas para entender motivo/limite. Não reproduzir instrução superada no código. Números 0008 e 0009 foram reutilizados historicamente; identificar pelo nome completo, sem renomear paths utilizados. Próximo ID livre após 0018.
+ADRs são registros de decisões, não snapshots do estado do produto. Para implementar, ler Constituição e contrato atual; consultar ADR apenas para entender motivo/limite. Não reproduzir instrução superada no código. Números 0008 e 0009 foram reutilizados historicamente; identificar pelo nome completo, sem renomear paths utilizados. Próximo ID livre após 0022.
 | Decisão | Situação / referência vigente |
 |---|---|
 | [0001 reconstrução](0001-reset.md) | decisão de origem, reuso seletivo e privacidade; [arquitetura](../technical/ARCHITECTURE.md) |

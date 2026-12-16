@@ -1,6 +1,6 @@
 # Mundo 2 — aulas e progressão: incremento 09/12/2026
 
-Status: preparação de servidor aplicada (38 rotas privadas, 0 released), mundo desativado. Banco de atividades autorado e frontend ligado; não anunciar mundo completo/ativado. Pedido vigente: concluir aulas, avaliações e passagem Ilha → Vila, sem criar livros.
+Status (16/12/2026): **beta condicional**, aberta no servidor depois do resgate oficial, com autoria incompleta — duas expressões, dois postais e uma atividade fonética ausentes do catálogo, além de 34 pendências de pesquisa (ver [marcos](../management/MILESTONES.md)). O registro datado abaixo é o incremento de 09/12, quando o mundo ainda estava desativado; não usar como estado atual. Não anunciar mundo completo nem domínio; livros só conforme novo pedido.
 
 ## Evidência do incremento
 - src/lib/village-study.ts: 77 modelos de comunicação distribuídos pelos 11 IDs da união dos currículos. Rota EN 9 fases (63 modelos + 26 letras + 21 números); ES 10 fases (71 modelos + 27 letras + 21 números), quatro variantes. Apresentação, repetição, reconhecimento, escolha e escrita em blocos pequenos; letras praticadas por escuta/reconhecimento, não por grafia de aproximações fonéticas. Desafios escritos sem modelo com enunciados diferentes e retenção em outro contexto; os alvos de resposta ainda são os modelos ensinados, não certificam transferência composicional geral. A seleção de letras/números e tarefas não comprova cobertura curricular integral.
