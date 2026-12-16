@@ -1,4 +1,6 @@
 # Changelog
+## 16/12/2026 — Transcrição no desafio (lote 5, parte 4)
+- Desafio oficial: a função `island-phase-beta` devolve o que a Groq ouviu (não é guardado) e o resultado mostra, em "Mais informações", a transcrição de cada fala. Exige novo deploy da função.
 ## 16/12/2026 — Estado do aluno na conta (lote 5, parte 3)
 - Tabela `learner_state` (migração `20261216180000_learner_state.sql`): diário, descobertas, introduções vistas e rascunhos passam a ser espelhados na conta; o aparelho só guarda cache.
 - No login o app carrega o estado da conta antes de abrir; ao trocar de usuário no mesmo aparelho, o cache do anterior é limpo.

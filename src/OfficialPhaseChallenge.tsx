@@ -18,7 +18,7 @@ import {GreetingContext} from "./GreetingContext";
 import {PageHeader} from "./PageHeader";
 type Modality="speaking"|"listening"|"reading"|"writing";
 type Task={ordinal:number;modality:Modality;scene:ComponentProps<typeof ApplicationScene>["id"]|null;cue:ContextCue|null;prompt:Bilingual|null;passage:string|null;options:Bilingual[]};
-export type PhaseBetaStatus={state:"ready"|"task"|"passed"|"finished"|"adult_only"|"unavailable"|"preparation_required"|"recorded"|"retry";mode?:"transfer"|"retention";run?:string;total?:number;task?:Task;results?:{ordinal:number;modality:Modality;result:"correct"|"incorrect"|"unassessed";lesson:string}[];phrase?:string;reason?:string};
+export type PhaseBetaStatus={state:"ready"|"task"|"passed"|"finished"|"adult_only"|"unavailable"|"preparation_required"|"recorded"|"retry";mode?:"transfer"|"retention";run?:string;total?:number;task?:Task;results?:{ordinal:number;modality:Modality;result:"correct"|"incorrect"|"unassessed";lesson:string}[];phrase?:string;reason?:string;transcript?:string};
 export async function phaseBetaCall(adventure:string,phase:string,body:Record<string,unknown>|FormData):Promise<PhaseBetaStatus>{
  if(!supabase)throw Error("offline");
  if(body instanceof FormData){body.set("adventure",adventure);body.set("phase",phase);}
@@ -28,7 +28,7 @@ export async function phaseBetaCall(adventure:string,phase:string,body:Record<st
 export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adventure:Adventure;phase:string;onExit:()=>void;onAdvance:()=>void}){
  const silent=useSilent(adventure);
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
- const [status,setStatus]=useState<PhaseBetaStatus|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false),[uncertain,setUncertain]=useState(false),[answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
+ const [heard,setHeard]=useState<Record<number,string>>({}),[status,setStatus]=useState<PhaseBetaStatus|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false),[uncertain,setUncertain]=useState(false),[answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
  const player=useRef(createCourseAudioPlayer()),live=useRef(false),lock=useRef(false),epoch=useRef(0);
  const api=(body:Record<string,unknown>|FormData)=>phaseBetaCall(adventure.id,phase,body);
  function stop(){epoch.current++;player.current.stop();}
@@ -56,6 +56,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adven
    if(action==="speech"){if(!(value instanceof Blob))return "retry";const f=new FormData();f.set("action","speech");f.set("run",run);f.set("ordinal",String(t.ordinal));f.set("request",crypto.randomUUID());f.set("confirm","true");f.set("audio",value,"answer.wav");body=f;}
    const r=await api(body);if(r.state==="retry"){if(live.current)setUncertain(true);return "retry";}
    if(r.state!=="recorded"){apply(r);return "retry";}
+   if(typeof r.transcript==="string"&&r.transcript)setHeard(h=>({...h,[t.ordinal]:r.transcript as string}));
    await refresh(run);return "recorded";
   }catch{try{const recovered=await refresh(run);if(recovered.state==="passed"||recovered.state==="finished"||recovered.state==="task"&&recovered.run===run&&!!recovered.task&&recovered.task.ordinal>t.ordinal)return "recorded";}catch{}if(live.current)setError(true);return "retry";}
   finally{lock.current=false;if(live.current)setBusy(false);}
@@ -76,7 +77,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adven
  // O Lexo só comenta a melhor e a pior habilidade, e só quando há diferença entre elas.
  const say=spread&&best&&worst?l(`Você foi melhor em ${names[best.m].toLowerCase()}. Vale reforçar ${names[worst.m].toLowerCase()}.`,`You did best in ${names[best.m].toLowerCase()}. Worth practising ${names[worst.m].toLowerCase()}.`):status.state==="passed"?l("Muito bem! Você foi bem em tudo.","Well done! You did well across the board."):l("Vamos reforçar um pouco e tentar de novo.","Let's practise a little and try again.");
  return <><RuneCompanion say={say}/><div className="official-skills" role="list">{scored.map(x=><span role="listitem" className="official-skill" data-mark={spread&&best&&worst?(x.m===best.m?"best":x.m===worst.m?"worst":undefined):undefined} key={x.m}><RuneIcon name={icons[x.m]}/><span className="official-skill-name">{names[x.m]}</span></span>)}</div></>;})()}
- {(status.results??[]).length>0&&<details className="official-more"><summary>{l("Mais informações","More info")}</summary><ul>{(status.results??[]).map(r=><li key={r.ordinal} data-result={r.result}><RuneIcon name={r.result==="correct"?"check":"repeat"}/><span>{names[r.modality]}</span></li>)}</ul></details>}
+ {(status.results??[]).length>0&&<details className="official-more"><summary>{l("Mais informações","More info")}</summary><ul>{(status.results??[]).map(r=><li key={r.ordinal} data-result={r.result}><RuneIcon name={r.result==="correct"?"check":"repeat"}/><span>{names[r.modality]}</span>{heard[r.ordinal]&&<small className="official-heard">{heard[r.ordinal]}</small>}</li>)}</ul></details>}
  {status.state==="passed"?<button onClick={onAdvance}>{l("Continuar aventura","Continue adventure")}</button>:<><p>{l("Reforce as competências não confirmadas antes de tentar novamente.","Revisit the unconfirmed skills before trying again.")}</p><button onClick={onExit}>{l("Voltar às aulas","Back to lessons")}</button><button className="secondary" disabled={busy} onClick={()=>void request("start")}>{l("Tentar novamente","Try again")}</button></>}</>}
  {status?.state==="task"&&task&&<><progress value={task.ordinal} max={status.total??1} aria-label={l("Progresso","Progress")}/><p>{task.ordinal+1}/{status.total} · {names[task.modality]}</p>
  {(task.modality==="speaking"||task.modality==="writing")&&<>{task.cue?<GreetingContext cue={task.cue}/>:task.scene?<ApplicationScene id={task.scene}/>:null}{task.prompt&&<p>{support(task.prompt,locale)}</p>}</>}

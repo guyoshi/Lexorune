@@ -68,7 +68,7 @@ Deno.serve(async req=>{
   const delivered=await admin.rpc("lexorune_phase_beta_deliver",{p_run:row.id,p_user:uid,p_ordinal:ordinal});if(delivered.error||delivered.data!==true)return reply({error:"audio_unavailable"},409);
   return reply({phrase});
  }
- let result:"correct"|"incorrect"|"inconclusive"|"unassessed",source:string,request:string|null=null;
+ let heard:string|null=null;let result:"correct"|"incorrect"|"inconclusive"|"unassessed",source:string,request:string|null=null;
  if(b.action==="skip"){if(multipart)return reply({error:"invalid"},400);result="unassessed";source="self_report";}
  else if(b.action==="text"){
   if(multipart||task.modality==="speaking"||task.modality==="listening"&&!row.delivered?.includes(ordinal))return reply({error:"audio_required"},409);
@@ -87,7 +87,7 @@ Deno.serve(async req=>{
    // Automatic language recognition; never provide the expected answer or force the target language.
    const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
    await observeGroqQuota(model,response,x=>admin.from("lexorune_groq_quota_latest").upsert(x,{onConflict:"model"}));
-   if(response.ok)checked=gradePhaseBetaSpeech(task,bank,locale,await response.json(),Math.min(120000,Date.now()-begin));
+   if(response.ok){const body=await response.json();heard=typeof body?.text==="string"?body.text.slice(0,500):null;checked=gradePhaseBetaSpeech(task,bank,locale,body,Math.min(120000,Date.now()-begin));}
   }catch{}
   const settled=await admin.from(attempts).update({status:checked??"unavailable"}).eq("request_id",request).eq("user_id",uid).eq("run_id",row.id).eq("status","reserved").select("request_id").maybeSingle();
   if(settled.error||!settled.data||!checked)return reply({state:"retry",reason:"provider_unavailable"});
@@ -96,6 +96,6 @@ Deno.serve(async req=>{
  if(result==="inconclusive")return reply({state:"retry",reason:"unconfirmed"});
  const saved=await admin.rpc("lexorune_phase_beta_commit",{p_run:row.id,p_user:uid,p_ordinal:ordinal,p_step:task.activity.id,p_result:result,p_source:source,p_request:request});
  if(saved.error||saved.data!==true)return reply({error:"retry"},409);
- return reply({state:"recorded"});
+ return reply({state:"recorded",...(heard?{transcript:heard}:{})});
  }catch{return reply({error:"unavailable"},409);}
 });
