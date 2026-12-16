@@ -57,10 +57,12 @@ Ambos originais da casa, sem direitos externos; áudio por frase/personagem só 
 | Item | Estado |
 |---|---|
 | Plano de 9 fases EN / 9 ES (WQC-03) | proposto |
-| Hazel + Guardião da Floresta + mapa de trilhas | proposto |
-| Jogos: Caça ao Som 3, Portas 2, Runas e Corrente estreiam; Mercado não amplia | proposto |
-| Livros: A manhã de Hazel; O dia do parque | proposto |
-| Curta: O relógio atrasado | proposto |
+| Hazel + Guardião da Floresta + mapa de trilhas | proposto (Gui perguntou o que falta; ver resposta no chat, 16/12) |
+| Runas da Memória e Corrente de Frases estreiam na Floresta | aprovado (16/12, só a posição; desenvolvimento depois) |
+| Portas Encantadas nível 2 e Caça ao Som nível 3 | aprovado (16/12); desenho detalhado a fazer com o vocabulário até a Floresta |
+| Mercado sem nível novo | proposto |
+| Livros: A manhã de Hazel; O dia do parque | aprovado (16/12); clássicos de domínio público não entram na Floresta |
+| Curta: O relógio atrasado | aprovado (16/12); versão ES em discussão |
 | Vídeo externo | proposto: pesquisar candidatos e trazer lista |
 | Custo de áudio (Fish), imagem e vídeo | **sem aprovação**; estimativas só depois |
 

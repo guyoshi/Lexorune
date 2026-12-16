@@ -460,3 +460,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Dossiê da Floresta (WQC-01 a 08)
 - Novo `docs/game/WORLD_03_FLORESTA_DOSSIE.md`: plano de 9 fases EN/ES, Hazel, jogos, livros e curta nomeados como `proposto`. `validate:expressions --world forest`: 0 erros estruturais, 6 pendências (pesquisa e 5 descobertas). Autoria (WQC-09 a 12) aguarda aprovação de Gui.
+
+## 2026-12-16 — Aprovações da Floresta (parcial)
+- Gui aprovou: Runas/Corrente estreiam na Floresta (sem desenvolvimento ainda), Portas nível 2, Caça ao Som nível 3, livros A manhã de Hazel e O dia do parque, curta O relógio atrasado. Pendentes: plano de fases, Guardião e mapa, vídeo externo, custos.
