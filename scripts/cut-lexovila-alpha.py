@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recorta as folhas transparentes de assets/lexovila/sprites em WebP (ordem linha a coluna)."""
+"""Recorta as folhas transparentes de assets/lexovila/sprites em WebP (ordem linha a coluna). Folhas v3 (praça, estabelecimentos, casas, interiores, pedras) foram recortadas à mão e as versões legado foram removidas em 16/12/2026."""
 import os,sys,cv2,numpy as np,scipy.ndimage as ndi
 from PIL import Image
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")
@@ -20,8 +20,5 @@ def cut(sheet,names,cols,out,maxw=640,maxh=None,close=10):
 if __name__=="__main__":
     cut("outdoor-props.png","tree-oak tree-fruit palm bush-flower hydrangea wildflowers bench fountain lamp fence signpost arch boat shells picnic stage".split(),4,"decor",300)
     cut("interactive-items.png","menu-board plate glass-empty glass-water basket market-stall book cash-register keys suitcase toolbox parcel envelope postcard telescope star-chart".split(),4,"items",420)
-    cut("rocks-and-cliffs.png",[f"rock-{k}" for k in range(1,7)]+[f"wall-{k}" for k in range(1,4)],3,"rocks",420)
-    cut("establishments.png","restaurant cafe market library hotel workshop post travel observatory".split(),3,"buildings",640)
     cut("commercial-interiors.png","restaurant cafe market library hotel workshop post travel observatory".split(),3,"interiors/art",640)
-    cut("residential-interiors.png","goat dog parrot cat camel otter butterfly rabbit beaver squirrel elephant raven octopus wolf owl lexo".split(),4,"interiors/art",640)
     cut("furniture-01.png",["f%02d"%k for k in range(1,17)],4,"furniture",420)

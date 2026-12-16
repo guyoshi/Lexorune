@@ -475,3 +475,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Floresta: estudo no laboratório
 - Gui aprovou geração de áudio pelo Studio e a construção. `forest-study.ts` + opção Floresta no Laboratório de aulas + item de Studio `forest-lessons-lab`. Diálogos, manifestos, Guardião, extras, jogos, livros, curta e rota real do aluno (migração do servidor, a cargo de Gui) continuam pendentes.
+
+## 2026-12-16 — Sprites legado removidos
+- Por pedido de Gui, removidas de `assets/lexovila/sprites` as folhas legado substituídas pelas v3: central-plaza, resident-homes, establishments, residential-interiors, island-set-v2, rocks-and-cliffs. Mantidas as v3, folhas de NPC, commercial-interiors, furniture, outdoor-props e interactive-items (ainda usadas). Script de recorte sem as linhas removidas; recuperáveis pelo histórico do Git.
