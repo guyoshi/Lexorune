@@ -27,7 +27,7 @@ export async function phaseBetaCall(adventure:string,phase:string,body:Record<st
  const r=await supabase.functions.invoke("island-phase-beta",{body:body instanceof FormData?body:{...body,adventure,phase}});
  if(r.error||!r.data)throw Error("request");return r.data;
 }
-export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance,onReinforce}:{adventure:Adventure;phase:string;onExit:()=>void;onAdvance:()=>void;onReinforce?:(lesson:string)=>void}){
+export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance,onReinforce,autoRetry=false}:{adventure:Adventure;phase:string;onExit:()=>void;onAdvance:()=>void;onReinforce?:(lesson:string)=>void;autoRetry?:boolean}){
  const silent=useSilent(adventure);
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
  const [heard,setHeard]=useState<Record<number,string>>({}),[status,setStatus]=useState<PhaseBetaStatus|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false),[uncertain,setUncertain]=useState<string|false>(false),[answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
@@ -35,7 +35,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance,onReinf
  const api=(body:Record<string,unknown>|FormData)=>phaseBetaCall(adventure.id,phase,body);
  function stop(){epoch.current++;player.current.stop();}
  function apply(s:PhaseBetaStatus){if(!live.current)return;stop();setStatus(s);setAnswer("");setAudio("idle");setUncertain(false);}
- useEffect(()=>{live.current=true;setStatus(null);void api({action:"status"}).then(s=>apply(s)).catch(()=>{if(live.current)setError(true);});return()=>{live.current=false;stop();};},[adventure.id,phase,variant]);
+ useEffect(()=>{live.current=true;setStatus(null);void api({action:"status"}).then(async s=>{if(autoRetry&&s.state==="finished"){apply(await api({action:"start"}));return;}apply(s);}).catch(()=>{if(live.current)setError(true);});return()=>{live.current=false;stop();};},[adventure.id,phase,variant]);
  useEffect(()=>{const hidden=()=>{if(document.hidden){stop();setAudio("idle");}};document.addEventListener("visibilitychange",hidden);return()=>document.removeEventListener("visibilitychange",hidden);},[]);
  async function request(action:"status"|"start"|"task"){
   if(lock.current)return;lock.current=true;setBusy(true);setError(false);setUncertain(false);
