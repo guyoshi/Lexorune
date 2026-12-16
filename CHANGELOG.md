@@ -1,4 +1,8 @@
 # Changelog
+## 16/12/2026 — Lexovila: lojas ocultas até o dono
+- Na Lexovila do aluno, nenhuma loja aparece até o dono dela ser liberado por um marco de vocabulário (fase-âncora aprovada no servidor): travel e restaurant na Ilha, market e library na Vila, cafe na Floresta, post na Cidade, hotel no Deserto, observatory no Oceano e workshop no Reino. Fachada, porta e interior não existem no mundo visível; a prévia do Studio (dono) continua vendo tudo.
+- Ao liberar, aparece uma vez o aviso "Há um morador novo na Lexovila" (EN "There's a new resident in Lexoville", ES "Hay un residente nuevo en Lexovilla") no mesmo cartão do aviso de versão, sem forçar navegação.
+
 ## Ajustes de lista (16/12, noite)
 - "Na vida real": verificação de sentido sem "Beta", sem seta recolhível, com ícone e som; desafio de escuta mostra as alternativas sempre (embaralhadas, ativas após ouvir); chip de idioma duplicado removido da Aventura; dica óbvia do livrinho removida.
 - Ícone de tradução único também nas falas do Lexo (Tip `kind="translate"`); alternativas de comandos, expressões extras, expressão natural e sons passaram para o componente comum.
