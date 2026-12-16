@@ -469,3 +469,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Aviso de novidades (pedido de Gui)
 - Pílula discreta no topo do mapa quando abre livro, filme, nível de jogo ou fase (`UnlockNews`, `lib/unlock-news.ts`): 3,2 s, não bloqueia toques, fila por tipo, silenciosa na primeira abertura, parada com movimento reduzido/modo leve. Só local; não concede acesso. Item de Studio `unlock-news-toast`. Sem Lexovila por enquanto.
+
+## 2026-12-16 — Floresta: banco de chunks e estimativa de áudio
+- Novo `src/lib/worlds/forest/content.ts` (9 fases EN/ES, 76/77 linhas), `tests/forest-bank.test.mjs` e estimativa de áudio ≈ 13.000 créditos no dossiê (sem geração). Banco ainda fora da rota do aluno; WQC-09 em andamento.

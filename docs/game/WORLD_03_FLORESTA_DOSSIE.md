@@ -70,3 +70,21 @@ Ambos originais da casa, sem direitos externos; áudio por frase/personagem só 
 
 ## Estado dos WQC
 WQC-01 a 04: preparado nesta rodada (documental), WQC-04 depende de arte. WQC-05 a 08: proposto, sem decisão. **WQC-09 a 12: pendente** (autoria, mídia, validação, eficácia); só começam após as aprovações acima.
+
+## Estimativa de áudio (16/12/2026, não aprovada, nada gerado)
+Regra de cobrança: 1 crédito por byte de texto ([custos](../management/FISH_AUDIO_COSTS.md)); plano grátis dá cerca de 10.000 créditos por ciclo. Base: textos do banco da Floresta (`src/lib/worlds/forest/content.ts`) multiplicados pela proporção real de áudio da Vila (modelo + exemplos + diálogos ≈ 1,6–1,7× o texto-modelo).
+| Peça | Créditos (aprox.) |
+|---|---:|
+| Aulas EN-GB | 3.100 |
+| Aulas EN-US | 3.100 |
+| Aulas ES-ES | 3.400 |
+| Extras (2 expressões, 2 postais, fonética) | 450 |
+| Livros A manhã de Hazel e O dia do parque (3 variantes) | 1.200 |
+| Curta O relógio atrasado (EN + ES) | 320–560 |
+| Guardião e Hazel (falas) | 900 |
+| Portas nível 2 (pistas de dia/hora) | 600 |
+| **Total estimado** | **≈ 13.000 (faixa 11.000–15.000)** |
+Sem custo estimado: ambiência sonora da Floresta (hoje só Ilha e Vila têm; ver abaixo) e arte do Guardião (Gui gera). A faixa pode cair se reaproveitarmos textos já gerados (mesma voz e texto não cobra de novo) ou subir com aulas mais longas. Gerar só após aprovação de Gui e por lotes, registrando em FISH_AUDIO_COSTS.md.
+
+## Estado da autoria (WQC-09)
+Banco de chunks da Floresta autorado: 76 linhas EN, 77 ES, 9 fases cada, com prompts de prática, transferência e revisão em PT/EN. Teste `tests/forest-bank.test.mjs` confere ordem de fases do currículo e completude. **Ainda não ligado à rota do aluno**: faltam pesquisa de expressões, diálogos, exercícios, manifestos de aula, Guardião, mapa conectado e revisão humana. Status WQC-09: em andamento.
