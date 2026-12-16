@@ -1,3 +1,4 @@
+import {RepeatExcerpt} from "./RepeatExcerpt";
 import {observedLexicalIds} from "./lib/lexical-evidence";
 import {eligibleHunt2Terms,hunt2Ready} from "./lib/collections/game-vocabulary";
 import {eligibleHuntPool,huntPoolReady} from "./lib/collections/sound-hunt";
@@ -147,13 +148,13 @@ function BookReader({book,initial,save,active,onClose,onReviewPhase,onReadingCha
  </article>;
 }
 const captionKey="lexorune.cinema.captions";
-function readCaptionPrefs(){try{const v=JSON.parse(localStorage.getItem(captionKey)??"null");return {on:v?.on!==false,translate:v?.translate!==false};}catch{return {on:true,translate:true};}}
+function readCaptionPrefs(){try{const v=JSON.parse(localStorage.getItem(captionKey)??"null");return {on:v?.on!==false,translate:v?.translate===true,supportOnly:v?.supportOnly===true};}catch{return {on:true,translate:false,supportOnly:false};}}
 function useCues(src:string|undefined){
  const [cues,setCues]=useState<readonly Cue[]>([]);
  useEffect(()=>{setCues([]);if(!src)return;let live=true;fetch(src).then(r=>r.ok?r.text():"").then(t=>{if(live)setCues(parseVtt(t));}).catch(()=>{});return()=>{live=false;};},[src]);
  return cues;
 }
-function FilmPlayer({film,initial,save,active,onClose,onPlayingChange}:{film:Film;initial:ItemProgress;save:Save;active:boolean;onClose:()=>void;onPlayingChange?:(playing:boolean)=>void}){
+export function FilmPlayer({film,initial,save,active,onClose,onPlayingChange}:{film:Film;initial:ItemProgress;save:Save;active:boolean;onClose:()=>void;onPlayingChange?:(playing:boolean)=>void}){
  const {locale}=useUi(),l:L=(pt,en)=>locale==="en-GB"?en:pt;
  const stage=useRef<HTMLDivElement>(null),video=useRef<HTMLMediaElement|null>(null),canvas=useRef<HTMLDivElement>(null),livePlayer=useRef<{render(t:number):void}|null>(null),track=useRef<HTMLTrackElement>(null),release=useRef<(()=>void)|null>(null),last=useRef(initial.position),nativeFs=useRef(false);
  const [audioSrc,setAudioSrc]=useState(film.video),[error,setError]=useState(false),[retry,setRetry]=useState(0),[finished,setFinished]=useState(initial.completed),[now,setNow]=useState(0),[prefs,setPrefs]=useState(readCaptionPrefs),[transcriptOpen,setTranscriptOpen]=useState(false),[pseudoFs,setPseudoFs]=useState(false),[nativeFsOn,setNativeFsOn]=useState(false);
@@ -161,7 +162,7 @@ function FilmPlayer({film,initial,save,active,onClose,onPlayingChange}:{film:Fil
  function changeFilmRate(value:MediaSpeed){setFilmRate(value);applyMediaSpeed(video.current,value);}
  const uiLang=locale==="en-GB"?"en":"pt",filmLang=film.locale.slice(0,2),supportSrc=uiLang!==filmLang?film.supportCaptions?.[uiLang]:undefined;
  const cues=useCues(film.captions),support=useCues(supportSrc),cue=cueAt(cues,now),help=cue?support.find(c=>c.start<cue.end&&c.end>cue.start)??null:null;
- function setPref(patch:Partial<{on:boolean;translate:boolean}>){setPrefs(p=>{const n={...p,...patch};try{localStorage.setItem(captionKey,JSON.stringify(n));}catch{/* optional */}return n;});}
+ function setPref(patch:Partial<{on:boolean;translate:boolean;supportOnly:boolean}>){setPrefs(p=>{const n={...p,...patch};try{localStorage.setItem(captionKey,JSON.stringify(n));}catch{/* optional */}return n;});}
  function unduck(){release.current?.();release.current=null;}
  function remember(){const v=video.current;if(v&&Number.isFinite(v.currentTime)){last.current=v.currentTime;save({position:v.currentTime});}}
  function nativeCaptions(show:boolean){nativeFs.current=show;const t=track.current?.track;if(t)t.mode=show&&prefs.on?"showing":"hidden";}
@@ -184,7 +185,7 @@ function FilmPlayer({film,initial,save,active,onClose,onPlayingChange}:{film:Fil
  <div className={"film-stage"+(film.live?" film-live":"")+(pseudoFs?" film-pseudo-fs":"")} ref={stage}>
   {inFs&&!film.live&&<button type="button" className="film-fs-exit back-chevron" aria-label={l("Sair da tela cheia","Exit full screen")} onClick={fullscreen}><BackIcon/></button>}
   {film.live?<>{inFs&&<button type="button" className="film-fs-exit back-chevron" aria-label={l("Sair da tela cheia","Exit full screen")} onClick={fullscreen}><BackIcon/></button>}<div className="film-live-frame"><div className="film-live-canvas" ref={canvas} role="img" aria-label={film.title}/>
-   {prefs.on&&cue&&<div className="film-captions" aria-live="off"><p lang={film.locale}>{cue.text}</p>{prefs.translate&&help&&<p className="film-caption-help" lang={uiLang==="en"?"en-GB":"pt-BR"}>{help.text}</p>}</div>}
+   {prefs.on&&cue&&<div className="film-captions" aria-live="off">{(!prefs.supportOnly||!help)&&{(!prefs.supportOnly||!help)&&<p lang={film.locale}>{cue.text}</p>}}{prefs.translate&&help&&<p className="film-caption-help" lang={uiLang==="en"?"en-GB":"pt-BR"}>{help.text}</p>}</div>}
   </div>
   <audio key={retry} ref={el=>{video.current=el;}} controls controlsList="nodownload" preload="metadata" src={audioSrc} onLoadedMetadata={()=>{const v=video.current;applyMediaSpeed(v,filmRate);if(v&&Number.isFinite(v.duration)&&last.current<v.duration-1)v.currentTime=last.current;}} onPlay={()=>{if(!active){video.current?.pause();return;}unduck();release.current=beginSpeechDucking();}} onPlaying={()=>onPlayingChange?.(true)} onWaiting={()=>onPlayingChange?.(false)} onSeeking={()=>onPlayingChange?.(false)} onPause={()=>{onPlayingChange?.(false);unduck();remember();}} onTimeUpdate={()=>{const v=video.current;if(!v)return;setNow(v.currentTime);if(Math.abs(v.currentTime-last.current)>=5)remember();}} onEnded={()=>{onPlayingChange?.(false);unduck();remember();setFinished(true);save({completed:true});}} onError={()=>{onPlayingChange?.(false);unduck();setError(true);}}/></>
   :<><video key={retry} ref={el=>{video.current=el;}} controls controlsList="nofullscreen nodownload" playsInline preload="metadata" poster={film.cover} src={film.video} onLoadedMetadata={()=>{const v=video.current;applyMediaSpeed(v,filmRate);if(v&&Number.isFinite(v.duration)&&last.current<v.duration-1)v.currentTime=last.current;}} onPlay={()=>{if(!active){video.current?.pause();return;}unduck();release.current=beginSpeechDucking();}} onPlaying={()=>onPlayingChange?.(true)} onWaiting={()=>onPlayingChange?.(false)} onSeeking={()=>onPlayingChange?.(false)} onPause={()=>{onPlayingChange?.(false);unduck();remember();}} onTimeUpdate={()=>{const v=video.current;if(!v)return;setNow(v.currentTime);if(Math.abs(v.currentTime-last.current)>=5)remember();}} onEnded={()=>{onPlayingChange?.(false);unduck();remember();setFinished(true);save({completed:true});}} onError={()=>{onPlayingChange?.(false);unduck();setError(true);}}><track ref={track} kind="captions" label={film.locale} srcLang={film.locale} src={film.captions}/></video>
@@ -194,8 +195,10 @@ function FilmPlayer({film,initial,save,active,onClose,onPlayingChange}:{film:Fil
  <div className="film-controls">
   <MediaSpeedControl rate={filmRate} onChange={changeFilmRate}/>
   <button type="button" className="film-toggle" aria-pressed={prefs.on} onClick={()=>setPref({on:!prefs.on})}><RuneIcon name="captions"/>{l("Legenda","Subtitles")}</button>
-  {supportSrc&&<button type="button" className="film-toggle" aria-pressed={prefs.on&&prefs.translate} disabled={!prefs.on} onClick={()=>setPref({translate:!prefs.translate})}><RuneIcon name="globe"/>{l("Tradução","Translation")}</button>}
+  {supportSrc&&<button type="button" className="film-toggle" aria-pressed={prefs.on&&prefs.translate} disabled={!prefs.on} onClick={()=>setPref({translate:!prefs.translate,supportOnly:false})}><RuneIcon name="globe"/>{l("Tradução","Translation")}</button>}
+  {supportSrc&&support.length>0&&<button type="button" className="film-toggle" aria-pressed={prefs.on&&prefs.supportOnly} onClick={()=>setPref({on:true,translate:true,supportOnly:!prefs.supportOnly})}>{l("Só português","English only")}</button>}
   <button type="button" className="film-toggle" aria-pressed={transcriptOpen} aria-expanded={transcriptOpen} onClick={()=>setTranscriptOpen(o=>!o)}><RuneIcon name="list"/>{l("Transcrição","Transcript")}</button>
+  <RepeatExcerpt media={video} cues={cues}/>
   <SeekButtons onSeek={d=>{const v=video.current;if(v){const end=Number.isFinite(v.duration)?v.duration:Infinity;v.currentTime=Math.max(0,Math.min(end,v.currentTime+d));remember();}}}/>
   <button type="button" className="film-toggle" onClick={()=>{if(video.current)video.current.currentTime=0;remember();}}><RuneIcon name="repeat"/>{l("Do início","Restart")}</button>
   <button type="button" className="film-toggle film-icon-only" aria-label={l("Tela cheia","Full screen")} onClick={fullscreen}><RuneIcon name="expand"/></button>

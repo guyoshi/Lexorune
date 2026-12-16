@@ -50,6 +50,22 @@ export function dialogueView(cat:NpcCatalogue,id:string,s:NpcState,c:NpcContext,
   if(f?.field==="closest_friend"){phrase=c.locale.startsWith("es")?"Hablé con "+val+". ¡Me cayó muy bien!":"I talked to "+val+". We got on really well!";support=ui==="pt-BR"?"Conversei com "+valSupport+". Gostei muito!":"I talked to "+valSupport+". We got on really well!";}
   else{phrase=local(n.text,c.locale)+" "+local(f!.label,c.locale)+": "+val+".";support=local(n.text,ui)+" "+local(f!.label,ui)+": "+valSupport+".";}
  }
+ // Optional lines depend on this adventure's observed items, never on a map visit.
+ if(c.locale.startsWith("en")&&c.knownItems?.length){
+  const knows=(suffix:string)=>c.knownItems?.includes("extra-"+c.locale.toLowerCase()+"-"+suffix);
+  if(n.kind==="greeting"&&n.id.endsWith(".hello")&&knows("03-3")){
+   phrase="Welcome! "+phrase.replace(/^Hello! /,"");
+   support=(ui==="pt-BR"?"Boas-vindas! ":"Welcome! ")+support.replace(/^Olá! |^Hello! /,"");
+  }
+  if(n.kind==="resolve"&&c.locale==="en-GB"&&knows("01-3")){
+   phrase+=" Cheers!";
+   support+=ui==="pt-BR"?" Valeu!":" Cheers!";
+  }
+  if(n.kind==="reveal"&&n.fact?.endsWith(".favorite_food")&&knows("03-1")&&knows("03-2")){
+   phrase+=" A cup of tea?";
+   support+=ui==="pt-BR"?" Uma chávena de chá?":" A cup of tea?";
+  }
+ }
  return {id:n.id,resident:n.resident,phrase,support,choices:allowedChoice(n,c).map(o=>({id:o.id,label:local(o.label,c.locale),support:o.requiresResidents?.length?local(o.label,c.locale):local(o.label,ui)})),glossary:(n.glossary??[]).map(g=>({target:local(g,c.locale),support:local(g,ui)})),mood:n.mood,voice:n.voice};
 }
 // No change on opening, closing, skipping or invalid/stale action. Caller commits only after displaying the reveal.

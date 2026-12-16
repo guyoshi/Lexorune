@@ -1,3 +1,5 @@
+import {SoundRecall} from "./PhoneticDiscovery";
+import {dueSounds,readPhoneticProfile} from "./lib/phonetic-discovery";
 import {SilentToggle,useSilent} from "./SilentMode";
 import {syncSilentSchedule} from "./lib/silent-sync";
 import {naturalExpressions} from "./lib/natural-expressions";
@@ -41,6 +43,7 @@ import {createOralCapture,oralAvailable,spokenMatch} from "./lib/oral-review";
 import {useHoldRecording} from "./lib/use-hold-recording";
 export function LessonReview({adventure,minutes,onDone,onExit,only,quick=false,automatic=false}:{adventure:Adventure;minutes:LessonMinutes;onDone:()=>void;onExit:()=>void;only?:string|readonly string[];quick?:boolean;automatic?:boolean}){
  const silent=useSilent(adventure);
+ const [soundReview,setSoundReview]=useState(false);
  const [naturalPending,setNaturalPending]=useState<NaturalExpression|null>(null),[naturalRecorded,setNaturalRecorded]=useState(false);
  const learner=useLearnerName();
  const exit=useConfirmExit(onExit);
@@ -67,7 +70,13 @@ export function LessonReview({adventure,minutes,onDone,onExit,only,quick=false,a
  useEffect(()=>{const active=()=>eligible.current&&!document.hidden&&document.hasFocus();const tick=()=>clock.current.sample(performance.now(),active());const touch=()=>clock.current.interact(performance.now(),active());const timer=setInterval(tick,250);window.addEventListener("pointerdown",touch);window.addEventListener("keydown",touch);window.addEventListener("focus",touch);window.addEventListener("blur",tick);document.addEventListener("visibilitychange",tick);return()=>{clearInterval(timer);window.removeEventListener("pointerdown",touch);window.removeEventListener("keydown",touch);window.removeEventListener("focus",touch);window.removeEventListener("blur",tick);document.removeEventListener("visibilitychange",tick);};},[]);
  useActiveStudy(adventure,!!current&&!busy);
  function finish(){if(!only&&!quick&&!isSilent(adventure)){const pending=new Set(deferredSpeech(adventure).map(x=>x.item_id));const entry=naturalExpressions(variant).find(x=>pending.has(x.id));if(entry){persist.current.loaded=false;setNaturalRecorded(false);setNaturalPending(entry);return;}}finishReview();}
- function finishReview(){persist.current.loaded=false;if(!only){clearReviewDraft(adventure);persistReviewSync(adventure,reviewSync.current,null);if(gradedCount.current>0)completeDailyReview(adventure,gradedCount.current,draftQuick.current);void syncDaily(adventure).catch(()=>{});}if(gradedCount.current>0)playSfxOnce("reviewComplete",reviewSoundKey.current);onDone();}
+ function finishReview(){
+  if(!only&&!quick&&dueSounds(adventure.target_locale,readPhoneticProfile(adventure)).length){
+   player.current.stop();setNaturalPending(null);setSoundReview(true);return;
+  }
+  closeReview();
+ }
+ function closeReview(){persist.current.loaded=false;if(!only){clearReviewDraft(adventure);persistReviewSync(adventure,reviewSync.current,null);if(gradedCount.current>0)completeDailyReview(adventure,gradedCount.current,draftQuick.current);void syncDaily(adventure).catch(()=>{});}if(gradedCount.current>0)playSfxOnce("reviewComplete",reviewSoundKey.current);onDone();}
  useEffect(()=>{if(automatic&&queue&&queue.length===0)finish();},[automatic,queue]);
  const options=current&&chunk?reviewOptions(chunk,known.map(id=>catalogue.get(id)).filter((c):c is CoreChunk=>!!c),variant,locale,current.modality,chunk.id+":"+current.modality+":"+index):[];
  function advance(){player.current.stop();oral.current.stop();setMic("idle");started.current=Date.now();clock.current.reset(performance.now());interrupted.current=false;setAudio("idle");setAnswer("");setResult(null);setSpellingNote(false);setError(false);attempt.current=null;if(!queue||index+1>=queue.length||Date.now()>=deadline.current){finish();}else{persist.current.index=index+1;if(!only)saveDraft({queue:queue.slice(index+1),remainingMs:Math.max(0,deadline.current-Date.now()),graded:gradedCount.current,quick:draftQuick.current});setIndex(i=>i+1);}}
@@ -82,6 +91,7 @@ export function LessonReview({adventure,minutes,onDone,onExit,only,quick=false,a
  if(r.error||!r.data||r.data.id!==record.id||r.data.result!==record.result||r.data.error_kind!==record.error_kind)throw Error();if(current.modality==="speaking"&&record.result==="correct"&&!record.error_kind)clearDeferredSpeech(adventure,current.item_id);gradedCount.current++;completeManualReview(adventure,current.item_id);todayKeys.current.add(lessonKey(current));consecutiveErrors.current=record.result==="incorrect"?consecutiveErrors.current+1:0;const easedQueue=!only?easeReviewQueue(queue!,index,known,todayKeys.current,consecutiveErrors.current):queue!;const adjustedQueue=queue![index+1]?.modality==="speaking"&&deferredPriority(adventure,known).has(lessonKey(queue![index+1]))?queue!:easedQueue;persist.current.queue=adjustedQueue;persist.current.index=index+1;setQueue(adjustedQueue);if(!only)saveDraft({queue:adjustedQueue.slice(index+1),remainingMs:Math.max(0,deadline.current-Date.now()),graded:gradedCount.current,quick:draftQuick.current});setSpellingNote(record.error_kind==="spelling");playFeedback(record.error_kind==="spelling"?"note":record.result,record.id,current.modality==="writing"||current.modality==="speaking"?"production":"recognition");setResult(record.result);
  }catch{setError(true);}finally{lock.current=false;setBusy(false);}}
  const holdMic=useHoldRecording(()=>capture(),()=>oral.current.finishCapture(),mic==="recording",busy||!!result||!!attempt.current,()=>{oral.current.stop();setMic("idle");});
+ if(soundReview)return <SoundRecall adventure={adventure} done={closeReview}/>;
  if(naturalPending&&!silent)return <section className="practice"><PageHeader title={l("Fala pendente","Deferred speaking")} onBack={onExit}/><p>{naturalPending.review[locale==="en-GB"?1:0]}</p><PronunciationPractice key={naturalPending.id} phrase={naturalPending.phrase} variant={variant} itemId={naturalPending.id} onRecordingReady={setNaturalRecorded}/><button disabled={!naturalRecorded} onClick={()=>{if(clearDeferredSpeech(adventure,naturalPending.id))finishReview();else setError(true);}}>{l("Concluir prática","Finish practice")}</button><button className="text-button" onClick={finishReview}>{l("Retomar depois","Resume later")}</button>{error&&<p role="alert">{l("Não conseguimos salvar a atualização.","Could not save this update.")}</p>}</section>;
  if(!queue)return <div className="practice"><PageHeader title={l("Relembrar","Remember")} onBack={onExit}/>{error?<><p role="alert">{l("Não conseguimos carregar a revisão.","Could not load your review.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Try again")}</button></>:<p role="status">{l("Preparando sua revisão…","Preparing your review…")}</p>}</div>;
  if(automatic&&queue.length===0)return <p role="status">{l("Preparando a fase…","Preparing the stage…")}</p>;
