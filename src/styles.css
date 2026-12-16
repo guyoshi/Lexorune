@@ -884,8 +884,6 @@ button:disabled:not(.secondary):not(.text-button):not(.round-audio){opacity:1;ba
 .studio-stats>.studio-card:nth-child(even){background:var(--surface-3)}
 .studio-card details:nth-of-type(even){background:var(--surface-2)}
 :is(.panel,.phase-scene,.settings,.settings-content,.map-screen) :is(.side-card,.bag-card,.extra-library,.extra-session,.optional-path-list,.phase-detail):nth-of-type(even){background:var(--surface-3)}
-/* Alternância lilás só em opção em repouso: selecionada, pressionada, com feedback ou em hover segue a regra comum (amarelo de seleção em .choice.selected). */
-.choices .choice:nth-child(even):not(:disabled):not(.correct):not(.wrong):not(.selected):not([aria-pressed=true]):not(.feedback-correct):not(.feedback-incorrect):not(:hover){background:var(--surface-2)}
 
 /* Shared compact secondary information/help/alert controls: consistent on every surface, including Studio. */
 button.tip-button, .lesson-fit button.tip-button, .practice button.tip-button{box-sizing:border-box;width:28px;min-width:28px;max-width:28px;height:28px;min-height:28px;max-height:28px;padding:0;margin:0;flex:none;border-radius:50%;box-shadow:none;line-height:1;display:inline-grid;place-items:center}
@@ -942,6 +940,13 @@ html[data-perf="lite"] .unlock-news{animation:unlock-news-hold 3.2s linear both}
 .goal-subs .choice{padding:8px 30px 8px 12px;font-size:.92rem}
 .quiet-link{text-align:center}.quiet-link button{background:none;border:0;box-shadow:none;text-decoration:underline;font-size:.85rem;min-height:36px;padding:4px 8px;opacity:.85}
 .header-flag{display:inline-flex;align-items:center;margin-right:6px}.header-flag img{border-radius:3px;display:block}
-.adventure-dashboard .world-info>h3{order:-1}
+.adventure-dashboard .world-info>h3{order:-3}
 .map-heading .map-daily-review{order:-1;margin-right:auto}
 .adventure-dashboard .home-lexo{min-height:92px}
+/* Revisão diária no mapa: ícone pequeno no canto superior esquerdo; pisca quando há revisão. */
+.map-heading .map-daily-review{order:-1;margin-right:auto;min-width:34px;width:34px;min-height:34px;height:34px;padding:0;border-radius:50%}
+.map-heading .map-daily-review .daily-objective-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.map-heading .map-daily-review>.rune-icon{width:18px;height:18px}
+.map-heading .map-daily-review[data-status=pending]{animation:review-blink 1.2s ease-in-out infinite}
+@keyframes review-blink{0%,100%{box-shadow:0 0 0 0 rgba(215,165,62,0)}50%{box-shadow:0 0 0 5px rgba(215,165,62,.55)}}
+@media(prefers-reduced-motion:reduce){.map-heading .map-daily-review[data-status=pending]{animation:none;box-shadow:0 0 0 3px rgba(215,165,62,.55)}}

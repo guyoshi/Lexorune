@@ -7,6 +7,7 @@
 - "Na vida real": verificação de sentido sem "Beta", sem seta recolhível, com ícone e som; desafio de escuta mostra as alternativas sempre (embaralhadas, ativas após ouvir); chip de idioma duplicado removido da Aventura; dica óbvia do livrinho removida.
 - Ícone de tradução único também nas falas do Lexo (Tip `kind="translate"`); alternativas de comandos, expressões extras, expressão natural e sons passaram para o componente comum.
 - Lexovila: a trilha por faixa (base 1, harmonia 4, ritmo 7, completa 12 moradores) estava definida mas nunca ligada ao áudio; agora toca ao entrar na Lexovila, com som inverso ao desligar a tradução.
+- Desafio: fala no mesmo padrão das aulas (segurar para gravar, Verificar, Gravar de novo; autorização só uma vez); tela de aulas com Lexo explicando o desafio (completa só na 1ª vez); barra de etapas sempre no topo e também na tela "Aula concluída"; alternativas sempre brancas (sem intercalar); som do "i" ao abrir; nome do mundo logo abaixo da foto; revisão diária no mapa pequena e piscando quando há revisão.
 - Dica genérica de pronúncia removida; ícone de missões = planeta com moldura própria; bandeira de sinalizar menor (alvo de toque mantido); dica genérica de gravação removida; diálogo mostra feedback visual igual aos demais exercícios.
 
 ## 16/12/2026 — Carregamento

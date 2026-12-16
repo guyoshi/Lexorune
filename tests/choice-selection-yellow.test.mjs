@@ -1,12 +1,8 @@
 import test from "node:test";import assert from "node:assert/strict";import {readFileSync,readdirSync} from "node:fs";
 const css=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
-test("seleção amarela vale também para a opção lilás (filho par)",()=>{
+test("alternativas não intercalam cores: sem regra para opção par e seleção amarela comum",()=>{
  const s=css("src/styles.css");
- const alt=[...s.matchAll(/\.choices \.choice:nth-child\(even\)[^{]*\{[^}]*\}/g)];
- assert.equal(alt.length,1);
- const rule=alt[0][0];
- for(const state of [":not(.selected)",":not([aria-pressed=true])",":not(.feedback-correct)",":not(.feedback-incorrect)",":not(:hover)"])assert.ok(rule.includes(state),"regra lilás sem "+state);
- assert.match(rule,/background:var\(--surface-2\)/);
+ assert.equal([...s.matchAll(/\.choices \.choice:nth-child\(even\)/g)].length,0);
  assert.match(s,/\/\* Seleção amarela em todo o sistema[^*]*\*\/\s*\.choice\.selected,\.choice\[aria-pressed=true\]\{background:var\(--cta\);color:var\(--on-cta\);border-color:var\(--gold\)\}/);
 });
 test("nenhum outro CSS pinta opção par sem abrir exceção para selecionada",()=>{
