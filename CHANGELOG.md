@@ -1,4 +1,7 @@
 # Changelog
+## 16/12/2026 — Desafio oficial (lote 4, parte 2)
+- Aprovação do desafio oficial passa de 100% para 70% de acertos (migração `20261216170000_official_challenge_pass_70.sql`; Gui aplica no SQL editor).
+- Lista de aulas da fase mostra a barra de etapas (Aula → Desafio), com o estado atual.
 ## 16/12/2026 — Desafio oficial (lote 4, parte 1)
 - Desafio começa sozinho quando pronto (sem "Iniciar desafio"); removida a linha "Beta · avaliação de comunicação…".
 - "Gravar e avaliar" deixa de ser recolhível; sem texto óbvio; a autorização de envio à Groq é pedida uma vez e guardada na conta (`game_howto_seen` valor `oral-consent`; migração `20261216160000` atualizada).

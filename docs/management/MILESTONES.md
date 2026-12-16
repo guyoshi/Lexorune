@@ -541,3 +541,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - ADR-0019 (limiar do Guardião): Gui confirmou que já está implantado.
 - I-039 (16/12/2026): lote 3 parte 1 (alternativas, gravação, teclado); restante do lote 3 em andamento.
 - I-040 (16/12/2026): lote 4 parte 1 (desafio direto, gravar não recolhível, autorização na conta, resultado do Lexo).
+- I-041 (16/12/2026): lote 4 parte 2 (aprovação do desafio em 70%, barra de etapas na lista de aulas); migração pendente de aplicação.
