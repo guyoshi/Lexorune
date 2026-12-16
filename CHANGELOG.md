@@ -1,4 +1,11 @@
 # Changelog
+## 16/12/2026 — Mapa do aluno: fases voltam a aparecer depois da ativação da Floresta
+- A migração de ativação da Floresta (`20261216175000`) fez `lexorune_locale_route` devolver as fases `forest.*` para todo aluno; a primeira exige `village.profile`, mas as fases da Vila ficam ocultas até o resgate da Ilha. O cliente rejeitava a rota inteira ("invalid graph") e o mapa ficava sem fases, só com "Recarregar progresso".
+- Cliente: `parseRoute` tolera pré-requisito de mundo oculto (não veio na resposta) e continua recusando ciclo, duplicata e pré-requisito presente com ordem maior.
+- Servidor: migração `20261216190000_forest_route_after_village.sql` tira as linhas da Floresta da rota até a Vila estar concluída (resgate da Ilha + todas as fases liberadas da Vila aprovadas), como já ocorre com a Vila em relação à Ilha. Isso também recupera o app já publicado sem novo deploy do frontend. Nada é ativado nem escrito.
+- Quando a rota não carrega, o painel mostra "Não conseguimos carregar as fases." acima de "Recarregar progresso".
+- Regressão em `tests/route-hidden-world-prerequisites.test.mjs`. Falta aplicar a migração no banco (Gui) e conferir no aparelho.
+
 ## 16/12/2026 — Seleção amarela também nas opções lilás
 - Em grades de opções (`.choices`), as opções pares têm fundo lilás; ao serem escolhidas, mantinham o lilás porque a regra de alternância vencia a regra de seleção. Agora seleção, `aria-pressed`, feedback de exercício e hover saem da alternância e seguem a cor de seleção da tela, igual às opções brancas.
 - Vale para cadastro (idiomas conhecidos), aulas, revisão e toda tela com `.choice`; regressão em `tests/choice-selection-yellow.test.mjs`.

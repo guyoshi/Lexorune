@@ -9,6 +9,7 @@ Estado em 16/12/2026: **escrita e autorizada por Gui**; a ativação é uma migr
 | Migração de dados (estágio) | `supabase/migrations/20261216140000_stage_forest_routes_and_keys_disabled.sql` | Insere fases, rotas e chaves com `enabled=false` e `released=false`. Termina com uma verificação que falha se algo vier ativado. |
 | Migração de portões (estágio) | `supabase/migrations/20261216140100_stage_forest_server_gates_disabled.sql` | Reescreve 4 funções para aceitar `forest` (rota, pedido de pacote, validação de pacote, início de execução). Não ativa nada. |
 | Ativação | `supabase/migrations/20261216175000_activate_forest.sql` | Abre mundo, 10 fases e 36 rotas da Floresta depois das migrações em estágio; mantém o contrato do Guardião desligado. Autorizada por Gui em 16/12. |
+| Correção da rota | `supabase/migrations/20261216190000_forest_route_after_village.sql` | A ativação expôs as fases `forest.*` na rota de todo aluno e derrubou o mapa (pré-requisito `village.profile` oculto). Esta migração só lista a Floresta quando o resgate da Ilha existe e todas as fases liberadas da Vila estão aprovadas. Não ativa nem escreve dados. |
 | Testes | `tests/forest-sql-staging.test.mjs` | O SQL em estágio tem de bater com o gerador, o portão exige aprovação da Vila e a ativação não liga o Guardião. No Windows o teste compara texto e acusa diferença de CRLF/LF; rodar em CI ou com o arquivo em LF. |
 
 A primeira fase da Floresta exige a última fase da Vila (`village.profile`). Cada fase seguinte exige a anterior. O pedido de pacote da Floresta só passa com todas as fases da Vila aprovadas.
@@ -29,12 +30,14 @@ Função `guardian-village` (Charlie, cão residente) e migração `202612161860
 ## Mapa e rota do aluno (preparados, fechados)
 `ForestLearnerMap`, `forest-preview.ts`, `forestUnlocked`/`activeWorld` em `world-route.ts`, `IslandStudy` aceitando fases `forest.*` e `TeachingPack` com "Preparar a Floresta". O mapa da Floresta tem arte própria desde 16/12. Tudo só abre quando o servidor listar fases da Floresta e a Vila estiver toda aprovada.
 
+Depois da ativação (`20261216175000`), a rota passou a incluir `forest.*` para qualquer aluno e `parseRoute` recusava o conjunto (a primeira fase da Floresta exige `village.profile`, oculto até o resgate da Ilha): o mapa ficava sem fases, só com "Recarregar progresso". `20261216190000_forest_route_after_village.sql` só lista a Floresta com o resgate da Ilha e todas as fases liberadas da Vila aprovadas; o cliente também tolera pré-requisito de mundo oculto (`tests/route-hidden-world-prerequisites.test.mjs`).
+
 ## O que ainda NÃO existe
 1. Calibração do Guardião da Floresta com falas reais e abertura do contrato (`forest-guardian-audio-v1`).
 2. Rota do aluno para o Guardião da Vila (falta fase `village.boss`).
 
 ## Ordem para você rodar (quando decidir)
-1. `supabase db push` com as migrações da Floresta que ainda não estiverem aplicadas (20261216140000, 20261216140100, 20261216175000, 20261216165000, 20261216180000) e, conforme a decisão, 20261216185000 (limites de IA) e 20261216186000 (Guardião da Vila).
+1. `supabase db push` com as migrações da Floresta que ainda não estiverem aplicadas (20261216140000, 20261216140100, 20261216175000, 20261216190000, 20261216165000, 20261216180000) e, conforme a decisão, 20261216185000 (limites de IA), 20261216186000 (Guardião da Vila) e 20261216180000_learner_state (estado do aluno). Se `20261216175000` já foi aplicada, rodar `20261216190000` corrige o mapa da Ilha.
 2. Conferir no painel: 10 fases, 36 rotas, chaves da Floresta, estado de `enabled`/`released` e contrato do Guardião desligado.
 3. Deploy das funções de borda `guardian-forest` e `guardian-village` por você.
 4. Contrato do Guardião: migração própria só depois da calibração e da decisão sobre exigir o resgate da Vila.
