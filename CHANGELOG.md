@@ -1,4 +1,9 @@
 # Changelog
+## 2026-12-16 · Ciclo do desafio, Aventura e uma aula por vez
+- Depois de "Reforçar o que errei" e concluir a aula, o app abre direto uma nova tentativa do desafio (antes voltava à lista e repetia o ciclo).
+- Aventura: com a aula feita e a fase ainda não aprovada, o item mostra "Desafio da fase" em vez de "Concluída hoje".
+- Aulas da fase: só a próxima aula fica liberada; as seguintes aparecem trancadas ("Conclua a aula anterior").
+
 ## 2026-12-16 · Placar no desafio oficial
 - Tela de resultado do desafio mostra acertos/total e quantos faltam para os 70%, para não confundir "Vamos reforçar?" com aprovação.
 
