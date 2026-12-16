@@ -2,7 +2,7 @@ import {loadCurriculum} from "../scripts/curriculum-data.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {villageRoute,villageExamples,villageEligible,villageLibrary,villageSpaces} from "../src/lib/village-preview.ts";
+import {villageRoute,villageExamples,villageEligible,villageLibrary,villageSpaces,villageRoutePath,villageSidePath,villageGuardianPoint} from "../src/lib/village-preview.ts";
 const variants=["en-GB","en-US","es-ES","es-MX"];
 for(const locale of variants)test("World 2 preview matches official route: "+locale,()=>{
  const lang=locale.slice(0,2);
@@ -49,15 +49,36 @@ test("Village shares a wider internal map in Studio and learner view without cha
 });
 
 
-test("Village art is a separate 1600 × 760 image behind unchanged route layers",()=>{
- const art=readFileSync(new URL("../public/worlds/02-village/map/map-rooms-v2.svg",import.meta.url),"utf8");
+test("Village painting is a separate optimised WebP behind the shared route layers",()=>{
+ const art=readFileSync(new URL("../public/worlds/02-village/map/map.webp",import.meta.url));
  const landscape=readFileSync(new URL("../src/VillageLandscape.tsx",import.meta.url),"utf8");
  const preview=readFileSync(new URL("../src/VillagePreview.tsx",import.meta.url),"utf8");
  const learner=readFileSync(new URL("../src/VillageLearnerMap.tsx",import.meta.url),"utf8");
- assert.match(art,/<svg[^>]*width="1600" height="760" viewBox="0 0 1600 760"/);
- assert.match(art,/translate\(288 114\)/); // The library sits beneath its new marker.
- assert.match(landscape,/src="\/worlds\/02-village\/map\/map-rooms-v2\.svg"/);
- assert.match(preview,/<VillageLandscape\/>[\s\S]*className="village-map-paths"/);
- assert.match(learner,/<VillageLandscape\/>[\s\S]*className="village-map-paths"/);
- assert.match(learner,/villageSpaces.filter/);assert.deepEqual(villageSpaces.find(s=>s.kind==="library").xy,[18,15]);
+ assert.equal(art.toString("ascii",0,4),"RIFF");assert.equal(art.toString("ascii",8,12),"WEBP");assert.ok(art.length<800_000);
+ assert.match(landscape,/src="\/worlds\/02-village\/map\/map\.webp"/);
+ assert.match(landscape,/width=\{1600\} height=\{760\}/);
+ for(const src of [preview,learner]){
+  assert.match(src,/<VillageLandscape\/>[\s\S]*className="village-map-paths"/);
+  assert.match(src,/d=\{villageRoutePath\(/);assert.match(src,/d=\{villageSidePath\(/);
+ }
+ assert.match(learner,/villageSpaces.filter/);
+ assert.deepEqual(villageSpaces.find(s=>s.kind==="library").xy,[15.7,22.8]);
+ assert.deepEqual(villageSpaces.find(s=>s.kind==="cinema").xy,[47.25,23.7]);
+});
+test("Painted routes retain all official edges, optional endpoints and tap separation",()=>{
+ for(const locale of variants){
+  const route=villageRoute(locale);
+  const pts=[...route,...villageSpaces,villageGuardianPoint];
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+   const [x,y]=pts[i].xy,[a,b]=pts[j].xy;
+   assert.ok(Math.hypot((x-a)*11.5,(y-b)*5.4625)>=44,"marker tap targets overlap");
+  }
+  for(let i=1;i<route.length;i++){
+   const a=route[i-1],b=route[i],trail=villageRoutePath([a,b]);
+   assert.ok(trail.startsWith("M"+a.xy.join(" ")));
+   assert.ok(trail.endsWith(b.xy.join(" ")));
+  }
+  assert.equal(villageRoutePath(route.slice(0,1)),"");
+  for(const s of villageSpaces)assert.ok(villageSidePath(s.id).endsWith(s.xy.join(" ")));
+ }
 });
