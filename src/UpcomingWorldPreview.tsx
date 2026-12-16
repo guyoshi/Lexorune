@@ -6,12 +6,14 @@ import {upcomingWorlds,upcomingRoute,upcomingTrailPaths,forestPortal,readPreview
 import type {UpcomingWorld,MapLocale} from "./lib/upcoming-world-maps";
 import "./upcoming-world-preview.css";
 import {reducedMotion} from "./lib/performance";
+import {setAudioScene,getAudioScene} from "./lib/sfx";
 export function UpcomingWorldPreview({initialWorld="forest",initialVariant="en-GB",embedded=false}:{initialWorld?:UpcomingWorld;initialVariant?:MapLocale;embedded?:boolean}={}){
  const {locale}=useUi(),en=locale==="en-GB",l=(pt:string,gb:string)=>en?gb:pt;
  const [world,setWorld]=useState<UpcomingWorld>(initialWorld),[variant,setVariant]=useState<MapLocale>(initialVariant),[index,setIndex]=useState(()=>readPreviewFocus(initialWorld,initialVariant)),[showExtras,setShowExtras]=useState(false),[extra,setExtra]=useState<string|null>(null),[room,setRoom]=useState<RoomKind|null>(null);
  const [missing,setMissing]=useState(false),[transition,setTransition]=useState(false),[retry,setRetry]=useState(0);
  const scroll=useRef<HTMLDivElement>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),entered=useRef(false);
  useEffect(()=>()=>{if(timer.current!==null)clearTimeout(timer.current);},[]);
+ useEffect(()=>{if(embedded)return;const previous=getAudioScene();setAudioScene(world==="city"?"city":world==="forest"?"forest":"silent");return()=>setAudioScene(previous);},[world,embedded]);
  const config=upcomingWorlds[world],route=upcomingRoute(world,variant),current=route[index]??route[0];
  useEffect(()=>{const el=scroll.current;if(!el)return;const reduced=reducedMotion();el.scrollTo({left:Math.max(0,el.scrollWidth*current.xy[0]/100-el.clientWidth/2),top:Math.max(0,el.scrollHeight*current.xy[1]/100-el.clientHeight/2),behavior:reduced||!entered.current?"auto":"smooth"});entered.current=true;},[world,index,variant]);
  function move(action:()=>void,fade:boolean){if(timer.current!==null)return;if(!fade||reducedMotion()){action();return;}setTransition(true);timer.current=setTimeout(()=>{action();setTransition(false);timer.current=null;},420);}

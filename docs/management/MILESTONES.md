@@ -478,3 +478,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Sprites legado removidos
 - Por pedido de Gui, removidas de `assets/lexovila/sprites` as folhas legado substituídas pelas v3: central-plaza, resident-homes, establishments, residential-interiors, island-set-v2, rocks-and-cliffs. Mantidas as v3, folhas de NPC, commercial-interiors, furniture, outdoor-props e interactive-items (ainda usadas). Script de recorte sem as linhas removidas; recuperáveis pelo histórico do Git.
+
+## 2026-12-16 — Ambientes da Floresta e da Cidade
+- Sons escolhidos por Gui ligados como cenas `forest` e `city` (`public/audio/ambience/`, volume .055); tocam na prévia dos mundos do Estúdio. Detalhes em SOUND_SYSTEM.md. Sem custo de créditos.

@@ -14,8 +14,8 @@ export const SFX={
  lxSpeechLow:file("lexovila-speech-low"),lxSpeechMid:file("lexovila-speech-mid"),lxSpeechHigh:file("lexovila-speech-high"),lxSelect:file("lexovila-actor-select"),lxOpen:file("lexovila-dialogue-open"),lxClose:file("lexovila-dialogue-close"),lxWord:file("lexovila-word-tap"),lxTranslate:file("lexovila-translate"),huntTap:file("hunt-tap"),huntFound:file("hunt-found"),huntCombo:file("hunt-combo"),cdTick:file("cd-tick"),lxHouse:file("lexovila-house-appear")
 } as const;
 export type SfxName=keyof typeof SFX;
-export type AudioScene="silent"|"onboarding"|"world"|"archipelago"|"village"|"library"|"cinema"|"games";
-export const sceneTracks={silent:null,onboarding:{url:"/audio/music/onboarding.mp3",volume:.12},world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},village:{url:"/audio/ambience/village.mp3",volume:.055},library:roomPresentation.library.music,cinema:null,games:roomPresentation.games.ambience} as const;
+export type AudioScene="silent"|"onboarding"|"world"|"archipelago"|"village"|"forest"|"city"|"library"|"cinema"|"games";
+export const sceneTracks={silent:null,onboarding:{url:"/audio/music/onboarding.mp3",volume:.12},world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},village:{url:"/audio/ambience/village.mp3",volume:.055},forest:{url:"/audio/ambience/forest.mp3",volume:.055},city:{url:"/audio/ambience/city.mp3",volume:.055},library:roomPresentation.library.music,cinema:null,games:roomPresentation.games.ambience} as const;
 export const CROSSFADE_SECONDS=1.2;
 const preferenceKey="lexorune:sound-enabled";
 function savedPreference(){try{return typeof localStorage==="undefined"||localStorage.getItem(preferenceKey)!=="0";}catch{return true;}}
