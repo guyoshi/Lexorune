@@ -430,3 +430,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 15/12/2026 — P03-01/04: primeira suíte browser comprovou conclusão de 103/103 jornadas de prévia (75 Ilha + 28 Vila) mas detectou deslocamento do alvo do microfone no estado ativo; corrigida transformação global com regra específica e adicionado teste rápido MediaRecorder virtual desktop/toque. Resultados de repetição pendentes; não alterar áudio real, gates ou próxima unidade.
 
 16/12/2026 — I-004 / WQC-10a. Auditoria de descobertas integrada à validação por mundo e aos manifestos pós-Ilha. Vila em beta com duas expressões, dois postais e uma atividade fonética ausentes do catálogo, além de 34 pendências de pesquisa. Suíte focal local 2/2. Próxima unidade global P03-01 preservada. Sem alteração em gates, mídia ou publicação.
+
+## 2026-12-16 — Segredo descoberto: balão do Lexo
+- Ao revelar um segredo: balão "Você descobriu um segredo!" com o Lexo feliz, flutua 2 s com estrelinhas (parado e sem estrelinhas em movimento reduzido/modo leve); aviso do leitor de tela com o mesmo texto; etiqueta "novo" em "Descobertas opcionais" até a fase ser feita.
