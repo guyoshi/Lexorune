@@ -1,3 +1,5 @@
+import {laterDiscoveryItems} from "./lib/later-discovery-items";
+import {saveDiscoveryRecognition} from "./lib/discovery-receipt";
 import {lazy,Suspense,useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import type {TargetLocale} from "./lib/study/core";
@@ -15,15 +17,25 @@ import {Tip} from "./Tip";
 const PostcardScreen=lazy(()=>import("./PostcardScreen").then(m=>({default:m.PostcardScreen})));
 // Shared Village discovery for the Studio and an eligible learner map.
 // No FSRS write until the Village optional item bank has server-side validation.
-export function VillageDiscovery({id,variant,onDone,onExit}:{id:string;variant:TargetLocale;onDone:()=>void;onExit:()=>void}){
+export function VillageDiscovery({id,variant,onDone,onExit,adventureId}:{id:string;variant:TargetLocale;adventureId?:string;onDone:()=>void;onExit:()=>void}){
  const {locale}=useUi(),n=locale==="en-GB"?1:0,l=(pt:string,en:string)=>n?en:pt;
  const forest=id.startsWith("forest."),postcard=forest?forestPostcard(id,variant):villagePostcard(id,variant),items=postcard?.words??(forest?forestExpressions(id,variant):villageExpressions(id,variant));
+ const [saving,setSaving]=useState(false),[saveError,setSaveError]=useState(false);const writeLock=useRef(false);
  const [showFilm,setShowFilm]=useState(false);
  const [index,setIndex]=useState(0),[step,setStep]=useState<"teach"|"listen"|"recall"|"compare">("teach"),[audio,setAudio]=useState<AudioState>("idle"),[fallback,setFallback]=useState(false),[choice,setChoice]=useState(""),[entered,setEntered]=useState(""),[recognised,setRecognised]=useState<boolean|null>(null);
  const player=useRef(createCourseAudioPlayer()),item=items[index];
  useEffect(()=>()=>player.current.stop(),[]);
  function stop(){player.current.stop();setAudio("idle");}
  function play(){if(!item)return;if(audio==="playing"){stop();return;}setFallback(false);player.current.play(item.text,variant,setAudio);}
+ async function checkChoice(){
+ if(writeLock.current||!item||!choice)return;
+ const read=fallback||audio==="fallback",correct=choice===item.meaning[n],record=laterDiscoveryItems(id,variant)[index];
+ if(adventureId&&record&&correct){
+  writeLock.current=true;setSaving(true);setSaveError(false);
+  try{await saveDiscoveryRecognition(adventureId,variant,record.id);}catch{setSaveError(true);return;}finally{writeLock.current=false;setSaving(false);}
+ }
+ stop();setRecognised(read?null:correct);setStep("recall");
+ }
  function next(){stop();setFallback(false);setChoice("");setEntered("");setRecognised(null);if(index+1<items.length){setIndex(i=>i+1);setStep("teach");}else onDone();}
  if(!item)return <button className="secondary" onClick={onExit}>{l("Voltar","Back")}</button>;
  const meanings=[...new Set(items.map(x=>x.meaning[n]))],pivot=index%meanings.length,options=[...meanings.slice(pivot),...meanings.slice(0,pivot)];
@@ -34,6 +46,6 @@ export function VillageDiscovery({id,variant,onDone,onExit}:{id:string;variant:T
  <button className="text-button" onClick={onExit}>{l("Voltar ao mapa","Back to map")}</button>
  <progress value={index} max={items.length} aria-label={l("Progresso","Progress")}/>
  {step==="teach"?<><LessonPrompt><p>{postcard?l(...postcard.title):forest?l(...forestDiscoveryTitle(id)):l("Expressões da Vila","Village expressions")}</p>{postcard&&index===0&&<>{variant!=="es-MX"&&<button type="button" onClick={()=>{stop();setShowFilm(true);}}>{l("Assistir ao postal","Watch postcard")}</button>}<p>{l(...postcard.fact)}</p><a href={postcard.source} target="_blank" rel="noreferrer">{l("Fonte cultural","Cultural source")}</a></>}<LessonExpression phrase={item.text} variant={variant} meaning={item.meaning[n]} audio={audioControl}/><Tip>{item.note[n]}</Tip></LessonPrompt><button className="lesson-primary" onClick={()=>{stop();setStep("listen");}}>{l("Experimentar","Try it")}</button></>:step==="listen"?<><LessonPrompt><p>{l("O que você ouviu?","What did you hear?")}</p><div className="audio-row expanded-audio">{audioControl}<Tip>{l("Ouça antes de escolher. Se não puder ouvir, use a alternativa de leitura.","Listen before choosing. If you cannot listen, use the reading alternative.")}</Tip></div>{audio==="fallback"||fallback?<p lang={variant}>{item.text}</p>:null}{audio!=="played"&&!fallback&&<button className="text-button" onClick={()=>{stop();setFallback(true);}}>{l("Ler em vez de ouvir","Read instead of listening")}</button>}</LessonPrompt>
- {(audio==="played"||audio==="fallback"||fallback)&&<><ExerciseChoices options={options.map(x=>({id:x,content:x,lang:locale}))} selected={choice} onSelect={setChoice}/><button className="lesson-primary" disabled={!choice} onClick={()=>{const read=fallback||audio==="fallback";stop();setRecognised(read?null:choice===item.meaning[n]);setStep("recall");}}>{l("Verificar","Check")}</button></>}</>:step==="recall"?<><LessonFeedback kind={recognised===null?"unassessed":recognised?"correct":"incorrect"} variant={variant} title={recognised===null?l("Prática em leitura","Reading practice"):undefined}>{recognised===false&&item.meaning[n]}</LessonFeedback><LessonPrompt><p>{item.meaning[n]}</p></LessonPrompt><ExerciseAnswer value={entered} onChange={setEntered} label={l("Escreva a expressão","Write the phrase")} lang={variant} maxLength={180} onEnter={()=>setStep("compare")}/><button className="lesson-primary" disabled={!entered.trim()} onClick={()=>setStep("compare")}>{l("Comparar","Compare")}</button></>:<><LessonFeedback kind={result?"correct":"unassessed"} title={result?undefined:l("Compare as respostas","Compare the answers")} variant={variant}><div className="expanded-comparison"><div><small>{l("Sua resposta","Your answer")}</small><p lang={variant}>{entered}</p></div><div><small>{l("Modelo","Model")}</small><p lang={variant}>{item.text}</p></div></div></LessonFeedback><button className="lesson-primary" onClick={next}>{l("Continuar","Continue")}</button></>}
+ {(audio==="played"||audio==="fallback"||fallback)&&<><ExerciseChoices options={options.map(x=>({id:x,content:x,lang:locale}))} selected={choice} onSelect={setChoice}/><button className="lesson-primary" disabled={!choice||saving} onClick={()=>void checkChoice()}>{saving?l("Guardando…","Saving…"):l("Verificar","Check")}</button>{saveError&&<p role="alert">{l("Não foi possível guardar. Tente novamente.","Could not save. Try again.")}</p>}</>}</>:step==="recall"?<><LessonFeedback kind={recognised===null?"unassessed":recognised?"correct":"incorrect"} variant={variant} title={recognised===null?l("Prática em leitura","Reading practice"):undefined}>{recognised===false&&item.meaning[n]}</LessonFeedback><LessonPrompt><p>{item.meaning[n]}</p></LessonPrompt><ExerciseAnswer value={entered} onChange={setEntered} label={l("Escreva a expressão","Write the phrase")} lang={variant} maxLength={180} onEnter={()=>setStep("compare")}/><button className="lesson-primary" disabled={!entered.trim()} onClick={()=>setStep("compare")}>{l("Comparar","Compare")}</button></>:<><LessonFeedback kind={result?"correct":"unassessed"} title={result?undefined:l("Compare as respostas","Compare the answers")} variant={variant}><div className="expanded-comparison"><div><small>{l("Sua resposta","Your answer")}</small><p lang={variant}>{entered}</p></div><div><small>{l("Modelo","Model")}</small><p lang={variant}>{item.text}</p></div></div></LessonFeedback><button className="lesson-primary" onClick={next}>{l("Continuar","Continue")}</button>{recognised===false&&<button type="button" className="secondary" onClick={()=>{setChoice("");setEntered("");setStep("teach");}}>{l("Tentar novamente","Try again")}</button>}</>}
  </section>;
 }
