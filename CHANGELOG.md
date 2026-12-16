@@ -1,4 +1,6 @@
 # Changelog
+## 16/12/2026 — Barra de etapas (lote 5, parte 2)
+- Barra de etapas da aula mais discreta: pontos e checks, só a etapa atual mostra o nome.
 ## 16/12/2026 — Coerência Aventura e mapa (lote 5, parte 1)
 - Plano diário da Aventura: a aula pendente fica bloqueada ("Aprove a fase anterior") quando o mapa não tem nenhuma fase disponível.
 - Atlas: a Vila ainda fechada diz "Tem uma surpresa aqui. Volte quando terminar o primeiro mundo."
