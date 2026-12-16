@@ -24,6 +24,15 @@ test("documentation index includes every docs file exactly once",()=>{
  const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[relative(root,resolve(dir,e.name)).split(sep).join("/")]);
  assert.deepEqual(listed.sort(),walk(resolve(root,"docs")).sort());
 });
+test("every active docs page states its status",()=>{
+ const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[relative(root,resolve(dir,e.name)).split(sep).join("/")]);
+ const active=walk(resolve(root,"docs")).filter(p=>p.endsWith(".md")&&!p.startsWith("docs/history/"));
+ for(const file of active){
+  const head=read(file).split(/\r?\n/).slice(0,10);
+  assert.ok(head.some(l=>/^[>\s*_#]*(?:Status|Estado)\b.*(?::|\u2014)/.test(l)),file+" needs a Status line under the title");
+ }
+});
+
 test("milestone gates have unique rows and promotion requires cumulative evidence",()=>{
  const doc=read("docs/management/MILESTONES.md");
  const [definition,ledger]=doc.split("## Registro de evidência por gate");

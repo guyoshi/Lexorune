@@ -1,4 +1,9 @@
 # Changelog
+## 16/12/2026 — Documentação: teste passa a exigir a linha de status
+- `tests/documentation-governance.test.mjs` ganhou o teste “every active docs page states its status”: toda página ativa de `docs/` (fora `docs/history/`) precisa de uma linha `Status:`/`Estado` com `:` ou `—` entre as dez primeiras linhas; contraprova feita com um documento temporário sem status, que falhou com “needs a Status line under the title”.
+- `DOCUMENTATION_STANDARD` (Verificações automatizadas) registra a nova verificação; nenhum documento normativo de conteúdo mudou.
+- `documentation-governance`: 8/8; `npm test`: 927 testes, 919 aprovados, mesmas 8 falhas de CRLF do Windows.
+
 ## 16/12/2026 — Documentação: linha de status em todos os documentos
 - 83 documentos de `docs/` sem status receberam uma linha `Status:` logo abaixo do título, com o estado real de cada um (vigente, proposta, histórico ou superado e o que ficou superado). Inclui ADRs 0001–0019 e o índice de decisões, notas 0.0.x–0.3.0, marca, modelo de negócio, preço, concorrentes, padrão de minigame, kit de mundo, checklist pré-lançamento, roteador, Constituição, visão original, handoff, índice de documentos, marcos, plano de aprendizagem viva, contrato de autoria, conversação dos Guardiões, espaços opcionais, trilhas Lexovila, técnicos (deploy, segurança, testes, desempenho, mídia externa, Fish Audio, MCP, Drive, mobile, Pronunciada, IA nativa, analytics) e relatórios datados.
 - Só a linha de status foi inserida: nenhuma regra, gate, evidência ou caminho de link mudou; status incertos foram ancorados no próprio texto, no índice de ADRs e em `MILESTONES` (ex.: ADR-0019 já implantada, confirmada por Gui).
