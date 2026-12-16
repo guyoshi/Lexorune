@@ -549,3 +549,4 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - 16/12/2026 — Cena do Guardião da Floresta ligada (`forest` em `guardian-scenes.ts`: Hazel resgatada, fundo de chegada, ponto no fim da trilha); Charlie resgatado já usa a arte nova. Falas e texto do atlas a revisar por Gui.
 - I-043 (16/12/2026): lote 5 parte 3 (estado do aluno na conta via learner_state); migração pendente de aplicação.
 - I-044 (16/12/2026): lote 5 parte 4 (transcrição das falas no resultado do desafio); função island-phase-beta precisa de deploy.
+- I-045 (16/12/2026): lote 5 parte 5 (carregamento único nas telas do aluno).

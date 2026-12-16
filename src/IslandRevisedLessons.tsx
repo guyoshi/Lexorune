@@ -1,3 +1,4 @@
+import {LexoLoading} from "./LexoTransition";
 import {planPhaseLessons} from "./lib/adaptive-lesson-plan";
 import {loadLessonHistory} from "./lib/lesson-history";
 import type {ReviewHistory} from "./lib/lesson-history";
@@ -64,7 +65,7 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaA
  const title=earlyPhases.find(x=>x.id===phase)?.title;
  return <section className="practice revised-island-lessons"><PageHeader title={title?support(title,locale):l("Aulas","Lessons")} onBack={onExit}/>
  {overview&&<PhaseChecklist steps={["lesson","challenge"]} current={ready?"challenge":"lesson"} finished={[...(ready?["lesson" as const]:[]),...(action==="passed"||action==="review"?["lesson" as const,"challenge" as const]:[])]}/>}
- {!overview&&!failed&&<p role="status">{l("Carregando…","Loading…")}</p>}
+ {!overview&&!failed&&<LexoLoading/>}
  {overview&&ordered.map(lesson=>{const p=overview.find(x=>x.id===lesson.id),done=fullyDone(lesson.id),ref=islandReferenceLessons.find(x=>x.id===lesson.id),objective=ref?support(ref.objective,locale):l("Cumprimente e despeça-se em diferentes momentos do dia.","Greet and say goodbye at different times of day.");return <article className="lesson-entry-card" key={lesson.id}>{lessons.length>1&&<h3>{support(lesson.title,locale)}</h3>}{!done&&<>{ref?<ApplicationScene id={ref.scenes[0]}/>:<GreetingContext cue={{scene:"cafe",hour:"08:00",action:"arrive"}}/>}<p>{objective}</p><button className="lesson-entry-action" onClick={()=>setSelected(lesson.id)}><RuneIcon name={p?.started?"play":"book"}/> {p?.started?l("Continuar aula","Resume lesson"):l("Iniciar aula","Start lesson")}</button></>}{done&&<p className="lesson-entry-complete"><RuneIcon name="check"/> {l("Aula concluída","Lesson complete")}</p>}</article>;})}
  {failed&&<><p role="status">{l("Não conseguimos carregar o histórico.","Could not load history.")}</p><button className="text-button" onClick={()=>setReload(x=>x+1)}>{l("Recarregar","Reload")}</button></>}
  {action&&<button onClick={()=>{setActive(false);if(action==="passed"){(onAdvance??onExit)();return;}setOfficialOpen(true);}}>{action==="resume"?l("Retomar desafio oficial","Resume official challenge"):action==="review"?l("Revisão oficial da fase","Official stage review"):action==="passed"?l("Fase aprovada · continuar","Stage passed · continue"):l("Desafio oficial da fase","Official stage challenge")}</button>}

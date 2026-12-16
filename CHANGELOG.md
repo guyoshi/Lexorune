@@ -1,4 +1,6 @@
 # Changelog
+## 16/12/2026 — Carregamento único (lote 5, parte 5)
+- Aulas da fase, prática, memória e abertura de fase usam a mesma tela de carregamento do app (Lexo + três pontos), em vez de textos soltos "Carregando…"/"Aguarde…".
 ## 16/12/2026 — Transcrição no desafio (lote 5, parte 4)
 - Desafio oficial: a função `island-phase-beta` devolve o que a Groq ouviu (não é guardado) e o resultado mostra, em "Mais informações", a transcrição de cada fala. Exige novo deploy da função.
 ## 16/12/2026 — Estado do aluno na conta (lote 5, parte 3)

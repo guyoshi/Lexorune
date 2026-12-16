@@ -1,3 +1,4 @@
+import {LexoLoading} from "./LexoTransition";
 import {ExerciseAnswer,ExerciseChoices} from "./ExerciseControls";
 import {ExpandedExercise} from "./ExpandedExercise";
 import {eligibleExpandedTasks,observedPracticeChunks,expandedModelRevision} from "./lib/expanded-exercises";
@@ -174,7 +175,7 @@ function LegacyIslandStudy({guardianPreparation=false,revisedTeachingCompleted=f
  if(guardianReview)return <LessonReview key={run?.id+":guardian-review"} adventure={adventure} minutes={minutes} only={guardianReview} onExit={()=>setGuardianReview(null)} onDone={()=>setGuardianReview(null)}/>;
  if(pendingReview)return <LessonReview automatic adventure={adventure} minutes={minutes} onExit={()=>setPendingReview(null)} onDone={()=>{const mode=pendingReview;setPendingReview(null);setReviewDone(true);void start(mode,true);}}/>;
 
- if(!phase||!slot)return <><PageHeader title={l("Abrir fase","Open stage")} onBack={onExit}/>{busy?<p role="status">{t("Aguarde…")}</p>:<p role="alert">{error||l("Fase bloqueada.","Stage locked.")}</p>}<button disabled={busy} onClick={()=>setRetry(x=>x+1)}>{t("Tentar novamente")}</button></>;
+ if(!phase||!slot)return <><PageHeader title={l("Abrir fase","Open stage")} onBack={onExit}/>{busy?<LexoLoading/>:<p role="alert">{error||l("Fase bloqueada.","Stage locked.")}</p>}<button disabled={busy} onClick={()=>setRetry(x=>x+1)}>{t("Tentar novamente")}</button></>;
  if(lexicalOpen)return <LexicalPractice key={lexicalOpen.id} adventure={adventure} set={lexicalOpen} onExit={()=>setLexicalOpen(null)}/>;
  if(expandedVillage&&offerExpandedVillage&&villageCandidate)return <section className="practice guided-application"><ExpandedExercise key={villageCandidate.id+":"+expandedVisitKey} task={villageCandidate} variant={variant} onDone={()=>{setExpandedVisited(expandedVisitKey);setExpandedVillage(false);}}/><button className="text-button" onClick={()=>{setExpandedVisited(expandedVisitKey);setExpandedVillage(false);}}>{l("Pular reforço opcional","Skip optional practice")}</button><button className="secondary" onClick={()=>{setExpandedVillage(false);onExit();}}>{l("Voltar à aventura","Back to adventure")}</button></section>;
  if(practiceFinished&&waitingForGuide)return <div className="practice guided-application"><PhaseChecklist steps={planned} current="lesson" finished={finished}/><p role={guideError?"alert":"status"}>{guideError?l("Não conseguimos preparar a próxima etapa.","We could not prepare the next step."):l("Preparando a próxima etapa…","Preparing the next step…")}</p>{guideError&&<button onClick={()=>setGuideRetry(x=>x+1)}>{l("Tentar novamente","Try again")}</button>}<button className="secondary" onClick={onExit}>{l("Voltar à aventura","Back to adventure")}</button></div>;
