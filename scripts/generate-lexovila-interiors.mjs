@@ -85,8 +85,11 @@ const homeThemes=[
 const homes=homeThemes.map(([who,lot,palette,theme,feature],index)=>room(`interior.${who}`,'home',lot,[who],palette,theme,[
  P('window',250,25),P('bed',70,213),P('rug',265,347),P('cushion',506,319,{solid:false}),...feature],
  {variant:index+1}));
+// Gui, 16/12/2026: each shop has one new owner (not yet named, species/art pending). The 15 residents are visitors, not owners.
+const shopOwners={restaurant:'restaurant',cafe:'cafe',market:'market',library:'library',hotel:'hotel','hotel-room':'hotel',workshop:'workshop',post:'post',travel:'travel',observatory:'observatory'};
+const ownedCommercial=commercial.map(r=>{const id=r.id.replace('interior.',''),o=shopOwners[id];if(!o)throw Error(`Shop owner missing for ${id}`);return {...r,owners:[o]};});
 const manifest={schema:'lexorune.interiors.v1',coordinateSystem:'source-pixels',avatarRadius:11,
-  companionSceneSlots:3,sourceMap:'../map/layout.json',rooms:[...commercial,...homes]};
+  companionSceneSlots:3,sourceMap:'../map/layout.json',rooms:[...ownedCommercial,...homes]};
 writeFileSync(resolve(out,'rooms.json'),JSON.stringify(manifest,null,2)+'\n');
 const shapes={
  table:'<ellipse cx="50" cy="63" rx="42" ry="11" fill="#654b50"/><rect x="12" y="25" width="76" height="34" rx="8" fill="#aa7456"/><path d="M16 31h68M20 50h60" stroke="#e9b879" stroke-width="3"/>',

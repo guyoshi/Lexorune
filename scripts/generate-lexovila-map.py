@@ -79,7 +79,9 @@ E=[("restaurant","Restaurante",["cat"],1180,850,MED,"centro","interior.restauran
 ("observatory","Observatório",["owl"],2430,540,MED,"observatorio","interior.observatory")]
 # tamanho de cada loja: a porta tem a mesma altura (31.7 px) que a da casa do coelho
 ESZ={'restaurant': (136, 139), 'cafe': (116, 109), 'market': (120, 98), 'library': (150, 132), 'hotel': (139, 115), 'workshop': (135, 107), 'post': (118, 104), 'travel': (131, 112), 'observatory': (136, 111)}
-for k,n,o,x,y,s,z,i in E:L.append(lot("lot-"+k,"establishment",x,y,ESZ.get(k,s),z,o,i,"place."+k))
+# Gui, 16/12/2026: one new owner per shop; the 15 residents are visitors and keep their homes. Who is the owner (name/species/art) is undecided, so the owner ID is the shop ID.
+SHOP_OWNER={k:[k] for k,_,_,_,_,_,_,_ in E}
+for k,n,o,x,y,s,z,i in E:L.append(lot("lot-"+k,"establishment",x,y,ESZ.get(k,s),z,SHOP_OWNER[k],i,"place."+k))
 L.append(lot("lot-plaza","plaza",1536,1060,(440,440),"praca",["butterfly","raven"],"scene.plaza","place.plaza",note="praça de eventos, exterior; centro e raio em plaza"))
 L[-1]['rect']=[plaza_c[0]-plaza_r-10,plaza_c[1]-plaza_r-10,2*plaza_r+20,2*plaza_r+20];L[-1]['door']={"x":plaza_c[0],"y":plaza_c[1]+plaza_r};L[-1]['front']={"x":plaza_c[0],"y":plaza_c[1]+plaza_r}
 L.append(lot("lot-cais","dock",1640,1590,(120,140),"costa",[],None,"place.dock",note="cais de madeira; barcos e viagens futuras"))

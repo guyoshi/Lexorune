@@ -10,7 +10,7 @@
       "kind": "commercial",
       "lot": "lot-restaurant",
       "owners": [
-        "cat"
+        "restaurant"
       ],
       "palette": [
         "#edb974",
@@ -102,8 +102,7 @@
       "kind": "commercial",
       "lot": "lot-cafe",
       "owners": [
-        "goat",
-        "squirrel"
+        "cafe"
       ],
       "palette": [
         "#d7ad9c",
@@ -195,8 +194,7 @@
       "kind": "commercial",
       "lot": "lot-market",
       "owners": [
-        "squirrel",
-        "butterfly"
+        "market"
       ],
       "palette": [
         "#e1c47b",
@@ -288,8 +286,7 @@
       "kind": "commercial",
       "lot": "lot-library",
       "owners": [
-        "otter",
-        "elephant"
+        "library"
       ],
       "palette": [
         "#c6af87",
@@ -381,7 +378,7 @@
       "kind": "commercial",
       "lot": "lot-hotel",
       "owners": [
-        "dog"
+        "hotel"
       ],
       "palette": [
         "#c8d6ba",
@@ -476,7 +473,7 @@
       "kind": "commercial",
       "lot": "lot-hotel",
       "owners": [
-        "dog"
+        "hotel"
       ],
       "palette": [
         "#d2d4bd",
@@ -568,8 +565,7 @@
       "kind": "commercial",
       "lot": "lot-workshop",
       "owners": [
-        "beaver",
-        "octopus"
+        "workshop"
       ],
       "palette": [
         "#a8b7ad",
@@ -661,7 +657,7 @@
       "kind": "commercial",
       "lot": "lot-post",
       "owners": [
-        "parrot"
+        "post"
       ],
       "palette": [
         "#d6b7a3",
@@ -753,9 +749,7 @@
       "kind": "commercial",
       "lot": "lot-travel",
       "owners": [
-        "rabbit",
-        "camel",
-        "wolf"
+        "travel"
       ],
       "palette": [
         "#b7d5d0",
@@ -847,7 +841,7 @@
       "kind": "commercial",
       "lot": "lot-observatory",
       "owners": [
-        "owl"
+        "observatory"
       ],
       "palette": [
         "#8895b5",
