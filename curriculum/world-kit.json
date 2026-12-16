@@ -1,0 +1,18 @@
+{
+  "schema": "lexorune.world-kit.v1",
+  "note": "Liga cada item WQC do checklist a verificações automáticas. {id} = id do mundo (ex.: forest), {ID} = id em maiúsculas, {NN} = número da pasta (ex.: 03), {folder} = pasta em curriculum/worlds (ex.: 03-forest). Itens sem verificação aparecem como 'manual'. O texto dos itens vem sempre de docs/standards/WORLD_CREATION_CHECKLIST.md.",
+  "checks": {
+    "WQC-01": [{"dir": "docs/game", "match": "^WORLD_{NN}_.*DOSSIE\\.md$", "label": "dossiê do mundo"}],
+    "WQC-02": [{"file": "curriculum/worlds/{folder}/expression-research.json", "label": "pesquisa de expressões"}],
+    "WQC-03": [{"file": "curriculum/worlds/{folder}/en.json"}, {"file": "curriculum/worlds/{folder}/es.json"}],
+    "WQC-09": [{"file": "src/lib/worlds/{id}/content.ts"}, {"file": "src/lib/worlds/{id}/reference-content.ts"}, {"file": "src/lib/worlds/{id}/reference-activities.ts"}, {"file": "src/lib/worlds/{id}/authoring.ts"}],
+    "WQC-10": [{"file": "src/lib/worlds/{id}/audio-inventory.ts"}, {"file": "tests/{id}-audio-inventory.test.mjs"}, {"file": "tests/{id}-bank.test.mjs"}],
+    "WQC-10a": [{"command": "npm run -s validate:expressions -- --world {id}"}],
+    "WQC-11": [{"command": "npm run -s validate:lessons"}, {"command": "npx tsc --noEmit"}]
+  },
+  "scaffold": {
+    "docs/game/WORLD_{NN}_{ID}_DOSSIE.md": "dossier",
+    "curriculum/worlds/{folder}/expression-research.json": "expression-research"
+  },
+  "referenceWorld": "forest"
+}

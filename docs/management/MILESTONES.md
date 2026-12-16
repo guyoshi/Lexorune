@@ -499,3 +499,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - `expression-research.json` da Floresta: candidatos core e revisões de fase para en-GB/en-US (now, weather, schedule; pronunciation `no-new`) e es-ES (frequency, likes, weather, reflexive `new`; thirdperson `no-new`). Frequência oral segue `pending` (exige consulta a corpus BNC/COCA/CORPES); validação regional só por dicionários, sem revisão humana. 0 erros estruturais, 31 pendências.
 - Achado: es-ES `f3-bus` usa "toma el autobús"; a RAE registra "coger el autobús" para o veículo. Decisão do Gui pendente; conteúdo não alterado.
 - Novo `docs/management/PRE_LAUNCH_CHECKLIST.md` (repo privado, limpeza de histórico, senhas vazadas, isolamento/exclusão).
+
+## 2026-12-16 — Kit de criação de mundo
+- `scripts/world-kit.mjs` + `curriculum/world-kit.json` + `docs/standards/WORLD_KIT.md` + `npm run world:kit`. Lê o checklist vivo (WQC), verifica o que existe por mundo, executa validações com `--run` e gera dossiê e esqueleto de pesquisa com `--scaffold`. Itens sem mapeamento ficam "manual". Teste em `tests/world-kit.test.mjs`.
