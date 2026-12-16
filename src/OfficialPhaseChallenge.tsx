@@ -2,6 +2,7 @@ import {Tip} from "./Tip";
 import {SilentPause,useSilent} from "./SilentMode";
 import {isSilent} from "./lib/silent-mode";
 import {useEffect,useRef,useState} from "react";
+import {ExerciseChoices} from "./ExerciseControls";
 import {RuneIcon} from "./RuneIcon";
 import {RuneCompanion} from "./RuneCompanion";
 import type {ComponentProps} from "react";
@@ -85,7 +86,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance,onReinf
  {(task.modality==="speaking"||task.modality==="writing")&&<>{task.cue?<GreetingContext cue={task.cue}/>:task.scene?<ApplicationScene id={task.scene}/>:null}{task.prompt&&<p>{support(task.prompt,locale)}</p>}</>}
  {task.passage&&<p lang={variant} className="greeting-reading-text">{task.passage}</p>}
  {task.modality==="listening"&&<><RoundAudioButton kind="play" active={audio==="playing"} label={audio==="playing"?l("Parar áudio","Stop audio"):l("Ouvir","Listen")} disabled={busy} onClick={()=>void listen()}/>{audio==="fallback"&&<p role="status">{l("Áudio indisponível. Tente novamente ou retome depois.","Audio unavailable. Try again or resume later.")}</p>}</>}
- {(task.modality==="reading"||task.modality==="listening"&&audio==="played")&&task.options.map((o,i)=><button className="secondary" key={i} disabled={busy} onClick={()=>void send("text",i)}>{support(o,locale)}</button>)}
+ {(task.modality==="reading"||task.modality==="listening")&&<ExerciseChoices key={status.run+":"+task.ordinal} options={task.options.map((o,i)=>({id:String(i),content:support(o,locale)}))} selected="" disabled={busy||task.modality==="listening"&&audio!=="played"&&audio!=="fallback"} onSelect={id=>void send("text",Number(id))}/>}
  {task.modality==="speaking"&&silent&&<SilentPause scope={adventure} onExit={onExit}/>}
  {task.modality==="speaking"&&!silent&&<GuardianIntentSpeech key={status.run+":"+task.ordinal} variant={variant} form={0} ordinal={0} officialSubmit={wav=>send("speech",wav)} onBefore={()=>{stop();setUncertain(false);}} onResult={()=>{}}/>}
  {task.modality==="writing"&&<form onSubmit={e=>{e.preventDefault();if(answer.trim())void send("text",answer);}}><input aria-label={l("Sua resposta","Your answer")} lang={variant} autoComplete="off" maxLength={240} value={answer} disabled={busy} onChange={e=>setAnswer(e.target.value)}/><button disabled={busy||!answer.trim()}>{l("Responder","Answer")}</button></form>}
