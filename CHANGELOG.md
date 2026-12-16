@@ -1,4 +1,13 @@
 # Changelog
+## 16/12/2026 — Lote 3 e 4, restos
+- Aula: "i" ao lado do título na tela inicial; "Não posso ouvir agora" continua visível após tocar o áudio.
+- Ícone de tradução padrão na coleção de filmes; relógio ao lado da hora ("8 horas") nas dicas de saudação.
+- Mensagem de resposta não verificada reescrita; criação de frase de cumprimento com "Linha 1: cumprimentar / Linha 2: despedir-se".
+- Diálogo da vida real passa a tocar o som de feedback; alternativas de Prática, Revisão, Bloco e Léxico usam o componente padrão (embaralham).
+- Desafio: "i" no cabeçalho, "Reforçar o que errei" (leva à aula da primeira tarefa errada), mensagens específicas (sem voz, serviço ocupado, fala ininteligível).
+- Configurações: interruptor para revogar a autorização de envio da voz.
+- Nome do mundo logo abaixo da foto na tela de Aventura.
+- `supabase/APLICAR_PENDENTES.sql`: um só arquivo idempotente com as migrações pendentes (pode rodar de novo sem problema).
 ## 16/12/2026 — Som de abertura só na tela da aventura
 - O som de abrir do app (`app-opening`) agora só toca quando a tela da aventura carrega com os dados da jornada; cadastro, criação de aventura e login não armam mais o som.
 - `LearnerApp` deixou de armar o som; `AdventureHome` continua armando depois de dois frames, uma vez por carregamento e sem repetição ao navegar. Teste `tests/learner-opening.test.mjs` atualizado; conferir o som no aparelho (item "Som de abertura só na tela da aventura" no checklist do Estúdio).

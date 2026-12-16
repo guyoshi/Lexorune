@@ -1,3 +1,4 @@
+import {Tip} from "./Tip";
 import {SilentPause,useSilent} from "./SilentMode";
 import {isSilent} from "./lib/silent-mode";
 import {useEffect,useRef,useState} from "react";
@@ -25,10 +26,10 @@ export async function phaseBetaCall(adventure:string,phase:string,body:Record<st
  const r=await supabase.functions.invoke("island-phase-beta",{body:body instanceof FormData?body:{...body,adventure,phase}});
  if(r.error||!r.data)throw Error("request");return r.data;
 }
-export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adventure:Adventure;phase:string;onExit:()=>void;onAdvance:()=>void}){
+export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance,onReinforce}:{adventure:Adventure;phase:string;onExit:()=>void;onAdvance:()=>void;onReinforce?:(lesson:string)=>void}){
  const silent=useSilent(adventure);
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
- const [heard,setHeard]=useState<Record<number,string>>({}),[status,setStatus]=useState<PhaseBetaStatus|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false),[uncertain,setUncertain]=useState(false),[answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
+ const [heard,setHeard]=useState<Record<number,string>>({}),[status,setStatus]=useState<PhaseBetaStatus|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false),[uncertain,setUncertain]=useState<string|false>(false),[answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
  const player=useRef(createCourseAudioPlayer()),live=useRef(false),lock=useRef(false),epoch=useRef(0);
  const api=(body:Record<string,unknown>|FormData)=>phaseBetaCall(adventure.id,phase,body);
  function stop(){epoch.current++;player.current.stop();}
@@ -54,7 +55,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adven
   try{
    let body:Record<string,unknown>|FormData={action,run,ordinal:t.ordinal,answer:value};
    if(action==="speech"){if(!(value instanceof Blob))return "retry";const f=new FormData();f.set("action","speech");f.set("run",run);f.set("ordinal",String(t.ordinal));f.set("request",crypto.randomUUID());f.set("confirm","true");f.set("audio",value,"answer.wav");body=f;}
-   const r=await api(body);if(r.state==="retry"){if(live.current)setUncertain(true);return "retry";}
+   const r=await api(body);if(r.state==="retry"){if(live.current)setUncertain(r.reason??"unconfirmed");return "retry";}
    if(r.state!=="recorded"){apply(r);return "retry";}
    if(typeof r.transcript==="string"&&r.transcript)setHeard(h=>({...h,[t.ordinal]:r.transcript as string}));
    await refresh(run);return "recorded";
@@ -65,7 +66,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adven
  // O desafio começa sozinho quando está pronto: sem clique extra em "Iniciar".
  useEffect(()=>{if(status?.state==="ready"&&!busy&&!autoStarted.current){autoStarted.current=true;void request("start");}if(status?.state!=="ready")autoStarted.current=false;},[status?.state,busy]);
  const task=status?.task,modalities:Modality[]=["speaking","listening","reading","writing"],names:Record<Modality,string>={speaking:l("Fala","Speaking"),listening:l("Escuta","Listening"),reading:l("Leitura","Reading"),writing:l("Escrita","Writing")};
- return <section className="practice official-guardian"><PageHeader title={status?.mode==="retention"?l("Revisão oficial da fase","Official stage review"):l("Desafio oficial da fase","Official stage challenge")} onBack={onExit} disabled={busy}/>
+ return <section className="practice official-guardian"><PageHeader title={status?.mode==="retention"?l("Revisão oficial da fase","Official stage review"):l("Desafio oficial da fase","Official stage challenge")} onBack={onExit} disabled={busy} actions={<Tip kind="info" label={l("Sobre o desafio","About the challenge")}>{l("Responda sem exemplos. Com 70% de acertos a fase é aprovada. No fim você vê o que acertou e pode reforçar o que errou.","Answer without examples. With 70% correct the stage is passed. At the end you see what you got right and can practise what you missed.")}</Tip>}/>
  {error&&<><p role="alert">{l("Não conseguimos confirmar o estado. Seu progresso permanece salvo.","Could not confirm the state. Your progress remains saved.")}</p><button className="secondary" disabled={busy} onClick={()=>void request(status?.run?"task":"status")}>{l("Retomar","Resume")}</button></>}
  {!status&&!error&&<p role="status">{l("Verificando…","Checking…")}</p>}
  {status?.state==="ready"&&error&&<button disabled={busy} onClick={()=>void request("start")}>{status.mode==="retention"?l("Iniciar revisão","Start review"):l("Iniciar desafio","Start challenge")}</button>}
@@ -78,6 +79,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adven
  const say=spread&&best&&worst?l(`Você foi melhor em ${names[best.m].toLowerCase()}. Vale reforçar ${names[worst.m].toLowerCase()}.`,`You did best in ${names[best.m].toLowerCase()}. Worth practising ${names[worst.m].toLowerCase()}.`):status.state==="passed"?l("Muito bem! Você foi bem em tudo.","Well done! You did well across the board."):l("Vamos reforçar um pouco e tentar de novo.","Let's practise a little and try again.");
  return <><RuneCompanion say={say}/><div className="official-skills" role="list">{scored.map(x=><span role="listitem" className="official-skill" data-mark={spread&&best&&worst?(x.m===best.m?"best":x.m===worst.m?"worst":undefined):undefined} key={x.m}><RuneIcon name={icons[x.m]}/><span className="official-skill-name">{names[x.m]}</span></span>)}</div></>;})()}
  {(status.results??[]).length>0&&<details className="official-more"><summary>{l("Mais informações","More info")}</summary><ul>{(status.results??[]).map(r=><li key={r.ordinal} data-result={r.result}><RuneIcon name={r.result==="correct"?"check":"repeat"}/><span>{names[r.modality]}</span>{heard[r.ordinal]&&<small className="official-heard">{heard[r.ordinal]}</small>}</li>)}</ul></details>}
+ {(()=>{const miss=(status.results??[]).find(r=>r.result!=="correct"&&r.lesson);return miss&&onReinforce?<button type="button" className="secondary" onClick={()=>onReinforce(miss.lesson)}>{l("Reforçar o que errei","Practise what I missed")}</button>:null;})()}
  {status.state==="passed"?<button onClick={onAdvance}>{l("Continuar aventura","Continue adventure")}</button>:<><p>{l("Reforce as competências não confirmadas antes de tentar novamente.","Revisit the unconfirmed skills before trying again.")}</p><button onClick={onExit}>{l("Voltar às aulas","Back to lessons")}</button><button className="secondary" disabled={busy} onClick={()=>void request("start")}>{l("Tentar novamente","Try again")}</button></>}</>}
  {status?.state==="task"&&task&&<><progress value={task.ordinal} max={status.total??1} aria-label={l("Progresso","Progress")}/><p>{task.ordinal+1}/{status.total} · {names[task.modality]}</p>
  {(task.modality==="speaking"||task.modality==="writing")&&<>{task.cue?<GreetingContext cue={task.cue}/>:task.scene?<ApplicationScene id={task.scene}/>:null}{task.prompt&&<p>{support(task.prompt,locale)}</p>}</>}
@@ -87,7 +89,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance}:{adven
  {task.modality==="speaking"&&silent&&<SilentPause scope={adventure} onExit={onExit}/>}
  {task.modality==="speaking"&&!silent&&<GuardianIntentSpeech key={status.run+":"+task.ordinal} variant={variant} form={0} ordinal={0} officialSubmit={wav=>send("speech",wav)} onBefore={()=>{stop();setUncertain(false);}} onResult={()=>{}}/>}
  {task.modality==="writing"&&<form onSubmit={e=>{e.preventDefault();if(answer.trim())void send("text",answer);}}><input aria-label={l("Sua resposta","Your answer")} lang={variant} autoComplete="off" maxLength={240} value={answer} disabled={busy} onChange={e=>setAnswer(e.target.value)}/><button disabled={busy||!answer.trim()}>{l("Responder","Answer")}</button></form>}
- {uncertain&&<p role="status">{l("Não conseguimos confirmar esta resposta. Tente novamente ou retome depois.","We could not confirm this response. Try again or resume later.")}</p>}
+ {uncertain&&<p role="status">{uncertain==="no_speech"?l("Não ouvimos sua voz. Chegue mais perto do microfone e tente de novo.","We did not hear your voice. Move closer to the microphone and try again."):uncertain==="provider_unavailable"?l("O serviço de voz está ocupado. Tente de novo em instantes.","The voice service is busy. Try again in a moment."):l("Não deu para entender a fala. Tente de novo, sem pressa.","We could not make out the speech. Try again, no rush.")}</p>}
  {!(silent&&task.modality==="speaking")&&<button type="button" className="text-button" disabled={busy} onClick={()=>void send("skip")}>{l("Ainda não sei","I don't know yet")}</button>}
  <button type="button" className="text-button" disabled={busy} onClick={onExit}>{l("Retomar depois","Resume later")}</button></>}
  </section>;

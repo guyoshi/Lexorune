@@ -1,3 +1,4 @@
+import {howToSeenAccount,clearHowToSeenAccount} from "./lib/collections/game-howto-account";
 import {ProfileAvatar} from "./ProfileAvatar";
 import {recordingMode,setRecordingMode} from "./lib/recording-preference";
 import {perfMode,setPerfMode} from "./lib/performance";
@@ -11,7 +12,7 @@ import {externalPhotos} from "./lib/external-media";
 import {hapticsEnabled,setHapticsEnabled} from "./lib/haptics";
 import {speechBlipEnabled,setSpeechBlipEnabled} from "./lib/speech-blip";
 import {gameMix,updateGameMix,defaultGameMix} from "./lib/sfx";
-import {useState,useRef} from "react";
+import {useEffect,useState,useRef} from "react";
 import type {ReactNode} from "react";
 import type {Profile} from "./lib/onboarding";
 import {useUi} from "./lib/i18n";
@@ -30,7 +31,8 @@ export function SettingsView({profile,hasAdventure,saving,notice,go,onPreference
  useBackLayer(mobileOpen?1:0,()=>{setMobileOpen(false);return true;},20);
  useBackLayer(pwOpen?1:0,()=>{if(saving)return false;setPw("");setPwOpen(false);return true;},45);
  useBackLayer(resetOpen?1:0,()=>{if(resetBusy)return false;setConfirmation("");setResetOpen(false);return true;},50);
- const [recordMode,setRecordMode]=useState(recordingMode);
+ const [recordMode,setRecordMode]=useState(recordingMode),[voiceConsent,setVoiceConsent]=useState(false);
+ useEffect(()=>{let alive=true;void howToSeenAccount("oral-consent").then(v=>{if(alive)setVoiceConsent(v);});return()=>{alive=false;};},[]);
  const [perf,setPerf]=useState<PerfMode>(perfMode);
  const themes=[["light","sun",l("Claro","Light")],["dark","moon",l("Escuro","Dark")],["auto","auto",l("Automático","Automatic")]] as const;
  return <section className="settings" data-mobile-open={mobileOpen}><PageHeader className="settings-header" backClassName="settings-back" onBack={()=>setMobileOpen(false)} backLabel={l("Voltar às configurações","Back to settings")} title={<><span className="settings-root-title">{l("Configurações","Settings")}</span><span className="settings-section-title">{section==="appearance"?l("Aparência","Appearance"):section==="audio"?l("Áudio","Audio"):l("Conta","Account")}</span></>} actions={<Tip>{l("Aqui você muda aparência, áudio e conta. A personalização é automática.","Change appearance, audio and account here. Personalisation is automatic.")}</Tip>}/>
@@ -42,6 +44,7 @@ export function SettingsView({profile,hasAdventure,saving,notice,go,onPreference
  <Row icon="sound" label={l("Efeitos sonoros","Sound effects")}><button type="button" className={"icon-choice "+(profile.sound_enabled?"selected":"")} data-sfx="none" aria-pressed={profile.sound_enabled} disabled={saving} aria-label={l("Efeitos sonoros","Sound effects")} onClick={()=>onPreference({sound_enabled:!profile.sound_enabled})}><RuneIcon name="sound"/></button></Row>
  {profile.sound_enabled&&<label className="game-volume"><span>{l("Volume dos efeitos","Effects volume")} <output>{mix.effectsVolume}%</output></span><input type="range" min={0} max={100} step={1} value={mix.effectsVolume} onChange={e=>setMix(updateGameMix({effectsVolume:Number(e.target.value)}))}/></label>}
  <Row icon="play" label={l("Áudio automático","Autoplay")}><button type="button" className={"icon-choice "+(mix.autoplayEnabled?"selected":"")} data-sfx="none" aria-pressed={mix.autoplayEnabled} aria-label={l("Áudio automático","Autoplay")} onClick={()=>setMix(updateGameMix({autoplayEnabled:!mix.autoplayEnabled}))}><RuneIcon name={mix.autoplayEnabled?"play":"pause"}/></button><Tip>{l("Reproduz uma vez o modelo ao abrir atividades de descoberta, fala e escuta. Não revela respostas de escrita. Você pode ouvir manualmente mesmo com esta opção desligada.","Plays the model once when discovery, speaking and listening exercises open. Never reveals writing answers. You can listen manually even with this setting off.")}</Tip></Row>
+ <Row icon="mic" label={l("Envio da voz para avaliação","Sending voice for assessment")}><button type="button" role="switch" aria-checked={voiceConsent} data-sfx="none" className={"icon-choice "+(voiceConsent?"selected":"")} disabled={!voiceConsent} aria-label={l("Revogar autorização de envio da voz","Revoke permission to send voice")} onClick={()=>{void clearHowToSeenAccount("oral-consent").then(()=>setVoiceConsent(false));}}>{voiceConsent?l("Revogar","Revoke"):l("Pedir de novo","Will ask again")}</button></Row>
  <Row icon="mic" label={l("Gravação","Recording")}><select aria-label={l("Modo de gravação","Recording mode")} value={recordMode} onChange={e=>setRecordMode(setRecordingMode(e.target.value==="tap"?"tap":"hold"))}><option value="hold">{l("Segurar e soltar","Hold and release")}</option><option value="tap">{l("Tocar para iniciar/parar","Tap to start/stop")}</option></select><Tip>{l("Escolha o gesto mais confortável neste aparelho. A gravação tem limite conforme a atividade; a opção não altera a avaliação.","Choose the most comfortable gesture on this device. Recording is limited by the activity; this setting does not change assessment.")}</Tip></Row>
  <Row icon="music" label={l("Músicas e ambiente","Music and ambience")}><button type="button" className={"icon-choice "+(mix.musicEnabled?"selected":"")} data-sfx="none" aria-pressed={mix.musicEnabled} aria-label={l("Músicas e ambiente","Music and ambience")} onClick={()=>setMix(updateGameMix({musicEnabled:!mix.musicEnabled}))}><RuneIcon name="music"/></button></Row>
  {mix.musicEnabled&&<label className="game-volume"><span>{l("Volume da música","Music volume")} <output>{mix.musicVolume}%</output></span><input type="range" min={0} max={100} step={1} value={mix.musicVolume} onChange={e=>setMix(updateGameMix({musicVolume:Number(e.target.value)}))}/></label>}

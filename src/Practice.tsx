@@ -1,3 +1,4 @@
+import {ExerciseChoices} from "./ExerciseControls";
 import {LexoLoading} from "./LexoTransition";
 import {RoundAudioButton} from "./RoundAudioButton";
 import {useBackLayer} from "./lib/use-back-history";
@@ -87,7 +88,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
  </RuneCompanion>
  {(step.kind==="discover"||step.kind==="repeat"||step.kind==="listen")&&<><RoundAudioButton kind="play" active={speaking} label={speaking?locale==="en-GB"?"Stop audio":"Parar áudio":t("Ouvir")} disabled={busy} onClick={()=>speaking?pauseAudio():play()}/>{voiceLabel&&<p className="hint">{t("Voz alternativa")}: {voiceLabel}</p>}{fallback&&<p role="status" className="hint">{text.listenUnavailable}</p>}</>}
  {step.kind==="listen"&&fallback&&<p className="phrase" lang={adventure.target_locale}>{target}</p>}
- {step.options&&(step.kind!=="listen"||audioPlayed||fallback)&&<div className="choices">{step.options.map(n=><button key={n} className={"choice "+(answer===String(n)?"selected":"")} aria-pressed={answer===String(n)} disabled={!!feedback||busy} onClick={()=>setAnswer(String(n))}>{step.kind==="listen"?meaning(n,locale,adventure.target_locale):phrase(n,adventure.target_locale)}</button>)}</div>}
+ {step.options&&(step.kind!=="listen"||audioPlayed||fallback)&&<ExerciseChoices disabled={!!feedback||busy} selected={answer??""} options={step.options.map(n=>({id:String(n),content:step.kind==="listen"?meaning(n,locale,adventure.target_locale):phrase(n,adventure.target_locale)}))} onSelect={setAnswer}/>}
  {step.kind==="listen"&&!audioPlayed&&!fallback&&<button className="text-button" onClick={useText}>{t("Usar alternativa em texto")}</button>}
  {step.kind==="recall"&&<input autoComplete="off" autoCapitalize="off" spellCheck={false} lang={adventure.target_locale} aria-label={text.recall} maxLength={100} disabled={!!feedback||busy} value={answer} onChange={e=>setAnswer(e.target.value)}/>}
  {feedback&&<div role="status" className={feedback.result==="incorrect"&&step.kind==="recall"&&writingFeedback(answer,[target],adventure.target_locale)==="note"?"adaptive-feedback note":undefined}><RuneCompanion mood={feedback.result==="correct"?"encourage":"correct"}>{feedback.result==="correct"?text.correct:step.kind==="recall"&&writingFeedback(answer,[target],adventure.target_locale)==="note"?<><span>{locale.startsWith("en")?"Nearly right! Check the spelling.":"Quase certo! Revise a grafia."}</span> <strong lang={adventure.target_locale}>{target}</strong></>:<>{text.incorrect} <strong lang={adventure.target_locale}>{target}</strong></>}</RuneCompanion></div>}

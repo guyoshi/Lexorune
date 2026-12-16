@@ -49,7 +49,7 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaA
   }catch{if(alive)setFailed(true);}})();
   return()=>{alive=false;};
  },[scope,phase,selected,officialOpen,reload]);
- if(officialOpen)return <OfficialPhaseChallenge adventure={adventure} phase={phase} onExit={()=>{setOfficialOpen(false);setActive(false);}} onAdvance={onAdvance??onExit}/>;
+ if(officialOpen)return <OfficialPhaseChallenge adventure={adventure} phase={phase} onExit={()=>{setOfficialOpen(false);setActive(false);}} onAdvance={onAdvance??onExit} onReinforce={id=>{setOfficialOpen(false);if(lessons.some(x=>x.id===id))setSelected(id);else setActive(false);}}/>;
  if(selected&&transport){
   return <GreetingRevisionFlow key={selected} expandedPilot={expandedPilot} learnerPractice autoStartPractice goalContext={{goal:adventure.goal,detail:adventure.goal_detail,interest:personal?context.prefs.interest:null,interestDetail:personal?context.prefs.interest_detail:null}}  referenceId={selected==="island.greet"?undefined:selected} transport={transport} variant={variant} adventureId={adventure.id} oralBetaAllowed={oralBetaAllowed} onActive={setActive} onExit={()=>{setSelected(null);setActive(false);}}/>;
  }

@@ -18,3 +18,8 @@ export async function markHowToSeenAccount(engine:string){
  if(!user||!supabase)return;
  try{const rows=await remote(user);if(!rows||rows.includes(engine))return;await supabase.from("profiles").update({game_howto_seen:[...rows,engine]}).eq("user_id",user);}catch{/* mantém o cache local */}
 }
+export async function clearHowToSeenAccount(engine:string){
+ const user=await userId();try{localStorage.removeItem(key(engine,user));}catch{/* cache opcional */}
+ if(!user||!supabase)return;
+ try{const rows=await remote(user);if(!rows||!rows.includes(engine))return;await supabase.from("profiles").update({game_howto_seen:rows.filter(x=>x!==engine)}).eq("user_id",user);}catch{/* mantém */}
+}
