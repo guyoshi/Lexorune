@@ -2,6 +2,9 @@
 
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
 
+**Banco/migrações (16/12/2026):** auditoria de produção detectou versões divergentes entre GitHub e Supabase, oito registros parciais/de diagnóstico do Guardião da Floresta e colisão de versão entre `learner_state` e a compatibilidade de áudio. Arquivos renomeados sem mudar SQL: `20261216180001_learner_state.sql` e `20261216185100_stage_village_guardian_disabled.sql` (minuto inválido corrigido). A correção `20261216190000_forest_route_after_village.sql` foi aplicada ao servidor. Preservados dados, gates e contratos de Guardiões desativados. A reconciliação do histórico é administrativa; não reaplicar DDL antigo. Próxima unidade pedagógica permanece P03-01.
+
+
 **Avatar do aluno (15/12/2026):** retratos ilustrados existentes do atlas aplicados aos 15 animais na escolha, prévia, configurações e diário; Lexo usa retrato próprio. IDs e sincronização preservados. Teste do mapeamento e presença dos arquivos passou (2/2); conferir recortes, temas e tamanhos em mobile e desktop no aparelho. Não altera o próximo marco pedagógico.
 
 **Identidade visual (15/12/2026):** logo livro-raposa de olhos redondos e fundo `#247B9A` canonizado nos ícones SVG/PNG, favicon, cabeçalho e manifest; validação por inspeção dos PNGs e estrutura, publicação e cache em dispositivos pendentes de conferência. Não altera o próximo marco pedagógico.
