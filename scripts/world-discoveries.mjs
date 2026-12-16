@@ -1,0 +1,77 @@
+// Authoring only. Never grants access or credit to learners.
+import {readFileSync} from "node:fs";
+import {activeExpressionLocales} from "./expression-research.mjs";
+import {extraStages, extraItems, extraItemId, extraChoiceSet, eligibleExtras,
+  isExtraItemId, postcardSource} from "../src/lib/expression-extras.ts";
+import {islandPhoneticSlot, phoneticEligible, phoneticContrasts} from "../src/lib/phonetic-discovery.ts";
+
+const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+const json = path => JSON.parse(read(path));
+export const worlds = json("curriculum/worlds/catalog.json").worlds;
+const expressions = [...read("docs/pedagogy/EXPRESSION_EXTRAS.md")
+  .matchAll(/^\|[^|\n]+\|\s*([\w-]+\.extra\.\d+)\b/gm)].map(m => m[1]);
+const postcards = json("curriculum/planning/cultural-postcard-editorial.json").units;
+const sounds = json("curriculum/planning/phonetic-discoveries.json").worlds;
+
+export function discoveryPlan(id) {
+  if (!worlds.some(w => w.id === id)) throw Error("Unknown world: " + id);
+  const groups = [
+    expressions.filter(x => x.startsWith(id + ".")).map(id => ({id})),
+    postcards.filter(p => p.world === id),
+    sounds.filter(p => p.worldId === id).map(p => ({id:p.slotId,anchor:p.phaseParent,sound:true}))
+  ];
+  const plan = groups.flat();
+  if (groups.some(g => !g.length) || new Set(plan.map(p => p.id)).size !== plan.length)
+    throw Error("Missing discovery category or duplicate ID: " + id);
+  return plan;
+}
+
+export function auditDiscoveries(id) {
+  const plan = discoveryPlan(id);
+  const folder = worlds.find(w => w.id === id).folder;
+  const issues = new Set();
+  for (const locale of activeExpressionLocales) {
+    const parents = new Set(json("curriculum/worlds/" + folder + "/" + locale.slice(0,2) + ".json")
+      .phases.map(p => p.shared.id));
+    const keys = new Map();
+    for (const stage of extraStages) {
+      extraItems(stage,locale).forEach((_,i) => {
+        const key = extraItemId(stage,locale,i);
+        if (keys.has(key) && [stage.id,keys.get(key)].some(x => x.startsWith(id + ".")))
+          issues.add(locale + " duplicate review ID: " + key);
+        keys.set(key,stage.id);
+      });
+    }
+    for (const slot of plan) {
+      const matches = (slot.sound ? [islandPhoneticSlot] : extraStages).filter(s => s.id === slot.id);
+      if (matches.length !== 1) {
+        issues.add(slot.id + (matches.length ? " duplicate registration" : " missing from playable catalogue"));
+        continue;
+      }
+      const stage = matches[0];
+      const fail = why => issues.add(slot.id + " " + locale + ": " + why);
+      if (!parents.has(stage.anchor) || (slot.anchor && slot.anchor !== stage.anchor)) fail("invalid parent");
+      const open = (state,pack) => {
+        const route = [{id:stage.anchor,state}];
+        return slot.sound ? phoneticEligible(route,pack,locale)
+          : eligibleExtras(route,pack).some(s => s.id === slot.id);
+      };
+      if (!open("approved",true) || open("locked",true) || open("approved",false)) fail("eligibility");
+      if (slot.sound) {
+        if (!phoneticContrasts(locale).length) fail("missing contrasts");
+        continue;
+      }
+      if (slot.en && !postcardSource(stage.id,locale)) fail("missing cultural source");
+      const items = extraItems(stage,locale);
+      if (!items.length) fail("empty activity");
+      items.forEach((item,i) => {
+        if (!item?.phrase || !item.context?.every(Boolean) || !item.meaning?.every(Boolean))
+          return fail("incomplete item " + i);
+        const choices = extraChoiceSet(stage,i,locale);
+        if (choices.length < 2 || choices.filter(c => c.correct).length !== 1) fail("invalid challenge " + i);
+        if (!isExtraItemId(extraItemId(stage,locale,i))) fail("unrecognised review ID " + i);
+      });
+    }
+  }
+  return [...issues];
+}

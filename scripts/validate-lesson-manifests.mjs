@@ -3,6 +3,7 @@ import {readFileSync,existsSync} from "node:fs";
 import {resolve} from "node:path";
 import {lessonManifestRegistry,reportRegisteredLesson} from "../src/lib/lesson-manifests.ts";
 import {validateLessonManifest} from "../src/lib/lesson-authoring.ts";
+import {auditDiscoveries} from "./world-discoveries.mjs";
 import {readExpressionResearch} from "./expression-research.mjs";
 import {exerciseTemplates} from "../src/lib/exercise-library.ts";
 const args=process.argv.slice(2),strict=args.includes("--strict"),json=args.includes("--json"),exportManifest=args.includes("--manifest");
@@ -17,7 +18,11 @@ const worlds=JSON.parse(readFileSync(resolve("curriculum/worlds/catalog.json"),"
 const researchCache=new Map();
 for(const r of results){const world=worlds.find(w=>w.id!=="island"&&typeof r.manifest?.lessonId==="string"&&r.manifest.lessonId.startsWith(w.id+"."));
  if(!world)continue;
- if(!researchCache.has(world.id))researchCache.set(world.id,readExpressionResearch(world.id));
+ if(!researchCache.has(world.id)){
+   const audit=readExpressionResearch(world.id);
+   audit.pending.push(...auditDiscoveries(world.id));
+   researchCache.set(world.id,audit);
+ }
  const research=researchCache.get(world.id);
  for(const note of research.errors){r.report.errors.push({severity:"error",code:"evidenceRef",path:"expressionResearch."+note});r.report.structurallyValid=false;}
  for(const note of research.pending)r.report.blockers.push({severity:"blocker",code:"evidence",path:"expressionResearch."+note});
