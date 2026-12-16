@@ -511,3 +511,8 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Roteiro `docs/game/FILM_O_RELOGIO_ATRASADO.md` (sem produção) e `docs/game/FOREST_EXTERNAL_VIDEO_CANDIDATES.md` (direitos ainda por confirmar).
 - Novo WQC-10b: `scripts/world-coverage.mjs` confere recuperação de conhecimento anterior, revisão espaçada (FSRS) e falas do Lexo em todo mundo; o kit executa. Falas do Lexo agora cobrem Vila e Floresta; Floresta recupera Ilha e Vila em todo diálogo e no Guardião. FSRS segue vermelho nos mundos 1–3: proposta ADR-0022. Vila ainda sem recuperação anterior nos diálogos e no Guardião.
 - es-ES: `f3-bus` passa a "Él coge el autobús" (forma correta da variante); candidato `f-core-bus-es` selecionado.
+
+## 2026-12-16 — Floresta: telas das Portas 2 e da Caça 3, segundas fontes es-ES
+- Motores `ForestDoors` e `SoundHunt3` registrados em `game-engines.tsx`, jogos no catálogo (en-GB, en-US, es-ES), áudio inventariado (`gameAudioRows`), instruções "Como jogar" e dois itens no checklist do Studio. Pares es-ES (pero/perro, caro/carro) aprovados por Gui.
+- "¿Qué tiempo hace?" e "Me levanto a las siete." ganharam fontes independentes (RAE, videoele, Open University); pendências do validador caíram de 33 para 31.
+- Livros da Hazel e roteiro do curta aprovados por Gui (sem mudanças).

@@ -1,7 +1,8 @@
-// Portas Encantadas, nível 2 (Floresta): eixo dia/hora. Lógica e textos; ainda sem motor de interface registrado.
+// Portas Encantadas, nível 2 (Floresta): eixo dia/hora. Lógica, textos e catálogo; motor em src/ForestDoors.tsx.
 // Só repertório da Floresta (forest.time, forest.frequency, forest.schedule). ES-MX congelado (I-084).
 export const forestDoorLocales=["en-GB","en-US","es-ES"] as const;
-export const forestDoorRequiredPhases=["village.home","forest.time","forest.schedule"] as const;
+export const forestDoorRequiredPhases=["island.identify","village.home","forest.time","forest.schedule"] as const;
+import type {CollectionLocale,Game} from "./model.ts";
 export type Trio=[string,string,string];
 export const days:readonly Trio[]=[["Monday","el lunes","segunda-feira"],["Tuesday","el martes","terça-feira"],["Friday","el viernes","sexta-feira"],["Saturday","el sábado","sábado"]];
 export const hours:readonly Trio[]=[["half past seven","a las siete y media","sete e meia"],["a quarter to nine","a las nueve menos cuarto","nove menos quinze"],["three thirty","a las tres y media","três e meia"],["nine","a las nueve","nove"]];
@@ -48,3 +49,14 @@ export function forestDoorRun(random=Math.random){
  });
 }
 export const doorSign=(d:Door2,lang:0|1|2)=>days[d[0]][lang]+" · "+hours[d[1]][lang];
+
+export const forestDoorGames:readonly Game[]=forestDoorLocales.map(locale=>({kind:"games",id:"forest-doors-"+locale.toLowerCase(),engine:"forest-doors",version:1,locale,
+ title:locale==="es-ES"?"Puertas encantadas 2":"Enchanted Doors 2",
+ description:["Dias, horas e cores: ouça as pistas e ache o tesouro.","Days, times and colours: hear the clues and find the treasure."],minutes:4,
+ requiredPhases:[...forestDoorRequiredPhases],rights:{kind:"original",credit:"Lexorune",reviewedOn:"2026-12-16"}}));
+/** Todas as pistas faladas possíveis (afirmativas e negativas), para o inventário de áudio. */
+export function forestDoorAudioTexts(locale:CollectionLocale){
+ const lang=locale.startsWith("es")?1:0,out=new Set<string>();
+ for(const [axis,n] of [[0,4],[1,4],[2,4]] as const)for(let value=0;value<n;value++)for(const negative of [false,true])out.add(clueText2({axis,value,negative})[lang]);
+ return [...out];
+}

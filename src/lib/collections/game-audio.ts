@@ -1,6 +1,8 @@
 // Closed catalogue of actual spoken game cues. No arbitrary player text.
 import type {CollectionLocale} from "./model.ts";
 import {huntObjects,huntObjects2,huntColors,huntSizes,huntLocales,huntLocales2,huntKey,huntPhrase} from "./sound-hunt.ts";
+import {forestDoorAudioTexts} from "./forest-doors.ts";
+import {huntAudioTexts3} from "./sound-hunt-3.ts";
 import type {DialogueRole} from "../dialogue-casting.ts";
 export const marketRoles:Readonly<Record<string,DialogueRole>>=Object.freeze({
  horse:"man-1",sheep:"woman-1",goose:"man-2",capybara:"woman-2",owl:"woman-3",
@@ -29,6 +31,7 @@ export function gameAudioRows(locale:CollectionLocale){
  const rows:{gameId:string;text:string;voiceRole?:DialogueRole}[]=[];
  if(huntLocales.some(l=>l===locale))for(const id of huntObjects)rows.push({gameId:"sound-hunt",text:huntPhrase(id,locale)});
  if(huntLocales2.some(l=>l===locale))for(const obj of huntObjects2)for(const color of ["",...huntColors])for(const size of ["",...huntSizes])rows.push({gameId:"sound-hunt-2",text:huntPhrase(huntKey(obj,color,size),locale)});
+ if(locale!=="es-MX"){for(const text of huntAudioTexts3(locale))rows.push({gameId:"sound-hunt-3",text});for(const text of forestDoorAudioTexts(locale))rows.push({gameId:"forest-doors",text});}
  for(const phase of [1,2] as const)for(const need of phase===1?marketOrders1:marketOrders2){
   const text=marketOrderText(need,locale,phase);if(!text)continue;
   for(const voiceRole of new Set(Object.values(marketRoles)))rows.push({gameId:phase===1?"mercado-encantado":"mercado-encantado-phase2",text,voiceRole});
