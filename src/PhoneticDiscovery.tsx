@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from "react";
+import {ExerciseChoices} from "./ExerciseControls";
 import {useUi} from "./lib/i18n";
 import {createCourseAudioPlayer} from "./lib/course-audio";
 import type {AudioState} from "./lib/speech";
@@ -35,7 +36,7 @@ export function SoundRecall({adventure,done}:{adventure:Adventure;done:()=>void}
  return <section className="practice"><h2>{l("Revisão de sons","Sound review")} · {i+1}/{rounds.length}</h2>
  <p>{l("Qual palavra você ouviu?","Which word did you hear?")}</p>
  <button disabled={audio==="playing"} onClick={()=>player.current.play(c.words[target],adventure.target_locale as TargetLocale,setAudio)}>{l("Ouvir","Listen")}</button>
- <div className="choices">{c.words.map((word,j)=><button key={word} disabled={choice!==null||audio!=="played"} className="choice" lang={adventure.target_locale} onClick={()=>choose(j)}>{word}</button>)}</div>
+ <ExerciseChoices ordered options={c.words.map((word,j)=>({id:String(j),content:word,lang:adventure.target_locale}))} selected={choice===null?"":String(choice)} disabled={choice!==null||audio!=="played"} onSelect={id=>choose(Number(id))}/>
  {audio==="fallback"&&<p role="status">{l("Áudio indisponível. Tente mais tarde.","Audio unavailable. Try later.")}</p>}
  {choice!==null&&<p role="status">{choice===target?l("Isso! ","Correct! "):l("Você ouviu ","You heard ")}<b>{c.words[target]}</b>. {c.tip[locale==="en-GB"?1:0]}</p>}
  <button onClick={next}>{choice===null?l("Pular sem avaliar","Skip without assessment"):l("Continuar","Continue")}</button>
