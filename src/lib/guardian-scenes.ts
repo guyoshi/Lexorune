@@ -28,7 +28,7 @@ export const GUARDIAN_SCENES:Record<string,GuardianScene>={
  village:{
   id:"village",background:"/worlds/02-village/map/map-rooms-v2.svg",map:"/worlds/02-village/map/map-rooms-v2.svg",spot:[93,37],
   guardian:{image:"/worlds/02-village/guardian/guardian.webp",portrait:"/worlds/02-village/guardian/guardian-portrait.webp",name:{en:"The Village Keeper",es:"El Guardián de la Villa"}},
-  resident:{image:"/worlds/02-village/lexovila/npc/dog.webp",name:{en:"Charlie",es:"Chispín"}},
+  resident:{image:"/worlds/02-village/lexovila/npc/charlie-rescued.webp",name:{en:"Charlie",es:"Chispín"}},
   lines:{en:{greeting:"I guard this place. I have a prisoner.",no:"No!",thanks:"Thank you! A friend is still in another world. I’m going back to Lexoville!"},es:{greeting:"Custodio este lugar. Tengo a alguien prisionero.",no:"¡No!",thanks:"¡Gracias! Un amigo sigue en otro mundo. ¡Me vuelvo a Lexovilla!"}},
   next:{pt:"Lexovila",en:"Lexoville",es:"Lexovilla"}
  }
