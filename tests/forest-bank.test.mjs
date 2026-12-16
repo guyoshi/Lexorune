@@ -55,3 +55,14 @@ test("Forest manifests validate as drafts, never ready for review, and every mod
  }
  for(const id of forestManifestIds){const report=validateLessonManifest(forestManifest(id),forestAuthoringContext(id));assert.deepEqual(report.errors,[],id);assert.equal(report.readyForReview,false);}
 });
+
+import {overheardForLesson,requiresOverheard} from "../src/lib/worlds/island/overheard-dialogues.ts";
+test("Forest overheard scenes use taught chunks and pick the right answer",()=>{
+ let n=0;
+ for(const v of ["en-GB","en-US","es-ES"])for(const p of forestStudyPhases(v)){
+  const plan=dialoguePlan(p.id,v),scenes=overheardForLesson(p.id,v);
+  if(requiresOverheard(p.id,v)&&scenes.length===0)assert.fail(v+" "+p.id+" missing scene");
+  for(const s of scenes){n++;assert.ok(s.lines.every(x=>plan.known.has(x.id)),s.id);assert.ok(s.correct>=0&&s.correct<s.choices.length,s.id);}
+ }
+ assert.ok(n>=20);
+});
