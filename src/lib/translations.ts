@@ -155,6 +155,7 @@ export const english:Record<string,string>={
   "Fase 1 · Cumprimentos": "Stage 1 · Greetings",
   "Carregando prática…": "Loading practice…",
   "Não conseguimos carregar a prática.": "We couldn't load your practice.",
+  "Não conseguimos carregar as fases.": "We couldn't load the stages.",
   "Não conseguimos salvar. Tente novamente ou recarregue o progresso.": "We couldn't save. Try again or reload your progress.",
   "Recarregar progresso": "Reload progress",
   "Respostas corretas": "Correct answers",

@@ -25,7 +25,8 @@ export function parseRoute(value:unknown):RoutePhase[] {
   return {id:row.phase_id,order:Number(row.display_order),state:row.state as RouteState,groups};
  }).sort((a,b)=>a.order-b.order);
  if(new Set(rows.map(r=>r.id)).size!==rows.length||new Set(rows.map(r=>r.order)).size!==rows.length)throw Error("duplicate");
- for(const r of rows)for(const g of r.groups)for(const pre of g)if(!rows.some(x=>x.id===pre&&x.order<r.order))throw Error("invalid graph");
+ // A prerequisite of a world the server hides (Village/Forest before unlock) is not in the response: tolerate it, but a prerequisite that is present must come earlier.
+ for(const r of rows)for(const g of r.groups)for(const pre of g)if(rows.some(x=>x.id===pre)&&!rows.some(x=>x.id===pre&&x.order<r.order))throw Error("invalid graph");
  return rows;
 }
 export function localRouteWindow(route:RoutePhase[],focus?:string){
