@@ -1,4 +1,9 @@
 # Changelog
+## 16/12/2026 — Modo silencioso, mochila, missões e mapa (lote 2)
+- Modo silencioso: 1ª vez mostra um aviso curto com exemplo (ônibus), guardado na conta; depois, mensagem rápida no topo ("Modo silencioso ativo/desativado").
+- Mochila: foto do Lexo como adesivo inclinado na aba (no lugar da raposa); nomes em uma linha. Fichas "para revisar" não incluem mais item recém-estudado: modalidade ainda não praticada só vence 24h depois.
+- Missões do mundo: marcas salvas na conta (`profiles.real_world_checks`), com cache local. Migração `20261216160000_silent_intro_and_mission_checks.sql` pendente de aplicar (inclui o valor `silent-mode` em `game_howto_seen`).
+- Mapa: só posiciona a câmera quando a fase atual e o tamanho existem, evitando "centro e depois desliza".
 ## 16/12/2026 — Ajustes de cadastro, mapa e ajudas (lote 1)
 - Cadastro: subopções do objetivo em bloco separado; opção marcada em amarelo; "Continuar sem memória pessoal" vira link discreto; resumo mostra o rótulo da subcategoria (não `cat:social`).
 - Mapa: a preparação do mundo 1 começa sozinha ao abrir (sem botão extra); removida a dica "toque na fase iluminada"; dica de zoom conforme o aparelho (dois dedos / roda do mouse).

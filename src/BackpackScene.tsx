@@ -41,10 +41,7 @@ export function BackpackScene({onOpen,due,hasResidents,returnFocus}:Props){
    <g className="pack-flap">
     <path d="M94 221Q77 145 99 104C124 63 213 54 300 58s176 5 201 46q22 41 5 117l-41 20H135Z" fill={"url(#"+uid+"flap)"} stroke="#354d49" strokeWidth="6"/>
     <path d="M115 192q-10-52 7-77c34-32 119-36 178-36s144 4 178 36q17 25 7 77" fill="none" stroke="#e0e6c6" strokeWidth="2" strokeDasharray="5 6" opacity=".85"/>
-    <path d="M251 130q49-29 98 0l-11 38q-38 28-76 0Z" fill="#d2a977" stroke="#795b41" strokeWidth="3"/>
-    <path d="M276 138l24 9 24-9-5 23-19 10-19-10z" fill="#fff1d2" stroke="#8e6446" strokeWidth="2"/>
-    <path d="M276 138l-3-14 16 9m35 5 3-14-16 9" fill="#df8f51" stroke="#8e6446" strokeWidth="2"/>
-    <path d="M285 149h4m22 0h4" stroke="#6b503d" strokeWidth="3.5" strokeLinecap="round"/>
+    <g transform="rotate(-6 300 142)"><rect x="248" y="104" width="104" height="80" rx="6" fill="#fff8e8" stroke="#795b41" strokeWidth="3"/><image href="/mascot/lexo-head-happy.webp" x="256" y="111" width="88" height="66" preserveAspectRatio="xMidYMid slice"/><rect x="256" y="111" width="88" height="66" fill="none" stroke="#d9c7a3" strokeWidth="1.5"/></g>
    </g>
    <path d="M79 225Q90 182 151 176h298q61 6 72 49l30 315q7 83-74 93H123q-81-10-74-93Z" fill={"url(#"+uid+"canvas)"} stroke="#354d49" strokeWidth="6"/>
    <path d="M79 225Q90 182 151 176h298q61 6 72 49l30 315q7 83-74 93H123q-81-10-74-93Z" fill={"url(#"+uid+"weave)"} opacity=".8"/>
