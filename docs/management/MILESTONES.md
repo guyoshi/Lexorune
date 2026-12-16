@@ -156,7 +156,7 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 |---|---|---|---|
 | G03-1 | em andamento | [primeiro commit de governança](https://github.com/guyoshi/Lexorune/commit/a69c2bae7ace8a438f566c2fb8b9320c085482f8) | Documentação e arte reorganizadas; vistas curriculares e núcleo compartilhado; JSONs consolidados; [ensaio de roteamento](../history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md); [CI aprovado](https://github.com/guyoshi/Lexorune/actions/runs/48338220077); verificação HTTP real pendente |
 | G03-2 | em andamento | [triagem e entrega integrada de Cumprimentos](../pedagogy/ISLAND_CORE_AUDIT.md), [Foundation](https://github.com/guyoshi/Lexorune/actions/runs/48365217041), [HTTP/JWT local](https://github.com/guyoshi/Lexorune/actions/runs/48364922574), [concorrência](https://github.com/guyoshi/Lexorune/actions/runs/48364594220), [browser](https://github.com/guyoshi/Lexorune/actions/runs/48365217073), 09/12/2026 | Validação física/piloto e instalação/ativação revisadas; Cortesia, Esclarecimento e demais unidades, Pre-A1 e piloto humano |
-| G03-3 | pendente | — | Comprovar critérios do gate acima |
+| G03-3 | comprovado (confirmação do criador) | Gui, 16/12/2026, validação humana própria: aula, autenticação, voz, microfone, revisão de 24 h e multiaparelho confirmados. Registro sem log técnico; a confirmação é a evidência declarada | Nada pendente neste gate; E2E automatizado adicional é opcional |
 | G03-4 | pendente | Três fundos autorais de Biblioteca/Cinema/Jogos e primeiro livro I-056 (quatro variantes, nove artes) no catálogo de prévia (10/12/2026); conteúdo ainda condicionado aos gates | Conteúdo, integração real da Vila, som, piloto, gates e E2E; a arte não conclui o marco |
 | G03-5 | pendente | — | Comprovar critérios do gate acima |
 | G04-1 | pendente | — | Comprovar critérios do gate acima |
@@ -439,3 +439,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Cinema: card de filme mais simples
 - Card de filme mostra só arte, nome, minutos e estado; a descrição saiu do card (fica como dica ao pairar/leitor de tela).
+
+## 2026-12-16 — G03-3 e Vila
+- G03-3 registrado como comprovado pela confirmação expressa de Gui (validação humana de aula, autenticação, voz, microfone, revisão 24 h e multiaparelho). Vila segue ativa em beta no servidor desde 11/12 (38 rotas liberadas após resgate); nenhuma migração nova nesta data. Gates G03-1, G03-2, G03-4 e G03-5 continuam sem evidência completa; P03-05 não promove 0.3 ainda.
