@@ -1,4 +1,8 @@
 # Changelog
+## 16/12/2026 — Estado do aluno na conta (lote 5, parte 3)
+- Tabela `learner_state` (migração `20261216180000_learner_state.sql`): diário, descobertas, introduções vistas e rascunhos passam a ser espelhados na conta; o aparelho só guarda cache.
+- No login o app carrega o estado da conta antes de abrir; ao trocar de usuário no mesmo aparelho, o cache do anterior é limpo.
+- Ficam só no aparelho: idioma da interface, som, vibração, modo de gravação, desempenho, avatar e dados de login.
 ## 16/12/2026 — Barra de etapas (lote 5, parte 2)
 - Barra de etapas da aula mais discreta: pontos e checks, só a etapa atual mostra o nome.
 ## 16/12/2026 — Coerência Aventura e mapa (lote 5, parte 1)
