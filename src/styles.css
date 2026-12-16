@@ -928,3 +928,9 @@ button.report-failed-media{position:relative}
 html[data-perf="lite"] .secret-found>i{display:none}
 html[data-perf="lite"] .secret-found-bubble{animation:secret-hold 2s linear both}
 @keyframes secret-hold{0%,90%{opacity:1}100%{opacity:0}}
+.unlock-news{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#fffdf3;color:#4a3820;border:2px solid #e9c765;box-shadow:0 4px 14px #4a382033;font:700 .85rem/1.1 system-ui,sans-serif;pointer-events:none;animation:unlock-news-in 3.2s ease both}
+.unlock-news i{font-style:normal;color:#c9962a}
+@keyframes unlock-news-in{0%{opacity:0;transform:translate(-50%,-12px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+@media(prefers-reduced-motion:reduce){.unlock-news{animation:unlock-news-hold 3.2s linear both}}
+html[data-perf="lite"] .unlock-news{animation:unlock-news-hold 3.2s linear both}
+@keyframes unlock-news-hold{0%,92%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}

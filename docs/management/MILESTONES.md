@@ -466,3 +466,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Floresta: aprovação do plano
 - Gui aprovou plano de fases, Guardião (desenho livre, ele gera a imagem), Portas nível 2 e Caça ao Som nível 3 com combinação de palavras e pares parecidos. Mapa da Floresta já existe e está ligado às 9 fases. Custos de mídia seguem sem aprovação.
+
+## 2026-12-16 — Aviso de novidades (pedido de Gui)
+- Pílula discreta no topo do mapa quando abre livro, filme, nível de jogo ou fase (`UnlockNews`, `lib/unlock-news.ts`): 3,2 s, não bloqueia toques, fila por tipo, silenciosa na primeira abertura, parada com movimento reduzido/modo leve. Só local; não concede acesso. Item de Studio `unlock-news-toast`. Sem Lexovila por enquanto.
