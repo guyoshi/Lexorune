@@ -5,6 +5,8 @@
 - Estado atualizado: Floresta e Guardião (escrita e autorizada, desligada), Vila em beta condicional com autoria incompleta, desempenho após carregamento sob demanda, versão 0.3.0, próxima unidade em marcos (P03-01), próximo ADR livre após 0022.
 - Índice de documentos reordenado; nenhum documento normativo ou gate alterado.
 - `scripts/world-kit.mjs`: caminho da raiz e guarda de linha de comando via `fileURLToPath`; no Windows o script saía sem imprimir nada e o teste do kit falhava com `C:\C:\sites\…`.
+- Dossiê da Floresta: cabeçalho deixa de dizer "nada autorado" e WQC-02 registra o estado real (`validate:expressions --world forest`: 0 erros estruturais, 25 pendências de pesquisa/frequência; pesquisa e 5 descobertas já no catálogo).
+- Contagens de pesquisa conferidas em 16/12: Vila 55 pendências (estava 34 em `04_CURRENT_STATE` e `VILLAGE_CURRICULUM_PROGRESS`); Floresta 25; aplicação das migrações da Floresta no banco marcada como "a confirmar daqui".
 ## 16/12/2026 — Abertura mais leve do aluno
 - Mapa da aventura, aula, revisão, pacote de ensino, mochila e memória passam a carregar sob demanda; a primeira tela não baixa mais o código dessas telas.
 - Grafo inicial local caiu de 982 kB para 761 kB brutos (293 → 230 kB gzip), com React e FSRS em arquivos próprios que o navegador guarda por mais tempo.

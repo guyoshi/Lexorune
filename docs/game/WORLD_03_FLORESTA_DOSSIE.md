@@ -1,16 +1,16 @@
 # Dossiê do Mundo 3 — Floresta da Rotina (WQC-01 a WQC-08)
 
-> **Status (16/12/2026): dossiê preparado para decisão de Gui. Nada autorado, gravado ou gerado.** Segue o [checklist](../standards/WORLD_CREATION_CHECKLIST.md). Itens criativos abaixo estão `proposto` até aprovação nominal. Base: `curriculum/worlds/03-forest/{en,es}.json`, [acervo e jogos por mundo](ACERVO_E_JOGOS_POR_MUNDO.md) (aprovado 16/12), catálogos reais na main.
+> **Status (16/12/2026): dossiê aprovado por Gui; mundo autorado, ativado e com rota de servidor escrita** ([marcos](../management/MILESTONES.md), [rota de servidor](../technical/FOREST_SERVER_ROUTE.md)). O texto abaixo fica como registro do dossiê: itens criativos que diziam `proposto` foram decididos na autoria, e o estado real está no código e nos marcos, não aqui. Segue o [checklist](../standards/WORLD_CREATION_CHECKLIST.md). Base: `curriculum/worlds/03-forest/{en,es}.json`, [acervo e jogos por mundo](ACERVO_E_JOGOS_POR_MUNDO.md) (aprovado 16/12), catálogos reais na main.
 
 ## WQC-01 — Continuidade, nível e escopo
 Floresta da Rotina, A1, depois da Vila. Tema: rotinas, tempo, preferências, clima. Escopo ativo: EN-GB/EN-US e ES-ES (ES-MX congelado, I-084). **EN 9 fases, ES 9 fases**, não traduzidas uma da outra: EN tem `forest.pronunciation` (terminações -s, formas fracas), ES tem `forest.reflexive` (reflexivos na rotina).
 Macro-habilidades: `forest.s1` (descrever e comparar rotinas), `forest.s2` (ouvir e ler tempo/previsão), `forest.s3` (interagir sobre gostos e frequência). Pré-requisito: Vila concluída; revisão em espiral de Vila e Ilha. Vocabulário novo planejado: EN 158 formas, ES equivalente por variante.
 Repercussão em outros mundos: acervo (seção WQC-05–07), Lexovila (retomadas de Oliver e Charlie, Hazel candidata), Studio, marcos.
+O banco tem 10 fases por língua porque a fase de avaliação `forest.boss` (Guardião) entra além das 9 de aula. Hoje as pendências de pesquisa estão em WQC-02; 9 fases autoradas não equivalem a mundo completo.
 Pendência registrada: auditoria de interrogativos abertos da Vila (why/when, 3ª pessoa) em G03-2/G03-4 deve ser considerada ao ensinar `forest.thirdperson` e `forest.schedule`.
 
 ## WQC-02 — Pesquisa curricular e linguística (estado)
-`npm run validate:expressions -- --world forest` hoje: **0 erros estruturais, 6 pendências** (pesquisa de expressões da Floresta ausente; ausentes do catálogo jogável `forest.extra.01`, `forest.extra.02`, `forest.postcard.01`, `forest.postcard.02`, `forest.secret.phonetics.01`). `validate:lessons` baseline: pendências de mídia/evidência existentes (templates, áudio, vídeo, voz) que não são da Floresta.
-A fazer na autoria: `expression-research.json` da Floresta (como o da Vila), fontes e frequência por fase, matriz núcleo/reforço/extra, inventário novo/anterior/combinado. Não feito agora para não antecipar decisões.
+Registro original de 16/12: `validate:expressions -- --world forest` dava 0 erros estruturais e 6 pendências (pesquisa ausente e 3 descobertas fora do catálogo). **Estado atual (16/12, após a autoria):** `curriculum/worlds/03-forest/expression-research.json` existe e as 5 descobertas estão no catálogo jogável; a verificação dá **0 erros estruturais e 25 pendências** (`frequency pending` em `forest.extra.01/02` e formas como `f-core-weather`, `f-core-waiting`, `f-core-finish`, `f-core-once`, `f-core-metoo`, `f-core-reflexive`, `f-core-bus-es`; `not researched` em `forest.thirdperson`, `forest.frequency`, `forest.likes`, `forest.now`, `forest.schedule`). São lacunas de pesquisa/frequência por língua-variante, não de estrutura: mundo com pendência não conta como completo (regra 3e). Números de 09/12 para `validate:lessons` não valem mais; rodar de novo antes de usar.
 
 ## WQC-03 — Plano de fases (EN) e diferenças ES
 | # | ID | Situação / tarefa final | Gramática | Novas formas |
