@@ -8,6 +8,8 @@ import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
 import {useBackLayer} from "./lib/use-back-history";
 import {getAudioScene,setAudioScene,playSfx} from "./lib/sfx";
+import type {AudioScene} from "./lib/sfx";
+import {sanctuaryTrack} from "./lib/sanctuary/access";
 import type {SanctuaryNpcAdapter} from "./lib/sanctuary/npc-adapter";
 import type {NpcState,NpcLocale,NpcContext,ResidentId} from "./lib/npc/model";
 import {assetPath,cameraZoom,clampCamera,layoutUrl,parseLayout,spriteStyle,facadeIds,facadeLots,patrolPosition,residentRoute,routePhase,visibleLayout} from "./lib/sanctuary/layout";
@@ -47,7 +49,9 @@ export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,
  const newFor=(id:ResidentId)=>availableDialogues(cat,state,ctx,id).some(n=>n.kind!=="scene"&&!state.seen.includes(n.id));
  const localRelationship=(v:{pt:string;en:string;es:string})=>target.startsWith("es")?v.es:v.en;
  useEffect(()=>{const update=()=>setAmbient(localAmbient(timeMode));update();if(timeMode!=="auto")return;const timer=setInterval(update,60000);document.addEventListener("visibilitychange",update);return()=>{clearInterval(timer);document.removeEventListener("visibilitychange",update);};},[timeMode]);
- useEffect(()=>{const previous=getAudioScene();setAudioScene("silent",true);return()=>setAudioScene(previous);},[]);
+ const musicTrack=sanctuaryTrack(previewAll?15:Math.max(1,ctx.residents.length));
+ useEffect(()=>{const previous=getAudioScene();return()=>setAudioScene(previous);},[]);
+ useEffect(()=>{setAudioScene(musicTrack?("sanctuary-"+musicTrack.id) as AudioScene:"silent");},[musicTrack?.id]);
  useEffect(()=>{const c=new AbortController();let alive=true;setFailed(false);setLayout(null);void fetch(layoutUrl,{signal:c.signal}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(parseLayout).then(async m=>{if(!m)throw Error();const sprites=previewAll?m.residents.map(r=>r.sprite):secondResident?[m.residents.find(r=>r.id==="dog")!.sprite]:[];await Promise.all([...Object.values(m.assets),...sprites].map(async path=>{const img=new Image();img.src=assetPath(path)!;await img.decode();}));if(!alive)return;setLayout(m);setCenter(introFinished.current?m.spawn:(m.plaza??m.spawn));}).catch(()=>{if(alive)setFailed(true);});return()=>{alive=false;c.abort();};},[retry,secondResident,previewAll]);
  useEffect(()=>{const el=stage.current;if(!el)return;const observer=new ResizeObserver(()=>setViewport({width:Math.max(1,el.clientWidth),height:Math.max(1,el.clientHeight)}));observer.observe(el);return()=>observer.disconnect();},[]);
  useEffect(()=>{if(!layout&&!failed)return;const t=setTimeout(()=>setVeil(false),reducedMotion()?0:450);return()=>clearTimeout(t);},[layout,failed]);
@@ -157,7 +161,7 @@ function DialogueBubble({panelRef,inert,view,name,face,target,onConfirm,onChoose
     <b className="sanctuary-speaker">{name}</b>
     {done&&support&&view?<p className="sanctuary-spoken-line sanctuary-translation">{view.support}</p>:<p lang={target} className="sanctuary-spoken-line">{parts.map((p,i)=>{const g=terms.find(t=>t.target.toLowerCase()===p.toLowerCase());return g?<button type="button" key={i} className="sanctuary-word" onClick={e=>{e.stopPropagation();playSfx("lxWord");setWord(word===g.support?"":g.support);}}>{p}</button>:<Fragment key={i}>{p}</Fragment>;})}</p>}
     {word&&<p className="sanctuary-word-tip">{word}</p>}
-    {done&&<div className="sanctuary-bubble-foot">{view&&<button type="button" className="sanctuary-q" aria-label={qLabel} aria-pressed={support} onClick={e=>{e.stopPropagation();playSfx("lxTranslate");setSupport(!support);}}><RuneIcon name="translate"/></button>}{(!choices.length||!last)&&<button type="button" className="sanctuary-next" disabled={busy} aria-label={nextLabel} onClick={e=>{e.stopPropagation();advance();}}>▼</button>}</div>}
+    {done&&<div className="sanctuary-bubble-foot">{view&&<button type="button" className="sanctuary-q" aria-label={qLabel} aria-pressed={support} onClick={e=>{e.stopPropagation();playSfx(support?"lxTranslateOff":"lxTranslate");setSupport(!support);}}><RuneIcon name="translate"/></button>}{(!choices.length||!last)&&<button type="button" className="sanctuary-next" disabled={busy} aria-label={nextLabel} onClick={e=>{e.stopPropagation();advance();}}>▼</button>}</div>}
    </div>
   </div>
   {error&&<p role="alert" className="sanctuary-word-tip">{error}</p>}{busy&&<p role="status" className="sanctuary-word-tip">…</p>}{done&&choices.length>0&&<div className="sanctuary-choices">{choices.map(o=><button type="button" key={o.id} disabled={busy} onClick={e=>{e.stopPropagation();onChoose(o.id);}}>{o.label}</button>)}</div>}

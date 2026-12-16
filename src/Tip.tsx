@@ -8,7 +8,7 @@ import {playTipClose} from "./lib/sfx";
 // ? = ajuda; i = informação; i pulsante = alerta. kind="note" permanece alias compatível.
 const seen=(key:string)=>{try{return localStorage.getItem("lexorune:tip:"+key)==="1";}catch{return false;}};
 const markSeen=(key:string)=>{try{localStorage.setItem("lexorune:tip:"+key,"1");}catch{/* sem armazenamento */}};
-export function Tip({children,kind="help",important=false,seenKey,label}:{children:ReactNode;kind?:"help"|"note"|"info";important?:boolean;seenKey?:string;label?:string}){
+export function Tip({children,kind="help",important=false,seenKey,label}:{children:ReactNode;kind?:"help"|"note"|"info"|"translate";important?:boolean;seenKey?:string;label?:string}){
  const {locale}=useUi(),[open,setOpen]=useState(false),[done,setDone]=useState(()=>!important||!!seenKey&&seen(seenKey)),id=useId();
  const root=useRef<HTMLSpanElement>(null),box=useRef<HTMLSpanElement>(null),[pos,setPos]=useState<{left:number;top:number;width:number}|null>(null);
  // O balde nunca sai da tela: posição fixa calculada a partir do botão, com margem de 8 px.
@@ -41,8 +41,8 @@ export function Tip({children,kind="help",important=false,seenKey,label}:{childr
    document.removeEventListener("keydown",dismissOnEscape);
   };
  },[open]);
- const note=kind!=="help",en=locale==="en-GB";
+ const note=kind!=="help"&&kind!=="translate",en=locale==="en-GB";
  function toggle(){if(open){root.current?.querySelector("button")?.blur();}setOpen(x=>!x);if(!done){setDone(true);if(seenKey)markSeen(seenKey);}}
  if(important&&done&&!open&&seenKey&&seen(seenKey))return null;
- return <span className="tip" ref={root}><button type="button" className={"tip-button"+(note?" tip-note":"")+(note&&important&&!done?" tip-blink":"")} data-sfx={!note?"help":important&&!open?"tip":undefined} aria-expanded={open} aria-controls={id} aria-label={label??(note?(important?(en?"Important information":"Informação importante"):(en?"Information":"Informação")):(en?"Help":"Ajuda"))} onClick={toggle}><RuneIcon name={note?"info":"help"}/></button>{open&&createPortal(<span id={id} role="note" ref={box} className="tip-box" style={pos?{position:"fixed",left:pos.left,top:pos.top,right:"auto",width:pos.width,maxWidth:"none"}:{visibility:"hidden"}}>{children}</span>,document.body)}</span>;
+ return <span className="tip" ref={root}><button type="button" className={"tip-button"+(note?" tip-note":"")+(kind==="translate"?" tip-translate":"")+(note&&important&&!done?" tip-blink":"")} data-sfx={!note?"help":important&&!open?"tip":undefined} aria-expanded={open} aria-controls={id} aria-label={label??(kind==="translate"?(en?"Translation":"Tradução"):note?(important?(en?"Important information":"Informação importante"):(en?"Information":"Informação")):(en?"Help":"Ajuda"))} onClick={toggle}><RuneIcon name={kind==="translate"?"translate":note?"info":"help"}/></button>{open&&createPortal(<span id={id} role="note" ref={box} className="tip-box" style={pos?{position:"fixed",left:pos.left,top:pos.top,right:"auto",width:pos.width,maxWidth:"none"}:{visibility:"hidden"}}>{children}</span>,document.body)}</span>;
 }
