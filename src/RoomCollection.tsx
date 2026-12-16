@@ -172,13 +172,13 @@ function useCues(src:string|undefined){
  useEffect(()=>{setCues([]);if(!src)return;let live=true;fetch(src).then(r=>r.ok?r.text():"").then(t=>{if(live)setCues(parseVtt(t));}).catch(()=>{});return()=>{live=false;};},[src]);
  return cues;
 }
-export function FilmPlayer({film,initial,save,active,onClose,onPlayingChange}:{film:Film;initial:ItemProgress;save:Save;active:boolean;onClose:()=>void;onPlayingChange?:(playing:boolean)=>void}){
+export function FilmPlayer({film,initial,save,active,onClose,onPlayingChange,preferSupport=false}:{film:Film;preferSupport?:boolean;initial:ItemProgress;save:Save;active:boolean;onClose:()=>void;onPlayingChange?:(playing:boolean)=>void}){
  const {locale}=useUi(),l:L=(pt,en)=>locale==="en-GB"?en:pt;
  const stage=useRef<HTMLDivElement>(null),video=useRef<HTMLMediaElement|null>(null),canvas=useRef<HTMLDivElement>(null),livePlayer=useRef<{render(t:number):void}|null>(null),track=useRef<HTMLTrackElement>(null),release=useRef<(()=>void)|null>(null),last=useRef(initial.position),nativeFs=useRef(false);
- const [audioSrc,setAudioSrc]=useState(film.video),[error,setError]=useState(false),[retry,setRetry]=useState(0),[finished,setFinished]=useState(initial.completed),[now,setNow]=useState(0),[prefs,setPrefs]=useState(readCaptionPrefs),[transcriptOpen,setTranscriptOpen]=useState(false),[pseudoFs,setPseudoFs]=useState(false),[nativeFsOn,setNativeFsOn]=useState(false);
+ const [audioSrc,setAudioSrc]=useState(film.video),[error,setError]=useState(false),[retry,setRetry]=useState(0),[finished,setFinished]=useState(initial.completed),[now,setNow]=useState(0),[prefs,setPrefs]=useState(()=>preferSupport?{on:true,translate:true,supportOnly:true}:readCaptionPrefs()),[transcriptOpen,setTranscriptOpen]=useState(false),[pseudoFs,setPseudoFs]=useState(false),[nativeFsOn,setNativeFsOn]=useState(false);
  const [filmRate,setFilmRate]=useState<MediaSpeed>(1);
  function changeFilmRate(value:MediaSpeed){setFilmRate(value);applyMediaSpeed(video.current,value);}
- const uiLang=locale==="en-GB"?"en":"pt",filmLang=film.locale.slice(0,2),supportSrc=uiLang!==filmLang?film.supportCaptions?.[uiLang]:undefined;
+ const filmLang=film.locale.slice(0,2),[supportLang,setSupportLang]=useState(()=>locale==="en-GB"&&filmLang!=="en"?"en":"pt"),uiLang=supportLang,supportSrc=film.supportCaptions?.[supportLang];
  const cues=useCues(film.captions),support=useCues(supportSrc),cue=cueAt(cues,now),help=cue?support.find(c=>c.start<cue.end&&c.end>cue.start)??null:null;
  function setPref(patch:Partial<{on:boolean;translate:boolean;supportOnly:boolean}>){setPrefs(p=>{const n={...p,...patch};try{localStorage.setItem(captionKey,JSON.stringify(n));}catch{/* optional */}return n;});}
  function unduck(){release.current?.();release.current=null;}
@@ -214,7 +214,8 @@ export function FilmPlayer({film,initial,save,active,onClose,onPlayingChange}:{f
   <MediaSpeedControl rate={filmRate} onChange={changeFilmRate}/>
   <button type="button" className="film-toggle" aria-pressed={prefs.on} onClick={()=>setPref({on:!prefs.on})}><RuneIcon name="captions"/>{l("Legenda","Subtitles")}</button>
   {supportSrc&&<button type="button" className="film-toggle" aria-pressed={prefs.on&&prefs.translate} disabled={!prefs.on} onClick={()=>setPref({translate:!prefs.translate,supportOnly:false})}><RuneIcon name="globe"/>{l("Tradução","Translation")}</button>}
-  {supportSrc&&support.length>0&&<button type="button" className="film-toggle" aria-pressed={prefs.on&&prefs.supportOnly} onClick={()=>setPref({on:true,translate:true,supportOnly:!prefs.supportOnly})}>{l("Só português","English only")}</button>}
+  {film.supportCaptions?.pt&&film.supportCaptions?.en&&filmLang!=="en"&&<label>{l("Idioma de tradução","Translation language")} <select value={supportLang} onChange={e=>setSupportLang(e.target.value)}><option value="pt">Português</option><option value="en">English</option></select></label>}
+  {supportSrc&&support.length>0&&<button type="button" className="film-toggle" aria-pressed={prefs.on&&prefs.supportOnly} onClick={()=>setPref({on:true,translate:true,supportOnly:!prefs.supportOnly})}>{supportLang==="pt"?l("Só português","Portuguese only"):l("Só inglês","English only")}</button>}
   <button type="button" className="film-toggle" aria-pressed={transcriptOpen} aria-expanded={transcriptOpen} onClick={()=>setTranscriptOpen(o=>!o)}><RuneIcon name="list"/>{l("Transcrição","Transcript")}</button>
   <RepeatExcerpt media={video} cues={cues}/>
   <SeekButtons onSeek={d=>{const v=video.current;if(v){const end=Number.isFinite(v.duration)?v.duration:Infinity;v.currentTime=Math.max(0,Math.min(end,v.currentTime+d));remember();}}}/>
