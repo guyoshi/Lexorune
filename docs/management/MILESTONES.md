@@ -536,9 +536,11 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - I-038 (16/12/2026): lote 2 (modo silencioso, mochila, missões na conta, câmera do mapa); migração 20261216160000 pendente (ver CHANGELOG).
 
 ## 2026-12-16 — Floresta ativada; limites de IA definidos
-- Migração `20261216170000_activate_forest.sql` abre o mundo 3 (mundo, fases, rotas) depois das migrações em estágio. O contrato do Guardião da Floresta continua desligado.
+- Migração `20261216175000_activate_forest.sql` abre o mundo 3 (mundo, fases, rotas) depois das migrações em estágio. O contrato do Guardião da Floresta continua desligado.
 - ADR-0021: limites por aluno definidos (20 chamadas e 70 000 tokens por dia; teto da casa 140 000). Falta estender as travas a todos os alunos antes de abrir a IA.
 - ADR-0019 (limiar do Guardião): Gui confirmou que já está implantado.
 - I-039 (16/12/2026): lote 3 parte 1 (alternativas, gravação, teclado); restante do lote 3 em andamento.
 - I-040 (16/12/2026): lote 4 parte 1 (desafio direto, gravar não recolhível, autorização na conta, resultado do Lexo).
 - I-041 (16/12/2026): lote 4 parte 2 (aprovação do desafio em 70%, barra de etapas na lista de aulas); migração pendente de aplicação.
+
+- 16/12/2026 — Guardiões da Vila e da Floresta: arte e retratos recebidos (PNG íntegros em `assets/worlds/…/guardian`, WebP em `public/worlds/…/guardian`); Vila ligada em `guardian-scenes.ts`. Floresta fica sem cena até existirem o retrato de Hazel e o fundo. Migração de ativação da Floresta renomeada para `20261216175000` (colisão com `…170000_official_challenge_pass_70`).
