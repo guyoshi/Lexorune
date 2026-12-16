@@ -519,3 +519,8 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Floresta: rota de servidor preparada (desativada)
 - `scripts/generate-forest-seed.mjs` e duas migrações em estágio (dados e portões). Mundo continua desativado; nada executado no servidor. Falta o Guardião no servidor e o mapa do aluno (ver `docs/technical/FOREST_SERVER_ROUTE.md`).
+
+## 2026-12-16 — Floresta: descobertas no catálogo; Vila: recuperação; ADR-0022 aceita
+- Floresta: 5 descobertas em `forestSpaces` (catálogo jogável, âncoras e elegibilidade) e auditoria própria; `f-core-bus-es` ligado à fase `forest.thirdperson`. O mapa do aluno da Floresta ainda não existe.
+- Vila: toda fase dos diálogos recupera conhecimento da Ilha (11 turnos novos); Guardião com 2 tarefas de recuperação por forma (15 tarefas). Sem chave de servidor alterada: a Vila não tem Guardião no servidor.
+- ADR-0022 aceita por Gui. Migração `20261216150000_review_cards_any_taught_chunk.sql` relaxa o check de `review_cards` (Gui roda o deploy); `isSchedulableItemId` em `review.ts`; WQC-10b verde. A fila do app ainda usa só hello/morning/goodbye.

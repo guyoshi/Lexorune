@@ -4,6 +4,8 @@ import {grammarMemory} from "./grammar-memory.ts";
 import type {Card} from "ts-fsrs";
 export const items=["hello","morning","goodbye"] as const;
 export type Item=typeof items[number];
+// ADR-0022: any taught chunk can hold a schedule (same shape as the server check on review_cards.item_id).
+export const isSchedulableItemId=(id:string)=>/^[a-z0-9][a-z0-9-]{0,119}$/.test(id);
 export const modalities=["writing","reading","listening"] as const;
 export type Modality=typeof modalities[number];
 export type ReviewKey={item_id:Item;modality:Modality};

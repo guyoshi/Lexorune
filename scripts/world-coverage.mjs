@@ -9,7 +9,7 @@ import {villageDialogues} from "../src/lib/worlds/village/reference-content.ts";
 import {forestDialogues} from "../src/lib/worlds/forest/reference-content.ts";
 import {villageGuardianReference} from "../src/lib/worlds/village/guardian.ts";
 import {forestGuardianReference} from "../src/lib/worlds/forest/guardian.ts";
-import {items as reviewItems} from "../src/lib/review.ts";
+import {isSchedulableItemId} from "../src/lib/review.ts";
 import {isExtraItemId} from "../src/lib/expression-extras.ts";
 import {immersionEntries} from "../src/lib/lexo-immersion.ts";
 const L="en-GB";
@@ -31,7 +31,7 @@ export function auditWorld(id,registry=worlds){
   const g=(w.guardian?.()??[]).filter(t=>prior.has(t.chunk.id)).length;
   out.push({check:"recuperação no Guardião",ok:g>=2,detail:g+" tarefa(s) do Guardião com conhecimento anterior (mínimo 2)"});
  }
- const schedulable=[...own].filter(x=>reviewItems.includes(x)||isExtraItemId(x));
+ const schedulable=[...own].filter(x=>isSchedulableItemId(x)||isExtraItemId(x));
  out.push({check:"revisão FSRS",ok:schedulable.length===own.size,detail:schedulable.length+"/"+own.size+" itens do mundo agendáveis pela revisão espaçada"});
  const phases=w.phases().map(p=>p.id),withLexo=phases.filter(p=>immersionEntries.some(e=>e.phase===p));
  out.push({check:"falas do Lexo",ok:withLexo.length===phases.length,detail:withLexo.length+"/"+phases.length+" fases têm falas de imersão do Lexo"});

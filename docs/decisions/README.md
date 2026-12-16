@@ -26,4 +26,4 @@ ADRs são registros de decisões, não snapshots do estado do produto. Para impl
 | [0019 Critério de resgate do Guardião](0019-guardian-mastery-threshold.md) | aprovada; 8 escritas/escuta 100% e fala 4 de 5; migração não implantada |
 | [0020 Objetivo em duas camadas e nome](0020-goal-two-layers-and-name-address.md) | aprovada; categoria em goal_detail, falas do Lexo por categoria |
 | [0021 Regras de custo da IA](0021-ai-cost-rules.md) | aprovada; texto e cache primeiro, chat opcional com limite por aluno, custo por aluno com alerta |
-| [0022 Revisão espaçada em todos os mundos](0022-spaced-review-all-worlds.md) | proposta; FSRS hoje cobre só 3 itens da saudação, ampliar a todo chunk ensinado |
+| [0022 Revisão espaçada em todos os mundos](0022-spaced-review-all-worlds.md) | aceita (OK de Gui, 16/12); migração do check pronta, fila do app pendente; FSRS hoje cobre só 3 itens da saudação, ampliar a todo chunk ensinado |

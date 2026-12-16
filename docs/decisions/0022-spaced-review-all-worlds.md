@@ -1,6 +1,6 @@
 # ADR-0022 — Revisão espaçada (FSRS) em todos os mundos
 
-Status: proposta, exige OK de Gui (muda tabela e regra do servidor). Origem: pedido de Gui em 16/12/2026: "as perguntas de memória precisam valer desde o mundo 1 e entrar no check de todo mundo".
+Status: aceita (Gui, OK em 16/12/2026). Feito: check do banco relaxado (migração `20261216150000`, Gui roda o deploy) e `isSchedulableItemId` em `review.ts`. Falta: ligar a fila do app aos novos itens. Origem: pedido de Gui em 16/12/2026: "as perguntas de memória precisam valer desde o mundo 1 e entrar no check de todo mundo".
 
 ## Problema
 `src/lib/review.ts` e a tabela `review_cards` só agendam 3 itens (`hello`, `morning`, `goodbye`; check do banco em `20261205182921_review_cards_fsrs.sql`). Nenhum chunk da Ilha além da saudação, da Vila ou da Floresta entra na revisão espaçada. A auditoria `scripts/world-coverage.mjs` mostra 0 itens agendáveis nos mundos 2 e 3.
