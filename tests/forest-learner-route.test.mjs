@@ -27,7 +27,7 @@ test("Forest map layout covers every phase of every locale and positions stay in
  }
 });
 test("Forest learner map is wired but only opens through canForest",()=>{
- const av=readFileSync(new URL("../src/AdventureView.tsx",import.meta.url),"utf8"),st=readFileSync(new URL("../src/IslandStudy.tsx",import.meta.url),"utf8");
+ const av=[readFileSync(new URL("../src/AdventureView.tsx",import.meta.url),"utf8"),readFileSync(new URL("../src/AdventureMap.tsx",import.meta.url),"utf8")].join("\n"),st=readFileSync(new URL("../src/IslandStudy.tsx",import.meta.url),"utf8");
  assert.match(av,/localWorld==="forest"&&canForest/);assert.match(av,/id==="forest"&&!canForest/);
  assert.match(st,/forestActivities\(p,mode\)/);assert.match(st,/forestAssessmentPrompt\(phaseId/);
 });

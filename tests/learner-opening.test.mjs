@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("opening sound requires an ordinary authenticated learner and loaded home",()=>{
- const learner=read("src/LearnerApp.tsx"),home=read("src/AdventureView.tsx");
+ const learner=read("src/LearnerApp.tsx"),home=read("src/AdventureView.tsx")+read("src/AdventureMap.tsx");
  assert.match(learner,/useLearnerOpening\(studioAccess==="ordinary"&&!loading&&!error&&!!profile/);
  assert.match(learner,/openingSound=\{studioAccess==="ordinary"&&!loading&&!error\}/);
  assert.match(home,/useLearnerOpening\(openingSound&&!!data&&!failed\)/);

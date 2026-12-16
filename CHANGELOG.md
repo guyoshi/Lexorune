@@ -1,4 +1,9 @@
 # Changelog
+## 16/12/2026 — Abertura mais leve do aluno
+- Mapa da aventura, aula, revisão, pacote de ensino, mochila e memória passam a carregar sob demanda; a primeira tela não baixa mais o código dessas telas.
+- Grafo inicial local caiu de 982 kB para 761 kB brutos (293 → 230 kB gzip), com React e FSRS em arquivos próprios que o navegador guarda por mais tempo.
+- `AdventureMap` saiu de `AdventureView.tsx`; notas de pesquisa de mídia nativa deixam de ir para o aparelho na aula (continuam bloqueando o que faltar).
+- `/assets/*` agora tem cache imutável de um ano. Tempo real de abertura e troca de tela ainda precisa de aparelho (`telas-sob-demanda` no Estúdio).
 ## 16/12/2026 — Carregamento único (lote 5, parte 5)
 - Aulas da fase, prática, memória e abertura de fase usam a mesma tela de carregamento do app (Lexo + três pontos), em vez de textos soltos "Carregando…"/"Aguarde…".
 ## 16/12/2026 — Transcrição no desafio (lote 5, parte 4)

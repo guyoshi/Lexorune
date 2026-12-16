@@ -21,7 +21,7 @@ test("memory requires explicit opt-in, age pilot and spaced questions",()=>{
  const m=read("src/LearningMemory.tsx");assert.match(m,/personalisation_consent:false,memory_questions_enabled:false,interest:null,interest_detail:null,share_interest:false,personal_memory:\{\}/);
 });
 test("opening ends at first-stage local map; cinematic world entry stays behind server gate",()=>{
- const a=read("src/LearnerApp.tsx"),i=read("src/Intro.tsx"),w=read("src/WorldArrival.tsx"),v=read("src/AdventureView.tsx");
+ const a=read("src/LearnerApp.tsx"),i=read("src/Intro.tsx"),w=read("src/WorldArrival.tsx"),v=read("src/AdventureView.tsx")+read("src/AdventureMap.tsx");
  assert.match(a,/view==='memory-consent'&&active/);assert.match(a,/id:"island.greet"\}\);setView\('map'\)/);assert.match(a,/startScope="local"/);
  assert.match(i,/vw-W\*s/);assert.match(i,/offset:\.77/);assert.match(i,/setPart\("fade"\)/);assert.match(i,/<WorldArrival world="island"/);
  assert.match(w,/Lexolândia/);assert.match(w,/islandLandmarks\["island.greet"\]/);assert.match(w,/playSfxOnce\("worldDiscovery"/);assert.match(w,/prefers-reduced-motion|reducedMotion\(\)/);

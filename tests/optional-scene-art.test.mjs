@@ -24,7 +24,7 @@ test("each discoverable scene has a small light and dark WebP, loaded only in it
 test("optional props have mapped island locations and secrets reveal before entry",()=>{
  for(const stage of extraStages){assert.ok(stage.position.x>=300&&stage.position.x<=700);assert.ok(stage.position.y>=450&&stage.position.y<=820);}
  const map=readFileSync(new URL("../src/ArchipelagoMap.tsx",import.meta.url),"utf8");
- const view=readFileSync(new URL("../src/AdventureView.tsx",import.meta.url),"utf8");
+ const view=[readFileSync(new URL("../src/AdventureView.tsx",import.meta.url),"utf8"),readFileSync(new URL("../src/AdventureMap.tsx",import.meta.url),"utf8")].join("\n");
  assert.match(map,/extraStages\.map\(s=><g/);
  assert.match(map,/extra-revealing/);
  assert.match(view,/playSfxOnce\("discovery",key\+":reveal:"\+s\.id\)/);

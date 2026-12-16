@@ -25,7 +25,7 @@ test("audio catalogue accepts approved short narration, never free-form generati
 });
 test("room transitions cover the mounted map, restore audio, respect reduced motion and stay gated",()=>{
  const room=read("src/RoomExperience.tsx"),css=read("src/room-experience.css"),learner=read("src/VillageLearnerMap.tsx"),preview=read("src/UpcomingWorldPreview.tsx"),studio=read("src/Studio.tsx");assert.match(room,/el.showModal\(\)/);assert.match(room,/enter-close/);assert.match(room,/exit-open/);assert.match(room,/prefers-reduced-motion|reducedMotion\(\)/);assert.match(room,/setAudioScene\(originalScene.current\)/);assert.match(css,/room-cinema .room-transition-left/);assert.match(learner,/room&&spaces.some\(s=>s.kind===room\)&&<DeferredScreen>/);assert.match(learner,/approved.includes\(s.parent\)/);assert.match(read("src/lib/village-preview.ts"),/parent:"village.identity".*kind:"library"/);assert.match(preview,/<RoomExperience kind=\{room\}.*preview/);assert.match(studio,/section==="spaces"&&<StudioSpaces/);
- assert.doesNotMatch(read("src/AdventureView.tsx"),/UpcomingWorldPreview/);assert.match(read("src/RoomCollection.tsx"),/createCourseAudioPlayer/);assert.match(read("src/RoomCollection.tsx"),/preload="metadata"/);assert.match(read("src/RoomCollection.tsx"),/!preview&&adventureId/);assert.doesNotMatch(read("src/RoomCollection.tsx"),/functions.invoke|world_approvals/);
+ assert.doesNotMatch(read("src/AdventureView.tsx")+read("src/AdventureMap.tsx"),/UpcomingWorldPreview/);assert.match(read("src/RoomCollection.tsx"),/createCourseAudioPlayer/);assert.match(read("src/RoomCollection.tsx"),/preload="metadata"/);assert.match(read("src/RoomCollection.tsx"),/!preview&&adventureId/);assert.doesNotMatch(read("src/RoomCollection.tsx"),/functions.invoke|world_approvals/);
 });
 
 
@@ -112,7 +112,7 @@ test("Sound Hunt begins after identification in every locale and recovers only t
  }
  const game=read("src/SoundHunt.tsx");assert.match(game,/count\|\|"GO!"/);assert.match(game,/audio!=="played"&&!textHelp/);assert.match(game,/callbacks.current.onEnd\(\)/);assert.match(game,/callbacks.current.onResults\(\);callbacks.current.onFinish\(\)/);
  assert.match(game,/onAbort\?\.\(\)/);assert.doesNotMatch(game,/supabase|world_approvals|\.rpc\(/);
- const map=read("src/AdventureView.tsx");assert.match(map,/remote\?\.pack&&!remote.failed&&visualRoute.some\(p=>p.id==="island.identify"&&p.state==="approved"\)/);
+ const map=read("src/AdventureView.tsx")+read("src/AdventureMap.tsx");assert.match(map,/remote\?\.pack&&!remote.failed&&visualRoute.some\(p=>p.id==="island.identify"&&p.state==="approved"\)/);
 });
 
 test("Sound Hunt 2 draws taught objects with taught colours and sizes, only en-GB/en-US/es-ES",()=>{

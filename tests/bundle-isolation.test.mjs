@@ -16,3 +16,14 @@ test("admin entries remain lightweight and admin screens load on demand",()=>{
  for(const p of ["src/AdventureView.tsx","src/WorldArrival.tsx","src/VillageLearnerMap.tsx"])assert.match(read(p),/from "\.\/VillageLandscape"/);
  assert.doesNotMatch(read("src/main.tsx"),/^import .* from "\.\/EarlyIslandLab";/m);
 });
+test("learner screens outside the first view load on demand",()=>{
+ const a=read("src/LearnerApp.tsx");
+ const lazy=[["AdventureMap","./AdventureMap"],["IslandStudy","./IslandStudy"],["Review","./Review"],["LessonReview","./LessonReview"],["Practice","./Practice"],["TeachingPack","./TeachingPack"],["LearningMemory","./LearningMemory"],["ExchangePreferences","./ExchangePreferences"]];
+ for(const [name,path] of lazy){
+  assert.match(a,new RegExp("const "+name+"=lazy\\(\\(\\)=>import\\(\""+path.replace(/\//g,"\\/")+"\"\\)"));
+  assert.doesNotMatch(a,new RegExp("^import .* from \""+path.replace(/\//g,"\\/")+"\";","m"));
+ }
+ assert.match(a,/<Suspense fallback=\{<LexoLoading\/>\}>\{page\}<\/Suspense>/);
+ assert.match(read("src/AdventureMap.tsx"),/export function AdventureMap\(/);
+ assert.doesNotMatch(read("src/AdventureView.tsx"),/export function AdventureMap\(/);
+});

@@ -27,7 +27,7 @@ test("optional spaces match editorial facilities; Studio preview is not a learne
  }
  assert.match(read("src/Studio.tsx"),/<StudioWorldCatalogue\b/);
  assert.match(read("src/StudioWorldCatalogue.tsx"),/<UpcomingWorldPreview\b/);
- assert.doesNotMatch(read("src/AdventureView.tsx"),/UpcomingWorldPreview/);
+ assert.doesNotMatch(read("src/AdventureView.tsx")+read("src/AdventureMap.tsx"),/UpcomingWorldPreview/);
  assert.doesNotMatch(read("src/UpcomingWorldPreview.tsx"),/supabase|onStudy|rpc\(/);
 });
 

@@ -12,19 +12,17 @@ import {goalSubs,goalSubCode,goalSubLabel,encodeGoalSub,goalFreeText,goalLexoLin
 import {addressLearner} from "./lib/learner-voice";
 import {clearResetStorage,RESET_CONFIRMATION} from "./lib/reset-data";
 import {DailyGoal} from "./DailyGoal";
-import {LessonReview} from "./LessonReview";
 import {useDailyState,useJourneySync} from "./lib/use-daily-journey";
 import {claimDailyCelebration} from "./lib/journey-sync";
 import {dailyGoalReached,changeDaily,claimDailyGuide} from "./lib/daily-journey";
 import {setSfxEnabled,setAudioScene,finishOnboardingMusic,ONBOARDING_FADE_MS} from "./lib/sfx";
 import {usePageSwipe} from "./lib/use-page-swipe";
-import {lazy,useEffect,useLayoutEffect,useRef,useState} from "react";
+import {Suspense,lazy,useEffect,useLayoutEffect,useRef,useState} from "react";
 import type {ReactNode,CSSProperties} from "react";
 import {supabase} from "./lib/supabase";
-import {Practice} from "./Practice";
 import {TargetDisplay} from "./TargetDisplay";
 import {CountrySelect} from "./CountrySelect";
-import {AdventureHome,AdventureMap,Nav} from "./AdventureView";
+import {AdventureHome,Nav} from "./AdventureView";
 import {RuneCompanion} from "./RuneCompanion";
 import {Intro,introSeen,markIntroSeen} from "./Intro";
 import {markArrivalSeen} from "./WorldArrival";
@@ -34,13 +32,8 @@ import {sanctuaryAccess,sanctuaryName,hasVerifiedFirstRescue} from "./lib/sanctu
 import {validSnapshot,steps} from "./lib/practice";
 import {resolveAccountLocale} from "./lib/locale";
 import {countryCode} from "./lib/countries";
-import {Review} from "./Review";
-import {TeachingPack} from "./TeachingPack";
-import {IslandStudy} from "./IslandStudy";
 import {phaseScenes} from "./lib/phase-scenes";
 import {SceneStage} from "./SceneIntro";
-import {ExchangePreferences} from "./ExchangePreferences";
-import {LearningMemory} from "./LearningMemory";
 import {StudioEntry} from "./StudioEntry";
 import {DeferredScreen} from "./DeferredScreen";
 import {LexoLoading} from "./LexoTransition";
@@ -66,6 +59,15 @@ const RescueCinematic=lazy(()=>import("./IslandGuardianCinematic").then(m=>({def
 const SanctuaryLearner=lazy(()=>import("./SanctuaryLearner").then(m=>({default:m.SanctuaryLearner})));
 const WhatsLexo=lazy(()=>import("./WhatsLexo").then(m=>({default:m.WhatsLexo})));
 const AudioAdmin=lazy(()=>import("./AudioAdmin").then(m=>({default:m.AudioAdmin})));
+// Lesson, bag and pack screens load on demand so the first screen keeps only the shell and the home view.
+const AdventureMap=lazy(()=>import("./AdventureMap").then(m=>({default:m.AdventureMap})));
+const IslandStudy=lazy(()=>import("./IslandStudy").then(m=>({default:m.IslandStudy})));
+const Review=lazy(()=>import("./Review").then(m=>({default:m.Review})));
+const LessonReview=lazy(()=>import("./LessonReview").then(m=>({default:m.LessonReview})));
+const Practice=lazy(()=>import("./Practice").then(m=>({default:m.Practice})));
+const TeachingPack=lazy(()=>import("./TeachingPack").then(m=>({default:m.TeachingPack})));
+const LearningMemory=lazy(()=>import("./LearningMemory").then(m=>({default:m.LearningMemory})));
+const ExchangePreferences=lazy(()=>import("./ExchangePreferences").then(m=>({default:m.ExchangePreferences})));
 type Pair=readonly [string,string];
 function Choices({items,value,onChange}:{items:readonly Pair[];value:string;onChange:(value:string)=>void}){
  const {t}=useUi();
@@ -273,5 +275,5 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied,init
  if(view==='settings')return <><SettingsView guardianBetaAllowed={!!active&&adultMemoryEligible(profile.birth_date)} studioAllowed={studioAccess==="allowed"} initialSection={settingsSection} profile={profile} hasAdventure={!!active} saving={saving} notice={notice} go={v=>setView(v)} onPreference={c=>{void preference(c);}} onPassword={updatePassword} onReset={resetAllData}/><Nav {...sanctuaryNav} target={active?.target_locale} current="settings" onHome={()=>setView('home')} onMap={()=>setView('map')} onBag={()=>setView('review')} onSettings={()=>{}}/></>;
  return active?<AdventureHome {...sanctuaryNav} dailyGuide={guideVisible} owner={studioAccess==="allowed"} onChat={()=>setView("whatslexo")} openingSound={studioAccess==="ordinary"&&!loading&&!error} key={active.id+":"+active.target_locale} profile={profile} adventure={active} progress={progress} total={steps.length} progressError={progressError} onContinue={()=>{if(guideVisible){setDailyGuideScope('');setStudyMinutes(null);setView('study');return;}if(!mapMemory?.advance)setMapMemory(null);setView('map');}} onQuick={()=>setView('quick')} onReview={extra=>{dailyReviewOrigin.current='home';setDailyGuideScope('');setView(extra?'daily-extra':'daily-review');}} onLegacy={()=>setView('practice')} onMap={()=>setView('map')} onBag={()=>setView('review')} onSettings={()=>setView('settings')}/>:null;
  })();
- return <BackHistoryContext.Provider value={backHistory}><LearnerVoiceProvider name={profile?.display_name}>{profile?.onboarding_complete&&!loading&&!error&&studioAccess!=="checking"&&(studioAccess!=="unavailable"||allowLearnerFallback)&&<AccountMenu adventures={adventures} activeId={active?.id} onSelect={id=>{select(id);setView('home');}} onNew={()=>setView('new')} onStudio={studioAccess==="allowed"?()=>setView('studio'):undefined} onSettings={active&&["home","map","review","sanctuary","settings","profile","edit","memory","integration","audioadmin","studio"].includes(view)?()=>setView("settings"):undefined} settingsCurrent={["settings","profile","edit","memory","integration","audioadmin"].includes(view)} onLogout={()=>{void leave();}}/>}{page}{view==='home'&&profile?.onboarding_complete&&active&&!loading&&!error&&!goalOpen&&!guideVisible&&<ReleaseNotice key={userId} userId={userId}/>} {goalOpen&&active&&<DailyGoal adventure={active} state={daily} onContinue={()=>{setGoalOpen(false);setView("map");}} onStop={()=>{setGoalOpen(false);setView("home");}}/>}</LearnerVoiceProvider></BackHistoryContext.Provider>;
+ return <BackHistoryContext.Provider value={backHistory}><LearnerVoiceProvider name={profile?.display_name}>{profile?.onboarding_complete&&!loading&&!error&&studioAccess!=="checking"&&(studioAccess!=="unavailable"||allowLearnerFallback)&&<AccountMenu adventures={adventures} activeId={active?.id} onSelect={id=>{select(id);setView('home');}} onNew={()=>setView('new')} onStudio={studioAccess==="allowed"?()=>setView('studio'):undefined} onSettings={active&&["home","map","review","sanctuary","settings","profile","edit","memory","integration","audioadmin","studio"].includes(view)?()=>setView("settings"):undefined} settingsCurrent={["settings","profile","edit","memory","integration","audioadmin"].includes(view)} onLogout={()=>{void leave();}}/>}<Suspense fallback={<LexoLoading/>}>{page}</Suspense>{view==='home'&&profile?.onboarding_complete&&active&&!loading&&!error&&!goalOpen&&!guideVisible&&<ReleaseNotice key={userId} userId={userId}/>} {goalOpen&&active&&<DailyGoal adventure={active} state={daily} onContinue={()=>{setGoalOpen(false);setView("map");}} onStop={()=>{setGoalOpen(false);setView("home");}}/>}</LearnerVoiceProvider></BackHistoryContext.Provider>;
 }

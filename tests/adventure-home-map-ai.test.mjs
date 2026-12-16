@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import {defaultProfile,editableProfile} from "../src/lib/onboarding.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("daily plan shows a review and a lesson; pedagogical detail is on demand",()=>{
- const home=read("src/AdventureView.tsx").split("export function AdventureMap")[0];
+ const home=read("src/AdventureView.tsx")+read("src/AdventureMap.tsx").split("export function AdventureMap")[0];
  assert.match(home,/Objetivo de hoje/);
  assert.match(home,/1 revisão \+ 1 aula/);
  assert.match(home,/<Tip kind="note" label=\{l\("Progresso e próximo objetivo","Progress and next goal"\)\}><strong>\{l\("Próximo objetivo"/);
@@ -21,7 +21,7 @@ test("both maps retain pinch and overview without +/- buttons or overlay heading
   assert.doesNotMatch(source,/className="mobile-only map-zoom-controls"/);
  }
  assert.match(read("src/styles.css"),/\.map-screen \.map-heading\{position:relative;inset:auto;[^}]*flex:none/);
- assert.doesNotMatch(read("src/AdventureView.tsx"),/use \+ and −|ou \+ e −/);
+ assert.doesNotMatch(read("src/AdventureView.tsx")+read("src/AdventureMap.tsx"),/use \+ and −|ou \+ e −/);
 });
 test("Legacy Gemini preferences persist, but selection is removed from the learner profile",()=>{
  assert.equal(editableProfile({...defaultProfile("test"),preferred_ai:"gemini"}).preferred_ai,"gemini");
@@ -32,7 +32,7 @@ test("Legacy Gemini preferences persist, but selection is removed from the learn
 });
 
 test("quick mission has a separate accessible first-use note and reduced-motion support",()=>{
- const home=read("src/AdventureView.tsx");
+ const home=read("src/AdventureView.tsx")+read("src/AdventureMap.tsx");
  const tip=read("src/Tip.tsx");
  const css=read("src/styles.css");
  assert.match(home,/className="home-quick-row"/);
