@@ -15,6 +15,12 @@ Status: aprovada por Gui em 15/12/2026. Complementa a ADR-0018. Não liga nenhum
 ## Motivo
 Chat aberto sem teto, voz após a promoção e loops de erro são os caminhos reais de gasto sem controle. O projeto funciona sem IA (ADR-0018); a IA é acréscimo medido.
 
-## Pendências (precisam de OK de Gui)
-- Valor do limite diário por aluno e do teto de custo por aluno.
-- Estender as travas de `lexorune_ai_pilot_reserve` a todos os alunos.
+## Limites definidos (16/12/2026, Gui delegou o cálculo; hoje só Gui e Tainara são alunos)
+- **Chat com o Lexo e ajuda de aula:** 20 chamadas por aluno por dia (UTC).
+- **Teto de tokens por aluno por dia:** 70 000 (20 × o máximo de 3 500 por chamada). Teto geral da casa: 140 000 por dia.
+- **Fala do Guardião (transcrição):** mantém os limites já em vigor: 30 por aluno por dia, 100 por dia no total, 500 no total.
+- **Alerta:** o Estúdio avisa a 80% de qualquer teto; ao chegar a 100% a IA para e o app segue com texto autoral.
+- Os valores se revisam quando entrar o primeiro aluno que não seja Gui ou Tainara.
+
+## Pendências
+- Estender as travas de `lexorune_ai_pilot_reserve` (hoje só a conta do dono) a todos os alunos e aplicar os limites acima. Vale antes de abrir a IA a qualquer aluno: ainda não foi feito, e nenhum aluno está ligado à IA.

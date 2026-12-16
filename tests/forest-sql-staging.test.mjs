@@ -30,3 +30,12 @@ test("Forest gate migration extends the four functions without enabling the worl
  assert.doesNotMatch(ddl,/curriculum_worlds set enabled/i);
  assert.doesNotMatch(ddl,/released=true/i);
 });
+
+import {readFileSync as readAct} from "node:fs";
+test("Forest activation opens world, phases and routes but keeps the Guardian contract disabled",()=>{
+ const sql=readAct(new URL("../supabase/migrations/20261216170000_activate_forest.sql",import.meta.url),"utf8");
+ assert.match(sql,/update public\.curriculum_worlds set enabled=true where id='forest'/);
+ assert.match(sql,/update public\.curriculum_phases set enabled=true where world_id='forest'/);
+ assert.match(sql,/update public\.curriculum_locale_phases set released=true where world_id='forest'/);
+ assert.ok(!/update public\.guardian_assessment_contracts/.test(sql)&&sql.includes("forest guardian must stay disabled"));
+});
