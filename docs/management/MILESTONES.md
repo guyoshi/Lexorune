@@ -483,3 +483,8 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - Sons escolhidos por Gui ligados como cenas `forest` e `city` (`public/audio/ambience/`, volume .055); tocam na prévia dos mundos do Estúdio. Detalhes em SOUND_SYSTEM.md. Sem custo de créditos.
 - Ambiente do Deserto (`desert`) ligado como os da Floresta e Cidade.
 - Reorganização de pastas (Gui autorizou apagar/mover): removida a cópia antiga `mercado-encantado/` da raiz (README → docs/game/MERCADO_ENCANTADO.md); `public/lexovila` → `public/worlds/02-village/lexovila`; `assets/lexovila` → `assets/worlds/02-village/lexovila`; `public/lexoland-map.webp` → `public/worlds/atlas/map.webp`; removido `rock-6.webp` (duplicado de rock-3). Registros históricos acima mantêm os caminhos antigos.
+
+## 2026-12-16 — Floresta: diálogos, composição e manifestos
+- Floresta ganhou 10 diálogos de 3 turnos (falar/escutar) e 10 composições, só com frases já ensinadas (`src/lib/worlds/forest/reference-content.ts`), atividades de referência com notas de confusão por frase, e manifestos de aula em rascunho registrados em `validate:lessons` (0 erros estruturais; áudio, vídeo, evidência e voz pendentes, sem pronta-para-revisão).
+- Corrigido ES-ES: "Estudo por la tarde" → "Estudio por la tarde".
+- Pendentes: cenas de escuta a dois (overheard), inventário de áudio para gerar no Studio, expression-research, 5 descobertas, Guardião, Portas nível 2, Caça ao Som nível 3, livros, curta, rota real (migração do servidor).

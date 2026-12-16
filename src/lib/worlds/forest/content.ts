@@ -58,7 +58,7 @@ export const forestBanks:readonly Bank[]=[
    [
     "f-study",
     "I study in the afternoon.",
-    "Estudo por la tarde.",
+    "Estudio por la tarde.",
     "Eu estudo à tarde.",
     "Routine: studying in the afternoon",
     "Diga que você estuda à tarde.",

@@ -1,6 +1,7 @@
 import type {TargetLocale,Bilingual} from "../../study/core.ts";
 import {normaliseStudyAnswer} from "../../study/core.ts";
 import {villageCompositions} from "../village/reference-content.ts";
+import {forestCompositions} from "../forest/reference-content.ts";
 import {dialogueChunk,taughtDialogueIds} from "./reference-dialogues.ts";
 type Composition={cue:Bilingual;first:string[];second:string[];distinct?:boolean};
 const c=(pt:string,en:string,first:string[],second:string[],distinct=false):Composition=>({cue:{pt,en},first,second,distinct});
@@ -33,7 +34,7 @@ export const referenceCompositions:Record<string,Composition>={
  "island.help.2":c("Informe a emergência ou necessidade médica e solicite uma ação.","State the emergency or medical need and request action.",["emergency","doctor","ambulance"],["police","call-now","ambulance"],true),
  "island.help.3":c("Dê duas instruções diferentes a um viajante.","Give two different instructions to a traveller.",commands,commands,true)
 };
-export function compositionFor(id:string){return referenceCompositions[id]??villageCompositions[id];}
+export function compositionFor(id:string){return referenceCompositions[id]??villageCompositions[id]??forestCompositions[id];}
 // Productive slots: use only nouns already introduced in this lesson or an
 // earlier one. This is bounded semantic practice, not an unrestricted judge.
 const nounSlots=[
