@@ -334,3 +334,12 @@
 .room-item:has(.room-new-dot){animation:room-new-enter .6s cubic-bezier(.2,.8,.3,1) both,room-new-glow 2.4s ease-in-out 3}
 @media (prefers-reduced-motion:reduce){.room-new-dot,.room-item:has(.room-new-dot){animation:none}}
 
+
+/* Salão de jogos: um card por jogo; níveis escolhidos dentro. */
+.game-levels{display:grid;gap:12px;align-content:start;justify-items:center;text-align:center}
+.game-levels>.secondary:first-child{justify-self:start}
+.game-levels-head{display:grid;gap:8px;justify-items:center;max-width:420px}
+.game-levels-head h2,.game-levels-head p{margin:0}
+.game-level-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.game-level{position:relative;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.game-level .room-new-dot{position:static;margin-left:2px}

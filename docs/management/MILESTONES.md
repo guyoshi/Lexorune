@@ -433,3 +433,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Segredo descoberto: balão do Lexo
 - Ao revelar um segredo: balão "Você descobriu um segredo!" com o Lexo feliz, flutua 2 s com estrelinhas (parado e sem estrelinhas em movimento reduzido/modo leve); aviso do leitor de tela com o mesmo texto; etiqueta "novo" em "Descobertas opcionais" até a fase ser feita.
+
+## 2026-12-16 — Salão de jogos: um card por jogo, níveis dentro
+- `RoomCollection.tsx`: jogos agrupados por `engine`; card só com arte, nome, "novo" e estado; tela do jogo com descrição curta, seletor de nível (cadeado + dica), abre no nível novo mais alto liberado. Corrigido erro de sintaxe pré-existente nas legendas do filme (chave duplicada).
