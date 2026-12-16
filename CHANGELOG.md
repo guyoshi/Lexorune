@@ -1,4 +1,7 @@
 # Changelog
+## 16/12/2026 — Coerência Aventura e mapa (lote 5, parte 1)
+- Plano diário da Aventura: a aula pendente fica bloqueada ("Aprove a fase anterior") quando o mapa não tem nenhuma fase disponível.
+- Atlas: a Vila ainda fechada diz "Tem uma surpresa aqui. Volte quando terminar o primeiro mundo."
 ## 16/12/2026 — Desafio oficial (lote 4, parte 2)
 - Aprovação do desafio oficial passa de 100% para 70% de acertos (migração `20261216170000_official_challenge_pass_70.sql`; Gui aplica no SQL editor).
 - Resultado do desafio: "Mais informações" lista cada tarefa (habilidade) com acerto/erro.

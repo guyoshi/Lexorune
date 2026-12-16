@@ -302,6 +302,7 @@ export const english:Record<string,string>={
   "Mochila": "Backpack",
   "Prólogo": "Prologue",
   "Em preparação": "Coming later",
+  "Tem uma surpresa aqui. Volte quando terminar o primeiro mundo.": "There is a surprise here. Come back when you finish the first world.",
   "Disponível": "Available",
   "Fase praticada": "Stage practised",
   "Fases da ilha": "Island stages",
