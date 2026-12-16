@@ -1,7 +1,7 @@
 import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";
 import {officialRevision,villageTaskCount,villageOralOrdinals,villageListeningOrdinals,villageWritingOrdinal,officialTask,publicTask,audioPhrases,gradeOfficialText,gradeVillageSpeech} from "../supabase/functions/_shared/guardian-village.ts";
 const locales=["en-GB","en-US","es-ES","es-MX"];
-const sql=readFileSync("supabase/migrations/20261216186000_stage_village_guardian_disabled.sql","utf8");
+const sql=readFileSync("supabase/migrations/20261216185100_stage_village_guardian_disabled.sql","utf8");
 test("o Guardião da Vila tem 15 tarefas por forma e as ordinais batem com as modalidades",()=>{
  assert.equal(officialRevision,"village-guardian-audio-v1");assert.equal(villageTaskCount,15);
  for(const l of locales)for(let f=0;f<4;f++)for(let o=0;o<villageTaskCount;o++){

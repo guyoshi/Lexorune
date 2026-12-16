@@ -25,7 +25,7 @@ A primeira fase da Floresta exige a última fase da Vila (`village.profile`). Ca
 `20261216185000_ai_limits_all_students.sql` reserva 20 chamadas e 70 000 tokens por aluno/dia, com teto de 140 000 tokens por casa, para qualquer aluno; `lexorune_ai_limits_today()` alimenta o Estúdio. Aplicação no banco a conferir.
 
 ## Guardião da Vila (preparado e desligado)
-Função `guardian-village` (Charlie, cão residente) e migração `20261216186000_stage_village_guardian_disabled.sql`, 15 tarefas, mesmo caminho de fala. A rota da Vila ainda não tem fase `village.boss`.
+Função `guardian-village` (Charlie, cão residente) e migração `20261216185100_stage_village_guardian_disabled.sql`, 15 tarefas, mesmo caminho de fala. A rota da Vila ainda não tem fase `village.boss`.
 
 ## Mapa e rota do aluno (preparados, fechados)
 `ForestLearnerMap`, `forest-preview.ts`, `forestUnlocked`/`activeWorld` em `world-route.ts`, `IslandStudy` aceitando fases `forest.*` e `TeachingPack` com "Preparar a Floresta". O mapa da Floresta tem arte própria desde 16/12. Tudo só abre quando o servidor listar fases da Floresta e a Vila estiver toda aprovada.
@@ -37,7 +37,7 @@ Depois da ativação (`20261216175000`), a rota passou a incluir `forest.*` para
 2. Rota do aluno para o Guardião da Vila (falta fase `village.boss`).
 
 ## Ordem para você rodar (quando decidir)
-1. `supabase db push` com as migrações da Floresta que ainda não estiverem aplicadas (20261216140000, 20261216140100, 20261216175000, 20261216190000, 20261216165000, 20261216180000) e, conforme a decisão, 20261216185000 (limites de IA), 20261216186000 (Guardião da Vila) e 20261216180000_learner_state (estado do aluno). Se `20261216175000` já foi aplicada, rodar `20261216190000` corrige o mapa da Ilha.
+1. `supabase db push` com o que ainda não estiver aplicado (20261216140000, 20261216140100, 20261216175000, 20261216165000, 20261216180000) e, conforme a decisão, 20261216185000 (limites de IA), 20261216185100 (Guardião da Vila) e 20261216180001_learner_state (estado do aluno). A correção `20261216190000_forest_route_after_village.sql` já foi aplicada ao servidor em 16/12 (ver marcos).
 2. Conferir no painel: 10 fases, 36 rotas, chaves da Floresta, estado de `enabled`/`released` e contrato do Guardião desligado.
 3. Deploy das funções de borda `guardian-forest` e `guardian-village` por você.
 4. Contrato do Guardião: migração própria só depois da calibração e da decisão sobre exigir o resgate da Vila.
