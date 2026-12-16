@@ -481,3 +481,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Ambientes da Floresta e da Cidade
 - Sons escolhidos por Gui ligados como cenas `forest` e `city` (`public/audio/ambience/`, volume .055); tocam na prévia dos mundos do Estúdio. Detalhes em SOUND_SYSTEM.md. Sem custo de créditos.
+- Ambiente do Deserto (`desert`) ligado como os da Floresta e Cidade.
+- Reorganização de pastas (Gui autorizou apagar/mover): removida a cópia antiga `mercado-encantado/` da raiz (README → docs/game/MERCADO_ENCANTADO.md); `public/lexovila` → `public/worlds/02-village/lexovila`; `assets/lexovila` → `assets/worlds/02-village/lexovila`; `public/lexoland-map.webp` → `public/worlds/atlas/map.webp`; removido `rock-6.webp` (duplicado de rock-3). Registros históricos acima mantêm os caminhos antigos.

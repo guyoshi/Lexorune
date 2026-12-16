@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Converte uma folha 3x4 de NPC (linhas: frente, costas, esquerda, direita; colunas: parado, passo, passo)
-em public/lexovila/npc/<id>.webp (384x512, células 128). Uso: build-npc-sheet.py <id> <folha.png> [--mirror-step|--mirror-front]
+em public/worlds/02-village/lexovila/npc/<id>.webp (384x512, células 128). Uso: build-npc-sheet.py <id> <folha.png> [--mirror-step|--mirror-front]
 --mirror-step: frente/costas usam o 2o passo espelhado como 3o (quando a folha repete o mesmo pe)."""
 import sys,os
 import numpy as np,cv2

@@ -5,9 +5,9 @@ As coordenadas externas foram atualizadas na main durante esta produ��o; as 
 
 ## Fonte e inspe��o
 
-- `scripts/generate-lexovila-interiors.mjs` � a fonte de autoria determin�stica. Executar `node scripts/generate-lexovila-interiors.mjs` gera `public/lexovila/interiors/rooms.json` e `furniture.svg`.
-- `public/lexovila/interiors/preview.html` � a pr�via naveg�vel (localhost/servidor est�tico). Sele��o dos 26 ambientes, movimento por setas/WASD e controles de toque, identifica��o dos objetos ao tocar e sobreposi��o opcional de colis�es/�ncoras. N�o salva estado. O link na pr�via art�stica da ilha permite alternar a inspe��o.
-- `scripts/generate-lexovila-facades.mjs` l� os lotes atuais e gera `public/lexovila/buildings/{restaurant,market,cafe,post,travel,library,hotel,workshop,observatory}.svg`, `facades.json` e `rock.svg`. S�o silhuetas espec�ficas sem texto: prato e talheres, toldo de frutas, ch�vena, envelope, globo, livro, leitos, engrenagem e c�pula/telesc�pio. O mapa e o runtime de pr�via usam as mesmas coordenadas e portas do lote.
+- `scripts/generate-lexovila-interiors.mjs` � a fonte de autoria determin�stica. Executar `node scripts/generate-lexovila-interiors.mjs` gera `public/worlds/02-village/lexovila/interiors/rooms.json` e `furniture.svg`.
+- `public/worlds/02-village/lexovila/interiors/preview.html` � a pr�via naveg�vel (localhost/servidor est�tico). Sele��o dos 26 ambientes, movimento por setas/WASD e controles de toque, identifica��o dos objetos ao tocar e sobreposi��o opcional de colis�es/�ncoras. N�o salva estado. O link na pr�via art�stica da ilha permite alternar a inspe��o.
+- `scripts/generate-lexovila-facades.mjs` l� os lotes atuais e gera `public/worlds/02-village/lexovila/buildings/{restaurant,market,cafe,post,travel,library,hotel,workshop,observatory}.svg`, `facades.json` e `rock.svg`. S�o silhuetas espec�ficas sem texto: prato e talheres, toldo de frutas, ch�vena, envelope, globo, livro, leitos, engrenagem e c�pula/telesc�pio. O mapa e o runtime de pr�via usam as mesmas coordenadas e portas do lote.
 - `ground.svg` j� n�o cont�m as 15 pedras nem as 19 marcas circulares do muro do observat�rio na main consultada. Cada bloqueador `rock-*`/`wall-*` mant�m ID e raio e recebe uma inst�ncia do sprite transparente `rock.svg` na camada ordenada pelos p�s. A fonte do gerador do mapa tamb�m foi ajustada para n�o repint�-las.
 - Arte: ch�o e paredes compostos por sala, mobili�rio num atlas SVG transparente de s�mbolos individuais; objetos, NPCs, colis�es e oclus�o s�o camadas distintas. Nenhuma palavra ou nome est� pintado no atlas. A pr�via usa marcadores provis�rios para os NPCs; os sprites e retratos oficiais existentes permanecem no mapa e no runtime. Painel e nomes EN/ES s�o de inspe��o, n�o cat�logo final de localiza��o.
 
@@ -32,4 +32,4 @@ O mesmo teste confere as nove fachadas, arte sem texto, correspond�ncia exata 
 
 ## Arte final (15/12/2026)
 
-Fachadas, casas e interiores agora são WebP recortados das folhas de Gui com `scripts/cut-lexovila-alpha.py` (corte por canal alfa das folhas originais em `assets/lexovila/sprites/`). Salas com `assets.background` usam área caminhável reduzida. Itens soltos (`public/lexovila/items/`) ficam como biblioteca de props para filmes e missões; não compõem as casas.
+Fachadas, casas e interiores agora são WebP recortados das folhas de Gui com `scripts/cut-lexovila-alpha.py` (corte por canal alfa das folhas originais em `assets/worlds/02-village/lexovila/sprites/`). Salas com `assets.background` usam área caminhável reduzida. Itens soltos (`public/worlds/02-village/lexovila/items/`) ficam como biblioteca de props para filmes e missões; não compõem as casas.

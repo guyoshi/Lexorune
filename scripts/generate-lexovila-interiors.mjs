@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const out=resolve(root,'public/lexovila/interiors');mkdirSync(out,{recursive:true});
+const out=resolve(root,'public/worlds/02-village/lexovila/interiors');mkdirSync(out,{recursive:true});
 const W=640,H=440;
 const props={
   table:[68,48], chair:[28,28], counter:[112,42], shelf:[90,34], bookcase:[86,36], sofa:[106,44],

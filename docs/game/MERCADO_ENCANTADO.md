@@ -1,6 +1,6 @@
 # Mercado Encantado — primeira versão experimental
 
-Abrir `index.html` no navegador. Protótipo isolado, ainda não ligado ao mapa, à conta, ao progresso ou às revisões. O pedido do criador de 10/12/2026 aprova este jogo individualmente; não autoriza outros jogos do catálogo.
+Abrir `public/collections/games/mercado-encantado/index.html` no navegador (a cópia antiga da raiz do repositório foi removida em 16/12/2026). Protótipo isolado, ainda não ligado ao mapa, à conta, ao progresso ou às revisões. O pedido do criador de 10/12/2026 aprova este jogo individualmente; não autoriza outros jogos do catálogo.
 
 A abertura apresenta Lexo e uma ilustração da sala em uma janela: descrição breve, **INICIAR** destacado e **Como jogar** expansível. O clique inicia 3–2–1–GO (ou ¡YA! com `?target=es-MX`/`es-ES`); o cronómetro e `art/mercado-encantado-tema.mp3` começam somente depois de a chamada final sair da tela. A música anexada pelo criador foi copiada e renomeada no projeto; o botão permite desligá-la, e pausa/reinício interrompem a reprodução. O arquivo original foi mantido em Downloads. O comportamento de reprodução automática após a contagem depende das permissões do navegador e precisa ser conferido no dispositivo real.
 

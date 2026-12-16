@@ -1,8 +1,8 @@
 # Lexovila — mapa e lotes para a arte (GPT Work)
 
-Gerado por `scripts/generate-lexovila-map.py` (determinístico). Mapa **4096×2736** (layout `public/lexovila/map/layout.json`, versão 1, campos novos opcionais).
+Gerado por `scripts/generate-lexovila-map.py` (determinístico). Mapa **4096×2736** (layout `public/worlds/02-village/lexovila/map/layout.json`, versão 1, campos novos opcionais).
 
-![guia](../../public/lexovila/map/lots-guide.png)
+![guia](../../public/worlds/02-village/lexovila/map/lots-guide.png)
 
 ## Regras para a arte
 - Cada lote tem **âncora bottom-center** (x,y), caixa `rect` [x,y,w,h], `door` e `front` (onde o caminho chega). Coloque o edifício com a base centrada na âncora; não mova coordenadas.

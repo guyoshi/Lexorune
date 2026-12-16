@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Vectoriza public/lexovila/map/ground.webp (pixel art) em ground.svg liso, com praia e águas rasas ao redor.
+"""Vectoriza public/worlds/02-village/lexovila/map/ground.webp (pixel art) em ground.svg liso, com praia e águas rasas ao redor.
 Uso: python3 scripts/vectorize-ground.py [origem.webp] [saida.svg]"""
 import sys,cv2,numpy as np
-src=sys.argv[1] if len(sys.argv)>1 else 'assets/lexovila/ground-pixel.webp'
-out=sys.argv[2] if len(sys.argv)>2 else 'public/lexovila/map/ground.svg'
+src=sys.argv[1] if len(sys.argv)>1 else 'assets/worlds/02-village/lexovila/ground-pixel.webp'
+out=sys.argv[2] if len(sys.argv)>2 else 'public/worlds/02-village/lexovila/map/ground.svg'
 im=cv2.imread(src)[:,:,::-1].astype(np.int32);H,W=im.shape[:2]
 pal={'water':[(27,207,214),(96,245,247),(69,206,216),(61,146,154)],'sand':[(251,230,157),(214,224,129)],'grass':[(152,219,67),(132,205,65),(167,195,91)],'dark':[(103,185,59)],'bright':[(175,238,79)],'outline':[(98,60,102)]}
 names=list(pal);cent=[];own=[]

@@ -9,7 +9,7 @@
 - Cada mundo novo pode acrescentar falas e, se couber, 1 ou 2 frequentadores novos nos estabelecimentos pertinentes.
 - Aprendizagem continua principal: conversar com frequentadores é opcional e nunca requisito de avanço.
 
-## Capacidade (de `public/lexovila/interiors/rooms.json`)
+## Capacidade (de `public/worlds/02-village/lexovila/interiors/rooms.json`)
 Cada sala tem 3 `npcSlots`. Os donos (`owners`) são moradores que já existem e ocupam parte deles.
 
 | Estabelecimento | Donos | Slots | Frequentadores novos (mínimo) |
@@ -36,4 +36,4 @@ Mínimo: 7 frequentadores novos. Recomendado: 1 em cada um dos 9 estabelecimento
 - Os **9 NPCs novos são os donos** dos 9 estabelecimentos, um por loja. Os 15 moradores com casa **deixam de ser donos** e passam a ser clientes/frequentadores que visitam os estabelecimentos.
 - Isso substitui a tabela de capacidade acima: cada loja passa a ter 1 dono novo, e os 3 `npcSlots` ficam para o dono e visitantes. O problema de vagas da travel deixa de existir.
 - A loja aparece quando o **dono** dela é desbloqueado (forma de desbloqueio ainda pendente).
-- **Mudança futura de dados (não feita):** o campo `owners` de `public/lexovila/interiors/rooms.json` hoje lista moradores como donos (travel tem 3). Passará a apontar para o dono novo de cada loja. O arquivo é da outra sessão; só alterar com combinação.
+- **Mudança futura de dados (não feita):** o campo `owners` de `public/worlds/02-village/lexovila/interiors/rooms.json` hoje lista moradores como donos (travel tem 3). Passará a apontar para o dono novo de cada loja. O arquivo é da outra sessão; só alterar com combinação.

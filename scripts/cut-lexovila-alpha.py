@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Recorta as folhas transparentes de assets/lexovila/sprites em WebP (ordem linha a coluna). Folhas v3 (praça, estabelecimentos, casas, interiores, pedras) foram recortadas à mão e as versões legado foram removidas em 16/12/2026."""
+"""Recorta as folhas transparentes de assets/worlds/02-village/lexovila/sprites em WebP (ordem linha a coluna). Folhas v3 (praça, estabelecimentos, casas, interiores, pedras) foram recortadas à mão e as versões legado foram removidas em 16/12/2026."""
 import os,sys,cv2,numpy as np,scipy.ndimage as ndi
 from PIL import Image
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")
-S=os.path.join(R,"assets/lexovila/sprites");P=os.path.join(R,"public/lexovila")
+S=os.path.join(R,"assets/worlds/02-village/lexovila/sprites");P=os.path.join(R,"public/worlds/02-village/lexovila")
 def cut(sheet,names,cols,out,maxw=640,maxh=None,close=10):
     im=np.array(Image.open(os.path.join(S,sheet)).convert("RGBA"));al=im[:,:,3]
     fg=ndi.binary_closing(al>24,iterations=close) if close else al>24;lab,n=ndi.label(fg);sz=ndi.sum(fg,lab,range(1,n+1))

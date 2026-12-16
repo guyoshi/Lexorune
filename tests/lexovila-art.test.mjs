@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 
-const root=new URL('../public/lexovila/',import.meta.url);
+const root=new URL('../public/worlds/02-village/lexovila/',import.meta.url);
 const map=JSON.parse(readFileSync(new URL('map/layout.json',root),'utf8'));
 const inside=(x,y,poly)=>{
  let yes=false;

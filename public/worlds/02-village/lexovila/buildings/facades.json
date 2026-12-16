@@ -5,7 +5,7 @@
     {
       "id": "facade.restaurant",
       "lot": "lot-restaurant",
-      "asset": "/lexovila/buildings/restaurant.webp",
+      "asset": "/worlds/02-village/lexovila/buildings/restaurant.webp",
       "rect": [
         1505,
         1034,
@@ -31,7 +31,7 @@
     {
       "id": "facade.market",
       "lot": "lot-market",
-      "asset": "/lexovila/buildings/market.webp",
+      "asset": "/worlds/02-village/lexovila/buildings/market.webp",
       "rect": [
         1988,
         942,
@@ -57,7 +57,7 @@
     {
       "id": "facade.cafe",
       "lot": "lot-cafe",
-      "asset": "/lexovila/buildings/cafe.webp",
+      "asset": "/worlds/02-village/lexovila/buildings/cafe.webp",
       "rect": [
         2462,
         1064,
@@ -83,7 +83,7 @@
     {
       "id": "facade.post",
       "lot": "lot-post",
-      "asset": "/lexovila/buildings/post.webp",
+      "asset": "/worlds/02-village/lexovila/buildings/post.webp",
       "rect": [
         2594,
         1483,
@@ -109,7 +109,7 @@
     {
       "id": "facade.travel",
       "lot": "lot-travel",
-      "asset": "/lexovila/buildings/travel.webp",
+      "asset": "/worlds/02-village/lexovila/buildings/travel.webp",
       "rect": [
         1388,
         1475,
@@ -135,7 +135,7 @@
     {
       "id": "facade.library",
       "lot": "lot-library",
-      "asset": "/lexovila/buildings/library.webp",
+      "asset": "/worlds/02-village/lexovila/buildings/library.webp",
       "rect": [
         1538,
         535,
@@ -161,7 +161,7 @@
     {
       "id": "facade.hotel",
       "lot": "lot-hotel",
-      "asset": "/lexovila/buildings/hotel.webp",
+      "asset": "/worlds/02-village/lexovila/buildings/hotel.webp",
       "rect": [
         2798,
         2058,
@@ -187,7 +187,7 @@
     {
       "id": "facade.workshop",
       "lot": "lot-workshop",
-      "asset": "/lexovila/buildings/workshop.webp",
+      "asset": "/worlds/02-village/lexovila/buildings/workshop.webp",
       "rect": [
         3200,
         1346,
@@ -213,7 +213,7 @@
     {
       "id": "facade.observatory",
       "lot": "lot-observatory",
-      "asset": "/lexovila/buildings/observatory.webp",
+      "asset": "/worlds/02-village/lexovila/buildings/observatory.webp",
       "rect": [
         3172,
         649,

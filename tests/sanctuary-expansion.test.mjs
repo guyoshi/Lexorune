@@ -61,7 +61,7 @@ test("candidate new phase anchors exist in both editorial curricula (not proof o
  }
 });
 test("guest uses safe Work map anchor, optional sprite manifest validates paired entries",()=>{
- const raw=read("public/lexovila/map/layout.json"),l=parseLayout(raw);assert.ok(l);assert.ok(canStand(l,guestAnchor(l)));assert.ok(canStand(l,meetingAnchor(l)));
+ const raw=read("public/worlds/02-village/lexovila/map/layout.json"),l=parseLayout(raw);assert.ok(l);assert.ok(canStand(l,guestAnchor(l)));assert.ok(canStand(l,meetingAnchor(l)));
  assert.equal(parseLayout({...raw,assets:{...raw.assets,dog:"../npc/dog.webp"}}),null);
  assert.ok(parseLayout({...raw,assets:{...raw.assets,dog:"../npc/dog.webp"},atlas:{...raw.atlas,dog:raw.atlas.rabbit}}));
 });

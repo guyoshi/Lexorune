@@ -34,7 +34,7 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info,enterin
   <div className={"atlas-frame"+(entering?" atlas-entering":"")}>
   <div className={"world-atlas"+(overview?" overview":"")} ref={viewport} tabIndex={0} role="region" aria-label={locale==="en-GB"?"Scrollable map of Lexoland":"Mapa navegável de Lexoland"}>
    <div className="atlas-stage" style={{width:lexolandSize.width*scale,height:lexolandSize.height*scale,"--ns":nodeScale} as CSSProperties}>
-    <img className="atlas-image" src="/lexoland-map.webp" width={lexolandSize.width} height={lexolandSize.height} alt="" draggable={false}/>
+    <img className="atlas-image" src="/worlds/atlas/map.webp" width={lexolandSize.width} height={lexolandSize.height} alt="" draggable={false}/>
     <svg className="atlas-routes" viewBox={`0 0 ${lexolandSize.width} ${lexolandSize.height}`} aria-hidden="true" focusable="false">
      {worldRoutes.map(r=><path key={`${r.from}-${r.to}`} d={r.d} className={`atlas-route ${r.kind}`}/>)}
     </svg>

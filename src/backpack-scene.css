@@ -41,7 +41,7 @@
 /* Keep paper labels and focus rings legible even when the shell is dark. */
 @media(forced-colors:active){.pack-tag{background:Canvas;color:CanvasText;border:1px solid CanvasText}.pack-stage .pack-object:focus-visible{outline:3px solid Highlight}}
 
-.pack-resident-album{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:12px auto 24px}.pack-resident-photo{width:min(100%,184px);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 12px 16px;background:#fff2d6;color:#413c49;border:2px solid #c8a572;border-radius:6px;box-shadow:4px 5px 0 #ad895a;transform:rotate(-2deg)}.pack-rabbit-portrait{display:block;width:100%;aspect-ratio:1;background:#d6e7dc url('/lexovila/npc/faces/portrait-atlas.png') no-repeat 0 0;background-size:500% 300%;border-radius:4px}.pack-resident-photo small{color:#67574b;text-align:center}
+.pack-resident-album{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:12px auto 24px}.pack-resident-photo{width:min(100%,184px);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 12px 16px;background:#fff2d6;color:#413c49;border:2px solid #c8a572;border-radius:6px;box-shadow:4px 5px 0 #ad895a;transform:rotate(-2deg)}.pack-rabbit-portrait{display:block;width:100%;aspect-ratio:1;background:#d6e7dc url('/worlds/02-village/lexovila/npc/faces/portrait-atlas.png') no-repeat 0 0;background-size:500% 300%;border-radius:4px}.pack-resident-photo small{color:#67574b;text-align:center}
 
 /* Inside the objects: paper and collectible cards, not another metrics dashboard. */
 .pack-notebook .pack-notebook-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}

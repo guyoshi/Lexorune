@@ -24,5 +24,5 @@ test("complete NPC catalogue references actual editorial phases in both language
  const ids=new Set(worlds.flatMap(w=>read("curriculum/worlds/"+w.folder+"/"+lang+".json").phases.map(p=>p.shared.id)));
  const missing=[...new Set(cat.nodes.flatMap(n=>n.requires).filter(id=>!ids.has(id)))];assert.deepEqual(missing,[],lang+" missing anchors");
  }
- const layout=read("public/lexovila/map/layout.json");assert.deepEqual(layout.residents.map(r=>r.id).sort(),cat.residents.map(r=>r.id).sort());
+ const layout=read("public/worlds/02-village/lexovila/map/layout.json");assert.deepEqual(layout.residents.map(r=>r.id).sort(),cat.residents.map(r=>r.id).sort());
 });

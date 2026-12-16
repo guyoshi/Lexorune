@@ -43,4 +43,4 @@ test("revised Greetings Studio and learner share actual graded-result sounds, no
 });
 test("village map ambience and book finish sound exist",()=>{assert.ok(existsSync(new URL("public"+sceneTracks.village.url,root)));assert.equal(sceneTracks.village.volume,sceneTracks.archipelago.volume);assert.ok(existsSync(new URL("public/audio/sfx/library-book-finish.mp3",root)));});
 
-test("forest and city ambience exist and match the other ambiences",()=>{for(const k of ["forest","city"]){assert.ok(existsSync(new URL("public"+sceneTracks[k].url,root)));assert.equal(sceneTracks[k].volume,sceneTracks.village.volume);}});
+test("forest and city ambience exist and match the other ambiences",()=>{for(const k of ["forest","city","desert"]){assert.ok(existsSync(new URL("public"+sceneTracks[k].url,root)));assert.equal(sceneTracks[k].volume,sceneTracks.village.volume);}});

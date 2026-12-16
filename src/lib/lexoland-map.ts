@@ -12,7 +12,7 @@ export const worldLandmarks:Readonly<Record<string,WorldPoint>>=Object.freeze({
 });
 
 export type WorldRoute={from:string;to:string;kind:"land"|"sea";d:string};
-// Curves trace the roads and ferry links in lexoland-map.webp.
+// Curves trace the roads and ferry links in worlds/atlas/map.webp.
 // They are presentation only: a visible route never grants access to a world.
 export const worldRoutes:readonly WorldRoute[]=[
  {from:"island",to:"village",kind:"sea",d:"M170 668 C135 620 130 560 160 520 Q190 490 214 470 Q222 430 215 398"},

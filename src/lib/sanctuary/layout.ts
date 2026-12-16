@@ -1,5 +1,5 @@
 // Spatial data contract shared with Work. Coordinates are source pixels, not viewport pixels.
-export const layoutUrl="/lexovila/map/layout.json";
+export const layoutUrl="/worlds/02-village/lexovila/map/layout.json";
 export type Point={x:number;y:number};
 export type Atlas={columns:number;rows:number;cellWidth:number;cellHeight:number;drawWidth:number;drawHeight:number};
 type Footprint={type:"circle";dx:number;dy:number;r:number}|{type:"rect";dx:number;dy:number;w:number;h:number};
@@ -17,7 +17,7 @@ const point=(p:any)=>p&&finite(p.x)&&finite(p.y);
 export function assetPath(path:unknown):string|null{
  if(typeof path!=="string"||!/^\.{1,2}\/[a-z0-9/_-]+\.(?:webp|svg|png)$/i.test(path))return null;
  const resolved=new URL(path,"https://local.invalid"+layoutUrl);
- return resolved.origin==="https://local.invalid"&&resolved.pathname.startsWith("/lexovila/")?resolved.pathname:null;
+ return resolved.origin==="https://local.invalid"&&resolved.pathname.startsWith("/worlds/02-village/lexovila/")?resolved.pathname:null;
 }
 export function parseLayout(raw:unknown):VillageLayout|null{
  if(!raw||typeof raw!=="object")return null;
@@ -35,7 +35,7 @@ export function parseLayout(raw:unknown):VillageLayout|null{
  for(const o of l.objects){if(o&&o.sprite!==undefined&&(!assetPath(o.sprite)||!positive(o.w)||!positive(o.h)))return null;if(!point(o)||typeof o.id!=="string"||!["house","nature"].includes(o.kind)||!Number.isInteger(o.variant)||o.variant<0)return null;const a=l.atlas[o.kind==="house"?"buildings":"nature"];if(o.variant>=a.columns*a.rows)return null;const f=o.footprint;if(f&&(!finite(f.dx)||!finite(f.dy)||(f.type==="circle"?!positive(f.r):f.type==="rect"?!(positive(f.w)&&positive(f.h)):true)))return null;if(o.door&&!point(o.door))return null;if(o.mirror!==undefined&&typeof o.mirror!=="boolean")return null;if(o.sideBench&&!(o.kind==="nature"&&o.variant===5))return null;if(o.scale!==undefined&&!(positive(o.scale)&&o.scale<=3))return null;if(o.accent&&!/^#[0-9a-f]{6}$/i.test(o.accent))return null;}
  if(!Array.isArray(l.residents)||l.residents.length!==15||new Set(l.residents.map(r=>r.id)).size!==15||new Set(l.residents.map(r=>r.home)).size!==15)return null;
  const homes=new Map(l.objects.filter(o=>o.kind==="house").map(o=>[o.id,o]));
- if(homes.size!==16||l.residents.some(r=>!r||!r.id||homes.get(r.home)?.resident!==r.id||![`/lexovila/npc/${r.id}.webp`,`/lexovila/npc/${r.id}.png`,`/lexovila/npc/${r.id}.svg`].includes(assetPath(r.sprite)??"")))return null;
+ if(homes.size!==16||l.residents.some(r=>!r||!r.id||homes.get(r.home)?.resident!==r.id||![`/worlds/02-village/lexovila/npc/${r.id}.webp`,`/worlds/02-village/lexovila/npc/${r.id}.png`,`/worlds/02-village/lexovila/npc/${r.id}.svg`].includes(assetPath(r.sprite)??"")))return null;
  return canStand(l,l.spawn)?l:null;
 }
 export function insidePolygon(x:number,y:number,poly:readonly [number,number][]):boolean{

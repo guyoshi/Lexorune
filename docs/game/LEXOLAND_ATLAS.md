@@ -7,7 +7,7 @@ Direção aprovada pelo criador: Lexoland é um continente com regiões distinta
 
 ## Arte e navegação
 
-- Arte original aprovada em `public/lexoland-map.webp`, 1672×941, convertida da imagem criada para o projeto. WebP de 368 KB; contorno escuro, pastel e formas de adesivo conforme ADR-0015. Não contém texto, marcadores ou controle de acesso; nomes e estados são DOM sobreposto para PT/EN.
+- Arte original aprovada em `public/worlds/atlas/map.webp`, 1672×941, convertida da imagem criada para o projeto. WebP de 368 KB; contorno escuro, pastel e formas de adesivo conforme ADR-0015. Não contém texto, marcadores ou controle de acesso; nomes e estados são DOM sobreposto para PT/EN.
 - Âncoras de 15 mundos e 14 conexões em `src/lib/lexoland-map.ts`. A rota marítima parte do cais da ilha inicial; caminhos terrestres acompanham trilhas e pontes da ilustração. Uma ligação desenhada não afirma que um mundo esteja liberado. No cliente atual só o arquipélago inicial é jogável; os demais mostram preparação.
 - Medalhão circular com pequena ponta, símbolo de região e área interativa de ao menos 48 px. O mundo selecionado mantém aro amarelo, rótulo visível e `aria-pressed`. O mundo atual tem estado separado da seleção; os mundos futuros têm indicação de preparação. Textos e controles não são pintados no bitmap.
 - Visão abre enquadrada no mundo atual, com vizinhos. Arrastar/rolar permite explorar; controles de zoom, visão geral e retorno ao mundo atual. A câmera centra a seleção, respeita os limites da arte e desliga deslocamento suave em `prefers-reduced-motion`.

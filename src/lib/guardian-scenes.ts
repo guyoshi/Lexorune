@@ -20,14 +20,14 @@ export const GUARDIAN_SCENES:Record<string,GuardianScene>={
  island:{
   id:"island",background:"/worlds/01-island/backgrounds/guardian-light.webp",map:"/worlds/01-island/map/map.webp",spot:[87.6,63.8],
   guardian:{image:"/worlds/01-island/guardian/guardian.webp",portrait:"/worlds/01-island/guardian/guardian-portrait.webp",name:{en:"The Keeper",es:"El Guardián"}},
-  resident:{image:"/lexovila/npc/oliver-rescued.webp",name:{en:"Oliver",es:"Saltín"}},
+  resident:{image:"/worlds/02-village/lexovila/npc/oliver-rescued.webp",name:{en:"Oliver",es:"Saltín"}},
   lines:{en:{greeting:"I guard this place. I have a prisoner.",no:"No!",thanks:"Thank you! A friend is still in another world. I'm going back to Lexoville!"},
    es:{greeting:"Custodio este lugar. Tengo a alguien prisionero.",no:"¡No!",thanks:"¡Gracias! Un amigo sigue en otro mundo. ¡Me vuelvo a Lexovilla!"}},
   next:{pt:"Lexovila",en:"Lexoville",es:"Lexovilla"}
  },
  village:{
   id:"village",background:"/worlds/02-village/map/map-rooms-v2.svg",map:"/worlds/02-village/map/map-rooms-v2.svg",spot:[93,37],
-  resident:{image:"/lexovila/npc/dog.webp",name:{en:"Charlie",es:"Chispín"}},
+  resident:{image:"/worlds/02-village/lexovila/npc/dog.webp",name:{en:"Charlie",es:"Chispín"}},
   lines:{en:{greeting:"I guard this place. I have a prisoner.",no:"No!",thanks:"Thank you! A friend is still in another world. I’m going back to Lexoville!"},es:{greeting:"Custodio este lugar. Tengo a alguien prisionero.",no:"¡No!",thanks:"¡Gracias! Un amigo sigue en otro mundo. ¡Me vuelvo a Lexovilla!"}},
   next:{pt:"Lexovila",en:"Lexoville",es:"Lexovilla"}
  }

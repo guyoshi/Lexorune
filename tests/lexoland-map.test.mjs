@@ -16,7 +16,7 @@ test("every first-journey world has one in-bounds landmark and a continuous rout
  for(const point of Object.values(worldLandmarks)){
   assert.ok(point.x>0&&point.x<lexolandSize.width&&point.y>0&&point.y<lexolandSize.height);
  }
- const image=statSync(new URL("../public/lexoland-map.webp",import.meta.url));
+ const image=statSync(new URL("../public/worlds/atlas/map.webp",import.meta.url));
  assert.ok(image.size>100_000&&image.size<800_000,"the map should retain detail without a multi-megabyte download");
 });
 

@@ -76,7 +76,7 @@ function pose(s,dir,frame){
  art+=face(s,dir)+accessory(s);
  return `<g transform="scale(2)" shape-rendering="crispEdges">${art}</g>`;
 }
-const output=new URL('../public/lexovila/npc/',import.meta.url);mkdirSync(output,{recursive:true});
+const output=new URL('../public/worlds/02-village/lexovila/npc/',import.meta.url);mkdirSync(output,{recursive:true});
 for(const [id,s] of Object.entries(residents)){
  let cells='';for(const [row,dir] of ['down','up','left','right'].entries())for(let col=0;col<3;col++)cells+=`<g transform="translate(${col*64} ${row*64})">${pose(s,dir,col)}</g>`;
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="192" height="256" viewBox="0 0 192 256">${cells}</svg>`;

@@ -373,7 +373,7 @@ for _ in range(900):
     if any((x-q['x'])**2+(y-q['y'])**2<65**2 for q in rocks):continue
     rock(x,y,rr.choice([16,20,26]),"pedra temporária; substituir por asset");placed.append((x,y))
 
-# --- decoracao em sprite (arte de Gui em public/lexovila/decor) ---
+# --- decoracao em sprite (arte de Gui em public/worlds/02-village/lexovila/decor) ---
 from PIL import Image as _I
 _dec={}
 def _sp(name,w):
@@ -426,7 +426,7 @@ def pstr(poly):
 def smooth_path(pts):
     return "M"+" L".join(f"{x},{y}" for x,y in pts)
 
-# --- caminhos com os tiles de Gui (assets/lexovila/path-tiles) ---
+# --- caminhos com os tiles de Gui (assets/worlds/02-village/lexovila/path-tiles) ---
 def build_path_tiles():
     from PIL import Image as I
     TS=64;cells={}
@@ -606,9 +606,9 @@ rows=["| Lote | Tipo | Zona | Âncora (x,y) bottom-center | Tamanho | Porta | Fr
 for l in L:rows.append(f"| {l['id']} | {l['kind']} | {l['zone']} | {l['x']},{l['y']} | {l['w']}×{l['h']} | {l['door']['x']},{l['door']['y']} | {l['front']['x']},{l['front']['y']} | {l.get('interior') or '-'} | {', '.join(l.get('owners') or []) or l.get('resident') or '-'} |")
 md=f"""# Lexovila — mapa e lotes para a arte (GPT Work)
 
-Gerado por `scripts/generate-lexovila-map.py` (determinístico). Mapa **{W}×{H}** (layout `public/lexovila/map/layout.json`, versão 1, campos novos opcionais).
+Gerado por `scripts/generate-lexovila-map.py` (determinístico). Mapa **{W}×{H}** (layout `public/worlds/02-village/lexovila/map/layout.json`, versão 1, campos novos opcionais).
 
-![guia](../../public/lexovila/map/lots-guide.png)
+![guia](../../public/worlds/02-village/lexovila/map/lots-guide.png)
 
 ## Regras para a arte
 - Cada lote tem **âncora bottom-center** (x,y), caixa `rect` [x,y,w,h], `door` e `front` (onde o caminho chega). Coloque o edifício com a base centrada na âncora; não mova coordenadas.

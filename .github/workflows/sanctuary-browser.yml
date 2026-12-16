@@ -10,7 +10,7 @@ on:
       - 'src/lib/sanctuary/**'
       - 'src/lib/npc/**'
       - 'src/Studio.tsx'
-      - 'public/lexovila/**'
+      - 'public/worlds/02-village/lexovila/**'
 permissions:
   contents: read
 jobs:
@@ -56,7 +56,7 @@ jobs:
               await p.getByRole('heading',{name:'Saúde do produto'}).waitFor();
               await p.locator('.studio-nav [data-studio-group="worlds"]').click();
               await p.locator('.studio-content [data-studio-tool="sanctuary"]').click();
-              assert.equal(requests.filter(u=>u.includes('/lexovila/map/')).length,0);
+              assert.equal(requests.filter(u=>u.includes('/worlds/02-village/lexovila/map/')).length,0);
               const card=p.locator('.studio-card').filter({has:p.getByRole('heading',{name:'Lexoville · Prévia funcional',exact:true})});
               const gate=card.getByLabel('Simular Guardião concluído');
               await gate.uncheck();assert.equal(await card.getByRole('button',{name:'Entrar na Lexovila (prévia)'}).count(),0);
@@ -105,7 +105,7 @@ jobs:
               await focus.waitFor();assert.equal(await dialog.getByText('Este é o nosso lar!',{exact:false}).count(),0);
               await focus.evaluate(el=>el.click());await dialog.getByRole('button',{name:'Informações',exact:true}).evaluate(el=>el.click());
               assert.equal(await dialog.locator('dd').filter({hasText:'???'}).count(),6);
-              assert.ok(requests.some(u=>u.includes('/lexovila/map/layout.json')));
+              assert.ok(requests.some(u=>u.includes('/worlds/02-village/lexovila/map/layout.json')));
               assert.ok(!requests.some(u=>u.includes('/audio/music/lexovila/')));
               assert.deepEqual(errors,[]);
               await dialog.getByRole('button',{name:'Fechar',exact:true}).click();
