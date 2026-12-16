@@ -1,4 +1,5 @@
 # Contrato de testes e evidências
+Status: vigente — contrato de testes e evidências.
 - Conferir HEAD main e executar npm test, npm run build e npm audit --omit=dev (CI Foundation checks). Registrar commit, run, resultado e falhas; não atribuir sucesso a run antigo.
 - Testes de conteúdo: IDs/locale/versão, grafo acíclico, ensino antes de avaliação, gabaritos e variantes, referências de assets, transferências inéditas e retenção. [Autoria](../pedagogy/LESSON_AUTHORING_CONTRACT.md).
 - Banco: migrações novas e regressões transacionais com fixtures sintéticas, RLS/grants, tentativas cruzadas, concorrência/replay/stale, recibos/gates e rollback; não alterar dados reais para testar. SQL não prova browser.

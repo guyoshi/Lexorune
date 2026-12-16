@@ -1,4 +1,5 @@
 # Comece aqui — roteador de tarefas
+Status: vigente — roteador de tarefas; a fila única e o estado ficam em [MILESTONES](management/MILESTONES.md) e [estado atual](04_CURRENT_STATE.md).
 Primeiro: [AGENTS](../AGENTS.md) e [Constituição](01_PROJECT_CHARTER.md). A [visão original](02_ORIGINAL_VISION.md) é contexto histórico; decisões posteriores explícitas prevalecem sobre propostas antigas, sem alterar a Constituição silenciosamente.
 | Tarefa | Ler somente o conjunto pertinente (além dos dois arquivos acima) |
 |---|---|

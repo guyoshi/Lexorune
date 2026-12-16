@@ -1,4 +1,5 @@
 # Deploy e operação
+Status: vigente — procedimento de deploy, operação e conferência pós-publicação.
 Cloudflare Pages: https://lexorune.pages.dev, main, npm run build, dist, Node 22. Supabase exclusivo Lexorune; VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY são configurações públicas; secrets somente no servidor. Nunca reutilizar credenciais de outro projeto.
 Antes de declarar publicado: conferir commit/CI, build efetivamente servido, versão e smoke real; testar autenticação, recuperação, redirect, PWA, isolamento e funcionalidades afetadas. Migrações e Edge Functions têm verificação independente. Git push/CI aprovado não equivale a deploy confirmado.
 Na base de 09/12/2026 não há package-lock.json versionado; tratar reprodutibilidade em trabalho separado. Não ativar cobrança, distribuição em lojas ou publicar comercialmente sem os gates correspondentes. Ver [segurança](SECURITY.md), [testes](TESTING.md), [marcos](../management/MILESTONES.md).

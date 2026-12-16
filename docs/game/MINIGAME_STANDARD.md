@@ -1,4 +1,5 @@
 # Padrão de minigames (som, contagem e encerramento)
+Status: vigente — obrigatório para todo minigame novo ou revisado.
 
 Todo minigame novo ou revisado segue este padrão. A ideia é que o jogador reconheça cada momento pelo som, em qualquer jogo.
 

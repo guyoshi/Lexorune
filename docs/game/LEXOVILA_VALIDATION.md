@@ -1,4 +1,5 @@
 # Lexovila — Etapa 7: validação e consolidação
+Status: histórico — registro da Etapa 7 (10/12/2026), executada em parte; não é release nem liberação da Vila.
 10/12/2026. **Etapa 7 executada parcialmente; roteiro 1–7 percorrido, não release.** Versão 0.2.0 em package.json, Vila e Lexovila de aluno continuam desativadas. [Política](../releases/VERSION_POLICY.md), [gates](../management/MILESTONES.md), [contrato](NPC_CATALOG.md). 
 
 ## Entregas e evidências

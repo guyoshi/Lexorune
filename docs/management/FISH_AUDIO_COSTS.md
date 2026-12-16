@@ -1,4 +1,5 @@
 # Fish Audio — registro de custos de produção
+Status: vigente — registro acumulado de geração; atualizar a cada novo lote.
 
 Registro acumulado de tudo que foi gerado no Fish Audio para o Lexorune, para estimar pedidos futuros. Atualizar a cada nova geração (uma linha por lote).
 

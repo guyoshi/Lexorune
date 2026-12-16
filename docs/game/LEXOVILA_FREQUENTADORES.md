@@ -1,4 +1,5 @@
 # Lexovila — donos dos estabelecimentos (sem casa)
+Status: decisão de Gui (15/12/2026) — regra editorial vigente para moradores sem casa; não cria lote nem casa nova.
 
 > Decisão do Gui, 15/12/2026. Complementa `NPC_CATALOG.md` e `LEXOVILA_INTERIORS.md` sem alterá-los.
 

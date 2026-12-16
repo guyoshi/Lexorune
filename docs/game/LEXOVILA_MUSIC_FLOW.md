@@ -1,4 +1,5 @@
 # Lexovila — música no Google Flow Music (guia e prompts)
+Status: proposta/guia de 16/12/2026 — nada gerado ainda; licença de uso comercial das faixas não confirmada.
 
 Pesquisado em 16/12/2026. Plano para gerar a trilha em camadas descrita em [LEXOVILA_RUNTIME](LEXOVILA_RUNTIME.md#música-e-vinheta). Nada gerado ainda; licença de uso comercial das faixas do Flow Music **ainda precisa ser conferida** nos termos do produto antes de entrar no app (registrar em `docs/management/`).
 

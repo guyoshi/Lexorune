@@ -1,4 +1,5 @@
 # Benchmark Fluency Academy — 11/12/2026
+Status: histórico — pesquisa de fontes públicas de 11/12/2026; não comprova eficácia nem autoriza cópia.
 
 Pesquisa de fontes públicas, não acesso a curso pago; descrição de método não comprova eficácia. Adaptação original, sem copiar texto, áudio, vídeos, marcas, sequência proprietária ou promessas de fluência.
 

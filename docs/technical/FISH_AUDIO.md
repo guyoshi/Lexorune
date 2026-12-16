@@ -1,4 +1,5 @@
 # Fish Audio: biblioteca de áudio da Ilha (piloto)
+Status: vigente — função course-audio implantada; sem geração antes de revisão e autorização, sem gasto automático.
 Não gerar antes de revisar/autorizar conteúdo. Nenhum gasto automático no estudo. A função course-audio está implantada no projeto Supabase Lexorune (não no editor de livros). Não reutilizar chave de outro aplicativo, preferir uma chave dedicada; a conta pode compartilhar créditos. Não enviar chaves por chat, Git, VITE_* ou dados do perfil.
 
 ## Configuração pelo proprietário

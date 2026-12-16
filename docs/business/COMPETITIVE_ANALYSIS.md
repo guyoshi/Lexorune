@@ -1,4 +1,5 @@
 # Concorrentes e referências
+Status: referência de benchmarking (05/12/2026) — características anunciadas, não auditoria de produto; seguir o [padrão de benchmark](../standards/BENCHMARK_STANDARD.md) em nova rodada.
 Data: 2026-12-05. Características anunciadas, não auditoria de produto nem validação independente de cada mecânica.
 | Referência | Adotar/adaptar | Evitar/limite |
 |---|---|---|

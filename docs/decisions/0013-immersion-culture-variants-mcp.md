@@ -1,4 +1,5 @@
 # ADR-0013 — Imersão adaptativa, núcleo por língua, cultura e MCP
+Status: aprovada (05/12/2026) — núcleo por língua, overlays e imersão por evidência; MCP é piloto opcional ([MCP](../technical/MCP_LEXORUNE.md)).
 Data: 2026-12-05. Direção aprovada pelo criador. Complementa ADR-0008/0009/0010/0011/0012. A presente decisão altera a organização AUTORAL das variantes de ADR-0012, não a identidade/isolamento de evidências existentes. Não é implementação nem autorização de custos.
 
 ## Imersão progressiva

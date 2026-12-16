@@ -1,4 +1,5 @@
 # Web, PWA e Android — decisão de arquitetura 2026-12-07
+Status: decisão de arquitetura vigente (07/12/2026) — preparação incremental sobre a base atual.
 
 O React/TypeScript/Vite atual é base compartilhável. O Supabase, regras curriculares e dados continuam os mesmos. Já existe manifest PWA, ícones e service worker para fallback offline; não confundir tela offline com curso totalmente offline. Preservar web responsiva para desktop e celular. Futuramente usar Capacitor com uma camada de adaptação para serviços do dispositivo, sem reescrever o curso. Não instalar dependências nativas, emitir APK ou cobrar serviços nesta etapa.
 

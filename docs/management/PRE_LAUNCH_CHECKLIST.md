@@ -1,4 +1,5 @@
 # Checklist pré-lançamento
+Status: vigente — itens executados só perto do lançamento e com autorização expressa de Gui (16/12/2026).
 
 Itens que só se fazem perto do lançamento. Nenhum é executado sem autorização expressa do Gui (16/12/2026).
 

@@ -1,4 +1,5 @@
 # Kit de criação de mundo
+Status: vigente — kit de criação de mundo; a fonte única dos itens WQC é o [checklist](WORLD_CREATION_CHECKLIST.md).
 
 Reduz tokens ao iniciar um mundo: a IA lê um resumo curto do estado em vez de reler o repositório.
 

@@ -1,4 +1,5 @@
 # Registro de canon dos filmes
+Status: vigente — canon estabelecido pelos filmes; produções futuras não podem contradizê-lo.
 
 Fatos estabelecidos nos filmes. Filmes futuros não podem contradizê-los. Fantasias e papéis de faz de conta (figurinos) não são canon.
 

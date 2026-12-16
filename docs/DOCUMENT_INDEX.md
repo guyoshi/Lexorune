@@ -1,4 +1,5 @@
 # Inventário de documentos e recursos
+Status: vigente — inventário de caminhos em docs/; não é auditoria individual nem autorização de escopo.
 Base Git f18392f6f3d0922c20e1cba8e075f4208b4f9887; inventário de caminhos, não auditoria individual. Cada domínio deve ser consolidado conforme [padrão](standards/DOCUMENTATION_STANDARD.md). [Comece aqui](00_START_HERE.md). Atualizar índice com cada adição/movimentação/remoção.
 
 - [00_START_HERE.md](00_START_HERE.md)

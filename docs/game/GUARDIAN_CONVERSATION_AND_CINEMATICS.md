@@ -1,4 +1,5 @@
 # Guardiões: conversação e encerramento de mundo — 11/12/2026
+Status: vigente — decisão do criador de 11/12/2026; referência permanente para todos os mundos.
 
 Decisão do criador: narrativa breve a serviço do curso, nunca RPG de combate. Referência permanente para todos os mundos, complementa [protocolo](../standards/WORLD_CREATION_STANDARD.md), [motor](GUARDIAN_IMPLEMENTATION.md), [NPCs](NPC_CATALOG.md) e [chegada](WORLD_ARRIVAL_AND_MEMORY_CONSENT.md). Preservar gates, recibos oficiais e acessibilidade.
 

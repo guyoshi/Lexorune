@@ -1,4 +1,5 @@
 # Constituição v1 — decisões fundadoras
+Status: vigente — decisões fundadoras; mudar princípio exige emenda explícita do criador e registro em ADR ([governança](standards/DOCUMENTATION_STANDARD.md)).
 Lexorune: Aprenda de verdade. Explore sem limites.
 Objetivo: ser o sistema principal e completo de aprendizagem, do primeiro contato à proficiência avançada. Não exigir outros cursos, flashcards ou livros; na versão inicial, a IA externa é uma ferramenta integrada ao fluxo para conversação, dúvidas, personalização e avaliações abertas. Não prometer fluência garantida, prazo universal ou certificação oficial.
 1. Aprendizagem real antes da gamificação: toda mecânica deve ensinar, praticar ou sustentar o retorno; caso contrário reavaliar. Aventura simples, não RPG complexo com combate/equipamentos obrigatórios.

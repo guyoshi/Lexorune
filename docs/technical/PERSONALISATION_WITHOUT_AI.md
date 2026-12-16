@@ -1,4 +1,5 @@
 # Contract: personalisation without dependence on AI (08/12/2026)
+Status: vigente — contrato de personalização sem depender de IA (08/12/2026).
 
 ## Runtime now
 - A standard world pack is complete, uses the student's goal when supplied and chooses approved phrases. With no goal, uses community; it does not invent an identity for the learner. The same validator accepts standard and imported packs.

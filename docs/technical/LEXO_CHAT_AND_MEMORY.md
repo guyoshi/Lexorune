@@ -1,4 +1,5 @@
 # Lexo Chat e memória — contrato e evidências
+Status: vigente — contrato de chat e memória; piloto nativo admin-only e sem extração automática de memórias.
 Memória pessoal global por conta, pedagógica por aventura, consentimento inicial e revogação. O piloto nativo continua admin-only e não extrai automaticamente memórias do chat. Regras de autoramento de perguntas em [consentimento](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md).
 
 ## Chat no Studio

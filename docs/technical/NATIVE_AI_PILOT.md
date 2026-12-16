@@ -1,4 +1,5 @@
 # IA integrada do Lexo — piloto interno (09/12/2026)
+Status: piloto interno vigente (admin-only) — Groq owner-only com fallback local; demais superfícies e voz pendentes; ver [estado atual](../04_CURRENT_STATE.md) e [gate comercial](../releases/COMMERCIAL_READINESS.md).
 
 Decisões do criador: a IA responde dúvidas contextuais após a ajuda pronta, participa de situações reais curtas, interpreta frases novas e aumenta a independência. Aceitar comunicação válida mesmo com repertório externo; registrar uma observação separada, nunca domínio por um único uso. Pré-A1: uma pergunta por vez, interação curta, fechar após resposta adequada. Não revelar respostas no desafio. Conversação livre progressiva por repertório; sem planos comerciais agora. Motor local primeiro; fallback sempre disponível. Voz: Fish Audio candidato para TTS dinâmico, Whisper ou Fish ASR para transcrição com consentimento; gravação de fala livre não equivale a avaliação acústica. Manter Pronunciada local. Reusar áudio fixo antes de gerar novo. Voz dinâmica não ativada.
 

@@ -1,4 +1,5 @@
 # Marcos verificáveis — política aprovada 09/12/2026
+Status: vigente — fonte central de ordem, próxima ação, metas e gates/evidências (política aprovada 09/12/2026).
 
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
 

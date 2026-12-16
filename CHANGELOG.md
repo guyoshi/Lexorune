@@ -1,4 +1,9 @@
 # Changelog
+## 16/12/2026 — Documentação: linha de status em todos os documentos
+- 83 documentos de `docs/` sem status receberam uma linha `Status:` logo abaixo do título, com o estado real de cada um (vigente, proposta, histórico ou superado e o que ficou superado). Inclui ADRs 0001–0019 e o índice de decisões, notas 0.0.x–0.3.0, marca, modelo de negócio, preço, concorrentes, padrão de minigame, kit de mundo, checklist pré-lançamento, roteador, Constituição, visão original, handoff, índice de documentos, marcos, plano de aprendizagem viva, contrato de autoria, conversação dos Guardiões, espaços opcionais, trilhas Lexovila, técnicos (deploy, segurança, testes, desempenho, mídia externa, Fish Audio, MCP, Drive, mobile, Pronunciada, IA nativa, analytics) e relatórios datados.
+- Só a linha de status foi inserida: nenhuma regra, gate, evidência ou caminho de link mudou; status incertos foram ancorados no próprio texto, no índice de ADRs e em `MILESTONES` (ex.: ADR-0019 já implantada, confirmada por Gui).
+- `tests/documentation-governance.test.mjs` aprovado (7/7); `npm test` permanece em 926 testes, 918 aprovados e as mesmas 8 falhas de CRLF do Windows.
+
 ## 16/12/2026 — Mapa do aluno: fases voltam a aparecer depois da ativação da Floresta
 - A migração de ativação da Floresta (`20261216175000`) fez `lexorune_locale_route` devolver as fases `forest.*` para todo aluno; a primeira exige `village.profile`, mas as fases da Vila ficam ocultas até o resgate da Ilha. O cliente rejeitava a rota inteira ("invalid graph") e o mapa ficava sem fases, só com "Recarregar progresso".
 - Cliente: `parseRoute` tolera pré-requisito de mundo oculto (não veio na resposta) e continua recusando ciclo, duplicata e pré-requisito presente com ordem maior.

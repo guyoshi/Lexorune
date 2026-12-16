@@ -1,4 +1,5 @@
 # Modo de desempenho
+Status: vigente — opção em Configurações (Auto, Ligado, Desligado).
 
 Opção em Configurações (Modo de desempenho: Auto, Ligado, Desligado), guardada em `localStorage` (`lexorune:perf`). Padrão: Auto.
 

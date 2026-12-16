@@ -1,4 +1,5 @@
 # Revisão de fluência funcional — 2026-12-11
+Status: diretriz editorial de 11/12/2026 (decisão de Gui) — execução por fases conforme [marcos](../management/MILESTONES.md); autoria não é publicação.
 
 ## Decisão editorial
 A pedido do Gui: Cumprimentos é o modelo de experiência; a prioridade é compreender e falar para realizar ações reais. Preservar a arquitetura de 15 mundos, os pré-requisitos, as 134 fases EN e 136 ES dos inventários e a revisão cumulativa. Esta é uma camada de revisão editorial sobre os inventários existentes, não uma substituição automática dos IDs, contagens ou níveis. As expressões sugeridas para mundos 2–15 ainda não constituem aulas autoradas. Antes de escrever uma fase, reconciliar o inventário e marcar retomadas como revisão, nunca como novos lemas. A proficiência deve ser verificada por tarefas, não prometida por contagem de palavras.

@@ -1,4 +1,5 @@
 # Laboratório oral local-first — 12/12/2026
+Status: laboratório de 12/12/2026 — nenhum motor definitivo decidido; não concede evidência oficial.
 Objetivo: reconhecer áudio no idioma real e avaliar intenção, sem corrigir tradução como se fosse fala. Não confundir reconhecimento com pronúncia (Pronunciada permanece local). Beta não concede evidência oficial.
 ## Decisão
 - Fish ASR pausado. Preservar implementação e logs; zero gastos novos. Fish TTS separado, não alterar aulas.

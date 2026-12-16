@@ -1,4 +1,5 @@
 # ADR-0009 — Mapas progressivos e memória conversacional
+Status: aprovada (05/12/2026) — mapas progressivos e memória consentida; alterações posteriores em [chegada](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md).
 2026-12-05. Direção do criador. Complementa ADR-0008 e mantém Terras de Rune/icon-first.
 
 ## Cartografia

@@ -1,4 +1,5 @@
 # Aprendizagem viva — decisões e plano de execução
+Status: vigente — requisitos aprovados por Gui em 15/12/2026, por ID; documentação não é implementação nem libera escopo pós-1.0.
 Data: 15/12/2026. Fonte: decisões de Gui na conversa de benchmarking e notas complementares. Diretriz [Constituição](../01_PROJECT_CHARTER.md), I-089. Este documento registra requisitos aprovados e propostas de desenho explicitamente distinguidas. Não autoriza alterar mapas, gates oficiais, publicar novos recursos, contratar serviços ou gerar áudios. Estado: execução incremental; as seções 12–14 registram as entregas e lacunas atuais. O registro de ideias e o cronograma controlam execução.
 
 ## 1. Currículo adaptativo sem lacunas (I-090, I-074/I-080)

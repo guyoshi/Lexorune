@@ -1,4 +1,5 @@
 # Contrato de autoria de aulas e coleção — decisão aprovada 09/12/2026
+Status: vigente — contrato vinculante para todo novo mundo, idioma e revisão de fase (decisão aprovada 09/12/2026).
 
 ## Regra vinculante para todo novo mundo, idioma e revisão de fase
 1. Definir competência comunicativa e inventário por idioma/variante: IDs estáveis, palavras/chunks, sentidos, estruturas, pré-requisitos, frequência/utilidade, exemplos, modalidades e evidência. Classificar cada item como núcleo obrigatório, reforço de item já ensinado ou descoberta genuinamente complementar. Alta frequência/necessidade funcional é núcleo, não prêmio, menu opcional ou segredo. 100 formas e 50 verbos prioritários são marcos iniciais distribuídos cedo conforme pré-requisitos; não comprimir tudo na Ilha nem confundir ocorrência com aprendizagem. Introduzir em blocos naturais, apresentar significado/áudio antes de recuperar ou avaliar, adaptar à variante. Se importante mas cedo demais, alocar em fase obrigatória posterior. Não exigir estruturas futuras em modelos/alternativas de avaliação; apoio a exemplos receptivos explicitamente ensinados. Cultura/gíria complementar não substitui núcleo.

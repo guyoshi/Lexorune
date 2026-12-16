@@ -1,4 +1,5 @@
 # O viajante perdido — roteiro de áudio v1
+Status: preparação editorial (10/12/2026) — nenhum áudio Fish gerado nem custo autorizado.
 10/12/2026. Apenas preparação editorial; nenhum áudio Fish gerado ou custo autorizado. Livro disponível na prévia do Studio e, para alunos, somente quando gates atuais da Vila e fases exigidas forem satisfeitos.
 
 ## Elenco e continuidade

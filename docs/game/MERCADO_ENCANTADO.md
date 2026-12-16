@@ -1,4 +1,5 @@
 # Mercado Encantado — primeira versão experimental
+Status: protótipo experimental isolado — não ligado ao mapa, à conta, ao progresso nem às revisões; situação no Salão de Jogos em [acervo](ACERVO_E_JOGOS_POR_MUNDO.md).
 
 Abrir `public/collections/games/mercado-encantado/index.html` no navegador (a cópia antiga da raiz do repositório foi removida em 16/12/2026). Protótipo isolado, ainda não ligado ao mapa, à conta, ao progresso ou às revisões. O pedido do criador de 10/12/2026 aprova este jogo individualmente; não autoriza outros jogos do catálogo.
 

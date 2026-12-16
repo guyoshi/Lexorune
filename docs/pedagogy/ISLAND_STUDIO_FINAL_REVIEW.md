@@ -1,4 +1,5 @@
 # Ilha — fechamento editorial do Studio e piloto de aprendizagem (11/12/2026)
+Status: histórico — relatório editorial de 11/12/2026; não altera aprovação oficial, versão nem libera a Vila.
 
 Escopo: modelo contextual do Studio, 24 aulas em quatro variantes, sem alterar aprovação oficial, versão, recibos ou liberar Vila. Não confundir prévia, CI, oportunidade de prática, reconhecimento de fala ou vínculo lexical com competência demonstrada.
 

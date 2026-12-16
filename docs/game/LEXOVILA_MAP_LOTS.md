@@ -1,4 +1,5 @@
 # Lexovila — mapa e lotes para a arte (GPT Work)
+Status: vigente — guia gerado por scripts/generate-lexovila-map.py; as coordenadas do layout.json são o contrato espacial.
 
 Gerado por `scripts/generate-lexovila-map.py` (determinístico). Mapa **4096×2736** (layout `public/worlds/02-village/lexovila/map/layout.json`, versão 1, campos novos opcionais).
 

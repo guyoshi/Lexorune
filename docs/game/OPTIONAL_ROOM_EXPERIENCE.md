@@ -1,4 +1,5 @@
 # Experiência dos espaços opcionais — decisão 09/12/2026
+Status: aprovada pelo criador (09/12/2026) — vale para Biblioteca, Cinema e Salão de Jogos.
 Aprovado pelo criador: Biblioteca, Cinema e Salão de Jogos como ambientes próprios, coleções progressivas e transições de entrada/saída. Autoridade pedagógica: Constituição, WORLD_OPTIONAL_SPACES.md e LIBRARY_EDITORIAL_DESIGN.md. Sem novo minigame aprovado ou livro/filme autorado. G03-4/G04-2 continuam pendentes.
 
 ## Experiência

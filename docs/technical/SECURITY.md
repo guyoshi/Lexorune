@@ -1,4 +1,5 @@
 # Segurança e privacidade
+Status: vigente — regras e pendências de segurança; itens restantes no [checklist pré-lançamento](../management/PRE_LAUNCH_CHECKLIST.md).
 - RLS por proprietário/aventura, menor privilégio, autorização servidor, nenhuma service_role no cliente, proteção XSS, rate limits, dados mínimos, exportação/exclusão e retenção definida. Logs sem conteúdo privado. Não disponibilizar administração por flag local, email digitado ou rota escondida.
 - IA externa só recebe contexto mínimo com autorização; sem dados sensíveis, identificadores desnecessários, segredos ou áudio/transcrições privadas por padrão. Consentimento revogável; memória pessoal e evidência pedagógica separadas. [Consentimento](../game/WORLD_ARRIVAL_AND_MEMORY_CONSENT.md).
 - Piloto adulto; não oferecer a menores antes de avaliação etária/consentimento e privacidade. RGPD e avaliação jurídica antes de comercial.

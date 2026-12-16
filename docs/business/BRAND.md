@@ -1,4 +1,5 @@
 # Marca
+Status: vigente — marca, paleta e mascote atuais; conferir [design](../game/DESIGN_SYSTEM.md) antes de criar variantes.
 Lexorune (aprovada); Aprenda de verdade. Explore sem limites. (aprovado). Inglês: Learn for real. Explore without limits. Posicionamento: curso completo de idiomas em forma de aventura, não RPG complexo nem complemento de outro curso. Repositório oficial guyoshi/Lexorune; marca centralizada. Domínio e disponibilidade jurídica (INPI/EUIPO/WIPO, similares, lojas) pendentes; não alegar exclusividade.
 
 ## Identidade visual (ADR-0015, aprovada 2026-12-06)

@@ -1,4 +1,5 @@
 # Piloto de avaliação fonética local — 08/12/2026
+Status: piloto vigente (08/12/2026) — avaliação local experimental, sem nota nem gate, microfone opcional.
 
 Direção aprovada: avaliação local automática na repetição elegível, feedback experimental sem nota/gate, microfone opcional, sem upload. Evidências, calibração e alterações abaixo preservadas por rastreabilidade; não repetir valores históricos como configuração atual, consultar código.
 ## Motor e empacotamento

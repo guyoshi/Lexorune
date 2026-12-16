@@ -1,4 +1,5 @@
 # Postais culturais audiovisuais — I-101
+Status: aprovada por Gui em 16/12/2026 (I-101) — primeiro lote de 15 postais × 3 variantes, com 45 versões audiovisuais no player do Cinema; validação e publicação dependem dos gates (WQC-10b).
 Aprovado por Gui em 16/12/2026. Primeiro lote: 15 slots na ordem do catálogo (dois da Ilha, dois da Vila, dois da Floresta, dois da Cidade, dois do Deserto, dois das Montanhas, dois do Futuro e o primeiro do Oceano), 45 versões EN-GB/EN-US/ES-ES. ES-MX permanece congelado. Temas e narração localizados, não tradução literal do inglês para espanhol. Fotos reais, seis trechos, vídeo/áudio de cerca de 28–31 s, fonte cultural, créditos individuais, trilhas VTT sincronizadas, pergunta cultural. Vozes locais Piper Alba, LJ Speech e Sharvard (créditos no player). São prévias autorais, sem afirmar revisão humana da narração ou teste de eficácia. Sem custos de serviço pago.
 
 ## Motor e pedagogia
