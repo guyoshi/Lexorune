@@ -10,7 +10,7 @@ export const SFX={
  note:file("answer-correct-alt"),incorrect:file("answer-incorrect"),complete:file("activity-complete"),
  victory:file("stage-victory"),confetti:file("celebration-confetti"),applause:file("celebration-applause"),reward:file("skill-reward"),
  reviewComplete:file("review-complete"),dailyGoal:file("daily-goal"),bossVictory:file("major-victory-welcome"),portal:file("world-portal"),
- welcome:file("major-victory-welcome"),tip:file("tip-important"),help:file("tip-help"),bossLaugh:file("boss-laugh"),popup:file("popup-notification"),launch:file("app-opening"),messageReceived:file("lexo-message-received"),
+ welcome:file("major-victory-welcome"),tip:file("tip-important"),help:file("tip-help"),tipClose:file("tip-important-close"),helpClose:file("tip-help-close"),bossLaugh:file("boss-laugh"),popup:file("popup-notification"),launch:file("app-opening"),messageReceived:file("lexo-message-received"),
  lxSpeechLow:file("lexovila-speech-low"),lxSpeechMid:file("lexovila-speech-mid"),lxSpeechHigh:file("lexovila-speech-high"),lxSelect:file("lexovila-actor-select"),lxOpen:file("lexovila-dialogue-open"),lxClose:file("lexovila-dialogue-close"),lxWord:file("lexovila-word-tap"),lxTranslate:file("lexovila-translate"),huntTap:file("hunt-tap"),huntFound:file("hunt-found"),huntCombo:file("hunt-combo"),cdTick:file("cd-tick"),lxHouse:file("lexovila-house-appear")
 } as const;
 export type SfxName=keyof typeof SFX;
@@ -98,12 +98,13 @@ function tryOpening(){if(launchAttempted||!launchReady||!enabled||mix.effectsVol
 export function setLearnerOpeningReady(ready:boolean){launchReady=ready;if(ready)tryOpening();}
 // Only a deliberate accepted horizontal gesture may play the swoosh.
 export function playSwipeSfx(){const c=audioContext();if(!c)return false;unlocked=true;void c.resume().then(()=>{reconcile();tryOpening();}).catch(()=>{});return playSfx("nav");}
+export function playTipClose(note:boolean){return playSfx(note?"tipClose":"helpClose");}
 export function installSfx(){
  if(typeof document==="undefined")return()=>{};
  function unlock(){const c=audioContext();if(!c)return false;unlocked=true;void c.resume().then(()=>{reconcile();tryOpening();}).catch(()=>{});return tryOpening();}
  const onClick=(e:Event)=>{if(!e.isTrusted)return;const opening=unlock();const target=e.target instanceof Element?e.target.closest("button"):null;if(!target||target.disabled||opening||!enabled||target.closest(".reader-pages"))return;
   const kind=target.dataset.sfx==="none"?"none":target.dataset.sfx==="tip"?"tip":target.dataset.sfx==="help"?"help":target.matches(".archipelago-node,.atlas-node")?"map":target.matches(".corner-exit,.intro-skip")||target.dataset.sfx==="back"?"back":target.closest(".rune-nav")?"nav":"normal";
-  const name=buttonSound(target.getAttribute("aria-label")??target.textContent??"",kind);if(name)playSfx(name);
+  const closing=target.getAttribute("aria-expanded")==="true"&&(kind==="help"||kind==="tip");const name=closing?(kind==="help"?"helpClose":"tipClose"):buttonSound(target.getAttribute("aria-label")??target.textContent??"",kind);if(name)playSfx(name);
  };
  const onKey=(e:KeyboardEvent)=>{if(e.isTrusted&&!e.repeat&&(e.key==="Enter"||e.key===" "))unlock();};
  const onVisibility=()=>{if(document.hidden){stopShots();stopTracks();}else {reconcileSoon();tryOpening();}};

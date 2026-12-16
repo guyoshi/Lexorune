@@ -519,3 +519,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Floresta: rota de servidor preparada (desativada)
 - `scripts/generate-forest-seed.mjs` e duas migrações em estágio (dados e portões). Mundo continua desativado; nada executado no servidor. Falta o Guardião no servidor e o mapa do aluno (ver `docs/technical/FOREST_SERVER_ROUTE.md`).
+
+- I-037 (16/12/2026): lote 1 de ajustes de cadastro, mapa e ajudas (ver CHANGELOG).

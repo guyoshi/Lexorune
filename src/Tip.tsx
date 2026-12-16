@@ -1,8 +1,10 @@
 import {useBackLayer} from "./lib/use-back-history";
 import {useEffect,useId,useLayoutEffect,useRef,useState} from "react";
 import type {ReactNode} from "react";
+import {createPortal} from "react-dom";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
+import {playTipClose} from "./lib/sfx";
 // ? = ajuda; i = informação; i pulsante = alerta. kind="note" permanece alias compatível.
 const seen=(key:string)=>{try{return localStorage.getItem("lexorune:tip:"+key)==="1";}catch{return false;}};
 const markSeen=(key:string)=>{try{localStorage.setItem("lexorune:tip:"+key,"1");}catch{/* sem armazenamento */}};
@@ -21,7 +23,7 @@ export function Tip({children,kind="help",important=false,seenKey,label}:{childr
   if(!open)return;
   // Capture outside taps/clicks without consuming the intended action.
   const dismissOutside=(event:Event)=>{
-   if(root.current&&event.target instanceof Node&&!root.current.contains(event.target))setOpen(false);
+   if(root.current&&event.target instanceof Node&&!root.current.contains(event.target)&&!box.current?.contains(event.target)){playTipClose(!!note);setOpen(false);}
   };
   const dismissOnEscape=(event:KeyboardEvent)=>{
    if(event.key!=="Escape")return;
@@ -40,6 +42,7 @@ export function Tip({children,kind="help",important=false,seenKey,label}:{childr
   };
  },[open]);
  const note=kind!=="help",en=locale==="en-GB";
- function toggle(){setOpen(x=>!x);if(!done){setDone(true);if(seenKey)markSeen(seenKey);}}
- return <span className="tip" ref={root}><button type="button" className={"tip-button"+(note?" tip-note":"")+(note&&important&&!done?" tip-blink":"")} data-sfx={!note?"help":important&&!open?"tip":undefined} aria-expanded={open} aria-controls={id} aria-label={label??(note?(important?(en?"Important information":"Informação importante"):(en?"Information":"Informação")):(en?"Help":"Ajuda"))} onClick={toggle}><RuneIcon name={note?"info":"help"}/></button>{open&&<span id={id} role="note" ref={box} className="tip-box" style={pos?{position:"fixed",left:pos.left,top:pos.top,right:"auto",width:pos.width,maxWidth:"none"}:{visibility:"hidden"}}>{children}</span>}</span>;
+ function toggle(){if(open){root.current?.querySelector("button")?.blur();}setOpen(x=>!x);if(!done){setDone(true);if(seenKey)markSeen(seenKey);}}
+ if(important&&done&&!open&&seenKey&&seen(seenKey))return null;
+ return <span className="tip" ref={root}><button type="button" className={"tip-button"+(note?" tip-note":"")+(note&&important&&!done?" tip-blink":"")} data-sfx={!note?"help":important&&!open?"tip":undefined} aria-expanded={open} aria-controls={id} aria-label={label??(note?(important?(en?"Important information":"Informação importante"):(en?"Information":"Informação")):(en?"Help":"Ajuda"))} onClick={toggle}><RuneIcon name={note?"info":"help"}/></button>{open&&createPortal(<span id={id} role="note" ref={box} className="tip-box" style={pos?{position:"fixed",left:pos.left,top:pos.top,right:"auto",width:pos.width,maxWidth:"none"}:{visibility:"hidden"}}>{children}</span>,document.body)}</span>;
 }

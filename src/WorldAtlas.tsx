@@ -1,4 +1,5 @@
 import {useMapPinch} from "./lib/use-map-pinch";
+import {mapHint} from "./lib/map-hint";
 import {useLayoutEffect,useRef,useState} from "react";
 import type {CSSProperties,ReactNode} from "react";
 import {RoundAction} from "./RoundAction";
@@ -47,7 +48,7 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info,enterin
     })}
    </div>
   </div>
-  <div className="map-help" data-no-page-swipe><Tip label={en?"Map help":"Ajuda do mapa"}>{en?"Drag to explore and pinch to zoom. Select a world to see its details.":"Arraste para explorar e use dois dedos para ampliar. Selecione um mundo para ver seus detalhes."}</Tip></div><div className="map-overlay"><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/></div>
+  <div className="map-help" data-no-page-swipe><Tip label={en?"Map help":"Ajuda do mapa"}>{mapHint(en)}</Tip></div><div className="map-overlay"><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/></div>
   </div>
   {info&&<div className="map-info">{info}</div>}
  </section>;
