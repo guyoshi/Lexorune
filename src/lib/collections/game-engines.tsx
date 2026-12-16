@@ -6,6 +6,6 @@ import type {Game} from "./model.ts";
 // Call onStart at actual GO, onEnd when time expires or the round naturally ends,
 // onResults when final results appear; onFinish separately records completion.
 // No timer or result requirement is imposed on games without them.
-export type GameEngineProps={item:Game;vocabularyPool?:readonly string[];active:boolean;onFinish:(won?:boolean)=>void;onStart:()=>void;onEnd:()=>void;onResults:()=>void;onAbort?:()=>void;onExit?:()=>void};
+export type GameEngineProps={item:Game;vocabularyPool?:readonly string[];active:boolean;onFinish:(won?:boolean)=>void;onStart:()=>void;onEnd:()=>void;onResults:()=>void;onAbort?:()=>void;onExit?:()=>void;onHowTo?:()=>void};
 export const gameEngines:Readonly<Record<string,ComponentType<GameEngineProps>>>=Object.freeze(Object.assign(Object.create(null),{"sound-hunt":lazy(()=>import("../../SoundHunt")),"mercado-encantado":lazy(()=>import("../../MercadoEncantado")),"enchanted-doors":lazy(()=>import("../../EnchantedDoors"))}));
 export const registeredGameEngines=new Set(Object.keys(gameEngines));

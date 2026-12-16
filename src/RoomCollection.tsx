@@ -39,6 +39,8 @@ import {mountLiveFilm} from "./lib/collections/live-film";
 import {parseVtt,cueAt} from "./lib/collections/vtt";
 import type {Cue} from "./lib/collections/vtt";
 import {reducedMotion} from "./lib/performance";
+import {GameHowTo} from "./GameHowTo";
+import {howToSeen} from "./lib/collections/game-howto";
 type L=(pt:string,en:string)=>string;
 type Save=(patch:Partial<ItemProgress>)=>void;
 const emptyProgress:ItemProgress={seen:false,position:0,completed:false};
@@ -224,5 +226,5 @@ export function FilmPlayer({film,initial,save,active,onClose,onPlayingChange}:{f
  </article>;
 }
 
-function GameSlot({item,vocabularyPool,active,onFinish,onExit,onRunning}:{item:Game;vocabularyPool?:readonly string[];active:boolean;onFinish:(won?:boolean)=>void;onExit:()=>void;onRunning?:(running:boolean)=>void}){const {locale}=useUi(),Engine=gameEngines[item.engine],lifecycle=useRef(createGameSoundLifecycle(event=>playRoomEffect("games",event)));if(!Engine)return <p role="status">{locale==="en-GB"?"Game unavailable.":"Jogo indisponível."}</p>;return <Suspense fallback={<p role="status">{locale==="en-GB"?"Opening game…":"Abrindo jogo…"}</p>}><Engine item={item} vocabularyPool={vocabularyPool} active={active} onExit={()=>{playSfx("back");onExit();}} onFinish={onFinish} onAbort={()=>{onRunning?.(false);lifecycle.current=createGameSoundLifecycle(event=>playRoomEffect("games",event));}} onStart={()=>{if(active){onRunning?.(true);lifecycle.current("start");}}} onEnd={()=>{onRunning?.(false);if(active)lifecycle.current("end");}} onResults={()=>{if(active)lifecycle.current("results");}}/></Suspense>;}
+function GameSlot({item,vocabularyPool,active,onFinish,onExit,onRunning:reportRunning}:{item:Game;vocabularyPool?:readonly string[];active:boolean;onFinish:(won?:boolean)=>void;onExit:()=>void;onRunning?:(running:boolean)=>void}){const {locale}=useUi(),Engine=gameEngines[item.engine],lifecycle=useRef(createGameSoundLifecycle(event=>playRoomEffect("games",event))),own=item.engine==="enchanted-doors",[howTo,setHowTo]=useState(!own&&!howToSeen(item.engine)),[busy,setBusy]=useState(false),onRunning=(running:boolean)=>{setBusy(running);reportRunning?.(running);};if(howTo&&Engine)return <GameHowTo engine={item.engine} onDone={()=>setHowTo(false)}/>;if(!Engine)return <p role="status">{locale==="en-GB"?"Game unavailable.":"Jogo indisponível."}</p>;return <Suspense fallback={<p role="status">{locale==="en-GB"?"Opening game…":"Abrindo jogo…"}</p>}><Engine item={item} vocabularyPool={vocabularyPool} active={active} onHowTo={own?undefined:()=>setHowTo(true)} onExit={()=>{playSfx("back");onExit();}} onFinish={onFinish} onAbort={()=>{onRunning?.(false);lifecycle.current=createGameSoundLifecycle(event=>playRoomEffect("games",event));}} onStart={()=>{if(active){onRunning?.(true);lifecycle.current("start");}}} onEnd={()=>{onRunning?.(false);if(active)lifecycle.current("end");}} onResults={()=>{if(active)lifecycle.current("results");}}/>{item.engine==="mercado-encantado"&&!busy&&<button type="button" className="game-howto-open" data-sfx="none" onClick={()=>setHowTo(true)}>{locale==="en-GB"?"How to play":"Como jogar"}</button>}</Suspense>;}
 

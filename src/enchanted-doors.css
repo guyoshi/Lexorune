@@ -50,3 +50,5 @@
 .ed-lesson.check>div,.ed-lesson.check>h3{grid-column:1/-1}
 .ed-game .ed-lesson.check>button{display:flex;justify-content:center;min-height:64px}
 .ed-lesson.check>div svg{vertical-align:middle}
+.ed-tools{align-items:center}.ed-tools-label{font-size:.78rem;font-weight:800;opacity:.85;padding:0 2px}.ed-tools-sep{width:1px;align-self:stretch;background:#ddbc8866;margin:0 4px}
+.ed-game .ed-tools button{flex-direction:column;gap:1px;min-height:44px}.ed-game .ed-tools button small{font-size:.66rem;font-weight:800;line-height:1}

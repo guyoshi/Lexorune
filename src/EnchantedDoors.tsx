@@ -8,6 +8,7 @@ import type {AudioState} from "./lib/speech";
 import {playFeedback,playSfx,prepareGameSounds} from "./lib/sfx";
 import {RuneIcon} from "./RuneIcon";
 import {perfLite} from "./lib/performance";
+import {howToSeen,markHowToSeen} from "./lib/collections/game-howto";
 import "./sound-hunt.css";
 import "./enchanted-doors.css";
 
@@ -27,7 +28,7 @@ export default function EnchantedDoors(props:GameEngineProps){
  const {active,item,onExit}=props,cb=useRef(props);cb.current=props;
  const {locale}=useUi(),ui=locale==="en-GB"?0:2,target=item.locale==="es-ES"?1:0;
  const l=(pt:string,en:string)=>ui===0?en:pt;
- const [stage,setStage]=useState<Stage>("ready"),[page,setPage]=useState(0),[count,setCount]=useState(3);
+ const [stage,setStage]=useState<Stage>(()=>howToSeen("enchanted-doors")?"ready":"learn"),[page,setPage]=useState(0),[count,setCount]=useState(3);
  const [recognised,setRecognised]=useState(new Set<number>()),[training,setTraining]=useState<number|null>(null),[hint,setHint]=useState(false);
  const [run,setRun]=useState(()=>doorRun()),[room,setRoom]=useState(0),[index,setIndex]=useState(0);
  const [lives,setLives]=useState(3),[clean,setClean]=useState(0),[helped,setHelped]=useState(0);
@@ -49,8 +50,8 @@ export default function EnchantedDoors(props:GameEngineProps){
  function clearRoom(){
   stop();lock.current=false;setIndex(0);setSeen([]);setReaction(null);setMisses([]);setText(false);setTranslation(false);
  }
- function begin(){
-  if(!doorsReady(recognised))return;
+ function begin(skip=false){
+  if(!skip&&!doorsReady(recognised))return;markHowToSeen("enchanted-doors");
   prepareGameSounds();clearRoom();setLives(3);setRoom(0);setRun(doorRun());setClean(0);setHelped(0);
   serial.current=crypto.randomUUID();setCount(3);setStage("countdown");
  }
@@ -107,16 +108,18 @@ export default function EnchantedDoors(props:GameEngineProps){
  }
  const title=l("Portas Encantadas","Enchanted Doors");
  const clueButtons=<div className="ed-tools">
+ <span className="ed-tools-label">{l("Pistas","Clues")}</span>
  {clues.map((_,i)=><button key={i} aria-pressed={i===index} onClick={()=>selectClue(i)} aria-label={l("Pista ","Clue ")+(i+1)}>{i+1}{seen.includes(i)?" ✓":""}</button>)}
- <button aria-label={l("Ouvir pista","Replay clue")} onClick={()=>hear(clues[index],index)}><RuneIcon name="sound"/></button>
- <button onClick={()=>reveal()} aria-label={l("Usar texto","Use text")}>Aa</button>
- {target!==ui&&<button aria-label={l("Traduzir","Translate")} onClick={()=>reveal(!translation)}>文</button>}
+ <span className="ed-tools-sep" aria-hidden="true"/>
+ <button aria-label={l("Ouvir pista","Replay clue")} title={l("Ouvir de novo","Hear again")} aria-pressed={audio==="playing"} onClick={()=>hear(clues[index],index)}><RuneIcon name="sound"/><small>{l("Ouvir","Hear")}</small></button>
+ <button onClick={()=>{if(text){setText(false);setTranslation(false);}else reveal();}} aria-pressed={text} aria-label={l("Mostrar texto","Show text")} title={l("Mostrar ou ocultar o texto","Show or hide the text")}>Aa<small>{l("Texto","Text")}</small></button>
+ {target!==ui&&<button aria-pressed={text&&translation} aria-label={l("Traduzir","Translate")} title={l("Mostrar ou ocultar a tradução","Show or hide the translation")} onClick={()=>{if(text&&translation)setTranslation(false);else reveal(true);}}><RuneIcon name="translate"/><small>{l("Tradução","Translation")}</small></button>}
  </div>;
  return <section className="ed-game" aria-label={title}>
  {stage==="ready"?<div className="ed-intro">
  <div className="ed-row">{([ [0,0,0],[1,1,1],[2,2,2] ] as Door[]).map(d=><Portal key={d[0]} door={d}/>)}</div>
  <h2>{title}</h2><p>{l("Ouça as pistas e escolha a porta do tesouro. São cinco salas e três corações. Cada erro custa um coração.","Listen to the clues and find the treasure. Clear five rooms with three hearts. Each mistake costs one heart.")}</p>
- <button onClick={()=>{setTraining(null);setRecognised(new Set());setPage(0);setStage("learn");}}>{l("Conhecer as pistas","Learn the clues")}</button></div>
+ <button onClick={()=>begin(true)}>{l("Jogar","Play")}</button><button className="secondary" onClick={()=>{setTraining(null);setRecognised(new Set());setPage(0);setStage("learn");}}>{l("Como jogar","How to play")}</button></div>
  :stage==="learn"?<div className={"ed-lesson"+(training===null?"":" check")}>
  <h3>{training!==null?l("Escolha a imagem","Choose the picture"):[l("As portas","Doors"),l("Quem guarda o tesouro?","Who guards the treasure?"),l("Em cima ou debaixo?","On or under?"),l("Elimine uma opção","Rule one out")][page]}</h3>
  {training!==null&&<div role="status"><button onClick={()=>hear(lessons[page][training])}><RuneIcon name="sound"/> <span lang={item.locale}>{clueText(lessons[page][training])[target]}</span></button>
@@ -129,7 +132,7 @@ export default function EnchantedDoors(props:GameEngineProps){
  <span aria-hidden="true">{c.negative?"✕":""}{c.axis===0?["🔴","🔵","🟢","🟡"][c.value]:c.axis===1?animals[c.value][3]:<Furniture place={c.value}/>}</span>
  <span lang={item.locale}>{training===null&&words[target]}{training===null&&target!==ui&&<small lang={locale}>{words[ui]}</small>}</span>{training===null?<RuneIcon name="sound"/>:<span className="ed-sr">{words[ui]}</span>}</button>;})}
  {audio==="fallback"&&<small>{l("Áudio indisponível","Audio unavailable")}</small>}
- <div><button onClick={()=>{stop();if(training!==null){setTraining(null);setHint(false);}else if(page)setPage(page-1);else setStage("ready");}}>{l("Voltar","Back")}</button> {page+1}/4 {training===null&&<button onClick={()=>{stop();if(!recognised.has(page)){
+ <div><button onClick={()=>{stop();if(training!==null){setTraining(null);setHint(false);}else if(page)setPage(page-1);else setStage("ready");}}>{l("Voltar","Back")}</button> {page+1}/4 <button className="secondary" onClick={()=>{stop();begin(true);}}>{l("Pular","Skip")}</button> {training===null&&<button onClick={()=>{stop();if(!recognised.has(page)){
  const i=Math.floor(Math.random()*lessons[page].length);setTraining(i);hear(lessons[page][i]);return;
  }if(page===3)begin();else setPage(page+1);}}>{!recognised.has(page)?l("Praticar","Practise"):page===3?l("Jogar","Play"):l("Continuar","Continue")}</button>}</div></div>
  :stage==="countdown"||stage==="end"?<div className="hunt-count" role="status">{stage==="end"?l("Fim!","Finished!"):count||"GO!"}</div>
@@ -139,7 +142,7 @@ export default function EnchantedDoors(props:GameEngineProps){
  <h3>{lives?l("Tesouro encontrado!","Treasure found!"):l("Vamos tentar de novo?","Try again?")}</h3>
  <strong className="hunt-result-score">{finished}/5</strong>
  <div className="hunt-result-stats"><p>{clean} {l("acertos de primeira sem texto","first-try answers without text")}</p><p>{helped} {l("com apoio escrito","with text support")}</p></div>
- <button onClick={begin}>{l("Jogar novamente","Play again")}</button>
+ <button onClick={()=>begin()}>{l("Jogar novamente","Play again")}</button>
  <button className="secondary" onClick={onExit}>{l("Voltar ao salão","Back to game hall")}</button></div>
  :<div className="ed-play">
  <div className="ed-hud">{l("Sala","Room")} {room+1}/5 <span aria-label={String(lives)}>{"❤️".repeat(lives)}{"♡".repeat(3-lives)}</span></div>

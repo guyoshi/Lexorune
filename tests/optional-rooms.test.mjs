@@ -239,3 +239,5 @@ test("Mercado Encantado phase 2 is a separate preview entry for en-GB, en-US and
  assert.match(html,/PH2 = q.get\('phase'\)==='2'/);assert.match(html,/data-pane/);
  assert.match(read("src/MercadoEncantado.tsx"),/&phase=2/);assert.match(read("src/StudioSpaces.tsx"),/mercadoPhase2Games/);
 });
+
+test("introdução padrão dos jogos: slides para os jogos sem lição própria",async()=>{const {howToSlides,howToKey}=await import("../src/lib/collections/game-howto.ts");for(const e of ["sound-hunt","mercado-encantado"]){assert.ok(howToSlides[e].length>=3);for(const x of howToSlides[e]){assert.ok(x.title[0]&&x.title[1]&&x.text[0]&&x.text[1]);}}assert.equal(howToKey("sound-hunt"),"lexorune:howto:v1:sound-hunt");});
