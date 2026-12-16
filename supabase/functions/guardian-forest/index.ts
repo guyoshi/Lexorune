@@ -54,7 +54,7 @@ Deno.serve(async req=>{
  if(!uuid(b.run))return reply({error:"invalid_run"},400);
  const run=await admin.from("guardian_assessment_runs").select("id,form,completed_at").eq("id",b.run).eq("adventure_id",b.adventure).eq("user_id",uid).eq("target_locale",locale).eq("world_id","forest").eq("content_revision",officialRevision).maybeSingle();
  if(run.error||!run.data)return reply({error:"scope"},403);
- const receipts=await admin.from("guardian_assessment_receipts").select("ordinal,result,modality").eq("run_id",b.run).order("ordinal");if(receipts.error||!receipts.data)return reply({error:"unavailable"},503);
+ const receipts=await admin.from("forest_guardian_receipts").select("ordinal,result,modality").eq("run_id",b.run).order("ordinal");if(receipts.error||!receipts.data)return reply({error:"unavailable"},503);
  const ordinal=receipts.data.length;if(receipts.data.some((r,i)=>r.ordinal!==i)||ordinal>forestTaskCount)return reply({error:"history"},409);
  if(run.data.completed_at||ordinal===forestTaskCount){
   // A concurrent final submission may have committed after the first rescue lookup.
@@ -71,27 +71,27 @@ Deno.serve(async req=>{
   const clips:string[]=[];let total=0,deviceVoice=false;
   for(const phrase of phrases){try{const item=await admin.storage.from(courseAudioBucket).download(await courseAudioKey(locale,phrase));if(item.error||!item.data||item.data.size<128||item.data.size>1000000||total+item.data.size>2000000){deviceVoice=true;break;}total+=item.data.size;clips.push(b64(new Uint8Array(await item.data.arrayBuffer())));}catch{deviceVoice=true;break;}}
   // Beta accepts device speech for the authored stimulus. Delivery is not proof of actual playback.
-  const recorded=await admin.from("guardian_audio_deliveries").upsert({run_id:b.run,ordinal,source:deviceVoice?"device_tts":"stored_audio"},{onConflict:"run_id,ordinal",ignoreDuplicates:true});if(recorded.error)return reply({error:"audio_unavailable"},503);
+  const recorded=await admin.from("forest_guardian_deliveries").upsert({run_id:b.run,ordinal},{onConflict:"run_id,ordinal",ignoreDuplicates:true});if(recorded.error)return reply({error:"audio_unavailable"},503);
   return deviceVoice?reply({source:"device_tts",phrases}):reply({source:"stored_audio",clips});
  }
  let result:"correct"|"incorrect"|"uncertain",evidence:string;
  if(b.action==="text"){
   if(multipart||t.modality==="speaking")return reply({error:"audio_required"},400);
   if(t.modality==="listening"){
-   const delivered=await admin.from("guardian_audio_deliveries").select("ordinal").eq("run_id",b.run).eq("ordinal",ordinal).maybeSingle();
+   const delivered=await admin.from("forest_guardian_deliveries").select("ordinal").eq("run_id",b.run).eq("ordinal",ordinal).maybeSingle();
    if(delivered.error||!delivered.data)return reply({error:"audio_required"},409);
   }
   result=gradeOfficialText(f,ordinal,locale,b.answer);evidence=t.modality==="listening"?"server_audio":"server_text";
  }else{
   const audio=form?.get("audio");
   if(b.action!=="speech"||t.modality!=="speaking"||!form||!b.confirm||!uuid(b.request)||!(audio instanceof File)||audio.type!=="audio/wav")return reply({error:"invalid_audio"},400);
-  const delivered=await admin.from("guardian_audio_deliveries").select("ordinal").eq("run_id",b.run).eq("ordinal",ordinal).maybeSingle();if(delivered.error||!delivered.data)return reply({error:"audio_required"},409);
+  const delivered=await admin.from("forest_guardian_deliveries").select("ordinal").eq("run_id",b.run).eq("ordinal",ordinal).maybeSingle();if(delivered.error||!delivered.data)return reply({error:"audio_required"},409);
   const wav=new Uint8Array(await audio.arrayBuffer()),ms=guardianWavDuration(wav);if(ms===null)return reply({error:"invalid_audio"},400);
   if(betaNearSilence(wav))return reply({state:"retry"});
   const model="whisper-large-v3-turbo",quota=await admin.from("lexorune_groq_quota_latest").select("http_status,retry_after,observed_at").eq("model",model).maybeSingle();if(quota.error)return reply({error:"quota_unavailable"},503);
   const wait=quotaRetrySeconds(quota.data);if(wait>0)return reply({error:"provider_rate_limit",retryAfter:wait},429);
   // Shared hard cap; no new paid service. Reservations are never reused for approval.
-  const reserved=await admin.rpc("lexorune_guardian_beta_reserve",{p_user:uid,p_request:b.request,p_locale:locale,p_form:f,p_ordinal:ordinal,p_audio_ms:ms});if(reserved.error||reserved.data!=="reserved")return reply({error:"quota_or_busy"},429);
+  const reserved=await admin.rpc("lexorune_forest_guardian_beta_reserve",{p_user:uid,p_request:b.request,p_locale:locale,p_form:f,p_ordinal:ordinal,p_audio_ms:ms});if(reserved.error||reserved.data!=="reserved")return reply({error:"quota_or_busy"},429);
   const begin=Date.now();let checked:ReturnType<typeof gradeForestSpeech>|null=null;
   try{const upload=new FormData();upload.set("file",audio,"answer.wav");upload.set("model",model);upload.set("response_format","verbose_json");upload.set("temperature","0");
    const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});await observeGroqQuota(model,response,x=>admin.from("lexorune_groq_quota_latest").upsert(x,{onConflict:"model"}));if(response.ok){const payload=await response.json(),d=betaAsrDiagnostic(model,payload,Math.min(120000,Date.now()-begin),locale);checked=betaStrongRecognition(d)&&betaLanguageGate(true,[d],model,locale)==="confirmed"?gradeForestSpeech(f,ordinal,locale,payload):{result:"uncertain",reason:"audio_uncertain"};}
@@ -104,7 +104,7 @@ Deno.serve(async req=>{
  const saved=await admin.rpc("lexorune_forest_guardian_commit",{p_run:b.run,p_user:uid,p_ordinal:ordinal,p_result:result,p_evidence:evidence});
  if(saved.error)return reply({error:"retry"},409);
  // No per-turn correctness or transcript is revealed to the learner.
- if(saved.data?.rescued===true){const all=await admin.from("guardian_assessment_receipts").select("ordinal,result,modality").eq("run_id",b.run).order("ordinal");const rows=!all.error&&all.data?all.data.map((r:{ordinal:number;result:string;modality:string})=>({...r,phase:officialTask(run.data.form,r.ordinal,locale).phase})):undefined;return reply({state:"rescued",run:b.run,results:rows});}
+ if(saved.data?.rescued===true){const all=await admin.from("forest_guardian_receipts").select("ordinal,result,modality").eq("run_id",b.run).order("ordinal");const rows=!all.error&&all.data?all.data.map((r:{ordinal:number;result:string;modality:string})=>({...r,phase:officialTask(run.data.form,r.ordinal,locale).phase})):undefined;return reply({state:"rescued",run:b.run,results:rows});}
  return reply({state:"recorded"});
  }catch{return reply({error:"unavailable"},409);}
 });
