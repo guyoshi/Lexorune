@@ -10,8 +10,8 @@ Status: decisão de Gui (15/12/2026) — regra editorial vigente para moradores 
 - Cada mundo novo pode acrescentar falas e, se couber, 1 ou 2 frequentadores novos nos estabelecimentos pertinentes.
 - Aprendizagem continua principal: conversar com frequentadores é opcional e nunca requisito de avanço.
 
-## Capacidade (de `public/worlds/02-village/lexovila/interiors/rooms.json`)
-Cada sala tem 3 `npcSlots`. Os donos (`owners`) são moradores que já existem e ocupam parte deles.
+## Capacidade (histórico: `rooms.json` ainda listava moradores como donos)
+Cada sala tem 3 `npcSlots`. Até 16/12/2026 os donos (`owners`) eram moradores que já existiam e ocupavam parte deles; a correção de 15/12 (9 donos novos) foi aplicada aos dados em 16/12 (ver abaixo).
 
 | Estabelecimento | Donos | Slots | Frequentadores novos (mínimo) |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Mínimo: 7 frequentadores novos. Recomendado: 1 em cada um dos 9 estabelecimento
 - Os **9 NPCs novos são os donos** dos 9 estabelecimentos, um por loja. Os 15 moradores com casa **deixam de ser donos** e passam a ser clientes/frequentadores que visitam os estabelecimentos.
 - Isso substitui a tabela de capacidade acima: cada loja passa a ter 1 dono novo, e os 3 `npcSlots` ficam para o dono e visitantes. O problema de vagas da travel deixa de existir.
 - A loja aparece quando o **dono** dela é desbloqueado — por marcos de vocabulário, proposta 16/12 aprovada (ver "Decisão (16/12/2026, Gui)" abaixo).
-- **Mudança futura de dados (não feita):** o campo `owners` de `public/worlds/02-village/lexovila/interiors/rooms.json` hoje lista moradores como donos (travel tem 3). Passará a apontar para o dono novo de cada loja. O arquivo é da outra sessão; só alterar com combinação.
+- **Mudança de dados (feita em 16/12/2026, aprovada por Gui):** o campo `owners` de `public/worlds/02-village/lexovila/interiors/rooms.json` e de `layout.json` passou a apontar para o dono novo de cada loja (1 dono por loja; `hotel-room` pertence ao dono do hotel). Os 15 moradores deixaram de ser donos e continuam donos das próprias casas; a praça segue com `butterfly, raven`. Nome, espécie, arte e sprite dos donos continuam pendentes (decisão de Gui em 16/12), então o ID provisório do dono é o próprio ID da loja (`market`, `library`, `cafe`, `post`, `hotel`, `travel`, `restaurant`, `observatory`, `workshop`), igual ao `owner` em `shopMilestones`. Trocar o ID quando o dono for definido exige atualizar `shopMilestones`, os dois JSON e o gerador.
 
 ## Decisão (16/12/2026, Gui): loja oculta até o marco de vocabulário do dono
 - **Tabela aprovada por Gui (16/12/2026):** o mapa loja → dono → mundo → fase-âncora abaixo foi aprovado e substitui a forma de desbloqueio que estava pendente desde 15/12 ("junto com a loja, por marco de progresso do aluno ou por mundo"). "Marco de vocabulário" = fase-âncora aprovada no servidor; não é clique, visita nem progresso genérico.
@@ -61,4 +61,4 @@ _Substitui a tabela anterior (travel/restaurant em `01-island`), retirada por de
 
 - **Evidência mínima:** a fase-âncora aprovada na rota do servidor (`lexorune_locale_route`, estado `approved`). Nunca clique, visita ou tentativa local; as formas listadas ficam documentadas e não são inferidas de digitação. Os mundos 10–15 não têm dono neste mapa; o mundo 1 fica de fora por decisão acima.
 - **Notificação (confirmada por Gui):** ao liberar um dono, aparece uma vez **"Há um morador novo na Lexovila"** (EN "There's a new resident in Lexoville", ES "Hay un residente nuevo en Lexovilla") seguindo o padrão visual de `ReleaseNotice` (`dialog.release-dialog` + `.release-card`, `useBackLayer`), em `src/ShopUnlockNotice.tsx`. Primeira leitura é silenciosa; não força navegação (o botão leva à Lexovila, fechar mantém onde está). Nome, espécie e arte do dono continuam pendentes e não são revelados pela loja oculta.
-- **Sem mudança de música:** `sanctuaryTrack` continua por faixa de moradores resgatados; a liberação de donos não altera o contrato. `rooms.json.owners` (troca para os 9 donos) segue pertencendo à outra sessão.
+- **Sem mudança de música:** `sanctuaryTrack` continua por faixa de moradores resgatados; a liberação de donos não altera o contrato. `rooms.json.owners` e `layout.json.owners` já apontam para os 9 donos (16/12/2026).

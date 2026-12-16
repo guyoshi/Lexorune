@@ -58,6 +58,18 @@ test("collision only applies to shops that exist for the learner",()=>{
  assert.equal(canStand(visibleLayout(layout,layout.residents.map(r=>r.id),[]),{x,y}),true);
  assert.equal(canStand(visibleLayout(layout,layout.residents.map(r=>r.id),["travel"]),{x,y}),false);
 });
+test("shop owners in the data match the milestone owners: one placeholder owner per shop, residents are visitors",()=>{
+ const rooms=JSON.parse(read("public/worlds/02-village/lexovila/interiors/rooms.json"));
+ const residential=new Set(layout.residents.map(r=>r.id));
+ const byShop=new Map(shopMilestones.map(m=>[m.shop,m]));
+ for(const lot of layout.lots.filter(l=>l.kind==="establishment")){
+  const shop=lot.id.slice(4);
+  assert.deepEqual(lot.owners,[byShop.get(shop).owner],lot.id);
+  assert.equal(residential.has(lot.owners[0]),false,lot.id+" still names a resident as owner");
+ }
+ for(const room of rooms.rooms.filter(r=>r.kind==="commercial"))assert.deepEqual(room.owners,[byShop.get(room.lot.slice(4)).owner],room.id);
+ for(const room of rooms.rooms.filter(r=>r.kind==="home"))assert.equal(residential.has(room.owners[0])||room.owners[0]==="lexo",true,room.id);
+});
 test("notice fires once per owner, first snapshot silent, fixed copy in pt/en/es",()=>{
  assert.deepEqual(newShopOwners(null,["travel"]),[]);
  assert.deepEqual(newShopOwners(["travel"],["travel"]),[]);
