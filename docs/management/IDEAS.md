@@ -57,7 +57,7 @@ Não esgota ideias históricas; conferir status e fonte antes de implementar.
 | I-038 | 09/12/2026 | Runas da Memória, pares e recuperação posterior | aprovada (conceito) | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
 | I-039 | 09/12/2026 | Rádio dos Ecos: ouvir e reproduzir frase completa sem ler; Gui aprovou retransmissão de mensagens e sugeriu filtro sonoro de rádio | aprovada (conceito) | [catálogo](../game/MINIGAMES_CATALOG.md); ficha, validação de inteligibilidade/ASR e autorização futura, não desenvolver |
 | I-040 | 09/12/2026 | Detetive de Lexoland: interrogatórios com perguntas predefinidas, inspiração Ace Attorney, preferência por níveis avançados | aprovada (conceito) | [catálogo](../game/MINIGAMES_CATALOG.md); ficha, autorização futura de implementação e validação |
-| I-041 | 09/12/2026 | Corrente da Memória: expansão acumulativa em ordem natural, novos adjetivos ensinados antes da recuperação | aprovada (conceito) | [catálogo](../game/MINIGAMES_CATALOG.md); ficha, autorização futura de implementação e validação |
+| I-041 | 09/12/2026 | Corrente de Frases: expansão acumulativa em ordem natural, novos adjetivos ensinados antes da recuperação | aprovada (conceito) | [catálogo](../game/MINIGAMES_CATALOG.md); ficha, autorização futura de implementação e validação |
 | I-042 | 09/12/2026 | Palavras cruzadas com pistas faladas e adaptação ortográfica | aprovada (conceito) | G04-2 / [catálogo](../game/MINIGAMES_CATALOG.md); ficha, aprovação de implementação e validação |
 | I-043 | 09/12/2026 | Comunidade assíncrona do salão: desafios, mensagens, áudios, categorias e pontos para autor e resolvedor; moderação prévia | aprovada (conceito) | [catálogo](../game/MINIGAMES_CATALOG.md); ficha, autorização futura de implementação e validação |
 | I-044 | 09/12/2026 | Pontuação acumulativa que só cresce no Salão de Jogos, sem perda por erro | aprovada (princípio) | [economia](../game/REWARDS_ECONOMY.md); regras e implementação pendentes |
@@ -66,7 +66,7 @@ Não esgota ideias históricas; conferir status e fonte antes de implementar.
 
 | I-047 | 09/12/2026 | Medalhas e recordes pessoais opcionais do salão | ideia | [economia](../game/REWARDS_ECONOMY.md); pensar no futuro, sem implementação |
 
-| I-048 | 09/12/2026 | Mercador Misterioso: descrever objeto sem dizer seu nome, improvisar e reformular; Gui aprovou | aprovada (conceito) | [catálogo](../game/MINIGAMES_CATALOG.md); ficha, avaliação semântica e autorização futura |
+| I-048 | 09/12/2026 | Baú das Charadas: descrever objeto sem dizer seu nome, improvisar e reformular; Gui aprovou | aprovada (conceito) | [catálogo](../game/MINIGAMES_CATALOG.md); ficha, avaliação semântica e autorização futura |
 | I-049 | 09/12/2026 | Laboratório dos Sons: discriminar palavras e sons parecidos, prosódia e inteligibilidade; Gui aprovou | aprovada (conceito) | [catálogo](../game/MINIGAMES_CATALOG.md); ficha, áudio validado e autorização futura |
 | I-050 | 09/12/2026 | Fechar catálogo de dez jogos, expansões do ponto 5 e cobertura dos quatro eixos de Nation/CEFR (ponto 6), auditoria de lacunas como referência | aprovada (planejamento documentado) | G04-2 / [auditoria](../game/MINIGAMES_CATALOG.md), sem implementação nem gate cumprido; iniciar apenas por novo pedido |
 

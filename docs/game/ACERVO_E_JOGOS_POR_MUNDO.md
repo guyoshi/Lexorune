@@ -51,8 +51,8 @@ Todos são propostas de ordem, não aprovações de implementação.
 | Jogo | Mundo de introdução | Total | Níveis → mundo | Por quê nesse mundo |
 |---|---|---:|---|---|
 | Runas da Memória (I-038) | 3 Floresta | 5 | 3 · 4 · 6 · 9 · 12 | usa só itens já estudados; funciona desde o começo |
-| Corrente da Memória (I-041) | 3 Floresta | 5 | 3 · 5 · 7 · 10 · 13 | adjetivos e rotina já ensinados (ex. "a big red dog") |
-| Mercador Misterioso (I-048) | 4 Cidade | 4 | 4 · 6 · 9 · 12 | descrever objeto: roupas, cores, tamanhos |
+| Corrente de Frases (I-041) | 3 Floresta | 5 | 3 · 5 · 7 · 10 · 13 | adjetivos e rotina já ensinados (ex. "a big red dog") |
+| Baú das Charadas (I-048) | 4 Cidade | 4 | 4 · 6 · 9 · 12 | descrever objeto: roupas, cores, tamanhos |
 | Ponte das Respostas (I-037) | 4 Cidade | 5 | 4 · 6 · 8 · 10 · 13 | perguntas e respostas curtas (`requests`); depende de ASR |
 | Laboratório dos Sons (I-049) | 5 Deserto | 5 | 5 · 6 · 9 · 11 · 14 | pares próximos; trilha fonológica da Floresta e `desert.connected` |
 | Palavras Cruzadas e Runas (I-042) | 5 Deserto | 4 | 5 · 8 · 11 · 14 | já previsto em `desert.transport`; ortografia da Vila |
@@ -64,7 +64,7 @@ Totais: 3 existentes + 8 novos = 11 jogos, todos disponíveis ao fim do Mundo 6.
 Nível A1, 9 fases EN/ES, 158 formas novas EN, mundo anterior: Vila. Tema: rotinas, tempo, preferências e clima; fonologia: -s /s z ɪz/, /æ/–/ʌ/, schwa, contrações, números -teen/-ty.
 Fases: 1 `routine` · 2 `thirdperson` · 3 `time` · 4 `frequency` · 5 `likes` · 6 `now` · 7 `weather` · 8 `pronunciation` · 9 `schedule` (agenda e leitura de avisos). Checkpoint: agenda e rotina com mudança inesperada.
 Opcionais já aprovados: expressões `forest.extra.01` (O relógio atrasado: Hang on a sec / In a minute) e `forest.extra.02` (O dia corrido: I'm in a hurry / I'm running late); descoberta fonética `forest.secret.phonetics.01` (relógio de madeira, ancorada em `forest.time`); 2 postais previstos.
-Acervo do mundo: 2 livros, 1 filme próprio + 1 externo, nível 3 de Caça ao Som, nível 2 de Portas Encantadas, estreia de Runas da Memória e Corrente da Memória.
+Acervo do mundo: 2 livros, 1 filme próprio + 1 externo, nível 3 de Caça ao Som, nível 2 de Portas Encantadas, estreia de Runas da Memória e Corrente de Frases.
 
 ## 4b. Fase que libera cada jogo e cada nível (aprovado 16/12/2026)
 Um jogo abre quando a fase indicada é aprovada (`requiredPhases`). Desenvolvimento pode ser depois; esta tabela fixa onde e quando aparece.
@@ -74,8 +74,8 @@ Um jogo abre quando a fase indicada é aprovada (`requiredPhases`). Desenvolvime
 | Mercado Encantado | 1 `island.need` · 2 `village.ability` · 3 `city.quantity` · 4 `city.quantitycontrast` · 5 `desert.reservation` · 6 Reino (fase de mudanças/`change`, a definir) |
 | Portas Encantadas | 1 `village.home` · 2 `forest.frequency` · 3 `city.places` · 4 `desert.directions` · 5 `mountains.sequence` |
 | Runas da Memória | estreia `forest.routine` (Floresta, fase 1) |
-| Corrente da Memória | estreia `forest.likes` (Floresta, fase 5) |
-| Mercador Misterioso | estreia `city.shopping` (Cidade, fase 3) |
+| Corrente de Frases | estreia `forest.likes` (Floresta, fase 5) |
+| Baú das Charadas | estreia `city.shopping` (Cidade, fase 3) |
 | Ponte das Respostas | estreia `city.requests` (Cidade, fase 4; depende de ASR) |
 | Laboratório dos Sons | estreia `desert.directions` (Deserto, fase 1; exige `forest.pronunciation`) |
 | Palavras Cruzadas e Runas | estreia `desert.transport` (Deserto, fase 2) |
@@ -86,8 +86,10 @@ Níveis seguintes dos jogos novos: mundos da tabela da seção 4, sempre pela pr
 ## 6. Decisões (16/12/2026)
 Aprovadas por Gui: regra "todos os jogos até o Mundo 6", totais de níveis por jogo, distribuição de livros e filmes. Próximo: montar a Floresta pelo checklist WQC, nomeando livros, vídeos e jogos antes da produção.
 
-## 7. Música — Discoteca (proposta, I-076)
-Espaço musical temático (discoteca / Music Hall, nome a definir), opcional. Entrar abre a mesma tela de seleção em carrossel dos livros/filmes; cada faixa abre ouvir com letra sincronizada e lacunas graduais (I-076). Coleção global por aventura, como as demais.
-**Onde:** Cidade (Mundo 4), cenário de vida noturna; abre após `city.places` (o vocabulário de rotina, gostos, comida e lugares da Floresta e da Cidade já cobre letras simples). Alternativa: Floresta, após `forest.likes` (Lexo gosta de música), mas com repertório muito curto.
-**Quantas por língua (metas aprovadas de MILESTONES: 4/8/16/24 nos marcos 0.4/0.5/0.6/0.7):** Cidade 2 · Deserto 2 (4) · Montanhas 1 · Portal 1 · Oceano 1 · Reino 1 (8) · Vale 3 · Ruínas 3 · Porto 2 (16) · Invenções 3 · Debate 3 · Observatório 2 (24). Mix: 12 originais + 12 domínio público/licenciadas.
-Condições: faixa só abre quando as palavras da letra foram ensinadas; direitos verificados item a item; nada implementado nem contratado sem ficha de faixa e aprovação específica.
+## 7. Música — Discoteca (aprovada por Gui em 16/12/2026: Cidade, 30 faixas)
+Espaço musical temático (discoteca / Music Hall, nome a definir), opcional, na **Cidade (Mundo 4)**, aberto após `city.places`. Mesma tela de seleção em carrossel dos livros/filmes; cada faixa abre com letra sincronizada e lacunas graduais (I-076). Coleção global por aventura.
+**Quantas por língua (total 30):** Cidade 4 (abre já com 4) · Deserto 2 (6) · Montanhas 1 · Portal 1 · Oceano 1 · Reino 1 (10) · Vale 3 · Ruínas 3 · Porto 2 (18) · Invenções 4 · Debate 4 · Observatório 4 (30). Marcos 0.4/0.5/0.6/0.7: 6/10/18/30.
+**Origem:** primeiro levantar o que existe em domínio público, com composição, letra e gravação verificadas, e usar esse repertório; originais só para complementar. Nada é implementado nem contratado sem ficha da faixa e aprovação específica.
+
+## 8. Nomes (PT)
+Corrente da Memória → **Corrente de Frases** (evita repetir "Memória" com Runas da Memória). Mercador Misterioso → **Baú das Charadas** (evita confusão com Mercado Encantado). EN/ES mantêm o nome atual, a menos que fiquem parecidos.

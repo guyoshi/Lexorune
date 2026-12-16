@@ -58,13 +58,13 @@ Unidade: livros = edições/títulos graduados por língua (18 originais + 12 cl
 | Versão | Mundos acumulados | Fases EN/ES | Livros por língua (originais + clássicos) | Filmes por língua (próprios + externos) | Músicas por língua | Jogos |
 |---|---:|---:|---:|---:|---:|---:|
 | 0.3 | 2 | 21 / 22 | 2 (2+0) | 4 (2+2) | 0 | 2 |
-| 0.4 | 5 | 47 / 48 | 8 (6+2) | 9 (5+4) | 4 | 4 |
-| 0.5 | 9 | 81 / 82 | 14 (10+4) | 17 (9+8) | 8 | 7 |
-| 0.6 | 12 | 108 / 110 | 22 (14+8) | 24 (12+12) | 16 | 9 |
-| 0.7 | 15 | 134 / 136 | 30 (18+12) | 30 (15+15) | 24 | 11 |
-| 0.8 | 15 | 134 / 136 | 30 | 30 | 24 | 11 |
-| 0.9 | 15 | 134 / 136 | 30 | 30 | 24 | 11 |
-| 1.0 | 15 | 134 / 136 | 30 | 30 | 24 | 11 |
+| 0.4 | 5 | 47 / 48 | 8 (6+2) | 9 (5+4) | 6 | 4 |
+| 0.5 | 9 | 81 / 82 | 14 (10+4) | 17 (9+8) | 10 | 7 |
+| 0.6 | 12 | 108 / 110 | 22 (14+8) | 24 (12+12) | 18 | 9 |
+| 0.7 | 15 | 134 / 136 | 30 (18+12) | 30 (15+15) | 30 | 11 |
+| 0.8 | 15 | 134 / 136 | 30 | 30 | 30 | 11 |
+| 0.9 | 15 | 134 / 136 | 30 | 30 | 30 | 11 |
+| 1.0 | 15 | 134 / 136 | 30 | 30 | 30 | 11 |
 
 **Planejamento incremental:** 0.3 terminar e validar o existente, um novo livro graduado e curadoria inicial; 0.4 +6 livros, +3 filmes próprios e +2 externos por língua, piloto musical +4 faixas, +2 jogos; 0.5 +6 livros, +4 filmes próprios/+4 externos, +4 faixas, +3 jogos; 0.6 +8 livros, +3 próprios/+4 externos, +8 faixas, +2 jogos; 0.7 +8 livros, +3 próprios/+3 externos, +8 faixas, +2 jogos. 0.8–1.0 não aumentar meta: corrigir lacunas, substituir itens sem licença/qualidade, validar acesso e publicar escopo autorizado. Se capacidade ou licenças tornarem meta inviável, apresentar opções e revisar com Gui, não degradar o currículo ou esconder falta. O número de sessões e horas precisa de dimensionamento por evidência; acervos opcionais não substituem o percurso nem provam B2. Definir datas somente após medir capacidade semanal real em unidades comparáveis; ordem é o compromisso atual, não prazo fictício.
 
@@ -75,8 +75,8 @@ Unidade: livros = edições/títulos graduados por língua (18 originais + 12 cl
 |---|---|
 | 0.3 | Portas Encantadas (I-035, antecipado para a Vila), Caça ao Som e Mercado Encantado/Mercado das Palavras (reconciliar o protótipo I-033; não contar os dois nomes como jogos distintos sem decisão) |
 | 0.4 | Runas da Memória (I-038), reavaliar progressão de Portas Encantadas |
-| 0.5 | Corrente da Memória (I-041), Laboratório dos Sons (I-049), Ponte das Respostas (I-037) |
-| 0.6 | Rádio dos Ecos (I-039), Mercador Misterioso (I-048) |
+| 0.5 | Corrente de Frases (I-041), Laboratório dos Sons (I-049), Ponte das Respostas (I-037) |
+| 0.6 | Rádio dos Ecos (I-039), Baú das Charadas (I-048) |
 | 0.7 | Detetive de Lexoland (I-040), Palavras Cruzadas e Runas Perdidas (I-042) |
 Cada ficha específica exige aprovação, teste de diversão/aprendizagem, acessibilidade, direitos e custo. Comunidade I-043 é expansão transversal e não entra na contagem. Preservar [base](../game/MINIGAME_DESIGN_FOUNDATION.md) e [catálogo](../game/MINIGAMES_CATALOG.md).
 
@@ -455,3 +455,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Decisões de acervo/jogos e proposta de música
 - Gui aprovou a regra de todos os jogos até o Mundo 6, os totais de níveis por jogo e a distribuição de livros/filmes. `ACERVO_E_JOGOS_POR_MUNDO.md` ganhou a fase de liberação de cada jogo/nível (4b) e a proposta da Discoteca musical (7, I-076): Cidade após `city.places`, 24 faixas por língua distribuídas por mundo.
+
+- Nomes PT alterados para evitar repetição/confusão: Corrente da Memória → Corrente de Frases; Mercador Misterioso → Baú das Charadas (Runas da Memória mantém). EN/ES só mudam se ficarem parecidos. Meta de músicas por língua: 30 (6/10/18/30 nos marcos 0.4/0.5/0.6/0.7); Discoteca na Cidade, repertório existente em domínio público primeiro, originais só para complementar.
