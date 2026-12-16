@@ -1,4 +1,7 @@
 # Changelog
+## Ajustes de lista (16/12, noite)
+- Dica genérica de pronúncia removida; ícone de missões = planeta com moldura própria; bandeira de sinalizar menor (alvo de toque mantido); dica genérica de gravação removida; diálogo mostra feedback visual igual aos demais exercícios.
+
 ## 16/12/2026 — Carregamento
 - "Estou preparando tudo…" aparece só na abertura do app; nos carregamentos normais ficam só o Lexo e os três pontos.
 ## 16/12/2026 — Lote 3 e 4, restos

@@ -18,3 +18,5 @@
 .real-missions .mission-empty{display:flex;align-items:center;gap:8px;padding:12px;color:var(--muted);background:var(--surface-2);border-radius:12px}
 .real-missions .mission-empty>.rune-icon{width:20px;height:20px;flex:none}
 @media(max-width:350px){.real-missions .mission-opportunity-row,.real-missions .mission-card{padding:7px 8px;gap:5px}.practice.real-missions label.mission-opportunity,.practice.real-missions label.mission-task{gap:7px}}
+.real-missions{border:3px solid var(--line,#d9cfa8);border-radius:22px;padding:14px 16px;background:radial-gradient(circle at 100% 0,#8fd3dd33 0,transparent 55%),var(--surface,#fffbef)}
+.real-missions .mission-summary{background:#ffffffaa}
