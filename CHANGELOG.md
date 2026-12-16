@@ -1,4 +1,9 @@
 # Changelog
+## 16/12/2026 — Exercícios padrão (lote 3, parte 1)
+- Alternativas (`ExerciseChoices`, base de todos os exercícios com opções) embaralham a posição a cada pergunta; marcada fica verde, igual para todas até a verificação.
+- Gravação: botão amarelo só enquanto segura; removido "Aguardando microfone" e a mensagem "ainda não há análise para este modelo".
+- Com o teclado aberto, tocar em Verificar/Continuar não fecha o teclado antes (um toque basta).
+- Textos "sem modelo" removidos de instruções (Revisão, criação de frase, tela inicial do desafio). Falas gravadas do Lexo com essa expressão mantidas (áudio fixo no servidor; trocar exige regravar).
 ## 16/12/2026 — Modo silencioso, mochila, missões e mapa (lote 2)
 - Modo silencioso: 1ª vez mostra um aviso curto com exemplo (ônibus), guardado na conta; depois, mensagem rápida no topo ("Modo silencioso ativo/desativado").
 - Mochila: foto do Lexo como adesivo inclinado na aba (no lugar da raposa); nomes em uma linha. Fichas "para revisar" não incluem mais item recém-estudado: modalidade ainda não praticada só vence 24h depois.
