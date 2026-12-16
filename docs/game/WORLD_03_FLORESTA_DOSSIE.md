@@ -88,3 +88,6 @@ Sem custo estimado: ambiência sonora da Floresta (hoje só Ilha e Vila têm; ve
 
 ## Estado da autoria (WQC-09)
 Banco de chunks da Floresta autorado: 76 linhas EN, 77 ES, 9 fases cada, com prompts de prática, transferência e revisão em PT/EN. Teste `tests/forest-bank.test.mjs` confere ordem de fases do currículo e completude. **Ainda não ligado à rota do aluno**: faltam pesquisa de expressões, diálogos, exercícios, manifestos de aula, Guardião, mapa conectado e revisão humana. Status WQC-09: em andamento.
+
+### Atualização 16/12/2026 (Gui aprovou o plano; áudio será gerado por ele no Studio)
+Feito: `src/lib/forest-study.ts` (fases, atividades e dicas EN-GB/EN-US/ES-ES, com variantes movie/favorite) e opção "3 · Floresta" no Laboratório de aulas do Studio (item `forest-lessons-lab`). Falta, nesta ordem: diálogos e composições por fase, atividades de referência e manifestos de aula (`validate:lessons`), inventário de áudio para o Studio, pesquisa de expressões (`expression-research.json`), 5 descobertas (extras, postais, fonética), Guardião e cena de resgate, Portas nível 2 e Caça ao Som nível 3, livros e curta, ambiência. Ativar a Floresta para alunos exige migração no servidor (pacote de ensino e rota do mundo), que Gui roda; não executei nada no servidor.

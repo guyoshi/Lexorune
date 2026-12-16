@@ -472,3 +472,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Floresta: banco de chunks e estimativa de áudio
 - Novo `src/lib/worlds/forest/content.ts` (9 fases EN/ES, 76/77 linhas), `tests/forest-bank.test.mjs` e estimativa de áudio ≈ 13.000 créditos no dossiê (sem geração). Banco ainda fora da rota do aluno; WQC-09 em andamento.
+
+## 2026-12-16 — Floresta: estudo no laboratório
+- Gui aprovou geração de áudio pelo Studio e a construção. `forest-study.ts` + opção Floresta no Laboratório de aulas + item de Studio `forest-lessons-lab`. Diálogos, manifestos, Guardião, extras, jogos, livros, curta e rota real do aluno (migração do servidor, a cargo de Gui) continuam pendentes.
