@@ -545,3 +545,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 - 16/12/2026 — Guardiões da Vila e da Floresta: arte e retratos recebidos (PNG íntegros em `assets/worlds/…/guardian`, WebP em `public/worlds/…/guardian`); Vila ligada em `guardian-scenes.ts`. Floresta fica sem cena até existirem o retrato de Hazel e o fundo. Migração de ativação da Floresta renomeada para `20261216175000` (colisão com `…170000_official_challenge_pass_70`).
 - I-042 (16/12/2026): lote 5 parte 1 (plano diário coerente com o mapa; mensagem da Vila).
+
+- 16/12/2026 — Cena do Guardião da Floresta ligada (`forest` em `guardian-scenes.ts`: Hazel resgatada, fundo de chegada, ponto no fim da trilha); Charlie resgatado já usa a arte nova. Falas e texto do atlas a revisar por Gui.

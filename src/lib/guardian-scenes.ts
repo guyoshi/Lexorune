@@ -31,6 +31,13 @@ export const GUARDIAN_SCENES:Record<string,GuardianScene>={
   resident:{image:"/worlds/02-village/lexovila/npc/charlie-rescued.webp",name:{en:"Charlie",es:"Chispín"}},
   lines:{en:{greeting:"I guard this place. I have a prisoner.",no:"No!",thanks:"Thank you! A friend is still in another world. I’m going back to Lexoville!"},es:{greeting:"Custodio este lugar. Tengo a alguien prisionero.",no:"¡No!",thanks:"¡Gracias! Un amigo sigue en otro mundo. ¡Me vuelvo a Lexovilla!"}},
   next:{pt:"Lexovila",en:"Lexoville",es:"Lexovilla"}
+ },
+ forest:{
+  id:"forest",background:"/worlds/03-forest/backgrounds/guardian-light.webp",map:"/worlds/03-forest/map/map.webp",spot:[92,44],
+  guardian:{image:"/worlds/03-forest/guardian/guardian.webp",portrait:"/worlds/03-forest/guardian/guardian-portrait.webp",name:{en:"The Clock Keeper",es:"El Guardián del Reloj"}},
+  resident:{image:"/worlds/03-forest/guardian/hazel-rescued.webp",name:{en:"Hazel",es:"Avellana"}},
+  lines:{en:{greeting:"I keep this clock. I have a prisoner.",no:"No!",thanks:"Thank you! Now the clock can move again!"},es:{greeting:"Cuido este reloj. Tengo a alguien prisionero.",no:"¡No!",thanks:"¡Gracias! ¡Ahora el reloj puede andar otra vez!"}},
+  next:{pt:"Floresta",en:"the Forest",es:"el Bosque"}
  }
 };
 export const guardianScene=(id?:string):GuardianScene=>GUARDIAN_SCENES[id||"island"]||GUARDIAN_SCENES.island;

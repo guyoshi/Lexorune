@@ -1,6 +1,6 @@
 # Guardião do Relógio de Madeira (Floresta)
 
-Status: desenho de texto aprovado para propor (16/12/2026: o desenho fica a critério da IA e Gui gera a imagem). Arte do Guardião e retrato entregues por Gui (16/12/2026) em public/worlds/03-forest/guardian; a cena (guardian-scenes.ts) ainda precisa do retrato de Hazel e do fundo.
+Status: desenho de texto aprovado para propor (16/12/2026: o desenho fica a critério da IA e Gui gera a imagem). Arte do Guardião e retrato entregues por Gui (16/12/2026) em public/worlds/03-forest/guardian; cena ligada em guardian-scenes.ts (Hazel resgatada e fundo de chegada entregues por Gui).
 
 ## Quem é
 Figura de madeira viva, do tamanho de um carvalho pequeno, com o tronco em forma de relógio solar. Dois galhos longos fazem os ponteiros; os olhos são duas luzes âmbar. Calmo e paciente, fala devagar e só testa o que o aluno aprendeu na Floresta e nos mundos anteriores. Nome em tela: **Guardião do Relógio** (PT) · **Clockwood Guardian** (EN) · **Guardián del Reloj de Madera** (ES).
