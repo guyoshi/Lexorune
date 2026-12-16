@@ -1,4 +1,9 @@
 # Changelog
+## 16/12/2026 — Seleção amarela também nas opções lilás
+- Em grades de opções (`.choices`), as opções pares têm fundo lilás; ao serem escolhidas, mantinham o lilás porque a regra de alternância vencia a regra de seleção. Agora seleção, `aria-pressed`, feedback de exercício e hover saem da alternância e seguem a cor de seleção da tela, igual às opções brancas.
+- Vale para cadastro (idiomas conhecidos), aulas, revisão e toda tela com `.choice`; regressão em `tests/choice-selection-yellow.test.mjs`.
+- Conferir no aparelho, claro e escuro (item "Interface e temas" do Estúdio).
+
 ## 16/12/2026 — Documentação: vistas de currículo unificadas e estado atualizado
 - Quatro apontadores iguais (`PHASE_CONTENT_EN/ES.md`, `CURRICULUM_EN/ES_PREA1_B2.md`) viram um só documento: `docs/pedagogy/CURRICULUM_VIEWS.md`, com os comandos de consulta por língua e vista.
 - Documentos ligados às rotas onde estavam órfãos: kit de mundo, modo de desempenho e checklist pré-lançamento no roteador; rota de servidor a partir do Guardião da Floresta.

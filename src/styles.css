@@ -884,7 +884,8 @@ button:disabled:not(.secondary):not(.text-button):not(.round-audio){opacity:1;ba
 .studio-stats>.studio-card:nth-child(even){background:var(--surface-3)}
 .studio-card details:nth-of-type(even){background:var(--surface-2)}
 :is(.panel,.phase-scene,.settings,.settings-content,.map-screen) :is(.side-card,.bag-card,.extra-library,.extra-session,.optional-path-list,.phase-detail):nth-of-type(even){background:var(--surface-3)}
-.choices .choice:nth-child(even):not(:disabled):not(.correct):not(.wrong){background:var(--surface-2)}
+/* Alternância lilás só em opção em repouso: selecionada, pressionada, com feedback ou em hover segue a regra comum (amarelo de seleção em .choice.selected). */
+.choices .choice:nth-child(even):not(:disabled):not(.correct):not(.wrong):not(.selected):not([aria-pressed=true]):not(.feedback-correct):not(.feedback-incorrect):not(:hover){background:var(--surface-2)}
 
 /* Shared compact secondary information/help/alert controls: consistent on every surface, including Studio. */
 button.tip-button, .lesson-fit button.tip-button, .practice button.tip-button{box-sizing:border-box;width:28px;min-width:28px;max-width:28px;height:28px;min-height:28px;max-height:28px;padding:0;margin:0;flex:none;border-radius:50%;box-shadow:none;line-height:1;display:inline-grid;place-items:center}
