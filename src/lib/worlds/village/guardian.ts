@@ -3,6 +3,7 @@
 import type {TargetLocale,Bilingual,CoreChunk} from "../../study/core.ts";
 import type {CheckTask} from "../island/reference-checkpoints.ts";
 import {villageStudyPhases} from "../../village-study.ts";
+import {dialogueChunk} from "../island/reference-dialogues.ts";
 const b=(pt:string,en:string):Bilingual=>({pt,en});
 export const villageGuardianId="village.boss";
 export const villageResidentId="dog";
@@ -32,7 +33,15 @@ export function villageGuardianReference(form:number,locale:TargetLocale):CheckT
  });
  const origin=f%2===0?speak("origin","v-origin","v-origin-q","Ficha: Brasil.","Profile: Brazil.","meetup"):speak("age","v-age","v-age-q","Ficha: 20.","Profile: 20.","meetup");
  const skills=f%2===0?speak("ability","v-yes-can","v-cook","Você sabe cozinhar.","You can cook.","cafe"):speak("ability","v-no-can","v-cook","Você não sabe cozinhar.","You cannot cook.","cafe");
+ // Recall from the Island (ADR-0022): taught earlier, asked again in every form.
+ const prior=(key:string,id:string,modality:CheckTask["modality"],prompt:Bilingual,scene:string):CheckTask=>({id:"village.guardian."+f+"."+key,phase:"village.identity",modality,chunk:dialogueChunk(id,locale),prompt,scene});
+ const priorSpeak=(key:string,id:string,q:string,pt:string,en:string)=>{const qc=dialogueChunk(q,locale);return {...prior(key,id,"speaking",b(pt,en),"meetup"),interaction:{audio:{en:qc.en,es:qc.es},cue:b(pt,en)}};};
+ const priorListen=(key:string,ids:readonly string[],slot:number):CheckTask=>{const id=ids[slot%ids.length],task=prior(key,id,"listening",b("Ouça e escolha o significado.","Listen and choose the meaning."),"meetup");const pivot=(f+key.length)%ids.length;return {...task,options:[...ids.slice(pivot),...ids.slice(0,pivot)].map(x=>dialogueChunk(x,locale))};};
+ const recallPairs=[["my-name","your-name","Diga seu nome.","Say your name."],["fine","how","Responda como você está.","Say how you are."],["my-name","your-name","Diga seu nome.","Say your name."],["fine","how","Responda como você está.","Say how you are."]] as const;
+ const rp=recallPairs[f];
  return [
+ priorSpeak("recall-speak",rp[0],rp[1],rp[2],rp[3]),
+ priorListen("recall-listen",["my-name","fine","thanks","how"],f),
  origin,
  listen("people",people,f,"meetup"),
  speak("name","v-name-letters","v-spell","Reserva: ANA.","Booking: ANA.","information"),
