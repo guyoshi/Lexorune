@@ -14,7 +14,7 @@ const alternatives:Record<string,Partial<Record<"en"|"es",readonly string[]>>>={
  "f-reading":{en:["I am reading a book right now"]},"f-wearing":{en:["She is wearing a red coat"]},
  "f-appointment":{en:["The appointment is at half past three","The appointment is at 3:30"]},
  "f-price-number":{en:["The ticket costs one hundred and twenty","The ticket costs one hundred twenty"]},
- "f-r-levanto":{es:["Yo me levanto a las siete"]}
+ "f-r-levanto":{es:["Yo me levanto a las siete"]},"f3-bus":{es:["Él toma el autobús"]}
 };
 export function forestStudyPhases(variant:TargetLocale):EarlyPhase[]{
  const es=variant.startsWith("es");

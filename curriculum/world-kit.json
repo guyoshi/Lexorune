@@ -7,6 +7,7 @@
     "WQC-03": [{"file": "curriculum/worlds/{folder}/en.json"}, {"file": "curriculum/worlds/{folder}/es.json"}],
     "WQC-09": [{"file": "src/lib/worlds/{id}/content.ts"}, {"file": "src/lib/worlds/{id}/reference-content.ts"}, {"file": "src/lib/worlds/{id}/reference-activities.ts"}, {"file": "src/lib/worlds/{id}/authoring.ts"}],
     "WQC-10": [{"file": "src/lib/worlds/{id}/audio-inventory.ts"}, {"file": "tests/{id}-audio-inventory.test.mjs"}, {"file": "tests/{id}-bank.test.mjs"}],
+    "WQC-10b": [{"command": "node --experimental-strip-types scripts/world-coverage.mjs {id}"}],
     "WQC-10a": [{"command": "npm run -s validate:expressions -- --world {id}"}],
     "WQC-11": [{"command": "npm run -s validate:lessons"}, {"command": "npx tsc --noEmit"}]
   },

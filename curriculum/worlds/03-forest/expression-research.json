@@ -697,15 +697,15 @@
         {
           "id": "f-core-bus-es",
           "expression": "Él coge el autobús.",
-          "meaning": "Dizer que alguém usa o ônibus; na Espanha o verbo usual é coger, e tomar é a alternativa neutra.",
+          "meaning": "Dizer que alguém usa o ônibus; em es-ES o verbo é coger (decisão de Gui, 16/12: usar a forma correta da variante, não a neutra).",
           "function": "Você conta como ele vai ao trabalho.",
           "register": "neutro",
           "phaseId": "forest.thirdperson",
           "classification": "core",
-          "status": "deferred",
+          "status": "selected",
           "frequency": {
             "status": "pending",
-            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. Decisão pendente de Gui: o conteúdo atual diz 'toma el autobús' (neutro e entendido na Espanha); 'coge' é o verbo usual lá segundo a RAE e dicionários, mas é evitado na América (es-MX congelado)."
+            "note": "Frequência oral não medida: exige corpus (CORPES XXI). Conteúdo alinhado à RAE (coger el autobús); 'tomar' segue entendido, mas não é o modelo ensinado em es-ES."
           },
           "evidence": [
             {

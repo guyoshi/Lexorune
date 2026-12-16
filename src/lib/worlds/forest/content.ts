@@ -201,7 +201,7 @@ export const forestBanks:readonly Bank[]=[
    [
     "f3-bus",
     "He takes the bus.",
-    "Él toma el autobús.",
+    "Él coge el autobús.",
     "Ele pega o ônibus.",
     "Third person: takes the bus",
     "Diga que ele pega o ônibus.",

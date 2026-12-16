@@ -502,3 +502,11 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — Kit de criação de mundo
 - `scripts/world-kit.mjs` + `curriculum/world-kit.json` + `docs/standards/WORLD_KIT.md` + `npm run world:kit`. Lê o checklist vivo (WQC), verifica o que existe por mundo, executa validações com `--run` e gera dossiê e esqueleto de pesquisa com `--scaffold`. Itens sem mapeamento ficam "manual". Teste em `tests/world-kit.test.mjs`.
+
+## 2026-12-16 — Floresta: Guardião, jogos, livros, roteiro, vídeos e checagem de cobertura
+- `src/lib/worlds/forest/guardian.ts` (4 formas × 3 variantes, 15 tarefas, 2 de recuperação anterior) + `docs/game/FOREST_GUARDIAN.md` (desenho e cena de resgate; imagem a gerar por Gui).
+- `src/lib/collections/forest-doors.ts` (Portas nível 2, eixo dia/hora) e `sound-hunt-3.ts` (5 pares: work/walk, hour/our, wear/where, sun/son, week/weak, mais combinações). Só lógica e testes; falta registrar o motor de interface. ES de Caça ao Som 3 fica como proposta não aprovada.
+- `src/lib/collections/hazel-books.ts`: *Hazel's Morning* / *La mañana de Avellana* e *The Park Day* / *Un día en el parque* (6 livros, 7 páginas, 3 perguntas), no catálogo; só abrem com as fases da Floresta liberadas.
+- Roteiro `docs/game/FILM_O_RELOGIO_ATRASADO.md` (sem produção) e `docs/game/FOREST_EXTERNAL_VIDEO_CANDIDATES.md` (direitos ainda por confirmar).
+- Novo WQC-10b: `scripts/world-coverage.mjs` confere recuperação de conhecimento anterior, revisão espaçada (FSRS) e falas do Lexo em todo mundo; o kit executa. Falas do Lexo agora cobrem Vila e Floresta; Floresta recupera Ilha e Vila em todo diálogo e no Guardião. FSRS segue vermelho nos mundos 1–3: proposta ADR-0022. Vila ainda sem recuperação anterior nos diálogos e no Guardião.
+- es-ES: `f3-bus` passa a "Él coge el autobús" (forma correta da variante); candidato `f-core-bus-es` selecionado.

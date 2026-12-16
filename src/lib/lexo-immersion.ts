@@ -2,10 +2,12 @@
 import {islandReferenceLessons} from "./worlds/island/reference-lessons.ts";
 import {regionalUnit} from "./worlds/island/reference-units.ts";
 import type {TargetLocale} from "./study/core.ts";
+import {villageStudyPhases} from "./village-study.ts";
+import {forestStudyPhases} from "./forest-study.ts";
 import type {LessonEvent} from "./review";
 import type {LexoLine} from "./lexo-lines";
 type Pair=readonly [string,string];
-type Entry={id:string;en:string;es:string;meaning:Pair;support:Pair;phase?:string;englishOnly?:boolean};
+type Entry={id:string;en:string;es:string;meaning:Pair;support:Pair;phase?:string;englishOnly?:boolean;world?:"village"|"forest"};
 // A phase package is authored with exact knowledge IDs; these are contextual practice lines, not time-dependent greetings.
 export const greetingImmersionEntries:readonly Entry[]=[
  {id:"hello",phase:"island.greet",en:"Hello!",es:"¡Hola!",meaning:["Olá!","Hello!"],support:["O mapa está esperando por nós.","The map is waiting for us."]},
@@ -25,7 +27,17 @@ const baseImmersionEntries:readonly Entry[]=[
 ];
 // Only previously recognised expressions are eligible; no new unlocks.
 const referenceEntries=new Map(islandReferenceLessons.flatMap(lesson=>lesson.units.map(unit=>[unit.chunk.id,{lesson,unit}] as const)));
-export const immersionEntries:readonly Entry[]=[...baseImmersionEntries,...[...referenceEntries.values()].filter(({unit})=>!baseImmersionEntries.some(e=>e.id===unit.chunk.id)).map(({lesson,unit}):Entry=>({id:unit.chunk.id,phase:lesson.phase,en:unit.chunk.en,es:unit.chunk.es,meaning:[unit.chunk.meaning.pt,unit.chunk.meaning.en],support:[unit.chunk.context.pt,unit.chunk.context.en]}))];
+const islandEntries:readonly Entry[]=[...baseImmersionEntries,...[...referenceEntries.values()].filter(({unit})=>!baseImmersionEntries.some(e=>e.id===unit.chunk.id)).map(({lesson,unit}):Entry=>({id:unit.chunk.id,phase:lesson.phase,en:unit.chunk.en,es:unit.chunk.es,meaning:[unit.chunk.meaning.pt,unit.chunk.meaning.en],support:[unit.chunk.context.pt,unit.chunk.context.en]}))];
+// Mundos 2 e 3: uma fala por chunk ensinado (contexto do próprio chunk), mostrada só com evidência exata de reconhecimento.
+// Texto da variante vem do banco de estudo do mundo (en-US, es-ES etc.); es-MX da Floresta segue congelado (I-084).
+const worldStudy:Record<"village"|"forest",(t:TargetLocale)=>ReturnType<typeof villageStudyPhases>>={village:t=>villageStudyPhases(t),forest:t=>forestStudyPhases(t)};
+const worldEntries:Entry[]=(["village","forest"] as const).flatMap(world=>worldStudy[world]("en-GB").flatMap(p=>p.chunks.map((c):Entry=>({id:c.id,phase:p.id,world,en:c.en,es:c.es,meaning:[c.meaning.pt,c.meaning.en],support:[c.context.pt,c.context.en]}))));
+const baseIds=new Set(islandEntries.map(x=>x.id));
+export const immersionEntries:readonly Entry[]=[...islandEntries,...worldEntries.filter(e=>!baseIds.has(e.id))];
+function worldPhrase(x:Entry,target:TargetLocale){
+ if(!x.world)return null;
+ try{const c=worldStudy[x.world](target).flatMap(p=>p.chunks).find(c=>c.id===x.id);return c?(target.startsWith("es-")?c.es:c.en):null;}catch{return null;}
+}
 // Exact chunks; not inferred from a completed phase, XP, exposure or other modalities.
 export function lexoRecognitionIds(events:readonly LessonEvent[],now:Date):string[]{
  const latest=new Map<string,LessonEvent>(),at=now.getTime();
@@ -35,5 +47,5 @@ export function lexoRecognitionIds(events:readonly LessonEvent[],now:Date):strin
 export function islandImmersionLines(target:string|undefined,locale:string,eligible:readonly string[]):LexoLine[]{
  if(!target||!["en-GB","en-US","es-ES","es-MX"].includes(target)||target.startsWith("en-")&&locale==="en-GB")return [];
  const i=locale==="en-GB"?1:0;
- return immersionEntries.filter(x=>eligible.includes(x.id)&&(!x.englishOnly||target.startsWith("en-"))).map(x=>{const ref=referenceEntries.get(x.id),regional=ref?regionalUnit(ref.unit,target as TargetLocale):null;const phrase=target.startsWith("es-")?regional?.es??x.es:regional?.en??x.en,support=x.support[i],translation=x.meaning[i];return {id:"practice:"+x.id+":immersion-v1",category:"practice",binding:x.id,text:phrase+" "+support,phrase,immersion:{support,translation}};});
+ return immersionEntries.filter(x=>eligible.includes(x.id)&&(!x.englishOnly||target.startsWith("en-"))).map(x=>{const ref=referenceEntries.get(x.id),regional=ref?regionalUnit(ref.unit,target as TargetLocale):null;const phrase=worldPhrase(x,target as TargetLocale)??(target.startsWith("es-")?regional?.es??x.es:regional?.en??x.en),support=x.support[i],translation=x.meaning[i];return {id:"practice:"+x.id+":immersion-v1",category:"practice",binding:x.id,text:phrase+" "+support,phrase,immersion:{support,translation}};});
 }

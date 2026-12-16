@@ -30,7 +30,7 @@ test("Forest dialogues and compositions use only taught chunks and have no gaps"
  for(const v of ["en-GB","en-US","es-ES"]){
   for(const p of forestStudyPhases(v)){
    const plan=dialoguePlan(p.id,v);assert.deepEqual(plan.unlearned,[],v+" "+p.id);
-   assert.equal(plan.turns.length,3,p.id);assert.ok(plan.turns.some(t=>t.kind==="speak"),p.id);
+   assert.equal(plan.turns.length,4,p.id);assert.ok(plan.turns.some(t=>t.kind==="speak"),p.id);
    for(const t of plan.turns)if(t.kind==="listen"){assert.ok(t.correct>=0&&t.correct<t.choices.length,p.id);assert.equal(t.audio.length>0,true,p.id);}
    const spec=compositionFor(p.id);assert.ok(spec,p.id);
    const known=new Set(plan.known);assert.ok(compositionAvailable(p.id,v,known),p.id);
