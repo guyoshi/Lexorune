@@ -39,7 +39,7 @@ for(const locale of ["en-GB","en-US","es-ES"]){
     assert.deepEqual(new Set(tasks.map(a=>a.kind)),new Set(["listen","repeat","recall","choose"]),p.id);
     for(const a of tasks){assert.ok(taught.has(a.chunk.id),a.id);assert.ok(villageReferencePrompt(p.id,a,locale,mode).pt);assert.ok(!a.id.includes("fixed-v1"));}
    }
-   const plan=dialoguePlan(p.id,locale);assert.deepEqual(plan.unlearned,[],p.id);assert.equal(plan.turns.length,3,p.id);assert.ok(plan.initiativeTurns>=1,p.id);
+   const plan=dialoguePlan(p.id,locale);assert.deepEqual(plan.unlearned,[],p.id);assert.equal(plan.turns.length,4,p.id);assert.ok(plan.initiativeTurns>=1,p.id);
    for(const t of plan.turns){assert.ok(turnAvailable(t,locale,plan.known),p.id);if(t.kind==="speak"){const first=t.answers[0],model=target(dialogueChunk(first,locale),locale);assert.equal(dialogueIntent(t,locale,model,plan.known),"correct",p.id+" "+first);}}
    const spec=compositionFor(p.id);assert.ok(compositionAvailable(p.id,locale,plan.known));assert.equal(checkComposition(p.id,locale,[target(dialogueChunk(spec.first[0],locale),locale),target(dialogueChunk(spec.second[0],locale),locale)]),true);
    if(requiresOverheard(p.id,locale)){const scenes=overheardForLesson(p.id,locale);assert.ok(scenes.length,p.id);assert.ok(scenes.every(s=>s.lines.every(x=>plan.known.has(x.id))));}
