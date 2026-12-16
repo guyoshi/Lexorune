@@ -41,9 +41,10 @@ test("forest, city and desert paintings are committed alongside island and villa
   assert.equal(bytes.toString("ascii",8,12),"WEBP");
  }
  assert.ok(readFileSync(new URL("../public/worlds/01-island/map/map.webp",import.meta.url)).length>100_000);
- const villagePath=read("src/VillageLandscape.tsx").match(/src="(\/worlds\/02-village\/map\/map[^"]*\.svg)"/)?.[1];
- assert.equal(villagePath,"/worlds/02-village/map/map-rooms-v2.svg");
- const village=read("public"+villagePath);assert.ok(village.length>10_000);assert.match(village,/<svg\b/);
+ const villagePath=read("src/VillageLandscape.tsx").match(/src="(\/worlds\/02-village\/map\/map\.webp)"/)?.[1];
+ assert.equal(villagePath,"/worlds/02-village/map/map.webp");
+ const village=readFileSync(new URL("../public"+villagePath,import.meta.url));
+ assert.ok(village.length>100_000);assert.equal(village.toString("ascii",0,4),"RIFF");assert.equal(village.toString("ascii",8,12),"WEBP");
 });
 
 test("Studio remembers the selected stage independently per world and locale",()=>{
