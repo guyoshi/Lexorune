@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-16 · Placar no desafio oficial
+- Tela de resultado do desafio mostra acertos/total e quantos faltam para os 70%, para não confundir "Vamos reforçar?" com aprovação.
+
 ## 16/12/2026 — Lexovila: lojas ocultas até o dono
 - Tabela loja → dono → mundo → fase-âncora aprovada por Gui em 16/12/2026; `docs/game/LEXOVILA_FREQUENTADORES.md` deixa de dizer "forma de desbloqueio ainda pendente" e registra a aprovação (marcos de vocabulário, proposta 16/12).
 - Na Lexovila do aluno, nenhuma loja aparece até o dono dela ser liberado por um marco de vocabulário (fase-âncora aprovada no servidor): market e library na Vila, cafe na Floresta, post na Cidade, hotel no Deserto, travel nas Montanhas (06), restaurant no Futuro (07), observatory no Oceano e workshop no Reino. **O mundo 1 (Ilha) não libera nenhuma loja** (decisão de Gui, 16/12, que retirou travel/restaurant da Ilha). Fachada, porta e interior não existem no mundo visível; a prévia do Studio (dono) continua vendo tudo.
