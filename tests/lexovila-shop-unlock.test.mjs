@@ -78,3 +78,11 @@ test("rendering, learner and notice follow the same gate and never use clicks or
  const unlockedSource=preview.slice(preview.indexOf("const unlocked="),preview.indexOf("const unlocked=")+220);
  assert.match(unlockedSource,/previewAll\?undefined/);
 });
+test("approved milestone table is recorded in the editorial decision and no stale pending wording remains",()=>{
+ const doc=read("docs/game/LEXOVILA_FREQUENTADORES.md");
+ assert.match(doc,/Tabela aprovada por Gui \(16\/12\/2026\)/);
+ assert.match(doc,/por marcos de vocabulário, proposta 16\/12/);
+ assert.doesNotMatch(doc,/forma de desbloqueio ainda pendente/);
+ assert.doesNotMatch(doc,/desbloqueio em aberto\)/);
+ for(const m of shopMilestones){assert.ok(doc.includes("| "+m.shop+" | "+m.world+" | `"+m.phase+"` |"),m.shop+" row missing from the decision doc");assert.ok(doc.includes(m.forms.join(", ")),m.shop+" forms missing");}
+});

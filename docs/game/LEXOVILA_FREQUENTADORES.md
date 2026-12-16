@@ -28,18 +28,19 @@ Cada sala tem 3 `npcSlots`. Os donos (`owners`) são moradores que já existem e
 
 Mínimo: 7 frequentadores novos. Recomendado: 1 em cada um dos 9 estabelecimentos (9 no total); até 2 em restaurant, cafe, market, library, hotel, workshop, post e observatory (16 no total). A travel só comporta frequentadores se os donos não ocuparem os 3 slots ao mesmo tempo.
 
-## Decisão (15/12/2026): 9 frequentadores, desbloqueio em aberto
+## Decisão (15/12/2026): 9 frequentadores (desbloqueio definido em 16/12)
 - Serão **9 frequentadores**, um por estabelecimento: restaurant, cafe, market, library, hotel, workshop, post, travel e observatory. A travel precisará de vaga, porque hoje os 3 slots são dos donos.
-- **Pendente:** como cada frequentador é desbloqueado. Opções ainda sem decisão: junto com a loja, por marco de progresso do aluno ou por mundo. Não implementar até o Gui decidir.
+- **Resolvido em 16/12/2026:** como cada frequentador é desbloqueado — por marcos de vocabulário, proposta 16/12 aprovada (ver Decisão 16/12 abaixo). As opções antes em aberto (junto com a loja, por marco de progresso do aluno ou por mundo) ficam superadas.
 - **Pendente:** nomes, espécies, arte e falas de cada um.
 
 ## Correção (15/12/2026): os 9 novos são os DONOS
 - Os **9 NPCs novos são os donos** dos 9 estabelecimentos, um por loja. Os 15 moradores com casa **deixam de ser donos** e passam a ser clientes/frequentadores que visitam os estabelecimentos.
 - Isso substitui a tabela de capacidade acima: cada loja passa a ter 1 dono novo, e os 3 `npcSlots` ficam para o dono e visitantes. O problema de vagas da travel deixa de existir.
-- A loja aparece quando o **dono** dela é desbloqueado (forma de desbloqueio ainda pendente).
+- A loja aparece quando o **dono** dela é desbloqueado — por marcos de vocabulário, proposta 16/12 aprovada (ver "Decisão (16/12/2026, Gui)" abaixo).
 - **Mudança futura de dados (não feita):** o campo `owners` de `public/worlds/02-village/lexovila/interiors/rooms.json` hoje lista moradores como donos (travel tem 3). Passará a apontar para o dono novo de cada loja. O arquivo é da outra sessão; só alterar com combinação.
 
 ## Decisão (16/12/2026, Gui): loja oculta até o marco de vocabulário do dono
+- **Tabela aprovada por Gui (16/12/2026):** o mapa loja → dono → mundo → fase-âncora abaixo foi aprovado e substitui a forma de desbloqueio que estava pendente desde 15/12 ("junto com a loja, por marco de progresso do aluno ou por mundo"). "Marco de vocabulário" = fase-âncora aprovada no servidor; não é clique, visita nem progresso genérico.
 - **Loja oculta:** nenhuma loja aparece na Lexovila do aluno enquanto o dono dela não for liberado. Lote, fachada, porta e interior não existem no mundo visível (`visibleLayout`/`facadeLots` em `src/lib/sanctuary/layout.ts`). Quem ainda não tem o marco vê o mapa sem essas lojas. O dono do Studio (prévia) vê todas, como já acontece com `previewAll`.
 - **Gatilho = marco de vocabulário:** cada loja tem um **dono** e uma **fase-âncora** por mundo, espalhada pelos mundos 1–9 (não todas na Vila). Mapa aprovado em `src/lib/sanctuary/shop-unlock.ts` (`shopMilestones`):
 

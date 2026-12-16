@@ -1,5 +1,6 @@
 # Changelog
 ## 16/12/2026 — Lexovila: lojas ocultas até o dono
+- Tabela loja → dono → mundo → fase-âncora aprovada por Gui em 16/12/2026; `docs/game/LEXOVILA_FREQUENTADORES.md` deixa de dizer "forma de desbloqueio ainda pendente" e registra a aprovação (marcos de vocabulário, proposta 16/12).
 - Na Lexovila do aluno, nenhuma loja aparece até o dono dela ser liberado por um marco de vocabulário (fase-âncora aprovada no servidor): travel e restaurant na Ilha, market e library na Vila, cafe na Floresta, post na Cidade, hotel no Deserto, observatory no Oceano e workshop no Reino. Fachada, porta e interior não existem no mundo visível; a prévia do Studio (dono) continua vendo tudo.
 - Ao liberar, aparece uma vez o aviso "Há um morador novo na Lexovila" (EN "There's a new resident in Lexoville", ES "Hay un residente nuevo en Lexovilla") no mesmo cartão do aviso de versão, sem forçar navegação.
 
