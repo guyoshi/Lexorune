@@ -10,3 +10,4 @@
 .official-more .official-heard{opacity:.65;font-style:italic;margin-left:.25rem}
 .dialogue-flash{display:flex;gap:6px;align-items:center;margin:0 0 6px;padding:6px 10px;border-radius:12px;font-weight:700;background:var(--feedback-correct-bg,#e3f5e7);color:var(--feedback-correct-fg,#2f7d46)}.dialogue-flash-incorrect,.dialogue-flash-note{background:#fff3d6;color:#6b4e00}.dialogue-flash .rune-icon{width:16px;height:16px}
 .creation-block{display:grid;gap:4px;margin:0 0 10px}.creation-block>strong{font-size:.95rem}
+.official-score{margin:.25rem 0 .5rem;font-size:1.05rem}
