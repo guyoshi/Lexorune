@@ -651,7 +651,7 @@
           "status": "selected",
           "frequency": {
             "status": "pending",
-            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. Evidência independente ainda insuficiente."
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. Evidência independente: 3 fontes (referência e contexto)."
           },
           "evidence": [
             {
@@ -659,7 +659,21 @@
               "url": "https://www.spanishdict.com/translate/What's%20the%20weather%20like%3F",
               "accessedOn": "2026-12-16",
               "finding": "Traduz 'What's the weather like?' como '¿Qué tiempo hace?', com exemplo 'Hace sol'.",
-              "limitations": "Fonte única; falta referência normativa independente (RAE ou equivalente)."
+              "limitations": "Dicionário bilíngue de tradução; não é referência normativa nem mostra a fala em contexto de Espanha."
+            },
+            {
+              "kind": "reference",
+              "url": "https://www.rae.es/gtg/oración-impersonal",
+              "accessedOn": "2026-12-16",
+              "finding": "Glossário da RAE: verbos de fenómenos atmosféricos formam oração impersonal (3ª pessoa do singular), a base de 'hace' na pergunta.",
+              "limitations": "Descreve a construção impessoal, não cita a pergunta '¿Qué tiempo hace?' literalmente."
+            },
+            {
+              "kind": "context",
+              "url": "https://videoele.com/Archivos/A2_Quetiempohace_actividad.pdf",
+              "accessedOn": "2026-12-16",
+              "finding": "Atividade A2 de ELE (videoele) tem o título '¿Qué tiempo hace?' e usa 'hace viento' e 'hay niebla' nas respostas.",
+              "limitations": "Material didático de espanhol como língua estrangeira, não fala espontânea; direitos de reuso não verificados (só consultado)."
             }
           ],
           "introduction": "Antes de sair, você pergunta como está o tempo.",
@@ -678,7 +692,7 @@
           "status": "selected",
           "frequency": {
             "status": "pending",
-            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. Evidência independente ainda insuficiente."
+            "note": "Frequência oral não medida: exige consulta a corpus (BNC/COCA ou CORPES XXI) fora do alcance desta sessão. Validação regional por dicionários, ainda sem revisão humana. Evidência independente: 3 fontes (referência e contexto)."
           },
           "evidence": [
             {
@@ -687,6 +701,13 @@
               "accessedOn": "2026-12-16",
               "finding": "Gramática RAE: 'levantarse' é pronominal; 'Yo me canso' ilustra o pronome concordando com o sujeito.",
               "limitations": "A página usa 'cansarse' como modelo, não 'levantarse'; o par levantar/levantarse é citado como exemplo de verbo com uso pronominal e não pronominal."
+            },
+            {
+              "kind": "context",
+              "url": "https://media-podcast.open.ac.uk/feeds/l140-en-rumbo/transcript/l140enrumbo04.pdf",
+              "accessedOn": "2026-12-16",
+              "finding": "Transcrição do curso En Rumbo (Open University): professora de Espanha diz 'Me levanto sobre las siete menos cuarto' ao contar a rotina.",
+              "limitations": "Usa hora aproximada ('sobre las siete menos cuarto'), não 'a las siete' exato; material de curso, uso apenas de consulta."
             }
           ],
           "introduction": "Você conta a hora em que se levanta.",
