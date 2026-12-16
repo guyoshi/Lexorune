@@ -121,7 +121,10 @@ export function planLessonReview(known:readonly string[],events:readonly LessonE
  const extraReady=extraReviewReadyAt(events,now),firstPending=new Set(ids.filter(id=>firstExtraRecallPending(id,events,extraReady.get(id)??Infinity,now)));
  const all:LessonReviewKey[]=ids.filter(id=>(!only||(typeof only==="string"?id===only:only.includes(id)))&&(!isExtraItemId(id)||!!only||(extraReady.get(id)??Infinity)<=now.getTime())).flatMap(item_id=>(!only&&firstPending.has(item_id)?["recognition"] as LessonModality[]:modalities).filter(modality=>!item_id.includes("-freq-")||modality==="writing"||modality==="recognition").map(modality=>({item_id,modality}))).filter(x=>!options?.exclude?.has(lessonKey(x)));
  const isPriority=(x:LessonReviewKey)=>!!(options?.priorityItems?.has(x.item_id)||options?.priorityKeys?.has(lessonKey(x)));
- let due=all.filter(x=>!!only||isPriority(x)||firstPending.has(x.item_id)||!m.has(lessonKey(x))||Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime());
+ // Em "só vencidas", uma modalidade ainda não praticada de um item recém-estudado não conta como vencida: espera o prazo do próprio item.
+ const firstSeen=new Map<string,number>();for(const e of events){const t=Date.parse(e.created_at);if(Number.isFinite(t))firstSeen.set(e.item_id,Math.min(firstSeen.get(e.item_id)??Infinity,t));}
+ const untouchedOk=(x:LessonReviewKey)=>!m.has(lessonKey(x))&&(!options?.dueOnly||!firstSeen.has(x.item_id)||now.getTime()-firstSeen.get(x.item_id)!>=day);
+ let due=all.filter(x=>!!only||isPriority(x)||firstPending.has(x.item_id)||untouchedOk(x)||(m.has(lessonKey(x))&&Date.parse(m.get(lessonKey(x))!.due_at)<=now.getTime()));
  const priority=(x:LessonReviewKey)=>{const r=m.get(lessonKey(x));return r?.last_result==="incorrect"?3:firstPending.has(x.item_id)?2:!r?0:1;};
  const modalityOrder:LessonModality[]=["writing","speaking","listening","recognition"];
  const activeErrors=(x:LessonReviewKey)=>{const e=episodes.get(lessonKey(x));return e?.active?e.occurrences:0;};
