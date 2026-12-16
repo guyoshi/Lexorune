@@ -449,3 +449,6 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 
 ## 2026-12-16 — 0.3.0
 - Cinco gates registrados no ledger; package.json, README, CHANGELOG e docs/releases/0.3.0.md atualizados. Sem anúncio ao usuário. Próxima: 0.4 (A1 completo).
+
+## 2026-12-16 — Análise de acervo e jogos por mundo
+- Novo `docs/game/ACERVO_E_JOGOS_POR_MUNDO.md`: proposta de livros/filmes por mundo, níveis por jogo e jogos novos até o Mundo 6, mais resumo da Floresta. Aguarda decisão de Gui; ordem de jogos acima não alterada.
