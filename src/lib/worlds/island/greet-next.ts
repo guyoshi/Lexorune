@@ -1,7 +1,7 @@
 // G03-2 staged greeting curriculum. Not imported by the learner route or server.
 // Candidate content revision, NOT a new route_version or a migration.
 import type {TargetLocale,SupportLocale,CoreChunk,EarlyActivity,StudyMode,Bilingual} from "../../study/core.ts";
-import {support,gradeActivity,normaliseStudyAnswer} from "../../study/core.ts";
+import {support,gradeActivity,normaliseStudyAnswer,minorStudySpelling} from "../../study/core.ts";
 import {earlyPhases} from "./content.ts";
 
 export const greetingContentRevision="greet-core-candidate-1";
@@ -81,6 +81,8 @@ export function greetingNaturalVariants(locale:TargetLocale,chunk:string):readon
  export function gradeCompactGreeting(a:EarlyActivity,locale:TargetLocale,answer:string){
   const result=gradeActivity(a,locale,answer);
   if(result!=="incorrect"||a.kind!=="recall"||!locale.startsWith("es"))return {result};
+  const spelling=minorStudySpelling(a,locale,answer);
+  if(spelling)return {result:"correct" as const,feedback_note:"spelling",corrected_form:spelling};
   const normal=normaliseStudyAnswer(answer);
   // Only omitted acute accents in these specific greeting phrases; no ñ or other transformations.
   const allowed=a.chunk.aliasesEs.find(x=>{const n=normaliseStudyAnswer(x);return /[áéíóú]/.test(n)&&n.replace(/[áéíóú]/g,ch=>({"á":"a","é":"e","í":"i","ó":"o","ú":"u"}[ch]!))===normal;});
