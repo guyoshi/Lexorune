@@ -6,7 +6,7 @@ button.round-audio.round-audio[data-pending="true"]{outline:2px solid var(--focu
 button.round-audio.round-audio:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 button.round-audio.round-audio:disabled{opacity:.55;cursor:not-allowed}
 button.round-audio.round-audio-record{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.pronunciation-actions button.round-audio,.lexo-compose button.round-audio,.knowledge-item button.round-audio,.chunk-switcher-title button.round-audio{margin:0}
+.pronunciation-actions button.round-audio,.pronunciation-row button.round-audio,.lexo-compose button.round-audio,.knowledge-item button.round-audio,.chunk-switcher-title button.round-audio{margin:0}
 .round-local-audio{display:inline-flex;align-items:center;gap:8px}.round-local-audio audio{display:none}
 .round-audio-hint{margin:4px 0;text-align:center;font-size:.78rem;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){button.round-audio.round-audio{transition:none}}
@@ -70,6 +70,8 @@ button.round-audio-record[data-active="true"] .record-activity i{animation:recor
 .audio-wave i[data-played="true"]{opacity:1}
 .audio-wave-active i{opacity:.55}
 .audio-wave-active i[data-played="true"]{opacity:1}
+/* Official oral challenges keep their own recorder contract inside the shared block. */
+.official-speech .pronunciation-actions{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;min-width:0}
 .speech-row>.round-audio-record{margin:0;flex:0 0 56px}.speech-row>.round-audio-play{margin:0;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;flex:0 0 44px}
 .speech-result-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.speech-result-actions:empty{display:none}
 .lexo-compose>.chat-action.round-audio-record{margin:0;flex-shrink:0}.lexo-compose>.chat-recording{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

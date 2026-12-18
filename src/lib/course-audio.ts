@@ -51,15 +51,17 @@ export function createCourseAudioPlayer({playbackTimeoutMs=30000,speechTimeoutMs
    if(context&&rate===1){try{
     const decoded=await context.decodeAudioData(await clip.arrayBuffer());
     if(!active())return;
-    if(waves){const peaks=channelWaveform(decoded.getChannelData(0));if(peaks.length)waves(peaks);}
-    if(context.state==="running"){clear(false);source=context.createBufferSource();source.buffer=decoded;source.connect(context.destination);source.onended=finish;timer=setTimeout(fallback,playbackTimeoutMs/rate);source.start();
+    if(context.state==="running"){
+     if(waves){const peaks=channelWaveform(decoded.getChannelData(0));if(peaks.length)waves(peaks);}
+     clear(false);source=context.createBufferSource();source.buffer=decoded;source.connect(context.destination);source.onended=finish;timer=setTimeout(fallback,playbackTimeoutMs/rate);source.start();
      if(sink){const started=context.currentTime,duration=Math.max(.05,decoded.duration);sink(0);progressTimer=setInterval(()=>{if(current===token)sink(Math.min(1,Math.max(0,(context.currentTime-started)/duration)));},90);}
      return;}
+    if(waves){const peaks=channelWaveform(decoded.getChannelData(0));if(peaks.length)waves(peaks);}
    }catch{if(!active())return;clear(false);}}
    if(!active())return;clear(false);url=URL.createObjectURL(clip);player=new Audio(url);applyMediaSpeed(player,rate);player.onended=finish;player.onerror=fallback;timer=setTimeout(fallback,playbackTimeoutMs/rate);
    if(waves)void waveformFromBlob(clip).then(peaks=>{if(peaks.length&&current===token)waves(peaks);}).catch(()=>{});
    await player.play();
-   if(sink&&current===token){sink(0);progressTimer=setInterval(()=>{const el=player,d=el?.duration;if(!el||!Number.isFinite(d)||d<=0)return;sink(Math.min(1,Math.max(0,el.currentTime/d)));},90);}
+   if(sink&&current===token){sink(0);progressTimer=setInterval(()=>{const el=player,d=el?.duration;if(!el||typeof d!=="number"||!Number.isFinite(d)||d<=0)return;sink(Math.min(1,Math.max(0,el.currentTime/d)));},90);}
   }catch{fallback();}})();
  }
  return {play,stop};

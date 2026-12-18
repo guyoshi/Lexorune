@@ -13,7 +13,7 @@ test("recorder defaults by pointer, offers contextual help on third short tap an
  assert.equal(recordingLimitMs("Hello!"),5000);assert.ok(recordingLimitMs("Could you tell me where the train station is?")>5000);assert.equal(recordingLimitMs("a ".repeat(100)),12000);assert.equal(recordingLimitMs(),12000);assert.equal(recordingLimitMs(["Hi","Could you tell me where the station is?"]),recordingLimitMs("Could you tell me where the station is?"));
  const hook=read("src/lib/use-hold-recording.ts"),css=read("src/round-audio.css");
  assert.match(hook,/attempts.current>=hintAfterAttempts/);assert.match(hook,/setHint\(false\)/);assert.match(hook,/recordingMode\(e.pointerType\)/);assert.match(hook,/if\(pointer==="hold"\)return/);assert.match(hook,/setEngaged\(false\)/);
- assert.match(css,/grid-template-columns:44px 56px 44px 44px/);assert.match(css,/record-mic-pulse/);assert.match(css,/record-gesture-hint\{position:absolute/);assert.match(css,/-webkit-tap-highlight-color:transparent/);assert.match(css,/prefers-reduced-motion:reduce/);
+ assert.match(css,/grid-template-columns:44px minmax\(0,1fr\) 44px 56px/);assert.match(css,/record-mic-pulse/);assert.match(css,/record-gesture-hint\{position:absolute/);assert.match(css,/-webkit-tap-highlight-color:transparent/);assert.match(css,/prefers-reduced-motion:reduce/);
  const practice=read("src/PronunciationPractice.tsx");assert.match(practice,/record-slot-model/);assert.match(practice,/recordingLimitMs\(phrase\)/);assert.doesNotMatch(practice,/className="round-audio-hint"/);
  assert.match(read("src/SettingsView.tsx"),/setRecordingMode/);assert.match(read("src/GuardianIntentSpeech.tsx"),/recordingLimitMs\(recordingExamples\)/);
 });
