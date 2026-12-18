@@ -32,3 +32,11 @@ export function phraseWaveform(phrase:string,count=WAVE_BARS){
 }
 // Real microphone RMS for the live recording line; the capture keeps its own frames.
 export function liveWaveLevel(rms:number){return Math.min(1,Math.max(0,Number.isFinite(rms)?rms*7:0));}
+// Playback position for an audio line. MediaRecorder clips (WebM/MP4) usually report
+// `duration: Infinity` until they are played to the end, so the measured capture length
+// keeps the learner line moving; a real finite duration always wins. Null when unknown.
+export function playbackFraction(currentTime:number,duration:number,fallbackSeconds=0){
+ const total=Number.isFinite(duration)&&duration>0?duration:Number.isFinite(fallbackSeconds)&&fallbackSeconds>0?fallbackSeconds:0;
+ if(!total||!Number.isFinite(currentTime)||currentTime<0)return null;
+ return Math.min(1,Math.max(0,currentTime/total));
+}

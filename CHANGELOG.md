@@ -1,4 +1,10 @@
 # Changelog
+## 2026-12-18 · Progresso da onda da própria gravação (clipe de MediaRecorder sem duração)
+- Relato de Gui: ao reproduzir a gravação do aluno, a onda da linha inferior não avançava como a do modelo. Causa: clipes do `MediaRecorder` (WebM no Chrome/Android, MP4 no iOS) não trazem duração no cabeçalho e reportam `duration: Infinity` até tocarem até o fim; o intervalo de progresso da linha 2 exigia `Number.isFinite(duration)` e nunca atualizava.
+- `src/lib/audio-waveform.ts` ganha `playbackFraction(currentTime, duration, fallbackSeconds=0)`: usa a duração real quando finita e, enquanto ela não existe, a duração medida da própria captura (`ownSeconds`, registrada no `onstop`); devolve `null` sem dados e limita o resultado a 0–1. Nada é simulado: o desenho das barras continua vindo do RMS real do microfone e dos picos decodificados do áudio gravado.
+- `src/PronunciationPractice.tsx` usa o helper no intervalo de 90 ms da linha da gravação e zera a medida ao descartar/regravar. Linha do modelo, gestos, permissões, avaliação, modo silencioso e recibos inalterados.
+- Testes em `tests/audio-waveform.test.mjs` (casos `Infinity`, `NaN`, zero, limite 0–1 e expressão do componente). Checklist `pronunciation` do Studio e `docs/game/DESIGN_SYSTEM.md` atualizados; conferência física em aparelho com Gui pendente.
+
 ## 2026-12-18 · Verificação de acesso sem erro no console do aluno comum
 - O 403 relatado por Gui no console (emulação mobile) era a sonda `action:"access"` do endpoint `studio`, chamada a cada login: para conta autenticada que não é a do criador o servidor respondia `403 {admin:false}` de propósito, e o app já tratava isso como aluno comum. Não era falha de áudio, de pronúncia nem de permissão do criador.
 - Funções `studio` e `course-audio` passam a responder `200 {admin:false}` às sondas somente-leitura (`access` e `plan`); toda ação real (snapshot, save, revisões, histórico de voz, geração de áudio etc.) continua `403` para não-criador. `src/lib/studio-access.ts` mantém a leitura do `403 {admin:false}` de implantações antigas.
