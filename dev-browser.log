@@ -1,0 +1,31 @@
+
+> lexorune@0.3.0 dev
+> vite --host 127.0.0.1
+
+
+  [32m[1mVITE[22m v7.3.7[39m  [2mready in [0m[1m541[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5173[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[2m15:31:29[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/study/core.ts[22m
+[2m15:31:33[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/study/core.ts[22m
+[2m15:31:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/worlds/island/greet-next.ts[22m
+[2m15:31:49[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/worlds/island/greet-next.ts[22m
+[2m15:31:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/worlds/island/greet-next.ts[22m
+[2m15:41:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/expanded-exercises.ts[22m
+[2m15:42:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/expanded-exercises.ts[22m
+[2m15:42:05[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/worlds/island/reference-compositions.ts[22m
+[2m15:42:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/worlds/island/reference-dialogues.ts[22m
+[2m15:42:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/worlds/island/reference-compositions.ts[22m
+[2m15:42:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/worlds/island/reference-dialogues.ts[22m
+[2m15:42:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/ExpressionDiscovery.tsx[22m
+[2m15:42:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/ExpressionDiscovery.tsx[22m
+[2m15:43:36[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/GreetingRevisionFlow.tsx[22m
+[2m15:43:50[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/study/revision-player.ts[22m
+[2m15:44:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/ExpressionDiscovery.tsx[22m
+[2m15:44:05[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/GreetingRevisionFlow.tsx[22m
+[2m15:44:11[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/study/revision-player.ts[22m
+[2m15:55:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/ExpandedExercise.tsx[22m
+[2m16:05:36[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/GreetingRevisionFlow.tsx[22m
+[2m16:05:39[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/GreetingRevisionFlow.tsx[22m
+[2m16:05:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/GreetingRevisionFlow.tsx[22m

@@ -1,0 +1,27 @@
+PASS island en-GB desktop island.greet
+PASS island en-GB mobile island.courtesy.1
+PASS island en-GB desktop island.courtesy.2
+PASS island en-GB mobile island.name.1
+PASS island en-GB desktop island.name.2
+PASS island en-GB mobile island.repair.1
+PASS island en-GB desktop island.repair.2
+PASS island en-GB mobile island.repair.3
+PASS island en-GB desktop island.state.1
+PASS island en-GB mobile island.state.2
+PASS island en-GB desktop island.identify.1
+PASS island en-GB mobile island.identify.2
+PASS island en-GB desktop island.have.1
+PASS island en-GB mobile island.have.2
+PASS island en-GB desktop island.have.3
+PASS island en-GB mobile island.need.1
+PASS island en-GB desktop island.need.2
+PASS island en-GB mobile island.need.4
+PASS island en-GB desktop island.need.3
+PASS island en-GB mobile island.location.1
+PASS island en-GB desktop island.location.2
+PASS island en-GB mobile island.location.3
+PASS island en-GB desktop island.help.1
+PASS island en-GB mobile island.help.2
+PASS island en-GB desktop island.help.3
+PASS en-GB desktop synthetic microphone capture / replay / deletion; no speech grading
+Validated 25 full preview journeys island en-GB using synthetic audio, explicit oral skips and simulated retention.
