@@ -54,10 +54,22 @@ button.round-audio-record[data-active="true"] .record-activity i{animation:recor
 @keyframes record-mic-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
 @keyframes record-indicator{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){button.round-audio.round-audio-record[data-active="true"] .rune-icon,button.round-audio-record[data-active="true"] .record-activity i{animation:none}.record-activity i{transform:none}}
-/* Always reserve the same model, mic, replay and delete slots. */
-.pronunciation-practice .pronunciation-actions{display:grid;grid-template-columns:44px 56px 44px 44px;grid-template-rows:64px;justify-content:center;align-items:center;gap:8px;min-height:64px;min-width:0}
-.pronunciation-actions>.round-audio-play:first-child{grid-column:1;grid-row:1}.pronunciation-actions>.round-audio-record{grid-column:2;grid-row:1}.pronunciation-actions>.round-audio-record+.round-audio-play{grid-column:3;grid-row:1}.pronunciation-actions>.pronunciation-delete{grid-column:4;grid-row:1;box-sizing:border-box;width:44px;min-width:44px;min-height:44px;height:44px;padding:0}
-.pronunciation-actions>.record-slot{grid-row:1;visibility:hidden;pointer-events:none}.pronunciation-actions>.record-slot-model{grid-column:1}
+/* Pronúncia: duas linhas alinhadas. Linha 1 = modelo (play + onda), linha 2 = gravação (play + onda + apagar + microfone).
+   Os slots existem sempre, então o microfone e os plays não mudam de lugar quando a gravação aparece. */
+.pronunciation-practice .pronunciation-rows{display:grid;gap:8px;min-width:0}
+.pronunciation-practice .pronunciation-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 56px;align-items:center;column-gap:8px;min-width:0;min-height:56px}
+.pronunciation-practice .pronunciation-row-model{grid-template-columns:44px minmax(0,1fr)}
+.pronunciation-practice .pronunciation-row>*{margin:0}
+.pronunciation-practice .pronunciation-row>.round-audio-play{margin:0;justify-self:center}
+.pronunciation-practice .pronunciation-row>.round-audio-record{margin:0;justify-self:end}
+.pronunciation-practice .pronunciation-row>.record-slot{display:block;visibility:hidden;pointer-events:none}
+.pronunciation-practice .pronunciation-row>.pronunciation-delete{box-sizing:border-box;display:inline-grid;place-items:center;width:44px;min-width:44px;min-height:44px;height:44px;padding:0;margin:0;border-radius:50%;justify-self:center;color:var(--ink)}
+.pronunciation-practice .pronunciation-row>.pronunciation-delete .rune-icon{width:20px;height:20px}
+.audio-wave{display:flex;align-items:center;gap:2px;height:44px;min-width:0;overflow:hidden;color:var(--accent)}
+.audio-wave i{flex:1 1 0;min-width:1px;max-width:6px;border-radius:2px;background:currentColor;opacity:.28;height:0}
+.audio-wave i[data-played="true"]{opacity:1}
+.audio-wave-active i{opacity:.55}
+.audio-wave-active i[data-played="true"]{opacity:1}
 .speech-row>.round-audio-record{margin:0;flex:0 0 56px}.speech-row>.round-audio-play{margin:0;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;flex:0 0 44px}
 .speech-result-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.speech-result-actions:empty{display:none}
 .lexo-compose>.chat-action.round-audio-record{margin:0;flex-shrink:0}.lexo-compose>.chat-recording{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
