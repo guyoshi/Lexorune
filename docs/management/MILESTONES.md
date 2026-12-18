@@ -3,6 +3,8 @@ Status: vigente — fonte central de ordem, próxima ação, metas e gates/evid�
 
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
 
+**Fala no desafio oficial (18/12/2026):** enunciado de pedido de água agora identifica a bebida, com cenário de café no desafio; expressão curta de cortesia pede apenas a expressão. Controle de reprodução local da própria gravação ao lado do microfone, aviso único na tentativa inconclusiva e autorização preservada. Respostas exatas reconhecidas com confiança moderada e baixa probabilidade de silêncio podem passar somente com idioma confirmado; erros exigem evidência forte. Sem modelo de resposta no desafio independente, sem alteração de gate ou nota. Reteste autenticado no aparelho necessário.
+
 **Banco/migrações (16/12/2026):** auditoria de produção detectou versões divergentes entre GitHub e Supabase, oito registros parciais/de diagnóstico do Guardião da Floresta e colisão de versão entre `learner_state` e a compatibilidade de áudio. Arquivos renomeados sem mudar SQL: `20261216180001_learner_state.sql` e `20261216185100_stage_village_guardian_disabled.sql` (minuto inválido corrigido). A correção `20261216190000_forest_route_after_village.sql` foi aplicada ao servidor. Preservados dados, gates e contratos de Guardiões desativados. A reconciliação do histórico é administrativa; não reaplicar DDL antigo. Próxima unidade pedagógica permanece P03-01.
 
 

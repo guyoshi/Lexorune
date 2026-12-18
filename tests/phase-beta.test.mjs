@@ -29,3 +29,16 @@ test("one authored phase bank covers four independent modalities, taught scope a
   }
  }
 });
+
+test("short exact answer with usable automatic recognition passes; weaker mistakes are inconclusive",()=>{
+ const locale="es-ES",bank=phaseBetaBank("island.courtesy",locale,"transfer");
+ const task=bank.find(t=>t.modality==="speaking"&&t.activity.chunk.id==="island-ref-water-please");
+ assert.ok(task);
+ const p=phaseBetaPublicTask(task,0,locale,"transfer");
+ assert.match(p.prompt.pt,/quer água/);assert.match(p.prompt.en,/want water/);assert.equal(p.scene,"cafe");
+ const moderate={...payload("Agua por favor","spanish"),segments:[{avg_logprob:-.6,no_speech_prob:.1,compression_ratio:1.1}]};
+ assert.equal(gradePhaseBetaSpeech(task,bank,locale,moderate,500),"correct");
+ assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,language:"portuguese"},500),"inconclusive");
+ assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,text:"Un café por favor"},500),"inconclusive");
+ assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,segments:[{avg_logprob:-.9,no_speech_prob:.1,compression_ratio:1.1}]},500),"inconclusive");
+});

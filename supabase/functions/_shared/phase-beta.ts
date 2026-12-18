@@ -32,7 +32,7 @@ export async function phaseBetaHash(bank:readonly PhaseBetaTask[]){
 export function phaseBetaPublicTask(task:PhaseBetaTask,ordinal:number,locale:TargetLocale,mode:PhaseBetaMode){
  const a=task.activity,isGreeting=task.lesson==="island.greet";
  const prompt=(ui:"pt-BR"|"en-GB")=>isGreeting?contextualGreetingPrompt(locale,mode,a,ui):referencePrompt(task.lesson,a,mode,ui);
- return {ordinal,modality:task.modality,scene:isGreeting?null:referenceScene(task.lesson,mode),cue:isGreeting?greetingContext(a.chunk.id,locale,mode,a.kind,a.id.endsWith(".extra")):null,
+ return {ordinal,modality:task.modality,scene:isGreeting?null:mode==="transfer"&&a.chunk.id==="island-ref-water-please"?"cafe":referenceScene(task.lesson,mode),cue:isGreeting?greetingContext(a.chunk.id,locale,mode,a.kind,a.id.endsWith(".extra")):null,
  prompt:task.modality==="speaking"||task.modality==="writing"?{pt:prompt("pt-BR"),en:prompt("en-GB")}:null,
  passage:task.modality==="reading"?target(a.chunk,locale):null,
  options:task.modality==="reading"||task.modality==="listening"?a.options.map(o=>o.meaning):[]};
@@ -52,9 +52,12 @@ export function gradePhaseBetaText(task:PhaseBetaTask,bank:readonly PhaseBetaTas
 export function gradePhaseBetaSpeech(task:PhaseBetaTask,bank:readonly PhaseBetaTask[],locale:TargetLocale,payload:unknown,elapsedMs:number):"correct"|"incorrect"|"inconclusive"{
  if(task.modality!=="speaking")return "inconclusive";
  const model="whisper-large-v3-turbo",d=betaAsrDiagnostic(model,payload,elapsedMs,locale);
- if(!betaStrongRecognition(d)||betaLanguageGate(true,[d],model,locale)!=="confirmed")return "inconclusive";
+ if(d.quality!=="usable"||betaLanguageGate(true,[d],model,locale)!=="confirmed")return "inconclusive";
  // A known contradictory authored expression can fail this beta task. Unknown
  // paraphrases or uncertain recognition never pass and never become a negative receipt.
  const result=gradeLessonSpeech(task.activity,locale,d.transcript,bank.map(t=>t.activity));
- return result==="unassessed"?"inconclusive":result;
+ // A usable exact authored answer with low silence may pass even when short speech
+ // has moderate confidence; require strong evidence for a negative receipt.
+ if(result==="correct"&&d.noSpeech!==null&&d.noSpeech<=.15)return "correct";
+ return result==="incorrect"&&betaStrongRecognition(d)?"incorrect":"inconclusive";
 }
