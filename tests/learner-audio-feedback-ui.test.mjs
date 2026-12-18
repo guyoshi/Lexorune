@@ -29,6 +29,6 @@ test("feedback distinguishes clear suggestion, uncertainty and no suggestion wit
  assert.match(s,/feedback.kind!=="no-signal"&&<p>/);
  assert.match(s,/if\(!lab&&pronunciationFeedback\(result,phrase\).kind==="no-signal"\)playSfx\("correctAlt"\)/);
  assert.match(read("src/lib/sfx.ts"),/correctAlt:file\("answer-correct-alt"\)/);
- assert.match(s,/não uma confirmação de pronúncia correta/);
+ assert.match(s,/Avaliação de pronúncia em desenvolvimento \(beta\)/);
  assert.doesNotMatch(s,/pronunciation-credits|Créditos do avaliador/);assert.match(read("src/SettingsView.tsx"),/settings-credits/);assert.match(read("src/SettingsView.tsx"),/pronunciada\/v2\/licenses\/README\.txt/);
 });

@@ -3,6 +3,10 @@ Status: vigente — fonte central de ordem, próxima ação, metas e gates/evid�
 
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
 
+**Cultura e variante (18/12/2026):** Gui aprovou culturas de outros países na variante estudada, identificando o contexto sem atribuir exclusividade indevida. Postal ES-ES da Ilha identifica a visita ao México na fala inicial; bem-vindo/a permanece vocabulário comum. Revisão humana e teste em aparelho pendentes.
+
+**Ajuda de pronúncia (18/12/2026):** texto da ajuda compartilhada simplificado para avaliação em desenvolvimento (beta), em PT/EN, conforme pedido de Gui. Sem alteração do avaliador ou dos resultados; validação em aparelho pendente.
+
 **Postal linear (18/12/2026):** Gui pediu vídeo → pergunta → prática, feedback por Lexo, navegação separada das alternativas e créditos em ícone de informação. Continuar fica disponível após resposta; erro mostra resposta correta, sem dar crédito de domínio. Rever vídeo preserva retorno ao quiz. Sem alteração nos recibos de vocabulário; teste real em aparelho e publicação pendentes.
 
 **Player e fluxo do postal (18/12/2026):** Gui pediu introdução do Lexo antes do vídeo, continuar diretamente à prática e controles compactos nos players do Cinema e do postal. Preferências avançadas recolhidas, mantendo legendas, tradução, repetição e acessibilidade. Validação visual em dispositivo e deploy pendentes.
