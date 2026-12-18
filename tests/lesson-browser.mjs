@@ -4,7 +4,8 @@
 import assert from "node:assert/strict";
 import {chromium,devices} from "playwright";
 import {islandReferenceLessons,referenceActivities} from "../src/lib/worlds/island/reference-lessons.ts";
-import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-context.ts";
+import {contextualGreetingActivities,greetingCueLabel,greetingMeaningCue} from "../src/lib/worlds/island/greeting-context.ts";
+import {comprehensionCue} from "../src/lib/learning-cues.ts";
 import {villageStudyPhases} from "../src/lib/village-study.ts";
 import {villageReferenceActivities} from "../src/lib/worlds/village/reference-activities.ts";
 import {islandLessonExpressions} from "../src/lib/natural-expressions.ts";
@@ -46,7 +47,7 @@ try{
  const fit=async(p)=>{const d=await p.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.w+2,JSON.stringify(d));};
  const steps=async(p,current,done)=>{await p.locator(`.phase-checklist li[data-step="${current}"].is-current`).waitFor();assert.equal(await p.locator(".phase-checklist li:visible").count(),3);assert.equal(await p.locator(".phase-checklist .is-done").count(),done);};
  const go=async(ctx,id,more="")=>{await ctx.p.goto(origin+"/tests/lesson-browser.html?variant="+variant+"&id="+id+"&theme="+(ctx.name==="mobile"?"dark":"light")+more);};
- const choice=async(p,a)=>{const i=a.options.findIndex(x=>x.id===a.chunk.id);assert.ok(i>=0,a.id);await p.locator(".choices.exercise-choices .choice").nth(i).click();};
+ const choice=async(p,a,id,mode)=>{assert.ok(a.options.some(x=>x.id===a.chunk.id),a.id);const meaning=a.kind==="listen"||id.startsWith("island.")&&mode!=="practice";const label=meaning?(id==="island.greet"?greetingCueLabel(greetingMeaningCue(a.chunk.id,variant),"pt-BR"):id.startsWith("island.")?comprehensionCue(a.chunk,variant,"pt-BR"):a.chunk.meaning.pt):target(a.chunk,variant);await p.locator(".choices.exercise-choices").getByRole("button",{name:label,exact:true}).click();};
  const compose=async(p,id)=>{
   const spec=compositionFor(id),forms=spec.first.flatMap(a=>spec.second.filter(b=>!spec.distinct||a!==b).map(b=>[target(dialogueChunk(a,variant),variant),target(dialogueChunk(b,variant),variant)])),answer=forms.find(lines=>checkComposition(id,variant,lines));
   assert.ok(answer,id+" composition");const labels=id==="island.greet"?["Cumprimentar","Despedir-se"]:["Frase 1","Frase 2"];for(const [i,label] of labels.entries())await p.getByLabel(label,{exact:true}).fill(answer[i]);await click(p,"Verificar");await p.getByText("Combinação reconhecida!",{exact:true}).waitFor();await click(p,"Continuar");
@@ -55,13 +56,13 @@ try{
   if(!requiresOverheard(id,variant))return;
   const scene=overheardForLesson(id,variant)[0];assert.ok(scene,id);
   await click(ctx.p,"Ouvir conversa");
-  await ctx.p.locator(".choices.exercise-choices .choice").nth(scene.correct).click();
+  await ctx.p.locator(".choices.exercise-choices").getByRole("button",{name:scene.choices[scene.correct].pt,exact:true}).click();
   await ctx.p.getByRole("status").filter({hasText:"Correto!"}).waitFor();
   await click(ctx.p,"Continuar");
  };
  const conversation=async(p,id)=>{
   const plan=dialoguePlan(id,variant);assert.ok(plan.turns.length>=2,id);
-  for(const turn of plan.turns){if(turn.kind==="listen"){await click(p,"Ouvir interlocutor");await p.locator(".choices.exercise-choices .choice").nth(turn.correct).click();}else await click(p,"Não posso gravar agora");}
+  for(const turn of plan.turns){if(turn.kind==="listen"){await click(p,"Ouvir interlocutor");await p.locator(".choices.exercise-choices").getByRole("button",{name:turn.choices[turn.correct],exact:true}).click();}else await click(p,"Não posso gravar agora");}
   await p.getByText("Interações verificadas:",{exact:false}).waitFor();await click(p,"Continuar");
  };
  const allIsland=["island.greet",...islandReferenceLessons.map(l=>l.id)];
@@ -72,8 +73,8 @@ try{
    if(i===0){if(mode==="practice")await steps(p,"lesson",0);else assert.equal(await p.locator(".phase-checklist").count(),0);}
    if(a.kind==="discover"){if(a.chunk.id==="my-name"&&mode==="practice"){const switcher=p.locator(".chunk-switcher");await switcher.getByText("Experimente trocar o nome",{exact:true}).waitFor();await switcher.getByRole("button",{name:"Leo",exact:true}).click();assert.equal(await switcher.getByRole("button",{name:"Leo",exact:true}).getAttribute("aria-pressed"),"true");assert.equal(await switcher.locator("strong").textContent(),variant.startsWith("es")?"Me llamo Leo.":"My name is Leo.");assert.equal(await p.locator(".language-shortcut").count(),0);await switcher.getByRole("button",{name:"Eva",exact:true}).click();assert.equal(await switcher.locator("strong").textContent(),variant.startsWith("es")?"Me llamo Eva.":"My name is Eva.");}if(i===0&&mode==="practice"){const key=await courseAudioKey(variant,target(a.chunk,variant)),start=ctx.requests.length;await click(p,"Ouvir");await p.waitForFunction(()=>!!document.querySelector("button[aria-label=\'Parar áudio\']")||!!document.querySelector("button[aria-label=\'Ouvir\']"));for(let n=0;n<40&&!ctx.requests.slice(start).some(x=>x.endsWith(key));n++)await p.waitForTimeout(25);assert.ok(ctx.requests.slice(start).some(x=>x.endsWith(key)),id+" actual course key request");await button(p,"Ouvir").waitFor();}await click(p,"Continuar");continue;}
    if(a.kind==="repeat"){await click(p,"Não posso gravar agora");continue;}
-   if(a.kind==="listen"){await click(p,"Ouvir");await choice(p,a);}
-   else if(a.kind==="choose")await choice(p,a);
+   if(a.kind==="listen"){await click(p,"Ouvir");await choice(p,a,id,mode);}
+   else if(a.kind==="choose")await choice(p,a,id,mode);
    else await p.getByLabel("Sua resposta",{exact:true}).fill(target(a.chunk,variant));
    await click(p,mode==="practice"?"Verificar":"Continuar");
    if(mode==="practice"){await p.locator('[data-feedback="true"]').waitFor();await click(p,"Continuar");}
@@ -99,8 +100,8 @@ try{
    await p.locator('[data-village-reference-stage="'+mode+'"] > progress[value="'+i+'"]').waitFor();
    if(a.kind==="discover"){await click(p,"Continuar");continue;}
    if(a.kind==="repeat"){await click(p,"Continuar sem avaliar fala");continue;}
-   if(a.kind==="listen"){await click(p,"Ouvir");await choice(p,a);}
-   else if(a.kind==="choose")await choice(p,a);
+   if(a.kind==="listen"){await click(p,"Ouvir");await choice(p,a,phase.id,mode);}
+   else if(a.kind==="choose")await choice(p,a,phase.id,mode);
    else await p.getByLabel("Sua resposta",{exact:true}).fill(target(a.chunk,variant));
    await click(p,"Verificar");await click(p,"Continuar");
   }
@@ -132,11 +133,11 @@ try{
   // Chromium fake device records a real MediaRecorder blob, not a human voice.
   for(const mc of world==="mic"?contexts:[contexts[0]]){
    const p=mc.p;await go(mc,"island.greet","&mic=1");await p.evaluate(()=>document.fonts.ready);
-   const rec=button(p,"Segure para gravar minha voz");await rec.waitFor();await rec.scrollIntoViewIfNeeded();const before=await rec.boundingBox();assert.ok(before);
-   let session=null;if(mc.name==="mobile"){session=await mc.c.newCDPSession(p);await session.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:before.x+before.width/2,y:before.y+before.height/2}]});}else{await rec.hover();await p.mouse.down();}
-   await button(p,"Solte para parar").waitFor();const during=await button(p,"Solte para parar").boundingBox();assert.ok(during&&Math.abs(before.x-during.x)<1&&Math.abs(before.y-during.y)<1,"microphone moved during capture "+JSON.stringify({before,during}));
-   await p.waitForTimeout(1000);if(session){await session.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await session.detach();}else await p.mouse.up();
-   const replay=button(p,"Ouvir minha gravação");await replay.waitFor();const after=await button(p,"Segure para gravar novamente").boundingBox();assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,"microphone moved after capture "+JSON.stringify({before,after}));
+   const mobile=mc.name==="mobile",rec=p.locator(".round-audio-record");await rec.waitFor();assert.equal(await rec.getAttribute("data-record-mode"),mobile?"hold":"tap");await rec.scrollIntoViewIfNeeded();const before=await rec.boundingBox();assert.ok(before);
+   let session=null;if(mc.name==="mobile"){session=await mc.c.newCDPSession(p);await session.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:before.x+before.width/2,y:before.y+before.height/2}]});}else await rec.click();
+   await p.locator('.round-audio-record[data-active="true"]').waitFor();const during=await rec.boundingBox();assert.ok(during&&Math.abs(before.x-during.x)<1&&Math.abs(before.y-during.y)<1,"microphone moved during capture "+JSON.stringify({before,during}));
+   await p.waitForTimeout(1000);if(session){await session.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await session.detach();}else await rec.click();
+   const replay=button(p,"Ouvir minha gravação");await replay.waitFor();assert.equal(await rec.getAttribute("data-active"),"false");const after=await rec.boundingBox();assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,"microphone moved after capture "+JSON.stringify({before,after}));
    await replay.click();await button(p,"Pausar gravação").waitFor();await click(p,"Pausar gravação");await click(p,"Apagar gravação");assert.equal(await replay.count(),0);console.log("PASS",variant,mc.name,"synthetic microphone capture / replay / deletion; no speech grading");
   }
  }

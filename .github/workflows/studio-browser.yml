@@ -366,7 +366,8 @@ jobs:
               await runBank('retention');
               await revised.getByRole('heading',{name:'Prévia concluída'}).waitFor();
               await revised.getByRole('button',{name:'Continuar',exact:true}).click();
-              assert.equal(await revised.locator('.phase-checklist .is-done').count(),5);
+              assert.equal(await revised.locator('.phase-checklist').count(),0);
+              await revised.getByText('Refazer etapas',{exact:true}).waitFor();
               await p.screenshot({path:'studio-'+name+'-greeting-complete.png',fullPage:true});
               await fit();
               await revised.getByRole('button',{name:'Voltar',exact:true}).click();
