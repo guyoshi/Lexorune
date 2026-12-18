@@ -1,13 +1,34 @@
 import {RuneIcon} from "./RuneIcon";
 import {useUi} from "./lib/i18n";
-import type {GuidedStep} from "./lib/phase-steps";
+import {lessonSteps,lessonStepState} from "./lib/phase-steps";
+import type {GuidedStep,LessonStep} from "./lib/phase-steps";
 import type {CoreChunk,TargetLocale} from "./lib/early-island";
 import {target,support} from "./lib/early-island";
 import "./stage-flow.css";
-export function PhaseChecklist({steps,current,finished,practiceOnly=false}:{steps:readonly GuidedStep[];current:GuidedStep;finished:readonly GuidedStep[];practiceOnly?:boolean}){
+export function PhaseChecklist({steps=lessonSteps,current,finished}:{steps?:readonly GuidedStep[];current:GuidedStep|null;finished:readonly GuidedStep[]}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const labels:Record<GuidedStep,string>={lesson:l("Aula","Lesson"),oral:l("Na vida real","Real life"),create:l("Crie frases","Make phrases"),challenge:practiceOnly?l("Verificação","Check"):l("Desafio","Challenge"),retention:l("Revisão","Review"),map:l("Mapa","Map")};
- return <ol className="phase-checklist" aria-label={l("Etapas da fase","Stage steps")}>{steps.map(s=><li key={s} aria-current={current===s?"step":undefined} className={finished.includes(s)?"is-done":current===s?"is-current":"is-pending"}><span aria-hidden="true">{finished.includes(s)?<RuneIcon name="check"/>:<span className="step-dot"/>}</span><span>{labels[s]}</span></li>)}</ol>;
+ const labels:Record<LessonStep,string>={lesson:l("Aula","Lesson"),oral:l("Na vida real","Real life"),create:l("Crie frases","Make phrases")};
+ const positions=lessonStepState(steps,current,finished);
+ if(!positions.length)return null;
+ return <ol className="phase-checklist lesson-step-progress" aria-label={l("Etapas da aula","Lesson steps")} aria-live="polite">
+ {positions.map(({step,state})=><li key={step} data-step={step} aria-current={state==="current"?"step":undefined} aria-label={labels[step]+" · "+(state==="current"?l("etapa atual","current step"):state==="done"?l("concluída","complete"):l("pendente","pending"))} className={"is-"+state}>
+ {state==="current"?<span className="lesson-step-name" key="label">{labels[step]}</span>:<span aria-hidden="true" className="lesson-step-mark" key={state}>{state==="done"?<RuneIcon name="check"/>:<span className="step-dot"/>}</span>}
+ </li>)}
+ </ol>;
+}
+export function PhaseLessonCount({completed,total}:{completed:number|null;total:number}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
+ return <div className="phase-lesson-count"><strong>{l(total===1?"1 aula":total+" aulas",total===1?"1 lesson":total+" lessons")}</strong><span role="status">{completed===null?l("Carregando…","Loading…"):l(completed+"/"+total+" concluídas",completed+"/"+total+" complete")}</span><progress value={completed??0} max={Math.max(1,total)} aria-label={l("Aulas concluídas nesta fase","Lessons completed in this stage")}/></div>;
+}
+export function PhaseChallengeCard({locked,passed=false,resume=false,onChallenge,onContinue,loading=false,label}:{locked:boolean;passed?:boolean;resume?:boolean;onChallenge:()=>void;onContinue?:()=>void;loading?:boolean;label?:string}){
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
+ const title=label??l("Desafio oficial da fase","Official stage challenge");
+ return <section className="phase-challenge-card" data-state={passed?"passed":locked?"locked":"ready"}>
+ <button type="button" className={locked||passed?"secondary phase-challenge-action":"phase-challenge-action"} disabled={locked||passed} onClick={onChallenge}>
+ <RuneIcon name={passed?"check":locked?"lock":resume?"play":"flag"}/><span>{resume&&!passed?l("Retomar desafio oficial","Resume official challenge"):title}</span>
+ </button>
+ {passed?<><p className="phase-challenge-note">{l("Fase aprovada!","Stage passed!")}</p>{onContinue&&<button type="button" onClick={onContinue}>{l("Continuar aventura","Continue adventure")}</button>}</>:<p className="phase-challenge-note">{loading?l("Conferindo seu progresso…","Checking your progress…"):locked?l("Conclua todas as aulas para desbloquear.","Complete all lessons to unlock."):l("Desafio liberado.","Challenge unlocked.")}</p>}
+ </section>;
 }
 export function StageCelebration({title,objective,items,variant,spelling,independent=false,positive=true,children,companion,kicker}:{title:string;objective:string;items:readonly CoreChunk[];variant:TargetLocale;spelling:boolean;independent?:boolean;positive?:boolean;children?:React.ReactNode;companion?:React.ReactNode;kicker?:string}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
