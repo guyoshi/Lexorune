@@ -34,3 +34,5 @@
 .learner-map .village-secret.revealed:not(.done)::before{background:#86674a;border-color:#ffebba}
 
 .film-loading{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#fff4e8;background:#142326}
+
+.postcard-video-wrap{position:relative}.postcard-credit-info{position:absolute;top:8px;right:8px;z-index:3}.postcard-quiz{display:grid;gap:12px}.postcard-quiz-navigation{display:grid;gap:10px;margin-top:clamp(48px,12vh,96px)}
