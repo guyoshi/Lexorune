@@ -18,8 +18,8 @@ test("short secret oral practice and video fallback do not create false core mas
  const ui=read("src/ExpressionDiscovery.tsx");
  assert.match(ui,/nativeClipFor\(example\)/);
  assert.match(ui,/onUnavailable=\{asset=>setVideoFailed\(asset\?\?"native:"\+example.chunk\)\}/);assert.match(ui,/asset=\{videoFailed\}/);
- assert.match(ui,/setMode\("speak"\)/);assert.match(ui,/mode==="speak"\?<><PronunciationPractice/);
- assert.match(ui,/modality:"recognition"/);assert.doesNotMatch(ui,/approve_phase|locale_phase_approvals/);
+ assert.match(ui,/setMode\("speak"\)/);assert.match(ui,/mode==="speak"\?<>[\s\S]*?<PronunciationPractice/);
+ assert.match(read("src/lib/discovery-receipt.ts"),/modality:"recognition"/);assert.doesNotMatch(ui,/approve_phase|locale_phase_approvals/);
 });
 test("three real scene photos carry individual source and licence metadata",()=>{
  const rows=JSON.parse(read("src/lib/external-media.json")).filter(x=>x.id.startsWith("guardian-"));

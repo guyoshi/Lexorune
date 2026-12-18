@@ -1,4 +1,6 @@
 import {useState} from "react";
+import "./room-experience.css";
+import {RuneCompanion} from "./RuneCompanion";
 import {FilmPlayer} from "./RoomCollection";
 import {postcardFilms} from "./lib/collections/postcard-films";
 import {useUi} from "./lib/i18n";
@@ -15,8 +17,8 @@ export function PostcardScreen({slot,variant,onClose}:{slot:string;variant:strin
  const q=targetQuestion?(variant==="es-ES"?spanishQuestions[slot]:[entry.quiz[1],entry.quiz[3],entry.quiz[5]]):[entry.quiz[n],entry.quiz[2+n],entry.quiz[4+n]];
  const voice=variant==="en-GB"?["Alba · University of Edinburgh","https://datashare.ed.ac.uk/handle/10283/3270","https://creativecommons.org/licenses/by/4.0/"]:variant==="en-US"?["LJ Speech · Linda Johnson","https://keithito.com/LJ-Speech-Dataset/","https://creativecommons.org/publicdomain/mark/1.0/"]:["Sharvard · University of Edinburgh","https://datashare.ed.ac.uk/handle/10283/574","https://creativecommons.org/licenses/by/3.0/"];
  return <section className="postcard-screen">
- {!quiz?<><FilmPlayer film={entry.film} initial={progress} save={patch=>setProgress(p=>({...p,...patch}))} active onClose={onClose} preferSupport/>
- <button type="button" onClick={()=>setQuiz(true)}>{l("Pergunta cultural","Cultural question")}</button></>:<section className="practice"><button type="button" className="text-button" onClick={()=>setTargetQuestion(x=>!x)}>{targetQuestion?l("Idioma de apoio","Support language"):l("Idioma estudado","Target language")}</button><h2 lang={targetQuestion?variant:locale}>{q[0]}</h2><div className="choices">{(slot.endsWith("01")?[false,true]:[true,false]).map(ok=><button type="button" key={String(ok)} disabled={answer===true} onClick={()=>setAnswer(ok)}>{q[ok?1:2]}</button>)}</div>
+ {!quiz?<><FilmPlayer film={entry.film} initial={progress} save={patch=>setProgress(p=>({...p,...patch}))} active onClose={onClose} preferSupport hideBack/>
+ <button type="button" onClick={()=>setQuiz(true)}>{l("Pergunta cultural","Cultural question")}</button></>:<section className="practice"><button type="button" className="text-button" onClick={()=>setTargetQuestion(x=>!x)}>{targetQuestion?l("Idioma de apoio","Support language"):l("Idioma estudado","Target language")}</button><RuneCompanion say={q?.[0]??entry.quiz[n]}/><div className="choices">{(slot.endsWith("01")?[false,true]:[true,false]).map(ok=><button type="button" key={String(ok)} disabled={answer===true} onClick={()=>setAnswer(ok)}>{(q??[entry.quiz[n],entry.quiz[2+n],entry.quiz[4+n]])[ok?1:2]}</button>)}</div>
  {answer!==null&&<p role="status">{answer?l("Isso mesmo!","That's right!"):l("Tente novamente ou reveja o filme.","Try again or watch again.")}</p>}
  <button type="button" className="secondary" onClick={()=>{setQuiz(false);setAnswer(null);}}>{l("Rever vídeo","Watch again")}</button>
  <button type="button" onClick={onClose}>{l("Continuar a prática","Continue practising")}</button></section>}

@@ -10,9 +10,9 @@ const en:readonly Contrast[]=[
  {id:"kit-fleece",words:["ship","sheep"],meaning:["navio / ovelha","ship / sheep"],tip:["/ɪ/ e /iː/ mudam de qualidade e geralmente de duração. Não basta esticar a mesma vogal.","/ɪ/ and /iː/ differ in quality and usually length. Do not merely stretch the same vowel."],phrase:"ship"}
 ];
 const es:readonly Contrast[]=[
- {id:"a-o",words:["casa","cosa"],meaning:["casa / coisa","house / thing"],tip:["Mantenha a diferença entre /a/ e /o/. Em hola, o h não tem som.","Keep /a/ and /o/ distinct. The h in hola is silent."],phrase:"Hola"},
- {id:"e-i",words:["peso","piso"],meaning:["peso / piso","weight / floor"],tip:["/e/ e /i/ são vogais diferentes. Não transforme automaticamente o e final em i.","/e/ and /i/ are different vowels. Do not automatically turn final e into i."],phrase:"peso"},
- {id:"a-e",words:["pasa","pesa"],meaning:["passa / pesa","passes / weighs"],tip:["As cinco vogais do espanhol mantêm contrastes importantes. Seseo e distinción são variantes legítimas.","Spanish's five vowels keep important contrasts. Seseo and distinción are legitimate varieties."],phrase:"pasa"}
+ {id:"a-o",words:["casa","cosa"],meaning:["casa / coisa","house / thing"],tip:["Em casa, abra mais a boca no primeiro som. Em cosa, arredonde os lábios.","In casa, open your mouth more for the first vowel. In cosa, round your lips."],phrase:"Hola"},
+ {id:"e-i",words:["peso","piso"],meaning:["peso / piso","weight / floor"],tip:["Em peso, o primeiro som é e; em piso, é i. Ouça a diferença.","In peso, the first vowel is e; in piso, it is i. Listen to the difference."],phrase:"peso"},
+ {id:"a-e",words:["pasa","pesa"],meaning:["passa / pesa","passes / weighs"],tip:["Em pasa, ouça o primeiro a. Em pesa, ouça o primeiro e.","Listen for the first a in pasa and the first e in pesa."],phrase:"pasa"}
 ];
 export function phoneticContrasts(locale:string):readonly Contrast[]{return locale==="en-GB"||locale==="en-US"?en:locale==="es-ES"||locale==="es-MX"?es:[];}
 const villageEn:readonly Contrast[]=[
