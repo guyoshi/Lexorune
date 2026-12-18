@@ -4,7 +4,7 @@ import {lessonIds,phaseFor,bankFor,revisionFor,taughtChunks,hashBank} from "./is
 import {expectedModality,gradeLessonSpeech} from "./lesson-assessment.ts";
 import {gradeClosedOral} from "./assessment-evidence.ts";
 import type {BetaAsrModel} from "./guardian-beta-hybrid.ts";
-import {betaAsrDiagnostic,betaLanguageGate,betaStrongRecognition} from "./guardian-beta-hybrid.ts";
+import {betaAsrDiagnostic,betaLanguageGate,betaStrongRecognition,betaTargetSpeechEvidence} from "./guardian-beta-hybrid.ts";
 import {contextualGreetingPrompt,greetingContext} from "../../../src/lib/worlds/island/greeting-context.ts";
 import {referencePrompt,referenceScene} from "../../../src/lib/worlds/island/reference-lessons.ts";
 import {target} from "../../../src/lib/early-island.ts";
@@ -32,7 +32,7 @@ export async function phaseBetaHash(bank:readonly PhaseBetaTask[]){
 }
 export function phaseBetaPublicTask(task:PhaseBetaTask,ordinal:number,locale:TargetLocale,mode:PhaseBetaMode){
  const a=task.activity,isGreeting=task.lesson==="island.greet";
- const prompt=(ui:"pt-BR"|"en-GB")=>isGreeting?contextualGreetingPrompt(locale,mode,a,ui):referencePrompt(task.lesson,a,mode,ui);
+ const prompt=(ui:"pt-BR"|"en-GB")=>mode==="transfer"&&task.modality==="speaking"&&a.chunk.id==="island-ref-water-please"?(ui==="pt-BR"?"Você está num balcão de café. Peça água ou café, com cortesia.":"You're at a café counter. Politely order water or coffee."):isGreeting?contextualGreetingPrompt(locale,mode,a,ui):referencePrompt(task.lesson,a,mode,ui);
  return {ordinal,modality:task.modality,scene:isGreeting?null:mode==="transfer"&&a.chunk.id==="island-ref-water-please"?"cafe":referenceScene(task.lesson,mode),cue:isGreeting?greetingContext(a.chunk.id,locale,mode,a.kind,a.id.endsWith(".extra")):null,
  prompt:task.modality==="speaking"||task.modality==="writing"?{pt:prompt("pt-BR"),en:prompt("en-GB")}:null,
  passage:task.modality==="reading"?target(a.chunk,locale):null,
@@ -50,12 +50,12 @@ export function gradePhaseBetaText(task:PhaseBetaTask,bank:readonly PhaseBetaTas
  const result=gradeClosedOral(value,aliases(a.chunk),bank.filter(t=>t.activity.chunk.id!==a.chunk.id).flatMap(t=>aliases(t.activity.chunk)));
  return result==="unassessed"?"inconclusive":result;
 }
-// A fresh attempt after an inconclusive one uses the more capable automatic ASR.
- // One provider request per recording; no target-language hint or expected-answer prompt.
+// A fresh attempt after an inconclusive one uses the more capable target-guided ASR.
+ // One target-guided provider request per recording; never provide the expected answer.
 export function phaseBetaSpeechModel(hasInconclusive:boolean):BetaAsrModel{return hasInconclusive?"whisper-large-v3":"whisper-large-v3-turbo";}
 type SpeechResult="correct"|"incorrect"|"inconclusive";
 type SpeechReason="checked"|"audio_uncertain"|"language_uncertain"|"phrase_uncertain";
-export function gradePhaseBetaSpeechDetailed(task:PhaseBetaTask,bank:readonly PhaseBetaTask[],locale:TargetLocale,payload:unknown,elapsedMs:number,model:BetaAsrModel=phaseBetaSpeechModel(false)):{result:SpeechResult;reason:SpeechReason;transcript:string|null}{
+export function gradePhaseBetaSpeechDetailed(task:PhaseBetaTask,bank:readonly PhaseBetaTask[],locale:TargetLocale,payload:unknown,elapsedMs:number,model:BetaAsrModel=phaseBetaSpeechModel(false),targetGuided=false):{result:SpeechResult;reason:SpeechReason;transcript:string|null}{
  const d=betaAsrDiagnostic(model,payload,elapsedMs,locale);
  const transcript=d.transcript?.slice(0,240)??null;
  const uncertain=(reason:SpeechReason)=>({result:"inconclusive" as const,reason,transcript});
@@ -63,14 +63,17 @@ export function gradePhaseBetaSpeechDetailed(task:PhaseBetaTask,bank:readonly Ph
  // Complete, explicitly authored Spanish water-order variants; the shared language
  // rule below applies only if the task-specific answer matches. Preserve bank/hash.
  const waterAliases=["Agua por favor","Água por favor","Quisiera agua por favor","Quiero agua por favor","Me da agua por favor","Un vaso de agua por favor","Quisiera un vaso de agua por favor","Me puede dar agua por favor","Por favor agua"];
- const extra=locale.startsWith("es")&&task.activity.chunk.id==="island-ref-water-please"&&gradeClosedOral(d.transcript,waterAliases,[],true)==="correct";
+ const coffeeAliases=locale.startsWith("es")?["Un café por favor","Café por favor","Por favor un café","Quisiera un café por favor","Quiero un café por favor","Me da un café por favor","Me puede dar un café por favor"]:["A coffee please","Coffee please","One coffee please","Please a coffee","I'd like a coffee please","Can I have a coffee please","Could I have a coffee please"];
+ const isWater=task.activity.chunk.id==="island-ref-water-please";
+ const extra=isWater&&(locale.startsWith("es")&&gradeClosedOral(d.transcript,waterAliases,[],true)==="correct"||task.activity.id.includes(".transfer.")&&gradeClosedOral(d.transcript,coffeeAliases,[],true)==="correct");
  const result=extra?"correct":gradeLessonSpeech(task.activity,locale,d.transcript,bank.map(t=>t.activity));
- if(betaLanguageGate(true,[d],model,locale,result==="correct")!=="confirmed")return uncertain("language_uncertain");
+ if(!targetGuided&&betaLanguageGate(true,[d],model,locale,result==="correct")!=="confirmed")return uncertain("language_uncertain");
+ if(targetGuided&&!betaTargetSpeechEvidence(d,locale,result==="correct"))return uncertain(d.quality==="usable"&&d.language&&d.coherence==="suspect"?"language_uncertain":"audio_uncertain");
  if(d.quality!=="usable")return uncertain("audio_uncertain");
  if(result==="correct"&&d.noSpeech!==null&&d.noSpeech<=.15)return {result:"correct",reason:"checked",transcript};
  if(result==="incorrect"&&betaStrongRecognition(d))return {result:"incorrect",reason:"checked",transcript};
  return uncertain(result==="correct"||result==="incorrect"?"audio_uncertain":"phrase_uncertain");
 }
-export function gradePhaseBetaSpeech(task:PhaseBetaTask,bank:readonly PhaseBetaTask[],locale:TargetLocale,payload:unknown,elapsedMs:number,model:BetaAsrModel=phaseBetaSpeechModel(false)):SpeechResult{
- return gradePhaseBetaSpeechDetailed(task,bank,locale,payload,elapsedMs,model).result;
+export function gradePhaseBetaSpeech(task:PhaseBetaTask,bank:readonly PhaseBetaTask[],locale:TargetLocale,payload:unknown,elapsedMs:number,model:BetaAsrModel=phaseBetaSpeechModel(false),targetGuided=false):SpeechResult{
+ return gradePhaseBetaSpeechDetailed(task,bank,locale,payload,elapsedMs,model,targetGuided).result;
 }

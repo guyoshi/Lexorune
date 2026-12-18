@@ -89,3 +89,19 @@ export function betaLanguageGate(automatic:boolean,diagnostics:readonly BetaAsrD
  if(locale.startsWith("en")&&rows.some(d=>/^(?:agua|agua por favor|por favor agua|agua por favor agua|quiero agua|quero agua|eu quero agua)$/.test(normalizeIntent(d.transcript)??"")))return "language_uncertain";
  return "confirmed";
 }
+
+// A target-language hint improves decoding, but the returned language label is not
+// independent LID. A guided receipt measures task-specific meaning from usable audio.
+export function targetSpeechLanguage(locale:string):"en"|"es" {
+ if(locale==="es-ES"||locale==="es-MX")return "es";
+ if(locale==="en-GB"||locale==="en-US")return "en";
+ throw Error("unsupported_target_language");
+}
+export function guideTargetSpeech(upload:FormData,locale:string){upload.set("language",targetSpeechLanguage(locale));}
+export function betaTargetSpeechEvidence(d:BetaAsrDiagnostic,locale:string,correct:boolean):boolean{
+ if(d.quality!=="usable"||d.coherence==="suspect"||d.noSpeech===null||d.noSpeech>.15||!correct&&!betaStrongRecognition(d))return false;
+ if(d.language&&betaLanguageEvidence(d,locale)==="other"&&!(correct&&sharedSpokenLanguage(d.transcript,locale,d.language)))return false;
+ // Preserve the known regression: guided English must not turn a Spanish/Portuguese request into evidence.
+ if(locale.startsWith("en")&&/^(?:agua|agua por favor|por favor agua|agua por favor agua|quiero agua|quero agua|eu quero agua)$/.test(normalizeIntent(d.transcript)??""))return false;
+ return true;
+}

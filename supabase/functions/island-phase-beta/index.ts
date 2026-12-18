@@ -2,7 +2,7 @@ import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {phaseBetaRevision,phaseBetaPhases,phaseBetaBank,phaseBetaHash,phaseBetaPublicTask,phaseBetaStimulus,gradePhaseBetaText,gradePhaseBetaSpeechDetailed,phaseBetaSpeechModel} from "../_shared/phase-beta.ts";
 import {uuid,localeOk} from "../_shared/island-revised-learning.ts";
 import {guardianWavDuration} from "../_shared/guardian-wav.ts";
-import {betaNearSilence} from "../_shared/guardian-beta-hybrid.ts";
+import {betaNearSilence,guideTargetSpeech} from "../_shared/guardian-beta-hybrid.ts";
 import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]),table="island_phase_beta_runs",attempts="island_phase_beta_audio_attempts";
 Deno.serve(async req=>{
@@ -87,10 +87,10 @@ Deno.serve(async req=>{
   const begin=Date.now();let checked:"correct"|"incorrect"|"inconclusive"|null=null;
   try{
    const upload=new FormData();upload.set("file",audio,"answer.wav");upload.set("model",model);upload.set("response_format","verbose_json");upload.set("temperature","0");
-   // Automatic language recognition; never provide the expected answer or force the target language.
+   guideTargetSpeech(upload,locale); // target locale from owned adventure, never the expected answer.
    const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
    await observeGroqQuota(model,response,x=>admin.from("lexorune_groq_quota_latest").upsert(x,{onConflict:"model"}));
-   if(response.ok){const body=await response.json();const evidence=gradePhaseBetaSpeechDetailed(task,bank,locale,body,Math.min(120000,Date.now()-begin),model);heard=evidence.transcript;checked=evidence.result;retryReason=evidence.reason;
+   if(response.ok){const body=await response.json();const evidence=gradePhaseBetaSpeechDetailed(task,bank,locale,body,Math.min(120000,Date.now()-begin),model,true);heard=evidence.transcript;checked=evidence.result;retryReason=evidence.reason;
     if(checked==="inconclusive")console.info("phase speech retry",model,retryReason);}
   }catch{}
   const settled=await admin.from(attempts).update({status:checked??"unavailable"}).eq("request_id",request).eq("user_id",uid).eq("run_id",row.id).eq("status","reserved").select("request_id").maybeSingle();

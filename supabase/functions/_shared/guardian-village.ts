@@ -38,6 +38,6 @@ export function gradeVillageSpeech(form:number,ordinal:number,locale:TargetLocal
  if(!(villageOralOrdinals as readonly number[]).includes(ordinal))return {result:"uncertain",reason:"audio_uncertain"};
  const text=providerTranscript(payload);if(text===null)return {result:"uncertain",reason:"audio_uncertain"};
  const t=officialTask(form,ordinal,locale),accepted=locale.startsWith("es")?[t.chunk.es,...t.chunk.aliasesEs]:[t.chunk.en,...t.chunk.aliasesEn];
- const v=gradeClosedOral(text,accepted);
+ const v=gradeClosedOral(text,accepted,[],true);
  return v==="correct"?{result:"correct",reason:"checked"}:{result:"uncertain",reason:"meaning_uncertain"};
 }

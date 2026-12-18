@@ -2,7 +2,7 @@ import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {gradeGuardianProviderAudio} from "../_shared/guardian-audio.ts";
 import {guardianIntentRevision,oralIntent} from "../_shared/guardian-intent.ts";
 import {guardianWavDuration} from "../_shared/guardian-wav.ts";
-import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,betaSemanticModel,betaAsrDiagnostic,betaAsrAgreement,betaNeedsSecond,betaOtherModel,betaIndirectWater,betaChooseRecognition,betaLanguageGate,betaLanguageEvidence} from "../_shared/guardian-beta-hybrid.ts";
+import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,betaSemanticModel,betaAsrDiagnostic,betaAsrAgreement,betaNeedsSecond,betaOtherModel,betaIndirectWater,betaChooseRecognition,betaLanguageGate,betaLanguageEvidence,betaTargetSpeechEvidence,guideTargetSpeech} from "../_shared/guardian-beta-hybrid.ts";
 import type {BetaSemanticVerdict,BetaAsrDiagnostic,BetaAsrModel} from "../_shared/guardian-beta-hybrid.ts";
 import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
 import {betaReferenceFixture,betaReferenceKey,betaReferenceFreeAllowed} from "../_shared/guardian-beta-reference.ts";
@@ -80,8 +80,9 @@ Deno.serve(async(req)=>{
  const compare=form.get("compareModels")==="true",requestedLanguage=form.get("asrLanguage");
  if((compare||requestedLanguage!==null)&&!(owner&&hybrid))return reply({error:"forbidden"},403);
  if(requestedLanguage!==null&&requestedLanguage!=="auto"&&requestedLanguage!=="guided")return reply({error:"invalid"},400);
- // No forced language for ordinary hybrid assessment. The guided setting is creator-only diagnostic.
- const automatic=hybrid&&requestedLanguage!=="guided";
+ // Learner recognition is guided by the target. Explicit creator comparison retains automatic/diagnostic modes.
+ const automatic=hybrid&&requestedLanguage==="auto";
+ const explicitDiagnostic=hybrid&&requestedLanguage==="guided";
  const fishCompare=form.get("compareFish")==="true";
  if(fishCompare&&(!owner||!hybrid||compare||form.get("fishConsent")!=="true"))return reply({error:"forbidden"},403);
  const fishKey=fishCompare?Deno.env.get("LEXORUNE_OPENROUTER_API_KEY")?.trim():null;
@@ -103,7 +104,7 @@ Deno.serve(async(req)=>{
   const configured=await admin.from("guardian_beta_attempts").update({asr_model:model}).eq("request_id",requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();if(configured.error||!configured.data)throw Error("ledger");
   async function recognise(which:BetaAsrModel){
    const start=Date.now();const upload=new FormData();upload.set("file",audio as File,"recording.wav");upload.set("model",which);upload.set("response_format","verbose_json");upload.set("temperature","0");
-   if(!hybrid||!automatic)upload.set("language",locale.startsWith("es")?"es":"en");
+   if(!automatic)guideTargetSpeech(upload,locale);
    const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(hybrid?15000:25000)});
    const snapshot=await observe(which,response);const data=response.ok?await response.json():null;
    const diagnostic=betaAsrDiagnostic(which,data,Date.now()-start,locale);diagnostics.push(diagnostic);
@@ -156,7 +157,7 @@ Deno.serve(async(req)=>{
     }catch{if(source==="fish_comparison")source=fishStage==="reservation"?"fish_ledger_unavailable":"fish_unavailable";}
     diagnostics.push({model:fishFreeModel,transcript:fishText,quality:fishText?"uncertain":"unavailable",avgLogprob:null,noSpeech:null,compression:null,elapsedMs:Date.now()-fishStart,language:null,providerCostUsd:fishCost,providerHttpStatus:fishHttpStatus,providerStage:fishStage});
     if(!fishText&&source==="fish_comparison")source="fish_unavailable";
-   }else if(hybrid&&betaLanguageGate(automatic,diagnostics,selectedModel,locale,result.result==="correct")!=="confirmed"){const gate=betaLanguageGate(automatic,diagnostics,selectedModel,locale,result.result==="correct");result=uncertain;source=gate;}
+   }else if(hybrid&&(explicitDiagnostic||automatic&&betaLanguageGate(true,diagnostics,selectedModel,locale,result.result==="correct")!=="confirmed"||!automatic&&!betaTargetSpeechEvidence(diagnostics.find(d=>d.model===selectedModel)!,locale,result.result==="correct"))){result=uncertain;source=explicitDiagnostic?"guided_diagnostic":"language_uncertain";}
    else if(hybrid&&betaIndirectWater(guardianForm,ordinal,locale,transcript)&&result.reason!=="audio_uncertain")result={result:"uncertain",reason:"meaning_uncertain"};
    else if(hybrid&&result.reason==="meaning_uncertain"&&transcript){const messages=betaSemanticMessages(guardianForm,ordinal,locale,transcript);if(messages){source="semantic_unavailable";if(await retry(betaSemanticModel)>0){source="semantic_rate_limit";}else try{semanticAttempted=true;const verdict=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:betaSemanticModel,messages,max_completion_tokens:256,reasoning_effort:"low",response_format:{type:"json_object"},temperature:0}),signal:AbortSignal.timeout(12000)});await observe(betaSemanticModel,verdict);if(verdict.status===429)source="semantic_rate_limit";if(verdict.ok){const d=await verdict.json();const count=(n:unknown)=>typeof n==="number"&&Number.isInteger(n)&&n>=0&&n<=10000?n:null;semanticInput=count(d.usage?.prompt_tokens);semanticOutput=count(d.usage?.completion_tokens);const judged=parseBetaSemantic(d.choices?.[0]?.message?.content);if(judged&&semanticInput!==null&&semanticOutput!==null){result=judged;source="semantic";if(judged.result==="incorrect"&&(!corroborated||judged.reason==="other_language")){result={result:"uncertain",reason:judged.reason==="other_language"?"audio_uncertain":"meaning_uncertain"};}}}}catch{/* preserve uncertain result; no retry */}}}
   }

@@ -54,8 +54,8 @@ Deno.serve(async req=>{
  if(b.action==="transcribe"){
   if(!asrEnabled)return reply({error:"asr_disabled"},409);
   if(!form||b.confirm!==true||!uuid(b.requestId)||!uuid(b.adventureId))return reply({error:"invalid"},400);
-  const a=await learnerDb.from("adventures").select("id").eq("id",b.adventureId).eq("user_id",uid).maybeSingle();
-  if(a.error)return reply({error:"adventure_unavailable"},503);if(!a.data)return reply({error:"adventure_forbidden"},403);
+  const a=await learnerDb.from("adventures").select("id,target_locale").eq("id",b.adventureId).eq("user_id",uid).maybeSingle();
+  if(a.error)return reply({error:"adventure_unavailable"},503);if(!a.data||!["en-GB","en-US","es-ES","es-MX"].includes(a.data.target_locale))return reply({error:"adventure_forbidden"},403);
   const audio=form.get("audio");if(!(audio instanceof File)||audio.size<64||audio.size>1000000)return reply({error:"invalid_audio"},400);
   const ext=asrFileExtension(audio.type);if(!ext)return reply({error:"invalid_audio"},400);
   const reservation=await admin.rpc("lexorune_ai_pilot_reserve",{p_user:uid,p_request:b.requestId,p_purpose:"transcription",p_tokens:1});
@@ -63,7 +63,7 @@ Deno.serve(async req=>{
   const start=Date.now();const configured=await admin.from("lexorune_ai_pilot_usage").update({model:asrModel,input_usd_per_million:0,output_usd_per_million:0,audio_usd_per_hour:0.04}).eq("request_id",b.requestId).eq("user_id",uid).select("request_id").maybeSingle();
   if(configured.error||!configured.data)return reply({error:"ledger_unavailable"},503);
   let text:string|null=null,seconds:number|null=null,ok=false;
-  try{const upload=new FormData();upload.set("file",audio,"recording."+ext);upload.set("model",asrModel);upload.set("response_format","verbose_json");upload.set("temperature","0");
+  try{const upload=new FormData();upload.set("file",audio,"recording."+ext);upload.set("model",asrModel);upload.set("response_format","verbose_json");upload.set("temperature","0");upload.set("language",a.data.target_locale.startsWith("es")?"es":"en");
    const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
    await observe(asrModel,response);
    if(response.ok){const data=await response.json();seconds=typeof data.duration==="number"&&Number.isFinite(data.duration)&&data.duration>=0?data.duration:null;text=cleanTranscript(data.text);ok=!!text;}

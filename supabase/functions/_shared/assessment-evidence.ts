@@ -14,10 +14,10 @@ export function normalizeOralAnswer(raw:unknown):string|null{
 // Reviewed complete expressions valid in more than one supported language. This is
 // NOT a language classifier: only a correct task-specific rubric match may use it.
 // Extend the list with reviewed full expressions; never infer overlap from cognates.
-const sharedEsPt=["agua","agua por favor","por favor agua","por favor","de nada","cafe","cafe por favor","por favor cafe","mapa","mapa por favor","por favor mapa","medico","medico por favor","ambulancia","ambulancia por favor","policia","policia por favor","restaurante"];
+const sharedEsPt=["agua","agua por favor","por favor agua","por favor","de nada","cafe","cafe por favor","por favor cafe","un cafe por favor","un cafe","por favor un cafe","mapa","mapa por favor","por favor mapa","medico","medico por favor","ambulancia","ambulancia por favor","policia","policia por favor","restaurante"];
 const sharedInternational=["hotel","taxi","pizza","internet","radio","chocolate","banana","hospital"];
 function spokenKey(raw:unknown):string|null{
- const n=normalizeOralAnswer(raw);return n?n.normalize("NFD").replace(/\p{M}/gu,""):null;
+ const n=normalizeOralAnswer(raw);return n?n.normalize("NFD").replace(/\p{M}/gu,"").replace(/^(um cafe)(?= por favor$|$)/,"un cafe").replace(/^por favor um cafe$/,"por favor un cafe"):null;
 }
 function sharedLanguages(raw:unknown):readonly string[]{
  const key=spokenKey(raw);

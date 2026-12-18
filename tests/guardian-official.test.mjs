@@ -86,7 +86,7 @@ test("beta replaces written Guardian checkpoint without bypassing the eleven pri
  assert.doesNotMatch(sql,/insert into public\.(guardian_rescues|locale_phase_approvals)/);
 });
 
-test("official Guardian and phase beta share unforced recognition and abstain on uncertain language",()=>{const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");for(const p of ["supabase/functions/guardian-official/index.ts","supabase/functions/_shared/phase-beta.ts"]){const code=read(p);assert.match(code,/betaStrongRecognition/);assert.match(code,/betaLanguageGate\(true/);assert.doesNotMatch(code,/upload\.set\("language"|upload\.set\("prompt"/);}assert.match(read("supabase/functions/guardian-official/index.ts"),/betaNearSilence\(wav\)/);});
+test("official Guardian and phase beta share target-guided speech and abstain on uncertain evidence",()=>{const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");for(const p of ["supabase/functions/guardian-official/index.ts","supabase/functions/_shared/phase-beta.ts"]){const code=read(p);assert.match(code,/betaStrongRecognition/);assert.match(code,/betaTargetSpeechEvidence/);assert.doesNotMatch(code,/upload\.set\("prompt"/);}assert.match(read("supabase/functions/guardian-official/index.ts"),/betaNearSilence\(wav\)/);});
 import {readFileSync as readMig} from "node:fs";
 test("rescue threshold: all 8 non-oral correct and at least 4 of 5 oral",()=>{
  const sql=readMig(new URL("../supabase/migrations/20261215001500_guardian_mastery_threshold.sql",import.meta.url),"utf8");

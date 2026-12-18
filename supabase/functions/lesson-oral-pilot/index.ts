@@ -1,5 +1,6 @@
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {lessonPilotTask,gradeLessonPilot,lessonPilotModel} from "../_shared/lesson-oral-pilot.ts";
+import {guideTargetSpeech} from "../_shared/guardian-beta-hybrid.ts";
 import {guardianWavDuration} from "../_shared/guardian-wav.ts";
 import {betaNearSilence} from "../_shared/guardian-beta-hybrid.ts";
 import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
@@ -40,7 +41,7 @@ Deno.serve(async req=>{
   const start=Date.now();let result:ReturnType<typeof gradeLessonPilot>|null=null;
   try{
    const upload=new FormData();upload.set("file",audio,"recording.wav");upload.set("model",lessonPilotModel);upload.set("response_format","verbose_json");upload.set("temperature","0");
-   // Automatic language recognition; no prompt with the desired answer, no retry.
+   guideTargetSpeech(upload,task.variant); // No prompt with the desired answer, no retry.
    const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
    await observeGroqQuota(lessonPilotModel,response,row=>admin.from("lexorune_groq_quota_latest").upsert(row,{onConflict:"model"}));
    if(response.ok)result=gradeLessonPilot(task,await response.json(),Math.min(120000,Date.now()-start));

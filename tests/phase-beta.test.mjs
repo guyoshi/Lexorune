@@ -36,11 +36,11 @@ test("short exact answer with usable automatic recognition passes; weaker mistak
  const task=bank.find(t=>t.modality==="speaking"&&t.activity.chunk.id==="island-ref-water-please");
  assert.ok(task);
  const p=phaseBetaPublicTask(task,0,locale,"transfer");
- assert.match(p.prompt.pt,/quer água/);assert.match(p.prompt.en,/want water/);assert.equal(p.scene,"cafe");
+ assert.match(p.prompt.pt,/água ou café/);assert.match(p.prompt.en,/water or coffee/);assert.equal(p.scene,"cafe");
  const moderate={...payload("Agua por favor","spanish"),segments:[{avg_logprob:-.6,no_speech_prob:.1,compression_ratio:1.1}]};
  assert.equal(gradePhaseBetaSpeech(task,bank,locale,moderate,500),"correct");
  assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,language:"portuguese"},500),"correct");
- assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,text:"Un café por favor"},500),"inconclusive");
+ assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,text:"Un café por favor"},500),"correct");
  assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,segments:[{avg_logprob:-.9,no_speech_prob:.1,compression_ratio:1.1}]},500),"inconclusive");
 });
 
@@ -56,7 +56,7 @@ test("retry uses independent automatic ASR with the same conservative language c
   const shared=sharedSpokenLanguage(phrase,locale,"portuguese");assert.equal(e.result,shared?"correct":"inconclusive");assert.equal(e.reason,shared?"checked":"language_uncertain");assert.equal(e.transcript,phrase);
  }
  assert.equal(gradePhaseBetaSpeechDetailed(task,bank,locale,payload("Agua por favor","spanish",.9),500,model).reason,"audio_uncertain");
- assert.equal(gradePhaseBetaSpeechDetailed(task,bank,locale,payload("Un café por favor","spanish"),500,model).result,"inconclusive");
+ assert.equal(gradePhaseBetaSpeechDetailed(task,bank,locale,payload("Un café por favor","spanish"),500,model).result,"correct");
 });
 
 test("shared speech requires a correct full expression, supported language pair and reliable audio",()=>{
@@ -64,7 +64,7 @@ test("shared speech requires a correct full expression, supported language pair 
   const bank=phaseBetaBank("island.courtesy",locale,"transfer"),task=bank.find(t=>t.modality==="speaking"&&t.activity.chunk.id==="island-ref-water-please");
   for(const model of ["whisper-large-v3","whisper-large-v3-turbo"]){
    assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload("Água, por favor.","Portuguese"),500,model),"correct");
-   for(const phrase of ["Não quero água","Quero água por favor","Café por favor","Por favor","Quisiera agua por favor","Água por favor agora"])assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload(phrase,"Portuguese"),500,model),"inconclusive",phrase);
+   for(const phrase of ["Não quero água","Quero água por favor","Por favor","Quisiera agua por favor","Água por favor agora"])assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload(phrase,"Portuguese"),500,model),"inconclusive",phrase);
    for(const language of ["english","french",null])assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload("Água, por favor.",language),500,model),"inconclusive");
    assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload("Água, por favor.","portuguese",.9),500,model),"inconclusive");
   }
@@ -72,3 +72,10 @@ test("shared speech requires a correct full expression, supported language pair 
  const locale="en-GB",bank=phaseBetaBank("island.courtesy",locale,"transfer"),task=bank.find(t=>t.modality==="speaking"&&t.activity.chunk.id==="island-ref-water-please");
  assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload("Água, por favor.","english"),500),"inconclusive");
 });
+
+test("target-guided speech accepts both authorised requests, not unrelated replies, in the café transfer only",()=>{for(const locale of locales){const es=locale.startsWith("es"),lang=es?"spanish":"english",bank=phaseBetaBank("island.courtesy",locale,"transfer"),task=bank.find(t=>t.modality==="speaking"&&t.activity.chunk.id==="island-ref-water-please"),model=phaseBetaSpeechModel(true);
+ for(const phrase of es?["Agua por favor","Un café por favor","Um café por favor","Café por favor"]:["Water please","A coffee please","Coffee please"]){assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload(phrase,lang),500,model,true),"correct",phrase);assert.notEqual(gradePhaseBetaSpeech(task,bank,locale,payload(phrase,lang,.9),500,model,true),"correct");}
+ if(es){assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload("Um café por favor","Portuguese"),500,model,true),"correct");assert.notEqual(gradePhaseBetaSpeech(task,bank,locale,payload("Quero água por favor","spanish"),500,model,true),"correct");}
+ for(const phrase of es?["No quiero agua","Dos cafés","Cerveza por favor"]:["I do not want water","Two coffees","Beer please"])assert.notEqual(gradePhaseBetaSpeech(task,bank,locale,payload(phrase,lang),500,model,true),"correct",phrase);
+ const ret=phaseBetaBank("island.courtesy",locale,"retention"),rt=ret.find(t=>t.modality==="speaking"&&t.activity.chunk.id==="island-ref-water-please");if(rt)assert.notEqual(gradePhaseBetaSpeech(rt,ret,locale,payload(es?"Un café por favor":"A coffee please",lang),500,model,true),"correct");
+}});
