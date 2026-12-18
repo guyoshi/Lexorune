@@ -1,4 +1,9 @@
 # Changelog
+## 2026-12-18 · Pronúncia em duas linhas de áudio (modelo e gravação)
+- `PronunciationPractice` (aulas, revisão, descobertas e prévia do Studio) passa a mostrar duas linhas alinhadas: play do modelo + onda sonora com progresso real; abaixo, play da gravação + onda + apagar + microfone. Antes de gravar aparece só o microfone, com os espaços reservados (nada se desloca).
+- Ondas usam dados reais: posição do player para o modelo (com picos decodificados do clipe quando disponíveis), RMS do microfone durante a captura e picos do áudio gravado depois. Removidas as barras aleatórias `pronunciation-activity`.
+- Lógica preservada (reconhecimento/avaliação, idioma-alvo, modo silencioso, permissões, pressionar/soltar no mobile, clique no desktop, limites, recibos, progresso); Guardiões e desafios oficiais mantêm seus contratos. Regras atualizadas em `AGENTS.md` 8b e `docs/game/DESIGN_SYSTEM.md`; checklist `pronunciation` no Studio.
+
 ## 2026-12-16 · Donos das lojas da Lexovila: nomes e espécies aprovados
 - Os 9 donos das lojas ganham espécie e nome aprovados por Gui (16/12/2026): girafa **Gira** (market), toupeira **Tomo** (library), galo **Ponto** (cafe), pombo **Selo** (post), feneco **Orelha** (hotel), andorinha **Ida** (travel), ursa **Mel** (restaurant), golfinha **Estrela** (observatory) e texugo **Troco** (workshop). Nomes PT com trocadilho próprio (não tradução do inglês); EN/ES em `src/lib/sanctuary/shop-owners.ts` (en-GB = en-US, es-ES = es-MX).
 - `rooms.json.owners` e `layout.json.owners` passam a apontar para o ID da espécie (giraffe, mole, rooster, pigeon, fennec, swallow, bear, dolphin, badger), igual ao `owner` de `shopMilestones`; `hotel-room` pertence ao feneco. Os 15 moradores seguem visitantes, donos só das próprias casas; a praça segue com `butterfly, raven`. Testes guardam donos e nomes; arte (sprite + rosto) continua pendente.
