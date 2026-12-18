@@ -3,6 +3,9 @@ Status: vigente — fonte central de ordem, próxima ação, metas e gates/evid�
 
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
 
+**Exploração de nomes (18/12/2026):** Gui aprovou preservar seleção de Ana/Leo/Eva, com título “Experimente trocar o nome” e sem o atalho redundante quando há demonstração. Sem alterar avaliação ou evidência. Teste no aparelho pendente.
+
+
 **Recuperação do postal (18/12/2026):** Gui relata tela de falha ao abrir postal mexicano. A origem específica não foi reproduzida; adicionada rota alternativa para reproduzir o renderer e áudio e opção de retentar a tela, preservando saída. Reprodução real no celular, legendas no fallback e publicação ainda pendentes.
 
 
