@@ -3,8 +3,8 @@
 // with Chromium's fake capture device, and a preview clock (not learner receipts).
 import assert from "node:assert/strict";
 import {chromium,devices} from "playwright";
-import {islandReferenceLessons,referenceActivities} from "../src/lib/worlds/island/reference-lessons.ts";
-import {contextualGreetingActivities,greetingCueLabel,greetingMeaningCue} from "../src/lib/worlds/island/greeting-context.ts";
+import {islandReferenceLessons,referenceActivities,referencePrompt} from "../src/lib/worlds/island/reference-lessons.ts";
+import {contextualGreetingActivities,contextualGreetingPrompt,greetingCueLabel,greetingMeaningCue} from "../src/lib/worlds/island/greeting-context.ts";
 import {comprehensionCue} from "../src/lib/learning-cues.ts";
 import {villageStudyPhases} from "../src/lib/village-study.ts";
 import {villageReferenceActivities} from "../src/lib/worlds/village/reference-activities.ts";
@@ -75,7 +75,7 @@ try{
    if(a.kind==="repeat"){await click(p,"Não posso gravar agora");continue;}
    if(a.kind==="listen"){await click(p,"Ouvir");await choice(p,a,id,mode);}
    else if(a.kind==="choose")await choice(p,a,id,mode);
-   else await p.getByLabel("Sua resposta",{exact:true}).fill(target(a.chunk,variant));
+   else {const expected=id==="island.greet"?contextualGreetingPrompt(variant,mode,a,"pt-BR"):referencePrompt(id,a,mode,"pt-BR",variant);assert.ok((await p.locator(".practice").innerText()).includes(expected),"writing step states the situation and the meaning: "+id+" "+mode+" "+a.chunk.id);await p.getByLabel("Sua resposta",{exact:true}).fill(target(a.chunk,variant));}
    await click(p,mode==="practice"?"Verificar":"Continuar");
    if(mode==="practice"){await p.locator('[data-feedback="true"]').waitFor();await click(p,"Continuar");}
   }

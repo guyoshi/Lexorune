@@ -1,6 +1,7 @@
 // Studio-only reference v3. Same vocabulary and practice bank; contextual transfer across modalities.
 import type {TargetLocale,StudyMode,EarlyActivity,SupportLocale} from "../../study/core.ts";
 import {compactGreetingActivities,compactGreetingPrompt,compactGreetingPreviewRevision} from "./greet-next.ts";
+import {productionCue} from "../../learning-cues.ts";
 export const contextualGreetingRevision="greet-reference-preview-3";
 export type ContextCue={scene:string;hour?:string;action:"arrive"|"leave"|"meet"|"wish"|"night";night?:boolean};
 export function greetingContext(id:string,locale:TargetLocale,mode:StudyMode,kind:EarlyActivity["kind"],extra=false):ContextCue{
@@ -46,5 +47,6 @@ export function contextualGreetingPrompt(locale:TargetLocale,mode:StudyMode,a:Ea
  if(mode==="practice"&&a.kind==="discover")return compactGreetingPrompt(locale,mode,a,ui);
  const cue=greetingContext(a.chunk.id,locale,mode,a.kind,a.id.endsWith(".extra"));
  const en=ui==="en-GB";
- return cue.action==="wish"?(en?"Wish them a good day.":"Deseje um bom dia."):cue.action==="leave"?(cue.hour?(en?"Say goodbye for the time of day.":"Despeça-se pelo horário."):(en?"Say a general goodbye.":"Despedida geral.")):cue.hour?(en?"Greet for the time of day.":"Cumprimente pelo horário."):(en?"Give a general greeting.":"Cumprimento geral.");
+ const text=cue.action==="wish"?(en?"Wish them a good day.":"Deseje um bom dia."):cue.action==="leave"?(cue.hour?(en?"Say goodbye for the time of day.":"Despeça-se pelo horário."):(en?"Say a general goodbye.":"Despedida geral.")):cue.hour?(en?"Greet for the time of day.":"Cumprimente pelo horário."):(en?"Give a general greeting.":"Cumprimento geral.");
+ return a.kind==="recall"?productionCue(a.chunk,locale,ui,text):text;
 }

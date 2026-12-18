@@ -1,8 +1,11 @@
 // G03-2 staged greeting curriculum. Not imported by the learner route or server.
 // Candidate content revision, NOT a new route_version or a migration.
 import type {TargetLocale,SupportLocale,CoreChunk,EarlyActivity,StudyMode,Bilingual} from "../../study/core.ts";
-import {support,gradeActivity,normaliseStudyAnswer,minorStudySpelling} from "../../study/core.ts";
-import {earlyPhases} from "./content.ts";
+import {support,gradeActivity} from "../../study/core.ts";
+import {gradeWritten} from "../../written-answer.ts";
+import {earlyPhases,variantOverrides} from "./content.ts";
+import {productionCue} from "../../learning-cues.ts";
+const authoredForm=(chunk:CoreChunk,locale:TargetLocale)=>variantOverrides[locale]?.[chunk.id]??(locale.startsWith("es")?chunk.es:chunk.en);
 
 export const greetingContentRevision="greet-core-candidate-1";
 export const greetingReleaseEnabled=false;
@@ -47,7 +50,8 @@ export function greetingActivities(locale:TargetLocale,mode:StudyMode):EarlyActi
 export function greetingPrompt(locale:TargetLocale,mode:StudyMode,activity:EarlyActivity,ui:SupportLocale):string{
  const unit=greetingSegments(locale).flat().find(u=>u.chunk.id===activity.chunk.id);
  if(!unit)throw Error("unknown staged greeting unit");
- return support(mode==="practice"?unit.prompts.teach:unit.prompts[mode],ui);
+ const text=support(mode==="practice"?unit.prompts.teach:unit.prompts[mode],ui);
+ return activity.kind==="recall"?productionCue(activity.chunk,locale,ui,text):text;
 }
 export function gradeGreetingCandidate(activity:EarlyActivity,locale:TargetLocale,answer:string){
  return gradeActivity(activity,locale,answer);
@@ -67,8 +71,8 @@ export function compactGreetingActivities(locale:TargetLocale,mode:StudyMode):Ea
  return old.filter(a=>mode!=="practice"||!["listen","choose"].includes(a.kind)||chosen.has(a.kind+":"+a.chunk.id)).map(a=>({...a,id:a.id.replace(greetingContentRevision,compactGreetingPreviewRevision),chunk:a.chunk.id==="bye"?{...a.chunk,aliasesEn:[...a.chunk.aliasesEn,"See you","See you later"]}:a.chunk}));
 }
 export function compactGreetingPrompt(locale:TargetLocale,mode:StudyMode,a:EarlyActivity,ui:SupportLocale){
- if(mode==="practice"&&a.chunk.id==="morning")return ui==="en-GB"?"At 8 am, greet someone using the time of day.":"Às 8h, cumprimente alguém de acordo com o horário.";
- if(mode==="practice"&&a.chunk.id==="bye")return ui==="en-GB"?"You are leaving. Give a general farewell.":"Você está indo embora. Despeça-se sem desejar algo específico.";
+ const authored=mode==="practice"&&a.chunk.id==="morning"?(ui==="en-GB"?"At 8 am, greet someone using the time of day.":"Às 8h, cumprimente alguém de acordo com o horário."):mode==="practice"&&a.chunk.id==="bye"?(ui==="en-GB"?"You are leaving. Give a general farewell.":"Você está indo embora. Despeça-se sem desejar algo específico."):null;
+ if(authored!==null)return a.kind==="recall"?productionCue(a.chunk,locale,ui,authored):authored;
  return greetingPrompt(locale,mode,a,ui);
 }
 export function greetingNaturalVariants(locale:TargetLocale,chunk:string):readonly string[]{
@@ -77,14 +81,9 @@ export function greetingNaturalVariants(locale:TargetLocale,chunk:string):readon
  return [];
 }
 
- // Restricted spelling feedback for already authored greeting aliases only.
- export function gradeCompactGreeting(a:EarlyActivity,locale:TargetLocale,answer:string){
-  const result=gradeActivity(a,locale,answer);
-  if(result!=="incorrect"||a.kind!=="recall"||!locale.startsWith("es"))return {result};
-  const spelling=minorStudySpelling(a,locale,answer);
-  if(spelling)return {result:"correct" as const,feedback_note:"spelling",corrected_form:spelling};
-  const normal=normaliseStudyAnswer(answer);
-  // Only omitted acute accents in these specific greeting phrases; no ñ or other transformations.
-  const allowed=a.chunk.aliasesEs.find(x=>{const n=normaliseStudyAnswer(x);return /[áéíóú]/.test(n)&&n.replace(/[áéíóú]/g,ch=>({"á":"a","é":"e","í":"i","ó":"o","ú":"u"}[ch]!))===normal;});
-  return allowed?{result:"correct" as const,feedback_note:"spelling",corrected_form:allowed}:{result};
+ // Written recall graded by the single shared policy; a spelling variant is correct with a note.
+ export function gradeCompactGreeting(a:EarlyActivity,locale:TargetLocale,answer:string,other:readonly string[]=[]){
+  const accepted=[authoredForm(a.chunk,locale),...(locale.startsWith("es")?a.chunk.aliasesEs:a.chunk.aliasesEn)];
+  if(a.kind!=="recall"){const result=gradeActivity(a,locale,answer);return {result};}
+  return gradeWritten(answer,accepted,{locale,other});
  }

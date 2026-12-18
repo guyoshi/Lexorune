@@ -1,5 +1,5 @@
 import {guardianReference} from "../../../src/lib/worlds/island/reference-checkpoints.ts";
-import {normaliseStudyAnswer} from "../../../src/lib/study/core.ts";
+import {gradeWritten} from "../../../src/lib/written-answer.ts";
 import type {TargetLocale} from "../../../src/lib/study/core.ts";
 export const officialRevision="island-guardian-audio-v2";
 export const officialLocale=(v:unknown):v is TargetLocale=>typeof v==="string"&&["en-GB","en-US","es-ES","es-MX"].includes(v);
@@ -25,5 +25,8 @@ export function gradeOfficialText(form:number,ordinal:number,locale:TargetLocale
  if(t.modality==="speaking")throw Error("audio required");
  if(t.modality==="listening"){if(typeof value!=="number"||!Number.isInteger(value)||!t.options?.[value])throw Error("option");return t.options[value].id===t.chunk.id?"correct":"incorrect";}
  if(typeof value!=="string"||!value.trim()||value.length>240)throw Error("answer");
- return (locale.startsWith("es")?[t.chunk.es,...t.chunk.aliasesEs]:[t.chunk.en,...t.chunk.aliasesEn]).some(a=>normaliseStudyAnswer(a)===normaliseStudyAnswer(value))?"correct":"incorrect";
+ // Official checkpoint: strict rubric through the shared written-answer policy.
+ // Surface differences (case, spacing, punctuation) never invalidate the answer; the
+ // spelling layer is not applied here because this gate has no orthography note channel.
+ return gradeWritten(value,(locale.startsWith("es")?[t.chunk.es,...t.chunk.aliasesEs]:[t.chunk.en,...t.chunk.aliasesEn]),{locale,strict:true}).result==="correct"?"correct":"incorrect";
 }

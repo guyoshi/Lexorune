@@ -4,6 +4,7 @@ import {normaliseStudyAnswer,support} from "../../study/core.ts";
 import {referenceUnit,regionalUnit} from "./reference-units.ts";
 import {villageReferenceScene} from "../village/reference-activities.ts";
 import {greetingSegments} from "./greet-next.ts";
+import {productionCue} from "../../learning-cues.ts";
 const b=(pt:string,en:string):Bilingual=>({pt,en});
 type Lesson={id:string;phase:string;title:Bilingual;objective:Bilingual;scenes:readonly [string,string,string];units:ReturnType<typeof referenceUnit>[];oralId:string;createIds:readonly [string,string]};
 const L=(phase:string,part:number,pt:string,en:string,objPt:string,objEn:string,scenes:Lesson["scenes"],ids:string[],oral:string,create:string[]):Lesson=>({id:"island."+phase+"."+part,phase:"island."+phase,title:b(pt,en),objective:b(objPt,objEn),scenes,units:ids.map(referenceUnit),oralId:referenceUnit(oral).chunk.id,createIds:[referenceUnit(create[0]).chunk.id,referenceUnit(create[1]).chunk.id]});
@@ -40,7 +41,7 @@ export function referenceLessonFromRevision(revision:unknown){return typeof revi
 export function referenceChunks(id:string,locale:TargetLocale){return referenceLesson(id)?.units.map(u=>regionalUnit(u,locale))??[];}
 export function referencePhaseChunks(phase:string,locale:TargetLocale){return phase==="island.greet"?greetingSegments(locale).flat().map(x=>x.chunk):[...new Map(islandReferenceLessons.filter(l=>l.phase===phase).flatMap(l=>referenceChunks(l.id,locale)).map(c=>[c.id,c])).values()];}
 export function referenceScene(id:string,mode:StudyMode){if(id.startsWith("village."))return villageReferenceScene(id);const l=referenceLesson(id);return l?.scenes[mode==="practice"?0:mode==="transfer"?1:2]??"information";}
-export function referencePrompt(id:string,a:EarlyActivity,mode:StudyMode,ui:SupportLocale){const current=referenceLesson(id),earlier=islandReferenceLessons.slice(0,islandReferenceLessons.findIndex(l=>l.id===id));const u=current?.units.find(u=>u.chunk.id===a.chunk.id)??(mode==="retention"?earlier.flatMap(l=>l.units).find(u=>u.chunk.id===a.chunk.id):undefined);const greeting=mode==="retention"?greetingSegments("en-GB").flat().find(u=>u.chunk.id===a.chunk.id):undefined;return support(u?mode==="practice"?u.chunk.context:mode==="transfer"?u.transfer:u.retention:greeting?.prompts.retention??a.chunk.context,ui);}
+export function referencePrompt(id:string,a:EarlyActivity,mode:StudyMode,ui:SupportLocale,variant:TargetLocale){const current=referenceLesson(id),earlier=islandReferenceLessons.slice(0,islandReferenceLessons.findIndex(l=>l.id===id));const u=current?.units.find(u=>u.chunk.id===a.chunk.id)??(mode==="retention"?earlier.flatMap(l=>l.units).find(u=>u.chunk.id===a.chunk.id):undefined);const greeting=mode==="retention"?greetingSegments("en-GB").flat().find(u=>u.chunk.id===a.chunk.id):undefined;const context=support(u?mode==="practice"?u.chunk.context:mode==="transfer"?u.transfer:u.retention:greeting?.prompts.retention??a.chunk.context,ui);return a.kind==="recall"?productionCue(a.chunk,variant,ui,context):context;}
 export function referenceActivities(id:string,locale:TargetLocale,mode:StudyMode):EarlyActivity[]{
  const l=referenceLesson(id);if(!l)throw Error("unknown reference lesson");
  const chunks=referenceChunks(id,locale),isEs=locale.startsWith("es"),norm=normaliseStudyAnswer;

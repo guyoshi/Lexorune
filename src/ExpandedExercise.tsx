@@ -48,7 +48,7 @@ function ExpandedExerciseStep({task,variant,onDone,progress,lessonId}:{task:Expa
   const next=(i:number)=>player.current.play(task.audio![i],variant,s=>{if(token!==seq.current)return;if(s==="played"&&i+1<task.audio!.length)next(i+1);else setAudio(s);});next(0);
  }
  function check(value:string){
-  if(result)return;setAnswer(value);setResult(readFallback?"unassessed":compareExpandedAnswer(task,value));stop();
+  if(result)return;setAnswer(value);setResult(readFallback?"unassessed":compareExpandedAnswer(task,value,variant));stop();
  }
  const ready=!task.audio?.length||audio==="played"||readFallback;
  const isDictation=task.model==="smart-dictation";

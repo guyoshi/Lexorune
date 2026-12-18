@@ -1,5 +1,5 @@
 import type {TargetLocale,Bilingual} from "../../study/core.ts";
-import {normaliseStudyAnswer} from "../../study/core.ts";
+import {gradeWritten} from "../../written-answer.ts";
 import {villageCompositions} from "../village/reference-content.ts";
 import {forestCompositions} from "../forest/reference-content.ts";
 import {dialogueChunk,taughtDialogueIds} from "./reference-dialogues.ts";
@@ -74,7 +74,7 @@ export function compositionPattern(id:string,variant:TargetLocale):string|undefi
 }
 export function checkComposition(id:string,variant:TargetLocale,lines:string[],repertoire?:ReadonlySet<string>):boolean{
  const spec=compositionFor(id);if(!spec||lines.length!==2)return false;
- const matches=(keys:string[],line:string)=>keys.filter(k=>{return compositionVariants(id,variant,k,repertoire).some(a=>normaliseStudyAnswer(a)===normaliseStudyAnswer(line));});
+ const matches=(keys:string[],line:string)=>keys.filter(k=>gradeWritten(line,compositionVariants(id,variant,k,repertoire),{locale:variant}).result==="correct");
  const first=matches(spec.first,lines[0]),second=matches(spec.second,lines[1]);
  return first.some(a=>second.some(b=>!spec.distinct||a!==b));
 }

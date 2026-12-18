@@ -1,6 +1,6 @@
 // I-099: reusable editorial candidates. Content and UI are separate from receipts.
 // No generated answer, remote grading, personal data or automatic template approval.
-import {normaliseStudyAnswer} from "./study/core.ts";
+import {writtenSurface,gradeWritten} from "./written-answer.ts";
 import type {Bilingual,CoreChunk,TargetLocale} from "./study/core.ts";
 import {target} from "./early-island.ts";
 import {greetingSegments} from "./worlds/island/greet-next.ts";
@@ -30,10 +30,9 @@ export function expandedLessons(variant:TargetLocale):ExpandedLesson[]{
  ];
 }
 export type ExpandedVerdict="correct"|"incorrect"|"compare"|"unassessed";
-export function compareExpandedAnswer(task:Pick<ExpandedTask,"mode"|"expected"|"open">,answer:string):ExpandedVerdict{
- const n=normaliseStudyAnswer(answer);
- if(!n||task.mode==="blocked")return "unassessed";
- if(task.expected.some(x=>normaliseStudyAnswer(x)===n))return "correct";
+export function compareExpandedAnswer(task:Pick<ExpandedTask,"mode"|"expected"|"open">,answer:string,locale?:string):ExpandedVerdict{
+ if(!writtenSurface(answer)||task.mode==="blocked")return "unassessed";
+ if(gradeWritten(answer,task.expected,{locale}).result==="correct")return "correct";
  // A finite answer list is not a semantic oracle.
  return task.open?"compare":"incorrect";
 }

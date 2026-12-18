@@ -1,6 +1,6 @@
 // Studio reference only. Every interlocutor phrase and response comes from the taught bank.
 import type {TargetLocale,CoreChunk,Bilingual} from "../../study/core.ts";
-import {normaliseStudyAnswer} from "../../study/core.ts";
+import {gradeWritten} from "../../written-answer.ts";
 import {referenceUnit,regionalUnit} from "./reference-units.ts";
 import {greetingSegments,greetingNaturalVariants} from "./greet-next.ts";
 import {gradeClosedOral} from "../../../../supabase/functions/_shared/assessment-evidence.ts";
@@ -54,7 +54,7 @@ export function dialogueTurn(id:string,index:number,locale:TargetLocale,previous
  if(index!==1||!previousAnswer)return turn;
  const first=dialogueTurns(id)[0];
  if(first?.kind!=="speak")return turn;
- const recognised=first.answers.find(key=>{const c=dialogueChunk(key,locale);const aliases=locale.startsWith("es")?[c.es,...c.aliasesEs]:[c.en,...c.aliasesEn];return aliases.some(a=>normaliseStudyAnswer(a)===normaliseStudyAnswer(previousAnswer));});
+ const recognised=first.answers.find(key=>{const c=dialogueChunk(key,locale);const aliases=locale.startsWith("es")?[c.es,...c.aliasesEs]:[c.en,...c.aliasesEn];return gradeWritten(previousAnswer,aliases,{locale}).result==="correct";});
  if(!recognised)return turn;
  if(id==="island.state.1"&&["sad","not-well","tired"].includes(recognised))
   return s(["sorry"],["thanks","and-you","how"],"A conversa continua.","The conversation continues.");
