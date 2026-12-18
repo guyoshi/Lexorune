@@ -1,6 +1,7 @@
-import {ExerciseChoices} from "./ExerciseControls";
+import {StandardLessonTemplate} from "./StandardLessonTemplate";
+import type {TargetLocale} from "./lib/study/core";
+import {useSilent} from "./SilentMode";
 import {LexoLoading} from "./LexoTransition";
-import {RoundAudioButton} from "./RoundAudioButton";
 import {useBackLayer} from "./lib/use-back-history";
 import {writingFeedback} from "./lib/writing-feedback";
 import {playFeedback,playSfxOnce} from "./lib/sfx";
@@ -21,6 +22,7 @@ import {phaseContent} from "./lib/phase-content";
 export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:Adventure;onExit:()=>void;onMission?:()=>void;onPersonalise:()=>void}){
  const {t,locale}=useUi(),text=lessonText[supportLanguage(locale)];
  const content=phaseContent(PHASE_ID,CONTENT_VERSION)!;
+ const [recordedStep,setRecordedStep]=useState<string|null>(null),silent=useSilent(adventure);
  const [snapshot,setSnapshot]=useState<Snapshot>(emptySnapshot),[revision,setRevision]=useState(0),[loading,setLoading]=useState(true),[loadFailed,setLoadFailed]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(""),[retry,setRetry]=useState(0);
  const [answer,setAnswer]=useState(""),[feedback,setFeedback]=useState<Outcome|null>(null),[audioPlayed,setAudioPlayed]=useState(false),[fallback,setFallback]=useState(false),[voiceLabel,setVoiceLabel]=useState(""),[speaking,setSpeaking]=useState(false);
  const mounted=useRef(true),speech=useRef(createCourseAudioPlayer());
@@ -36,7 +38,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
   setAnswer("");setFeedback(null);setAudioPlayed(false);setFallback(false);
  }catch{if(active){setLoadFailed(true);setError(t("Não conseguimos carregar a prática."));}}finally{if(active)setLoading(false);}}
  void load();return()=>{active=false;};},[adventure.id,retry]);
- useEffect(()=>{receipt.current=null;setAnswer("");setFeedback(null);setAudioPlayed(false);setFallback(false);setVoiceLabel("");setSpeaking(false);speech.current.stop();},[snapshot.cursor]);
+ useEffect(()=>{receipt.current=null;setRecordedStep(null);setAnswer("");setFeedback(null);setAudioPlayed(false);setFallback(false);setVoiceLabel("");setSpeaking(false);speech.current.stop();},[snapshot.cursor]);
  const step=content.steps[snapshot.cursor];
  function play(automatic=false){
   if(!step||speaking||busy)return;
@@ -83,16 +85,7 @@ export function Practice({adventure,onExit,onMission,onPersonalise}:{adventure:A
  const target=phrase(step.chunk,adventure.target_locale),translation=meaning(step.chunk,locale,adventure.target_locale);
  return <div className="practice">
  <div className="progress-label"><span>{snapshot.cursor+1}/{content.steps.length}</span><progress max={content.steps.length} value={snapshot.cursor+1}/></div>
- <RuneCompanion><h2 id="heading">{step.kind==="listen"&&fallback?text.read:text[step.kind]}</h2>{step.situation&&<p>{text[step.situation]}</p>}
- {(step.kind==="discover"||step.kind==="repeat")&&<><div className="phrase" lang={adventure.target_locale}>{target}</div><p>{translation}</p><p className="hint">{step.kind==="repeat"?text.repeatNote:[text.noteHello,text.noteMorning,text.noteBye][step.chunk]}</p></>}
- </RuneCompanion>
- {(step.kind==="discover"||step.kind==="repeat"||step.kind==="listen")&&<><RoundAudioButton kind="play" active={speaking} label={speaking?locale==="en-GB"?"Stop audio":"Parar áudio":t("Ouvir")} disabled={busy} onClick={()=>speaking?pauseAudio():play()}/>{voiceLabel&&<p className="hint">{t("Voz alternativa")}: {voiceLabel}</p>}{fallback&&<p role="status" className="hint">{text.listenUnavailable}</p>}</>}
- {step.kind==="listen"&&fallback&&<p className="phrase" lang={adventure.target_locale}>{target}</p>}
- {step.options&&(step.kind!=="listen"||audioPlayed||fallback)&&<ExerciseChoices disabled={!!feedback||busy} selected={answer??""} options={step.options.map(n=>({id:String(n),content:step.kind==="listen"?meaning(n,locale,adventure.target_locale):phrase(n,adventure.target_locale)}))} onSelect={setAnswer}/>}
- {step.kind==="listen"&&!audioPlayed&&!fallback&&<button className="text-button" onClick={useText}>{t("Usar alternativa em texto")}</button>}
- {step.kind==="recall"&&<input autoComplete="off" autoCapitalize="off" spellCheck={false} lang={adventure.target_locale} aria-label={text.recall} maxLength={100} disabled={!!feedback||busy} value={answer} onChange={e=>setAnswer(e.target.value)}/>}
- {feedback&&<div role="status" className={feedback.result==="incorrect"&&step.kind==="recall"&&writingFeedback(answer,[target],adventure.target_locale)==="note"?"adaptive-feedback note":undefined}><RuneCompanion mood={feedback.result==="correct"?"encourage":"correct"}>{feedback.result==="correct"?text.correct:step.kind==="recall"&&writingFeedback(answer,[target],adventure.target_locale)==="note"?<><span>{locale.startsWith("en")?"Nearly right! Check the spelling.":"Quase certo! Revise a grafia."}</span> <strong lang={adventure.target_locale}>{target}</strong></>:<>{text.incorrect} <strong lang={adventure.target_locale}>{target}</strong></>}</RuneCompanion></div>}
- {step.kind==="discover"?<button disabled={busy} onClick={()=>record({id:step.id,modality:"exposure",result:"observed",assisted:true})}>{t("Continuar")}</button>:step.kind==="repeat"?<><button disabled={busy} onClick={()=>record({id:step.id,modality:"speaking-self-report",result:"self-reported",assisted:true})}>{t("Já pratiquei")}</button><button className="text-button" disabled={busy} onClick={()=>record({id:step.id,modality:"speaking-self-report",result:"skipped",assisted:true})}>{t("Pular fala por agora")}</button></>:feedback?<button disabled={busy} onClick={()=>record(feedback)}>{busy?t("Salvando…"):t("Continuar")}</button>:<button disabled={busy||!answer.trim()||(step.kind==="listen"&&!audioPlayed&&!fallback)} onClick={check}>{t("Verificar")}</button>}
+ <StandardLessonTemplate kind={step.kind} mode="practice" variant={adventure.target_locale as TargetLocale} itemId={["hello","morning","bye"][step.chunk]} stepKey={step.id} phrase={target} meaning={translation} prompt={<><h2 id="heading">{step.kind==="listen"&&fallback?text.read:text[step.kind]}</h2>{step.situation&&<p>{text[step.situation]}</p>}</>} notes={[text.noteHello,text.noteMorning,text.noteBye][step.chunk]} answer={answer} audio={speaking?"playing":fallback?"fallback":audioPlayed?"played":"idle"} busy={busy} silent={silent} recordingReady={recordedStep===step.id} options={(step.options??[]).map(n=>({id:String(n),content:step.kind==="listen"?meaning(n,locale,adventure.target_locale):phrase(n,adventure.target_locale),lang:step.kind==="listen"?locale:adventure.target_locale}))} maxLength={100} onPlay={()=>play()} onStop={pauseAudio} onText={useText} onAnswer={setAnswer} onRecordingReady={ready=>setRecordedStep(previous=>ready?step.id:previous===step.id?null:previous)} onSubmit={value=>{if(step.kind==="discover")record({id:step.id,modality:"exposure",result:"observed",assisted:true});else if(step.kind==="repeat"){if(value==="skip"||recordedStep===step.id&&!silent)record({id:step.id,modality:"speaking-self-report",result:value==="skip"?"skipped":"self-reported",assisted:true});}else void check();}} onContinue={()=>{if(feedback)record(feedback);}} feedback={feedback?{kind:feedback.result==="correct"?"correct":step.kind==="recall"&&writingFeedback(answer,[target],adventure.target_locale)==="note"?"note":"incorrect"}:undefined}/>
  {error&&<><p role="alert" className="notice">{error}</p><button className="secondary" disabled={busy} onClick={()=>setRetry(x=>x+1)}>{t("Recarregar progresso")}</button></>}
  <button className="text-button icon-action" disabled={busy} onClick={exit.ask}><RuneIcon name="exit"/>{t("Salvar e sair")}</button><small>{t("Prática inicial, não avaliação de domínio.")}</small>{exit.dialog}
  </div>;

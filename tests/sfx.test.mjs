@@ -14,7 +14,7 @@ test("autoplay only for discovery, repetition and listening, one attempt per ite
 test("autoplay preference is independent and old preferences default to enabled",async()=>{const {normaliseGameMix,updateGameMix,defaultGameMix,gameMix}=await import("../src/lib/sfx.ts");assert.equal(normaliseGameMix({musicEnabled:false}).autoplayEnabled,true);assert.equal(normaliseGameMix({autoplayEnabled:false}).autoplayEnabled,false);updateGameMix({autoplayEnabled:false,musicEnabled:true});assert.equal(gameMix().autoplayEnabled,false);assert.equal(gameMix().musicEnabled,true);updateGameMix(defaultGameMix);});
 test("autoplay uses existing player, cancels for manual and recording, keeps listening text fallback explicit",()=>{const read=p=>readFileSync(new URL(p,root),"utf8");const island=read("src/IslandStudy.tsx"),pron=read("src/PronunciationPractice.tsx"),hook=read("src/lib/use-auto-playback.ts");assert.match(island,/run\.mode==="practice"[^\n]*\["discover","listen"\]/);assert.match(island,/state==="fallback"\?"idle":state/);assert.match(pron,/cancelAuto\(\);onBefore\?\.\(\);discard\(\)/);assert.match(hook,/document\.hidden/);assert.match(hook,/gameMix\(\)\.autoplayEnabled/);assert.match(hook,/gate\.current\.claim\(key\)/);assert.match(hook,/clearTimeout/);});
 
-test("Studio lesson lab uses shared graded-answer feedback once per check without progress persistence",()=>{const p=readFileSync(new URL("src/EarlyIslandLab.tsx",root),"utf8");assert.match(p,/feedback\|\|feedbackLock.current/);assert.match(p,/if\(result==="ungraded"\)return;feedbackLock.current=true/);assert.match(p,/speech.current.stop\(\);playFeedback\(minor\?"note":result,"studio-lesson:"\+crypto.randomUUID\(\),a.kind==="recall"\?"production":"recognition"\)/);assert.match(p,/feedbackLock.current=false;cancelAuto/);assert.match(p,/data-sfx="none" data-haptic="none" onClick=\{check\}/);assert.doesNotMatch(p,/supabase|island_study_receipts/);});
+test("Studio lesson lab uses shared graded-answer feedback once per check without progress persistence",()=>{const read=p=>readFileSync(new URL(p,root),"utf8"),p=read("src/LocalStandardLesson.tsx");assert.match(read("src/EarlyIslandLab.tsx"),/<LocalStandardLesson/);assert.match(p,/feedback\|\|feedbackLock.current/);assert.match(p,/if\(result.result==="ungraded"\)return;feedbackLock.current=true/);assert.match(p,/playFeedback\(result.feedback_note==="spelling"\?"note":result.result/);assert.match(p,/feedbackLock.current=false;stop/);assert.match(read("src/StandardLessonTemplate.tsx"),/data-sfx=\{view.graded&&mode==="practice"\?"none":undefined\}/);assert.doesNotMatch(p,/supabase|island_study_receipts/);});
 
 test("correct sounds are stable by exercise type",()=>{for(let i=0;i<5;i++){assert.equal(feedbackSound("correct","recognition"),"correct");assert.equal(feedbackSound("correct","production"),"correctAlt");}for(const kind of ["recognition","production"]){assert.equal(feedbackSound("note",kind),"note");assert.equal(feedbackSound("incorrect",kind),"incorrect");}assert.equal(feedbackSound("correct"),"correct");});
 
@@ -28,12 +28,12 @@ test("revised Greetings Studio and learner share actual graded-result sounds, no
  assert.match(c,/import \{playFeedback\} from "\.\/lib\/sfx"/);
  assert.match(c,/player\.current\.stop\(\);[\s\S]*await sendRevisionReceipt\(transport,old,key,[^\n]*previous===key\)/);
  assert.match(c,/if\(old\.mode==="practice"&&result\.receipt\.result!=="ungraded"\)\{playFeedback\(result\.receipt\.result==="correct"&&result\.receipt\.feedback_note==="spelling"\?"note":result\.receipt\.result,result\.receipt\.id,a\.kind==="recall"\?"production":"recognition"\);setFeedback/);
- assert.match(c,/data-sfx=\{study\?"none":undefined\} data-haptic=\{study\?"none":undefined\}/);
+ assert.match(readFileSync(new URL("src/StandardLessonTemplate.tsx",root),"utf8"),/data-sfx=\{view.graded&&mode==="practice"\?"none":undefined\} data-haptic=\{view.graded&&mode==="practice"\?"none":undefined\}/);
  assert.match(c,/if\(result\|\|feedbackLock\.current\|\|!answer\.trim\(\)\)return/);
  assert.match(c,/if\(graded\.result==="ungraded"\)return;feedbackLock\.current=true/);
  assert.match(c,/playFeedback\(note\?"note":graded\.result,"greet-creation:"\+crypto\.randomUUID\(\),"production"\)/);
  assert.match(c,/feedbackLock\.current=false;onCheckpoint\?\.\(i\+1\);setI\(i\+1\)/);
- assert.match(c,/data-sfx="none" data-haptic="none" onClick=\{check\}/);
+ assert.match(c,/onSubmit=\{check\}/);
  assert.equal(feedbackSound("correct","recognition"),"correct");
  assert.equal(feedbackSound("correct","production"),"correctAlt");
  assert.equal(feedbackSound("note","production"),"note");

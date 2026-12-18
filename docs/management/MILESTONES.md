@@ -3,6 +3,8 @@ Status: vigente — fonte central de ordem, próxima ação, metas e gates/evid�
 
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
 
+**Continuação do motor único (18/12/2026):** prática inicial retomável, comandos, vocabulário extra e prática do conhecimento usam a mesma base (incluindo gravação/skip explícito e recibos originais); restaurado o avanço do conhecimento. Reference lesson e Two-world browser, Guardian e Audio Edge passaram na primeira CI. Ajustados os testes Foundation de markup antigo e fixtures Studio de transcrição/conhecimento; nova CI pendente. Auditoria final das famílias especiais e aparelhos ainda pendente.
+
 **Consolidação do motor único (18/12/2026):** Gui aprovou a regra de aulas configuradas por modelos comuns. O renderer `StandardLessonTemplate` e sua política de interação atendem a Ilha revisada e o adapter Ilha/Vila/Floresta, além da prévia do Studio, laboratório, microtarefas não espaciais e criação/blocos históricos. Mantidos dados, recibos e gates de fase. 45 testes direcionados passaram localmente; typecheck integral bloqueado no workspace parcial por ONNX/VAD ausente. CI, navegador/aparelhos e auditoria final de práticas lexical/comandos e caminhos especiais continuam pendentes; não declarar erradicação integral do legado ou aprovação de novas aulas.
 
 **Padrão reutilizável de variações (18/12/2026):** Gui esclareceu que o ajuste vale para todas as aulas que usam o seletor. Título incentiva trocar a parte destacada, ou o nome no exemplo de nome; ocultam-se atalhos de estrutura quando o seletor já está presente, preservando dicas de sons ligados. Biblioteca de atalhos preservada; validação humana em aparelho pendente.

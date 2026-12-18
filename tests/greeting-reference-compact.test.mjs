@@ -41,8 +41,8 @@ for(const locale of greetingLocales)test("compact reference: exact coverage, res
 test("mic gate, no video dependency and session-only preview",()=>{
  assert.equal(recordingAttemptReady("idle",false,0,"unknown"),false);assert.equal(recordingAttemptReady("ready",true,200,"usable"),false);assert.equal(recordingAttemptReady("ready",true,1000,"quiet"),false);assert.equal(recordingAttemptReady("ready",true,1000,"usable"),true);
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
- assert.match(read("src/GreetingRevisionFlow.tsx"),/disabled=\{busy\|\|a.kind==="repeat"&&\(!recordingReady\|\|silent\)\}/);
- assert.match(read("src/GreetingRevisionFlow.tsx"),/disabled=\{!oralRecorded\}/);
+ assert.match(read("src/StandardLessonTemplate.tsx"),/disabled=\{!view.canSubmit\}/);assert.match(read("src/lib/standard-lesson-template.ts"),/kind==="repeat"\?recordingReady&&!silent/);
+ assert.match(read("src/GreetingRevisionFlow.tsx"),/recordingReady=\{oralRecorded\}/);
  assert.match(read("src/StudioGreetingRevision.tsx"),/previewNavigation=\{navigation\}/);
  assert.match(read("src/StudioGreetingRevision.tsx"),/createRevisionPreview\(variant,\(\)=>Date.now\(\),"contextual"\)/);
  assert.match(read("src/LessonDiscoveryMedia.tsx"),/onUnavailable=\{asset=>setFailed\(asset\?\?"native:"\+example.chunk\)\}/);

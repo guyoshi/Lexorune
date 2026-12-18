@@ -16,7 +16,7 @@ test("speech timeout, successful completion, error, synchronous throw and stale 
  }finally{p.stop();if(originalWindow===undefined)delete globalThis.window;else globalThis.window=originalWindow;if(originalUtterance===undefined)delete globalThis.SpeechSynthesisUtterance;else globalThis.SpeechSynthesisUtterance=originalUtterance;}
 });
 test("discovery advances without model playback; repeat requires recording or explicit skip; audio can stop",()=>{
- const s=readFileSync(new URL("../src/IslandStudy.tsx",import.meta.url),"utf8");assert.match(s,/disabled=\{busy\|\|a.kind==="repeat"&&\(!recordingReady\|\|silent\)\} onClick=\{\(\)=>void submit\("continue"\)\}/);assert.match(s,/submit\("skip"\)/);assert.match(s,/audio==="playing"\?pauseAudio:speak/);assert.match(s,/audio==="playing"\?t\("Pausar"\):t\("Ouvir"\)/);assert.match(s,/function pauseAudio\(\)\{cancelAuto\(\);speech\.current\.stop\(\);setAudio\("idle"\);\}/);
+ const s=readFileSync(new URL("../src/IslandStudy.tsx",import.meta.url),"utf8");const shared=readFileSync(new URL("../src/StandardLessonTemplate.tsx",import.meta.url),"utf8");assert.match(s,/<StandardLessonTemplate/);assert.match(shared,/disabled=\{!view.canSubmit\}/);assert.match(shared,/p.onSubmit\("skip"\)/);assert.match(shared,/audio==="playing"\?p.onStop:p.onPlay/);assert.match(shared,/Parar áudio/);assert.match(s,/function pauseAudio\(\)\{cancelAuto\(\);speech\.current\.stop\(\);setAudio\("idle"\);\}/);
 });
 
 test("cold-start network voice retries once without replaying speech already started",async()=>{

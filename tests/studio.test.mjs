@@ -55,7 +55,7 @@ test("labs share real engines but do not write learning evidence",()=>{
  assert.match(s,/lab=\{\{strictness,threshold,references:phrases,onTest:saveTest\}\}/);
  assert.match(p,/if\(!lab\?\.onTest\|\|!id\)return/);
  assert.match(l,/studyActivities\(phase,mode\)/);
- assert.match(l,/gradeActivity\(a,locale,answer\)/);
+ assert.match(l,/<LocalStandardLesson/);assert.match(read("src/LocalStandardLesson.tsx"),/gradeCompactGreeting\(activity,variant,value\)/);assert.doesNotMatch(read("src/LocalStandardLesson.tsx"),/supabase|approve_phase/);
  assert.doesNotMatch(l,/supabase|approve_phase/);
  assert.match(p,/lab\?\.strictness/);
  assert.match(w,/scorer.score\(samples,16000,target,labStrictness\):scorer.score\(samples,16000,target,0.3\)/);
