@@ -85,8 +85,8 @@ const homeThemes=[
 const homes=homeThemes.map(([who,lot,palette,theme,feature],index)=>room(`interior.${who}`,'home',lot,[who],palette,theme,[
  P('window',250,25),P('bed',70,213),P('rug',265,347),P('cushion',506,319,{solid:false}),...feature],
  {variant:index+1}));
-// Gui, 16/12/2026: each shop has one new owner (not yet named, species/art pending). The 15 residents are visitors, not owners.
-const shopOwners={restaurant:'restaurant',cafe:'cafe',market:'market',library:'library',hotel:'hotel','hotel-room':'hotel',workshop:'workshop',post:'post',travel:'travel',observatory:'observatory'};
+// Gui, 16/12/2026: each shop has one new owner (species id; names/gender in src/lib/sanctuary/shop-owners.ts). The 15 residents are visitors, not owners.
+const shopOwners={restaurant:'bear',cafe:'rooster',market:'giraffe',library:'mole',hotel:'fennec','hotel-room':'fennec',workshop:'badger',post:'pigeon',travel:'swallow',observatory:'dolphin'};
 const ownedCommercial=commercial.map(r=>{const id=r.id.replace('interior.',''),o=shopOwners[id];if(!o)throw Error(`Shop owner missing for ${id}`);return {...r,owners:[o]};});
 const manifest={schema:'lexorune.interiors.v1',coordinateSystem:'source-pixels',avatarRadius:11,
   companionSceneSlots:3,sourceMap:'../map/layout.json',rooms:[...ownedCommercial,...homes]};

@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-16 · Donos das lojas da Lexovila: nomes e espécies aprovados
+- Os 9 donos das lojas ganham espécie e nome aprovados por Gui (16/12/2026): girafa **Gira** (market), toupeira **Tomo** (library), galo **Ponto** (cafe), pombo **Selo** (post), feneco **Orelha** (hotel), andorinha **Ida** (travel), ursa **Mel** (restaurant), golfinha **Estrela** (observatory) e texugo **Troco** (workshop). Nomes PT com trocadilho próprio (não tradução do inglês); EN/ES em `src/lib/sanctuary/shop-owners.ts` (en-GB = en-US, es-ES = es-MX).
+- `rooms.json.owners` e `layout.json.owners` passam a apontar para o ID da espécie (giraffe, mole, rooster, pigeon, fennec, swallow, bear, dolphin, badger), igual ao `owner` de `shopMilestones`; `hotel-room` pertence ao feneco. Os 15 moradores seguem visitantes, donos só das próprias casas; a praça segue com `butterfly, raven`. Testes guardam donos e nomes; arte (sprite + rosto) continua pendente.
+
 ## 2026-12-16 · Ciclo do desafio, Aventura e uma aula por vez
 - Depois de "Reforçar o que errei" e concluir a aula, o app abre direto uma nova tentativa do desafio (antes voltava à lista e repetia o ciclo).
 - Aventura: com a aula feita e a fase ainda não aprovada, o item mostra "Desafio da fase" em vez de "Concluída hoje".

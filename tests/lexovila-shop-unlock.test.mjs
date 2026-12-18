@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {parseLayout,facadeLots,visibleLayout,canStand,facadeIds} from "../src/lib/sanctuary/layout.ts";
 import {shopMilestones,shopIds,parseShopMilestones,unlockedShops,lockedShops,newShopOwners,shopAnnouncement,shopNoticeKey} from "../src/lib/sanctuary/shop-unlock.ts";
+import {SHOP_OWNERS,ownerForShop,ownerById} from "../src/lib/sanctuary/shop-owners.ts";
+import {local} from "../src/lib/npc/model.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const layout=parseLayout(JSON.parse(read("public/worlds/02-village/lexovila/map/layout.json")));
 
@@ -58,7 +60,7 @@ test("collision only applies to shops that exist for the learner",()=>{
  assert.equal(canStand(visibleLayout(layout,layout.residents.map(r=>r.id),[]),{x,y}),true);
  assert.equal(canStand(visibleLayout(layout,layout.residents.map(r=>r.id),["travel"]),{x,y}),false);
 });
-test("shop owners in the data match the milestone owners: one placeholder owner per shop, residents are visitors",()=>{
+test("shop owners in the data match the milestone owners: one owner per shop, residents are visitors",()=>{
  const rooms=JSON.parse(read("public/worlds/02-village/lexovila/interiors/rooms.json"));
  const residential=new Set(layout.residents.map(r=>r.id));
  const byShop=new Map(shopMilestones.map(m=>[m.shop,m]));
@@ -69,6 +71,21 @@ test("shop owners in the data match the milestone owners: one placeholder owner 
  }
  for(const room of rooms.rooms.filter(r=>r.kind==="commercial"))assert.deepEqual(room.owners,[byShop.get(room.lot.slice(4)).owner],room.id);
  for(const room of rooms.rooms.filter(r=>r.kind==="home"))assert.equal(residential.has(room.owners[0])||room.owners[0]==="lexo",true,room.id);
+});
+test("every owner has a distinct species id, name in pt/en/es and gender; variants agree",()=>{
+ const residents=new Set(layout.residents.map(r=>r.id));
+ assert.deepEqual(Object.keys(SHOP_OWNERS).sort(),shopIds.slice().sort());
+ assert.equal(new Set(Object.values(SHOP_OWNERS).map(o=>o.id)).size,9);
+ for(const m of shopMilestones){
+  const o=ownerForShop(m.shop);
+  assert.equal(o.id,m.owner,m.shop+" owner id must equal the milestone owner");
+  assert.equal(residents.has(o.id),false,m.shop+" owner species must not be a resident");
+  assert.equal(o.id!=="lexo",true,m.shop+" owner species must not be Lexo (fox)");
+  assert.ok(o.name.pt&&o.name.en&&o.name.es&&o.species.pt&&o.species.en&&o.species.es,m.shop);
+  assert.equal(local(o.name,"en-GB"),local(o.name,"en-US"),m.shop);
+  assert.equal(local(o.name,"es-ES"),local(o.name,"es-MX"),m.shop);
+  assert.ok(ownerById(o.id),m.shop);
+ }
 });
 test("notice fires once per owner, first snapshot silent, fixed copy in pt/en/es",()=>{
  assert.deepEqual(newShopOwners(null,["travel"]),[]);

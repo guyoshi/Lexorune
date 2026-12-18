@@ -44,13 +44,14 @@ test('nine text-free facades align with the current exterior lots and rock art p
 });
 
 test('each shop has one new owner, not a resident; homes and plaza keep the 15 residents',()=>{
- // Gui, 16/12/2026: owners switched to the 9 new shop owners (one per shop). Name, species, art and sprite are still undecided,
- // so the placeholder owner id mirrors the shop id. The 15 residents stop being owners and become visitors.
+ // Gui, 16/12/2026: owners switched to the 9 new shop owners (one per shop). Names/gender/species live in
+ // src/lib/sanctuary/shop-owners.ts; the owner id is the species. The 15 residents stop being owners and become visitors.
+ const OWNER={market:'giraffe',library:'mole',cafe:'rooster',post:'pigeon',hotel:'fennec',travel:'swallow',restaurant:'bear',observatory:'dolphin',workshop:'badger'};
  const residents=new Set(map.residents.map(r=>r.id));
  const shops=map.lots.filter(l=>l.kind==='establishment');
  assert.equal(shops.length,9);
  assert.deepEqual(shops.map(l=>l.owners.length),[1,1,1,1,1,1,1,1,1]);
- for(const lot of shops){const id=lot.id.slice(4);assert.deepEqual(lot.owners,[id],lot.id);assert(!residents.has(lot.owners[0]),lot.id+' owner is still a resident');}
+ for(const lot of shops){const id=lot.id.slice(4);assert.deepEqual(lot.owners,[OWNER[id]],lot.id);assert(!residents.has(lot.owners[0]),lot.id+' owner is still a resident');}
  for(const lot of map.lots.filter(l=>l.kind==='home'))assert.deepEqual(lot.owners,residents.has(lot.owners[0])?lot.owners:['lexo'],lot.id);
  for(const lot of map.lots.filter(l=>l.kind==='home')){
   const who=lot.owners[0];assert.equal(lot.owners.length,1,lot.id);
@@ -61,7 +62,7 @@ test('each shop has one new owner, not a resident; homes and plaza keep the 15 r
  for(const r of data.rooms.filter(r=>r.kind==='home')){const who=r.id.replace('interior.','');assert.deepEqual(r.owners,[who],r.id);}
  const commercial=data.rooms.filter(r=>r.kind==='commercial');
  assert.equal(commercial.length,10);
- for(const r of commercial){const shop=r.lot.slice(4);assert.deepEqual(r.owners,[shop],r.id);assert(!residents.has(r.owners[0]),r.id+' owner is still a resident');}
- assert.deepEqual(data.rooms.find(r=>r.id==='interior.hotel-room').owners,['hotel']);
+ for(const r of commercial){const shop=r.lot.slice(4);assert.deepEqual(r.owners,[OWNER[shop]],r.id);assert(!residents.has(r.owners[0]),r.id+' owner is still a resident');}
+ assert.deepEqual(data.rooms.find(r=>r.id==='interior.hotel-room').owners,['fennec']);
 });
 

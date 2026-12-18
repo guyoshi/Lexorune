@@ -69,6 +69,22 @@ Todas as personagens são adultas antropomórficas fictícias; gêneros são esc
 | octopus | Octavia/Octavia, ela; cientista criativa, perfeccionista, muitos projetos simultâneos; saiu buscar invenções | roxo / algas | invenções / oficina e lagoa | colabora com beaver, possível amizade com butterfly |
 | raven | Corbin/Cuervo, ele; questionador espirituoso, gosta de ouvir dois lados; saiu para comparar ideias | preto / uvas | debates / mirante | rivalidade intelectual gentil com wolf; ramo com parrot |
 | owl | Orion/Orión, ele; curioso, filósofo, escritor noturno, humor seco; saiu por último para ajudar amigos e ficou no observatório | azul-escuro / pêssego | leitura, astronomia, escrita / árvore do observatório | melhor amigo de Lexo desde antes das viagens; só revelar após resgate final |
+### Donos das 9 lojas (16/12/2026) — fora dos 15 slots de resgate
+Cada loja da Lexovila tem um dono novo, um por loja, desbloqueado por marco de vocabulário (ver `LEXOVILA_FREQUENTADORES.md`). Não entram na coleção de 15 resgatáveis nem têm guardião ou casa. IDs estáveis por espécie; nomes adaptados por idioma (PT com trocadilho, não tradução); en-GB = en-US e es-ES = es-MX. Nomes, gênero e espécie em `src/lib/sanctuary/shop-owners.ts`.
+
+| ID (espécie) | Loja | Nome PT | Nome EN | Nome ES | Gênero |
+|---|---|---|---|---|---|
+| giraffe | market | Gira | Gigi | Jira | f |
+| mole | library | Tomo | Digby | Topín | m |
+| rooster | cafe | Ponto | Kiko | Quique | m |
+| pigeon | post | Selo | Penn | Palomo | m |
+| fennec | hotel | Orelha | Neco | Mimo | m |
+| swallow | travel | Ida | Skye | Ala | f |
+| bear | restaurant | Mel | Honey | Miel | f |
+| dolphin | observatory | Estrela | Delphi | Delfi | f |
+| badger | workshop | Troco | Brock | Tejo | m |
+
+
 
 Relações fixas: Lexo↔owl (best_friend, segredo até final), cat↔otter (parceiros adultos, ambos felizes em reencontrar-se), camel↔goat (travel_partners), Lexo↔rabbit (old_friend). As relações influenciáveis abaixo são ramos ficcionais; nenhuma altera consentimento, progresso, estado real do aluno ou acessibilidade. Não confundir o cachorro de Lexo com dog. Não inventar parentesco/casal novo em IA de runtime; se uma cena futura quiser romance, escrever decisão consensual dos personagens adultos e ramo neutro.
 

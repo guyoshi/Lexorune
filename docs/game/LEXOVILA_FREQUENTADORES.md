@@ -31,13 +31,28 @@ Mínimo: 7 frequentadores novos. Recomendado: 1 em cada um dos 9 estabelecimento
 ## Decisão (15/12/2026): 9 frequentadores (desbloqueio definido em 16/12)
 - Serão **9 frequentadores**, um por estabelecimento: restaurant, cafe, market, library, hotel, workshop, post, travel e observatory. A travel precisará de vaga, porque hoje os 3 slots são dos donos.
 - **Resolvido em 16/12/2026:** como cada frequentador é desbloqueado — por marcos de vocabulário, proposta 16/12 aprovada (ver Decisão 16/12 abaixo). As opções antes em aberto (junto com a loja, por marco de progresso do aluno ou por mundo) ficam superadas.
-- **Pendente:** nomes, espécies, arte e falas de cada um.
+- **Resolvido em 16/12/2026:** nomes e espécies definidos (ver "Nomes e espécies dos 9 donos" abaixo). **Pendente:** arte (sprite + rosto) e falas de cada um.
 
 ## Correção (15/12/2026): os 9 novos são os DONOS
 - Os **9 NPCs novos são os donos** dos 9 estabelecimentos, um por loja. Os 15 moradores com casa **deixam de ser donos** e passam a ser clientes/frequentadores que visitam os estabelecimentos.
 - Isso substitui a tabela de capacidade acima: cada loja passa a ter 1 dono novo, e os 3 `npcSlots` ficam para o dono e visitantes. O problema de vagas da travel deixa de existir.
 - A loja aparece quando o **dono** dela é desbloqueado — por marcos de vocabulário, proposta 16/12 aprovada (ver "Decisão (16/12/2026, Gui)" abaixo).
-- **Mudança de dados (feita em 16/12/2026, aprovada por Gui):** o campo `owners` de `public/worlds/02-village/lexovila/interiors/rooms.json` e de `layout.json` passou a apontar para o dono novo de cada loja (1 dono por loja; `hotel-room` pertence ao dono do hotel). Os 15 moradores deixaram de ser donos e continuam donos das próprias casas; a praça segue com `butterfly, raven`. Nome, espécie, arte e sprite dos donos continuam pendentes (decisão de Gui em 16/12), então o ID provisório do dono é o próprio ID da loja (`market`, `library`, `cafe`, `post`, `hotel`, `travel`, `restaurant`, `observatory`, `workshop`), igual ao `owner` em `shopMilestones`. Trocar o ID quando o dono for definido exige atualizar `shopMilestones`, os dois JSON e o gerador.
+- **Mudança de dados (feita em 16/12/2026, aprovada por Gui):** o campo `owners` de `public/worlds/02-village/lexovila/interiors/rooms.json` e de `layout.json` passou a apontar para o dono novo de cada loja (1 dono por loja; `hotel-room` pertence ao dono do hotel). Os 15 moradores deixaram de ser donos e continuam donos das próprias casas; a praça segue com `butterfly, raven`. O ID do dono é a espécie (ver abaixo), igual ao `owner` em `shopMilestones`. Alterar o dono exige atualizar `shopMilestones`, os dois JSON e os geradores (`generate-lexovila-interiors.mjs`/`generate-lexovila-map.py`).
+
+## Nomes e espécies dos 9 donos (16/12/2026, aprovado por Gui)
+- Nomes **adaptados por idioma** com trocadilho em PT (não cópia do inglês); en-GB = en-US e es-ES = es-MX. IDs estáveis por espécie (fora das 15 espécies dos moradores e fora da raposa/Lexo). Nomes, gênero e espécie vivem em `src/lib/sanctuary/shop-owners.ts`; arte (sprite + rosto) continua pendente.
+
+| Loja | Espécie (PT/EN/ES) | Nome PT | Nome EN | Nome ES | Gênero |
+|---|---|---|---|---|---|
+| market | girafa / giraffe / jirafa | Gira | Gigi | Jira | f |
+| library | toupeira / mole / topo | Tomo | Digby | Topín | m |
+| cafe | galo / rooster / gallo | Ponto | Kiko | Quique | m |
+| post | pombo / pigeon / paloma | Selo | Penn | Palomo | m |
+| hotel | feneco / fennec / feneco | Orelha | Neco | Mimo | m |
+| travel | andorinha / swallow / golondrina | Ida | Skye | Ala | f |
+| restaurant | ursa / bear / osa | Mel | Honey | Miel | f |
+| observatory | golfinho / dolphin / delfín | Estrela | Delphi | Delfi | f |
+| workshop | texugo / badger / tejón | Troco | Brock | Tejo | m |
 
 ## Decisão (16/12/2026, Gui): loja oculta até o marco de vocabulário do dono
 - **Tabela aprovada por Gui (16/12/2026):** o mapa loja → dono → mundo → fase-âncora abaixo foi aprovado e substitui a forma de desbloqueio que estava pendente desde 15/12 ("junto com a loja, por marco de progresso do aluno ou por mundo"). "Marco de vocabulário" = fase-âncora aprovada no servidor; não é clique, visita nem progresso genérico.
@@ -60,5 +75,5 @@ Mínimo: 7 frequentadores novos. Recomendado: 1 em cada um dos 9 estabelecimento
 _Substitui a tabela anterior (travel/restaurant em `01-island`), retirada por decisão de Gui de 16/12: o mundo 1 não libera nenhum dono._
 
 - **Evidência mínima:** a fase-âncora aprovada na rota do servidor (`lexorune_locale_route`, estado `approved`). Nunca clique, visita ou tentativa local; as formas listadas ficam documentadas e não são inferidas de digitação. Os mundos 10–15 não têm dono neste mapa; o mundo 1 fica de fora por decisão acima.
-- **Notificação (confirmada por Gui):** ao liberar um dono, aparece uma vez **"Há um morador novo na Lexovila"** (EN "There's a new resident in Lexoville", ES "Hay un residente nuevo en Lexovilla") seguindo o padrão visual de `ReleaseNotice` (`dialog.release-dialog` + `.release-card`, `useBackLayer`), em `src/ShopUnlockNotice.tsx`. Primeira leitura é silenciosa; não força navegação (o botão leva à Lexovila, fechar mantém onde está). Nome, espécie e arte do dono continuam pendentes e não são revelados pela loja oculta.
+- **Notificação (confirmada por Gui):** ao liberar um dono, aparece uma vez **"Há um morador novo na Lexovila"** (EN "There's a new resident in Lexoville", ES "Hay un residente nuevo en Lexovilla") seguindo o padrão visual de `ReleaseNotice` (`dialog.release-dialog` + `.release-card`, `useBackLayer`), em `src/ShopUnlockNotice.tsx`. Primeira leitura é silenciosa; não força navegação (o botão leva à Lexovila, fechar mantém onde está). Nome e espécie do dono estão definidos (acima); arte continua pendente e não é revelada pela loja oculta.
 - **Sem mudança de música:** `sanctuaryTrack` continua por faixa de moradores resgatados; a liberação de donos não altera o contrato. `rooms.json.owners` e `layout.json.owners` já apontam para os 9 donos (16/12/2026).

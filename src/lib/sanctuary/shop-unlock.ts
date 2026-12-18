@@ -2,17 +2,18 @@
 // Presentation/data only: the phase comes from the learner's server route (approved), never a click or visit.
 export type ShopId="restaurant"|"market"|"cafe"|"post"|"travel"|"library"|"hotel"|"workshop"|"observatory";
 export type ShopMilestone={shop:ShopId;owner:string;world:string;phase:string;forms:readonly string[]};
-// One owner per world, worlds 2-9 only: world 1 releases no owner (Gui, 16/12/2026). Owner names/species are not decided yet.
+// One owner per world, worlds 2-9 only: world 1 releases no owner (Gui, 16/12/2026). The owner id is the species;
+// names, gender and species per language live in src/lib/sanctuary/shop-owners.ts (art/sprites still pending).
 export const shopMilestones:readonly ShopMilestone[]=[
- {shop:"market",owner:"market",world:"02-village",phase:"village.description",forms:["has","looks","tall","small"]},
- {shop:"library",owner:"library",world:"02-village",phase:"village.objects",forms:["this","that","mine","yours"]},
- {shop:"cafe",owner:"cafe",world:"03-forest",phase:"forest.time",forms:["at","on","o'clock","half past"]},
- {shop:"post",owner:"post",world:"04-city",phase:"city.requests",forms:["can","could","may","here you are"]},
- {shop:"hotel",owner:"hotel",world:"05-desert",phase:"desert.reservation",forms:["book","reserve","free","full"]},
- {shop:"travel",owner:"travel",world:"06-mountains",phase:"mountains.experience",forms:["ever","just","already","yet"]},
- {shop:"restaurant",owner:"restaurant",world:"07-future",phase:"future.invitations",forms:["would you like","let's","how about","I'd love to"]},
- {shop:"observatory",owner:"observatory",world:"08-ocean",phase:"ocean.media",forms:["I think","I agree","recommend","review"]},
- {shop:"workshop",owner:"workshop",world:"09-kingdom",phase:"kingdom.problem",forms:["broken","fix","repair","refund"]}
+ {shop:"market",owner:"giraffe",world:"02-village",phase:"village.description",forms:["has","looks","tall","small"]},
+ {shop:"library",owner:"mole",world:"02-village",phase:"village.objects",forms:["this","that","mine","yours"]},
+ {shop:"cafe",owner:"rooster",world:"03-forest",phase:"forest.time",forms:["at","on","o'clock","half past"]},
+ {shop:"post",owner:"pigeon",world:"04-city",phase:"city.requests",forms:["can","could","may","here you are"]},
+ {shop:"hotel",owner:"fennec",world:"05-desert",phase:"desert.reservation",forms:["book","reserve","free","full"]},
+ {shop:"travel",owner:"swallow",world:"06-mountains",phase:"mountains.experience",forms:["ever","just","already","yet"]},
+ {shop:"restaurant",owner:"bear",world:"07-future",phase:"future.invitations",forms:["would you like","let's","how about","I'd love to"]},
+ {shop:"observatory",owner:"dolphin",world:"08-ocean",phase:"ocean.media",forms:["I think","I agree","recommend","review"]},
+ {shop:"workshop",owner:"badger",world:"09-kingdom",phase:"kingdom.problem",forms:["broken","fix","repair","refund"]}
 ];
 export const shopIds:readonly ShopId[]=shopMilestones.map(m=>m.shop);
 const byShop=new Map(shopMilestones.map(m=>[m.shop,m]));
