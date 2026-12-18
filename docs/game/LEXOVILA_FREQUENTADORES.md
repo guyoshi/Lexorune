@@ -46,13 +46,13 @@ Mínimo: 7 frequentadores novos. Recomendado: 1 em cada um dos 9 estabelecimento
 |---|---|---|---|---|---|
 | market | girafa / giraffe / jirafa | Gira | Gigi | Jira | f |
 | library | toupeira / mole / topo | Tomo | Digby | Topín | m |
-| cafe | galo / rooster / gallo | Ponto | Kiko | Quique | m |
+| cafe | galo / rooster / gallo | Ponto | Brewster | Quique | m |
 | post | pombo / pigeon / paloma | Selo | Penn | Palomo | m |
-| hotel | feneco / fennec / feneco | Orelha | Neco | Mimo | m |
+| hotel | feneco / fennec / feneco | Orelha | Finn | Mimo | m |
 | travel | andorinha / swallow / golondrina | Ida | Skye | Ala | f |
 | restaurant | ursa / bear / osa | Mel | Honey | Miel | f |
 | observatory | golfinho / dolphin / delfín | Estrela | Delphi | Delfi | f |
-| workshop | texugo / badger / tejón | Troco | Brock | Tejo | m |
+| workshop | texugo / badger / tejón | Remendo | Brock | Teo | m |
 
 ## Histórico — decisão (16/12/2026, Gui): loja oculta até o marco de vocabulário do dono
 > Tabela antiga preservada apenas para não retirar lojas já liberadas; foi substituída pelo sistema de convites de 18/12 abaixo.
@@ -88,3 +88,5 @@ _Substitui a tabela anterior (travel/restaurant em `01-island`), retirada por de
 - **Autoria simples:** `src/lib/sanctuary/shop-unlock.ts` → `shopInvitations`: uma linha por loja, `requires: { phases: ["village.objects"], items: ["v-whose"] }`. Usar só os campos necessários; todos os IDs presentes precisam ser satisfeitos. `phases` = fase realmente aprovada; `items` = ID de expressão conhecida vindo de história/revisão, não texto digitado ou estimativa de nível. O título da loja e os nomes não são gabaritos.
 - `src/lib/sanctuary/shop-missions.ts` → `shopMissions`: uma linha por diálogo/missão, com `shop`, `requires`, pergunta de apoio, `npcLine` (opcional), `answer` e `other` (IDs estáveis das frases do próprio currículo). A lista filtra todos os itens usados; resolve a variante com o catálogo real; missão sem requisito ou sem expressão autorada não aparece. Exemplo: biblioteca, `npcLine: "v-whose"`, `answer: "v-yours"`. Adicionar novos diálogos não exige novo componente, migração ou alteração do motor. Primeiro contato e duas missões específicas (mercado e biblioteca) estão preparadas; demais missões, áudio e retratos ainda precisam de autoria, revisão e validação.
 - Notificação de convite disponível não promete que a loja abriu; aceitar mostra confirmação e atualiza o mapa. A UI de convites é opcional, sem interferir na jornada. Nenhuma mudança nos gates dos mundos nem novo fornecedor.
+
+**Revisão de nomes (18/12/2026):** preservar os nomes adequados e os IDs de espécie/loja. Brewster combina *brew* e *rooster*; Finn evoca *fennec* e soa como nome próprio em inglês; Remendo remete à oficina; Teo aproxima-se de *tejón* e funciona como nome próprio em espanhol. Sem alteração de personagens, espécies, requisitos ou convites.

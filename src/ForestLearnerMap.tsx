@@ -2,6 +2,10 @@ import type {Adventure} from "./lib/onboarding";
 import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {RuneIcon} from "./RuneIcon";
+import {visibleSecretClues} from "./lib/secret-clues";
+import {MapSecretGlimmer} from "./MapSecretGlimmer";
+import {reducedMotion} from "./lib/performance";
+import {playSfxOnce} from "./lib/sfx";
 import {VillageDiscovery} from "./VillageDiscovery";
 import {forestRoute,forestSpacePosition} from "./lib/forest-preview";
 import {forestSpaces,forestEligible} from "./lib/forest-discoveries";
@@ -17,16 +21,18 @@ export function ForestLearnerMap({route,variant,pack,adventureId,adventure,known
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const phases=worldRoute(route,"forest"),unlocked=forestUnlocked(route),layout=forestRoute(variant);
  const next=phases.find(p=>p.state==="available")??phases.filter(p=>p.state==="approved").at(-1);
- const [focus,setFocus]=useState(initialFocus??""),[discovery,setDiscovery]=useState<string|null>(null),[revealed,setRevealed]=useState<string[]>([]),[scopeReady,setScopeReady]=useState("");
+ const [focus,setFocus]=useState(initialFocus??""),[discovery,setDiscovery]=useState<string|null>(null),[revealed,setRevealed]=useState<string[]>([]),[scopeReady,setScopeReady]=useState(""),[freshSecret,setFreshSecret]=useState<string|null>(null);
  const scroll=useRef<HTMLDivElement>(null);
  const visible=layout.filter(p=>phases.some(r=>r.id===p.id&&["available","approved"].includes(r.state))),current=phases.find(p=>p.id===focus&&["approved","available"].includes(p.state))??next;
  const key="lexorune:forest-rooms:"+adventureId+":"+variant,approved=route.filter(p=>p.state==="approved").map(p=>p.id);
  const eligible=unlocked&&pack?forestSpaces.filter(s=>forestEligible(s.parent,approved,true)&&variant!=="es-MX"):[];
  const discovered=[...new Set([...revealed,...knownSecrets])];
- const spaces=eligible.filter(s=>discovered.includes(s.id)||s.id===eligible.find(x=>!discovered.includes(x.id))?.id);
- useEffect(()=>{setDiscovery(null);let saved:unknown=[];try{saved=JSON.parse(localStorage.getItem(key+":revealed")??"[]");}catch{}setRevealed(Array.isArray(saved)?saved.filter((id):id is string=>typeof id==="string"&&forestSpaces.some(s=>s.id===id)):[]);setScopeReady(key);},[key]);
- function visit(id:string){const s=spaces.find(x=>x.id===id);if(!s||scopeReady!==key)return;
-  if(!discovered.includes(id)){const n=[...discovered,id];setRevealed(n);try{localStorage.setItem(key+":revealed",JSON.stringify(n));}catch{}return;}
+ const ordered=[...eligible].sort((a,b)=>(phases.find(p=>p.id===a.parent)?.order??0)-(phases.find(p=>p.id===b.parent)?.order??0));
+ const spaces=visibleSecretClues(ordered,discovered,!!freshSecret);
+ useEffect(()=>{if(!freshSecret)return;const timer=setTimeout(()=>setFreshSecret(null),reducedMotion()?0:650);return()=>clearTimeout(timer);},[freshSecret]);
+ useEffect(()=>{setDiscovery(null);setFreshSecret(null);let saved:unknown=[];try{saved=JSON.parse(localStorage.getItem(key+":revealed")??"[]");}catch{}setRevealed(Array.isArray(saved)?saved.filter((id):id is string=>typeof id==="string"&&forestSpaces.some(s=>s.id===id)):[]);setScopeReady(key);},[key]);
+ function visit(id:string){const s=spaces.find(x=>x.id===id);if(!s||scopeReady!==key||freshSecret)return;
+  if(!discovered.includes(id)){const n=[...discovered,id];setRevealed(n);try{localStorage.setItem(key+":revealed",JSON.stringify(n));}catch{}setFreshSecret(id);playSfxOnce("discovery",key+":reveal:"+id);return;}
   setDiscovery(s.id);
  }
  useEffect(()=>{const pos=layout.find(p=>p.id===current?.id);if(pos&&scroll.current)scroll.current.scrollLeft=Math.max(0,scroll.current.scrollWidth*pos.xy[0]/100-scroll.current.clientWidth/2);},[current?.id,variant]);
@@ -36,6 +42,6 @@ export function ForestLearnerMap({route,variant,pack,adventureId,adventure,known
  {pack&&<svg className="village-map-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{visible.length>1&&<><polyline className="village-route-border" points={visible.map(p=>p.xy.join(",")).join(" ")}/><polyline className="village-route-line" points={visible.map(p=>p.xy.join(",")).join(" ")}/></>}</svg>}
  {pack&&visible.map(p=>{const state=phases.find(r=>r.id===p.id)!.state;return <button type="button" className={"village-node "+(state==="approved"?"done":"")} key={p.id} style={{left:p.xy[0]+"%",top:p.xy[1]+"%"}} aria-pressed={p.id===current?.id} aria-label={l(...p.name)} onClick={()=>{setFocus(p.id);onFocus?.(p.id);}}>{state==="approved"?"✓":layout.indexOf(p)+1}</button>;})}
  {pack&&(()=>{const b=phases.find(r=>r.id==="forest.boss");if(!b||!["available","approved"].includes(b.state))return null;const sp=guardianScene("forest").spot;return <button type="button" className={"village-node village-secret revealed"+(b.state==="approved"?" done":"")} style={{left:sp[0]+"%",top:sp[1]+"%"}} aria-pressed={current?.id==="forest.boss"} aria-label={l("Guardião do Relógio","Clock Keeper")} onClick={()=>{setFocus("forest.boss");onFocus?.("forest.boss");}}>{b.state==="approved"?"✓":"⚔"}</button>;})()}
- {scopeReady===key&&spaces.map((s,i)=>{const open=discovered.includes(s.id),xy=forestSpacePosition(s.parent,variant,i);return <button type="button" key={s.id} className={"village-node village-secret"+(open?" revealed":"")} style={{left:xy[0]+"%",top:xy[1]+"%"}} aria-label={open?l("Descoberta","Discovery"):l("Detalhe do cenário","Scenery detail")} onClick={()=>visit(s.id)}>{open?"✦":"·"}</button>;})}
+ {scopeReady===key&&spaces.map(s=>{const open=discovered.includes(s.id),xy=forestSpacePosition(s.parent,variant,forestSpaces.findIndex(x=>x.parent===s.parent)+forestSpaces.filter(x=>x.parent===s.parent).findIndex(x=>x.id===s.id));return <button type="button" key={s.id} className={"village-node village-secret"+(open?" revealed":" secret-clue")+(freshSecret===s.id?" secret-just-revealed":"")} style={{left:xy[0]+"%",top:xy[1]+"%"}} aria-label={open?l("Descoberta","Discovery"):l("Detalhe do cenário","Scenery detail")} data-sfx="none" onClick={()=>visit(s.id)}>{open?"✦":<MapSecretGlimmer/>}</button>;})}
  </div></div>{reviewControl}</div>{!pack?<button type="button" onClick={onPrepare}>{l("Preparar a Floresta","Prepare the Forest")}</button>:current?<><h3>{l(...(layout.find(p=>p.id===current.id)?.name??(current.id==="forest.boss"?["Guardião do Relógio","Clock Keeper"] as const:[current.id,current.id] as const)))}</h3><button type="button" onClick={()=>{onFocus?.(current.id);onStudy(current.id);}}>{current.state==="approved"?l("Rever fase","Review stage"):l("Continuar missão","Continue mission")}</button></>:<p>{l("Nenhuma fase disponível agora.","No stage available right now.")}</p>}</section>;
 }
