@@ -44,6 +44,7 @@ try{
  const button=(p,name)=>p.getByRole("button",{name,exact:true});
  const click=async(p,name)=>button(p,name).click();
  const fit=async(p)=>{const d=await p.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.w+2,JSON.stringify(d));};
+ const steps=async(p,current,done)=>{await p.locator(`.phase-checklist li[data-step="${current}"].is-current`).waitFor();assert.equal(await p.locator(".phase-checklist li:visible").count(),3);assert.equal(await p.locator(".phase-checklist .is-done").count(),done);};
  const go=async(ctx,id,more="")=>{await ctx.p.goto(origin+"/tests/lesson-browser.html?variant="+variant+"&id="+id+"&theme="+(ctx.name==="mobile"?"dark":"light")+more);};
  const choice=async(p,a)=>{const i=a.options.findIndex(x=>x.id===a.chunk.id);assert.ok(i>=0,a.id);await p.locator(".choices.exercise-choices .choice").nth(i).click();};
  const compose=async(p,id)=>{
@@ -68,6 +69,7 @@ try{
   const p=ctx.p,bank=id==="island.greet"?contextualGreetingActivities(variant,mode):referenceActivities(id,variant,mode);
   for(const [i,a] of bank.entries()){
    await p.locator('.practice[data-kind="'+a.kind+'"] progress[value="'+i+'"]').waitFor();
+   if(i===0){if(mode==="practice")await steps(p,"lesson",0);else assert.equal(await p.locator(".phase-checklist").count(),0);}
    if(a.kind==="discover"){if(i===0&&mode==="practice"){const key=await courseAudioKey(variant,target(a.chunk,variant)),start=ctx.requests.length;await click(p,"Ouvir");await p.waitForFunction(()=>!!document.querySelector("button[aria-label=\'Parar áudio\']")||!!document.querySelector("button[aria-label=\'Ouvir\']"));for(let n=0;n<40&&!ctx.requests.slice(start).some(x=>x.endsWith(key));n++)await p.waitForTimeout(25);assert.ok(ctx.requests.slice(start).some(x=>x.endsWith(key)),id+" actual course key request");await button(p,"Ouvir").waitFor();}await click(p,"Continuar");continue;}
    if(a.kind==="repeat"){await click(p,"Não posso gravar agora");continue;}
    if(a.kind==="listen"){await click(p,"Ouvir");await choice(p,a);}
@@ -79,9 +81,9 @@ try{
   await click(p,mode==="practice"?"Vamos praticar":"Continuar");
  };
  const island=async(ctx,id)=>{
-  const p=ctx.p;await go(ctx,id);await click(p,"Experimentar nova aula");await click(p,"Iniciar aula");await runIslandBank(ctx,id,"practice");await overheard(ctx,id);
+  const p=ctx.p;await go(ctx,id);await click(p,"Experimentar nova aula");await click(p,"Iniciar aula");await runIslandBank(ctx,id,"practice");await steps(p,"oral",1);await overheard(ctx,id);
   for(const _ of islandLessonExpressions(id,variant))await click(p,"Continuar sem registrar esta prática");
-  await conversation(p,id);await compose(p,id);
+  await conversation(p,id);await steps(p,"create",2);await compose(p,id);
   const optional=button(p,"Pular reforço opcional"),challenge=button(p,"Fazer desafio");
   await optional.or(challenge).first().waitFor();if(await optional.isVisible())await optional.click();
   await challenge.click();await runIslandBank(ctx,id,"transfer");
@@ -89,7 +91,7 @@ try{
   assert.equal(await button(p,"Revisão de 24h").count(),0,id+" retention starts early");
   await click(p,"Simular 24h (apenas teste)");await click(p,"Revisão de 24h");await runIslandBank(ctx,id,"retention");
   await p.getByRole("heading",{name:"Prévia concluída",exact:true}).waitFor();await click(p,"Continuar");await fit(p);
-  assert.equal(await p.locator(".phase-checklist .is-done").count(),5);
+  assert.equal(await p.locator(".phase-checklist").count(),0);
  };
  const runVillageBank=async(ctx,phase,mode)=>{
   const p=ctx.p,bank=villageReferenceActivities(phase,variant,mode);
@@ -105,7 +107,7 @@ try{
  };
  const village=async(ctx,phase)=>{
   const p=ctx.p;await go(ctx,phase.id);await click(p,"Começar aula");await runVillageBank(ctx,phase,"practice");
-  await overheard(ctx,phase.id);await conversation(p,phase.id);await compose(p,phase.id);
+  await steps(p,"oral",1);await overheard(ctx,phase.id);await conversation(p,phase.id);await steps(p,"create",2);await compose(p,phase.id);
   const optional=button(p,"Pular reforço opcional"),challenge=button(p,"Iniciar desafio");
   await optional.or(challenge).first().waitFor();if(await optional.isVisible())await optional.click();
   await challenge.click();await runVillageBank(ctx,phase,"transfer");await p.getByText("Sem aprovação real.",{exact:false}).waitFor();

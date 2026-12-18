@@ -20,6 +20,8 @@ import {ExpandedExercise} from "./ExpandedExercise";
 import {expandedTasks} from "./lib/expanded-exercises";
 import {ApplicationScene} from "./ApplicationScene";
 import {Tip} from "./Tip";
+import {PhaseChecklist} from "./StageFlow";
+import {lessonSteps} from "./lib/phase-steps";
 import type {AudioState} from "./lib/speech";
 
 // Orchestrates the same exercise controls, teaching card, dialogue and creation
@@ -38,6 +40,7 @@ export function VillageReferenceLesson({phase,variant,onDone}:{phase:EarlyPhase;
  const next=()=>{if(cursor+1<bank.length)setCursor(i=>i+1);else start(stage==="practice"?(requiresOverheard(phase.id,variant)?"overheard":"conversation"):stage==="transfer"?"review":"done");};
  const a=bank[cursor];
  return <section className="practice guided-application" data-village-reference-stage={stage}>
+ {["intro","practice","overheard","conversation","create","extra","celebrate"].includes(stage)&&<PhaseChecklist current={stage==="intro"||stage==="practice"?"lesson":stage==="overheard"||stage==="conversation"?"oral":stage==="celebrate"?null:"create"} finished={stage==="celebrate"?lessonSteps:stage==="create"||stage==="extra"?["lesson","oral"]:stage==="overheard"||stage==="conversation"?["lesson"]:[]}/>}
  <h3>{support(phase.title,locale)}</h3>
  {stage==="intro"?<><ApplicationScene id={villageReferenceScene(phase.id)} compact/><LessonGuide seen={seen.current} lineId={phase.id+".intro"} line={phase.objective}/><button onClick={()=>start("practice")}>{l("Começar aula","Start lesson")}</button></>:
  a?<><progress value={cursor} max={bank.length} aria-label={l("Progresso da prática","Practice progress")}/>{stage!=="practice"&&<strong>{stage==="transfer"?l("Desafio de prévia","Preview challenge"):l("Revisão simulada · 24h","Simulated review · 24h")}</strong>}<VillageReferenceStep key={a.id} a={a} phase={phase} mode={stage as StudyMode} variant={variant} onDone={next}/></>:

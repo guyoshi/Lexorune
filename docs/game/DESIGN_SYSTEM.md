@@ -168,3 +168,5 @@ Microfone: 56 CSS px e centro estável na mesma atividade, reservar slots de mod
 
 
 18/12/2026 — Som de abertura: tentar reproduzir o clipe oficial imediatamente após a primeira tela de Aventura carregar e pintar, uma vez por carregamento. Respeitar volume/efeitos, visibilidade e política de autoplay do navegador. Se o navegador bloquear, omitir a vinheta: não reproduzir depois de clicar em aula/mapa nem ao voltar à tela. Sem áudio no cadastro, sem contornar bloqueios.
+
+**Indicador de aula (18/12/2026):** barra compacta persistente com três posições (nome atual, círculos pendentes e checks concluídos), transição breve e suporte a movimento reduzido. A barra não aparece em desafio/revisão; a lista da fase mostra objetivos, contagem real de aulas e desafio visível com cadeado. Ver [percurso guiado](GUIDED_PHASE_FLOW.md#progresso-da-aula-e-desafio-da-fase--aprovado-em-18122026).
