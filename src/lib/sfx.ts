@@ -73,7 +73,7 @@ function buffer(c:AudioContext,url:string){let p=cache.get(url);if(!p){p=fetch(u
 function volume(name:SfxName){return (["tap","nav","select","back"].includes(name) ? .63 : name==="bossLaugh" ? .8 : name==="launch" ? .71 : 1)*mix.effectsVolume/100;}
 async function perform(name:SfxName,token:number,url:string=SFX[name],fallback?:string):Promise<boolean>{
  const c=ctx;if(!enabled||!unlocked||!visible()||!c||ducks.size||token!==epoch||name==="launch")return false;
- try{if(c.state!=="running")await c.resume();const clip=await buffer(c,url).catch(error=>{if(!fallback||token!==epoch)throw error;return buffer(c,fallback);});if(!enabled||!visible()||ducks.size||token!==epoch||c.state!=="running"||name==="launch")return false;
+ try{if(c.state!=="running")await c.resume();const clip=await buffer(c,url).catch(error=>{if(!fallback||token!==epoch)throw error;return buffer(c,fallback);});if(!enabled||!visible()||ducks.size||token!==epoch||c.state!=="running")return false;
   if(shots.size>=3){const old=shots.values().next().value;if(old){try{old.source.stop();}catch{}shots.delete(old);}}
   const source=c.createBufferSource(),gain=c.createGain();source.buffer=clip;gain.gain.value=volume(name);source.connect(gain).connect(c.destination);const shot={source,gain,name};shots.add(shot);
   return await new Promise<boolean>(resolve=>{source.onended=()=>{shots.delete(shot);try{source.disconnect();gain.disconnect();}catch{}resolve(token===epoch);};source.start();});
