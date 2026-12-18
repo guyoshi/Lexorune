@@ -46,7 +46,8 @@ test("versioned public pronunciation assets share a cache; never cache recording
  assert.match(s,/lexorune-pronunciada-v2/);
  assert.match(s,/request.method!=="GET"\|\|url.origin!==self.location.origin/);
  assert.match(s,/!url.search&&PACKAGE_PATHS.has\(url.pathname\)/);
- assert.match(s,/const saved=await cache.match\(request\);if\(saved\)return saved/);
+ assert.match(s,/const fresh=pathname\.endsWith\("\.json"\)/);
+ assert.match(s,/saved=await cache\.match\(request\);if\(saved&&!fresh\)return saved/);
  assert.match(s,/cache.put\(request,response.clone\(\)\)/);
  assert.match(s,/\[0,1,2\].map\(n=>/);
  assert.match(s,/\["en","es"\].flatMap/);
