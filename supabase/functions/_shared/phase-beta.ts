@@ -3,6 +3,7 @@
 import {lessonIds,phaseFor,bankFor,revisionFor,taughtChunks,hashBank} from "./island-revised-learning.ts";
 import {expectedModality,gradeLessonSpeech} from "./lesson-assessment.ts";
 import {gradeClosedOral} from "./assessment-evidence.ts";
+import type {BetaAsrModel} from "./guardian-beta-hybrid.ts";
 import {betaAsrDiagnostic,betaLanguageGate,betaStrongRecognition} from "./guardian-beta-hybrid.ts";
 import {contextualGreetingPrompt,greetingContext} from "../../../src/lib/worlds/island/greeting-context.ts";
 import {referencePrompt,referenceScene} from "../../../src/lib/worlds/island/reference-lessons.ts";
@@ -49,15 +50,27 @@ export function gradePhaseBetaText(task:PhaseBetaTask,bank:readonly PhaseBetaTas
  const result=gradeClosedOral(value,aliases(a.chunk),bank.filter(t=>t.activity.chunk.id!==a.chunk.id).flatMap(t=>aliases(t.activity.chunk)));
  return result==="unassessed"?"inconclusive":result;
 }
-export function gradePhaseBetaSpeech(task:PhaseBetaTask,bank:readonly PhaseBetaTask[],locale:TargetLocale,payload:unknown,elapsedMs:number):"correct"|"incorrect"|"inconclusive"{
- if(task.modality!=="speaking")return "inconclusive";
- const model="whisper-large-v3-turbo",d=betaAsrDiagnostic(model,payload,elapsedMs,locale);
- if(d.quality!=="usable"||betaLanguageGate(true,[d],model,locale)!=="confirmed")return "inconclusive";
- // A known contradictory authored expression can fail this beta task. Unknown
- // paraphrases or uncertain recognition never pass and never become a negative receipt.
- const result=gradeLessonSpeech(task.activity,locale,d.transcript,bank.map(t=>t.activity));
- // A usable exact authored answer with low silence may pass even when short speech
- // has moderate confidence; require strong evidence for a negative receipt.
- if(result==="correct"&&d.noSpeech!==null&&d.noSpeech<=.15)return "correct";
- return result==="incorrect"&&betaStrongRecognition(d)?"incorrect":"inconclusive";
+// A fresh attempt after an inconclusive one uses the more capable automatic ASR.
+ // One provider request per recording; no target-language hint or expected-answer prompt.
+export function phaseBetaSpeechModel(hasInconclusive:boolean):BetaAsrModel{return hasInconclusive?"whisper-large-v3":"whisper-large-v3-turbo";}
+type SpeechResult="correct"|"incorrect"|"inconclusive";
+type SpeechReason="checked"|"audio_uncertain"|"language_uncertain"|"phrase_uncertain";
+export function gradePhaseBetaSpeechDetailed(task:PhaseBetaTask,bank:readonly PhaseBetaTask[],locale:TargetLocale,payload:unknown,elapsedMs:number,model:BetaAsrModel=phaseBetaSpeechModel(false)):{result:SpeechResult;reason:SpeechReason;transcript:string|null}{
+ const d=betaAsrDiagnostic(model,payload,elapsedMs,locale);
+ const transcript=d.transcript?.slice(0,240)??null;
+ const uncertain=(reason:SpeechReason)=>({result:"inconclusive" as const,reason,transcript});
+ if(task.modality!=="speaking"||!transcript)return uncertain("audio_uncertain");
+ if(betaLanguageGate(true,[d],model,locale)!=="confirmed")return uncertain("language_uncertain");
+ if(d.quality!=="usable")return uncertain("audio_uncertain");
+ // Complete, explicitly authored Spanish water-order variants, evaluated only
+ // with confirmed Spanish; do not mutate the bank or invalidate a running challenge.
+ const waterAliases=["Agua por favor","Água por favor","Quisiera agua por favor","Quiero agua por favor","Me da agua por favor","Un vaso de agua por favor","Quisiera un vaso de agua por favor","Me puede dar agua por favor","Por favor agua"];
+ const extra=locale.startsWith("es")&&task.activity.chunk.id==="island-ref-water-please"&&gradeClosedOral(d.transcript,waterAliases)==="correct";
+ const result=extra?"correct":gradeLessonSpeech(task.activity,locale,d.transcript,bank.map(t=>t.activity));
+ if(result==="correct"&&d.noSpeech!==null&&d.noSpeech<=.15)return {result:"correct",reason:"checked",transcript};
+ if(result==="incorrect"&&betaStrongRecognition(d))return {result:"incorrect",reason:"checked",transcript};
+ return uncertain(result==="correct"||result==="incorrect"?"audio_uncertain":"phrase_uncertain");
+}
+export function gradePhaseBetaSpeech(task:PhaseBetaTask,bank:readonly PhaseBetaTask[],locale:TargetLocale,payload:unknown,elapsedMs:number,model:BetaAsrModel=phaseBetaSpeechModel(false)):SpeechResult{
+ return gradePhaseBetaSpeechDetailed(task,bank,locale,payload,elapsedMs,model).result;
 }

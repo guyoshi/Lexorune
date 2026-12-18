@@ -1,10 +1,10 @@
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
-import {phaseBetaRevision,phaseBetaPhases,phaseBetaBank,phaseBetaHash,phaseBetaPublicTask,phaseBetaStimulus,gradePhaseBetaText,gradePhaseBetaSpeech} from "../_shared/phase-beta.ts";
+import {phaseBetaRevision,phaseBetaPhases,phaseBetaBank,phaseBetaHash,phaseBetaPublicTask,phaseBetaStimulus,gradePhaseBetaText,gradePhaseBetaSpeechDetailed,phaseBetaSpeechModel} from "../_shared/phase-beta.ts";
 import {uuid,localeOk} from "../_shared/island-revised-learning.ts";
 import {guardianWavDuration} from "../_shared/guardian-wav.ts";
 import {betaNearSilence} from "../_shared/guardian-beta-hybrid.ts";
 import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
-const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]),table="island_phase_beta_runs",attempts="island_phase_beta_audio_attempts",model="whisper-large-v3-turbo";
+const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]),table="island_phase_beta_runs",attempts="island_phase_beta_audio_attempts";
 Deno.serve(async req=>{
  const origin=req.headers.get("origin")??"",headers={"Content-Type":"application/json","Cache-Control":"no-store",...(origins.has(origin)?{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}:{})};
  const reply=(value:unknown,status=200)=>new Response(JSON.stringify(value),{status,headers});
@@ -68,7 +68,7 @@ Deno.serve(async req=>{
   const delivered=await admin.rpc("lexorune_phase_beta_deliver",{p_run:row.id,p_user:uid,p_ordinal:ordinal});if(delivered.error||delivered.data!==true)return reply({error:"audio_unavailable"},409);
   return reply({phrase});
  }
- let heard:string|null=null;let result:"correct"|"incorrect"|"inconclusive"|"unassessed",source:string,request:string|null=null;
+ let heard:string|null=null,retryReason="unconfirmed";let result:"correct"|"incorrect"|"inconclusive"|"unassessed",source:string,request:string|null=null;
  if(b.action==="skip"){if(multipart)return reply({error:"invalid"},400);result="unassessed";source="self_report";}
  else if(b.action==="text"){
   if(multipart||task.modality==="speaking"||task.modality==="listening"&&!row.delivered?.includes(ordinal))return reply({error:"audio_required"},409);
@@ -78,6 +78,9 @@ Deno.serve(async req=>{
   if(b.action!=="speech"||task.modality!=="speaking"||!form||!b.confirm||!uuid(b.request)||!(audio instanceof File)||audio.type!=="audio/wav")return reply({error:"invalid_audio"},400);
   const wav=new Uint8Array(await audio.arrayBuffer()),ms=guardianWavDuration(wav);if(ms===null)return reply({error:"invalid_audio"},400);
   if(betaNearSilence(wav))return reply({state:"retry",reason:"no_speech"});
+  const prior=await admin.from(attempts).select("request_id").eq("run_id",row.id).eq("user_id",uid).eq("ordinal",ordinal).eq("status","inconclusive").limit(1).maybeSingle();
+  if(prior.error)return reply({state:"retry",reason:"provider_unavailable"});
+  const model=phaseBetaSpeechModel(!!prior.data);
   const quota=await admin.from("lexorune_groq_quota_latest").select("http_status,retry_after,observed_at").eq("model",model).maybeSingle();if(quota.error)return reply({error:"quota_unavailable"},503);
   const wait=quotaRetrySeconds(quota.data);if(wait>0)return reply({error:"provider_rate_limit",retryAfter:wait},429);
   request=b.request;const reserved=await admin.rpc("lexorune_phase_beta_reserve",{p_run:row.id,p_user:uid,p_request:request,p_ordinal:ordinal,p_audio_ms:ms});if(reserved.error||reserved.data!=="reserved")return reply({error:"quota_or_busy"},429);
@@ -87,13 +90,14 @@ Deno.serve(async req=>{
    // Automatic language recognition; never provide the expected answer or force the target language.
    const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
    await observeGroqQuota(model,response,x=>admin.from("lexorune_groq_quota_latest").upsert(x,{onConflict:"model"}));
-   if(response.ok){const body=await response.json();heard=typeof body?.text==="string"?body.text.slice(0,500):null;checked=gradePhaseBetaSpeech(task,bank,locale,body,Math.min(120000,Date.now()-begin));}
+   if(response.ok){const body=await response.json();const evidence=gradePhaseBetaSpeechDetailed(task,bank,locale,body,Math.min(120000,Date.now()-begin),model);heard=evidence.transcript;checked=evidence.result;retryReason=evidence.reason;
+    if(checked==="inconclusive")console.info("phase speech retry",model,retryReason);}
   }catch{}
   const settled=await admin.from(attempts).update({status:checked??"unavailable"}).eq("request_id",request).eq("user_id",uid).eq("run_id",row.id).eq("status","reserved").select("request_id").maybeSingle();
   if(settled.error||!settled.data||!checked)return reply({state:"retry",reason:"provider_unavailable"});
   result=checked;source="server_audio";
  }
- if(result==="inconclusive")return reply({state:"retry",reason:"unconfirmed"});
+ if(result==="inconclusive")return reply({state:"retry",reason:retryReason,...(heard?{transcript:heard}:{})});
  const saved=await admin.rpc("lexorune_phase_beta_commit",{p_run:row.id,p_user:uid,p_ordinal:ordinal,p_step:task.activity.id,p_result:result,p_source:source,p_request:request});
  if(saved.error||saved.data!==true)return reply({error:"retry"},409);
  return reply({state:"recorded",...(heard?{transcript:heard}:{})});

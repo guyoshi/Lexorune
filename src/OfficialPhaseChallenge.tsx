@@ -30,15 +30,15 @@ export async function phaseBetaCall(adventure:string,phase:string,body:Record<st
 export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance,onReinforce,autoRetry=false}:{adventure:Adventure;phase:string;onExit:()=>void;onAdvance:()=>void;onReinforce?:(lesson:string)=>void;autoRetry?:boolean}){
  const silent=useSilent(adventure);
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,variant=adventure.target_locale as TargetLocale;
- const [heard,setHeard]=useState<Record<number,string>>({}),[status,setStatus]=useState<PhaseBetaStatus|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false),[uncertain,setUncertain]=useState<string|false>(false),[answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
+ const [heard,setHeard]=useState<Record<number,string>>({}),[status,setStatus]=useState<PhaseBetaStatus|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(false),[uncertain,setUncertain]=useState<string|false>(false),[retryTranscript,setRetryTranscript]=useState<string|null>(null),[answer,setAnswer]=useState(""),[audio,setAudio]=useState<"idle"|"playing"|"played"|"fallback">("idle");
  const player=useRef(createCourseAudioPlayer()),live=useRef(false),lock=useRef(false),epoch=useRef(0);
  const api=(body:Record<string,unknown>|FormData)=>phaseBetaCall(adventure.id,phase,body);
  function stop(){epoch.current++;player.current.stop();}
- function apply(s:PhaseBetaStatus){if(!live.current)return;stop();setStatus(s);setAnswer("");setAudio("idle");setUncertain(false);}
+ function apply(s:PhaseBetaStatus){if(!live.current)return;stop();setStatus(s);setAnswer("");setAudio("idle");setUncertain(false);setRetryTranscript(null);}
  useEffect(()=>{live.current=true;setStatus(null);void api({action:"status"}).then(async s=>{if(autoRetry&&s.state==="finished"){apply(await api({action:"start"}));return;}apply(s);}).catch(()=>{if(live.current)setError(true);});return()=>{live.current=false;stop();};},[adventure.id,phase,variant]);
  useEffect(()=>{const hidden=()=>{if(document.hidden){stop();setAudio("idle");}};document.addEventListener("visibilitychange",hidden);return()=>document.removeEventListener("visibilitychange",hidden);},[]);
  async function request(action:"status"|"start"|"task"){
-  if(lock.current)return;lock.current=true;setBusy(true);setError(false);setUncertain(false);
+  if(lock.current)return;lock.current=true;setBusy(true);setError(false);setUncertain(false);setRetryTranscript(null);
   try{apply(await api({action,run:status?.run}));}catch{if(live.current)setError(true);}finally{lock.current=false;if(live.current)setBusy(false);}
  }
  async function refresh(run:string){const s=await api({action:"task",run});apply(s);return s;}
@@ -52,11 +52,11 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance,onReinf
  }
  async function send(action:"text"|"skip"|"speech",value?:string|number|Blob):Promise<"recorded"|"retry">{
   const t=status?.task,run=status?.run;if(!t||!run||lock.current||t.modality==="speaking"&&isSilent(adventure)||action==="text"&&t.modality==="listening"&&audio!=="played")return "retry";
-  lock.current=true;setBusy(true);setError(false);setUncertain(false);
+  lock.current=true;setBusy(true);setError(false);setUncertain(false);setRetryTranscript(null);
   try{
    let body:Record<string,unknown>|FormData={action,run,ordinal:t.ordinal,answer:value};
    if(action==="speech"){if(!(value instanceof Blob))return "retry";const f=new FormData();f.set("action","speech");f.set("run",run);f.set("ordinal",String(t.ordinal));f.set("request",crypto.randomUUID());f.set("confirm","true");f.set("audio",value,"answer.wav");body=f;}
-   const r=await api(body);if(r.state==="retry"){if(live.current)setUncertain(r.reason??"unconfirmed");return "retry";}
+   const r=await api(body);if(r.state==="retry"){if(live.current){setUncertain(r.reason??"unconfirmed");setRetryTranscript(typeof r.transcript==="string"?r.transcript.slice(0,240):null);}return "retry";}
    if(r.state!=="recorded"){apply(r);return "retry";}
    if(typeof r.transcript==="string"&&r.transcript)setHeard(h=>({...h,[t.ordinal]:r.transcript as string}));
    await refresh(run);return "recorded";
@@ -66,6 +66,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance,onReinf
  const autoStarted=useRef(false);
  // O desafio começa sozinho quando está pronto: sem clique extra em "Iniciar".
  useEffect(()=>{if(status?.state==="ready"&&!busy&&!autoStarted.current){autoStarted.current=true;void request("start");}if(status?.state!=="ready")autoStarted.current=false;},[status?.state,busy]);
+ const retryMessage=uncertain?(uncertain==="no_speech"?l("Não ouvimos sua voz. Chegue mais perto do microfone.","We did not hear your voice. Move closer to the microphone."):uncertain==="provider_unavailable"?l("O serviço de voz está ocupado. Tente em instantes.","The voice service is busy. Try again in a moment."):uncertain==="language_uncertain"?l("O reconhecedor não confirmou o idioma. Tente uma frase completa.","The recogniser could not confirm the language. Try a complete sentence."):uncertain==="audio_uncertain"?l("A gravação foi recebida, mas o reconhecimento não foi seguro.","The recording arrived, but recognition was not reliable."):l("Não foi possível confirmar a fala.","Speech could not be confirmed."))+(retryTranscript?l(" Transcrição: «"," Transcript: ‘")+retryTranscript+l("».","’."):"")+l(" Tente novamente, sem perder pontos."," Try again without losing points."):undefined;
  const task=status?.task,modalities:Modality[]=["speaking","listening","reading","writing"],names:Record<Modality,string>={speaking:l("Fala","Speaking"),listening:l("Escuta","Listening"),reading:l("Leitura","Reading"),writing:l("Escrita","Writing")};
  return <section className="practice official-guardian"><PageHeader title={status?.mode==="retention"?l("Revisão oficial da fase","Official stage review"):l("Desafio oficial da fase","Official stage challenge")} onBack={onExit} disabled={busy} actions={<Tip kind="info" label={l("Sobre o desafio","About the challenge")}>{l("Responda sem exemplos. Com 70% de acertos a fase é aprovada. No fim você vê o que acertou e pode reforçar o que errou.","Answer without examples. With 70% correct the stage is passed. At the end you see what you got right and can practise what you missed.")}</Tip>}/>
  {error&&<><p role="alert">{l("Não conseguimos confirmar o estado. Seu progresso permanece salvo.","Could not confirm the state. Your progress remains saved.")}</p><button className="secondary" disabled={busy} onClick={()=>void request(status?.run?"task":"status")}>{l("Retomar","Resume")}</button></>}
@@ -89,7 +90,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance,onReinf
  {task.modality==="listening"&&<><RoundAudioButton kind="play" active={audio==="playing"} label={audio==="playing"?l("Parar áudio","Stop audio"):l("Ouvir","Listen")} disabled={busy} onClick={()=>void listen()}/>{audio==="fallback"&&<p role="status">{l("Áudio indisponível. Tente novamente ou retome depois.","Audio unavailable. Try again or resume later.")}</p>}</>}
  {(task.modality==="reading"||task.modality==="listening")&&<ExerciseChoices key={status.run+":"+task.ordinal} options={task.options.map((o,i)=>({id:String(i),content:support(o,locale)}))} selected="" disabled={busy||task.modality==="listening"&&audio!=="played"&&audio!=="fallback"} onSelect={id=>void send("text",Number(id))}/>}
  {task.modality==="speaking"&&silent&&<SilentPause scope={adventure} onExit={onExit}/>}
- {task.modality==="speaking"&&!silent&&<GuardianIntentSpeech key={status.run+":"+task.ordinal} variant={variant} form={0} ordinal={0} officialSubmit={wav=>send("speech",wav)} officialRetryMessage={uncertain?(uncertain==="no_speech"?l("Não ouvimos sua voz. Chegue mais perto do microfone e tente de novo.","We did not hear your voice. Move closer to the microphone and try again."):uncertain==="provider_unavailable"?l("O serviço de voz está ocupado. Tente de novo em instantes.","The voice service is busy. Try again in a moment."):l("Não foi possível confirmar a fala. Ouça sua gravação e tente novamente, sem perder pontos.","Speech could not be confirmed. Listen to your recording and try again without losing points.")):undefined} onBefore={()=>{stop();setUncertain(false);}} onResult={()=>{}}/>}
+ {task.modality==="speaking"&&!silent&&<GuardianIntentSpeech key={status.run+":"+task.ordinal} variant={variant} form={0} ordinal={0} officialSubmit={wav=>send("speech",wav)} officialRetryMessage={retryMessage} onBefore={()=>{stop();setUncertain(false);setRetryTranscript(null);}} onResult={()=>{}}/>}
  {task.modality==="writing"&&<form onSubmit={e=>{e.preventDefault();if(answer.trim())void send("text",answer);}}><input aria-label={l("Sua resposta","Your answer")} lang={variant} autoComplete="off" maxLength={240} value={answer} disabled={busy} onChange={e=>setAnswer(e.target.value)}/><button disabled={busy||!answer.trim()}>{l("Responder","Answer")}</button></form>}
 
  {!(silent&&task.modality==="speaking")&&<button type="button" className="text-button" disabled={busy} onClick={()=>void send("skip")}>{l("Ainda não sei","I don't know yet")}</button>}

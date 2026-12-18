@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {phaseBetaPhases,phaseBetaBank,phaseBetaHash,phaseBetaPublicTask,phaseBetaStimulus,gradePhaseBetaText,gradePhaseBetaSpeech} from "../supabase/functions/_shared/phase-beta.ts";
+import {phaseBetaPhases,phaseBetaBank,phaseBetaHash,phaseBetaPublicTask,phaseBetaStimulus,gradePhaseBetaText,gradePhaseBetaSpeech,gradePhaseBetaSpeechDetailed,phaseBetaSpeechModel} from "../supabase/functions/_shared/phase-beta.ts";
 import {target} from "../src/lib/early-island.ts";
 import {taughtChunks} from "../supabase/functions/_shared/island-revised-learning.ts";
 const locales=["en-GB","en-US","es-ES","es-MX"],modes=["transfer","retention"];
@@ -41,4 +41,19 @@ test("short exact answer with usable automatic recognition passes; weaker mistak
  assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,language:"portuguese"},500),"inconclusive");
  assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,text:"Un café por favor"},500),"inconclusive");
  assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,segments:[{avg_logprob:-.9,no_speech_prob:.1,compression_ratio:1.1}]},500),"inconclusive");
+});
+
+test("retry uses independent automatic ASR with the same conservative language checks and transparent reasons",()=>{
+ const locale="es-ES",bank=phaseBetaBank("island.courtesy",locale,"transfer");
+ const task=bank.find(t=>t.modality==="speaking"&&t.activity.chunk.id==="island-ref-water-please");
+ assert.equal(phaseBetaSpeechModel(false),"whisper-large-v3-turbo");
+ assert.equal(phaseBetaSpeechModel(true),"whisper-large-v3");
+ const model=phaseBetaSpeechModel(true);
+ for(const phrase of ["Agua por favor","Água por favor","Quisiera agua por favor","Un vaso de agua por favor"]){
+  assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload(phrase,"spanish"),500,model),"correct");
+  const e=gradePhaseBetaSpeechDetailed(task,bank,locale,payload(phrase,"portuguese"),500,model);
+  assert.equal(e.result,"inconclusive");assert.equal(e.reason,"language_uncertain");assert.equal(e.transcript,phrase);
+ }
+ assert.equal(gradePhaseBetaSpeechDetailed(task,bank,locale,payload("Agua por favor","spanish",.9),500,model).reason,"audio_uncertain");
+ assert.equal(gradePhaseBetaSpeechDetailed(task,bank,locale,payload("Un café por favor","spanish"),500,model).result,"inconclusive");
 });
