@@ -3,6 +3,9 @@ Status: vigente — fonte central de ordem, próxima ação, metas e gates/evid�
 
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
 
+**Padrão reutilizável de variações (18/12/2026):** Gui esclareceu que o ajuste vale para todas as aulas que usam o seletor. Título incentiva trocar a parte destacada, ou o nome no exemplo de nome; ocultam-se atalhos de estrutura quando o seletor já está presente, preservando dicas de sons ligados. Biblioteca de atalhos preservada; validação humana em aparelho pendente.
+
+
 **Exploração de nomes (18/12/2026):** Gui aprovou preservar seleção de Ana/Leo/Eva, com título “Experimente trocar o nome” e sem o atalho redundante quando há demonstração. Sem alterar avaliação ou evidência. Teste no aparelho pendente.
 
 
