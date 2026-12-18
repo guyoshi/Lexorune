@@ -10,4 +10,15 @@ test("speaking uses two aligned audio lines (model, then learner recording) with
  assert.match(audio,/\.pronunciation-practice \.pronunciation-row\{display:grid;grid-template-columns:44px minmax\(0,1fr\) 44px 56px/);assert.match(audio,/\.pronunciation-practice \.pronunciation-row-model\{grid-template-columns:44px minmax\(0,1fr\)/);assert.match(audio,/\.pronunciation-practice \.pronunciation-row>\.record-slot\{[^}]*visibility:hidden/);assert.match(audio,/\.audio-wave\{display:flex/);
  // Waveforms follow real playback positions and real capture; no random bars remain.
  assert.match(wave,/aria-hidden="true"/);assert.match(wave,/data-played=\{progress!==null&&i<reached\?"true":"false"\}/);assert.match(p,/player\.current\.play\(phrase,variant,setAudio,1,undefined,waveHooks\)/);assert.match(p,/progress=\{audio==="playing"\?modelProgress:null\}/);assert.match(p,/progress=\{ownPlaying\?ownProgress:null\}/);assert.match(p,/liveWaveLevel\(frame\.rms\)/);assert.match(p,/waveformFromBlob\(blob\)/);assert.doesNotMatch(p,/pronunciation-activity|animationDelay/);assert.doesNotMatch(css,/pronunciation-actions|pronunciation-activity|desktop-audio-pulse/);
- assert.match(lib,/export function channelWaveform/);assert.match(lib,/export async function waveformFromBlob/);assert.match(css,/\.practice \.compact-listen\{width:60px/);});
+ assert.match(lib,/export function channelWaveform/);assert.match(lib,/export async function waveformFromBlob/);assert.match(css,/\.practice \.compact-listen\{width:60px/);
+ assert.match(audio,/\.pronunciation-practice \.pronunciation-row>\.pronunciation-delete\{[^}]*box-shadow:none/);});
+
+import {execFileSync} from "node:child_process";
+test("pronunciation reference list includes revised Island, phonetic contrasts, Village and Forest",()=>{
+ const refs=JSON.parse(execFileSync(process.execPath,["--experimental-strip-types","scripts/pronunciation-references.mjs"],{encoding:"utf8"}));
+ assert.ok(refs.es.includes("¿Eres Ana?"));
+ assert.ok(refs.en.includes("Are you Ana?"));
+ assert.ok(refs.es.includes("¡Hola!"));
+ assert.ok(refs.en.includes("ship"));
+ assert.ok(refs.en.includes("I have a brother.") || refs.en.includes("I've got a brother."));
+});

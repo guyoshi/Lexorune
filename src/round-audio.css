@@ -63,7 +63,8 @@ button.round-audio-record[data-active="true"] .record-activity i{animation:recor
 .pronunciation-practice .pronunciation-row>.round-audio-play{margin:0;justify-self:center}
 .pronunciation-practice .pronunciation-row>.round-audio-record{margin:0;justify-self:end}
 .pronunciation-practice .pronunciation-row>.record-slot{display:block;visibility:hidden;pointer-events:none}
-.pronunciation-practice .pronunciation-row>.pronunciation-delete{box-sizing:border-box;display:inline-grid;place-items:center;width:44px;min-width:44px;min-height:44px;height:44px;padding:0;margin:0;border-radius:50%;justify-self:center;color:var(--ink)}
+.pronunciation-practice .pronunciation-row>.pronunciation-delete{box-sizing:border-box;display:inline-grid;place-items:center;width:44px;min-width:44px;min-height:44px;height:44px;padding:0;margin:0;border:1px solid var(--border);border-radius:50%;background:var(--surface);box-shadow:none;justify-self:center;color:var(--ink)}
+.pronunciation-practice .pronunciation-row>.pronunciation-delete:not(:disabled):active{transform:none;box-shadow:none}
 .pronunciation-practice .pronunciation-row>.pronunciation-delete .rune-icon{width:20px;height:20px}
 .audio-wave{display:flex;align-items:center;gap:2px;height:44px;min-width:0;overflow:hidden;color:var(--accent)}
 .audio-wave i{flex:1 1 0;min-width:1px;max-width:6px;border-radius:2px;background:currentColor;opacity:.28;height:0}
