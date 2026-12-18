@@ -66,3 +66,7 @@ button.round-audio-record[data-active="true"] .record-activity i{animation:recor
 .lexo-compose>textarea,.lexo-compose>.chat-recording{flex:1 1 0;min-width:0}
 .lexo-compose .record-gesture-hint{top:auto;bottom:calc(100% + 4px);left:auto;right:0;transform:none}
 button.round-audio.round-audio-record[data-active="true"]{background:var(--cta,#f5c542);border-color:var(--gold,#d9a400);color:var(--on-cta,#2b2433)}
+
+/* Idle is never a selected/sticky-hover state, even on touch browsers. */
+button.round-audio.round-audio-record[data-active="false"]:not(:disabled),button.round-audio.round-audio-record[data-active="false"]:not(:disabled):hover,button.round-audio.round-audio-record[data-active="false"]:not(:disabled):active{background:var(--surface);border-color:var(--border);color:var(--accent);box-shadow:none}
+button.round-audio.round-audio-record{transition:none}

@@ -8,12 +8,21 @@ test("Adventure greeting keeps a discreet accessible audio icon beside Lexo with
 test("all companion audio headings including LessonGuide keep the name intact and errors on a separate line",()=>{const css=read("src/round-audio.css"),guide=read("src/LessonGuide.tsx"),voice=read("src/FixedLexoVoice.tsx");assert.ok(guide.includes("<FixedLexoVoice"));assert.ok(voice.includes('<RoundAudioButton kind="play"'));assert.ok(voice.includes('role="status"'));assert.ok(css.includes('.rune-heading:has(button.round-audio-play) .rune-name{flex:none;white-space:nowrap'));assert.ok(css.includes('.rune-heading:has(button.round-audio-play) small:not(.lexo-voice-sr-only){flex:1 0 100%'));assert.ok(css.includes('.rune-heading button.round-audio.round-audio-play .rune-icon'));assert.ok(css.includes('button.round-audio.round-audio-play{flex-basis:44px;width:44px'));});
 
 import {recordingLimitMs,recordingMode,holdThresholdMs,hintAfterAttempts} from "../src/lib/recording-preference.ts";
-test("recorder defaults to hold, offers contextual help on third short tap and bounds duration",()=>{
- assert.equal(recordingMode(),"hold");assert.equal(holdThresholdMs,240);assert.equal(hintAfterAttempts,3);
+test("recorder defaults by pointer, offers contextual help on third short tap and bounds duration",()=>{
+ assert.equal(recordingMode(),"tap");assert.equal(recordingMode("touch"),"hold");assert.equal(recordingMode("mouse"),"tap");assert.equal(recordingMode("pen"),"tap");assert.equal(recordingMode("touch","tap"),"tap");assert.equal(recordingMode("mouse","hold"),"hold");assert.equal(holdThresholdMs,240);assert.equal(hintAfterAttempts,3);
  assert.equal(recordingLimitMs("Hello!"),5000);assert.ok(recordingLimitMs("Could you tell me where the train station is?")>5000);assert.equal(recordingLimitMs("a ".repeat(100)),12000);assert.equal(recordingLimitMs(),12000);assert.equal(recordingLimitMs(["Hi","Could you tell me where the station is?"]),recordingLimitMs("Could you tell me where the station is?"));
  const hook=read("src/lib/use-hold-recording.ts"),css=read("src/round-audio.css");
- assert.match(hook,/attempts.current>=hintAfterAttempts/);assert.match(hook,/setHint\(false\)/);assert.match(hook,/if\(mode==="tap"\|\|e.detail===0\)toggle\(\)/);
+ assert.match(hook,/attempts.current>=hintAfterAttempts/);assert.match(hook,/setHint\(false\)/);assert.match(hook,/recordingMode\(e.pointerType\)/);assert.match(hook,/if\(pointer==="hold"\)return/);assert.match(hook,/setEngaged\(false\)/);
  assert.match(css,/grid-template-columns:44px 56px 44px 44px/);assert.match(css,/record-mic-pulse/);assert.match(css,/record-gesture-hint\{position:absolute/);assert.match(css,/-webkit-tap-highlight-color:transparent/);assert.match(css,/prefers-reduced-motion:reduce/);
  const practice=read("src/PronunciationPractice.tsx");assert.match(practice,/record-slot-model/);assert.match(practice,/recordingLimitMs\(phrase\)/);assert.doesNotMatch(practice,/className="round-audio-hint"/);
  assert.match(read("src/SettingsView.tsx"),/setRecordingMode/);assert.match(read("src/GuardianIntentSpeech.tsx"),/recordingLimitMs\(recordingExamples\)/);
+});
+
+test("idle recorder cannot remain illuminated by a touch hover or by asynchronous processing",()=>{
+ const button=read("src/RoundAudioButton.tsx"),css=read("src/round-audio.css");
+ assert.match(button,/active=capturing&&\(kind!=="record"\|\|props\["data-record-engaged"\]!=="false"\)/);
+ assert.match(css,/round-audio-record\[data-active="false"\]:not\(:disabled\):hover/);
+ assert.match(css,/button\.round-audio\.round-audio-record\{transition:none\}/);
+ for(const source of ["GuardianIntentSpeech","PronunciationPractice"]){const code=read("src/"+source+".tsx");assert.match(code,/setState\("processing"\);(?:recorder\.current|r)\.stop\(\)/);}
+ assert.match(read("src/lib/oral-review.ts"),/captureEnded\?\.\(\)/);
 });
