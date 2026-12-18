@@ -19,6 +19,7 @@ test("every film ships target and support subtitles with one cue per line",()=>{
 test("cinema player: subtitles on by default, one-tap toggles, immersive screening",()=>{
  const src=read("src/RoomCollection.tsx"),css=read("src/room-experience.css");
  assert.match(src,/on:v\?\.on!==false,translate:v\?\.translate!==false/);
- assert.match(src,/className="film-toggle" aria-pressed=\{prefs\.on\}/);
+ assert.match(src,/className="compact-film-controls|className="film-controls compact-film-controls/);
+ assert.match(src,/className="film-toggle compact-icon"[^>]*aria-pressed=\{prefs\.on\}[^>]*onClick=\{\(\)=>setPref\(\{on:!prefs\.on\}\)\}/);
  assert.match(src,/room-screening/);assert.match(css,/:has\(\.room-screening\)>\.room-header/);
 });

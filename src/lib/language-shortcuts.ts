@@ -14,3 +14,6 @@ export const shortcuts:readonly Shortcut[]=[
 ];
 export function shortcutsFor(locale:string,known:ReadonlySet<string>){const language=locale.startsWith("en-")?"en":locale.startsWith("es-")?"es":null;return shortcuts.filter(s=>s.language===language&&s.chunks.some(c=>known.has(c)||known.has("island-ref-"+c)));}
 export function shortcutsForChunk(locale:string,id:string){return shortcutsFor(locale,new Set([id]));}
+
+// An interactive illustration already teaches the substitution; independent listening tips remain.
+export function lessonShortcutsForChunk(locale:string,id:string,hasInteractiveExamples:boolean){return shortcutsForChunk(locale,id).filter(t=>!hasInteractiveExamples||t.kind!=="pattern");}

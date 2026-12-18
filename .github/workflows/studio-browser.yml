@@ -347,7 +347,8 @@ jobs:
               await revised.getByRole('heading',{name:'Crie frases',exact:true}).waitFor();
               for(const id of ['greet-day']){
                 const chunk=greetingActivities(targetLocale,'practice').find(a=>a.chunk.id===id).chunk;
-                await revised.getByLabel('Sua resposta',{exact:true}).fill(target(greetingActivities(targetLocale,'practice').find(a=>a.chunk.id==='morning').chunk,targetLocale)+'\n'+target(chunk,targetLocale));
+                await revised.getByLabel('Cumprimentar',{exact:true}).fill(target(greetingActivities(targetLocale,'practice').find(a=>a.chunk.id==='morning').chunk,targetLocale));
+                await revised.getByLabel('Despedir-se',{exact:true}).fill(target(chunk,targetLocale));
                 await revised.getByRole('button',{name:'Verificar',exact:true}).click();
                 await revised.getByRole('status').filter({hasText:'Combinação reconhecida!'}).waitFor();
                 await revised.getByRole('button',{name:'Continuar',exact:true}).click();

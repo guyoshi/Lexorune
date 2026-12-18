@@ -49,7 +49,7 @@ try{
  const choice=async(p,a)=>{const i=a.options.findIndex(x=>x.id===a.chunk.id);assert.ok(i>=0,a.id);await p.locator(".choices.exercise-choices .choice").nth(i).click();};
  const compose=async(p,id)=>{
   const spec=compositionFor(id),forms=spec.first.flatMap(a=>spec.second.filter(b=>!spec.distinct||a!==b).map(b=>[target(dialogueChunk(a,variant),variant),target(dialogueChunk(b,variant),variant)])),answer=forms.find(lines=>checkComposition(id,variant,lines));
-  assert.ok(answer,id+" composition");await p.getByLabel("Sua resposta",{exact:true}).fill(answer.join("\n"));await click(p,"Verificar");await p.getByText("Combinação reconhecida!",{exact:true}).waitFor();await click(p,"Continuar");
+  assert.ok(answer,id+" composition");const labels=id==="island.greet"?["Cumprimentar","Despedir-se"]:["Frase 1","Frase 2"];for(const [i,label] of labels.entries())await p.getByLabel(label,{exact:true}).fill(answer[i]);await click(p,"Verificar");await p.getByText("Combinação reconhecida!",{exact:true}).waitFor();await click(p,"Continuar");
  };
  const overheard=async(ctx,id)=>{
   if(!requiresOverheard(id,variant))return;
@@ -70,7 +70,7 @@ try{
   for(const [i,a] of bank.entries()){
    await p.locator('.practice[data-kind="'+a.kind+'"] progress[value="'+i+'"]').waitFor();
    if(i===0){if(mode==="practice")await steps(p,"lesson",0);else assert.equal(await p.locator(".phase-checklist").count(),0);}
-   if(a.kind==="discover"){if(i===0&&mode==="practice"){const key=await courseAudioKey(variant,target(a.chunk,variant)),start=ctx.requests.length;await click(p,"Ouvir");await p.waitForFunction(()=>!!document.querySelector("button[aria-label=\'Parar áudio\']")||!!document.querySelector("button[aria-label=\'Ouvir\']"));for(let n=0;n<40&&!ctx.requests.slice(start).some(x=>x.endsWith(key));n++)await p.waitForTimeout(25);assert.ok(ctx.requests.slice(start).some(x=>x.endsWith(key)),id+" actual course key request");await button(p,"Ouvir").waitFor();}await click(p,"Continuar");continue;}
+   if(a.kind==="discover"){if(a.chunk.id==="my-name"&&mode==="practice"){const switcher=p.locator(".chunk-switcher");await switcher.getByText("Experimente trocar o nome",{exact:true}).waitFor();await switcher.getByRole("button",{name:"Leo",exact:true}).click();assert.equal(await switcher.getByRole("button",{name:"Leo",exact:true}).getAttribute("aria-pressed"),"true");assert.equal(await switcher.locator("strong").textContent(),variant.startsWith("es")?"Me llamo Leo.":"My name is Leo.");assert.equal(await p.locator(".language-shortcut").count(),0);await switcher.getByRole("button",{name:"Eva",exact:true}).click();assert.equal(await switcher.locator("strong").textContent(),variant.startsWith("es")?"Me llamo Eva.":"My name is Eva.");}if(i===0&&mode==="practice"){const key=await courseAudioKey(variant,target(a.chunk,variant)),start=ctx.requests.length;await click(p,"Ouvir");await p.waitForFunction(()=>!!document.querySelector("button[aria-label=\'Parar áudio\']")||!!document.querySelector("button[aria-label=\'Ouvir\']"));for(let n=0;n<40&&!ctx.requests.slice(start).some(x=>x.endsWith(key));n++)await p.waitForTimeout(25);assert.ok(ctx.requests.slice(start).some(x=>x.endsWith(key)),id+" actual course key request");await button(p,"Ouvir").waitFor();}await click(p,"Continuar");continue;}
    if(a.kind==="repeat"){await click(p,"Não posso gravar agora");continue;}
    if(a.kind==="listen"){await click(p,"Ouvir");await choice(p,a);}
    else if(a.kind==="choose")await choice(p,a);
