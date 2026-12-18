@@ -88,3 +88,14 @@ test("app and Studio share a persistent Lexo loading transition",()=>{
 
 import {studioGroups,studioTools,studioShortcuts,studioGroupFor} from "../src/lib/studio-navigation.ts";
 test("Studio has four goal areas, unique tools and direct home shortcuts",()=>{assert.equal(studioGroups.length,4);assert.equal(new Set(studioTools.map(x=>x.id)).size,studioTools.length);for(const t of studioTools)assert.equal(studioGroupFor(t.id),t.group);for(const g of studioGroups)assert.equal(studioGroupFor(g.landing),g.id);for(const id of studioShortcuts)assert.ok(studioTools.some(t=>t.id===id));assert.ok(studioShortcuts.includes("oral")&&studioShortcuts.includes("quotas"));const s=read("src/Studio.tsx");for(const t of studioTools)assert.ok(s.includes('section==="'+t.id+'"'),"missing tool "+t.id);assert.doesNotMatch(s,/studio-section-picker/);assert.match(s,/oralBetaAllowed\?<Suspense/);assert.match(s,/owner embedded onExit=\{\(\)=>go\("learning-home"\)\}/);assert.match(read("src/LearnerApp.tsx"),/oralBetaAllowed=\{!!active&&!!profile&&profile.onboarding_complete&&adultMemoryEligible\(profile.birth_date\)\}/);});
+
+test("read-only permission probes never fail for an ordinary learner while every real action stays forbidden",()=>{
+ const f=read("supabase/functions/studio/index.ts"),c=read("supabase/functions/course-audio/index.ts"),h=read("src/lib/studio-access.ts");
+ assert.match(f,/return reply\(\{admin:false\},probe==="access"\?200:403\)/);
+ assert.match(c,/return reply\(\{admin:false\},probe==="plan"\?200:403\)/);
+ assert.ok(f.indexOf("user.data.user.id!==uid")<f.indexOf('probe==="access"'));
+ assert.ok(f.indexOf('probe==="access"')<f.indexOf('b.action==="snapshot"'));
+ assert.ok(c.indexOf("user.data.user.id!==uid")<c.indexOf('probe==="plan"'));
+ assert.ok(c.indexOf('probe==="plan"')<c.indexOf('https://api.fish.audio/v1/tts'));
+ assert.match(h,/response\.status===403/);assert.match(h,/payload\?\.admin===false/);assert.match(h,/r\.data\?\.admin===false/);
+});

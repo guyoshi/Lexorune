@@ -13,6 +13,7 @@ export async function checkStudioAccess():Promise<StudioAccess>{
   const r=await invokeStudio({action:"access"});
   if(!r.error&&r.data?.admin===true)return "allowed";
   // A transport/gateway/auth error is NOT proof that this is an ordinary learner.
+  // O servidor atual (18/12/2026) responde à sonda com 200 {admin:false}; implantações anteriores respondem 403 {admin:false}. Ambos significam aluno comum.
   const response=r.error?.context;
   if(response instanceof Response&&response.status===403){const payload=await response.clone().json().catch(()=>null);if(payload?.admin===false)return "ordinary";}
   if(!r.error&&r.data?.admin===false)return "ordinary";

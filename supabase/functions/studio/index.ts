@@ -40,7 +40,12 @@ Deno.serve(async req=>{
   const admin=createClient(Deno.env.get("SUPABASE_URL")!,secret,{auth:{persistSession:false,autoRefreshToken:false}});
   const user=await admin.auth.getUser(token);
   if(user.error||!user.data.user)return reply({error:"auth"},401);
-  if(user.data.user.id!==uid||!user.data.user.email_confirmed_at)return reply({admin:false},403);
+  if(user.data.user.id!==uid||!user.data.user.email_confirmed_at){
+   // The app verifies Studio permission with the read-only access probe on every sign-in: answer 200 {admin:false} so an ordinary learner is not a failed request in the browser console. Every other action stays forbidden.
+   const declared=Number(req.headers.get("content-length")??"0");
+   const probe=!Number.isFinite(declared)||declared>4096?null:await req.text().then(t=>{try{return JSON.parse(t)?.action;}catch{return null;}}).catch(()=>null);
+   return reply({admin:false},probe==="access"?200:403);
+  }
   const bodyText=await req.text();if(bodyText.length>96000)return reply({error:"size"},400);
   const b=JSON.parse(bodyText);
   if(b.action!=="voice_save"&&bodyText.length>4096)return reply({error:"size"},400);

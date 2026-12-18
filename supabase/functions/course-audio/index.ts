@@ -46,7 +46,12 @@ Deno.serve(async req=>{
   const admin=adminClient();const user=await admin.auth.getUser(token);
   if(user.error||!user.data.user?.email_confirmed_at||user.data.user.is_anonymous)return reply({error:"auth"},401);
   const uid="8952017f-b1a7-4bd0-91f2-c6bd83e7299c"; // same confirmed creator as Studio
-  if(!uid||user.data.user.id!==uid)return reply({admin:false},403);
+  if(!uid||user.data.user.id!==uid){
+   // The read-only plan probe only decides whether the audio administration entry is shown: answer 200 {admin:false} so an ordinary learner is not a failed request in the browser console. Every other action stays forbidden.
+   const declared=Number(req.headers.get("content-length")??"0");
+   const probe=!Number.isFinite(declared)||declared>4096?null:await req.text().then(t=>{try{return JSON.parse(t)?.action;}catch{return null;}}).catch(()=>null);
+   return reply({admin:false},probe==="plan"?200:403);
+  }
   const raw=await req.text();if(raw.length>1024)return reply({error:"size"},400);
   const body=JSON.parse(raw);const cat=await cache;
   const reviews=await admin.from("studio_voice_choices").select("role,locale,selected_id,rejected_ids").order("role");

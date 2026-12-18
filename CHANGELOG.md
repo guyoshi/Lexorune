@@ -1,4 +1,9 @@
 # Changelog
+## 2026-12-18 · Verificação de acesso sem erro no console do aluno comum
+- O 403 relatado por Gui no console (emulação mobile) era a sonda `action:"access"` do endpoint `studio`, chamada a cada login: para conta autenticada que não é a do criador o servidor respondia `403 {admin:false}` de propósito, e o app já tratava isso como aluno comum. Não era falha de áudio, de pronúncia nem de permissão do criador.
+- Funções `studio` e `course-audio` passam a responder `200 {admin:false}` às sondas somente-leitura (`access` e `plan`); toda ação real (snapshot, save, revisões, histórico de voz, geração de áudio etc.) continua `403` para não-criador. `src/lib/studio-access.ts` mantém a leitura do `403 {admin:false}` de implantações antigas.
+- Teste em `tests/studio.test.mjs`. Requer novo deploy das funções `studio` e `course-audio` no Supabase; sem o deploy, o 403 antigo continua aparecendo no console.
+
 ## 2026-12-18 · Pronúncia em duas linhas de áudio (modelo e gravação)
 - `PronunciationPractice` (aulas, revisão, descobertas e prévia do Studio) passa a mostrar duas linhas alinhadas: play do modelo + onda sonora com progresso real; abaixo, play da gravação + onda + apagar + microfone. Antes de gravar aparece só o microfone, com os espaços reservados (nada se desloca).
 - Ondas usam dados reais: posição do player para o modelo (com picos decodificados do clipe quando disponíveis), RMS do microfone durante a captura e picos do áudio gravado depois. Removidas as barras aleatórias `pronunciation-activity`.
