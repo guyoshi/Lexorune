@@ -36,3 +36,13 @@
 .film-loading{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#fff4e8;background:#142326}
 
 .postcard-video-wrap{position:relative}.postcard-credit-info{position:absolute;top:8px;right:8px;z-index:3}.postcard-quiz{display:grid;gap:12px}.postcard-quiz-navigation{display:grid;gap:10px;margin-top:clamp(48px,12vh,96px)}
+
+/* A short completion cue; the check remains visible after the confetti settles. */
+.discovery-celebration{position:relative;display:grid;place-items:center;width:76px;height:76px;margin:6px auto;pointer-events:none}
+.discovery-celebration-check{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#c9eed5;color:#226b47;border:3px solid #fff;box-shadow:0 3px 0 #34714d;animation:discovery-check-in .45s cubic-bezier(.2,1.4,.4,1) both}
+.discovery-celebration-check .rune-icon{width:30px;height:30px}
+.discovery-confetti{position:absolute;inset:0}.discovery-confetti i{position:absolute;left:50%;top:50%;width:7px;height:9px;border-radius:2px;background:#f4c656;opacity:0;animation:discovery-confetti .85s ease-out both;--x:30px;--y:-28px}
+.discovery-confetti i:nth-child(2){--x:-34px;--y:-30px;background:#a580e9}.discovery-confetti i:nth-child(3){--x:39px;--y:0px;background:#68cbb4}.discovery-confetti i:nth-child(4){--x:-40px;--y:0px;background:#f4978c}.discovery-confetti i:nth-child(5){--x:27px;--y:29px;background:#a580e9}.discovery-confetti i:nth-child(6){--x:-26px;--y:30px;background:#f4c656}.discovery-confetti i:nth-child(7){--x:5px;--y:-40px;background:#68cbb4}.discovery-confetti i:nth-child(8){--x:0px;--y:38px;background:#f4978c}
+@keyframes discovery-check-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes discovery-confetti{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(80deg)}}
+@media(prefers-reduced-motion:reduce){.discovery-celebration-check{animation:none}.discovery-confetti{display:none}}

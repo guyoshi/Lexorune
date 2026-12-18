@@ -1,5 +1,6 @@
 import type {ReactNode,CSSProperties} from "react";
 import {BackIcon} from "./BackIcon";
+import {RuneIcon} from "./RuneIcon";
 import {RuneCompanion} from "./RuneCompanion";
 import {useUi} from "./lib/i18n";
 import {playSfxOnce} from "./lib/sfx";
@@ -14,6 +15,7 @@ export function OptionalDiscoveryFrame({title,kind="expression",scene,media,inde
   <header className="optional-discovery-heading"><button type="button" className="back-chevron" aria-label={l("Voltar ao mapa","Back to map")} onClick={onExit}><BackIcon/></button><div><span className="eyebrow">{kind==="postcard"?l("Postal cultural","Cultural postcard"):kind==="sound"?l("Descoberta de sons","Sound discovery"):l("Descoberta opcional","Optional discovery")}</span><h2>{title}</h2></div></header>
   {media??(scene?<div className="optional-scene" aria-hidden="true"/>:null)}
   {total!==undefined&&total>0&&<div className="progress-label"><span>{done?total:Math.min((index??0)+1,total)}/{total}</span><progress max={total} value={done?total:index??0} aria-label={l("Progresso","Progress")}/></div>}
+  {done&&<div className="discovery-celebration" role="img" aria-label={l("Descoberta concluída","Discovery completed")}><span className="discovery-celebration-check"><RuneIcon name="check"/></span><span className="discovery-confetti" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i}/>)}</span></div>}
   {prompt&&<RuneCompanion face={done?"excited":undefined} say={prompt}/>}
   {children}
  </section>;

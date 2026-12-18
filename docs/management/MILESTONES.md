@@ -3,6 +3,8 @@ Status: vigente — fonte central de ordem, próxima ação, metas e gates/evid�
 
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
 
+**Conclusão de descobertas (18/12/2026):** Gui pediu comemoração breve ao concluir; o quadro compartilhado mostra check animado e confetes discretos, com check estático e sem confetes em movimento reduzido. Som existente preservado; teste visual em aparelho pendente.
+
 **Cultura e variante (18/12/2026):** Gui aprovou culturas de outros países na variante estudada, identificando o contexto sem atribuir exclusividade indevida. Postal ES-ES da Ilha identifica a visita ao México na fala inicial; bem-vindo/a permanece vocabulário comum. Revisão humana e teste em aparelho pendentes.
 
 **Ajuda de pronúncia (18/12/2026):** texto da ajuda compartilhada simplificado para avaliação em desenvolvimento (beta), em PT/EN, conforme pedido de Gui. Sem alteração do avaliador ou dos resultados; validação em aparelho pendente.
