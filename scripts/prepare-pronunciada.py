@@ -60,15 +60,22 @@ def prepare(smoke=False):
         counts={}
         for lang,texts in references.items():
             targets={}
+            skipped=0
             for text in texts:
-                t=phones_for(text,lang)
-                ref=reference_from_target(t,lang)
-                for w,u,o in zip(t["words"], UW.flags(ref), WL.oov_words(ref)):
-                    w["uncertain"]=bool(u)
-                    w["oov"]=bool(o)
-                if not t.get("words"): raise ValueError("empty reference: "+text)
-                targets[text]=t
+                try:
+                    t=phones_for(text,lang)
+                    if not t.get("words"): raise ValueError("empty reference")
+                    ref=reference_from_target(t,lang)
+                    for w,u,o in zip(t["words"], UW.flags(ref), WL.oov_words(ref)):
+                        w["uncertain"]=bool(u)
+                        w["oov"]=bool(o)
+                    targets[text]=t
+                except Exception as exc:
+                    skipped+=1
+                    print("Skipping pronunciation reference",lang,repr(text),exc,flush=True)
+            if not targets: raise ValueError("no references generated for "+lang)
             counts[lang]=len(targets)
+            if skipped: print("Pronunciada skipped",lang,skipped,flush=True)
             write("targets/"+lang+".json",json.dumps(targets,ensure_ascii=False,separators=(",",":")).encode())
         for name,path in (("LICENSE.txt","LICENSE"),("NOTICE.txt","NOTICE"),("LEXICON-LICENSE.txt","pronunciada/data/lex/LICENSE.txt"),("LICENSING.md","docs/LICENSING.md")):
             write("licenses/"+name,get(UPSTREAM+path,1024*1024))
