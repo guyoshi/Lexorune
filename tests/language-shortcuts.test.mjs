@@ -27,9 +27,11 @@ test("all discovery lesson routes delegate to one shared exploration and hint po
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
  for(const file of ["src/IslandStudy.tsx","src/GreetingRevisionFlow.tsx","src/VillageReferenceLesson.tsx"]){
   const source=read(file);
-  assert.match(source,/a.kind==="discover".*<LessonChunkExamples chunk=\{a.chunk.id\}/);
+  assert.match(source,/<(?:StandardLessonTemplate|LocalStandardLesson)/);
+  assert.doesNotMatch(source,/<LessonChunkExamples/);
   assert.doesNotMatch(source,/<ChunkSwitcher|<LessonShortcut/);
  }
+ assert.match(read("src/StandardLessonTemplate.tsx"),/view.explore&&p.known&&<LessonChunkExamples chunk=\{p.itemId\}/);
  const shared=read("src/ChunkSwitcher.tsx");
  assert.match(shared,/nameExample=\{chunk==="my-name"\}/);
  assert.match(shared,/hidePattern=\{examples.length>1\}/);

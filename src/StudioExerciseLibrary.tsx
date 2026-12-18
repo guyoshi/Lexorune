@@ -1,8 +1,8 @@
+import {LocalStandardLesson} from "./LocalStandardLesson";
 import {StudioExpandedExercises} from "./StudioExpandedExercises";
 import {RetellExercise} from "./RetellExercise";
 import {OverheardDialogue} from "./OverheardDialogue";
 import {taughtDialogueIds} from "./lib/worlds/island/reference-dialogues";
-import {RoundAudioButton} from "./RoundAudioButton";
 import {effectiveExerciseReviews,creatorExerciseApproval,exerciseFamilies,exerciseFamilyId} from "./lib/exercise-library";
 import {useEffect,useRef,useState} from "react";
 import {useUi,UiPreviewScope} from "./lib/i18n";
@@ -14,11 +14,6 @@ import {dialogueChunk} from "./lib/worlds/island/reference-dialogues";
 import {target} from "./lib/early-island";
 import {IslandReferenceCreation} from "./IslandReferenceCreation";
 import {IslandReferenceDialogue} from "./IslandReferenceDialogue";
-import {GreetingSpeechCheck} from "./GreetingSpeechCheck";
-import {PronunciationPractice} from "./PronunciationPractice";
-import {LessonPrompt,LessonExpression} from "./LessonPrompt";
-import {createCourseAudioPlayer} from "./lib/course-audio";
-import type {AudioState} from "./lib/speech";
 import {Tip} from "./Tip";
 import {ExerciseMicroTask} from "./ExerciseMicroTask";
 import type {MicroTaskId} from "./lib/exercise-micro-tasks";
@@ -64,17 +59,15 @@ export function StudioExerciseLibrary(){
  </section>;
 }
 function ExerciseDemo({template,variant}:{template:ExerciseTemplate;variant:TargetLocale}){
- const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,[done,setDone]=useState(false),[answer,setAnswer]=useState<string|null>(null),[audio,setAudio]=useState<AudioState>("idle");
- const player=useRef(createCourseAudioPlayer());
- useEffect(()=>()=>player.current.stop(),[]);
+ const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt,[done,setDone]=useState(false);
+ const finish=()=>setDone(true);
  if(done)return <p role="status">{l("Exemplo concluído. Nenhum progresso foi registrado.","Example finished. No progress was recorded.")}</p>;
- if(template.demo==="dialogue")return <IslandReferenceDialogue lessonId={template.lessonId} variant={variant} onDone={()=>setDone(true)}/>;
- if(template.demo==="micro")return <ExerciseMicroTask id={template.id as MicroTaskId} variant={variant} onDone={()=>setDone(true)}/>;
- if(template.demo==="retell")return <RetellExercise variant={variant} onDone={()=>setDone(true)}/>;
- if(template.demo==="composition")return <IslandReferenceCreation lessonId={template.lessonId} variant={variant} onDone={()=>setDone(true)}/>;
+ if(template.demo==="dialogue")return <IslandReferenceDialogue lessonId={template.lessonId} variant={variant} onDone={finish}/>;
+ if(template.demo==="micro")return <ExerciseMicroTask id={template.id as MicroTaskId} variant={variant} onDone={finish}/>;
+ if(template.demo==="retell")return <RetellExercise variant={variant} onDone={finish}/>;
+ if(template.demo==="composition")return <IslandReferenceCreation lessonId={template.lessonId} variant={variant} onDone={finish}/>;
  const chunk=dialogueChunk(template.chunk,variant),phrase=target(chunk,variant);
- if(template.demo==="imitation")return <><LessonPrompt><p>{l("Ouça e repita.","Listen and repeat.")}</p></LessonPrompt><PronunciationPractice phrase={phrase} variant={variant} itemId={"studio-exercise:"+template.id+":"+variant}/><button className="secondary" onClick={()=>setDone(true)}>{l("Concluir prévia","Finish preview")}</button></>;
- if(template.demo==="recall")return <><LessonPrompt><p>{l("Você chega a uma padaria às 9h. Cumprimente a pessoa.","You arrive at a bakery at 9 am. Greet the person.")}</p></LessonPrompt><GreetingSpeechCheck compact variant={variant} aliases={[phrase,...(variant.startsWith("es")?chunk.aliasesEs:chunk.aliasesEn)]} onBefore={()=>player.current.stop()} onAnswer={setAnswer} disabled={answer!==null}/>{answer!==null&&<p role="status">{answer==="speech:unknown"?l("Sem confirmação.","Unconfirmed."):l("Expressão reconhecida.","Phrase recognised.")}</p>}<button className="secondary" onClick={()=>setDone(true)}>{l("Concluir prévia","Finish preview")}</button></>;
- return <><LessonPrompt><LessonExpression phrase={phrase} variant={variant} meaning={support(chunk.meaning,locale)} nativeExample={{phase:template.lessonId,chunk:chunk.id,variant,phrase}} previewNative audio={<RoundAudioButton kind="play" active={audio==="playing"} label={audio==="playing"?l("Parar áudio","Stop audio"):l("Ouvir","Listen")} onClick={()=>{if(audio==="playing"){player.current.stop();setAudio("idle");}else player.current.play(phrase,variant,setAudio);}}/>}/>{audio==="fallback"&&<p role="status">{l("Áudio indisponível.","Audio unavailable.")}</p>}</LessonPrompt><button onClick={()=>{player.current.stop();setDone(true);}}>{l("Continuar","Continue")}</button></>;
+ const kind=template.demo==="discovery"?"discover":"repeat",mode=template.demo==="recall"?"transfer":"practice";
+ const prompt=template.demo==="recall"?l("Você chega a uma padaria às 9h. Cumprimente a pessoa.","You arrive at a bakery at 9 am. Greet the person."):kind==="discover"?l("Conheça a expressão.","Discover the phrase."):l("Ouça e repita.","Listen and say it aloud.");
+ return <LocalStandardLesson activity={{id:"studio-exercise:"+template.id+":"+variant,kind,chunk,options:[]}} variant={variant} mode={mode} lessonId={template.lessonId} prompt={<p>{prompt}</p>} nativeExample={kind==="discover"?{phase:template.lessonId,chunk:chunk.id,variant,phrase}:undefined} onDone={finish}/>;
 }
-

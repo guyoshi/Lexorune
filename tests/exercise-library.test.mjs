@@ -32,7 +32,7 @@ test("creation greeting baseline checks two ordered utterances, not an unrestric
 });
 test("Studio mounts shared components without an adventure or learner write",()=>{
  const src=readFileSync(new URL("../src/StudioExerciseLibrary.tsx",import.meta.url),"utf8");
- for(const name of ["IslandReferenceCreation","IslandReferenceDialogue","GreetingSpeechCheck","PronunciationPractice","LessonExpression"])assert.ok(src.includes("<"+name));
+ for(const name of ["IslandReferenceCreation","IslandReferenceDialogue","LocalStandardLesson","ExerciseMicroTask","RetellExercise"])assert.ok(src.includes("<"+name));
  assert.doesNotMatch(src,/supabase|syncDaily|savePhaseSteps|adventure=/);
  assert.match(src,/exercise_review_save/);
  assert.match(readFileSync(new URL("../src/Studio.tsx",import.meta.url),"utf8"),/section==="exercises"&&<StudioExerciseLibrary/);

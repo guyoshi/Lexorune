@@ -99,11 +99,11 @@ try{
   for(const [i,a] of bank.entries()){
    await p.locator('[data-village-reference-stage="'+mode+'"] > progress[value="'+i+'"]').waitFor();
    if(a.kind==="discover"){await click(p,"Continuar");continue;}
-   if(a.kind==="repeat"){await click(p,"Continuar sem avaliar fala");continue;}
+   if(a.kind==="repeat"){await click(p,"Não posso gravar agora");continue;}
    if(a.kind==="listen"){await click(p,"Ouvir");await choice(p,a,phase.id,mode);}
    else if(a.kind==="choose")await choice(p,a,phase.id,mode);
    else await p.getByLabel("Sua resposta",{exact:true}).fill(target(a.chunk,variant));
-   await click(p,"Verificar");await click(p,"Continuar");
+   await click(p,mode==="practice"?"Verificar":"Continuar");await click(p,"Continuar");
   }
  };
  const village=async(ctx,phase)=>{

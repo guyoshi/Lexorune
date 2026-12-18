@@ -1,3 +1,4 @@
+import {LocalStandardLesson} from "./LocalStandardLesson";
 import {useRef,useState,useEffect} from "react";
 import {useUi} from "./lib/i18n";
 import {normaliseStudyAnswer,support} from "./lib/study/core";
@@ -6,14 +7,8 @@ import {target} from "./lib/early-island";
 import {villageReferenceActivities,villageReferencePrompt,villageConfusion,villageReferenceScene} from "./lib/worlds/village/reference-activities";
 import {taughtDialogueIds} from "./lib/worlds/island/reference-dialogues";
 import {requiresOverheard} from "./lib/worlds/island/overheard-dialogues";
-import {ExerciseMicroTask} from "./ExerciseMicroTask";
-import {LessonPrompt,LessonExpression} from "./LessonPrompt";
-import {LessonChunkExamples} from "./ChunkSwitcher";
 import {LessonGuide} from "./LessonGuide";
 import {LessonFeedback} from "./LessonFeedback";
-import {RoundAudioButton} from "./RoundAudioButton";
-import {GreetingSpeechCheck} from "./GreetingSpeechCheck";
-import {createCourseAudioPlayer} from "./lib/course-audio";
 import {IslandReferenceDialogue} from "./IslandReferenceDialogue";
 import {IslandReferenceCreation} from "./IslandReferenceCreation";
 import {OverheardDialogue} from "./OverheardDialogue";
@@ -23,7 +18,6 @@ import {ApplicationScene} from "./ApplicationScene";
 import {Tip} from "./Tip";
 import {PhaseChecklist} from "./StageFlow";
 import {lessonSteps} from "./lib/phase-steps";
-import type {AudioState} from "./lib/speech";
 
 // Orchestrates the same exercise controls, teaching card, dialogue and creation
 // as Greetings. Preview only: no account, receipt, FSRS or world authority.
@@ -57,20 +51,6 @@ export function VillageReferenceLesson({phase,variant,onDone}:{phase:EarlyPhase;
  </section>;
 }
 function VillageReferenceStep({a,phase,variant,mode,known,onDone}:{a:EarlyActivity;phase:EarlyPhase;variant:TargetLocale;mode:StudyMode;known:ReadonlySet<string>;onDone:()=>void}){
- const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
- const phrase=target(a.chunk,variant),prompt=villageReferencePrompt(phase.id,a,variant,mode),help=villageConfusion(a.chunk,variant).feedback;
- const [audio,setAudio]=useState<AudioState>("idle"),[spoken,setSpoken]=useState<string|null>(null);
- const player=useRef(createCourseAudioPlayer());useEffect(()=>()=>player.current.stop(),[]);
- if(a.kind==="listen"||a.kind==="choose"||a.kind==="recall"){
-  return <ExerciseMicroTask variant={variant} lessonId={phase.id} task={{kind:a.kind,prompt,help,activity:a,audio:a.kind==="listen"?[phrase]:undefined}} onDone={onDone}/>;
- }
- const assisted=mode==="practice",repeat=a.kind==="repeat",aliases=variant.startsWith("es")?a.chunk.aliasesEs:a.chunk.aliasesEn;
- const matched=spoken!==null&&aliases.some(x=>normaliseStudyAnswer(x)===normaliseStudyAnswer(spoken));
- const stop=()=>{player.current.stop();setAudio("idle");};
- const play=()=>audio==="playing"?stop():player.current.play(phrase,variant,setAudio);
- const controls=<div className="audio-row">{assisted&&<RoundAudioButton kind="play" label={audio==="playing"?l("Parar","Stop"):l("Ouvir","Listen")} active={audio==="playing"} onClick={play}/>}
- {repeat&&spoken===null&&<GreetingSpeechCheck key={a.id} compact variant={variant} aliases={aliases} onBefore={stop} onAnswer={s=>setSpoken(s.replace(/^speech:/,""))} reportUnmatched/>}{audio==="fallback"&&<Tip kind="info" important>{l("Áudio indisponível; não conta como escuta.","Audio unavailable; this does not count as listening.")}</Tip>}</div>;
- return <><LessonPrompt report={{phase:phase.id,lesson:phase.id,item:a.id,variant,phrase}}><p>{support(prompt,locale)}</p>{assisted?<LessonExpression phrase={phrase} variant={variant} meaning={support(a.chunk.meaning,locale)} audio={controls} notes={support(help,locale)}/>:controls}{assisted&&a.kind==="discover"&&<LessonChunkExamples chunk={a.chunk.id} variant={variant} known={known} onBefore={stop}/>}</LessonPrompt>
- {spoken!==null&&<LessonFeedback kind={matched?"correct":"unassessed"} variant={variant} phrase={phrase} title={matched?l("Expressão reconhecida","Phrase recognised"):l("Compare a fala","Compare your speech")}><p lang={variant}>{spoken}</p>{l("A transcrição não é nota de pronúncia nem aprovação.","A transcript is not a pronunciation score or approval.")}</LessonFeedback>}
- <button type="button" className={repeat&&spoken===null?"secondary":undefined} onClick={onDone}>{repeat&&spoken===null?l("Continuar sem avaliar fala","Continue without assessing speech"):l("Continuar","Continue")}</button></>;
+ const {locale}=useUi(),prompt=villageReferencePrompt(phase.id,a,variant,mode),help=villageConfusion(a.chunk,variant).feedback;
+ return <LocalStandardLesson activity={a} mode={mode} variant={variant} lessonId={phase.id} prompt={<p>{support(prompt,locale)}</p>} help={support(help,locale)} known={known} onDone={onDone}/>;
 }

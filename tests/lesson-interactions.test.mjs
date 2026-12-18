@@ -8,7 +8,8 @@ test("primary lesson action stays anchored in compact mobile layout after feedba
  assert.match(css,/\.lesson-fit \.lesson-primary\{position:fixed/);
  assert.match(css,/\.lesson-fit:has\(\.lesson-primary\)\{padding-bottom:/);
  assert.match(css,/\.lesson-fit\[data-feedback=true\]/);
- for(const p of ["IslandStudy","GreetingRevisionFlow","LessonReview"]){const s=read("src/"+p+".tsx");assert.match(s,/lesson-fit/);assert.match(s,/className="lesson-primary"/);}
+ for(const p of ["IslandStudy","GreetingRevisionFlow","LessonReview"]){const s=read("src/"+p+".tsx");assert.match(s,/lesson-fit/);assert.match(s,p==="LessonReview"?/className="lesson-primary"/:/<StandardLessonTemplate/);}
+ assert.match(read("src/StandardLessonTemplate.tsx"),/className="lesson-primary"/);
 });
 test("recording shares hold semantics and cancels pending permissions",()=>{
  const h=read("src/lib/use-hold-recording.ts");
@@ -38,9 +39,10 @@ test("repeat activities require completed recording or explicit skip, never a pr
  for(const name of ["IslandStudy","GreetingRevisionFlow"]){const code=read("src/"+name+".tsx");
  assert.match(code,/recordedStep===recordingStep/);
  assert.match(code,/kind==="repeat"&&value==="continue"&&!recordingReady/);
- assert.match(code,/disabled=\{busy\|\|a.kind==="repeat"&&\(!recordingReady\|\|silent\)\}/);
+ assert.match(code,/<StandardLessonTemplate/);
  assert.match(code,/onRecordingReady=\{ready=>setRecordedStep/);
- assert.match(code,/speech-skip-link/);assert.match(code,/submit\("skip"\)/);
+
  }
+ const shared=read("src/StandardLessonTemplate.tsx");assert.match(shared,/speech-skip-link/);assert.match(shared,/p.onSubmit\("skip"\)/);assert.match(shared,/disabled=\{!view.canSubmit\}/);
  assert.match(read("src/PronunciationPractice.tsx"),/recordingAttemptReady\(state,!!url,recordedMs,quality\)/);
 });
