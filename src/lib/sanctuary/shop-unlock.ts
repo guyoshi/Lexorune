@@ -1,4 +1,4 @@
-// Lexovila shops stay hidden until the shop owner's vocabulary milestone is proven by server receipts.
+// Historic automatic milestones (16/12/2026). Retained for grandfathering existing shops only.
 // Presentation/data only: the phase comes from the learner's server route (approved), never a click or visit.
 export type ShopId="restaurant"|"market"|"cafe"|"post"|"travel"|"library"|"hotel"|"workshop"|"observatory";
 export type ShopMilestone={shop:ShopId;owner:string;world:string;phase:string;forms:readonly string[]};
@@ -27,7 +27,7 @@ export function parseShopMilestones(x:unknown):ShopMilestone[]|null{
   seen.add(m.shop);phases.add(m.phase);out.push({shop:m.shop as ShopId,owner:m.owner,world:m.world,phase:m.phase,forms:m.forms as string[]});}
  return out.length===9?out:null;
 }
-// Evidence: the anchor phase must be approved in the server route. Extra forms are documented, never inferred from typing.
+// Historical gate: derive grandfathered shops from server approvals before the invitation rollout.
 export function unlockedShops(approvedPhases:readonly string[],milestones:readonly ShopMilestone[]=shopMilestones):ShopId[]{
  const approved=new Set(approvedPhases.filter(x=>typeof x==="string"));
  return milestones.filter(m=>approved.has(m.phase)).map(m=>m.shop);
@@ -50,3 +50,49 @@ export function newShopOwners(previous:readonly string[]|null,current:readonly s
  const seen=new Set(previous);
  return current.filter((id):id is ShopId=>!seen.has(id)&&shopIds.includes(id as ShopId));
 }
+
+/** Authoring contract: all specified requirements must be satisfied. Omit a field when it is not needed.
+ *  Use stable phase and lexical item IDs, not literal words, CEFR guesses or visits. */
+export type ShopRequirements={phases?:readonly string[];items?:readonly string[]};
+export type ShopEvidence={approved:readonly string[];known:readonly string[]};
+export const meetsShopRequirements=(req:ShopRequirements,evidence:ShopEvidence)=>
+ (req.phases?.length??0)+(req.items?.length??0)>0&&
+ (req.phases??[]).every(id=>evidence.approved.includes(id))&&(req.items??[]).every(id=>evidence.known.includes(id));
+export type ShopInvitation={shop:ShopId;title:readonly [string,string];requires:ShopRequirements;portrait?:string};
+export const shopInvitations:readonly ShopInvitation[]=[
+ {shop:"market",title:["Mercado","Market"],requires:{phases:["village.description","village.objects"]}},
+ {shop:"library",title:["Biblioteca","Library"],requires:{phases:["village.description","village.objects"]}},
+ {shop:"cafe",title:["Café","Café"],requires:{phases:["forest.time"]}},
+ {shop:"restaurant",title:["Restaurante","Restaurant"],requires:{phases:["city.menu"]}},
+ {shop:"post",title:["Correios","Post office"],requires:{phases:["city.requests"]}},
+ {shop:"hotel",title:["Hotel","Hotel"],requires:{phases:["desert.reservation"]}},
+ {shop:"travel",title:["Agência de viagens","Travel agency"],requires:{phases:["mountains.experience"]}},
+ {shop:"observatory",title:["Observatório","Observatory"],requires:{phases:["ocean.media"]}},
+ {shop:"workshop",title:["Oficina","Workshop"],requires:{phases:["kingdom.problem"]}},
+];
+export function eligibleShopInvitations(evidence:ShopEvidence,opened:readonly ShopId[]){
+ return shopInvitations.filter(m=>!opened.includes(m.shop)&&meetsShopRequirements(m.requires,evidence));
+}
+export function invitationOptions(evidence:ShopEvidence,opened:readonly ShopId[]){return eligibleShopInvitations(evidence,opened).slice(0,2);}
+export function invitedShops(evidence:ShopEvidence,invited:readonly ShopId[],legacy:readonly ShopId[]){
+ const earlier=new Set(unlockedShops(evidence.approved));
+ return shopInvitations.filter(m=>legacy.includes(m.shop)&&earlier.has(m.shop)||invited.includes(m.shop)&&meetsShopRequirements(m.requires,evidence)).map(m=>m.shop);
+}
+// Protect all shops which were already automatically unlocked at the beginning of the rollout.
+// This timestamp is not a new progression requirement and is never based on a device clock.
+export const shopInvitationCutover="2026-12-18T11:14:20Z";
+export function legacyShopInvitations(approvals:readonly {phase_id:string;transfer_at:string}[]){
+ return unlockedShops(approvals.filter(p=>Number.isFinite(Date.parse(p.transfer_at))&&Date.parse(p.transfer_at)<Date.parse(shopInvitationCutover)).map(p=>p.phase_id));
+}
+export const shopInviteKey=(adventureId:string,locale:string,shop:ShopId)=>`lexorune:shop-invited:v1:${adventureId}:${locale}:${shop}`;
+export function parseShopInvitations(rows:readonly {key:string;value:string}[],adventureId:string,locale:string){
+ return shopIds.filter(shop=>rows.some(r=>r.key===shopInviteKey(adventureId,locale,shop)&&r.value==="true"));
+}
+export const shopInviteNoticeKey=(adventureId:string,locale:string)=>`lexorune:shop-invite-notice:v1:${adventureId}:${locale}`;
+// The invitation is a narrative choice, not oral assessment or credit. First greeting uses the
+// Island's already taught greeting; more missions can add their own requirements and lines.
+export function invitationGreeting(locale:string){
+ return locale.startsWith("es")?{correct:"¡Hola!",other:"¡Adiós!"}: {correct:"Hello!",other:"Goodbye!"};
+}
+
+export const shopInviteAnnouncement:ShopNotice={pt:"Há um novo convite na Lexovila",en:"A new invitation in Lexoville",es:"Hay una nueva invitación en Lexovilla",ptBody:"Passe pela Lexovila quando quiser convidar um novo morador.",enBody:"Visit Lexoville whenever you want to invite a new resident.",esBody:"Visita Lexovilla cuando quieras invitar a un nuevo residente.",button:shopAnnouncement.button};

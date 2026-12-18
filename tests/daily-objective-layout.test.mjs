@@ -8,7 +8,7 @@ test("home daily rows share three columns, with a fixed trailing indicator",()=>
  assert.match(css,/\.daily-objective>:is\(\.daily-objective-dot,\.review-done-check\)\{position:static;[^}]*justify-self:end/);
  assert.doesNotMatch(css,/\.home-review-area>\.recommended-review\{[^}]*flex-direction:column/);
  assert.doesNotMatch(css,/\.home-review-area>\.recommended-review>span:not\(\.review-done-check\)\{flex:0/);
- assert.match(css,/\.map-heading \.map-daily-review\{[^}]*position:relative/);
+ assert.match(css,/\.map-review-overlay\{[^}]*position:absolute/);
  const source=read("src/AdventureView.tsx");
  assert.match(source,/className=.*recommended-review daily-objective/);
  assert.match(source,/className=.*daily-objective daily-lesson/);
@@ -18,6 +18,6 @@ test("home no longer shows a permanent deferred speech message, but controls and
  const home=read("src/AdventureView.tsx");
  assert.doesNotMatch(home,/DeferredSpeechHint/);
  assert.match(home,/<SilentToggle scope=\{adventure\}/);
- assert.match(read("src/SilentMode.tsx"),/export function DeferredSpeechHint/);
+ assert.match(read("src/SilentMode.tsx"),/export function DeferredSpeechHint/);assert.doesNotMatch(read("src/SilentMode.tsx"),/A fala volta na revisão/);
  assert.match(read("src/lib/silent-mode.ts"),/deferredPriority/);
 });

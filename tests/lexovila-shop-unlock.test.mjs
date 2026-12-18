@@ -102,13 +102,13 @@ test("rendering, learner and notice follow the same gate and never use clicks or
  const preview=read("src/SanctuaryPreview.tsx"),learner=read("src/SanctuaryLearner.tsx"),app=read("src/LearnerApp.tsx"),notice=read("src/ShopUnlockNotice.tsx"),card=read("src/ReleaseNotice.tsx");
  assert.match(preview,/visibleLayout\(layout,ctx\.residents,unlocked\)/);
  assert.match(preview,/facadeLots\(world,world\.unlocked\)/);
- assert.match(learner,/unlocked:unlockedShops\(approved\)/);
+ assert.match(learner,/unlocked:invitations\?\.opened\?\?\[\]/);
  assert.match(learner,/lexorune_locale_route/);
- assert.match(app,/lexorune_locale_route/);
+ assert.match(app,/readShopInvitations\(active\)/);
  assert.doesNotMatch(preview,/facadeLots\(layout\)/);
  assert.doesNotMatch(learner,/localStorage|sessionStorage/);
  assert.match(notice,/release-dialog/);assert.match(notice,/release-card/);assert.match(card,/release-card/);
- assert.match(notice,/shopAnnouncement\.pt/);
+ assert.match(notice,/shopInviteAnnouncement\.pt/);
  assert.match(notice,/newShopOwners/);
  assert.match(app,/<ShopUnlockNotice/);
  const unlockedSource=preview.slice(preview.indexOf("const unlocked="),preview.indexOf("const unlocked=")+220);

@@ -1,15 +1,15 @@
 import {useEffect,useMemo,useRef,useState} from "react";
 import {useBackLayer} from "./lib/use-back-history";
 import {useUi} from "./lib/i18n";
-import {shopAnnouncement,shopNoticeKey,parseShopNoticeSnapshot,newShopOwners} from "./lib/sanctuary/shop-unlock";
+import {shopInviteAnnouncement,shopInviteNoticeKey,parseShopNoticeSnapshot,newShopOwners} from "./lib/sanctuary/shop-unlock";
 import type {ShopId} from "./lib/sanctuary/shop-unlock";
 import {sanctuaryName} from "./lib/sanctuary/access";
 // Same visual family as ReleaseNotice (AnnouncementCard): dialog.release-dialog > .release-card, back layer aware.
-// Fires once per owner; never forces navigation (button is offered, closing keeps the learner where they are).
+// Fires once per newly eligible invitation; never forces navigation (button is offered, closing keeps the learner where they are).
 export function ShopUnlockNotice({adventureId,locale,unlocked,ready,onGoSanctuary,preview=false}:{adventureId:string;locale:string;unlocked:readonly ShopId[];ready:boolean;onGoSanctuary?:()=>void;preview?:boolean}){
- const {locale:ui}=useUi(),copy=ui==="en-GB"?{title:shopAnnouncement.en,body:shopAnnouncement.enBody,button:shopAnnouncement.button.en}:{title:shopAnnouncement.pt,body:shopAnnouncement.ptBody,button:shopAnnouncement.button.pt};
+ const {locale:ui}=useUi(),copy=ui==="en-GB"?{title:shopInviteAnnouncement.en,body:shopInviteAnnouncement.enBody,button:shopInviteAnnouncement.button.en}:{title:shopInviteAnnouncement.pt,body:shopInviteAnnouncement.ptBody,button:shopInviteAnnouncement.button.pt};
  const [queue,setQueue]=useState<ShopId[]>([]),[open,setOpen]=useState(false),dialog=useRef<HTMLDialogElement>(null);
- const sig=useMemo(()=>unlocked.join("|"),[unlocked]),key=shopNoticeKey(adventureId,locale);
+ const sig=useMemo(()=>unlocked.join("|"),[unlocked]),key=shopInviteNoticeKey(adventureId,locale);
  useEffect(()=>{
   if(preview||!ready)return;
   let previous:string[]|null=null;

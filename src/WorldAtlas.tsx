@@ -15,7 +15,7 @@ export const glyphs:Record<string,string>={
  future:"portal",ocean:"boat",kingdom:"castle",crossroads:"crossroads",ruins:"ruins",
  harbour:"harbour",workshop:"gear",debate:"debate",observatory:"telescope"
 };
-export function WorldAtlas({selected,onSelect,currentWorld="island",info,entering=false}:{selected:string;onSelect:(id:string)=>void;currentWorld?:string;info?:ReactNode;entering?:boolean}){
+export function WorldAtlas({selected,onSelect,currentWorld="island",info,entering=false,reviewControl}:{selected:string;onSelect:(id:string)=>void;currentWorld?:string;info?:ReactNode;entering?:boolean;reviewControl?:ReactNode}){
  const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null),lastScale=useRef<number|null>(null);
  const [overview,setOverview]=useState(false),[size,setSize]=useState({width:0,height:0}),[pinch,setPinch]=useState(1);
  useMapPinch(viewport,pinch,setPinch);
@@ -48,7 +48,7 @@ export function WorldAtlas({selected,onSelect,currentWorld="island",info,enterin
     })}
    </div>
   </div>
-  <div className="map-help" data-no-page-swipe><Tip label={en?"Map help":"Ajuda do mapa"}>{mapHint(en)}</Tip></div><div className="map-overlay"><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/></div>
+  {reviewControl}<div className="map-help" data-no-page-swipe><Tip label={en?"Map help":"Ajuda do mapa"}>{mapHint(en)}</Tip></div><div className="map-overlay"><RoundAction icon={overview?"focus":"expand"} label={overview?(en?"My world":"Meu mundo"):(en?"See all":"Ver tudo")} onClick={toggle}/></div>
   </div>
   {info&&<div className="map-info">{info}</div>}
  </section>;

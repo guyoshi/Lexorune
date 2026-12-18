@@ -1,12 +1,12 @@
 # Lexovila — donos dos estabelecimentos (sem casa)
-Status: decisão de Gui (15/12/2026) — regra editorial vigente para moradores sem casa; não cria lote nem casa nova.
+Status: decisão de Gui (18/12/2026) — convites condicionados pelo repertório; regra dos nove donos sem casa permanece. Sem novo lote, resgate ou gate curricular.
 
 > Decisão do Gui, 15/12/2026. Complementa `NPC_CATALOG.md` e `LEXOVILA_INTERIORS.md` sem alterá-los.
 
 ## Regra
 - Os 15 moradores com casa (mais Lexo) continuam sendo os únicos com casa. `layout.json` segue com 15 moradores e 16 casas; nenhum lote novo é criado.
 - Moradores novos, de mundos futuros, **não têm casa**. São **frequentadores** de um estabelecimento (barista, feirante, bibliotecário, carteiro etc.) e aparecem **apenas dentro dele**, nunca andando pelo mapa externo.
-- Aparecem quando o estabelecimento é liberado (o primeiro dono entre os moradores resgatados). Não têm ficha de resgate nem guardião próprio.
+- Aparecem quando o jogador convida o proprietário elegível e abre o estabelecimento. Não têm ficha de resgate nem guardião próprio.
 - Cada mundo novo pode acrescentar falas e, se couber, 1 ou 2 frequentadores novos nos estabelecimentos pertinentes.
 - Aprendizagem continua principal: conversar com frequentadores é opcional e nunca requisito de avanço.
 
@@ -54,7 +54,8 @@ Mínimo: 7 frequentadores novos. Recomendado: 1 em cada um dos 9 estabelecimento
 | observatory | golfinho / dolphin / delfín | Estrela | Delphi | Delfi | f |
 | workshop | texugo / badger / tejón | Troco | Brock | Tejo | m |
 
-## Decisão (16/12/2026, Gui): loja oculta até o marco de vocabulário do dono
+## Histórico — decisão (16/12/2026, Gui): loja oculta até o marco de vocabulário do dono
+> Tabela antiga preservada apenas para não retirar lojas já liberadas; foi substituída pelo sistema de convites de 18/12 abaixo.
 - **Tabela aprovada por Gui (16/12/2026):** o mapa loja → dono → mundo → fase-âncora abaixo foi aprovado e substitui a forma de desbloqueio que estava pendente desde 15/12 ("junto com a loja, por marco de progresso do aluno ou por mundo"). "Marco de vocabulário" = fase-âncora aprovada no servidor; não é clique, visita nem progresso genérico.
 - **Mundo 1 não libera nenhuma loja/dono (Gui, 16/12/2026, 2ª decisão):** a primeira tabela colocava travel e restaurant na Ilha. Nenhum dono é liberado pelo mundo 1 — os 9 donos ficam espalhados do mundo 2 ao 9, um por mundo (a Vila tem 2: market e library; os outros 7 mundos, 1 cada). Quem termina a Ilha continua sem loja na Lexovila.
 - **Loja oculta:** nenhuma loja aparece na Lexovila do aluno enquanto o dono dela não for liberado. Lote, fachada, porta e interior não existem no mundo visível (`visibleLayout`/`facadeLots` em `src/lib/sanctuary/layout.ts`). Quem ainda não tem o marco vê o mapa sem essas lojas. O dono do Studio (prévia) vê todas, como já acontece com `previewAll`.
@@ -77,3 +78,13 @@ _Substitui a tabela anterior (travel/restaurant em `01-island`), retirada por de
 - **Evidência mínima:** a fase-âncora aprovada na rota do servidor (`lexorune_locale_route`, estado `approved`). Nunca clique, visita ou tentativa local; as formas listadas ficam documentadas e não são inferidas de digitação. Os mundos 10–15 não têm dono neste mapa; o mundo 1 fica de fora por decisão acima.
 - **Notificação (confirmada por Gui):** ao liberar um dono, aparece uma vez **"Há um morador novo na Lexovila"** (EN "There's a new resident in Lexoville", ES "Hay un residente nuevo en Lexovilla") seguindo o padrão visual de `ReleaseNotice` (`dialog.release-dialog` + `.release-card`, `useBackLayer`), em `src/ShopUnlockNotice.tsx`. Primeira leitura é silenciosa; não força navegação (o botão leva à Lexovila, fechar mantém onde está). Nome e espécie do dono estão definidos (acima); arte continua pendente e não é revelada pela loja oculta.
 - **Sem mudança de música:** `sanctuaryTrack` continua por faixa de moradores resgatados; a liberação de donos não altera o contrato. `rooms.json.owners` e `layout.json.owners` já apontam para os 9 donos (16/12/2026).
+
+## Decisão vigente (18/12/2026, Gui): convites opcionais e requisitos simples
+- O Guardião e os 15 resgates permanecem independentes. Os nove donos já nomeados continuam sem casa. O mapa não mostra a loja antes de aceitar o convite; o álbum/lista de convites mostra os candidatos, em cinza quando indisponíveis.
+- O aluno escolhe **até duas** opções elegíveis simultaneamente, em ordem editorial estável; se só uma estiver pronta, oferece uma, se nenhuma, não inventa opção. A escolha fecha o convite e não exclui nenhuma outra. Pode voltar depois (sem limite de tempo, moedas, espera, obrigação diária ou perda de loja).
+- A Vila oferece Gira (mercado) e Tomo (biblioteca) juntos após `village.description` e `village.objects`. Floresta: café (`forest.time`); Cidade: restaurante (`city.menu`, antecipado de convites no Mundo 7) e correios (`city.requests`); hotel, agência, observatório e oficina preservam os marcos do quadro anterior. Mundo 1 não libera comércio.
+- Convite inicial: saudação autoral já ensinada (EN/ES), breve escolha e confirmação. Escolher/aceitar não é aprovação, nota nem domínio. Nomes e espécies existentes em `shop-owners.ts`; enquanto o retrato aprovado faltar, mostrar fachada real como ilustração. Nenhuma IA automática.
+- Conta: `learner_state` (RLS existente), uma chave distinta por aventura/locale/loja; confirmação por releitura, sem transação de avaliação. Ler aprovação server-side e repertório observado; estado ficcional só tem efeito se os requisitos forem satisfeitos. Preservar lojas automáticas cujas aprovações precedem 18/12/2026 11:14:20 UTC ou foram registradas no snapshot anterior, sempre confirmando a fase aprovada. Não retirar permissão ou nota. Desbloqueio não cria resgate. Trilha soma donos abertos e moradores conforme regra 16/12.
+- **Autoria simples:** `src/lib/sanctuary/shop-unlock.ts` → `shopInvitations`: uma linha por loja, `requires: { phases: ["village.objects"], items: ["v-whose"] }`. Usar só os campos necessários; todos os IDs presentes precisam ser satisfeitos. `phases` = fase realmente aprovada; `items` = ID de expressão conhecida vindo de história/revisão, não texto digitado ou estimativa de nível. O título da loja e os nomes não são gabaritos.
+- `src/lib/sanctuary/shop-missions.ts` → `shopMissions`: uma linha por diálogo/missão, com `shop`, `requires`, pergunta de apoio, `npcLine` (opcional), `answer` e `other` (IDs estáveis das frases do próprio currículo). A lista filtra todos os itens usados; resolve a variante com o catálogo real; missão sem requisito ou sem expressão autorada não aparece. Exemplo: biblioteca, `npcLine: "v-whose"`, `answer: "v-yours"`. Adicionar novos diálogos não exige novo componente, migração ou alteração do motor. Primeiro contato e duas missões específicas (mercado e biblioteca) estão preparadas; demais missões, áudio e retratos ainda precisam de autoria, revisão e validação.
+- Notificação de convite disponível não promete que a loja abriu; aceitar mostra confirmação e atualiza o mapa. A UI de convites é opcional, sem interferir na jornada. Nenhuma mudança nos gates dos mundos nem novo fornecedor.
