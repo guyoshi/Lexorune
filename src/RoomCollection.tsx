@@ -210,17 +210,18 @@ export function FilmPlayer({film,initial,save,active,onClose,onPlayingChange,pre
   {prefs.on&&cue&&<div className="film-captions" aria-live="off">{(!prefs.supportOnly||!help)&&<p lang={film.locale}>{cue.text}</p>}{prefs.translate&&help&&<p className="film-caption-help" lang={uiLang==="en"?"en-GB":"pt-BR"}>{help.text}</p>}</div>}</>}
  </div>
  {(error||liveError)&&<div role="alert" className="film-error"><p>{l("Não foi possível carregar o vídeo.","Could not load the video.")}</p><button type="button" className="secondary" onClick={()=>{setError(false);setLiveError(false);setRetry(n=>n+1);}}>{l("Tentar novamente","Retry")}</button></div>}
- <div className="film-controls">
+ <div className="film-controls compact-film-controls">
   <MediaSpeedControl rate={filmRate} onChange={changeFilmRate}/>
-  <button type="button" className="film-toggle" aria-pressed={prefs.on} onClick={()=>setPref({on:!prefs.on})}><RuneIcon name="captions"/>{l("Legenda","Subtitles")}</button>
-  {supportSrc&&<button type="button" className="film-toggle" aria-pressed={prefs.on&&prefs.translate} disabled={!prefs.on} onClick={()=>setPref({translate:!prefs.translate,supportOnly:false})}><RuneIcon name="translate"/>{l("Tradução","Translation")}</button>}
+  <button type="button" className="film-toggle compact-icon" title={l("Legenda","Subtitles")} aria-label={l("Legenda","Subtitles")} aria-pressed={prefs.on} onClick={()=>setPref({on:!prefs.on})}><RuneIcon name="captions"/><span className="sr-only">{l("Legenda","Subtitles")}</span></button>
+  {supportSrc&&<button type="button" className="film-toggle compact-icon" title={l("Tradução","Translation")} aria-label={l("Tradução","Translation")} aria-pressed={prefs.on&&prefs.translate} disabled={!prefs.on} onClick={()=>setPref({translate:!prefs.translate,supportOnly:false})}><RuneIcon name="translate"/><span className="sr-only">{l("Tradução","Translation")}</span></button>}
+  <details className="film-more"><summary aria-label={l("Mais opções","More options")} title={l("Mais opções","More options")}><RuneIcon name="settings"/></summary><div className="film-more-panel">
   {film.supportCaptions?.pt&&film.supportCaptions?.en&&filmLang!=="en"&&<label>{l("Idioma de tradução","Translation language")} <select value={supportLang} onChange={e=>setSupportLang(e.target.value)}><option value="pt">Português</option><option value="en">English</option></select></label>}
   {supportSrc&&support.length>0&&<button type="button" className="film-toggle" aria-pressed={prefs.on&&prefs.supportOnly} onClick={()=>setPref({on:true,translate:true,supportOnly:!prefs.supportOnly})}>{supportLang==="pt"?l("Só português","Portuguese only"):l("Só inglês","English only")}</button>}
   <button type="button" className="film-toggle" aria-pressed={transcriptOpen} aria-expanded={transcriptOpen} onClick={()=>setTranscriptOpen(o=>!o)}><RuneIcon name="list"/>{l("Transcrição","Transcript")}</button>
   <RepeatExcerpt media={video} cues={cues}/>
   <SeekButtons onSeek={d=>{const v=video.current;if(v){const end=Number.isFinite(v.duration)?v.duration:Infinity;v.currentTime=Math.max(0,Math.min(end,v.currentTime+d));remember();}}}/>
   <button type="button" className="film-toggle" onClick={()=>{if(video.current)video.current.currentTime=0;remember();}}><RuneIcon name="repeat"/>{l("Do início","Restart")}</button>
-  <button type="button" className="film-toggle film-icon-only" aria-label={l("Tela cheia","Full screen")} onClick={fullscreen}><RuneIcon name="expand"/></button>
+  </div></details><button type="button" className="film-toggle film-icon-only compact-icon" aria-label={l("Tela cheia","Full screen")} title={l("Tela cheia","Full screen")} onClick={fullscreen}><RuneIcon name="expand"/></button>
  </div>
  {transcriptOpen&&<div className="film-transcript">{lines.map((line,i)=><p lang={film.locale} key={i}>{line}</p>)}</div>}
  <small className="film-credit">{finished?l("Sessão concluída","Screening finished")+" · ":null}{film.rights.credit}</small>

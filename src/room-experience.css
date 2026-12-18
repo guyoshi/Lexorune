@@ -343,3 +343,12 @@
 .game-level-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .game-level{position:relative;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .game-level .room-new-dot{position:static;margin-left:2px}
+
+/* Compact shared cinema and postcard controls. */
+.room-film .compact-film-controls{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;width:100%}
+.room-film .compact-icon,.room-film .film-more>summary{display:grid!important;place-items:center;width:44px!important;height:44px;min-height:44px!important;padding:0!important;border-radius:12px!important;background:#ffffff14;color:#fff4e8;border:1px solid #ffffff33;cursor:pointer;list-style:none}
+.room-film .film-more>summary::-webkit-details-marker{display:none}
+.room-film .film-more>summary svg,.room-film .compact-icon svg{width:20px;height:20px}
+.film-more{position:relative}.film-more-panel{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px;background:#302d40;border-radius:14px;max-width:min(90vw,480px)}
+.film-more[open]{flex-basis:100%}.film-more[open]>summary{margin:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
