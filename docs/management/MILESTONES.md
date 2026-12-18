@@ -3,6 +3,8 @@ Status: vigente — fonte central de ordem, próxima ação, metas e gates/evid�
 
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
 
+**Aplicação oral e expressões naturais (18/12/2026):** modelos comuns também nessas etapas; mantida fala pendente do modo silencioso e sem converter autorrelato em aprovação. Na segunda CI Foundation restou apenas uma asserção de seleção antiga da coleção, atualizada; smoke público Studio passou e fixture de jogos foi ajustada para o seletor de nível atual. Verificações finais de CI/dispositivo pendentes.
+
 **Continuação do motor único (18/12/2026):** prática inicial retomável, comandos, vocabulário extra e prática do conhecimento usam a mesma base (incluindo gravação/skip explícito e recibos originais); restaurado o avanço do conhecimento. Reference lesson e Two-world browser, Guardian e Audio Edge passaram na primeira CI. Ajustados os testes Foundation de markup antigo e fixtures Studio de transcrição/conhecimento; nova CI pendente. Auditoria final das famílias especiais e aparelhos ainda pendente.
 
 **Consolidação do motor único (18/12/2026):** Gui aprovou a regra de aulas configuradas por modelos comuns. O renderer `StandardLessonTemplate` e sua política de interação atendem a Ilha revisada e o adapter Ilha/Vila/Floresta, além da prévia do Studio, laboratório, microtarefas não espaciais e criação/blocos históricos. Mantidos dados, recibos e gates de fase. 45 testes direcionados passaram localmente; typecheck integral bloqueado no workspace parcial por ONNX/VAD ausente. CI, navegador/aparelhos e auditoria final de práticas lexical/comandos e caminhos especiais continuam pendentes; não declarar erradicação integral do legado ou aprovação de novas aulas.

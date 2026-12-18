@@ -1,9 +1,8 @@
 import {LocalStandardLesson} from "./LocalStandardLesson";
-import {useRef,useState,useEffect} from "react";
+import {useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
-import {normaliseStudyAnswer,support} from "./lib/study/core";
+import {support} from "./lib/study/core";
 import type {TargetLocale,EarlyActivity,EarlyPhase,StudyMode} from "./lib/study/core";
-import {target} from "./lib/early-island";
 import {villageReferenceActivities,villageReferencePrompt,villageConfusion,villageReferenceScene} from "./lib/worlds/village/reference-activities";
 import {taughtDialogueIds} from "./lib/worlds/island/reference-dialogues";
 import {requiresOverheard} from "./lib/worlds/island/overheard-dialogues";

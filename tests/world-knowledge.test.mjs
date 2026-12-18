@@ -31,8 +31,8 @@ test("browsing or skipping does not admit items; actual recognition and a writin
 test("catalogue practice writes independent review receipts, not gates or progress",()=>{
  const p=readFileSync(new URL("../src/WorldKnowledge.tsx",import.meta.url),"utf8"),h=readFileSync(new URL("../src/lib/lesson-history.ts",import.meta.url),"utf8");
  assert.match(p,/\.from\("lesson_review_attempts"\)\.insert/);
- assert.match(p,/record\("recognition",x.id===item.id\?"correct":"incorrect"\)/);
- assert.match(p,/writingFeedback\(answer,item.aliases,variant\)/);
+ assert.match(p,/record\("recognition",value===item.id\?"correct":"incorrect"\)/);
+ assert.match(p,/writingFeedback\(value,item.aliases,variant\)/);
  assert.doesNotMatch(p,/approve_phase|locale_phase_approvals|island_study_receipts|world_approvals|\.rpc\(/);
  assert.match(h,/catalogueAdmission\(known,attempts,eligible\)/);
 });

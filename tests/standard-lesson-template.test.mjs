@@ -27,7 +27,7 @@ test("all ordinary modes use central visibility, listening and recording gates",
  }
 });
 test("shared lesson rendering is wired to live transport and isolated previews",()=>{
- for(const name of ["IslandStudy","GreetingRevisionFlow","LocalStandardLesson","BlockPractice","Practice","CommandPractice","LexicalPractice","WorldKnowledge"])assert.match(read("src/"+name+".tsx"),/<StandardLessonTemplate\b/);
+ for(const name of ["IslandStudy","GreetingRevisionFlow","LocalStandardLesson","BlockPractice","Practice","CommandPractice","LexicalPractice","WorldKnowledge","LessonNaturalExpression","OralApplication"])assert.match(read("src/"+name+".tsx"),/<StandardLessonTemplate\b/);
  for(const name of ["VillageReferenceLesson","EarlyIslandLab","StudioExerciseLibrary","ExerciseMicroTask"])assert.match(read("src/"+name+".tsx"),/<LocalStandardLesson\b/);
  for(const name of ["Practice","CommandPractice","LexicalPractice","BlockPractice","WorldKnowledge"])assert.doesNotMatch(read("src/"+name+".tsx"),/<(?:ExerciseChoices|ExerciseAnswer|PronunciationPractice|LessonExpression)\b/);
  const local=read("src/LocalStandardLesson.tsx");
