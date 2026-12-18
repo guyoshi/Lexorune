@@ -44,8 +44,8 @@ test("words in contrasts have a meaning for each sound but are never lexical rev
 });
 test("postcard shares engine and movie player with an independent exit and loading/error recovery",()=>{
  const view=read("src/OptionalPostcard.tsx"),screen=read("src/PostcardScreen.tsx"),room=read("src/RoomCollection.tsx"),css=read("src/optional-discovery.css");
- assert.ok(view.indexOf("onClick={onClose}")<view.indexOf("<PostcardBoundary fallback="));
- assert.match(view,/<Suspense fallback=/);assert.match(view,/getDerivedStateFromError/);assert.match(view,/useBackLayer\(/);
+ assert.ok(view.indexOf("onClick={onClose}")<view.indexOf("<PostcardBoundary key={attempt} fallback="));
+ assert.match(view,/<PostalFallback/);assert.match(read("src/PostalFallback.tsx"),/mountLiveFilm\(live,el\)/);assert.match(view,/<Suspense fallback=/);assert.match(view,/getDerivedStateFromError/);assert.match(view,/useBackLayer\(/);
  assert.match(screen,/import "\.\/room-experience.css"/);assert.match(screen,/<FilmPlayer/);assert.match(screen,/hideBack/);assert.match(screen,/<RuneCompanion/);
  assert.match(room,/film-loading/);assert.match(room,/setTimeout\(\(\)=>\{if\(!off\)setLiveError\(true\);\},12000\)/);
  assert.match(css,/\.optional-postcard \.film-live-frame\{[^}]*aspect-ratio:16\/9/);

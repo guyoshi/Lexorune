@@ -1,5 +1,6 @@
-import {Component,lazy,Suspense} from "react";
+import {Component,lazy,Suspense,useState} from "react";
 import type {ReactNode} from "react";
+import {PostalFallback} from "./PostalFallback";
 import {BackIcon} from "./BackIcon";
 import {useUi} from "./lib/i18n";
 import {useBackLayer} from "./lib/use-back-history";
@@ -11,8 +12,9 @@ class PostcardBoundary extends Component<{children:ReactNode;fallback:ReactNode}
 }
 // The back control is outside the lazy player, so loading or rendering errors never trap the learner.
 export function OptionalPostcard({slot,variant,onClose,onContinue}:{slot:string;variant:string;onClose:()=>void;onContinue:()=>void}){
+ const [attempt,setAttempt]=useState(0);
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  useBackLayer(1,()=>{onClose();return true;},90);
- const fallback=<div className="notice" role="alert">{l("Não conseguimos abrir o postal. Você pode continuar a descoberta.","We couldn't open the postcard. You can continue the discovery.")}<button type="button" onClick={onContinue}>{l("Continuar a prática","Continue practising")}</button></div>;
- return <section className="optional-postcard"><header className="optional-discovery-heading"><button type="button" className="back-chevron" aria-label={l("Voltar à descoberta","Back to discovery")} onClick={onClose}><BackIcon/></button><h2>{l("Postal cultural","Cultural postcard")}</h2></header><PostcardBoundary fallback={fallback}><Suspense fallback={<div role="status">{l("Abrindo postal…","Opening postcard…")}</div>}><PostcardScreen slot={slot} variant={variant} onClose={onClose} onContinue={onContinue}/></Suspense></PostcardBoundary></section>;
+ const fallback=<PostalFallback slot={slot} variant={variant} onContinue={onContinue} onRetry={()=>setAttempt(x=>x+1)}/>;
+ return <section className="optional-postcard"><header className="optional-discovery-heading"><button type="button" className="back-chevron" aria-label={l("Voltar à descoberta","Back to discovery")} onClick={onClose}><BackIcon/></button><h2>{l("Postal cultural","Cultural postcard")}</h2></header><PostcardBoundary key={attempt} fallback={fallback}><Suspense fallback={<div role="status">{l("Abrindo postal…","Opening postcard…")}</div>}><PostcardScreen slot={slot} variant={variant} onClose={onClose} onContinue={onContinue}/></Suspense></PostcardBoundary></section>;
 }
