@@ -41,7 +41,7 @@ test("Fish exposes safe HTTP diagnostics without upstream body, preserves free g
 import {betaVadSummary,betaVadSpeech} from "../src/lib/beta-vad-policy.ts";
 import {betaLanguageGate} from "../supabase/functions/_shared/guardian-beta-hybrid.ts";
 test("VAD requires real 256ms high-probability speech and a sustained run; no final padding counted",()=>{assert.equal(betaVadSpeech(betaVadSummary(Array(160).fill(.01),80000)),false);assert.equal(betaVadSpeech(betaVadSummary([.99,.99,.99,.01,.99,.99,.99,.01],4096)),false);assert.equal(betaVadSpeech(betaVadSummary(Array(9).fill(.9),4608)),true);assert.equal(betaVadSpeech(betaVadSummary(Array(8).fill(.9),4000)),false);assert.throws(()=>betaVadSummary([NaN],512));});
-test("forced language cannot award correctness; mismatches and missing language abstain before semantics",()=>{const good={model:"whisper-large-v3",transcript:"Water, please.",language:"English",quality:"usable"};const wrong={...good,language:"Portuguese"};assert.equal(betaLanguageGate(false,[good],good.model,"en-GB"),"guided_diagnostic");assert.equal(betaLanguageGate(true,[good],good.model,"en-GB"),"confirmed");assert.equal(betaLanguageGate(true,[wrong],good.model,"en-GB"),"language_uncertain");assert.equal(betaLanguageGate(true,[{...good,language:null}],good.model,"en-GB"),"language_uncertain");assert.equal(betaLanguageGate(true,[good,{...wrong,model:"whisper-large-v3-turbo",quality:"uncertain"}],good.model,"en-GB"),"language_uncertain");assert.equal(betaLanguageGate(true,[{...good,transcript:"Água, por favor."}],good.model,"en-GB"),"language_uncertain");const e=read("supabase/functions/guardian-audio-beta/index.ts");assert.match(e,/const automatic=hybrid&&requestedLanguage!=="guided"/);assert.match(e,/betaLanguageGate\(automatic,diagnostics,selectedModel,locale\)!=="confirmed"/);assert.match(e,/LEXORUNE_FISH_TRIAL_RESUMED/);});
+test("forced language cannot award correctness; mismatches and missing language abstain before semantics",()=>{const good={model:"whisper-large-v3",transcript:"Water, please.",language:"English",quality:"usable"};const wrong={...good,language:"Portuguese"};assert.equal(betaLanguageGate(false,[good],good.model,"en-GB"),"guided_diagnostic");assert.equal(betaLanguageGate(true,[good],good.model,"en-GB"),"confirmed");assert.equal(betaLanguageGate(true,[wrong],good.model,"en-GB"),"language_uncertain");assert.equal(betaLanguageGate(true,[{...good,language:null}],good.model,"en-GB"),"language_uncertain");assert.equal(betaLanguageGate(true,[good,{...wrong,model:"whisper-large-v3-turbo",quality:"uncertain"}],good.model,"en-GB"),"language_uncertain");assert.equal(betaLanguageGate(true,[{...good,transcript:"Água, por favor."}],good.model,"en-GB"),"language_uncertain");const e=read("supabase/functions/guardian-audio-beta/index.ts");assert.match(e,/const automatic=hybrid&&requestedLanguage!=="guided"/);assert.match(e,/betaLanguageGate\(automatic,diagnostics,selectedModel,locale,result.result==="correct"\)!=="confirmed"/);assert.match(e,/LEXORUNE_FISH_TRIAL_RESUMED/);});
 
 test("official oral challenge uses only local playback and one retry message",()=>{
  const s=read("src/GuardianIntentSpeech.tsx"),challenge=read("src/OfficialPhaseChallenge.tsx");
@@ -51,4 +51,17 @@ test("official oral challenge uses only local playback and one retry message",()
  assert.match(official,/officialRetryMessage\?\?/);
  assert.match(challenge,/officialRetryMessage=\{/);
  assert.doesNotMatch(challenge,/\{uncertain&&<p/);
+});
+
+test("shared language gate is task-bound, unforced and requires usable audio",()=>{
+ const locale="es-ES",model="whisper-large-v3",payload={duration:1.4,text:"Água, por favor.",language:"Portuguese",segments:[{avg_logprob:-.3,no_speech_prob:.04,compression_ratio:1.1}]};
+ const d=betaAsrDiagnostic(model,payload,500,locale);assert.equal(d.quality,"usable");
+ assert.equal(betaLanguageGate(true,[d],model,locale,true),"confirmed");
+ assert.equal(betaLanguageGate(true,[d],model,locale,false),"language_uncertain");
+ assert.equal(betaLanguageGate(false,[d],model,locale,true),"guided_diagnostic");
+ for(const language of ["English","French",null])assert.equal(betaLanguageGate(true,[betaAsrDiagnostic(model,{...payload,language},500,locale)],model,locale,true),"language_uncertain");
+ const other=betaAsrDiagnostic("whisper-large-v3-turbo",{...payload,text:"Quero água"},500,locale);
+ assert.equal(betaLanguageGate(true,[d,other],model,locale,true),"language_uncertain");
+ const weak=betaAsrDiagnostic(model,{...payload,segments:[{avg_logprob:-.3,no_speech_prob:.25,compression_ratio:1.1}]},500,locale);
+ assert.equal(betaLanguageGate(true,[weak],model,locale,true),"language_uncertain");
 });

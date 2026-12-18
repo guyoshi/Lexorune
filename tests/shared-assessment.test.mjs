@@ -55,3 +55,9 @@ test("learner practice server only stores scoped evidence metadata, rejects brow
 });
 
 test("self report and fallback mistakes do not create observed oral or listening errors",()=>{const v="en-GB",bank=contextualGreetingActivities(v,"transfer"),a=bank.find(x=>x.kind==="repeat"),b=bank.find(x=>x.kind==="listen");const r=assessLessonAnswer(a,v,"transfer","speech:unknown",bank,"preview",true);assert.equal(r.observed,"speaking-skipped");assert.equal(r.assessment.verdict,"unassessed");const f=assessLessonAnswer(b,v,"transfer","read:"+b.options.find(x=>x.id!==b.chunk.id).id,bank,"practice");const scope={runId:"r",revision:"rev",locale:v,mode:"transfer"},required=[{ordinal:0,stepId:b.id,modality:"listening",skill:b.chunk.id}],rows=[{id:"rec",runId:"r",revision:"rev",locale:v,ordinal:0,stepId:b.id,observation:f.assessment}];const report=summarizeAssessment(scope,required,rows);assert.equal(report.incorrect,0);assert.equal(report.unassessed,1);});
+
+test("spoken-only normalisation tolerates ASR accent spelling of reviewed shared forms",()=>{
+ assert.equal(gradeClosedOral("Água, por favor.",["Agua, por favor."],[],true),"correct");
+ assert.equal(gradeClosedOral("Água, por favor.",["Agua, por favor."]),"inconclusive");
+ assert.equal(gradeClosedOral("Quero água, por favor.",["Agua, por favor."],[],true),"inconclusive");
+});

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {lessonPilotTask,gradeLessonPilot,lessonPilotLimits} from "../supabase/functions/_shared/lesson-oral-pilot.ts";
 import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-context.ts";
+import {sharedSpokenLanguage} from "../supabase/functions/_shared/assessment-evidence.ts";
 import {target} from "../src/lib/early-island.ts";
 const payload=(text,language)=>({text,language,duration:1.5,segments:[{avg_logprob:-.1,no_speech_prob:.02,compression_ratio:1.1}]});
 test("pilot only accepts actual independent oral tasks; all four variants and both stages",()=>{
@@ -10,7 +11,7 @@ test("pilot only accepts actual independent oral tasks; all four variants and bo
   const bank=contextualGreetingActivities(v,mode);
   for(const a of bank){const t=lessonPilotTask(v,mode,a.id);if(a.kind!=="repeat"){assert.equal(t,null);continue;}assert.ok(t);const lang=v.startsWith("es")?"spanish":"english";
    assert.equal(gradeLessonPilot(t,payload(target(a.chunk,v),lang),500).verdict,"correct");
-   assert.equal(gradeLessonPilot(t,payload(target(a.chunk,v),"portuguese"),500).verdict,"inconclusive");
+   assert.equal(gradeLessonPilot(t,payload(target(a.chunk,v),"portuguese"),500).verdict,sharedSpokenLanguage(target(a.chunk,v),v,"portuguese")?"correct":"inconclusive");
    assert.equal(gradeLessonPilot(t,payload(target(bank.find(b=>b.chunk.id!==a.chunk.id).chunk,v),lang),500).verdict,"inconclusive");
    assert.equal(gradeLessonPilot(t,payload(target(a.chunk,v),lang),500).official,false);
   }

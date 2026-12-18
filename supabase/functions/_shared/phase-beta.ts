@@ -60,13 +60,13 @@ export function gradePhaseBetaSpeechDetailed(task:PhaseBetaTask,bank:readonly Ph
  const transcript=d.transcript?.slice(0,240)??null;
  const uncertain=(reason:SpeechReason)=>({result:"inconclusive" as const,reason,transcript});
  if(task.modality!=="speaking"||!transcript)return uncertain("audio_uncertain");
- if(betaLanguageGate(true,[d],model,locale)!=="confirmed")return uncertain("language_uncertain");
- if(d.quality!=="usable")return uncertain("audio_uncertain");
- // Complete, explicitly authored Spanish water-order variants, evaluated only
- // with confirmed Spanish; do not mutate the bank or invalidate a running challenge.
+ // Complete, explicitly authored Spanish water-order variants; the shared language
+ // rule below applies only if the task-specific answer matches. Preserve bank/hash.
  const waterAliases=["Agua por favor","Água por favor","Quisiera agua por favor","Quiero agua por favor","Me da agua por favor","Un vaso de agua por favor","Quisiera un vaso de agua por favor","Me puede dar agua por favor","Por favor agua"];
- const extra=locale.startsWith("es")&&task.activity.chunk.id==="island-ref-water-please"&&gradeClosedOral(d.transcript,waterAliases)==="correct";
+ const extra=locale.startsWith("es")&&task.activity.chunk.id==="island-ref-water-please"&&gradeClosedOral(d.transcript,waterAliases,[],true)==="correct";
  const result=extra?"correct":gradeLessonSpeech(task.activity,locale,d.transcript,bank.map(t=>t.activity));
+ if(betaLanguageGate(true,[d],model,locale,result==="correct")!=="confirmed")return uncertain("language_uncertain");
+ if(d.quality!=="usable")return uncertain("audio_uncertain");
  if(result==="correct"&&d.noSpeech!==null&&d.noSpeech<=.15)return {result:"correct",reason:"checked",transcript};
  if(result==="incorrect"&&betaStrongRecognition(d))return {result:"incorrect",reason:"checked",transcript};
  return uncertain(result==="correct"||result==="incorrect"?"audio_uncertain":"phrase_uncertain");

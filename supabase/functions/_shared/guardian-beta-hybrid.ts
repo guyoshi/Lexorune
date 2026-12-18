@@ -1,3 +1,4 @@
+import {sharedSpokenLanguage,sharedSpokenKey} from "./assessment-evidence.ts";
 import {guardianWavDuration} from "./guardian-wav.ts";
 import {normalizeIntent,oralIntent} from "./guardian-intent.ts";
 import type {IntentVerdict} from "./guardian-intent.ts";
@@ -44,7 +45,7 @@ export function betaAsrDiagnostic(model:BetaAsrModel,payload:unknown,elapsedMs:n
  const language=typeof d?.language==="string"&&/^[a-zA-Z -]{2,30}$/.test(d.language)?d.language:null;
  // English and Spanish are Latin-script targets. Foreign script is not reliable proof of spoken language.
  const mixed=transcript!==null&&Array.from(transcript).some(c=>/\p{L}/u.test(c)&&! /\p{Script=Latin}/u.test(c));
- const suspect=mixed||!!transcript&&/[þð]/iu.test(transcript)||!!locale&&!!language&&!([locale.startsWith("es")?"spanish":"english",locale.slice(0,2)].includes(language.toLowerCase()));
+ const suspect=mixed||!!transcript&&/[þð]/iu.test(transcript)||!!locale&&!!language&&!([locale.startsWith("es")?"spanish":"english",locale.slice(0,2)].includes(language.toLowerCase()))&&!sharedSpokenLanguage(transcript,locale,language);
  const usable=!!transcript&&!suspect&&typeof d?.duration==="number"&&Number.isFinite(d.duration)&&d.duration>=.35&&d.duration<=15&&avgLogprob!==null&&avgLogprob>=-.75&&avgLogprob<=0&&noSpeech!==null&&noSpeech>=0&&noSpeech<=.30&&compression!==null&&compression>0&&compression<=2.4&&valid(logs)&&logs.every(x=>x<=0)&&valid(silence)&&silence.every(x=>x>=0&&x<=1)&&valid(ratios)&&ratios.every(x=>x>0&&x<=2.4);
  return {model,transcript,quality:d?(usable?"usable":"uncertain"):"unavailable",avgLogprob,noSpeech,compression,elapsedMs,language,coherence:suspect?"suspect":"plausible"};
 }
@@ -73,11 +74,16 @@ export function betaLanguageEvidence(d:BetaAsrDiagnostic,locale:string):"target"
  const label=d.language?.trim().toLowerCase();if(!label)return "unknown";
  return [locale.startsWith("es")?"spanish":"english",locale.slice(0,2)].includes(label)?"target":"other";
 }
-export function betaLanguageGate(automatic:boolean,diagnostics:readonly BetaAsrDiagnostic[],selected:BetaAsrModel,locale:string):"confirmed"|"guided_diagnostic"|"language_uncertain"{
+export function betaLanguageGate(automatic:boolean,diagnostics:readonly BetaAsrDiagnostic[],selected:BetaAsrModel,locale:string,sharedCorrect=false):"confirmed"|"guided_diagnostic"|"language_uncertain"{
  if(!automatic)return "guided_diagnostic";
  const rows=diagnostics.filter(d=>d.model==="whisper-large-v3"||d.model==="whisper-large-v3-turbo");
  const chosen=rows.find(d=>d.model===selected);
- if(!chosen||betaLanguageEvidence(chosen,locale)!=="target"||chosen.coherence==="suspect"||rows.some(d=>d.quality!=="unavailable"&&betaLanguageEvidence(d,locale)==="other"))return "language_uncertain";
+ if(!chosen)return "language_uncertain";
+ const selectedKey=sharedSpokenKey(chosen.transcript);
+ const shared=(d:BetaAsrDiagnostic)=>sharedCorrect&&selectedKey!==null&&sharedSpokenKey(d.transcript)===selectedKey&&d.quality==="usable"&&d.coherence!=="suspect"&&d.noSpeech!==null&&d.noSpeech<=.15&&sharedSpokenLanguage(d.transcript,locale,d.language);
+ // A known shared full expression with reliable acoustic evidence and a correct
+ // rubric match is functional speech evidence, not proof of language identity.
+ if(betaLanguageEvidence(chosen,locale)!=="target"&&!shared(chosen)||chosen.coherence==="suspect"||rows.some(d=>d.quality!=="unavailable"&&betaLanguageEvidence(d,locale)==="other"&&!shared(d)))return "language_uncertain";
  // Known regression: Portuguese/Spanish water request returned with a guided English label.
  // Exact narrow guard, not a general language classifier.
  if(locale.startsWith("en")&&rows.some(d=>/^(?:agua|agua por favor|por favor agua|agua por favor agua|quiero agua|quero agua|eu quero agua)$/.test(normalizeIntent(d.transcript)??"")))return "language_uncertain";

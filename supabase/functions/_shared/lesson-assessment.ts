@@ -10,7 +10,7 @@ const aliases=(c:CoreChunk,v:TargetLocale)=>[target(c,v),...(v.startsWith("es")?
 export function gradeLessonSpeech(a:EarlyActivity,variant:TargetLocale,raw:unknown,bank:readonly EarlyActivity[]=[]):Verdict{
  if(a.kind!=="repeat")return "inconclusive";
  const other=bank.filter(x=>x.chunk.id!==a.chunk.id).flatMap(x=>aliases(x.chunk,variant));
- return gradeClosedOral(raw,aliases(a.chunk,variant),other);
+ return gradeClosedOral(raw,aliases(a.chunk,variant),other,true);
 }
 // Provider response is meaningful only if obtained by an authenticated server. This
 // pure function is ready for the pilot; no provider request or official approval here.

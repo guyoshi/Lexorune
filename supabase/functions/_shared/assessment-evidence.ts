@@ -11,11 +11,30 @@ export function normalizeOralAnswer(raw:unknown):string|null{
  const s=raw.normalize("NFC").toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?¡¿,;:]/g,"").replace(/\s+/gu," ").trim();
  return s&&s.split(" ").length<=24?s:null;
 }
+// Reviewed complete expressions valid in more than one supported language. This is
+// NOT a language classifier: only a correct task-specific rubric match may use it.
+// Extend the list with reviewed full expressions; never infer overlap from cognates.
+const sharedEsPt=["agua","agua por favor","por favor agua","por favor","de nada","cafe","cafe por favor","por favor cafe","mapa","mapa por favor","por favor mapa","medico","medico por favor","ambulancia","ambulancia por favor","policia","policia por favor","restaurante"];
+const sharedInternational=["hotel","taxi","pizza","internet","radio","chocolate","banana","hospital"];
+function spokenKey(raw:unknown):string|null{
+ const n=normalizeOralAnswer(raw);return n?n.normalize("NFD").replace(/\p{M}/gu,""):null;
+}
+function sharedLanguages(raw:unknown):readonly string[]{
+ const key=spokenKey(raw);
+ return key&&sharedEsPt.includes(key)?["es","pt"]:key&&sharedInternational.includes(key)?["en","es","pt"]:[];
+}
+export function sharedSpokenKey(raw:unknown):string|null{return sharedLanguages(raw).length?spokenKey(raw):null;}
+export function sharedSpokenLanguage(raw:unknown,locale:string,label:unknown):boolean{
+ if(typeof label!=="string")return false;
+ const lang=({english:"en",spanish:"es",portuguese:"pt",en:"en",es:"es",pt:"pt"} as Record<string,string>)[label.trim().toLowerCase()];
+ const target=locale.slice(0,2),langs=sharedLanguages(raw);
+ return !!lang&&lang!==target&&langs.includes(target)&&langs.includes(lang);
+}
 // Complete utterances, not substrings or guesswork. A different authored function is a
 // known mismatch. Unrecognised paraphrases remain inconclusive, not wrong by default.
-export function gradeClosedOral(raw:unknown,accepted:readonly string[],other:readonly string[]=[]):Verdict{
+export function gradeClosedOral(raw:unknown,accepted:readonly string[],other:readonly string[]=[],spoken=false):Verdict{
  const n=normalizeOralAnswer(raw);if(!n)return "inconclusive";
- if(accepted.some(a=>normalizeOralAnswer(a)===n))return "correct";
+ if(accepted.some(a=>normalizeOralAnswer(a)===n||spoken&&sharedSpokenKey(raw)!==null&&sharedSpokenKey(raw)===sharedSpokenKey(a)))return "correct";
  if(other.some(a=>normalizeOralAnswer(a)===n))return "incorrect";
  return "inconclusive";
 }

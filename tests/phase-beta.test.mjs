@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {phaseBetaPhases,phaseBetaBank,phaseBetaHash,phaseBetaPublicTask,phaseBetaStimulus,gradePhaseBetaText,gradePhaseBetaSpeech,gradePhaseBetaSpeechDetailed,phaseBetaSpeechModel} from "../supabase/functions/_shared/phase-beta.ts";
+import {sharedSpokenLanguage} from "../supabase/functions/_shared/assessment-evidence.ts";
 import {target} from "../src/lib/early-island.ts";
 import {taughtChunks} from "../supabase/functions/_shared/island-revised-learning.ts";
 const locales=["en-GB","en-US","es-ES","es-MX"],modes=["transfer","retention"];
@@ -16,7 +17,7 @@ test("one authored phase bank covers four independent modalities, taught scope a
    const a=t.activity,phrase=target(a.chunk,locale);
    if(t.modality==="speaking"){
     assert.equal(p.passage,null);assert.equal(gradePhaseBetaSpeech(t,bank,locale,payload(phrase,locale.startsWith("es")?"spanish":"english"),500),"correct");
-    assert.equal(gradePhaseBetaSpeech(t,bank,locale,payload(phrase,"portuguese"),500),"inconclusive");
+    assert.equal(gradePhaseBetaSpeech(t,bank,locale,payload(phrase,"portuguese"),500),sharedSpokenLanguage(phrase,locale,"portuguese")?"correct":"inconclusive");
     assert.equal(gradePhaseBetaSpeech(t,bank,locale,payload(phrase,locale.startsWith("es")?"spanish":"english",.9),500),"inconclusive");
     assert.throws(()=>gradePhaseBetaText(t,bank,locale,phrase));
    }else if(t.modality==="writing"){
@@ -38,7 +39,7 @@ test("short exact answer with usable automatic recognition passes; weaker mistak
  assert.match(p.prompt.pt,/quer água/);assert.match(p.prompt.en,/want water/);assert.equal(p.scene,"cafe");
  const moderate={...payload("Agua por favor","spanish"),segments:[{avg_logprob:-.6,no_speech_prob:.1,compression_ratio:1.1}]};
  assert.equal(gradePhaseBetaSpeech(task,bank,locale,moderate,500),"correct");
- assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,language:"portuguese"},500),"inconclusive");
+ assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,language:"portuguese"},500),"correct");
  assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,text:"Un café por favor"},500),"inconclusive");
  assert.equal(gradePhaseBetaSpeech(task,bank,locale,{...moderate,segments:[{avg_logprob:-.9,no_speech_prob:.1,compression_ratio:1.1}]},500),"inconclusive");
 });
@@ -52,8 +53,22 @@ test("retry uses independent automatic ASR with the same conservative language c
  for(const phrase of ["Agua por favor","Água por favor","Quisiera agua por favor","Un vaso de agua por favor"]){
   assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload(phrase,"spanish"),500,model),"correct");
   const e=gradePhaseBetaSpeechDetailed(task,bank,locale,payload(phrase,"portuguese"),500,model);
-  assert.equal(e.result,"inconclusive");assert.equal(e.reason,"language_uncertain");assert.equal(e.transcript,phrase);
+  const shared=sharedSpokenLanguage(phrase,locale,"portuguese");assert.equal(e.result,shared?"correct":"inconclusive");assert.equal(e.reason,shared?"checked":"language_uncertain");assert.equal(e.transcript,phrase);
  }
  assert.equal(gradePhaseBetaSpeechDetailed(task,bank,locale,payload("Agua por favor","spanish",.9),500,model).reason,"audio_uncertain");
  assert.equal(gradePhaseBetaSpeechDetailed(task,bank,locale,payload("Un café por favor","spanish"),500,model).result,"inconclusive");
+});
+
+test("shared speech requires a correct full expression, supported language pair and reliable audio",()=>{
+ for(const locale of ["es-ES","es-MX"]){
+  const bank=phaseBetaBank("island.courtesy",locale,"transfer"),task=bank.find(t=>t.modality==="speaking"&&t.activity.chunk.id==="island-ref-water-please");
+  for(const model of ["whisper-large-v3","whisper-large-v3-turbo"]){
+   assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload("Água, por favor.","Portuguese"),500,model),"correct");
+   for(const phrase of ["Não quero água","Quero água por favor","Café por favor","Por favor","Quisiera agua por favor","Água por favor agora"])assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload(phrase,"Portuguese"),500,model),"inconclusive",phrase);
+   for(const language of ["english","french",null])assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload("Água, por favor.",language),500,model),"inconclusive");
+   assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload("Água, por favor.","portuguese",.9),500,model),"inconclusive");
+  }
+ }
+ const locale="en-GB",bank=phaseBetaBank("island.courtesy",locale,"transfer"),task=bank.find(t=>t.modality==="speaking"&&t.activity.chunk.id==="island-ref-water-please");
+ assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload("Água, por favor.","english"),500),"inconclusive");
 });
