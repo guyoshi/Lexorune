@@ -23,7 +23,7 @@ test("chat decodes actual samples and verifies context through authenticated own
  assert.match(c,/if\(learner\)void processAudio\(blob,id\)/);
  assert.match(e,/user.data.user.id!==uid/);
  assert.match(e,/learnerDb=createClient/);
- assert.match(e,/learnerDb.from\("adventures"\).select\("id"\).eq\("id",b.adventureId\).eq\("user_id",uid\)/);
+ assert.match(e,/learnerDb.from\("adventures"\).select\("id,target_locale"\).eq\("id",b.adventureId\).eq\("user_id",uid\)/);
  assert.match(e,/learnerDb.from\("profiles"\)/);
  assert.match(e,/learnerDb.from\("learner_personal_memory"\)/);
  assert.match(e,/admin.rpc\("lexorune_ai_pilot_reserve"/);
