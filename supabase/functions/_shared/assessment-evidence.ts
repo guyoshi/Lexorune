@@ -34,7 +34,9 @@ export function sharedSpokenLanguage(raw:unknown,locale:string,label:unknown):bo
 // known mismatch. Unrecognised paraphrases remain inconclusive, not wrong by default.
 export function gradeClosedOral(raw:unknown,accepted:readonly string[],other:readonly string[]=[],spoken=false):Verdict{
  const n=normalizeOralAnswer(raw);if(!n)return "inconclusive";
- if(accepted.some(a=>normalizeOralAnswer(a)===n||spoken&&sharedSpokenKey(raw)!==null&&sharedSpokenKey(raw)===sharedSpokenKey(a)))return "correct";
+ // ASR may omit the written accent in a complete affirmative identity reply; never for writing or standalone si/sí.
+ const affirmative=spoken&&/^si (?:soy|me llamo) .+$/u.test(n)?n.replace(/^si /u,"sí "):null;
+ if(accepted.some(a=>normalizeOralAnswer(a)===n||affirmative!==null&&normalizeOralAnswer(a)===affirmative||spoken&&sharedSpokenKey(raw)!==null&&sharedSpokenKey(raw)===sharedSpokenKey(a)))return "correct";
  if(other.some(a=>normalizeOralAnswer(a)===n))return "incorrect";
  return "inconclusive";
 }

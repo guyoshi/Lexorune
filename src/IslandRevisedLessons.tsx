@@ -76,7 +76,7 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaA
  const p=overview.find(x=>x.id===lesson.id),done=fullyDone(lesson.id),ref=islandReferenceLessons.find(x=>x.id===lesson.id);
  const objective=ref?support(ref.objective,locale):l("Cumprimente e despeça-se em diferentes momentos do dia.","Greet and say goodbye at different times of day.");
  const locked=!done&&lesson.id!==nextLessonId;
- return <article className={"lesson-entry-card"+(locked?" lesson-entry-locked":"")} key={lesson.id}>
+ return <article className={"lesson-entry-card"+(done?" lesson-entry-done":locked?" lesson-entry-locked":"")} key={lesson.id}>
  <span className="lesson-entry-number">{l("Aula "+(index+1),"Lesson "+(index+1))}</span>
  <h3>{support(lesson.title,locale)}</h3>
  <p>{objective}</p>

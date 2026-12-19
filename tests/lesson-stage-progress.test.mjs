@@ -33,3 +33,6 @@ test("phase list exposes actual total, all objectives and a persistent challenge
  assert.doesNotMatch(read("src/styles.css"),/phase-checklist li:not\(\.is-current\)\s*\{\s*display\s*:\s*none/);
  assert.match(read("src/stage-flow.css"),/prefers-reduced-motion:reduce/);
 });
+
+
+test("lesson cards distinguish completed and locked states",()=>{assert.match(read("src/IslandRevisedLessons.tsx"),/done\?" lesson-entry-done":locked\?" lesson-entry-locked"/);assert.match(read("src/stage-flow.css"),/\.lesson-entry-card\.lesson-entry-done\{background:color-mix/);assert.match(read("src/stage-flow.css"),/\.lesson-entry-card\.lesson-entry-locked\{background:color-mix/);});

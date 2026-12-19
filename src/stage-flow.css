@@ -19,8 +19,10 @@
 .lesson-entry-card{border:1px solid var(--border);border-radius:14px;padding:12px;display:grid;gap:8px;margin:8px 0;background:var(--surface)}
 .lesson-entry-card h3,.lesson-entry-card p{margin:0}
 .lesson-entry-number{font-size:.78rem;color:var(--muted);font-weight:650}
-.lesson-entry-locked{background:var(--soft)}
-.lesson-entry-locked h3,.lesson-entry-locked p{color:var(--ink)}
+.lesson-entry-card.lesson-entry-done{background:color-mix(in srgb,var(--surface) 82%,#52ad65);border-color:color-mix(in srgb,var(--border) 55%,#52ad65)}
+.lesson-entry-done .lesson-entry-complete{color:var(--ink)}
+.lesson-entry-card.lesson-entry-locked{background:color-mix(in srgb,var(--surface) 84%,#808080);border-color:var(--border)}
+.lesson-entry-locked h3,.lesson-entry-locked p{color:var(--muted)}
 .lesson-entry-complete{display:flex;gap:6px;align-items:center;font-size:.84rem;color:var(--muted)}
 .lesson-entry-complete .rune-icon{width:18px;height:18px;flex-shrink:0}
 .lesson-entry-action{width:100%;margin:0}

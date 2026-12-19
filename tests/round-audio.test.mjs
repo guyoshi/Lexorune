@@ -26,3 +26,6 @@ test("idle recorder cannot remain illuminated by a touch hover or by asynchronou
  for(const source of ["GuardianIntentSpeech","PronunciationPractice"]){const code=read("src/"+source+".tsx");assert.match(code,/setState\("processing"\);(?:recorder\.current|r)\.stop\(\)/);}
  assert.match(read("src/lib/oral-review.ts"),/captureEnded\?\.\(\)/);
 });
+
+
+test("official speech reuses shared two-line audio controls without revealing a model",()=>{const s=read("src/GuardianIntentSpeech.tsx");assert.match(s,/AudioPracticeRows model=\{\{levels:emptyWave\}\}/);assert.match(s,/waveformFromBlob\(wav\)/);assert.match(s,/microphone=\{mic\}/);});
