@@ -7,6 +7,7 @@ import {createCourseAudioPlayer} from "./lib/course-audio";
 import type {AudioState} from "./lib/speech";
 import {playFeedback,playSfx,prepareGameSounds} from "./lib/sfx";
 import {RuneIcon} from "./RuneIcon";
+import {Icon,Lives,StarRating} from "./Icon";
 import {perfLite} from "./lib/performance";
 import {markHowToSeenAccount as markHowToSeen} from "./lib/collections/game-howto-account";
 import "./sound-hunt.css";
@@ -16,7 +17,7 @@ type Stage="ready"|"learn"|"countdown"|"play"|"end"|"results";
 function Furniture({place}:{place:number}){
  const chair=place>=2,under=place===1||place===2;
  return <span aria-hidden="true" className={"ed-furniture "+(chair?"chair":"table")}>
- <i/><b className={under?"below":"above"}>{chair?"🎒":"📕"}</b></span>;
+ <i/><b className={under?"below":"above"}><Icon name={chair?"bag":"book"}/></b></span>;
 }
 function Portal({door}:{door:Door}){
  const [colour,animal,place]=door;
@@ -129,7 +130,7 @@ export default function EnchantedDoors(props:GameEngineProps){
   if(i!==training){setHint(true);hear(lessons[page][training]);return;}
   stop();setTraining(null);setRecognised(new Set([...recognised,page]));setHint(false);
  }}>
- <span aria-hidden="true">{c.negative?"✕":""}{c.axis===0?["🔴","🔵","🟢","🟡"][c.value]:c.axis===1?animals[c.value][3]:<Furniture place={c.value}/>}</span>
+ <span aria-hidden="true">{c.negative?"✕":""}{c.axis===0?<span className={"icon-dot icon-dot-"+["red","blue","green","yellow"][c.value]}/>:c.axis===1?animals[c.value][3]:<Furniture place={c.value}/>}</span>
  <span lang={item.locale}>{training===null&&words[target]}{training===null&&target!==ui&&<small lang={locale}>{words[ui]}</small>}</span>{training===null?<RuneIcon name="sound"/>:<span className="ed-sr">{words[ui]}</span>}</button>;})}
  {audio==="fallback"&&<small>{l("Áudio indisponível","Audio unavailable")}</small>}
  <div><button onClick={()=>{stop();if(training!==null){setTraining(null);setHint(false);}else if(page)setPage(page-1);else setStage("ready");}}>{l("Voltar","Back")}</button> {page+1}/4 <button className="secondary" onClick={()=>{stop();begin(true);}}>{l("Pular","Skip")}</button> {training===null&&<button onClick={()=>{stop();if(!recognised.has(page)){
@@ -138,14 +139,14 @@ export default function EnchantedDoors(props:GameEngineProps){
  :stage==="countdown"||stage==="end"?<div className="hunt-count" role="status">{stage==="end"?l("Fim!","Finished!"):count||"GO!"}</div>
  :stage==="results"?<div className="hunt-result">
  {!!lives&&<div className="hunt-confetti" aria-hidden="true">{Array.from({length:perfLite()?0:24},(_,i)=><i key={i} style={{left:(i*37%100)+"%",animationDelay:(i%7)*.09+"s",background:["#e2af4c","#8269c1","#55b6a2","#e97c79"][i%4]}}/>)}</div>}
- <div className="hunt-stars" aria-label={stars+"/3"}>{[0,1,2].map(i=><span key={i} className={i<stars?"on":""}>★</span>)}</div>
+ <StarRating stars={stars}/>
  <h3>{lives?l("Tesouro encontrado!","Treasure found!"):l("Vamos tentar de novo?","Try again?")}</h3>
  <strong className="hunt-result-score">{finished}/5</strong>
  <div className="hunt-result-stats"><p>{clean} {l("acertos de primeira sem texto","first-try answers without text")}</p><p>{helped} {l("com apoio escrito","with text support")}</p></div>
  <button onClick={()=>begin()}>{l("Jogar novamente","Play again")}</button>
  <button className="secondary" onClick={onExit}>{l("Voltar ao salão","Back to game hall")}</button></div>
  :<div className="ed-play">
- <div className="ed-hud">{l("Sala","Room")} {room+1}/5 <span aria-label={String(lives)}>{"❤️".repeat(lives)}{"♡".repeat(3-lives)}</span></div>
+ <div className="ed-hud">{l("Sala","Room")} {room+1}/5 <Lives lives={lives}/></div>
  <div className="ed-row">{doors.map((d,i)=><button key={i} className={"ed-choice"+(misses.includes(i)?" missed":"")+(i===answer&&(reaction==="win"||!lives)?" treasure":"")} disabled={!!reaction||seen.length<clues.length||misses.includes(i)} aria-label={[i+1,colours[d[0]][ui],animals[d[1]][ui],places[d[2]][ui]].join(", ")} onClick={()=>choose(i)}>
  <Portal door={d}/><span className="ed-index">{i+1} · {colours[d[0]][ui]}</span></button>)}</div>
  {reaction==="miss"&&<img className="ed-chase" src="/collections/games/lexo-chase.webp" alt={l("Lexo fugindo da galinha","Lexo fleeing the hen")}/>}

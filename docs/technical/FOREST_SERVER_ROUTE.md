@@ -28,7 +28,7 @@ A primeira fase da Floresta exige a última fase da Vila (`village.profile`). Ca
 Função `guardian-village` (Charlie, cão residente) e migração `20261216185100_stage_village_guardian_disabled.sql`, 15 tarefas, mesmo caminho de fala. A rota da Vila ainda não tem fase `village.boss`.
 
 ## Mapa e rota do aluno (preparados, fechados)
-`ForestLearnerMap`, `forest-preview.ts`, `forestUnlocked`/`activeWorld` em `world-route.ts`, `IslandStudy` aceitando fases `forest.*` e `TeachingPack` com "Preparar a Floresta". O mapa da Floresta tem arte própria desde 16/12. Tudo só abre quando o servidor listar fases da Floresta e a Vila estiver toda aprovada.
+Motor único `WorldLearnerMap` com `forest-learner-map-config.tsx` (Fase 3 de unificação, 18/12/2026), `forest-preview.ts`, `forestUnlocked`/`activeWorld` em `world-route.ts`, `IslandStudy` aceitando fases `forest.*` e `TeachingPack` com "Preparar a Floresta". O mapa da Floresta tem arte própria desde 16/12. Tudo só abre quando o servidor listar fases da Floresta e a Vila estiver toda aprovada.
 
 Depois da ativação (`20261216175000`), a rota passou a incluir `forest.*` para qualquer aluno e `parseRoute` recusava o conjunto (a primeira fase da Floresta exige `village.profile`, oculto até o resgate da Ilha): o mapa ficava sem fases, só com "Recarregar progresso". `20261216190000_forest_route_after_village.sql` só lista a Floresta com o resgate da Ilha e todas as fases liberadas da Vila aprovadas; o cliente também tolera pré-requisito de mundo oculto (`tests/route-hidden-world-prerequisites.test.mjs`).
 

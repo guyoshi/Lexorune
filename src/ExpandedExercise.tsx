@@ -8,7 +8,7 @@ import {LessonPrompt} from "./LessonPrompt";
 import {LessonFeedback} from "./LessonFeedback";
 import {ExerciseAnswer,ExerciseChoices} from "./ExerciseControls";
 import {RoundAudioButton} from "./RoundAudioButton";
-import {GreetingSpeechCheck} from "./GreetingSpeechCheck";
+import {SpeechRecallCheck} from "./SpeechRecallCheck";
 import {ApplicationScene} from "./ApplicationScene";
 import {Tip} from "./Tip";
 import {ReportFlag} from "./ReportFlag";
@@ -64,7 +64,7 @@ function ExpandedExerciseStep({task,variant,onDone,progress,lessonId}:{task:Expa
  </LessonPrompt>
  {!result&&ready&&task.mode==="choice"&&<ExerciseChoices options={(task.options??[]).map(x=>({id:x,content:x,lang:variant}))} selected={answer} onSelect={setAnswer}/>}
  {!result&&ready&&task.mode==="text"&&<ExerciseAnswer value={answer} onChange={setAnswer} label={l("Sua resposta","Your answer")} lang={variant} multiline={!!task.open} rows={2} maxLength={300} onEnter={()=>check(answer)}/>}
- {!result&&ready&&task.mode==="oral"&&!typedAlternative&&<GreetingSpeechCheck variant={variant} aliases={task.expected} reportUnmatched compact onBefore={stop} onAnswer={value=>{if(value==="speech:unknown"){setResult("unassessed");return;}check(value.replace(/^speech:/,""));}}/>}
+ {!result&&ready&&task.mode==="oral"&&!typedAlternative&&<SpeechRecallCheck variant={variant} aliases={task.expected} reportUnmatched compact onBefore={stop} onAnswer={value=>{if(value==="speech:unknown"){setResult("unassessed");return;}check(value.replace(/^speech:/,""));}}/>}
  {!result&&task.mode==="oral"&&!typedAlternative&&task.model==="oral-retelling"&&<button className="text-button" onClick={()=>{stop();setTypedAlternative(true);}}>{l("Praticar por escrito","Practise in writing")}</button>}
  {!result&&typedAlternative&&<><ExerciseAnswer value={answer} onChange={setAnswer} label={l("Seu relato","Your account")} lang={variant} multiline rows={3} maxLength={300}/><button className="lesson-primary" disabled={!answer.trim()} onClick={()=>check(answer)}>{l("Verificar","Check")}</button><small>{l("Prática escrita, não oral.","Written practice, not speaking.")}</small></>}
  {!result&&task.mode!=="oral"&&<button className="lesson-primary" disabled={!ready||!answer.trim()} onClick={()=>check(answer)}>{l("Verificar","Check")}</button>}
