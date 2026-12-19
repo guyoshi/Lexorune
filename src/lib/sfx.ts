@@ -16,7 +16,7 @@ export const SFX={
 export type SfxName=keyof typeof SFX;
 export type AudioScene="silent"|"onboarding"|"world"|"archipelago"|"village"|"forest"|"city"|"desert"|"library"|"cinema"|"games"|"sanctuary-base"|"sanctuary-harmony"|"sanctuary-rhythm"|"sanctuary-full";
 // The progressive Lexovila stems are not shipped yet; keep the existing village ambience audible.
-const lexovilaAmbience={url:"/audio/ambience/village.mp3",volume:.12} as const;
+const lexovilaAmbience={url:"/audio/ambience/village.mp3",volume:.24} as const;
 export const sceneTracks={silent:null,onboarding:{url:"/audio/music/onboarding.mp3",volume:.12},world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},village:{url:"/audio/ambience/village.mp3",volume:.055},forest:{url:"/audio/ambience/forest.mp3",volume:.055},city:{url:"/audio/ambience/city.mp3",volume:.055},desert:{url:"/audio/ambience/desert.mp3",volume:.055},library:roomPresentation.library.music,"sanctuary-base":lexovilaAmbience,"sanctuary-harmony":lexovilaAmbience,"sanctuary-rhythm":lexovilaAmbience,"sanctuary-full":lexovilaAmbience,cinema:null,games:roomPresentation.games.ambience} as const;
 export const CROSSFADE_SECONDS=1.2;
 const preferenceKey="lexorune:sound-enabled";

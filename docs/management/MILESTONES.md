@@ -1,7 +1,7 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 Status: vigente — fonte central de ordem, próxima ação, metas e gates/evidências (política aprovada 09/12/2026).
 
-**Áudio e diagnóstico de fala (19/12/2026):** setinha única e recolhida por padrão para transcrição real em pronúncia, recuperação oral, revisão e desafios; indisponibilidade explícita quando não há transcrição, sem armazenar dados nem mudar a avaliação. Corrigida chave global do som de acerto. Lexovila usa ambiente existente provisório a .12 até disponibilizar faixas progressivas. Validar volume e microfone em aparelho real.
+**Áudio e diagnóstico de fala (19/12/2026):** setinha única e recolhida por padrão para transcrição real em pronúncia, recuperação oral, revisão e desafios; indisponibilidade explícita quando não há transcrição, sem armazenar dados nem mudar a avaliação. Corrigida chave global do som de acerto. Lexovila usa ambiente existente provisório a .24 até disponibilizar faixas progressivas. Validar volume e microfone em aparelho real.
 
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
 
