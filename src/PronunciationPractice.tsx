@@ -1,3 +1,4 @@
+import {SpeechTranscript} from "./SpeechTranscript";
 import {RoundAudioButton} from "./RoundAudioButton";
 import {LessonOralBeta} from "./LessonOralBeta";
 import {LexoAudioFeedback} from "./LexoAudioFeedback";
@@ -148,7 +149,7 @@ export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=f
  {resultKind==="understood"&&feedback?.kind==="practice"&&focus!==null&&report&&<p>{l("Para melhorar a pronúncia, pratique: ","To improve your pronunciation, practise: ")}<strong lang={variant}>{report.words[focus].text}</strong></p>}
  {resultKind==="understood"&&feedback?.kind==="natural-variation"&&<p>{l("Ouça e compare o ritmo.","Listen and compare the rhythm.")}</p>}
  </LexoAudioFeedback>}
- {meaning?.text&&<details className="lexo-audio-details"><summary>{l("O que ouvi","What I heard")}</summary><p lang={variant}>{meaning.text}</p></details>}
+ {url&&state==="ready"&&<SpeechTranscript key={url} text={meaning?.text} variant={variant} localOnly={!oralBetaActive||meaning?.kind==="idle"}/> }
  {state==="recording"&&<p className="pronunciation-recording" role="status"><span aria-hidden="true"/> {l("Gravando…","Recording…")}</p>}
  {url&&<audio ref={element} preload="metadata" src={url} onPlay={()=>{onBefore?.();player.current.stop();setAudio("idle");setOwnPlaying(true);playRelease.current?.();playRelease.current=beginSpeechDucking();}} onPause={()=>{setOwnPlaying(false);setOwnProgress(null);playRelease.current?.();playRelease.current=null;}} onEnded={()=>{setOwnPlaying(false);setOwnProgress(null);playRelease.current?.();playRelease.current=null;}} onError={()=>{setOwnPlaying(false);setOwnProgress(null);setPlayError(true);playRelease.current?.();playRelease.current=null;}}/>}
  {url&&resultKind!=="understood"&&(quality==="quiet"||quality==="clipped")&&<LexoAudioFeedback kind="unassessed">{quality==="quiet"?l("Áudio baixo. Aproxime o microfone.","Quiet recording. Move closer to the microphone."):l("Áudio distorcido. Afaste o microfone.","Distorted recording. Move away from the microphone.")}</LexoAudioFeedback>}

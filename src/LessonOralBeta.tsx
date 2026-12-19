@@ -20,11 +20,11 @@ export function LessonOralBeta({recording,task,variant,onBefore,onState,disabled
   lock.current=true;setBusy(true);setResult(null);onBefore();const token=++generation.current;
   try{
    const audio=await toGuardianWav(recording);if(generation.current!==token)return;
-   const body=new FormData();body.set("action","guardian-transcribe");body.set("confirm","true");body.set("requestId",crypto.randomUUID());body.set("guardianForm",String(task.form));body.set("guardianOrdinal",String(task.ordinal));body.set("guardianLocale",variant);body.set("audio",audio,"answer.wav");
+   const requestId=crypto.randomUUID();const body=new FormData();body.set("action","guardian-transcribe");body.set("confirm","true");body.set("requestId",requestId);body.set("guardianForm",String(task.form));body.set("guardianOrdinal",String(task.ordinal));body.set("guardianLocale",variant);body.set("audio",audio,"answer.wav");
    const r=await supabase.functions.invoke("guardian-audio-beta",{body});if(generation.current!==token)return;
-   if(r.error){let reason="";try{const e=await r.error.context?.json();if(typeof e?.error==="string")reason=e.error;}catch{}if(generation.current===token)setResult({kind:"unavailable",reason});return;}
+   if(r.error){let reason="",text:string|undefined;try{const e=await r.error.context?.json();if(typeof e?.error==="string")reason=e.error;if(typeof e?.transcript==="string")text=e.transcript;}catch{}if(generation.current===token)setResult({kind:"unavailable",reason,text});return;}
    const d=r.data;if(d?.official!==false||d?.rubric!==guardianIntentRevision||!["correct","incorrect","uncertain"].includes(d?.result))throw Error("invalid beta response");
-   setResult({kind:d.result,text:typeof d.transcript==="string"?d.transcript:undefined,reason:d.reason});playFeedback(d.result==="correct"?"correct":d.result==="incorrect"?"incorrect":"note","oral-"+token,"production");
+   setResult({kind:d.result,text:typeof d.transcript==="string"?d.transcript:undefined,reason:d.reason});playFeedback(d.result==="correct"?"correct":d.result==="incorrect"?"incorrect":"note","oral-"+requestId,"production");
   }catch{if(generation.current===token)setResult({kind:"unavailable"});}
   finally{if(generation.current===token){lock.current=false;setBusy(false);}}
  }

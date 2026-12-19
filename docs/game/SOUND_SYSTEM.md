@@ -46,3 +46,6 @@ Na primeira visita voluntária após Guardião da Ilha: travelling e título loc
 
 16/12/2026 — Ambiente do Deserto escolhido por Gui: `tanweraman-desert-wind-2-350417` → `public/audio/ambience/desert.mp3` (MP3 112 kb/s 44,1 kHz), cena `desert` (.055), tocando na prévia do mundo como Floresta e Cidade.
 16/12/2026 — Gui pediu que o som de abertura (`app-opening`) toque só quando a tela da aventura carrega, nunca ao iniciar um cadastro. `LearnerApp` deixou de armar o som no cadastro (`ProfileWizard`), na criação de aventura (`AdventureWizard`) e quando ainda não há aventura; só `AdventureHome` arma, com o dado da jornada carregado e sem erro. Continua uma tentativa por carregamento, respeitando mute, volume, visibilidade, autoplay e ducking. Teste estrutural `tests/learner-opening.test.mjs` atualizado; escuta real e autoplay no aparelho ainda a confirmar.
+
+
+19/12/2026 — Lexovila: os quatro stems configurados não estavam presentes. As cenas sanctuary usam provisoriamente o loop existente `/audio/ambience/village.mp3` com ganho .12 no mix padrão (mapa da Vila permanece .055). Mantém preferências, ducking e continuidade nas mudanças de camada; validar no aparelho antes de fechar mix. Feedback oral usa identificador único por tentativa, evitando supressão de som entre aulas.

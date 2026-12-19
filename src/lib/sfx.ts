@@ -15,7 +15,9 @@ export const SFX={
 } as const;
 export type SfxName=keyof typeof SFX;
 export type AudioScene="silent"|"onboarding"|"world"|"archipelago"|"village"|"forest"|"city"|"desert"|"library"|"cinema"|"games"|"sanctuary-base"|"sanctuary-harmony"|"sanctuary-rhythm"|"sanctuary-full";
-export const sceneTracks={silent:null,onboarding:{url:"/audio/music/onboarding.mp3",volume:.12},world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},village:{url:"/audio/ambience/village.mp3",volume:.055},forest:{url:"/audio/ambience/forest.mp3",volume:.055},city:{url:"/audio/ambience/city.mp3",volume:.055},desert:{url:"/audio/ambience/desert.mp3",volume:.055},library:roomPresentation.library.music,"sanctuary-base":{url:"/audio/music/lexovila/base.webm",volume:.14},"sanctuary-harmony":{url:"/audio/music/lexovila/harmony.webm",volume:.14},"sanctuary-rhythm":{url:"/audio/music/lexovila/rhythm.webm",volume:.14},"sanctuary-full":{url:"/audio/music/lexovila/full.webm",volume:.14},cinema:null,games:roomPresentation.games.ambience} as const;
+// The progressive Lexovila stems are not shipped yet; keep the existing village ambience audible.
+const lexovilaAmbience={url:"/audio/ambience/village.mp3",volume:.12} as const;
+export const sceneTracks={silent:null,onboarding:{url:"/audio/music/onboarding.mp3",volume:.12},world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},village:{url:"/audio/ambience/village.mp3",volume:.055},forest:{url:"/audio/ambience/forest.mp3",volume:.055},city:{url:"/audio/ambience/city.mp3",volume:.055},desert:{url:"/audio/ambience/desert.mp3",volume:.055},library:roomPresentation.library.music,"sanctuary-base":lexovilaAmbience,"sanctuary-harmony":lexovilaAmbience,"sanctuary-rhythm":lexovilaAmbience,"sanctuary-full":lexovilaAmbience,cinema:null,games:roomPresentation.games.ambience} as const;
 export const CROSSFADE_SECONDS=1.2;
 const preferenceKey="lexorune:sound-enabled";
 function savedPreference(){try{return typeof localStorage==="undefined"||localStorage.getItem(preferenceKey)!=="0";}catch{return true;}}
@@ -51,6 +53,8 @@ function reconcile(){
  if(pending&&pending.scene!==desired){const p=pending;pending=null;dispose(p);}
  if(!sceneTracks[desired]){if(current){const old=current;current=null;retire(old);}return;}
  if(current?.scene===desired){return;}
+ // The four temporary sanctuary layers share one loop; do not restart it on resident unlock.
+ if(current&&desired.startsWith("sanctuary-")&&current.scene.startsWith("sanctuary-")&&sceneTracks[desired]===sceneTracks[current.scene]){current.scene=desired;return;}
  if(pending?.scene===desired)return;
  const c=ctx,scene=desired,spec=sceneTracks[scene];if(!spec||scene==="silent")return;
  try{const makeTrack=(trackSpec:{url:string;volume:number}):Track=>{const audio=new Audio(trackSpec.url);audio.preload="none";audio.loop=true;const source=c.createMediaElementSource(audio),gain=c.createGain();gain.gain.value=0;source.connect(gain).connect(c.destination);return {scene,audio,source,gain,timer:null,volume:trackSpec.volume};};const t=makeTrack(spec);pending=t;
