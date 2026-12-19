@@ -6,7 +6,7 @@ test("opening sound is armed only by the loaded adventure screen, never during s
  const learner=read("src/LearnerApp.tsx"),home=read("src/AdventureView.tsx")+read("src/AdventureMap.tsx");
  assert.doesNotMatch(learner,/useLearnerOpening/);
  assert.match(learner,/openingSound=\{studioAccess==="ordinary"&&!loading&&!error\}/);
- assert.match(home,/useLearnerOpening\(openingSound&&!!data&&!failed\)/);
+ assert.match(home,/useLearnerOpening\(transitionReady&&openingSound&&!!data&&!failed\)/);
  assert.equal((home.match(/useLearnerOpening\(/g)??[]).length,1);
 });
 test("opening is armed only after paint, with cancellation on screen exit",()=>{

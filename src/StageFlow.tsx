@@ -34,9 +34,18 @@ export function PhaseLessonCount({completed,total}:{completed:number|null;total:
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  return <div className="phase-lesson-count"><strong>{l(total===1?"1 aula":total+" aulas",total===1?"1 lesson":total+" lessons")}</strong><span role="status">{completed===null?l("Carregando…","Loading…"):l(completed+"/"+total+" concluídas",completed+"/"+total+" complete")}</span><progress value={completed??0} max={Math.max(1,total)} aria-label={l("Aulas concluídas nesta fase","Lessons completed in this stage")}/></div>;
 }
-export function PhaseChallengeCard({locked,passed=false,resume=false,onChallenge,onContinue,loading=false,label}:{locked:boolean;passed?:boolean;resume?:boolean;onChallenge:()=>void;onContinue?:()=>void;loading?:boolean;label?:string}){
+export function PhaseChallengeCard({locked,passed=false,resume=false,onChallenge,onContinue,loading=false,label,reviewDue=false,onReview,reviewLabel,reviewDisabled=false}:{locked:boolean;passed?:boolean;resume?:boolean;onChallenge:()=>void;onContinue?:()=>void;loading?:boolean;label?:string;reviewDue?:boolean;onReview?:()=>void;reviewLabel?:string;reviewDisabled?:boolean}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const title=label??l("Desafio oficial da fase","Official stage challenge");
+ // 24h review due: the review is the highlighted action on top (turquoise,
+ // the standard review colour) and continuing drops to secondary below.
+ if(passed&&reviewDue&&onReview)return <section className="phase-challenge-card" data-state="review-due">
+ <button type="button" className="phase-challenge-action phase-review-action" disabled={reviewDisabled} onClick={onReview}>
+ <RuneIcon name="reviewagain"/><span>{reviewLabel??l("Revisão oficial da fase","Official stage review")}</span>
+ </button>
+ <p className="phase-challenge-note">{l("Fase aprovada! Revisão de 24h devida.","Stage passed! 24-hour review due.")}</p>
+ {onContinue&&<button type="button" className="secondary" onClick={onContinue}>{l("Continuar aventura","Continue adventure")}</button>}
+ </section>;
  return <section className="phase-challenge-card" data-state={passed?"passed":locked?"locked":"ready"}>
  <button type="button" className={locked||passed?"secondary phase-challenge-action":"phase-challenge-action"} disabled={locked||passed} onClick={onChallenge}>
  <RuneIcon name={passed?"check":locked?"lock":resume?"play":"flag"}/><span>{resume&&!passed?l("Retomar desafio oficial","Resume official challenge"):title}</span>

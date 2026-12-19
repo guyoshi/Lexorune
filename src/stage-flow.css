@@ -41,3 +41,5 @@
 
 /* Keep the same stage transition visible while its content is being prepared. */
 .lesson-stage-transition[data-pending=true]{animation:lesson-stage-hold .25s ease both;pointer-events:auto}.lesson-stage-transition[data-pending=true]>span:first-child{animation:lesson-stage-previous .9s ease both}.lesson-stage-transition[data-pending=true]>strong{animation:lesson-stage-next .65s ease both}.lesson-stage-transition[data-pending=true]>.lexo-dots{animation:none;opacity:1}@keyframes lesson-stage-hold{from{opacity:0}to{opacity:1}}
+.phase-review-action{background:var(--review);color:#fff}
+.phase-review-action:not(:disabled):hover{background:#0B7A78}

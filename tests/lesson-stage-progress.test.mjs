@@ -36,3 +36,15 @@ test("phase list exposes actual total, all objectives and a persistent challenge
 
 
 test("lesson cards distinguish completed and locked states",()=>{assert.match(read("src/IslandRevisedLessons.tsx"),/done\?" lesson-entry-done":locked\?" lesson-entry-locked"/);assert.match(read("src/stage-flow.css"),/\.lesson-entry-card\.lesson-entry-done\{background:color-mix/);assert.match(read("src/stage-flow.css"),/\.lesson-entry-card\.lesson-entry-locked\{background:color-mix/);});
+test("24h review due is the highlighted turquoise action on top, continue secondary below",()=>{
+ const c=read("src/StageFlow.tsx"),css=read("src/stage-flow.css");
+ const due=c.slice(c.indexOf('data-state="review-due"'));
+ assert.ok(due.indexOf("phase-review-action")<due.indexOf("Continuar aventura"),"review button renders before continue");
+ assert.match(due,/className="secondary" onClick=\{onContinue\}/);
+ assert.match(css,/\.phase-review-action\{background:var\(--review\);color:#fff\}/);
+ // No review due: original order/highlight unchanged.
+ assert.match(c,/passed\?<><p className="phase-challenge-note">\{l\("Fase aprovada!"/);
+ assert.match(read("src/IslandRevisedLessons.tsx"),/reviewDue=\{action==="review"\}/);
+ assert.match(read("src/IslandStudy.tsx"),/reviewDue=\{!!approval&&due\}/);
+ assert.doesNotMatch(read("src/IslandRevisedLessons.tsx"),/action==="review"&&<button className="secondary"/);
+});

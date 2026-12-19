@@ -29,9 +29,13 @@ export const mapNodeIconSrc:Record<MapNodeKind,string>={
 export const mapNodeCompletableKinds:readonly MapNodeKind[]=["phase","guardian","secret","postcard","phonetic"];
 export const mapNodeCompletedSrc:Partial<Record<MapNodeKind,string>>=Object.fromEntries(mapNodeCompletableKinds.map(k=>[k,"/map-nodes/"+k+"-completed.svg"]));
 const INK="#2B2D42";
+/** Cor única de revisão em todo o app (Gui, 19/12/2026): turquesa vivo,
+ * nunca dourado — dourado é concluído. Fonte única: selo do nó, botão
+ * circular, contador e glifo reviewagain usam --review / REVIEW_COLOR. */
+export const REVIEW_COLOR="#0E9594";
 /** Selo de revisão devida: mesmo desenho no nó, no botão circular e no contador. */
 export function ReviewSeal({size=20}:{size?:number}){
- return <svg className="review-seal" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#FFD166" stroke={INK} strokeWidth="3"/><path d="M35 24a11 11 0 1 1-3.4-7.8M36 11v8h-8" fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+ return <svg className="review-seal" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill={REVIEW_COLOR} stroke={INK} strokeWidth="3"/><path d="M35 24a11 11 0 1 1-3.4-7.8M36 11v8h-8" fill="none" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 }
 function LockBadge(){
  return <span className="map-node-badge badge-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke={INK} strokeWidth="2.6"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="#8A93A6" stroke={INK} strokeWidth="2.2"/><circle cx="12" cy="15.5" r="2" fill={INK}/></svg></span>;
@@ -52,6 +56,6 @@ export function MapNodeIcon({kind,state="available",selected=false,number,review
   <img src={completed?mapNodeCompletedSrc[kind]:mapNodeIconSrc[kind]} alt="" width={256} height={256} draggable={false}/>
   {number!==undefined&&<span className="map-node-number">{number}</span>}
   {state==="locked"&&<LockBadge/>}
-  {reviewDue&&<span className="map-node-review"><ReviewSeal size={19}/></span>}
+  {reviewDue&&<span className="map-node-review"><ReviewSeal size={21}/></span>}
  </span>;
 }

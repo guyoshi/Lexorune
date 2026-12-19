@@ -85,7 +85,6 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaA
  {done&&<p className="lesson-entry-complete"><RuneIcon name="check"/> {l("Aula concluída","Lesson complete")}</p>}
  </article>;})}
  {failed&&<><p role="status">{l("Não conseguimos carregar o histórico.","Could not load history.")}</p><button className="text-button" onClick={()=>setReload(x=>x+1)}>{l("Recarregar","Reload")}</button></>}
- <PhaseChallengeCard label={l("Desafio oficial da fase","Official stage challenge")} locked={!action} passed={approved} resume={action==="resume"} loading={!failed&&(!official||!overview)} onChallenge={openChallenge} onContinue={approved?onAdvance??onExit:undefined}/>
- {action==="review"&&<button className="secondary" onClick={()=>{setActive(false);setRetryNow(false);setOfficialOpen(true);}}>{l("Revisão oficial da fase","Official stage review")}</button>}
+ <PhaseChallengeCard label={l("Desafio oficial da fase","Official stage challenge")} locked={!action} passed={approved} resume={action==="resume"} loading={!failed&&(!official||!overview)} onChallenge={openChallenge} onContinue={approved?onAdvance??onExit:undefined} reviewDue={action==="review"} onReview={()=>{setActive(false);setRetryNow(false);setOfficialOpen(true);}}/>
  </section>;
 }

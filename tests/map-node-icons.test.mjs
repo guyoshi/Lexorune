@@ -56,6 +56,22 @@ test("review seal is one drawing for node, round button and counter",()=>{
  assert.match(btn,/round-badge/);
  assert.match(island,/reviewDue=\{due\.has\(p\.id\)\}/);
 });
+test("review colour is turquoise everywhere, never gold, seal glued and pulsing (Gui)",()=>{
+ const icon=read("src/MapNodeIcon.tsx"),css=read("src/styles.css");
+ assert.match(icon,/export const REVIEW_COLOR="#0E9594"/);
+ assert.match(icon,/fill=\{REVIEW_COLOR\}/);
+ assert.doesNotMatch(icon,/FFD166/,"seal must not be gold: gold means completed");
+ assert.match(css,/--review:#0E9594/);
+ // glued to the medallion edge, gentle pulse, reduced motion respected
+ assert.match(css,/\.map-node-review\{position:absolute;top:-3px;right:-3px;[^}]*animation:map-review-seal-pulse/);
+ assert.match(css,/@keyframes map-review-seal-pulse/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.map-node-review\{animation:none/);
+ // every review icon surface uses the single colour; no gold review leftovers
+ assert.match(css,/\.round-button\[data-icon="reviewagain"\]\{background:var\(--review\)/);
+ assert.match(css,/\.map-review-overlay \.round-button\{background:var\(--surface\)\}/);
+ assert.match(css,/\.map-review-mark\{[^}]*background:var\(--review\)/);
+ assert.doesNotMatch(css,/map-review[^}]*#FFD166|map-review[^}]*255,209,102/);
+});
 test("single source: every map consumes MapNodeIcon, no per-map node drawing",()=>{
  for(const f of ["ArchipelagoMap","WorldLearnerMap","VillagePreview","UpcomingWorldPreview"])
   assert.match(read("src/"+f+".tsx"),/<MapNodeIcon /,f);
