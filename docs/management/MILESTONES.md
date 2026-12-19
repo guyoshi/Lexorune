@@ -18,6 +18,8 @@ Status: vigente — fonte central de ordem, próxima ação, metas e gates/evid�
 **Recuperação do postal (18/12/2026):** Gui relata tela de falha ao abrir postal mexicano. A origem específica não foi reproduzida; adicionada rota alternativa para reproduzir o renderer e áudio e opção de retentar a tela, preservando saída. Reprodução real no celular, legendas no fallback e publicação ainda pendentes.
 
 
+**Feedback de áudio (19/12/2026):** Gui aprovou o balão do Lexo. Avaliação local e de sentido passam pela política única de apresentação, sem mudar os avaliadores, gravação, consentimento ou gates; escuta/fala no modelo central e revisão usam o mesmo balão. Teste de política acrescentado; CI, fade e microfone em aparelho físico a verificar. Próxima unidade global permanece P03-01.
+
 **Retorno da pronúncia (18/12/2026):** Gui relata gravação audível sem análise ou feedback na Concha. Código tinha ausência silenciosa de retorno em aparelho sem suporte ao avaliador e falha de referência; agora informa indisponibilidade e permite tentar referência novamente. Causa específica no aparelho ainda não identificada; não afirmar avaliação operacional sem teste real, aparelho e modelo.
 
 
