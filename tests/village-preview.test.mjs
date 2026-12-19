@@ -41,7 +41,7 @@ test("Discovery content is locale-specific and sourced; books remain empty",asyn
 });
 
 test("Village shares a wider internal map in Studio and learner view without changing availability",()=>{
- const css=readFileSync(new URL("../src/village-preview.css",import.meta.url),"utf8"),src=readFileSync(new URL("../src/VillageLearnerMap.tsx",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../src/village-preview.css",import.meta.url),"utf8"),src=readFileSync(new URL("../src/lib/village-learner-map-config.tsx",import.meta.url),"utf8")+readFileSync(new URL("../src/WorldLearnerMap.tsx",import.meta.url),"utf8");
  assert.match(css,/\.village-map\{[^}]*width:max\(100%,1150px\)/);
  assert.match(src,/if\(!unlocked\)return/);
  assert.match(src,/spaces.map\(s=>\{/);assert.match(src,/villageSpaces.filter/);
@@ -53,7 +53,7 @@ test("Village painting is a separate optimised WebP behind the shared route laye
  const art=readFileSync(new URL("../public/worlds/02-village/map/map.webp",import.meta.url));
  const landscape=readFileSync(new URL("../src/VillageLandscape.tsx",import.meta.url),"utf8");
  const preview=readFileSync(new URL("../src/VillagePreview.tsx",import.meta.url),"utf8");
- const learner=readFileSync(new URL("../src/VillageLearnerMap.tsx",import.meta.url),"utf8");
+ const learner=readFileSync(new URL("../src/lib/village-learner-map-config.tsx",import.meta.url),"utf8")+readFileSync(new URL("../src/WorldLearnerMap.tsx",import.meta.url),"utf8");
  assert.equal(art.toString("ascii",0,4),"RIFF");assert.equal(art.toString("ascii",8,12),"WEBP");assert.ok(art.length<800_000);
  assert.match(landscape,/src="\/worlds\/02-village\/map\/map\.webp"/);
  assert.match(landscape,/width=\{1600\} height=\{760\}/);
