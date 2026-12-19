@@ -17,5 +17,6 @@ test("oral feedback uses unique attempt keys and Lexoville has a shipped fallbac
  assert.match(s,/"oral-"\+requestId,"production"/);
  assert.match(audio,/lexovilaAmbience=\{url:"\/audio\/ambience\/village.mp3",volume:\.24\}/);
  assert.ok(existsSync(new URL("../public/audio/ambience/village.mp3",import.meta.url)));
- for(const id of ["base","harmony","rhythm","full"])assert.ok(audio.includes('"sanctuary-'+id+'":lexovilaAmbience'));
+ for(const id of ["base","harmony","rhythm","full"])assert.ok(audio.includes('"sanctuary-'+id+'":{url:"/audio/music/lexovila/'+id+'.webm",volume:.14}')); 
+ assert.match(audio,/fallback=makeTrack\(lexovilaAmbience\)/);
 });

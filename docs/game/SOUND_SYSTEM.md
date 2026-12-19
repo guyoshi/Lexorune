@@ -51,3 +51,5 @@ Na primeira visita voluntária após Guardião da Ilha: travelling e título loc
 19/12/2026 — Lexovila: os quatro stems configurados não estavam presentes. As cenas sanctuary usam provisoriamente o loop existente `/audio/ambience/village.mp3` com ganho .24 no mix padrão (mapa da Vila permanece .055). Mantém preferências, ducking e continuidade nas mudanças de camada; validar no aparelho antes de fechar mix. Feedback oral usa identificador único por tentativa, evitando supressão de som entre aulas.
 
 Medição do arquivo existente: média RMS -28,8 dBFS, pico -8,8 dBFS (FFmpeg); ganho .24 é cerca de +12,8 dB em relação ao ganho .055 do mapa. Escuta física pendente.
+
+Correção: as quatro faixas oficiais permanecem prioritárias, com ganho .14; o ambiente .24 só é usado se a faixa oficial não carregar. Gui confirmou já ter produzido/inserido as músicas; os arquivos ainda não foram localizados na árvore ou histórico consultados.
