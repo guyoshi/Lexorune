@@ -1,5 +1,7 @@
 import {useEffect,useId,useRef} from "react";
 import {useUi} from "./lib/i18n";
+import {readAvatar,avatarAtlasCell,avatarPath} from "./lib/learner-avatar";
+import {playSfx} from "./lib/sfx";
 import "./backpack-scene.css";
 
 export const backpackObjects=[
@@ -13,11 +15,13 @@ export const backpackObjects=[
  {id:"goal",pt:"Bússola",en:"Compass",ptHint:"Meu objetivo",enHint:"My goal"},
 ] as const;
 export type BackpackObject=typeof backpackObjects[number]["id"];
-type Props={onOpen:(item:BackpackObject)=>void;due:number;hasResidents:boolean;returnFocus?:BackpackObject|null};
+type Props={onOpen:(item:BackpackObject)=>void;due:number;hasResidents:boolean;returnFocus?:BackpackObject|null;user?:string};
 
 // Original vector UI artwork. Decorative layers have no hit areas or text.
 // Real HTML buttons over the compartments provide keyboard and touch access.
-export function BackpackScene({onOpen,due,hasResidents,returnFocus}:Props){
+export function BackpackScene({onOpen,due,hasResidents,returnFocus,user}:Props){
+ const avatar=user?readAvatar(user):null,cell=avatar?avatarAtlasCell(avatar.face):null;
+ useEffect(()=>{playSfx("popup");},[]);
  const {locale}=useUi(),en=locale==="en-GB",l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const uid=useId().replace(/:/g,""),stage=useRef<HTMLDivElement>(null);
  useEffect(()=>{if(returnFocus)stage.current?.querySelector<HTMLButtonElement>('[data-object="'+returnFocus+'"]')?.focus({preventScroll:true});},[returnFocus]);
@@ -41,7 +45,7 @@ export function BackpackScene({onOpen,due,hasResidents,returnFocus}:Props){
    <g className="pack-flap">
     <path d="M94 221Q77 145 99 104C124 63 213 54 300 58s176 5 201 46q22 41 5 117l-41 20H135Z" fill={"url(#"+uid+"flap)"} stroke="#354d49" strokeWidth="6"/>
     <path d="M115 192q-10-52 7-77c34-32 119-36 178-36s144 4 178 36q17 25 7 77" fill="none" stroke="#e0e6c6" strokeWidth="2" strokeDasharray="5 6" opacity=".85"/>
-    <g transform="rotate(-6 300 142)"><rect x="248" y="104" width="104" height="80" rx="6" fill="#fff8e8" stroke="#795b41" strokeWidth="3"/><image href="/mascot/lexo-head-happy.webp" x="256" y="111" width="88" height="66" preserveAspectRatio="xMidYMid slice"/><rect x="256" y="111" width="88" height="66" fill="none" stroke="#d9c7a3" strokeWidth="1.5"/></g>
+    <g transform="rotate(-6 300 142)"><rect x="248" y="104" width="104" height="80" rx="6" fill="#fff8e8" stroke="#795b41" strokeWidth="3"/><clipPath id={uid+"photo"}><rect x="256" y="111" width="88" height="66"/></clipPath><rect x="256" y="111" width="88" height="66" fill={avatar?.colour??"#fff8e8"}/>{avatar&&cell?<image href={avatarPath(avatar.face)} x={256-cell[0]*88} y={111-cell[1]*66} width="440" height="198" clipPath={"url(#"+uid+"photo)"} preserveAspectRatio="none"/>:<image href={avatar?avatarPath(avatar.face):"/mascot/lexo-head-happy.webp"} x="256" y="111" width="88" height="66" preserveAspectRatio="xMidYMid slice"/>}<rect x="256" y="111" width="88" height="66" fill="none" stroke="#d9c7a3" strokeWidth="1.5"/></g>
    </g>
    <path d="M79 225Q90 182 151 176h298q61 6 72 49l30 315q7 83-74 93H123q-81-10-74-93Z" fill={"url(#"+uid+"canvas)"} stroke="#354d49" strokeWidth="6"/>
    <path d="M79 225Q90 182 151 176h298q61 6 72 49l30 315q7 83-74 93H123q-81-10-74-93Z" fill={"url(#"+uid+"weave)"} opacity=".8"/>

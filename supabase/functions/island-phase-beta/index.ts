@@ -73,7 +73,7 @@ Deno.serve(async req=>{
  if(b.action==="skip"){if(multipart)return reply({error:"invalid"},400);result="unassessed";source="self_report";}
  else if(b.action==="text"){
   if(multipart||task.modality==="speaking"||task.modality==="listening"&&!row.delivered?.includes(ordinal))return reply({error:"audio_required"},409);
-  result=gradePhaseBetaText(task,bank,locale,b.answer);source=task.modality==="listening"?"server_audio":"server_text";
+  result=gradePhaseBetaText(task,bank,locale,b.answer);source=task.modality==="listening"?"server_audio":"server_text";if(result==="inconclusive")retryReason="unrecognised_text";
  }else {
   const audio=form?.get("audio");
   if(b.action!=="speech"||task.modality!=="speaking"||!form||!b.confirm||!uuid(b.request)||!(audio instanceof File)||audio.type!=="audio/wav")return reply({error:"invalid_audio"},400);

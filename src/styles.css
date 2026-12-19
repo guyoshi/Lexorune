@@ -979,3 +979,13 @@ html[data-perf="lite"] .unlock-news{animation:unlock-news-hold 3.2s linear both}
 .game-howto-art .rune-icon{width:64px;height:64px}
 .country-flag .rune-icon{width:22px;height:22px}
 .choice .rune-icon{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+/* Locked-world surprise + unlock pulse (Gui, 19/12/2026) */
+.atlas-node.just-unlocked .atlas-medallion{animation:atlas-unlock-pulse 1.6s ease-in-out 3}
+@keyframes atlas-unlock-pulse{0%,100%{box-shadow:0 0 0 0 #FFD16600}50%{box-shadow:0 0 0 12px #FFD16666,0 0 22px #FFD166aa;transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.atlas-node.just-unlocked .atlas-medallion{animation:none}}
+/* Lexoville nav while locked: grey glyph, lock in current colour, no white oval */
+.rune-nav .nav-item.nav-locked .nav-glyph>.rune-icon{filter:grayscale(1);opacity:.45}
+.rune-nav .nav-lock{background:transparent;border-radius:0;padding:0;color:inherit}
+.sanctuary-locked-entry{position:relative;overflow:hidden;border-radius:16px}
+.sanctuary-blur-bg{position:absolute;inset:-40px;background:url(/worlds/02-village/lexovila/map/buildings.webp) center/cover no-repeat;filter:blur(22px) saturate(1.2);opacity:.75;pointer-events:none}
+.sanctuary-locked-entry>*:not(.sanctuary-blur-bg){position:relative}

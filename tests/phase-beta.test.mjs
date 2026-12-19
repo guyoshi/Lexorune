@@ -104,3 +104,18 @@ test("contextual origin instructions and equivalent first-person responses",()=>
   }
  }
 });
+
+test("official writing uses the written policy and never silently traps the learner",()=>{
+ const locale="es-ES",bank=phaseBetaBank("island.name",locale,"transfer"),task=bank.find(t=>t.modality==="writing"&&t.activity.chunk.id==="island-ref-yes-ana");
+ assert.ok(task);
+ // Reported on device 19/12/2026: "Si soy ana" looped with no feedback. si/sí is a
+ // protected pair, so the policy records a determined error and the run advances.
+ assert.equal(gradePhaseBetaText(task,bank,locale,"Si soy ana"),"incorrect");
+ assert.equal(gradePhaseBetaText(task,bank,locale,"Sí, soy Ana."),"correct");
+ assert.equal(gradePhaseBetaText(task,bank,locale,"sí soy ana"),"correct");
+ // Unrecognised paraphrase stays inconclusive (visible retry), never a false verdict.
+ assert.equal(gradePhaseBetaText(task,bank,locale,"Claro que sou eu"),"inconclusive");
+ // Tolerable spelling (non-protected accent) advances as correct with a note upstream.
+ const need=phaseBetaBank("island.need",locale,"transfer"),coffee=need.find(t=>t.modality==="writing"&&t.activity.chunk.id==="island-ref-coffee");
+ assert.ok(coffee);assert.equal(gradePhaseBetaText(coffee,need,locale,"un cafe por favor"),"correct");
+});

@@ -50,7 +50,10 @@ test("official oral challenge uses only local playback and one retry message",()
  assert.match(s,/button:previewUrl&&state!=="recording"&&state!=="permission"\?<LocalAudioButton src=\{previewUrl\}/);assert.match(official,/\{rows\}/);
  assert.match(official,/officialRetryMessage\?\?/);
  assert.match(challenge,/officialRetryMessage=\{/);
- assert.doesNotMatch(challenge,/\{uncertain&&<p/);
+ // Oral retry stays single-sourced in GuardianIntentSpeech; the only uncertain
+ // notice in the challenge is the writing one (unrecognised text, 19/12/2026).
+ assert.equal((challenge.match(/\{uncertain&&<p/g)??[]).length,1);
+ assert.match(challenge,/task\.modality==="writing"&&<>[\s\S]*\{uncertain&&<p role="alert">/);
 });
 
 test("shared language gate is task-bound, unforced and requires usable audio",()=>{

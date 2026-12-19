@@ -9,6 +9,7 @@ import {contextualGreetingPrompt} from "../../../src/lib/worlds/island/greeting-
 import {lessonSituationalCue} from "../../../src/lib/worlds/island/reference-situational-cues.ts";
 import {referenceContextScene} from "../../../src/lib/worlds/island/reference-context-prompts.ts";
 import {contextualOriginAliases} from "../../../src/lib/study/contextual-answer-variants.ts";
+import {gradeWritten} from "../../../src/lib/written-answer.ts";
 import {referencePrompt} from "../../../src/lib/worlds/island/reference-lessons.ts";
 import {target} from "../../../src/lib/early-island.ts";
 import type {TargetLocale,EarlyActivity} from "../../../src/lib/study/core.ts";
@@ -53,8 +54,14 @@ export function gradePhaseBetaText(task:PhaseBetaTask,bank:readonly PhaseBetaTas
   return a.options[value].id===a.chunk.id?"correct":"incorrect";
  }
  const aliases=(c:EarlyActivity["chunk"])=>[target(c,locale),...(locale.startsWith("es")?c.aliasesEs:c.aliasesEn),...contextualOriginAliases(c.id,locale)];
- const result=gradeClosedOral(value,aliases(a.chunk),bank.filter(t=>t.activity.chunk.id!==a.chunk.id).flatMap(t=>aliases(t.activity.chunk)));
- return result==="unassessed"?"inconclusive":result;
+ // Writing is judged by the shared written-answer policy, never the oral grader:
+ // a tolerable spelling advances, a determined error (including protected-word
+ // accents such as si/sí) is recorded, and only an unrecognised paraphrase stays
+ // inconclusive so the learner can rephrase without a false verdict.
+ if(typeof value!=="string"||!value.trim()||value.length>240)return "inconclusive";
+ const graded=gradeWritten(value,aliases(a.chunk),{locale,other:bank.filter(t=>t.activity.chunk.id!==a.chunk.id).flatMap(t=>aliases(t.activity.chunk))});
+ if(graded.result==="correct")return "correct";
+ return graded.determined?"incorrect":"inconclusive";
 }
 // A fresh attempt after an inconclusive one uses the more capable target-guided ASR.
  // One target-guided provider request per recording; never provide the expected answer.
