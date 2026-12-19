@@ -14,6 +14,8 @@ export function LessonOralBeta({recording,task,expected,variant,onBefore,onState
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const [consent,setConsent]=useState<boolean|null>(null),[busy,setBusy]=useState(false),[result,setResult]=useState<Result|null>(null);
  const generation=useRef(0),lock=useRef(false),autoRan=useRef(false);
+ const stateSink=useRef(onState),reported=useRef<MeaningFeedback|null>(null);
+ stateSink.current=onState;
  useEffect(()=>{let alive=true;void howToSeenAccount("oral-consent").then(v=>{if(!alive)return;setConsent(v);if(v&&!autoRan.current&&!disabled&&supabase){autoRan.current=true;void check();}});return()=>{alive=false;generation.current++;};},[]);
  async function check(){
   if(!supabase||lock.current||disabled)return;
@@ -27,7 +29,13 @@ export function LessonOralBeta({recording,task,expected,variant,onBefore,onState
   finally{if(generation.current===token){lock.current=false;setBusy(false);}}
  }
  async function authorizeAndCheck(){await markHowToSeenAccount("oral-consent");setConsent(true);void check();}
- useEffect(()=>{onState(result??{kind:consent===null||busy?"pending":"idle"});},[result,consent,busy,onState]);
+ // A parent render (including an inline callback) must not publish the same state again.
+ useEffect(()=>{
+  const next:MeaningFeedback=result??{kind:consent===null||busy?"pending":"idle"};
+  const prev=reported.current;
+  if(prev?.kind===next.kind&&prev.text===next.text&&prev.reason===next.reason)return;
+  reported.current=next;stateSink.current(next);
+ },[result,consent,busy]);
  if(consent===null)return null;
  return <div className="lesson-oral-beta">{!consent?<><small>{l("Para verificar se você foi compreendido, a gravação é enviada para análise do sentido. Não diga dados pessoais.","To check you were understood, the recording is sent for a meaning check. Do not say personal details.")} <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener noreferrer">{l("Privacidade","Privacy")}</a></small><button type="button" className="secondary" disabled={disabled||busy||!supabase} onClick={authorizeAndCheck}>{l("Autorizar envio e verificar","Allow upload and check")}</button></>:<>
  {busy&&<small role="status">{l("Verificando…","Checking…")}</small>}

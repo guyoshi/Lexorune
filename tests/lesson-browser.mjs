@@ -42,7 +42,7 @@ try{
    if(request.method()!=="GET")writes.push(path);
    return route.fulfill({status:403,headers,json:{error:"fixture rejects all other calls"}});
   });
-  const p=await c.newPage();p.setDefaultTimeout(12000);p.on("pageerror",e=>errors.push(e.message));contexts.push({c,p,name,requests,writes,errors,setMissing:v=>{missing=v;}});
+  const p=await c.newPage();p.setDefaultTimeout(12000);p.on("pageerror",e=>{errors.push(e.message);console.error("PAGE ERROR",name,p.url(),e.stack??e.message);});contexts.push({c,p,name,requests,writes,errors,setMissing:v=>{missing=v;}});
  }
  const button=(p,name)=>p.getByRole("button",{name,exact:true});
  const click=async(p,name)=>button(p,name).click();
