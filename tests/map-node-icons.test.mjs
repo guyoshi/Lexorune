@@ -1,25 +1,34 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {existsSync,readFileSync} from "node:fs";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("nine node kinds registered, disco ready without inventing the room",()=>{
  const s=read("src/MapNodeIcon.tsx");
- for(const k of ["phase","guardian","games","secret","postcard","phonetic","library","cinema","disco"])
-  assert.match(s,new RegExp('case "'+k+'":'),k);
+ for(const k of ["phase","guardian","games","secret","postcard","phonetic","library","cinema","disco"]){
+  assert.match(s,new RegExp(k+':"/map-nodes/'+k+'\\.svg"'),k);
+  assert.ok(readFileSync(new URL("../public/map-nodes/"+k+".svg",import.meta.url)).length>5000,k+" asset exists");
+ }
+ // completed gold only for completable kinds; fixed optional events have none
+ for(const k of ["phase","guardian","secret","postcard","phonetic"])
+  assert.ok(readFileSync(new URL("../public/map-nodes/"+k+"-completed.svg",import.meta.url)).length>5000,k+" completed gold asset exists");
+ for(const k of ["games","library","cinema","disco"])
+  assert.ok(!existsSync(new URL("../public/map-nodes/"+k+"-completed.svg",import.meta.url)),k+" is a fixed optional event, no completed state");
+ assert.match(s,/mapNodeCompletableKinds:readonly MapNodeKind\[\]=\["phase","guardian","secret","postcard","phonetic"\]/);
  assert.match(s,/mapNodeKinds/);
- // legibility fixes from the 44px test: flag has no play triangle, guardian
- // shield sits on purple/navy, cinema clapper has no red play, disco ≤2 notes
- assert.match(s,/guardian:"#3B2A6B"/);
- assert.doesNotMatch(s,/case "phase"[\s\S]*?M8 4l12 8/);
+ assert.match(s,/completed\?mapNodeCompletedSrc\[kind\]:mapNodeIconSrc\[kind\]/);
 });
 test("states by ring/seal keep the type colour; Lexo head is a separate layer",()=>{
  const css=read("src/styles.css"),icon=read("src/MapNodeIcon.tsx");
- assert.match(css,/\.map-medallion\.state-locked>svg\{filter:grayscale\(1\)/);
+ assert.match(css,/\.map-medallion\.state-locked>img\{filter:grayscale\(1\)/);
  assert.match(css,/\.map-medallion\.state-selected::after\{[^}]*border:4px solid #7C3AED/);
  assert.match(css,/@keyframes map-node-glow/);
- assert.match(icon,/badge-star/);assert.match(icon,/badge-lock/);
+ assert.doesNotMatch(icon,/badge-star/,"completed has no little star");
+ assert.match(icon,/mapNodeCompletedSrc/,"completed is the two-tone gold variant");
+ assert.doesNotMatch(css,/\.map-medallion\.state-completed::after/,"no gold rim overlay; the medallion itself is gold");
+ assert.match(icon,/badge-lock/);
  assert.match(icon,/map-node-number/);
- assert.match(css,/prefers-reduced-motion:reduce\)\{\.map-medallion\.state-selected>svg/);
+ assert.match(css,/\.map-node-number\{[^}]*left:50%;bottom:3px;transform:translateX\(-50%\)/,"number inside the medallion");
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.map-medallion\.state-selected>img/);
  // head floats above the map, below UI, in both map engines
  const all=css+read("src/village-preview.css");
  const z=sel=>Number(all.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\{[^}]*z-index:(\\d+)"))[1]);
