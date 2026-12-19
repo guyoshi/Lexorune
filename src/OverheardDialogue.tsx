@@ -1,3 +1,4 @@
+import {LexoAudioFeedback} from "./LexoAudioFeedback";
 import {overheardDialogueRole} from "./lib/dialogue-casting";
 import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
@@ -28,7 +29,7 @@ export function OverheardDialogue({variant,known,lessonId,onDone,required=false}
  <RoundAudioButton kind="play" active={state==="playing"} label={state==="playing"?l("Parar conversa","Stop conversation"):l("Ouvir conversa","Listen to conversation")} onClick={play}/>
  {(supported||answer!==null)&&<div lang={variant}>{data.lines.map((line,i)=><p key={i}><strong>{line.speaker===0?"A":"B"}</strong> · {line.text}{active===i&&" ◀"}</p>)}</div>}
  {state==="fallback"&&<p role="status">{l("Áudio indisponível. Tente novamente; não conta como escuta.","Audio unavailable. Try again; this does not count as listening.")}</p>}
- {state==="played"&&<><p>{support(data.question,locale)}</p><ExerciseChoices options={data.choices.map((o,i)=>({id:String(i),content:support(o,locale)}))} selected={answer===null?"":String(answer)} disabled={answer!==null} onSelect={id=>setAnswer(Number(id))}/>{answer!==null&&<p role="status">{answer===data.correct?l("Correto!","Correct!"):l("Resposta correta: ","Correct answer: ")+support(data.choices[data.correct],locale)} · {overheardEvidence(true,supported)==="mixed"?l("Com apoio de leitura","With reading support"):l("Escuta independente","Independent listening")}</p>}</>}
+ {state==="played"&&<><p>{support(data.question,locale)}</p><ExerciseChoices options={data.choices.map((o,i)=>({id:String(i),content:support(o,locale)}))} selected={answer===null?"":String(answer)} disabled={answer!==null} onSelect={id=>setAnswer(Number(id))}/>{answer!==null&&<><LexoAudioFeedback kind={answer===data.correct?"correct":"note"} temporary={answer===data.correct}>{answer===data.correct?l("Correto!","Correct!"):l("Resposta correta: ","Correct answer: ")+support(data.choices[data.correct],locale)}</LexoAudioFeedback><small>{overheardEvidence(true,supported)==="mixed"?l("Com apoio de leitura","With reading support"):l("Escuta independente","Independent listening")}</small></>}</>}
  {onDone&&state==="fallback"&&answer===null&&<button className="secondary" onClick={()=>{stop();onDone();}}>{l("Continuar sem avaliar escuta","Continue without assessing listening")}</button>}
  {onDone&&answer!==null&&<button onClick={()=>{stop();onDone();}}>{l("Continuar","Continue")}</button>}
  </section>;

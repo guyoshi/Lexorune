@@ -1,3 +1,4 @@
+import {recogniseSpeech} from "../_shared/speech-recognition.ts";
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {gradeGuardianProviderAudio} from "../_shared/guardian-audio.ts";
 import {guardianIntentRevision,oralIntent} from "../_shared/guardian-intent.ts";
@@ -43,8 +44,7 @@ Deno.serve(async(req)=>{
  if(configured.error||!configured.data)return reply({error:"ledger_unavailable"},503);
  let result:ReturnType<typeof gradeGuardianProviderAudio>|null=null,seconds:number|null=null;
  try{
-  const upload=new FormData();upload.set("file",audio,"recording."+ext);upload.set("model",model);upload.set("response_format","verbose_json");upload.set("temperature","0");upload.set("language",locale.startsWith("es")?"es":"en");
-  const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
+  const response=await recogniseSpeech({audio,filename:"recording."+ext,locale,key:key!,model});
   if(response.ok){const data=await response.json();seconds=typeof data.duration==="number"&&Number.isFinite(data.duration)&&data.duration>=0?data.duration:null;result=gradeGuardianProviderAudio(guardianForm,ordinal,locale,data);}
  }catch{/* No automatic retry, no transcript or audio stored. */}
  const settled=await admin.from("lexorune_ai_pilot_usage").update({status:result?"ok":"failed",input_tokens:0,output_tokens:0,audio_seconds:seconds,elapsed_ms:Math.min(120000,Date.now()-started)}).eq("request_id",requestId).eq("user_id",owner).eq("status","reserved").select("request_id").maybeSingle();

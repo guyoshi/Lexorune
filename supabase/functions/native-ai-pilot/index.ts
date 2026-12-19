@@ -1,3 +1,4 @@
+import {recogniseSpeech} from "../_shared/speech-recognition.ts";
 import {lexoFishVoice} from "./lexo-voice-cast.ts";
 import {localTravelReply} from "./travel-canon.ts";
 import {observeGroqQuota} from "../_shared/groq-quota.ts";
@@ -63,8 +64,7 @@ Deno.serve(async req=>{
   const start=Date.now();const configured=await admin.from("lexorune_ai_pilot_usage").update({model:asrModel,input_usd_per_million:0,output_usd_per_million:0,audio_usd_per_hour:0.04}).eq("request_id",b.requestId).eq("user_id",uid).select("request_id").maybeSingle();
   if(configured.error||!configured.data)return reply({error:"ledger_unavailable"},503);
   let text:string|null=null,seconds:number|null=null,ok=false;
-  try{const upload=new FormData();upload.set("file",audio,"recording."+ext);upload.set("model",asrModel);upload.set("response_format","verbose_json");upload.set("temperature","0");upload.set("language",a.data.target_locale.startsWith("es")?"es":"en");
-   const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
+  try{const response=await recogniseSpeech({audio,filename:"recording."+ext,locale:a.data.target_locale,key:key!,model:asrModel});
    await observe(asrModel,response);
    if(response.ok){const data=await response.json();seconds=typeof data.duration==="number"&&Number.isFinite(data.duration)&&data.duration>=0?data.duration:null;text=cleanTranscript(data.text);ok=!!text;}
   }catch{/* no automatic retry, no audio persistence */}

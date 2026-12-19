@@ -15,6 +15,8 @@ export const SFX={
 } as const;
 export type SfxName=keyof typeof SFX;
 export type AudioScene="silent"|"onboarding"|"world"|"archipelago"|"village"|"forest"|"city"|"desert"|"library"|"cinema"|"games"|"sanctuary-base"|"sanctuary-harmony"|"sanctuary-rhythm"|"sanctuary-full";
+// Preserve the four official Lexovila tracks; use this only if a track cannot load.
+const lexovilaAmbience={url:"/audio/ambience/village.mp3",volume:.24} as const;
 export const sceneTracks={silent:null,onboarding:{url:"/audio/music/onboarding.mp3",volume:.12},world:{url:"/audio/music/world-map.mp3",volume:.16},archipelago:{url:"/audio/ambience/archipelago-sea.mp3",volume:.055},village:{url:"/audio/ambience/village.mp3",volume:.055},forest:{url:"/audio/ambience/forest.mp3",volume:.055},city:{url:"/audio/ambience/city.mp3",volume:.055},desert:{url:"/audio/ambience/desert.mp3",volume:.055},library:roomPresentation.library.music,"sanctuary-base":{url:"/audio/music/lexovila/base.webm",volume:.14},"sanctuary-harmony":{url:"/audio/music/lexovila/harmony.webm",volume:.14},"sanctuary-rhythm":{url:"/audio/music/lexovila/rhythm.webm",volume:.14},"sanctuary-full":{url:"/audio/music/lexovila/full.webm",volume:.14},cinema:null,games:roomPresentation.games.ambience} as const;
 export const CROSSFADE_SECONDS=1.2;
 const preferenceKey="lexorune:sound-enabled";
@@ -55,7 +57,11 @@ function reconcile(){
  const c=ctx,scene=desired,spec=sceneTracks[scene];if(!spec||scene==="silent")return;
  try{const makeTrack=(trackSpec:{url:string;volume:number}):Track=>{const audio=new Audio(trackSpec.url);audio.preload="none";audio.loop=true;const source=c.createMediaElementSource(audio),gain=c.createGain();gain.gain.value=0;source.connect(gain).connect(c.destination);return {scene,audio,source,gain,timer:null,volume:trackSpec.volume};};const t=makeTrack(spec);pending=t;
   if(scene==="library"&&roomPresentation.library.ambience){try{const layer=makeTrack(roomPresentation.library.ambience);t.ambience=layer;void layer.audio.play().then(()=>{if(t.disposed||current!==t&&pending!==t){dispose(layer);return;}if(current===t)fade(layer,target(layer));}).catch(()=>{dispose(layer);if(t.ambience===layer)t.ambience=undefined;});}catch{/* Optional ambience must not block piano. */}}
-  void t.audio.play().then(()=>{if(pending!==t||!mix.musicEnabled||mix.musicVolume===0||!visible()||desired!==scene){dispose(t);return;}pending=null;const previous=current;current=t;if(previous)retire(previous);fade(t,target(t));}).catch(()=>{if(pending===t)pending=null;dispose(t);});
+  const ready=(track:Track)=>{if(pending!==track||!mix.musicEnabled||mix.musicVolume===0||!visible()||desired!==scene){dispose(track);return;}pending=null;const previous=current;current=track;if(previous)retire(previous);fade(track,target(track));};
+  void t.audio.play().then(()=>ready(t)).catch(()=>{const stillWanted=pending===t&&desired===scene&&mix.musicEnabled&&mix.musicVolume>0&&visible();if(pending===t)pending=null;dispose(t);
+   if(!stillWanted||!scene.startsWith("sanctuary-"))return;
+   try{const fallback=makeTrack(lexovilaAmbience);pending=fallback;void fallback.audio.play().then(()=>ready(fallback)).catch(()=>{if(pending===fallback)pending=null;dispose(fallback);});}catch{/* Audio must never prevent study. */}
+  });
  }catch{/* Audio must never prevent study. */}
 }
 function reconcileSoon(){if(scheduled)return;scheduled=true;queueMicrotask(()=>{scheduled=false;reconcile();});}

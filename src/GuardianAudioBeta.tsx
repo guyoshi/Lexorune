@@ -1,3 +1,4 @@
+import {SpeechTranscript} from "./SpeechTranscript";
 import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {guardianReference} from "./lib/worlds/island/reference-checkpoints";
@@ -33,7 +34,7 @@ export function GuardianAudioBeta({initialVariant,onExit,owner=false,embedded=fa
  function resultCard(r:Entry,i:number){return <div key={i} className="guardian-beta-result">
  <div className="beta-result-heading"><strong>{i+1}. {r.scenario}</strong><small>{r.variant}{r.inputSource==="reference"?" · "+l("Curso","Course"):""}</small></div>
  <div role={i===rows.length-1?"status":undefined} className="beta-result-status" data-result={r.result}><strong>{label(r.result)}</strong>{r.elapsedMs!==null&&<small>{(r.elapsedMs/1000).toFixed(1)} s</small>}</div>
- {r.diagnostics?.length!==2&&<p className="beta-transcript"><small>{l("O sistema ouviu (pode errar)","System heard (may be wrong)")}</small><span lang={r.variant}>{r.transcript||l("Sem transcrição","No transcript")}</span></p>}
+ {r.diagnostics?.length!==2&&<SpeechTranscript text={r.transcript} variant={r.variant}/>}
  {reason(r)&&<p className="beta-reason">{reason(r)}</p>}
  {r.model&&<small className="beta-tech">{r.model} · {r.source??"?"}</small>}
  {r.diagnostics?.length===2?<div className="beta-compare-results">{r.diagnostics.map(d=><div key={d.model}><strong>{d.model.startsWith("fish-audio/")?"Fish Transcribe 2 Pro":d.model.endsWith("turbo")?"Whisper Turbo":"Whisper V3"}</strong><p>{d.transcript??l("Sem transcrição","No transcript")}</p><small>{d.model.startsWith("fish-audio/")?d.transcript?l("Só transcrição","Transcript only"):l("Indisponível","Unavailable"):d.quality==="usable"?l("Áudio utilizável","Usable audio"):l("Áudio incerto","Uncertain audio")} · {d.elapsedMs} ms{d.providerCostUsd!==undefined?" · "+(d.providerCostUsd===null?l("Custo não informado","Cost unreported"):"US$ "+d.providerCostUsd):""}{d.providerHttpStatus!=null?" · HTTP "+d.providerHttpStatus:""}{d.providerStage?" · "+d.providerStage:""}</small></div>)}</div>:null}

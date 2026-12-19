@@ -1,6 +1,10 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 Status: vigente — fonte central de ordem, próxima ação, metas e gates/evidências (política aprovada 09/12/2026).
 
+**Áudio e diagnóstico de fala (19/12/2026):** setinha única e recolhida por padrão para transcrição real em pronúncia, recuperação oral, revisão e desafios; indisponibilidade explícita quando não há transcrição, sem armazenar dados nem mudar a avaliação. Corrigida chave global do som de acerto. Lexovila mantém as quatro faixas oficiais como prioridade; ambiente existente a .24 somente quando a faixa não carregar. Validar volume e microfone em aparelho real.
+
+**Motor central de fala (19/12/2026):** transporte Whisper/Groq centralizado para avaliações, Guardiões, revisão, chat e prática; captura da revisão passa pelo mesmo reconhecimento. Prática genérica usa reserva compartilhada, sem autoridade oficial. Migração `20261219012539_shared_speech_practice.sql` aplicada e permissões verificadas; redeploy das sete funções ativas concluído; Guardião da Vila permanece não implantado (gate original). Próximo: validar quatro variantes, consentimento e reconhecimento em aparelho real. Sem ampliar cotas ou ativar serviço pago.
+
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
 
 **Aplicação oral e expressões naturais (18/12/2026):** modelos comuns também nessas etapas; mantida fala pendente do modo silencioso e sem converter autorrelato em aprovação. Na segunda CI Foundation restou apenas uma asserção de seleção antiga da coleção, atualizada; smoke público Studio passou e fixture de jogos foi ajustada para o seletor de nível atual. Verificações finais de CI/dispositivo pendentes.
@@ -17,6 +21,10 @@ Status: vigente — fonte central de ordem, próxima ação, metas e gates/evid�
 
 **Recuperação do postal (18/12/2026):** Gui relata tela de falha ao abrir postal mexicano. A origem específica não foi reproduzida; adicionada rota alternativa para reproduzir o renderer e áudio e opção de retentar a tela, preservando saída. Reprodução real no celular, legendas no fallback e publicação ainda pendentes.
 
+
+**Cabeçalho de aula (19/12/2026):** pedido de Gui: instrução em balão compacto ao lado do retrato de Lexo, sem nome repetido, no componente compartilhado. Conteúdo de exercício permanece em largura total; relato, personagens distintos, acessibilidade e gates preservados. Testes de partição e composição; CI e aparelho pendentes. Corrigida ordem de descarte da gravação para preservar o teste de regressão do feedback anterior. P03-01 continua próxima unidade global.
+
+**Feedback de áudio (19/12/2026):** Gui aprovou o balão do Lexo. Avaliação local e de sentido passam pela política única de apresentação, sem mudar os avaliadores, gravação, consentimento ou gates; escuta/fala no modelo central e revisão usam o mesmo balão. Teste de política acrescentado; CI, fade e microfone em aparelho físico a verificar. Próxima unidade global permanece P03-01.
 
 **Retorno da pronúncia (18/12/2026):** Gui relata gravação audível sem análise ou feedback na Concha. Código tinha ausência silenciosa de retorno em aparelho sem suporte ao avaliador e falha de referência; agora informa indisponibilidade e permite tentar referência novamente. Causa específica no aparelho ainda não identificada; não afirmar avaliação operacional sem teste real, aparelho e modelo.
 
