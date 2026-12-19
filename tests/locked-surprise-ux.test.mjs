@@ -29,3 +29,15 @@ test("backpack flap shows the player avatar and pops on open",()=>{
  assert.match(s,/playSfx\("popup"\)/);
  assert.match(review,/user=\{adventure\.user_id\}/);
 });
+test("current phase marker is Lexo's head alone, above the map and below the UI",()=>{
+ const map=read("src/ArchipelagoMap.tsx"),css=read("src/styles.css");
+ const pointer=map.match(/archipelago-pointer[\s\S]*?<\/div>/)[0];
+ assert.match(pointer,/map-lexo-marker/);
+ assert.doesNotMatch(pointer,/<svg|mobile-only/);
+ assert.match(pointer,/aria-hidden="true"/);
+ const z=sel=>Number(css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\{[^}]*z-index:(\\d+)"))[1]);
+ assert.ok(z(".archipelago-pointer")>z(".archipelago-node"),"head above phase nodes");
+ assert.ok(z(".archipelago-pointer")>z(".world-node.extra-node"),"head above extra nodes");
+ assert.ok(z(".archipelago-pointer")<z(".map-screen .map-overlay"),"map UI stays above the head");
+ assert.match(css,/\.archipelago-pointer\{[^}]*pointer-events:none/);
+});

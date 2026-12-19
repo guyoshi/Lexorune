@@ -1,6 +1,8 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 Status: vigente — fonte central de ordem, próxima ação, metas e gates/evidências (política aprovada 09/12/2026).
 
+**Marcador da fase atual só com a cabeça do Lexo (19/12/2026):** pedido de Gui executado localmente, sem publicar: a setinha amarela do mapa da Ilha (`ArchipelagoMap`) foi removida e fica só a cabeça do Lexo flutuando sobre a fase atual, agora também em desktop (antes a cabeça era mobile-only e o desktop via só a seta). Camada garantida por z-index: ponteiro em 5, acima dos nós de fase (2) e dos extras (4), abaixo da UI do mapa (ações 6, título 7, ajuda 8, revisão 9); `pointer-events:none` e `aria-hidden` preservados, animação de flutuação/abertura transferida da seta para a cabeça, com movimento reduzido respeitado. Teste de regressão em `tests/locked-surprise-ux.test.mjs`; checklist Studio `surpresas-bloqueadas` atualizado. Confirmação visual em aparelho pendente.
+
 **Fase 6 — migrações aplicadas e renomeadas (19/12/2026):** com aprovação de Gui, as migrações das Etapas B e C foram aplicadas no Supabase do Lexorune via Management API (histórico 103→105) e os arquivos locais renomeados para as versões registradas no servidor: `20261219135223_greeting_official_route.sql` e `20261219135233_written_answer_policy_sql_alignment.sql`, para um futuro `supabase db push` não as reaplicar. Pendente para produção completa: redeploy das Edge Functions `island-revised-learning`/`island-phase-beta` (token do conector sem permissão de Edge Functions) e confirmação de Gui em aparelho.
 
 
