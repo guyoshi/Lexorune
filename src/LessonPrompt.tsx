@@ -6,13 +6,31 @@ import {Tip} from "./Tip";
 import {ContentReportScope,ReportFlag} from "./ReportFlag";
 import {authoredExerciseAsset} from "./lib/content-report";
 import type {ContentReportContext} from "./lib/content-report";
-import {useContext} from "react";
+import {Children,Fragment,isValidElement,useContext} from "react";
+import {RuneCompanion} from "./RuneCompanion";
+import {partitionLessonPrompt} from "./lib/lesson-prompt-layout";
+import "./lesson-guidance.css";
 
-// A teaching card is not a map dialogue. Give the exercise the whole width.
+// Only the instruction sits beside Lexo. Never put scenes, models, passages or controls inside the narrow bubble.
+type PromptChild={key:string;node:ReactNode};
+function flattenPrompt(children:ReactNode,path="prompt"):PromptChild[]{
+ const nodes:PromptChild[]=[];
+ Children.forEach(children,(node,index)=>{
+  if(node===null||node===undefined||typeof node==="boolean")return;
+  const key=path+":"+(isValidElement(node)&&node.key!==null?String(node.key):index);
+  if(isValidElement<{children?:ReactNode}>(node)&&node.type===Fragment)nodes.push(...flattenPrompt(node.props.children,key));
+  else nodes.push({key,node});
+ });
+ return nodes;
+}
+function isInstruction({node}:PromptChild){
+ return typeof node==="string"?!!node.trim():isValidElement<{className?:string;role?:string}>(node)&&node.type==="p"&&!node.props.className&&!node.props.role;
+}
+function renderPrompt(nodes:readonly PromptChild[]){return nodes.map(({key,node})=><Fragment key={key}>{node}</Fragment>);}
 export function LessonPrompt({children,mood="guide",report}:{children:ReactNode;mood?:"guide"|"correct"|"encourage";report?:ContentReportContext}){
  const inherited=useContext(ContentReportScope),where=report??inherited;
- const face=mood==="correct"?"thinking":mood==="encourage"?"excited":"happy";
- return <ContentReportScope.Provider value={where}><section className="lesson-prompt"><header className="lesson-mentor"><img src={"/mascot/lexo-head-"+face+".webp"} alt="" width={36} height={36} decoding="async" draggable={false} onError={e=>{if(!e.currentTarget.dataset.fallback){e.currentTarget.dataset.fallback="1";e.currentTarget.src="/mascot/lexo-head-128.webp";}}}/><strong>Lexo</strong>{report&&<ReportFlag kind="exercise" asset={authoredExerciseAsset(report)} className="report-exercise-flag"/>}</header><div className="lesson-prompt-body">{children}</div></section></ContentReportScope.Provider>;
+ const {instruction,body}=partitionLessonPrompt(flattenPrompt(children),isInstruction);
+ return <ContentReportScope.Provider value={where}><section className="lesson-prompt">{(instruction.length>0||report)&&<header className="lesson-mentor">{instruction.length>0&&<RuneCompanion mood={mood} showName={false}>{renderPrompt(instruction)}</RuneCompanion>}{report&&<ReportFlag kind="exercise" asset={authoredExerciseAsset(report)} className="report-exercise-flag"/>}</header>}<div className="lesson-prompt-body">{renderPrompt(body)}</div></section></ContentReportScope.Provider>;
 }
 export function LessonExpression({phrase,variant,meaning,audio,notes,nativeExample,onNativeOpen,previewNative=false}:{phrase:string;variant:string;meaning?:string;audio?:ReactNode;notes?:ReactNode;nativeExample?:NativeExampleKey;onNativeOpen?:()=>void;previewNative?:boolean}){
  const {locale}=useUi(),en=locale==="en-GB";

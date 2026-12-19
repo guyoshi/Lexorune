@@ -12,3 +12,20 @@
 @media(prefers-reduced-motion:reduce){.lexo-audio-feedback{animation:none!important}}
 [data-perf=lite] .lexo-audio-feedback{animation:none!important}
 .lexo-audio-details{font-size:.85rem;margin:4px 0}
+
+/* Shared lesson instruction: one compact inline speech bubble, never an overlay.
+   Media and exercises remain in the full-width lesson-prompt-body. */
+.lesson-prompt{width:100%;min-width:0}
+.lesson-mentor,.lesson-fit .lesson-mentor{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink);font-size:clamp(.95rem,3.8vw,1.05rem)}
+.lesson-mentor>.rune-dialogue{flex:1;min-width:0;gap:10px;align-items:center;margin:0}
+.lesson-mentor .rune-portrait{flex:0 0 36px;width:36px}
+.lesson-mentor .rune-portrait img{width:36px;height:36px;object-fit:contain}
+.lesson-mentor .rune-dialogue .rune-bubble{flex:1;min-width:0;border-radius:12px;padding:8px 11px;--bubble-fill:var(--surface);--bubble-edge:var(--border);color:var(--ink);overflow-wrap:anywhere;line-height:1.4}
+.lesson-mentor .rune-bubble::before,.lesson-mentor .rune-bubble::after{top:50%;transform:translateY(-50%)}
+.lesson-mentor .rune-bubble p{margin:0;text-align:start;line-height:1.4}
+.lesson-mentor .rune-bubble p+p{margin-top:5px}
+.lesson-mentor>button.report-exercise-flag{flex:0 0 auto;align-self:center}
+.lesson-prompt-body{min-width:0;width:100%}
+.practice .rune-dialogue[data-speaker=lexo] .rune-name,.lesson-guide .rune-name{display:none}
+.lesson-guide .rune-heading{justify-content:flex-end}
+@media(max-width:999px) and (max-height:650px){.lesson-mentor .rune-portrait{flex-basis:28px;width:28px}.lesson-mentor .rune-portrait img{width:28px;height:28px}.lesson-mentor .rune-dialogue .rune-bubble{padding:6px 9px}}
