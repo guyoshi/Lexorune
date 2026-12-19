@@ -20,7 +20,7 @@ test("nine node kinds registered, disco ready without inventing the room",()=>{
 test("states by ring/seal keep the type colour; Lexo head is a separate layer",()=>{
  const css=read("src/styles.css"),icon=read("src/MapNodeIcon.tsx");
  assert.match(css,/\.map-medallion\.state-locked>img\{filter:grayscale\(1\)/);
- assert.match(css,/\.map-medallion\.state-selected::after\{[^}]*border:4px solid #7C3AED/);
+ assert.match(css,/\.map-medallion\.is-selected::after\{[^}]*border:4px solid #7C3AED/);
  assert.match(css,/@keyframes map-node-glow/);
  assert.doesNotMatch(icon,/badge-star/,"completed has no little star");
  assert.match(icon,/mapNodeCompletedSrc/,"completed is the two-tone gold variant");
@@ -28,7 +28,7 @@ test("states by ring/seal keep the type colour; Lexo head is a separate layer",(
  assert.match(icon,/badge-lock/);
  assert.match(icon,/map-node-number/);
  assert.match(css,/\.map-node-number\{[^}]*left:50%;bottom:3px;transform:translateX\(-50%\)/,"number inside the medallion");
- assert.match(css,/prefers-reduced-motion:reduce\)\{\.map-medallion\.state-selected>img/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.map-medallion\.is-selected>img/);
  // head floats above the map, below UI, in both map engines
  const all=css+read("src/village-preview.css");
  const z=sel=>Number(all.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\{[^}]*z-index:(\\d+)"))[1]);
@@ -64,4 +64,25 @@ test("single source: every map consumes MapNodeIcon, no per-map node drawing",()
  // glyphs defined once, in the library component only
  for(const f of ["ArchipelagoMap","WorldLearnerMap","VillagePreview","UpcomingWorldPreview"])
   assert.doesNotMatch(read("src/"+f+".tsx"),/case "(phase|guardian|games|secret|postcard|phonetic|library|cinema|disco)":/,f);
+});
+
+test("completed + selected stays gold with the selection ring (Gui bug)",()=>{
+ const icon=read("src/MapNodeIcon.tsx"),css=read("src/styles.css");
+ // selection is orthogonal: not a state that can override completed
+ assert.match(icon,/export type MapNodeState="locked"\|"available"\|"completed"/);
+ assert.doesNotMatch(icon,/MapNodeState=[^;]*"selected"/);
+ assert.match(icon,/selected=false/);
+ assert.match(icon,/isSelected=selected&&state!=="locked"/,"locked is never selectable");
+ assert.match(icon,/state-"\+shown\+\(isSelected\?" is-selected":""\)/,"completed class and ring class coexist");
+ assert.match(icon,/completed\?mapNodeCompletedSrc\[kind\]:mapNodeIconSrc\[kind\]/,"gold variant chosen by completed, untouched by selection");
+ assert.match(css,/\.map-medallion\.is-selected::after\{[^}]*border:4px solid #7C3AED/);
+ assert.match(css,/\.map-medallion\.is-selected\{transform:scale\(1\.14\)\}/);
+ // every map passes selection separately and keeps completed priority
+ const island=read("src/ArchipelagoMap.tsx"),world=read("src/WorldLearnerMap.tsx");
+ assert.match(island,/selected=\{selected&&open\} state=\{!open\?"locked":p\.state==="approved"\?"completed":"available"\}/);
+ assert.match(island,/reviewDue=\{due\.has\(p\.id\)\} selected=/,"review seal survives completed+selected");
+ assert.match(world,/selected=\{selected\} state=\{state==="approved"\?"completed":"available"\}/);
+ assert.match(world,/selected=\{current\?\.id===extra\.phaseId\} state=\{b\.state==="approved"\?"completed":"available"\}/);
+ for(const f of ["ArchipelagoMap","WorldLearnerMap","VillagePreview","UpcomingWorldPreview"])
+  assert.doesNotMatch(read("src/"+f+".tsx"),/state=\{[^}]*"selected"/,f+" must not pass selected as state");
 });

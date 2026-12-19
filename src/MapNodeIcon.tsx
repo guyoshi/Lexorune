@@ -9,7 +9,9 @@
 // do medalhão, em selo circular na parte inferior. A cabecinha do Lexo NÃO
 // faz parte do desenho: flutua acima do nó atual como camada separada.
 export type MapNodeKind="phase"|"guardian"|"games"|"secret"|"postcard"|"phonetic"|"library"|"cinema"|"disco";
-export type MapNodeState="locked"|"available"|"selected"|"completed";
+// Seleção é ortogonal ao estado: fase concluída selecionada continua
+// dourada, só ganha anel/brilho/escala por cima (bug reportado pelo Gui).
+export type MapNodeState="locked"|"available"|"completed";
 export const mapNodeKinds:readonly MapNodeKind[]=["phase","guardian","games","secret","postcard","phonetic","library","cinema","disco"];
 export const mapNodeIconSrc:Record<MapNodeKind,string>={
  phase:"/map-nodes/phase.svg",
@@ -36,15 +38,17 @@ function LockBadge(){
 }
 /**
  * Medalão de nó do mapa. Estados por anel/selo mantendo a cor do tipo:
- * bloqueado cinzento+cadeado; selecionado anel roxo+brilho+escala;
+ * bloqueado cinzento+cadeado; selecionado (ortogonal) anel roxo+brilho+escala
+ * sobre qualquer estado — concluída selecionada fica dourada com o anel;
  * concluído medalhão inteiro dourado em dois tons (desenho claro, fundo
  * profundo), sem estrela. Número da fase dentro do medalhão, em selo
  * circular inferior; revisão devida com selo no canto.
  */
-export function MapNodeIcon({kind,state="available",number,reviewDue=false,large=false}:{kind:MapNodeKind;state?:MapNodeState;number?:number;reviewDue?:boolean;large?:boolean}){
+export function MapNodeIcon({kind,state="available",selected=false,number,reviewDue=false,large=false}:{kind:MapNodeKind;state?:MapNodeState;selected?:boolean;number?:number;reviewDue?:boolean;large?:boolean}){
  const completed=state==="completed"&&mapNodeCompletedSrc[kind]!==undefined;
  const shown=state==="completed"&&!completed?"available":state;
- return <span className={"map-medallion kind-"+kind+" state-"+shown+(large?" large":"")} aria-hidden="true">
+ const isSelected=selected&&state!=="locked";
+ return <span className={"map-medallion kind-"+kind+" state-"+shown+(isSelected?" is-selected":"")+(large?" large":"")} aria-hidden="true">
   <img src={completed?mapNodeCompletedSrc[kind]:mapNodeIconSrc[kind]} alt="" width={256} height={256} draggable={false}/>
   {number!==undefined&&<span className="map-node-number">{number}</span>}
   {state==="locked"&&<LockBadge/>}
