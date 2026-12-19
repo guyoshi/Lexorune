@@ -17,7 +17,6 @@ export const forestLearnerMapConfig:WorldLearnerMapConfig={
  lockedMessage:["Conclua a Vila para acessar a Floresta.","Complete the Village to access the Forest."],
  prepareLabel:["Preparar a Floresta","Prepare the Forest"],
  noStageLabel:["Nenhuma fase disponível agora.","No stage available right now."],
- discoveryGlyph:"✦",
  unlocked:forestUnlocked,
  layout:variant=>forestRoute(variant),
  spaces:forestSpaces,
@@ -25,5 +24,5 @@ export const forestLearnerMapConfig:WorldLearnerMapConfig={
  spacePosition:(space,variant)=>forestSpacePosition(space.parent,variant,forestSpaces.findIndex(x=>x.parent===space.parent)+forestSpaces.filter(x=>x.parent===space.parent).findIndex(x=>x.id===space.id)),
  background:<img className="village-landscape" src="/worlds/03-forest/map/map.webp" width={1672} height={941} alt="" aria-hidden="true" draggable={false}/>,
  renderPaths:({visible})=>visible.length>1?<><polyline className="village-route-border" points={visible.map(p=>p.xy.join(",")).join(" ")}/><polyline className="village-route-line" points={visible.map(p=>p.xy.join(",")).join(" ")}/></>:null,
- extraNode:{phaseId:"forest.boss",label:["Guardião do Relógio","Clock Keeper"],xy:guardianScene("forest").spot,glyph:"⚔"}
+ extraNode:{phaseId:"forest.boss",label:["Guardião do Relógio","Clock Keeper"],xy:guardianScene("forest").spot}
 };

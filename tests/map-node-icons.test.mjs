@@ -1,0 +1,58 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+test("nine node kinds registered, disco ready without inventing the room",()=>{
+ const s=read("src/MapNodeIcon.tsx");
+ for(const k of ["phase","guardian","games","secret","postcard","phonetic","library","cinema","disco"])
+  assert.match(s,new RegExp('case "'+k+'":'),k);
+ assert.match(s,/mapNodeKinds/);
+ // legibility fixes from the 44px test: flag has no play triangle, guardian
+ // shield sits on purple/navy, cinema clapper has no red play, disco ≤2 notes
+ assert.match(s,/guardian:"#3B2A6B"/);
+ assert.doesNotMatch(s,/case "phase"[\s\S]*?M8 4l12 8/);
+});
+test("states by ring/seal keep the type colour; Lexo head is a separate layer",()=>{
+ const css=read("src/styles.css"),icon=read("src/MapNodeIcon.tsx");
+ assert.match(css,/\.map-medallion\.state-locked>svg\{filter:grayscale\(1\)/);
+ assert.match(css,/\.map-medallion\.state-selected::after\{[^}]*border:4px solid #7C3AED/);
+ assert.match(css,/@keyframes map-node-glow/);
+ assert.match(icon,/badge-star/);assert.match(icon,/badge-lock/);
+ assert.match(icon,/map-node-number/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.map-medallion\.state-selected>svg/);
+ // head floats above the map, below UI, in both map engines
+ const all=css+read("src/village-preview.css");
+ const z=sel=>Number(all.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\{[^}]*z-index:(\\d+)"))[1]);
+ assert.ok(z(".archipelago-pointer")>z(".archipelago-node"));
+ assert.ok(z(".world-lexo-head")>z(".village-node"),"village/forest head above nodes");
+ assert.ok(z(".world-lexo-head")<z(".map-review-overlay"),"review UI above head");
+ assert.match(css,/\.world-lexo-head\{[^}]*pointer-events:none/);
+});
+test("maps use type icons; secret stays hidden until revealed; no text glyphs",()=>{
+ const island=read("src/ArchipelagoMap.tsx"),world=read("src/WorldLearnerMap.tsx");
+ assert.match(island,/kind=\{guardian\?"guardian":"phase"\}/);
+ assert.match(island,/kind="games"/);
+ assert.match(island,/"phonetic":s\.id\.includes\("\.postcard\."\)\?"postcard":"secret"/);
+ assert.match(island,/known\?<MapNodeIcon[^>]*>:<MapSecretGlimmer\/>/);
+ assert.match(world,/function spaceKind/);
+ assert.match(world,/open\?<MapNodeIcon kind=\{spaceKind\(s\.kind\)\}/);
+ assert.match(world,/world-lexo-head/);
+ for(const s of [island,world])assert.doesNotMatch(s,/✧|✦|⚔|"✓"/);
+});
+test("review seal is one drawing for node, round button and counter",()=>{
+ const icon=read("src/MapNodeIcon.tsx"),btn=read("src/MapReviewButton.tsx"),island=read("src/ArchipelagoMap.tsx");
+ assert.match(icon,/export function ReviewSeal/);
+ assert.match(icon,/reviewDue&&<span className="map-node-review"><ReviewSeal/);
+ assert.match(btn,/<ReviewSeal size=\{34\}\/>/);
+ assert.match(btn,/round-badge/);
+ assert.match(island,/reviewDue=\{due\.has\(p\.id\)\}/);
+});
+test("single source: every map consumes MapNodeIcon, no per-map node drawing",()=>{
+ for(const f of ["ArchipelagoMap","WorldLearnerMap","VillagePreview","UpcomingWorldPreview"])
+  assert.match(read("src/"+f+".tsx"),/<MapNodeIcon /,f);
+ for(const f of ["ArchipelagoMap","WorldLearnerMap","VillagePreview","UpcomingWorldPreview"])
+  assert.doesNotMatch(read("src/"+f+".tsx"),/✧|✦|⚔|▶|♟|▣|"✓"/,f);
+ // glyphs defined once, in the library component only
+ for(const f of ["ArchipelagoMap","WorldLearnerMap","VillagePreview","UpcomingWorldPreview"])
+  assert.doesNotMatch(read("src/"+f+".tsx"),/case "(phase|guardian|games|secret|postcard|phonetic|library|cinema|disco)":/,f);
+});

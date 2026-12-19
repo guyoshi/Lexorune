@@ -989,3 +989,31 @@ html[data-perf="lite"] .unlock-news{animation:unlock-news-hold 3.2s linear both}
 .sanctuary-locked-entry{position:relative;overflow:hidden;border-radius:16px}
 .sanctuary-blur-bg{position:absolute;inset:-40px;background:url(/worlds/02-village/lexovila/map/buildings.webp) center/cover no-repeat;filter:blur(22px) saturate(1.2);opacity:.75;pointer-events:none}
 .sanctuary-locked-entry>*:not(.sanctuary-blur-bg){position:relative}
+/* Ícones por tipo de nó (Proposta 1, Gui 19/12/2026): medalhão flat, cor do
+   tipo preservada; estado por anel/selo. Cabecinha do Lexo é camada separada. */
+.map-medallion{position:relative;display:block;width:48px;height:48px;flex:none}
+.map-medallion>svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 5px #203b4f66)}
+.map-medallion.large{width:58px;height:58px}
+.map-medallion.state-locked>svg{filter:grayscale(1);opacity:.55}
+.map-medallion.state-selected{transform:scale(1.14)}
+.map-medallion.state-selected>svg{filter:drop-shadow(0 0 7px #8B5CF6) drop-shadow(0 3px 5px #203b4f66);animation:map-node-glow 1.8s ease-in-out infinite}
+.map-medallion.state-selected::after{content:"";position:absolute;inset:-4px;border:4px solid #7C3AED;border-radius:50%;pointer-events:none}
+@keyframes map-node-glow{0%,100%{filter:drop-shadow(0 0 4px #8B5CF6) drop-shadow(0 3px 5px #203b4f66)}50%{filter:drop-shadow(0 0 11px #8B5CF6) drop-shadow(0 3px 5px #203b4f66)}}
+.map-node-badge{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#FFF8E6;border:2px solid #2B2D42;box-shadow:0 2px 4px #203b4f55}
+.map-node-number{position:absolute;left:-5px;bottom:-5px;display:grid;place-items:center;min-width:19px;height:19px;padding:0 3px;border-radius:99px;background:#2B2D42;color:#FFF3D6;border:2px solid #FFF8E6;font-size:.68rem;font-weight:800;line-height:1}
+.map-node-review{position:absolute;top:-8px;right:-8px;display:block;line-height:0;filter:drop-shadow(0 2px 3px #203b4f55)}
+.world-stage .archipelago-node,.world-stage .world-node.extra-node,.village-map .village-node{background:transparent;border:0;box-shadow:none}
+.archipelago-node{width:48px;height:48px;min-height:48px}
+.archipelago-node.guardian-node{width:58px;height:58px;min-height:58px;z-index:3}
+.archipelago-node.selected{box-shadow:none}
+.archipelago-node:not(:disabled):hover,.archipelago-node.approved,.archipelago-node.locked,.archipelago-node.preparing{background:transparent}
+.world-node.extra-node{width:48px;height:48px;min-width:48px;min-height:48px}
+.world-node.extra-node.extra-visited{background:transparent}
+.village-node{width:48px;height:48px}
+.village-map .village-node.done{background:transparent}
+.village-map .village-secret.revealed{background:transparent;border:0}
+.village-node.guardian-node{width:58px;height:58px}
+.world-lexo-head{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-115%);filter:drop-shadow(0 3px 2px #31435380)}
+.world-lexo-head img{display:block;width:38px;height:38px;object-fit:contain;animation:chart-bob 1.65s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.map-medallion.state-selected>svg,.world-lexo-head img{animation:none!important}}
+.village-map .village-secret .map-medallion>svg{width:100%;height:100%}

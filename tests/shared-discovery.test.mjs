@@ -28,7 +28,7 @@ test("shared frame owns picture, progress, safe back, Lexo and completion feedba
  assert.match(engine,/<RoundAudioButton/);assert.match(sounds,/<RoundAudioButton/);assert.match(sounds,/<PronunciationPractice/);
  assert.match(engine,/markDiscoveryCompleted\(scope,id\)/);assert.match(sounds,/index\+1===contrasts.length\)\{markDiscoveryCompleted/);
  assert.doesNotMatch(sounds,/não certifica|>\{l\("Ouvir","Listen"\)\}</);assert.doesNotMatch(read("src/LessonReview.tsx"),/dueSounds|SoundRecall/);
- for(const p of ["ArchipelagoMap","WorldLearnerMap"])assert.match(read("src/"+p+".tsx"),/secret-completion-check/);
+ for(const p of ["ArchipelagoMap","WorldLearnerMap"])assert.match(read("src/"+p+".tsx"),/state=\{done\?"completed":"available"\}/);
  assert.match(read("src/AdventureMap.tsx"),/visited=completedDiscoveries/);
 });
 test("words in contrasts have a meaning for each sound but are never lexical review IDs",()=>{
