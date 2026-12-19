@@ -39,7 +39,7 @@ try{
    if(request.method()==="GET"&&path.startsWith("/storage/v1/object/")){requests.push(path);return missing?route.fulfill({status:404,headers,json:{error:"synthetic missing clip"}}):route.fulfill({status:200,headers:{...headers,"content-type":"audio/wav"},body:wav});}
    // This RPC is a verified read-only capability probe (SQL SELECT); all other POSTs remain forbidden.
    if(request.method()==="POST"&&path==="/rest/v1/rpc/lexorune_feedback_available"){const body=request.postDataJSON();assert.ok(body===null||Object.keys(body).length===0);return route.fulfill({status:200,headers,json:false});}
-   if(world==="mic"&&request.method()==="POST"&&path==="/functions/v1/guardian-audio-beta"){asrCalls.push(path);return route.fulfill({status:200,headers,json:{quality:"usable",transcript:variant.startsWith("es")?"Hola":"Hello",official:false,reason:"checked"}});}
+   if(world==="mic"&&request.method()==="POST"&&path==="/functions/v1/guardian-audio-beta"){asrCalls.push(path);return route.fulfill({status:200,headers,json:{quality:name==="mobile"?"uncertain":"usable",transcript:variant.startsWith("es")?"Hola":"Hello",official:false,reason:name==="mobile"?"audio_uncertain":"checked"}});}
    if(request.method()!=="GET")writes.push(path);
    return route.fulfill({status:403,headers,json:{error:"fixture rejects all other calls"}});
   });
@@ -141,7 +141,7 @@ try{
    await p.locator('.round-audio-record[data-active="true"]').waitFor();const during=await rec.boundingBox();assert.ok(during&&Math.abs(before.x-during.x)<1&&Math.abs(before.y-during.y)<1,"microphone moved during capture "+JSON.stringify({before,during}));
    await p.waitForTimeout(1000);if(session){await session.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await session.detach();}else await rec.click();
    const replay=button(p,"Ouvir minha gravação");await replay.waitFor();assert.equal(await rec.getAttribute("data-active"),"false");const after=await rec.boundingBox();assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,"microphone moved after capture "+JSON.stringify({before,after}));
-   if(world==="mic"){await p.locator(".speech-transcript summary").click();await p.locator(".speech-transcript-content p").filter({hasText:variant.startsWith("es")?"Hola":"Hello"}).waitFor();await p.getByText("Muito bem! Você foi compreendido.",{exact:true}).waitFor();await p.waitForTimeout(1000);assert.equal(mc.asrCalls.length,1,"one automatic recognition per recording");await p.locator(".speech-transcript summary").click();}
+   if(world==="mic"){await p.locator(".speech-transcript summary").click();await p.locator(".speech-transcript-content p").filter({hasText:variant.startsWith("es")?"Hola":"Hello"}).waitFor();await p.getByText(mc.name==="mobile"?"Muito bem! Reconheci a frase.":"Muito bem! Você foi compreendido.",{exact:true}).waitFor();await p.waitForTimeout(1000);assert.equal(mc.asrCalls.length,1,"one automatic recognition per recording");await p.locator(".speech-transcript summary").click();}
    await replay.click();await button(p,"Pausar gravação").waitFor();await click(p,"Pausar gravação");await click(p,"Apagar gravação");assert.equal(await replay.count(),0);if(world==="mic")assert.equal(mc.asrCalls.length,1,"replay/delete must not request ASR");console.log("PASS",variant,mc.name,"synthetic microphone capture / replay / deletion; no speech grading");
   }
  }

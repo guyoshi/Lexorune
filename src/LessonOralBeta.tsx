@@ -1,17 +1,17 @@
 import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
-import type {MeaningFeedback} from "./lib/audio-feedback";
+import {practiceSpeechFeedback} from "./lib/audio-feedback";
+import type {MeaningFeedback,PracticeSpeechFeedback} from "./lib/audio-feedback";
 import {playFeedback} from "./lib/sfx";
 import {supabase} from "./lib/supabase";
 import {recogniseRecordedSpeech} from "./lib/speech-recognition";
 import type {SpeechRecognitionResult} from "./lib/speech-recognition";
 import {createRecordingRecognitionGate} from "./lib/recording-recognition-gate";
 const recogniseOnce=createRecordingRecognitionGate<SpeechRecognitionResult>();
-import {spokenMatch} from "./lib/oral-review";
 import type {TargetLocale} from "./lib/study/core";
 import type {LessonOralBetaTask} from "./lib/lesson-oral-beta";
 import {howToSeenAccount,markHowToSeenAccount} from "./lib/collections/game-howto-account";
-type Result={kind:"correct"|"incorrect"|"uncertain"|"unavailable";text?:string;reason?:string};
+type Result=PracticeSpeechFeedback;
 // Reuse the local recording after one-time account consent (`oral-consent`, revocable in Settings).
 export function LessonOralBeta({recording,task,expected,variant,onBefore,onState,disabled=false}:{recording:Blob;task?:LessonOralBetaTask;expected?:string;variant:TargetLocale;onBefore:()=>void;onState:(value:MeaningFeedback)=>void;disabled?:boolean}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
@@ -26,8 +26,8 @@ export function LessonOralBeta({recording,task,expected,variant,onBefore,onState
   try{
    const requestId=crypto.randomUUID();
    const recognised=await recogniseOnce(recording,()=>recogniseRecordedSpeech(recording,variant,requestId,task,()=>generation.current===token),retry);if(generation.current!==token)return;
-   const kind:Result["kind"]=recognised.verdict??(recognised.quality==="unavailable"?"unavailable":recognised.quality==="usable"&&recognised.text&&expected&&spokenMatch(recognised.text,[expected])?"correct":"uncertain");
-   setResult({kind,text:recognised.text??undefined,reason:recognised.reason});if(kind==="correct"||kind==="incorrect")playFeedback(kind,"oral-"+requestId,"production");
+   const next=practiceSpeechFeedback(recognised,expected);
+   setResult(next);if(next.kind==="correct"||next.kind==="incorrect")playFeedback(next.kind,"oral-"+requestId,"production");
   }catch{if(generation.current===token)setResult({kind:"unavailable"});}
   finally{if(generation.current===token){lock.current=false;setBusy(false);}}
  }
