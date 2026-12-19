@@ -16,7 +16,7 @@ function Fixture(){
  const [done,setDone]=useState(false),[ready,setReady]=useState(false);
  const phase=villageStudyPhases(variant).find(p=>p.id===id);
  if(done)return <h2>Fixture complete — no account writes</h2>;
- if(q.has("mic"))return <><PronunciationPractice phrase={variant.startsWith("es")?"Hola":"Hello"} variant={variant} itemId="hello" independent assessmentTask onRecordingReady={setReady}/><output data-recording-ready={ready}>{ready?"Captured":"Not captured"}</output></>;
+ if(q.has("mic"))return <><PronunciationPractice phrase={variant.startsWith("es")?"Hola":"Hello"} variant={variant} itemId="hello" independent assessmentTask={!q.has("asr")} onRecordingReady={setReady}/><output data-recording-ready={ready}>{ready?"Captured":"Not captured"}</output></>;
  if(q.has("missing"))return <OverheardDialogue lessonId="island.greet" variant={variant} known={taughtDialogueIds("island.greet",variant)} onDone={()=>setDone(true)} required/>;
  if(q.has("map"))return <VillagePreview initialVariant={variant}/>;
  if(phase)return <VillageReferenceLesson phase={phase} variant={variant} onDone={()=>setDone(true)}/>;

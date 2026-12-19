@@ -30,8 +30,8 @@ const contexts=[];
 try{
  for(const [name,opts] of [["desktop",{viewport:{width:1366,height:768}}],["mobile",devices["Pixel 7"]]]){
   const c=await browser.newContext({...opts,locale:"pt-BR",permissions:["microphone"]});
-  await c.addInitScript(()=>{localStorage.setItem("lexorune:ui-locale","pt-BR");Object.defineProperty(window,"speechSynthesis",{value:{getVoices:()=>[],cancel:()=>{}},configurable:true});});
-  const requests=[],writes=[],errors=[];let missing=false;
+  await c.addInitScript(({asr})=>{localStorage.setItem("lexorune:ui-locale","pt-BR");if(asr)localStorage.setItem("lexorune:howto:v1:oral-consent:anon","1");Object.defineProperty(window,"speechSynthesis",{value:{getVoices:()=>[],cancel:()=>{}},configurable:true});},{asr:world==="mic"});
+  const requests=[],writes=[],errors=[],asrCalls=[];let missing=false;
   await c.route("https://**/*",route=>route.abort());
   await c.route("https://studio-fixture.supabase.co/**",async route=>{
    const request=route.request(),path=new URL(request.url()).pathname,headers={"access-control-allow-origin":origin,"access-control-allow-methods":"GET,OPTIONS","access-control-allow-headers":"*"};
@@ -39,10 +39,11 @@ try{
    if(request.method()==="GET"&&path.startsWith("/storage/v1/object/")){requests.push(path);return missing?route.fulfill({status:404,headers,json:{error:"synthetic missing clip"}}):route.fulfill({status:200,headers:{...headers,"content-type":"audio/wav"},body:wav});}
    // This RPC is a verified read-only capability probe (SQL SELECT); all other POSTs remain forbidden.
    if(request.method()==="POST"&&path==="/rest/v1/rpc/lexorune_feedback_available"){const body=request.postDataJSON();assert.ok(body===null||Object.keys(body).length===0);return route.fulfill({status:200,headers,json:false});}
+   if(world==="mic"&&request.method()==="POST"&&path==="/functions/v1/guardian-audio-beta"){asrCalls.push(path);return route.fulfill({status:200,headers,json:{quality:"usable",transcript:variant.startsWith("es")?"Hola":"Hello",official:false,reason:"checked"}});}
    if(request.method()!=="GET")writes.push(path);
    return route.fulfill({status:403,headers,json:{error:"fixture rejects all other calls"}});
   });
-  const p=await c.newPage();p.setDefaultTimeout(12000);p.on("pageerror",e=>{errors.push(e.message);console.error("PAGE ERROR",name,p.url(),e.stack??e.message);});contexts.push({c,p,name,requests,writes,errors,setMissing:v=>{missing=v;}});
+  const p=await c.newPage();p.setDefaultTimeout(12000);p.on("pageerror",e=>{errors.push(e.message);console.error("PAGE ERROR",name,p.url(),e.stack??e.message);});contexts.push({c,p,name,requests,writes,errors,asrCalls,setMissing:v=>{missing=v;}});
  }
  const button=(p,name)=>p.getByRole("button",{name,exact:true});
  const click=async(p,name)=>button(p,name).click();
@@ -134,13 +135,14 @@ try{
  if(world==="island"||world==="mic"){
   // Chromium fake device records a real MediaRecorder blob, not a human voice.
   for(const mc of world==="mic"?contexts:[contexts[0]]){
-   const p=mc.p;await go(mc,"island.greet","&mic=1");await p.evaluate(()=>document.fonts.ready);
+   const p=mc.p;await go(mc,"island.greet","&mic=1"+(world==="mic"?"&asr=1":""));await p.evaluate(()=>document.fonts.ready);
    const mobile=mc.name==="mobile",rec=p.locator(".round-audio-record");await rec.waitFor();assert.equal(await rec.getAttribute("data-record-mode"),mobile?"hold":"tap");await rec.scrollIntoViewIfNeeded();const before=await rec.boundingBox();assert.ok(before);
    let session=null;if(mc.name==="mobile"){session=await mc.c.newCDPSession(p);await session.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:before.x+before.width/2,y:before.y+before.height/2}]});}else await rec.click();
    await p.locator('.round-audio-record[data-active="true"]').waitFor();const during=await rec.boundingBox();assert.ok(during&&Math.abs(before.x-during.x)<1&&Math.abs(before.y-during.y)<1,"microphone moved during capture "+JSON.stringify({before,during}));
    await p.waitForTimeout(1000);if(session){await session.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await session.detach();}else await rec.click();
    const replay=button(p,"Ouvir minha gravação");await replay.waitFor();assert.equal(await rec.getAttribute("data-active"),"false");const after=await rec.boundingBox();assert.ok(after&&Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,"microphone moved after capture "+JSON.stringify({before,after}));
-   await replay.click();await button(p,"Pausar gravação").waitFor();await click(p,"Pausar gravação");await click(p,"Apagar gravação");assert.equal(await replay.count(),0);console.log("PASS",variant,mc.name,"synthetic microphone capture / replay / deletion; no speech grading");
+   if(world==="mic"){await p.locator(".speech-transcript summary").click();await p.locator(".speech-transcript-content p").filter({hasText:variant.startsWith("es")?"Hola":"Hello"}).waitFor();await p.getByText("Muito bem! Você foi compreendido.",{exact:true}).waitFor();await p.waitForTimeout(1000);assert.equal(mc.asrCalls.length,1,"one automatic recognition per recording");await p.locator(".speech-transcript summary").click();}
+   await replay.click();await button(p,"Pausar gravação").waitFor();await click(p,"Pausar gravação");await click(p,"Apagar gravação");assert.equal(await replay.count(),0);if(world==="mic")assert.equal(mc.asrCalls.length,1,"replay/delete must not request ASR");console.log("PASS",variant,mc.name,"synthetic microphone capture / replay / deletion; no speech grading");
   }
  }
  for(const ctx of contexts){if(world!=="mic")assert.ok(ctx.requests.length>0,"no recorded audio requested");assert.deepEqual(ctx.writes,[],"preview wrote to server");assert.deepEqual(ctx.errors,[]);await ctx.p.screenshot({path:"lesson-"+world+"-"+variant+"-"+ctx.name+".png",fullPage:true});}
