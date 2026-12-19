@@ -1,3 +1,4 @@
+import {LexoLoading} from "./LexoTransition";
 import {StandardLessonTemplate} from "./StandardLessonTemplate";
 import {useBackLayer} from "./lib/use-back-history";
 import {useEffect,useRef,useState} from "react";
@@ -29,7 +30,8 @@ export function BlockPractice({adventure,phase,onExit,onComplete,owner=false}:{o
  catch{setError(l("Não conseguimos guardar a resposta. Tente novamente.","Could not save your answer. Try again."));}finally{lock.current=false;setBusy(false);}}
  function next(){if(!feedback)return;if(feedback.mode==="recognition"){if(feedback.result==="incorrect"&&retries<2){setRetries(n=>n+1);setScaffold(true);move("model");}else move("production");return;}if(feedback.result==="incorrect"&&retries<2){setRetries(n=>n+1);setScaffold(true);move("model");return;}const i=index+1;setIndex(i);setRetries(0);setScaffold(plan?.[i]?.scaffold??false);move("model");}
  useBackLayer(1,()=>{if(busy)return false;onExit();return true;},55);
- if(!plan)return <section className="practice"><h2>{l("Crie frases","Make phrases")}</h2><p role={error?"alert":"status"}>{error||l("Preparando os blocos…","Preparing chunks…")}</p><button className="secondary" onClick={onExit}>{l("Voltar","Back")}</button></section>;
+ if(!plan&&!error)return <LexoLoading/>;
+ if(!plan)return <section className="practice"><h2>{l("Crie frases","Make phrases")}</h2><p role={error?"alert":"status"}>{error}</p><button className="secondary" onClick={onExit}>{l("Voltar","Back")}</button></section>;
  if(!current)return <section className="practice"><h2>{l("Crie frases","Make phrases")}</h2><RuneCompanion say={plan.length?l("Prática concluída! Continue a aventura.","Practice complete! Continue the adventure."):l("Vamos aprender mais alguns blocos primeiro.","Let's learn a few more chunks first.")}/><button onClick={()=>onComplete?onComplete(plan.length>0):onExit()}>{l("Continuar","Continue")}</button></section>;
  const e=current.exercise,adaptation=blockAdaptation(e),prompt=locale==="en-GB"?e.prompt_en:e.prompt_pt;
  const options=stableChoices(blockOptions(e.model).map((text,i)=>({id:String(i),text})),e.id+":"+retries);

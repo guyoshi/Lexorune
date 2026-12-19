@@ -1,3 +1,4 @@
+import {LexoLoading} from "./LexoTransition";
 import {useSpeechConsent} from "./useSpeechConsent";
 import {SpeechTranscript} from "./SpeechTranscript";
 import {ExerciseChoices} from "./ExerciseControls";
@@ -92,8 +93,9 @@ export function LessonReview({adventure,minutes,onDone,onExit,only,quick=false,a
  }catch{setError(true);}finally{lock.current=false;setBusy(false);}}
  const holdMic=useHoldRecording(()=>capture(),()=>oral.current.finishCapture(),mic==="recording",busy||!!result||!!attempt.current||mic==="processing",()=>{oral.current.stop();setMic("idle");});
  if(naturalPending&&!silent)return <section className="practice"><PageHeader title={l("Fala pendente","Deferred speaking")} onBack={onExit}/><p>{naturalPending.review[locale==="en-GB"?1:0]}</p><PronunciationPractice key={naturalPending.id} phrase={naturalPending.phrase} variant={variant} itemId={naturalPending.id} onRecordingReady={setNaturalRecorded}/><button disabled={!naturalRecorded} onClick={()=>{if(clearDeferredSpeech(adventure,naturalPending.id))finishReview();else setError(true);}}>{l("Concluir prática","Finish practice")}</button><button className="text-button" onClick={finishReview}>{l("Retomar depois","Resume later")}</button>{error&&<p role="alert">{l("Não conseguimos salvar a atualização.","Could not save this update.")}</p>}</section>;
- if(!queue)return <div className="practice"><PageHeader title={l("Relembrar","Remember")} onBack={onExit}/>{error?<><p role="alert">{l("Não conseguimos carregar a revisão.","Could not load your review.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Try again")}</button></>:<p role="status">{l("Preparando sua revisão…","Preparing your review…")}</p>}</div>;
- if(automatic&&queue.length===0)return <p role="status">{l("Preparando a fase…","Preparing the stage…")}</p>;
+ if(!queue&&!error)return <LexoLoading/>;
+ if(!queue)return <div className="practice"><PageHeader title={l("Relembrar","Remember")} onBack={onExit}/><p role="alert">{l("Não conseguimos carregar a revisão.","Could not load your review.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Try again")}</button></div>;
+ if(automatic&&queue.length===0)return <LexoLoading/>;
  if(!current||!chunk)return <div className="practice"><PageHeader title={l("Relembrar","Remember")} onBack={onExit}/><RuneCompanion><p>{l("Nada para revisar agora. Vamos explorar?","Nothing to review now. Let’s explore?")}</p></RuneCompanion><button onClick={finish}>{l("Continuar","Continue")}</button></div>;
  const listening=current.modality==="listening",writing=current.modality==="writing",speaking=current.modality==="speaking";
  function capture(){if(isSilent(adventure)||!chunk||busy||result||attempt.current||mic==="processing"||speechConsent!==true)return;setTranscript(undefined);setMic("recording");oral.current.start(variant,(state,text)=>{setTranscript(text||null);if(state==="unavailable"||!text){setMic("unavailable");return;}const aliases=variant.startsWith("es")?chunk.aliasesEs:chunk.aliasesEn;if(spokenMatch(text,[...aliases,target(chunk,variant)])){setMic("matched");void verify(false,true);}else setMic("uncertain");},[target(chunk,variant),...(variant.startsWith("es")?chunk.aliasesEs:chunk.aliasesEn)],()=>setMic("processing"));}

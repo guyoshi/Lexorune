@@ -1,3 +1,6 @@
+import {createPortal} from "react-dom";
+import {LexoLoading} from "./LexoTransition";
+import {reducedMotion} from "./lib/performance";
 import {useLayoutEffect,useRef,useState} from "react";
 import type {RefObject} from "react";
 import {BackButton} from "./PageHeader";
@@ -8,19 +11,24 @@ import type {GuidedStep,LessonStep} from "./lib/phase-steps";
 import type {CoreChunk,TargetLocale} from "./lib/early-island";
 import {target,support} from "./lib/early-island";
 import "./stage-flow.css";
-export function PhaseChecklist({steps=lessonSteps,current,finished,onBack,backDisabled,transitionMemory}:{steps?:readonly GuidedStep[];current:GuidedStep|null;finished:readonly GuidedStep[];onBack?:()=>void;backDisabled?:boolean;transitionMemory?:RefObject<GuidedStep|null|undefined>}){
+export function PhaseChecklist({steps=lessonSteps,current,finished,onBack,backDisabled,transitionMemory,pending=false}:{steps?:readonly GuidedStep[];current:GuidedStep|null;finished:readonly GuidedStep[];onBack?:()=>void;backDisabled?:boolean;transitionMemory?:RefObject<GuidedStep|null|undefined>;pending?:boolean}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
  const labels:Record<LessonStep,string>={lesson:l("Aula","Lesson"),oral:l("Na vida real","Real life"),create:l("Crie frases","Make phrases")};
  const positions=lessonStepState(steps,current,finished);
  const localMemory=useRef<GuidedStep|null|undefined>(undefined),memory=transitionMemory??localMemory;
  const [transition,setTransition]=useState<{from:LessonStep;to:LessonStep}|null>(null),finishedKey=finished.join(":");
- useLayoutEffect(()=>{const old=memory.current;memory.current=current;const a=lessonSteps.indexOf(old as LessonStep),b=lessonSteps.indexOf(current as LessonStep);if(a<0||b<=a||!finishedKey.split(":").includes(old!)){setTransition(null);return;}setTransition({from:old as LessonStep,to:current as LessonStep});const timer=setTimeout(()=>setTransition(null),900);return()=>clearTimeout(timer);},[current,finishedKey,memory]);
+ const old=memory.current,a=lessonSteps.indexOf(old as LessonStep),b=lessonSteps.indexOf(current as LessonStep);
+ const incoming=a>=0&&b>a&&finishedKey.split(":").includes(old!)?{from:old as LessonStep,to:current as LessonStep}:null;
+ const visible=transition?.to===current?transition:incoming;
+ useLayoutEffect(()=>{memory.current=current;if(incoming)setTransition(incoming);else if(old!==current)setTransition(null);},[current,finishedKey,memory]);
+ useLayoutEffect(()=>{if(!transition||pending)return;const timer=setTimeout(()=>setTransition(null),900);return()=>clearTimeout(timer);},[transition,pending]);
+ if(pending&&(!visible||reducedMotion()))return <LexoLoading/>;
  if(!positions.length&&!onBack)return null;
  return <div className="lesson-step-header" data-back={!!onBack}>{onBack&&<BackButton onBack={onBack} disabled={backDisabled}/>} {positions.length>0&&<ol className="phase-checklist lesson-step-progress" aria-label={l("Etapas da aula","Lesson steps")} aria-live="polite">
  {positions.map(({step,state})=><li key={step} data-step={step} aria-current={state==="current"?"step":undefined} aria-label={labels[step]+" · "+(state==="current"?l("etapa atual","current step"):state==="done"?l("concluída","complete"):l("pendente","pending"))} className={"is-"+state}>
  {state==="current"?<span className="lesson-step-name" key="label">{labels[step]}</span>:<span aria-hidden="true" className="lesson-step-mark" key={state}>{state==="done"?<RuneIcon name="check"/>:<span className="step-dot"/>}</span>}
  </li>)}
- </ol>}{transition&&<div className="lesson-stage-transition" aria-hidden="true"><span><RuneIcon name="check"/>{labels[transition.from]}</span><strong>{labels[transition.to]}</strong></div>}</div>;
+ </ol>}{visible&&typeof document!=="undefined"&&createPortal(<div className="lesson-stage-transition" data-pending={pending} aria-hidden={!pending} role={pending?"status":undefined}><span><RuneIcon name="check"/>{labels[visible.from]}</span><strong>{labels[visible.to]}</strong>{pending&&<span className="lexo-dots" aria-hidden="true"><i/><i/><i/></span>}</div>,document.body)}</div>;
 }
 export function PhaseLessonCount({completed,total}:{completed:number|null;total:number}){
  const {locale}=useUi(),l=(pt:string,en:string)=>locale==="en-GB"?en:pt;
