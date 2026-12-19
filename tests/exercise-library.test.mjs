@@ -32,7 +32,7 @@ test("creation greeting baseline checks two ordered utterances, not an unrestric
 });
 test("Studio mounts shared components without an adventure or learner write",()=>{
  const src=readFileSync(new URL("../src/StudioExerciseLibrary.tsx",import.meta.url),"utf8");
- for(const name of ["IslandReferenceCreation","IslandReferenceDialogue","LocalStandardLesson","ExerciseMicroTask","RetellExercise"])assert.ok(src.includes("<"+name));
+ for(const name of ["ReferenceCreation","ReferenceDialogue","LocalStandardLesson","ExerciseMicroTask","RetellExercise"])assert.ok(src.includes("<"+name));
  assert.doesNotMatch(src,/supabase|syncDaily|savePhaseSteps|adventure=/);
  assert.match(src,/exercise_review_save/);
  assert.match(readFileSync(new URL("../src/Studio.tsx",import.meta.url),"utf8"),/section==="exercises"&&<StudioExerciseLibrary/);
@@ -46,4 +46,15 @@ test("central approval is scoped to model version, not learner or device",()=>{
  assert.match(sql,/primary key\(admin_id,template_id,template_version\)/);
  assert.match(sql,/enable row level security/);
  assert.match(sql,/revoke all on public.studio_exercise_reviews from public, anon, authenticated/);
+});
+
+import {exerciseComponentBindings} from "../src/lib/exercise-library.ts";
+test("oral-recall is bound to the shared SpeechRecallCheck component",()=>{
+ assert.equal(exerciseComponentBindings["oral-recall"],"SpeechRecallCheck");
+ assert.ok(exerciseTemplates.some(t=>t.id==="oral-recall"));
+ for(const file of ["../src/StandardLessonTemplate.tsx","../src/ExpandedExercise.tsx","../src/ReferenceDialogue.tsx","../src/IslandCheckpointPreview.tsx"]){
+  const src=readFileSync(new URL(file,import.meta.url),"utf8");
+  assert.match(src,/import \{SpeechRecallCheck\} from "\.\/SpeechRecallCheck"/,file);
+  assert.match(src,/<SpeechRecallCheck/,file);
+ }
 });

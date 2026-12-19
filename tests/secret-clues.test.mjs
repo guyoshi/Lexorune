@@ -22,7 +22,7 @@ test("three eligible Island secrets after courtesy show one at a time",()=>{
  assert.deepEqual(ids(visibleSecretClues(eligible,[first,second,third])),[first,second,third]);
 });
 test("each learner map shares the same one-clue rule and icon; no entrance movement",()=>{
- for(const file of ["ArchipelagoMap","VillageLearnerMap","ForestLearnerMap"]){
+ for(const file of ["ArchipelagoMap","WorldLearnerMap"]){
   const source=read("src/"+file+".tsx");assert.match(source,/visibleSecretClues\(/);assert.match(source,/<MapSecretGlimmer\/>/);
  }
  const css=read("src/styles.css"),icon=read("src/MapSecretGlimmer.tsx");

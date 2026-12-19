@@ -1,15 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {greetingConfusion,greetingFeedback,greetingGuideLines,greetingAchievement} from "../src/lib/worlds/island/greeting-feedback.ts";
-import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-context.ts";
+import {authoredConfusion,referenceFeedback,referenceGuide,referenceAchievement,authoredLessonGuides} from "../src/lib/worlds/island/reference-feedback.ts";
+const greetingFeedback=(a,v,answer,receipt)=>referenceFeedback(a,v,answer,receipt,"island.greet");
+const greetingGuideLines=authoredLessonGuides["island.greet"].lines;
+const greetingAchievement=(rows,authority)=>referenceAchievement("island.greet",rows,authority);
+import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-activities.ts";
 import {greetingManifest} from "../src/lib/worlds/island/greeting-authoring.ts";
 import {authoredLexoLine,lexoFixedLines} from "../src/lib/lexo-fixed-audio.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("one confusion catalogue covers the actual greeting inventory and regional night meanings",()=>{
- for(const v of greetingManifest().variants){for(const u of v.units)assert.ok(greetingConfusion(u.id,v.language.locale));}
- assert.match(greetingConfusion("greet-night","es-MX").feedback.pt,/chegada e na despedida/);
- assert.match(greetingConfusion("greet-night","en-GB").feedback.en,/farewell/);
+ for(const v of greetingManifest().variants){for(const u of v.units)assert.ok(authoredConfusion(u.id,v.language.locale));}
+ assert.match(authoredConfusion("greet-night","es-MX").feedback.pt,/chegada e na despedida/);
+ assert.match(authoredConfusion("greet-night","en-GB").feedback.en,/farewell/);
 });
 test("feedback respects the receipt, modality and unknown written aliases",()=>{
  const a=contextualGreetingActivities("en-GB","practice").find(x=>x.kind==="listen");
@@ -38,8 +41,8 @@ test("selective narration remains a closed catalogue in the actual support langu
  assert.equal(lexoFixedLines().filter(x=>x.id.startsWith("lesson:greet:")).length,8);
 });
 test("shared guidance uses accessible status and does not auto-advance or spend",()=>{
- const f=read("src/LessonFeedback.tsx"),g=read("src/LessonGuide.tsx"),css=read("src/lesson-guidance.css"),flow=read("src/GreetingRevisionFlow.tsx");
+ const f=read("src/LessonFeedback.tsx"),g=read("src/LessonGuide.tsx"),css=read("src/lesson-guidance.css"),flow=read("src/ReferenceLessonFlow.tsx");
  assert.match(f,/role="status"/);assert.doesNotMatch(f,/setTimeout|fetch\(|onDone|onAdvance/);
  assert.match(g,/Mostrar mensagem completa/);assert.match(g,/reducedMotion/);assert.doesNotMatch(g,/fetch\(|supabase|localStorage/);
- assert.match(css,/prefers-reduced-motion/);assert.match(flow,/sendRevisionReceipt\(/);assert.match(flow,/greetingAchievement/);
+ assert.match(css,/prefers-reduced-motion/);assert.match(flow,/sendRevisionReceipt\(/);assert.match(flow,/referenceAchievement/);
 });

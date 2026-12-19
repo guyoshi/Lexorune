@@ -5,7 +5,7 @@ import {compactGreetingPreviewRevision,compactGreetingActivities,greetingActivit
 import {greetingLocales,resumeGreetingActivities,resolveGreetingActivities} from "../src/lib/study/greeting-revision.ts";
 import {createRevisionPreview,parseRevisionRun,revisionNext,sendRevisionReceipt,emptyNavigation,revisionKnown} from "../src/lib/study/revision-player.ts";
 import {target} from "../src/lib/early-island.ts";
-import {greetingVisualFor} from "../src/lib/greeting-visuals.ts";
+import {discoveryVisualFor} from "../src/lib/phase-scenes.ts";
 import {recordingAttemptReady} from "../src/lib/pronunciation-practice.ts";
 const key=(r,a)=>({id:crypto.randomUUID(),run_id:r.id,revision:r.content_revision,ordinal:r.cursor,step_id:a.id});
 const answer=(a,locale)=>a.kind==="discover"?"continue":a.kind==="repeat"?"skip":a.kind==="listen"||a.kind==="choose"?a.chunk.id:target(a.chunk,locale);
@@ -14,7 +14,7 @@ for(const locale of greetingLocales)test("compact reference: exact coverage, res
  assert.equal(old.length,n*5);assert.equal(bank.length,n*4);assert.equal(greetingReleaseEnabled,false);
  assert.equal(new Set(bank.map(a=>a.id)).size,bank.length);
  const taught=new Set();
- for(const a of bank){assert.ok(a.id.includes(compactGreetingPreviewRevision));if(a.kind==="discover"){taught.add(a.chunk.id);assert.ok(greetingVisualFor("island.greet",a.chunk.id));}else assert.ok(taught.has(a.chunk.id));for(const o of a.options)assert.ok(taught.has(o.id));}
+ for(const a of bank){assert.ok(a.id.includes(compactGreetingPreviewRevision));if(a.kind==="discover"){taught.add(a.chunk.id);assert.ok(discoveryVisualFor("island.greet",a.chunk.id));}else assert.ok(taught.has(a.chunk.id));for(const o of a.options)assert.ok(taught.has(o.id));}
  for(const id of taught){const a=bank.filter(x=>x.chunk.id===id);assert.deepEqual(a.map(x=>x.kind).filter(x=>x==="discover"||x==="repeat"||x==="recall"),["discover","repeat","recall"]);assert.equal(a.filter(x=>x.kind==="listen"||x.kind==="choose").length,1);}
  assert.ok(bank.some(a=>a.kind==="listen"));assert.ok(bank.some(a=>a.kind==="choose"));
  assert.throws(()=>resolveGreetingActivities(locale,compactGreetingPreviewRevision,"practice"),/unknown content/);
@@ -42,9 +42,9 @@ test("mic gate, no video dependency and session-only preview",()=>{
  assert.equal(recordingAttemptReady("idle",false,0,"unknown"),false);assert.equal(recordingAttemptReady("ready",true,200,"usable"),false);assert.equal(recordingAttemptReady("ready",true,1000,"quiet"),false);assert.equal(recordingAttemptReady("ready",true,1000,"usable"),true);
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
  assert.match(read("src/StandardLessonTemplate.tsx"),/disabled=\{!view.canSubmit\}/);assert.match(read("src/lib/standard-lesson-template.ts"),/kind==="repeat"\?recordingReady&&!silent/);
- assert.match(read("src/GreetingRevisionFlow.tsx"),/recordingReady=\{oralRecorded\}/);
- assert.match(read("src/StudioGreetingRevision.tsx"),/previewNavigation=\{navigation\}/);
- assert.match(read("src/StudioGreetingRevision.tsx"),/createRevisionPreview\(variant,\(\)=>Date.now\(\),"contextual"\)/);
+ assert.match(read("src/ReferenceLessonFlow.tsx"),/recordingReady=\{oralRecorded\}/);
+ assert.match(read("src/StudioReferenceLesson.tsx"),/previewNavigation=\{navigation\}/);
+ assert.match(read("src/StudioReferenceLesson.tsx"),/createRevisionPreview\(variant,\(\)=>Date.now\(\),"contextual"\)/);
  assert.match(read("src/LessonDiscoveryMedia.tsx"),/onUnavailable=\{asset=>setFailed\(asset\?\?"native:"\+example.chunk\)\}/);
  assert.deepEqual(greetingNaturalVariants("en-GB","hello"),["Hi!"]);assert.deepEqual(greetingNaturalVariants("es-MX","bye"),["¡Hasta luego!"]);
 });

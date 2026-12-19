@@ -35,9 +35,9 @@ test("Forest guardian edge function and SQL stay staged and Forest-only",()=>{
 
 test("a tela do Guardião chama guardian-forest na Floresta e abre pela fase forest.boss", async () => {
   const { readFileSync } = await import("node:fs");
-  const ui = readFileSync("src/OfficialGuardian.tsx", "utf8"), study = readFileSync("src/IslandStudy.tsx", "utf8"), map = readFileSync("src/ForestLearnerMap.tsx", "utf8");
+  const ui = readFileSync("src/OfficialGuardian.tsx", "utf8"), study = readFileSync("src/IslandStudy.tsx", "utf8"), map = readFileSync("src/lib/forest-learner-map-config.tsx", "utf8");
   assert.match(ui, /world==="forest"\?"guardian-forest":world==="village"\?"guardian-village":"guardian-official"/);
   assert.match(ui, /total=world==="island"\?13:15/);
-  assert.match(study, /phaseId==="forest\.boss"[\s\S]{0,200}OfficialGuardian world="forest"/);
+  assert.match(study, /<WorldRoute adapter=\{adapterForPhase\(props\.phaseId\)\}/);assert.match(readFileSync("src/lib/world-adapters.ts", "utf8"), /officialGuardian:\{phaseId:"forest\.boss",locales:\["en-GB","en-US","es-ES"\],world:"forest"\}/);assert.match(readFileSync("src/lib/world-adapter-views.tsx", "utf8"), /<OfficialGuardian \{\.\.\.\(guardian\.world\?\{world:guardian\.world/);
   assert.match(map, /forest\.boss/);
 });

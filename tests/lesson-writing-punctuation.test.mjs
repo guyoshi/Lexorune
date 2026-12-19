@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {normaliseStudyAnswer,gradeActivity} from "../src/lib/study/core.ts";
 import {gradeCompactGreeting} from "../src/lib/worlds/island/greet-next.ts";
 import {referenceActivities,islandReferenceLessons} from "../src/lib/worlds/island/reference-lessons.ts";
-import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-context.ts";
+import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-activities.ts";
 import {assessLessonAnswer} from "../supabase/functions/_shared/lesson-assessment.ts";
 test("punctuation and spacing never invalidate an otherwise identical authored lesson response",()=>{
  for(const locale of ["en-GB","en-US","es-ES","es-MX"]){

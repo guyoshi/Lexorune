@@ -13,7 +13,7 @@ test("admin entries remain lightweight and admin screens load on demand",()=>{
  assert.match(a,/checkStudioAccess\(\)/);
  assert.match(read("src/AudioAdminEntry.tsx"),/action:"plan"/);
  assert.match(read("src/DeferredScreen.tsx"),/<Suspense fallback=/);
- for(const p of ["src/AdventureView.tsx","src/WorldArrival.tsx","src/VillageLearnerMap.tsx"])assert.match(read(p),/from "\.\/VillageLandscape"/);
+ for(const p of ["src/AdventureView.tsx","src/WorldArrival.tsx","src/lib/village-learner-map-config.tsx"])assert.match(read(p),/from "\.\.?\/VillageLandscape"/);
  assert.doesNotMatch(read("src/main.tsx"),/^import .* from "\.\/EarlyIslandLab";/m);
 });
 test("learner screens outside the first view load on demand",()=>{

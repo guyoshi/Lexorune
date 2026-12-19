@@ -34,7 +34,7 @@ test("no YouGlish request or learner video without reviewed media",()=>{
  assert.equal(transcriptContainsExpression("Hello!","helloworld"),false);
  assert.equal(transcriptContainsExpression("¡Buenos días!","¡Buenos días!"),true);
  assert.equal(nativeClipFor(key,[{...clip,transcript:"Hola, buenos tardes"}]),undefined);
- for(const p of ["IslandStudy","GreetingRevisionFlow"])assert.match(read("src/"+p+".tsx"),/<StandardLessonTemplate/);
+ for(const p of ["IslandStudy","ReferenceLessonFlow"])assert.match(read("src/"+p+".tsx"),/<StandardLessonTemplate/);
  assert.match(read("src/StandardLessonTemplate.tsx"),/nativeExample=\{view.explore\?p.nativeExample:undefined\}/);
 });
 

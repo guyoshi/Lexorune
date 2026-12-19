@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {lessonPilotTask,gradeLessonPilot,lessonPilotLimits} from "../supabase/functions/_shared/lesson-oral-pilot.ts";
-import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-context.ts";
+import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-activities.ts";
 import {sharedSpokenLanguage} from "../supabase/functions/_shared/assessment-evidence.ts";
 import {target} from "../src/lib/early-island.ts";
 const payload=(text,language)=>({text,language,duration:1.5,segments:[{avg_logprob:-.1,no_speech_prob:.02,compression_ratio:1.1}]});
@@ -23,5 +23,6 @@ test("server pilot has opt-in, free account, owner, bounded body, reservation, n
  const s=readFileSync(new URL("../supabase/functions/lesson-oral-pilot/index.ts",import.meta.url),"utf8");
  for(const key of ["LEXORUNE_LESSON_ORAL_PILOT_ENABLED","LEXORUNE_AI_FREE_ACCOUNT_CONFIRMED","LEXORUNE_AUDIO_ADMIN_ID","reserve_lesson_oral_pilot","betaNearSilence","quotaRetrySeconds"])assert.ok(s.includes(key),key);
  assert.doesNotMatch(s,/locale_phase_approvals|guardian_assessment_receipts|guardian_commit|upload.set\("prompt"|upload.set\("language"/);
- assert.equal((s.match(/fetch\("https:\/\/api.groq.com/g)||[]).length,1);
+ assert.match(s,/recogniseSpeech\(\{audio,locale:task.variant/);assert.equal((s.match(/api.groq.com/g)||[]).length,0);
+ const shared=readFileSync(new URL("../supabase/functions/_shared/speech-recognition.ts",import.meta.url),"utf8");assert.equal((shared.match(/api.groq.com\/openai\/v1\/audio\/transcriptions/g)||[]).length,1);
 });

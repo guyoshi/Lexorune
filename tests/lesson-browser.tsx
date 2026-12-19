@@ -2,7 +2,7 @@
 import {createRoot} from "react-dom/client";
 import {useState} from "react";
 import {UiProvider} from "../src/lib/i18n";
-import {StudioGreetingRevision} from "../src/StudioGreetingRevision";
+import {StudioReferenceLesson} from "../src/StudioReferenceLesson";
 import {VillageReferenceLesson} from "../src/VillageReferenceLesson";
 import {VillagePreview} from "../src/VillagePreview";
 import {PronunciationPractice} from "../src/PronunciationPractice";
@@ -20,7 +20,7 @@ function Fixture(){
  if(q.has("missing"))return <OverheardDialogue lessonId="island.greet" variant={variant} known={taughtDialogueIds("island.greet",variant)} onDone={()=>setDone(true)} required/>;
  if(q.has("map"))return <VillagePreview initialVariant={variant}/>;
  if(phase)return <VillageReferenceLesson phase={phase} variant={variant} onDone={()=>setDone(true)}/>;
- return <StudioGreetingRevision initialLessonId={id} initialVariant={variant}/>;
+ return <StudioReferenceLesson initialLessonId={id} initialVariant={variant}/>;
 }
 document.documentElement.dataset.theme=q.get("theme")==="dark"?"dark":"light";
 if(import.meta.env.DEV)createRoot(document.getElementById("root")!).render(<UiProvider><main className="shell signed-in"><section className="panel"><Fixture/></section></main></UiProvider>);

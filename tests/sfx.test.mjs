@@ -5,7 +5,7 @@ test("all selected audio paths exist, no synthetic sounds, explicit shared choic
 test("buttons use the specified sounds without playing the full packs",()=>{assert.equal(buttonSound("Voltar ao mapa"),"back");assert.equal(buttonSound("Back"),"back");assert.equal(buttonSound("Continue"),"tap");assert.equal(buttonSound("Anything","map"),"select");assert.equal(buttonSound("Note","tip"),"tip");assert.equal(buttonSound("Sound","none"),null);});
 test("mute, SSR and speech ducking do not break lessons",()=>{setSfxEnabled(false);assert.equal(sfxEnabled(),false);assert.equal(playSfx("correct"),false);assert.equal(playSfxOnce("victory","test"),false);setSfxEnabled(true);assert.equal(playFeedback("correct","test"),false);const end=beginSpeechDucking();end();assert.equal(typeof installSfx(),"function");});
 test("assets preserve selected source provenance and unused pack cuts",()=>{const m=JSON.parse(readFileSync(new URL("docs/game/SOUND_ASSETS.json",root),"utf8"));assert.equal(m.selected.length,34);for(const x of m.selected){assert.ok(existsSync(new URL(x.file,root)));assert.ok(!existsSync(new URL(x.source,root)));}assert.equal(m.packCuts.length,6);for(const x of m.packCuts)assert.ok(existsSync(new URL(x.file,root)));});
-test("new feedback and celebration use persisted results rather than historical DOM feedback",()=>{const c=readFileSync(new URL("src/IslandStudy.tsx",root),"utf8");assert.match(c,/firstApproval/);assert.match(c,/playSfxSequence\(\[phaseId==="island.boss"\?"bossVictory":"victory","confetti"\]/);assert.match(c,/playFeedback\(/);const engine=readFileSync(new URL("src/lib/sfx.ts",root),"utf8");assert.doesNotMatch(engine,/feedbackSound\(el/);assert.match(engine,/linearRampToValueAtTime/);});
+test("new feedback and celebration use persisted results rather than historical DOM feedback",()=>{const c=readFileSync(new URL("src/IslandStudy.tsx",root),"utf8");assert.match(c,/firstApproval/);assert.match(c,/playSfxSequence\(\[phaseId===adapter\.bossPhase\?"bossVictory":"victory","confetti"\]/);assert.match(readFileSync(new URL("src/lib/world-adapters.ts",root),"utf8"),/bossPhase:"island\.boss"/);assert.match(c,/playFeedback\(/);const engine=readFileSync(new URL("src/lib/sfx.ts",root),"utf8");assert.doesNotMatch(engine,/feedbackSound\(el/);assert.match(engine,/linearRampToValueAtTime/);});
 
 test("music and effects have independent bounded preferences",async()=>{const {defaultGameMix,normaliseGameMix,updateGameMix,gameMix}=await import("../src/lib/sfx.ts");assert.deepEqual(normaliseGameMix({musicEnabled:false,musicVolume:200,effectsVolume:-5}),{musicEnabled:false,musicVolume:100,effectsVolume:0,autoplayEnabled:true});assert.deepEqual(normaliseGameMix(null),defaultGameMix);setSfxEnabled(false);updateGameMix({musicEnabled:true,musicVolume:12,effectsVolume:20});assert.equal(gameMix().musicEnabled,true);assert.equal(sfxEnabled(),false);updateGameMix(defaultGameMix);setSfxEnabled(true);});
 
@@ -24,7 +24,7 @@ test("first journey music ends before atlas fade-in and preserves exact creator 
 
 
 test("revised Greetings Studio and learner share actual graded-result sounds, not challenge or historical cues",()=>{
- const c=readFileSync(new URL("src/GreetingRevisionFlow.tsx",root),"utf8");
+ const c=readFileSync(new URL("src/ReferenceLessonFlow.tsx",root),"utf8");
  assert.match(c,/import \{playFeedback\} from "\.\/lib\/sfx"/);
  assert.match(c,/player\.current\.stop\(\);[\s\S]*await sendRevisionReceipt\(transport,old,key,[^\n]*previous===key\)/);
  assert.match(c,/if\(old\.mode==="practice"&&result\.receipt\.result!=="ungraded"\)\{playFeedback\(result\.receipt\.result==="correct"&&result\.receipt\.feedback_note==="spelling"\?"note":result\.receipt\.result,result\.receipt\.id,a\.kind==="recall"\?"production":"recognition"\);setFeedback/);
@@ -38,8 +38,8 @@ test("revised Greetings Studio and learner share actual graded-result sounds, no
  assert.equal(feedbackSound("correct","production"),"correctAlt");
  assert.equal(feedbackSound("note","production"),"note");
  assert.equal(feedbackSound("incorrect","recognition"),"incorrect");
- assert.match(readFileSync(new URL("src/StudioGreetingRevision.tsx",root),"utf8"),/<GreetingRevisionFlow/);
- assert.match(readFileSync(new URL("src/GreetingRevisionGate.tsx",root),"utf8"),/<GreetingRevisionFlow/);
+ assert.match(readFileSync(new URL("src/StudioReferenceLesson.tsx",root),"utf8"),/<ReferenceLessonFlow/);
+ assert.match(readFileSync(new URL("src/GreetingRevisionGate.tsx",root),"utf8"),/<ReferenceLessonFlow/);
 });
 test("village map ambience and book finish sound exist",()=>{assert.ok(existsSync(new URL("public"+sceneTracks.village.url,root)));assert.equal(sceneTracks.village.volume,sceneTracks.archipelago.volume);assert.ok(existsSync(new URL("public/audio/sfx/library-book-finish.mp3",root)));});
 

@@ -22,7 +22,7 @@ test("official evidence and rescue presentation are distinct from beta and legac
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8"),edge=read("supabase/functions/guardian-official/index.ts"),sql=read("supabase/migrations/20261211042638_guardian_official_four_form_runtime.sql"),presentation=read("supabase/migrations/20261211042441_guardian_rescue_cinematic_presentation.sql");
  assert.match(edge,/contract\.data\?\.enabled/);assert.match(edge,/gradeGuardianProviderAudio\(f,ordinal,locale/);assert.match(edge,/if\(result==="uncertain"\)return reply\(\{state:"retry"\}\)/);
  assert.match(edge,/lexorune_guardian_commit_v2/);assert.match(edge,/guardian_audio_deliveries/);assert.match(sql,/lexorune_finalize_guardian\(p_run\)/);assert.match(sql,/n<>p_ordinal/);assert.match(sql,/false from unnest/);assert.match(presentation,/references public.guardian_rescues/);
- assert.match(read("src/IslandStudy.tsx"),/<OfficialGuardian/);assert.match(read("src/LearnerApp.tsx"),/verifiedRescue onDone/);assert.doesNotMatch(read("supabase/functions/guardian-audio-beta/index.ts"),/lexorune_guardian_commit_v2/);
+ assert.match(read("src/lib/world-adapter-views.tsx"),/<OfficialGuardian/);assert.match(read("src/IslandStudy.tsx"),/<WorldRoute/);assert.match(read("src/LearnerApp.tsx"),/verifiedRescue onDone/);assert.doesNotMatch(read("supabase/functions/guardian-audio-beta/index.ts"),/lexorune_guardian_commit_v2/);
 });
 
 import {guardianMediaCatalogue,guardianMediaPhrases} from "../supabase/functions/_shared/guardian-media.ts";
@@ -33,11 +33,11 @@ test("media manifest covers every assessment stimulus and deduplicates per varia
 
  test("one official stage entry and guardian preparation are distinct from rescue",()=>{
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
- const stage=read("src/IslandRevisedLessons.tsx"),flow=read("src/GreetingRevisionFlow.tsx"),guardian=read("src/OfficialGuardian.tsx"),legacy=read("src/IslandStudy.tsx");
+ const stage=read("src/IslandRevisedLessons.tsx"),flow=read("src/ReferenceLessonFlow.tsx"),guardian=read("src/OfficialGuardian.tsx"),legacy=read("src/IslandStudy.tsx");
  assert.match(stage,/Desafio oficial da fase/);assert.doesNotMatch(stage,/Desafio e revisão da fase/);
  assert.match(flow,/Praticar mais \(opcional\)/);assert.match(flow,/learnerPractice&&next==="challenge"&&!open/);
  assert.match(guardian,/state==="preparation_required"&&<button/);assert.doesNotMatch(guardian,/setLegacyOpen|Continuar preparação/);
- assert.match(legacy,/<OfficialGuardian adventure=\{props.adventure\} onExit=/);assert.doesNotMatch(legacy,/<OfficialGuardian[^>]*legacy=/);
+ const views=read("src/lib/world-adapter-views.tsx");assert.match(views,/<OfficialGuardian \{\.\.\.\(guardian\.world\?\{world:guardian\.world as "forest"\|"village"\}:\{\}\)\} adventure=\{props\.adventure\} onExit=/);assert.doesNotMatch(views,/<OfficialGuardian[^>]*legacy=/);assert.match(read("src/lib/world-adapters.ts"),/officialGuardian:\{phaseId:"island\.boss",locales:\["en-GB","en-US","es-ES","es-MX"\]\}/);
  });
 
 

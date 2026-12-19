@@ -25,7 +25,7 @@ test("shared lesson hint policy removes only the redundant pattern and preserves
 });
 test("all discovery lesson routes delegate to one shared exploration and hint policy",()=>{
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
- for(const file of ["src/IslandStudy.tsx","src/GreetingRevisionFlow.tsx","src/VillageReferenceLesson.tsx"]){
+ for(const file of ["src/IslandStudy.tsx","src/ReferenceLessonFlow.tsx","src/VillageReferenceLesson.tsx"]){
   const source=read(file);
   assert.match(source,/<(?:StandardLessonTemplate|LocalStandardLesson)/);
   assert.doesNotMatch(source,/<LessonChunkExamples/);
@@ -38,5 +38,5 @@ test("all discovery lesson routes delegate to one shared exploration and hint po
  assert.match(shared,/aria-pressed=\{i===selected\}/);
  assert.match(read("src/LanguageShortcuts.tsx"),/lessonShortcutsForChunk\(variant,chunk,hidePattern\)/);
  assert.match(read("src/Review.tsx"),/<ShortcutLibrary variant=\{variant\}/);
- assert.match(read("src/GreetingRevisionFlow.tsx"),/previewKnown,\.\.\.priorKnown/);
+ assert.match(read("src/ReferenceLessonFlow.tsx"),/previewKnown,\.\.\.priorKnown/);
 });

@@ -20,7 +20,7 @@ test("review clips are separate from approved course media, only at explicitly m
  assert.equal(approvedNativeClips.length,0);
 });
 test("video review is limited to preview, user-initiated and dismissible",()=>{
- const c=read("src/ReferenceVideoReview.tsx"),flow=read("src/GreetingRevisionFlow.tsx");
+ const c=read("src/ReferenceVideoReview.tsx"),flow=read("src/ReferenceLessonFlow.tsx");
  assert.match(flow,/previewNative=\{!!previewClock\}/);assert.match(flow,/<StandardLessonTemplate/);assert.match(read("src/StandardLessonTemplate.tsx"),/nativeExample=\{view.explore\?p.nativeExample:undefined\}/);assert.match(read("src/lib/standard-lesson-template.ts"),/explore:study&&kind==="discover"&&!feedback/);assert.match(read("src/LessonDiscoveryMedia.tsx"),/!failed&&preview&&referenceReviewClip\(example\)/);
  assert.doesNotMatch(read("src/IslandStudy.tsx"),/ReferenceVideoReview/);
  assert.match(c,/<InlineNativeVideo/);

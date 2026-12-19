@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {islandReferenceLessons,referenceActivities,referencePrompt} from "../src/lib/worlds/island/reference-lessons.ts";
-import {contextualGreetingActivities,contextualGreetingPrompt} from "../src/lib/worlds/island/greeting-context.ts";
+import {contextualGreetingActivities,contextualGreetingPrompt} from "../src/lib/worlds/island/greeting-activities.ts";
 import {greetingActivities,greetingPrompt,compactGreetingActivities,compactGreetingPrompt} from "../src/lib/worlds/island/greet-next.ts";
 import {productionCue} from "../src/lib/learning-cues.ts";
 import {support} from "../src/lib/study/core.ts";
@@ -57,7 +57,7 @@ test("official phase challenge writing tasks reuse the clarified prompt",()=>{
 });
 
 test("personalised writing prompts in the lesson flow reuse the production cue",()=>{
- const flow=readFileSync(new URL("../src/GreetingRevisionFlow.tsx",import.meta.url),"utf8");
+ const flow=readFileSync(new URL("../src/ReferenceLessonFlow.tsx",import.meta.url),"utf8");
  assert.match(flow,/import \{comprehensionCue,productionCue\} from "\.\/lib\/learning-cues"/);
  assert.match(flow,/const cueText=\(value:string\)=>a\.kind==="recall"\?productionCue\(a\.chunk,variant,locale,value\):value;/);
  assert.match(flow,/\{personalCue\?cueText\(l\(personalCue\.pt,personalCue\.en\)\):revisionPrompt\(run,a,locale\)\}/);

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {assessmentRevision,gradeClosedOral,observation,oralObservation,providerTranscript,summarizeAssessment} from "../supabase/functions/_shared/assessment-evidence.ts";
 import {assessLessonAnswer,assessLessonProviderSpeech,gradeLessonSpeech,expectedModality} from "../supabase/functions/_shared/lesson-assessment.ts";
 import {guardianAudioObservation} from "../supabase/functions/_shared/guardian-audio.ts";
-import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-context.ts";
+import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-activities.ts";
 import {target} from "../src/lib/early-island.ts";
 import {createRevisionPreview,revisionAssessmentSummary} from "../src/lib/study/revision-player.ts";
 import {resumeGreetingActivities} from "../src/lib/study/greeting-revision.ts";

@@ -4,9 +4,9 @@ import {readFileSync} from "node:fs";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 test("teaching card and semantic theme are shared, isolated from map conversations",()=>{
  const c=read("src/LessonPrompt.tsx"),css=read("src/styles.css");
- assert.match(c,/\/mascot\/lexo-head-/);
+ assert.match(c,/<RuneCompanion mood=\{mood\} showName=\{false\}>/);assert.match(read("src/RuneCompanion.tsx"),/\/mascot\/lexo-head-/);
  assert.match(c,/notes&&<Tip kind="info"/);
- for(const p of ["IslandStudy","GreetingRevisionFlow"])assert.match(read("src/"+p+".tsx"),/<StandardLessonTemplate/);for(const p of ["StandardLessonTemplate","LessonReview"])assert.match(read("src/"+p+".tsx"),/<LessonPrompt(?:\s|>)/);
+ for(const p of ["IslandStudy","ReferenceLessonFlow"])assert.match(read("src/"+p+".tsx"),/<StandardLessonTemplate/);for(const p of ["StandardLessonTemplate","LessonReview"])assert.match(read("src/"+p+".tsx"),/<LessonPrompt(?:\s|>)/);
  assert.match(css,/:root\[data-theme=dark\] \.lesson-fit\{--lesson-bg:#17212b/);
  assert.match(css,/\.lesson-fit \.lesson-primary\{position:fixed/);
  assert.match(css,/\.lesson-fit \.adaptive-feedback\.note/);

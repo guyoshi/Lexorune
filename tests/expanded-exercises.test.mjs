@@ -42,7 +42,7 @@ test("open responses get a neutral comparison, not false negative or mastery",()
 test("all candidates share the same renderer; both world previews remain isolated",()=>{
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
  for(const p of ["src/StudioExpandedExercises.tsx","src/LessonEnrichment.tsx","src/VillagePreview.tsx"])assert.match(read(p),/<ExpandedExercise\b/);
- assert.match(read("src/GreetingRevisionFlow.tsx"),/expandedPreview=\{!!previewClock\}/);
+ assert.match(read("src/ReferenceLessonFlow.tsx"),/expandedPreview=\{!!previewClock\}/);
  const ui=read("src/ExpandedExercise.tsx");
  assert.match(ui,/<ExerciseAnswer\b/);assert.match(ui,/<ExerciseChoices\b/);
  assert.match(ui,/LessonFeedback/);assert.match(ui,/reportUnmatched/);

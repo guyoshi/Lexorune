@@ -4,7 +4,9 @@
 import assert from "node:assert/strict";
 import {chromium,devices} from "playwright";
 import {islandReferenceLessons,referenceActivities,referencePrompt} from "../src/lib/worlds/island/reference-lessons.ts";
-import {contextualGreetingActivities,contextualGreetingPrompt,greetingCueLabel,greetingMeaningCue} from "../src/lib/worlds/island/greeting-context.ts";
+import {contextualGreetingActivities,contextualGreetingPrompt} from "../src/lib/worlds/island/greeting-activities.ts";
+import {lessonSituationalMeaningCue} from "../src/lib/worlds/island/reference-situational-cues.ts";
+import {situationalCueLabel} from "../src/lib/situational-context.ts";
 import {comprehensionCue} from "../src/lib/learning-cues.ts";
 import {villageStudyPhases} from "../src/lib/village-study.ts";
 import {villageReferenceActivities} from "../src/lib/worlds/village/reference-activities.ts";
@@ -47,7 +49,7 @@ try{
  const fit=async(p)=>{const d=await p.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.w+2,JSON.stringify(d));};
  const steps=async(p,current,done)=>{await p.locator(`.phase-checklist li[data-step="${current}"].is-current`).waitFor();assert.equal(await p.locator(".phase-checklist li:visible").count(),3);assert.equal(await p.locator(".phase-checklist .is-done").count(),done);};
  const go=async(ctx,id,more="")=>{await ctx.p.goto(origin+"/tests/lesson-browser.html?variant="+variant+"&id="+id+"&theme="+(ctx.name==="mobile"?"dark":"light")+more);};
- const choice=async(p,a,id,mode)=>{assert.ok(a.options.some(x=>x.id===a.chunk.id),a.id);const meaning=a.kind==="listen"||id.startsWith("island.")&&mode!=="practice";const label=meaning?(id==="island.greet"?greetingCueLabel(greetingMeaningCue(a.chunk.id,variant),"pt-BR"):id.startsWith("island.")?comprehensionCue(a.chunk,variant,"pt-BR"):a.chunk.meaning.pt):target(a.chunk,variant);await p.locator(".choices.exercise-choices").getByRole("button",{name:label,exact:true}).click();};
+ const choice=async(p,a,id,mode)=>{assert.ok(a.options.some(x=>x.id===a.chunk.id),a.id);const meaning=a.kind==="listen"||id.startsWith("island.")&&mode!=="practice";const label=meaning?(id==="island.greet"?situationalCueLabel(lessonSituationalMeaningCue("island.greet",a.chunk.id,variant),"pt-BR"):id.startsWith("island.")?comprehensionCue(a.chunk,variant,"pt-BR"):a.chunk.meaning.pt):target(a.chunk,variant);await p.locator(".choices.exercise-choices").getByRole("button",{name:label,exact:true}).click();};
  const compose=async(p,id)=>{
   const spec=compositionFor(id),forms=spec.first.flatMap(a=>spec.second.filter(b=>!spec.distinct||a!==b).map(b=>[target(dialogueChunk(a,variant),variant),target(dialogueChunk(b,variant),variant)])),answer=forms.find(lines=>checkComposition(id,variant,lines));
   assert.ok(answer,id+" composition");const labels=id==="island.greet"?["Cumprimentar","Despedir-se"]:["Frase 1","Frase 2"];for(const [i,label] of labels.entries())await p.getByLabel(label,{exact:true}).fill(answer[i]);await click(p,"Verificar");await p.getByText("Combinação reconhecida!",{exact:true}).waitFor();await click(p,"Continuar");
