@@ -18,9 +18,10 @@ test("release lookup participates in loading and only opens after the shared rev
  assert.match(loader,/if\(!booted.current\|\|reducedMotion\(\)\)\{setPhase\("ready"\);return;\}/);
  assert.doesNotMatch(loader,/Estou preparando tudo|I'm getting everything ready/);
 });
-test("home header has a single silent control between flag and menu",()=>{
+test("all four main tabs share a single silent control between flag and menu",()=>{
  const menu=read("src/AccountMenu.tsx"),home=read("src/AdventureView.tsx"),learner=read("src/LearnerApp.tsx");
  assert.match(menu,/header-flag[\s\S]*showSilent&&active&&<SilentToggle[\s\S]*className="menu-button header-settings"/);
  assert.doesNotMatch(home,/<SilentToggle/);
- assert.match(learner,/<AccountMenu showSilent=\{view==="home"\}/);
+ assert.match(learner,/<AccountMenu showSilent=\{\["home","map","sanctuary","review"\]\.includes\(view\)\}/);
+ for(const path of ["src/AdventureMap.tsx","src/Review.tsx","src/SanctuaryLearner.tsx"])assert.doesNotMatch(read(path),/<SilentToggle/);
 });
