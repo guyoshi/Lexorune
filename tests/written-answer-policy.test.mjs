@@ -91,7 +91,7 @@ test("server SQL spelling key mirrors the client policy (I-104)",async()=>{
   const entered=writtenSurface(wrong),canonical=writtenSurface(right);
   assert.ok(sql.includes(`(${quote(entered)},${quote(canonical)})`)||sql.includes(`(${quote(entered)},${quote(canonical)},${quote(language)})`),`missing server pair ${language}: ${entered} -> ${canonical}`);
  }
- const alignment=readFileSync(new URL("20261219130000_written_answer_policy_sql_alignment.sql",dir),"utf8");
+ const alignment=readFileSync(new URL("20261219135233_written_answer_policy_sql_alignment.sql",dir),"utf8");
  for(const marker of ["written_surface","written_fold","written_near_miss","matches_minor_spelling","grade_written","p_strict","'el','tu','mi','si','te','se','de','me','aun'"])assert.ok(alignment.includes(marker),marker);
  // Recall is no longer gated on the adaptive policy; strict keeps the exact surface.
  assert.doesNotMatch(alignment,/activity_policy='adaptive-v1' and v_key\.kind='recall'[\s\S]{0,200}island_minor_spelling/);

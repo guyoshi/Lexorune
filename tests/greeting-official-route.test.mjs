@@ -51,7 +51,7 @@ test("ES-MX is not activated by drag: frozen in client routing, server bank and 
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
  assert.match(read("src/lib/world-adapter-views.tsx"),/isGreetingOfficialLocale/);
  assert.match(read("supabase/functions/island-revised-learning/index.ts"),/locale_frozen/);
- const migration=read("supabase/migrations/20261219120000_greeting_official_route.sql");
+ const migration=read("supabase/migrations/20261219135223_greeting_official_route.sql");
  assert.match(migration,/official revised greeting route only/);
  assert.match(migration,/p_phase='island\.greet' and p_locale='es-MX'/);
  assert.doesNotMatch(migration,/delete from|drop table/i);
