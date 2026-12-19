@@ -17,8 +17,9 @@ export function transportReason(t:Transport,en:boolean){return t==="manual"?(en?
 export function useExchangePreferences(adventure:Adventure){
  const [prefs,setPrefs]=useState<Preferences>(defaultPreferences),[ready,setReady]=useState(false),[error,setError]=useState(false),[memoryError,setMemoryError]=useState(false),[revision,setRevision]=useState<number|null>(null);
  useEffect(()=>{let alive=true;setReady(false);setError(false);setMemoryError(false);setRevision(null);setPrefs(defaultPreferences);const client=supabase;if(!client){setError(true);return;}
- void(async()=>{try{const [r,m]=await Promise.all([client.from("ai_exchange_preferences").select(fields).eq("adventure_id",adventure.id).maybeSingle(),readAccountMemory(adventure.user_id).then(data=>({data,failed:false}),()=>({data:null,failed:true}))]);if(!alive)return;if(r.error){setError(true);return;}setPrefs(mergeAccountMemory((r.data as Pick<Preferences,"transport"|"github_repository">|null)??defaultPreferences,m.data));setRevision(m.data?.revision??null);setMemoryError(m.failed);setReady(true);}catch{if(alive)setError(true);}})();
- return()=>{alive=false;};},[adventure.id,adventure.user_id]);
+ const timer=setTimeout(()=>{if(alive){alive=false;setError(true);}},8000);
+ void(async()=>{try{const [r,m]=await Promise.all([client.from("ai_exchange_preferences").select(fields).eq("adventure_id",adventure.id).maybeSingle(),readAccountMemory(adventure.user_id).then(data=>({data,failed:false}),()=>({data:null,failed:true}))]);if(!alive)return;if(r.error){setError(true);return;}setPrefs(mergeAccountMemory((r.data as Pick<Preferences,"transport"|"github_repository">|null)??defaultPreferences,m.data));setRevision(m.data?.revision??null);setMemoryError(m.failed);setReady(true);}catch{if(alive)setError(true);}finally{clearTimeout(timer);}})();
+ return()=>{alive=false;clearTimeout(timer);};},[adventure.id,adventure.user_id]);
  return {prefs,setPrefs,ready,error,memoryError,revision,setRevision};
 }
 export function ExchangePreferences({adventure,onExit}:{adventure:Adventure;onExit:()=>void}){

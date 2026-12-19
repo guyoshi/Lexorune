@@ -20,6 +20,7 @@ import type {LexoLine,LexoContext} from "./lib/lexo-lines";
 import {firstDayGoal} from "./lib/daily-journey";
 import {goalLexoLine} from "./lib/goal-context";
 import {RuneCompanion} from "./RuneCompanion";
+import {LexoLoading} from "./LexoTransition";
 import {synchroniseGreeting} from "./lib/lexo-sync";
 export function LexoGreeting({profile,adventure,data,worldId,owner=false,action,onChat}:{onChat?:()=>void;action?:ReactNode;profile:Profile;adventure:Adventure;data:JourneyOverview|null;worldId?:string;owner?:boolean}){
  const {locale}=useUi(),{prefs,ready,error,memoryError,revision}=useExchangePreferences(adventure),[line,setLine]=useState<LexoLine|null>(null),[date,setDate]=useState(()=>new Date());
@@ -28,7 +29,8 @@ export function LexoGreeting({profile,adventure,data,worldId,owner=false,action,
  const scope=adventure.id+":"+adventure.target_locale,day=date.toDateString(),interest=ready&&prefs.personalisation_consent?prefs.interest:null,interestDetail=ready&&prefs.personalisation_consent?prefs.interest_detail:null;
  const [slotCache,setSlotCache]=useState<{user:string;revision:number;rows:ActivityFragment[]}|null>(null);
  const consent=ready&&!error&&!memoryError&&!!prefs.personalisation_consent;
- useEffect(()=>{let alive=true;setSlotCache(null);if(!consent||revision===null||!supabase)return;void supabase.from("learner_personal_slots").select("fact,locale,fragment,fact_revision").eq("user_id",adventure.user_id).eq("fact_revision",revision).then(r=>{if(alive&&!r.error)setSlotCache({user:adventure.user_id,revision,rows:(r.data??[]) as ActivityFragment[]});});return()=>{alive=false;};},[consent,revision,adventure.user_id]);
+ const slotsPending=consent&&revision!==null&&!!supabase&&!(slotCache?.user===adventure.user_id&&slotCache.revision===revision);
+ useEffect(()=>{let alive=true;if(!consent||revision===null||!supabase)return;const user=adventure.user_id,finish=(rows:ActivityFragment[])=>{if(alive){alive=false;clearTimeout(timer);setSlotCache({user,revision,rows});}};const timer=setTimeout(()=>finish([]),8000);void Promise.resolve(supabase.from("learner_personal_slots").select("fact,locale,fragment,fact_revision").eq("user_id",user).eq("fact_revision",revision)).then(r=>finish(r.error?[]:(r.data??[]) as ActivityFragment[])).catch(()=>finish([]));return()=>{alive=false;clearTimeout(timer);};},[consent,revision,adventure.user_id]);
  const specific=prefs.personal_memory?.interests;
  const activities=personalActivityLines({consent,revision,interests:specific,ui:locale,target:adventure.target_locale,cache:slotCache?.user===adventure.user_id&&slotCache.revision===revision?slotCache.rows:[]});
  const eraInterest=interest??(specific?.split("; ").some(f=>localActivityFragment(f,"pt-BR")==="ouvir música")?"music":specific?.split("; ").some(f=>localActivityFragment(f,"pt-BR")==="estudar")?"study":null);
@@ -36,14 +38,20 @@ export function LexoGreeting({profile,adventure,data,worldId,owner=false,action,
  const personalKey=JSON.stringify(personalLines.map(x=>[x.id,x.text,x.targetText]));
  const ctx:LexoContext={worldId,dueCount:firstDayGoal(data?.completed,data?.lessonsToday)?0:data?.dueCount??0,locale,country:countryCode(profile.residence_country||profile.origin_country),birthDate:profile.birth_date,interest,interestDetail,practised:data?.practised??[],completed:data?.completed??0,target:adventure.target_locale,immersionIds:data?.immersionIds??[],personalLines};
  useEffect(()=>{const refresh=()=>setDate(new Date());const t=setInterval(refresh,60000);window.addEventListener("focus",refresh);document.addEventListener("visibilitychange",refresh);return()=>{clearInterval(t);window.removeEventListener("focus",refresh);document.removeEventListener("visibilitychange",refresh);};},[]);
- useEffect(()=>{if(!data||!ready&&!error){const fallbackScope=scope+":fallback";const picked=selectLine(ctx,date,scope,readLineState(fallbackScope,locale));saveLineState(fallbackScope,locale,picked.state);setLine(picked.line);return;}
-  let alive=true;const local=()=>{const imports=readImportedLines(scope,locale).filter(x=>x.category!=="interest"||!!prefs.personalisation_consent);const picked=selectLine(ctx,date,scope,readLineState(scope,locale),imports);saveLineState(scope,locale,picked.state);if(alive)setLine(picked.line);};
-  const sync=()=>{void synchroniseGreeting(adventure,ctx,new Date(),!!prefs.personalisation_consent,owner&&ready&&!error).then(line=>{if(alive)setLine(line);}).catch(()=>{if(alive)local();});};sync();window.addEventListener("focus",sync);return()=>{alive=false;window.removeEventListener("focus",sync);};
- },[scope,worldId,locale,day,owner,profile.birth_date,profile.residence_country,profile.origin_country,interest,interestDetail,!!prefs.personalisation_consent,ready,error,data?.completed,data?.dueCount,data?.practised.map(x=>x.id+":"+x.practisedAt).join(","),data?.immersionIds?.join(","),personalKey]);
+ // The first visible line is chosen only once its real context is available.
+ // A failed request may use a final local line, never a provisional one.
+ useEffect(()=>{if((!ready&&!error)||slotsPending)return;
+  let alive=true,sequence=0,timer:ReturnType<typeof setTimeout>|undefined;
+  const local=(fallback=false)=>{const key=fallback?scope+":fallback":scope;const imports=fallback?[]:readImportedLines(scope,locale).filter(x=>x.category!=="interest"||consent);const picked=selectLine(ctx,date,scope,readLineState(key,locale),imports);saveLineState(key,locale,picked.state);if(alive)setLine(picked.line);};
+  if(!data||error){local(true);return;}
+  const sync=()=>{const seq=++sequence;if(timer!==undefined)clearTimeout(timer);let settled=false;const finish=(next?:LexoLine)=>{if(!alive||seq!==sequence||settled)return;settled=true;if(timer!==undefined)clearTimeout(timer);if(next)setLine(next);else local();};timer=setTimeout(()=>finish(),8000);void synchroniseGreeting(adventure,ctx,new Date(),consent,owner&&ready&&!error).then(next=>finish(next)).catch(()=>finish());};
+  sync();window.addEventListener("focus",sync);return()=>{alive=false;if(timer!==undefined)clearTimeout(timer);window.removeEventListener("focus",sync);};
+ },[scope,worldId,locale,day,owner,profile.birth_date,profile.residence_country,profile.origin_country,interest,interestDetail,consent,ready,error,slotsPending,data?.completed,data?.lessonsToday,data?.dueCount,data?.practised.map(x=>x.id+":"+x.practisedAt).join(","),data?.immersionIds?.join(","),personalKey]);
  // Keep language discoveries, immersion, important occasions and owner controls intact.
  // Only compact long ordinary greetings on small screens; the original remains one tap away.
  useEffect(()=>{if(!data?.recoveries?.length||!line||["birthday","holiday","discovery"].includes(line.category))return;const row=claimRecovery(recoverySeenKey(adventure.id,adventure.target_locale),data.recoveries,new Date());if(row){const item=data.recoveries.find(x=>x.id===row.id);if(item)setRecovery({scope:scope+":"+locale+":"+day,message:recoveryMessage(row,item.phrase,locale==="en-GB")});}},[scope,locale,day,line?.category,data?.recoveries?.map(r=>r.id).join(",")]);
  useEffect(()=>{if(!data||!line||line.immersion||line.phrase||["birthday","holiday","discovery"].includes(line.category)||recovery?.scope===scope+":"+locale+":"+day)return;const milestone=goalProgress(adventure.goal,data.route,data.approvals,date);if(milestone&&claimLivingMessage(scope,"goal:"+milestone.id,date))setGoalRecognition({scope:scope+":"+locale+":"+day,message:milestone.message[locale==="en-GB"?1:0]});},[scope,locale,day,adventure.goal,data?.approvals,line?.id,recovery?.scope]);
+ if(!line)return <LexoLoading/>;
  const goalLine=data&&data.completed===0?goalLexoLine(adventure.goal,adventure.goal_detail,locale):null;
  if(recovery?.scope===scope+":"+locale+":"+day&&!["birthday","holiday","discovery"].includes(line?.category??""))return <RuneCompanion onPortraitClick={owner?onChat:undefined} action={action} face="happy" say={recovery.message}/>;
  if(goalRecognition?.scope===scope+":"+locale+":"+day&&line&&!line.immersion&&!line.phrase&&!["birthday","holiday","discovery"].includes(line.category))return <RuneCompanion onPortraitClick={owner?onChat:undefined} action={action} face="happy" say={goalRecognition.message}/>;

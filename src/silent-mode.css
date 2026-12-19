@@ -4,3 +4,6 @@
 .silent-intro-backdrop{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px}
 .silent-intro{background:var(--surface,#fff);color:var(--ink,#2b2433);border-radius:18px;padding:20px;max-width:320px;text-align:center;display:grid;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .silent-intro-art{font-size:2.6rem}.silent-intro p{margin:0;font-size:.92rem}
+
+/* Home header: flag, silent mode, account menu. Keep the two buttons aligned and the error out of the row. */
+.account-menu .silent-toggle-wrap{position:relative}.account-menu .silent-toggle{width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;box-shadow:none}.account-menu .silent-toggle-wrap>small{position:absolute;top:calc(100% + 5px);right:0;width:max-content;max-width:180px;padding:5px 8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;z-index:5}.signed-in .brand .header-flag img{width:24px;height:18px}.account-menu:has(.silent-toggle-wrap){gap:6px}.account-menu:has(.silent-toggle-wrap) .header-flag{margin-right:0}
