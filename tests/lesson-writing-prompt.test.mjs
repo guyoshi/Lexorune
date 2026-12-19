@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {islandReferenceLessons,referenceActivities,referencePrompt} from "../src/lib/worlds/island/reference-lessons.ts";
 import {contextualGreetingActivities,contextualGreetingPrompt} from "../src/lib/worlds/island/greeting-activities.ts";
-import {greetingActivities,greetingPrompt,compactGreetingActivities,compactGreetingPrompt} from "../src/lib/worlds/island/greet-next.ts";
+import {greetingBankActivities,greetingPrompt,greetingPracticePrompt} from "../src/lib/worlds/island/greet-next.ts";
 import {productionCue} from "../src/lib/learning-cues.ts";
 import {support} from "../src/lib/study/core.ts";
 import {phaseBetaBank,phaseBetaPublicTask} from "../supabase/functions/_shared/phase-beta.ts";
@@ -30,7 +30,7 @@ test("greeting writing steps name the situation and the taught meaning; choices 
   if(a.kind==="recall"){if(sameLanguage(locale,ui))assert.ok(!prompt.includes(" · "),label);else assert.ok(prompt.endsWith(meaning(a.chunk,ui)),label);}
   else assert.ok(!prompt.includes(" · "),"reading and listening prompts stay situational: "+label);
  }
- for(const locale of locales)for(const mode of modes)for(const [bank,prompt] of [[greetingActivities,greetingPrompt],[compactGreetingActivities,compactGreetingPrompt]])for(const a of bank(locale,mode))for(const ui of uis){
+ for(const locale of locales)for(const mode of modes)for(const prompt of [greetingPrompt,greetingPracticePrompt])for(const a of greetingBankActivities(locale,mode,"test"))for(const ui of uis){
   const text=prompt(locale,mode,a,ui),label=[locale,mode,ui,a.kind,a.chunk.id].join(" ");
   if(a.kind==="recall"){if(!sameLanguage(locale,ui))assert.ok(text.endsWith(meaning(a.chunk,ui)),label);}
   else assert.ok(!text.endsWith(meaning(a.chunk,ui)),label);

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {researchQueries} from "../src/lib/native-examples.ts";
 import {createEditorialDraft,importEditorialDrafts,editorialDraftKey,greetingMediaQueue} from "../src/lib/native-media-research.ts";
-const row=researchQueries("es-ES","island.greet","candidate")[0];
+const row=researchQueries("es-ES","island.greet","official")[0];
 const draft=createEditorialDraft(row,"https://example.org/clip","Verify licence and speaker.");
 const wrap=drafts=>JSON.stringify({schema:"lexorune-native-editorial-v1",status:"research-only",queue:greetingMediaQueue(),drafts});
 test("editorial export can be restored without promoting candidates",()=>{

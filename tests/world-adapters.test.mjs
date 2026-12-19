@@ -34,7 +34,6 @@ test("capabilities preserve the former world branches exactly",()=>{
  assert.deepEqual(worldAdapterById.forest.officialGuardian,{phaseId:"forest.boss",locales:["en-GB","en-US","es-ES"],world:"forest"});
  assert.deepEqual(worldAdapterById.island.officialGuardian,{phaseId:"island.boss",locales:["en-GB","en-US","es-ES","es-MX"]});
  assert.equal(worldAdapterById.village.officialGuardian,undefined);
- assert.equal(worldAdapterById.island.greetingGatePhase,"island.greet");
  assert.equal(worldAdapterById.island.firstLessonPhase,"island.greet");
  assert.equal(worldAdapterById.island.bossPhase,"island.boss");
  assert.deepEqual(worldAdapterById.island.revisedLessonsLocales,["en-GB","en-US","es-ES","es-MX"]);
@@ -42,7 +41,7 @@ test("capabilities preserve the former world branches exactly",()=>{
  assert.equal(worldAdapterById.island.guardianFeedback.readingPhase,"island.book");
  for(const id of ["village","forest"]){
   const a=worldAdapterById[id];
-  assert.equal(a.greetingGatePhase,undefined);assert.equal(a.firstLessonPhase,undefined);
+  assert.equal(a.firstLessonPhase,undefined);
   assert.equal(a.bossPhase,undefined);assert.equal(a.revisedLessonsLocales,undefined);
   assert.equal(a.guardianFeedback,undefined);assert.equal(a.lexicalSets,undefined);assert.equal(a.languageNote,undefined);
  }
@@ -74,7 +73,7 @@ test("controller consumes the adapter without world-name branches",()=>{
  assert.doesNotMatch(c,/"(island|village|forest)\./);
  assert.doesNotMatch(c,/startsWith\("(island|village|forest)/);
  assert.doesNotMatch(c,/\b(village|forest)\b/);
- assert.doesNotMatch(c,/VillageStageScene|village-study|forest-study|OfficialGuardian|GreetingRevisionGate|IslandRevisedLessons/);
+ assert.doesNotMatch(c,/VillageStageScene|village-study|forest-study|OfficialGuardian|IslandRevisedLessons/);
  assert.match(c,/const adapter=adapterForPhase\(phaseId\)/);
  assert.match(c,/adapter\.prompt\(/);
  assert.match(c,/<WorldStageScene adapter=\{adapter\}/);
@@ -84,6 +83,6 @@ test("controller consumes the adapter without world-name branches",()=>{
  const views=read("src/lib/world-adapter-views.tsx");
  assert.match(views,/stageScenes:Record<string,typeof VillageStageScene>=\{village:VillageStageScene\}/);
  assert.match(views,/adapter\.officialGuardian/);
- assert.match(views,/adapter\.greetingGatePhase/);
+ assert.match(views,/isGreetingOfficialLocale/);
  assert.match(views,/adapter\.revisedLessonsLocales/);
 });

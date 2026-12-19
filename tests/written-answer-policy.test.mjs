@@ -80,3 +80,21 @@ test("every lesson surface shares the single policy",()=>{
  assert.equal(gradeActivity(slow,"es-ES","Más despaio por favor"),"correct");
  assert.equal(Object.keys(writtenPairs).sort().join(","),"en,es");
 });
+
+test("server SQL spelling key mirrors the client policy (I-104)",async()=>{
+ const {readFileSync,readdirSync}=await import("node:fs");
+ const dir=new URL("../supabase/migrations/",import.meta.url);
+ const sql=readdirSync(dir).filter(f=>f.endsWith(".sql")).sort().map(f=>readFileSync(new URL(f,dir),"utf8")).join("\n");
+ const quote=s=>"'"+s.replaceAll("'","''")+"'";
+ // Every reviewed client pair is seeded on the server (historical seed or I-104 migration).
+ for(const [language,pairs] of Object.entries(writtenPairs))for(const [wrong,right] of pairs){
+  const entered=writtenSurface(wrong),canonical=writtenSurface(right);
+  assert.ok(sql.includes(`(${quote(entered)},${quote(canonical)})`)||sql.includes(`(${quote(entered)},${quote(canonical)},${quote(language)})`),`missing server pair ${language}: ${entered} -> ${canonical}`);
+ }
+ const alignment=readFileSync(new URL("20261219130000_written_answer_policy_sql_alignment.sql",dir),"utf8");
+ for(const marker of ["written_surface","written_fold","written_near_miss","matches_minor_spelling","grade_written","p_strict","'el','tu','mi','si','te','se','de','me','aun'"])assert.ok(alignment.includes(marker),marker);
+ // Recall is no longer gated on the adaptive policy; strict keeps the exact surface.
+ assert.doesNotMatch(alignment,/activity_policy='adaptive-v1' and v_key\.kind='recall'[\s\S]{0,200}island_minor_spelling/);
+ const regression=readFileSync(new URL("../supabase/tests/spelling_memory_regression.sql",import.meta.url),"utf8");
+ for(const marker of ["grade_written('Um momento por favor'","grade_written('I need watter'","'si','[\"sí\"]'","true) where result='incorrect'"])assert.ok(regression.includes(marker),marker);
+});

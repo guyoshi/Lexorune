@@ -44,7 +44,7 @@ test("strict projection refuses missing, duplicate, foreign, browser, assisted a
  for(const rows of [[],[row,row],[{...row,runId:"foreign"}],[{...row,locale:"en-US"}],[{...row,observation:{...row.observation,source:"browser-asr"}}],[{...row,observation:{...row.observation,independent:false}}],[{...row,observation:{...row.observation,source:"reference-acoustic"}}],[{...row,observation:{...row.observation,verdict:"inconclusive"}}]])assert.equal(summarizeAssessment(scope,required,rows).officialEligible,false);
 });
 test("preview completion with skipped speech cannot become competence or official approval",async()=>{
- const p=createRevisionPreview("en-GB",()=>Date.parse(now),"contextual"),t=p.transport;
+ const p=createRevisionPreview("en-GB",()=>Date.parse(now)),t=p.transport;
  for(const mode of ["practice","transfer"]){let r=await t.start(mode);while(!r.completed_at){const a=resumeGreetingActivities(r)[r.cursor],answer=a.kind==="discover"?"continue":a.kind==="repeat"?"skip":a.kind==="listen"?"read:"+a.chunk.id:a.kind==="choose"?a.chunk.id:target(a.chunk,"en-GB");r=(await t.submit(r,{id:crypto.randomUUID(),run_id:r.id,revision:r.content_revision,ordinal:r.cursor,step_id:a.id},answer)).run;}if(mode==="transfer"){const report=revisionAssessmentSummary(await t.get(r));assert.equal(report.officialEligible,false);assert.equal(report.state,"needs-evidence");assert.ok(report.unassessed>0);}}
 });
 test("learner practice server only stores scoped evidence metadata, rejects browser transcript",async()=>{

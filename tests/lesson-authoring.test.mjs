@@ -7,7 +7,9 @@ const check=m=>validateLessonManifest(m,greetingAuthoringContext());
 test("Greetings manifest reflects the contextual bank and reports honest blockers",()=>{
  const m=greetingManifest(),r=check(m);assert.deepEqual(r.errors,[]);assert.equal(r.structurallyValid,true);assert.equal(r.readyForReview,false);
  assert.deepEqual(m.variants.map(v=>v.units.length),[7,7,6,6]);assert.deepEqual(m.variants.map(v=>v.media.length),[7,7,7,7]);
- for(const code of ["video","assessment"])assert.ok(r.blockers.some(x=>x.code===code),code);
+ assert.ok(r.blockers.some(x=>x.code==="video"));
+ // Etapa B: assessment integrated (official multimodal challenge), no longer a blocker.
+ assert.equal(m.assessment.status,"integrated");assert.ok(!r.blockers.some(x=>x.code==="assessment"));
  for(const v of m.variants){assert.equal(Object.keys(v.evidence).length,lessonEvidenceKeys.length);assert.equal(v.steps.filter(s=>s.stage==="celebration").length,1);}
  assert.equal(lessonManifestRegistry.filter(x=>x.id.startsWith("island.")).length,25);assert.equal(lessonManifestRegistry.filter(x=>x.id.startsWith("village.")).length,11);assert.deepEqual(reportRegisteredLesson("island.greet").report,r);assert.ok(r.blockers.some(x=>x.code==="approval"&&x.path.includes(".i099.")));
 });

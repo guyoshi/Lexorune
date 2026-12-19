@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {normaliseStudyAnswer,gradeActivity} from "../src/lib/study/core.ts";
-import {gradeCompactGreeting} from "../src/lib/worlds/island/greet-next.ts";
+import {gradeGreetingAnswer} from "../src/lib/worlds/island/greet-next.ts";
 import {referenceActivities,islandReferenceLessons} from "../src/lib/worlds/island/reference-lessons.ts";
 import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-activities.ts";
 import {assessLessonAnswer} from "../supabase/functions/_shared/lesson-assessment.ts";
@@ -32,6 +32,6 @@ test("reported courtesy lesson accepts omitted punctuation and grades um/un as s
   }
   const r=assessLessonAnswer(a,locale,"practice","Um momento por favor",bank,"practice");
   assert.equal(r.graded.result,"correct");assert.equal(r.graded.feedback_note,"spelling");assert.equal(r.graded.corrected_form,"Un momento, por favor.");assert.equal(r.assessment.orthography,"note");
-  for(const raw of ["Una momento por favor","No quiero esperar","Um momento","Um instante por favor","Um momento um favor"])assert.equal(gradeCompactGreeting(a,locale,raw).result,"incorrect");
+  for(const raw of ["Una momento por favor","No quiero esperar","Um momento","Um instante por favor","Um momento um favor"])assert.equal(gradeGreetingAnswer(a,locale,raw).result,"incorrect");
  }
 });

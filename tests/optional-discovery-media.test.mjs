@@ -11,7 +11,7 @@ test("all optional expression and postcard variants have their own traceable vid
  for(const variant of extraLocales)for(const e of extraCatalogue(variant).filter(x=>x.stageId.startsWith("island."))){
   const r=rows.find(x=>x.variant===variant&&x.chunk===e.id);
   assert.ok(r);assert.equal(r.phrase,e.entry.phrase);assert.equal(r.phase,e.stageId);
-  assert.ok(r.fallbackId);assert.ok(researchQueries(variant,e.stageId,"candidate").some(x=>x.chunk===e.id));
+  assert.ok(r.fallbackId);assert.ok(researchQueries(variant,e.stageId,"official").some(x=>x.chunk===e.id));
  }
 });
 test("short secret oral practice and video fallback do not create false core mastery",()=>{

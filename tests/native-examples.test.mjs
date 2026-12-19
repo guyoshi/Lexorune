@@ -3,19 +3,19 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {researchQueries,nativeVariants,youGlishIntegration,nativeClipFor,approvedNativeClips,transcriptContainsExpression} from "../src/lib/native-examples.ts";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
-test("native examples research follows the published and candidate greeting vocabulary",()=>{
+test("native examples research follows the legacy and official greeting vocabulary",()=>{
  for(const v of nativeVariants){
-  const legacy=researchQueries(v,"island.greet"),candidate=researchQueries(v,"island.greet","candidate");
-  assert.equal(legacy.length,3);assert.equal(candidate.length,v.startsWith("es")?6:7);
-  assert.equal(new Set(candidate.map(r=>r.chunk)).size,candidate.length);
-  for(const r of [...legacy,...candidate]){
+  const legacy=researchQueries(v,"island.greet","legacy"),official=researchQueries(v,"island.greet","official");
+  assert.equal(legacy.length,3);assert.equal(official.length,v.startsWith("es")?6:7);
+  assert.equal(new Set(official.map(r=>r.chunk)).size,official.length);
+  for(const r of [...legacy,...official]){
    const u=new URL(r.url);assert.equal(u.origin,"https://youglish.com");assert.equal(r.variant,v);
    assert.equal(decodeURIComponent(u.pathname.split("/")[2]),r.query);
    assert.equal(r.language,v.startsWith("es")?"spanish":"english");
   }
  }
- assert.equal(researchQueries("es-ES","island.greet").find(r=>r.chunk==="morning").query,"Buenos días");
- assert.deepEqual(researchQueries("es-ES","unknown"),[]);
+ assert.equal(researchQueries("es-ES","island.greet","legacy").find(r=>r.chunk==="morning").query,"Buenos días");
+ assert.deepEqual(researchQueries("es-ES","unknown","legacy"),[]);
 });
 test("no YouGlish request or learner video without reviewed media",()=>{
  assert.equal(youGlishIntegration.enabled,false);assert.equal(approvedNativeClips.length,0);

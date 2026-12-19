@@ -28,4 +28,4 @@ test("idle recorder cannot remain illuminated by a touch hover or by asynchronou
 });
 
 
-test("official speech reuses shared two-line audio controls without revealing a model",()=>{const s=read("src/GuardianIntentSpeech.tsx");assert.match(s,/AudioPracticeRows model=\{\{levels:emptyWave\}\}/);assert.match(s,/waveformFromBlob\(wav\)/);assert.match(s,/microphone=\{mic\}/);});
+test("official speech reuses shared two-line audio controls without revealing a model",()=>{const s=read("src/GuardianIntentSpeech.tsx");assert.match(s,/AudioPracticeRows model=\{\{levels:modelLevels\?\?emptyWave,button:lead/);assert.match(s,/waveformFromBlob\(wav\)/);assert.match(s,/microphone=\{mic\}/);});

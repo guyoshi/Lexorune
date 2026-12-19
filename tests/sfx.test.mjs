@@ -39,7 +39,6 @@ test("revised Greetings Studio and learner share actual graded-result sounds, no
  assert.equal(feedbackSound("note","production"),"note");
  assert.equal(feedbackSound("incorrect","recognition"),"incorrect");
  assert.match(readFileSync(new URL("src/StudioReferenceLesson.tsx",root),"utf8"),/<ReferenceLessonFlow/);
- assert.match(readFileSync(new URL("src/GreetingRevisionGate.tsx",root),"utf8"),/<ReferenceLessonFlow/);
 });
 test("village map ambience and book finish sound exist",()=>{assert.ok(existsSync(new URL("public"+sceneTracks.village.url,root)));assert.equal(sceneTracks.village.volume,sceneTracks.archipelago.volume);assert.ok(existsSync(new URL("public/audio/sfx/library-book-finish.mp3",root)));});
 

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createRevisionPreview,revisionNext,sendRevisionReceipt,revisionKnown,revisionObservations,createRevisionTransport,revisionApplications,emptyNavigation} from "../src/lib/study/revision-player.ts";
+import {createRevisionPreview,revisionNext,sendRevisionReceipt,revisionKnown,revisionObservations,revisionApplications,emptyNavigation} from "../src/lib/study/revision-player.ts";
 import {greetingLocales,resumeGreetingActivities} from "../src/lib/study/greeting-revision.ts";
 import {target} from "../src/lib/early-island.ts";
 const key=(r,a)=>({id:crypto.randomUUID(),run_id:r.id,revision:r.content_revision,ordinal:r.cursor,step_id:a.id});
@@ -9,13 +9,13 @@ for(const locale of greetingLocales)test("complete revision flow "+locale,async(
  let s=await t.status();assert.equal(revisionNext(s,emptyNavigation,p.now()),"lesson");
  await assert.rejects(t.start("transfer"),/practice required/);
  let run=await t.start("practice");
- const answer=(a)=>["discover","repeat"].includes(a.kind)?"continue":a.kind==="listen"||a.kind==="choose"?a.chunk.id:target(a.chunk,locale);
+ const answer=(a)=>a.kind==="discover"?"continue":a.kind==="repeat"?"skip":a.kind==="listen"?"read:"+a.chunk.id:a.kind==="choose"?a.chunk.id:target(a.chunk,locale);
  while(!run.completed_at){const a=resumeGreetingActivities(run)[run.cursor],k=key(run,a),old=run;const r=await sendRevisionReceipt(t,run,k,answer(a));run=r.run;
   assert.equal((await t.recover(old,k)).receipt.id,k.id);
   await assert.rejects(t.submit(old,k,answer(a)),/duplicate|stale/);
  }
  const detail=await t.get(run),known=revisionKnown(detail);assert.equal(known.length,locale.startsWith("es")?6:7);
- assert.equal(revisionObservations(detail).length,known.length*2);
+ assert.equal(revisionObservations(detail).length,known.length*2); // escrita + uma compreensão (escuta lida conta leitura) por expressão
  assert.ok(revisionObservations(detail).every(x=>["writing","recognition"].includes(x.modality)));
  s=await t.status();assert.equal(revisionNext(s,emptyNavigation,p.now()),"oral");
  assert.equal(revisionNext(s,{oral:true,create:false},p.now()),"create");
@@ -34,11 +34,4 @@ test("lost response is recovered with same UUID without a second write",async()=
  let writes=0;const interrupted={...t,submit:async(...args)=>{writes++;await t.submit(...args);throw Error("lost response");}};
  const result=await sendRevisionReceipt(interrupted,run,k,"continue");assert.equal(result.run.cursor,1);assert.equal(writes,1);
  const retry=await sendRevisionReceipt(interrupted,run,k,"continue",true);assert.equal(retry.receipt.id,k.id);assert.equal(writes,1);
-});
-test("real transport uses scoped status and rejects mismatched payloads",async()=>{
- const p=createRevisionPreview("en-GB"),run=await p.transport.start("practice"),calls=[];
- const rpc=async(name,args)=>{calls.push({name,args});return {data:name==="lexorune_greeting_status_v1"?{enabled:true,runs:[run],revision_evidence:null}:{...run,target_locale:"es-ES"},error:null};};
- const t=createRevisionTransport(rpc,"adventure-a","en-GB");assert.equal((await t.status()).runs[0].id,run.id);
- assert.deepEqual(calls[0].args,{p_adventure_id:"adventure-a",p_target_locale:"en-GB",p_contract:"greeting-revision-v1"});
- await assert.rejects(t.start("practice"),/invalid revision run/);
 });

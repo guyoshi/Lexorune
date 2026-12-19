@@ -9,6 +9,8 @@ const payload=(text,language,no_speech_prob=.02)=>({text,language,duration:1.4,s
 test("one authored phase bank covers four independent modalities, taught scope and both stages",async()=>{
  assert.equal(phaseBetaPhases.length,10);
  for(const phase of phaseBetaPhases)for(const locale of locales)for(const mode of modes){
+  // ES-MX frozen: official Cumprimentos challenge does not serve it (Etapa B).
+  if(phase==="island.greet"&&locale==="es-MX"){assert.throws(()=>phaseBetaBank(phase,locale,mode),/locale_frozen/);continue;}
   const bank=phaseBetaBank(phase,locale,mode);assert.equal(new Set(bank.map(t=>t.modality)).size,4);
   assert.match(await phaseBetaHash(bank),/^[a-f0-9]{64}$/);
   for(const [i,t] of bank.entries()){
