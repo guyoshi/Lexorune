@@ -18,7 +18,7 @@ export const villageDialogues:Record<string,DialogueTurn[]>={
  "village.presentforms":[s(["v-you-work"],["v-i-work"],"Você trabalha aqui.","You work here."),s(["v-plural-q"],["v-we-speak"],"Você e seus amigos falam espanhol.","You and your friends speak Spanish."),s([],["v-she-lives"],"Apresente Ana: ela mora em Madri.","Introduce Ana: she lives in Madrid."),s(["how"],["fine"],"Antes de falar de Ana, responda como você está.","Before talking about Ana, answer how you are.")],
  "village.profile":[s(["v-cook"],["v-profile-help","v-yes-can"],"Sua personagem cozinha, mas não dirige.","Your character cooks but cannot drive."),s([],["v-profile-name"],"Apresente Leo em primeira pessoa.","Introduce Leo in the first person."),s([],["v-welcome"],"Dê boas-vindas a um novo morador.","Welcome a new male resident."),s(["your-name"],["my-name"],"Antes de apresentar Leo, diga seu próprio nome.","Before introducing Leo, say your own name.")]
 };
-type Composition={cue:Bilingual;first:string[];second:string[];distinct?:boolean};
+type Composition={cue:Bilingual;first:string[];second:string[];distinct?:boolean;labels?:readonly [Bilingual,Bilingual]};
 const c=(pt:string,en:string,first:string[],second:string[]):Composition=>({cue:b(pt,en),first,second});
 export const villageCompositions:Record<string,Composition>={
  "village.identity":c("Declare sua origem brasileira e pergunte a origem do interlocutor.","State your Brazilian origin and ask where the other person is from.",["v-origin"],["v-origin-q"]),

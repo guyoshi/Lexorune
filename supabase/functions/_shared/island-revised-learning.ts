@@ -1,6 +1,6 @@
 // Server-owned practice contract. This is not a curriculum approval or Guardian contract.
 import {islandReferenceLessons,referenceLesson,referenceActivities,referenceRevisionFor,referenceChunks} from "../../../src/lib/worlds/island/reference-lessons.ts";
-import {contextualGreetingActivities,contextualGreetingRevision} from "../../../src/lib/worlds/island/greeting-context.ts";
+import {contextualGreetingActivities,contextualGreetingRevision} from "../../../src/lib/worlds/island/greeting-activities.ts";
 import {greetingSegments} from "../../../src/lib/worlds/island/greet-next.ts";
 import {assessLessonAnswer} from "./lesson-assessment.ts";
 import {assessmentRevision,summarizeAssessment} from "./assessment-evidence.ts";

@@ -126,25 +126,77 @@ const addedNotes:Record<string,Bilingual>={
  "police":b("Solicite contato com a polícia; não confunda com atendimento médico.","Request the police rather than medical assistance."),
  "emergency":b("Comunique a urgência da situação, sem especificar um serviço errado.","Communicate the emergency without specifying the wrong service.")
 };
+
+// Authored per-lesson catalogue data in the common format. Any lesson may
+// declare confusions, guide lines, achievement groups and a feedback
+// profile here; no lesson owns a separate feedback module or format.
+type AuthoredConfusion=Confusion&{feedbackEs?:Bilingual};
+const authoredRetry=b("Observe a situação na próxima tentativa.","Notice the situation on your next attempt.");
+const authoredConfusions:Record<string,AuthoredConfusion>={
+ hello:{trigger:b("Cumprimento geral e horário.","General and time-specific greetings."),feedback:b("Para um cumprimento geral, não é preciso indicar o horário.","A general greeting need not refer to the time."),retry:authoredRetry},
+ morning:{trigger:b("Chegada de manhã e desejo de bom dia.","Morning arrival and wishing someone a good day."),feedback:b("Na chegada de manhã, cumprimente pelo horário. Ao sair, você pode desejar um bom dia.","On arrival in the morning, greet for the time. On leaving, you can wish someone a good day."),retry:authoredRetry},
+ "greet-afternoon":{trigger:b("Manhã e tarde.","Morning and afternoon."),feedback:b("Observe o horário: aqui é tarde, não manhã.","Notice the time: it is afternoon, not morning."),retry:authoredRetry},
+ "greet-evening":{trigger:b("Chegada e despedida à noite.","Arrival and departure at night."),feedback:b("Good evening é para a chegada; good night normalmente é despedida.","Good evening is for arrival; good night is normally a farewell."),retry:authoredRetry},
+ "greet-night":{trigger:b("Chegada e despedida à noite.","Arrival and departure at night."),feedback:b("Good night normalmente é despedida, não cumprimento na chegada.","Good night is normally a farewell, not an arrival greeting."),feedbackEs:b("Buenas noches funciona na chegada e na despedida à noite.","Buenas noches works for both arrival and departure at night."),retry:authoredRetry},
+ bye:{trigger:b("Cumprimento e despedida.","Greeting and farewell."),feedback:b("Aqui a conversa terminou: use uma despedida geral.","The conversation has ended: use a general farewell."),retry:authoredRetry},
+ "greet-day":{trigger:b("Cumprimento de manhã e desejo de bom dia.","Morning greeting and wishing someone a good day."),feedback:b("Ao sair, você quer desejar que a pessoa tenha um bom dia.","On leaving, you want to wish the person a good day."),retry:authoredRetry}
+};
+export function authoredConfusion(chunkId:string,variant:TargetLocale):Confusion|undefined{
+ const c=Object.hasOwn(authoredConfusions,chunkId)?authoredConfusions[chunkId]:undefined;if(!c)return;
+ return c.feedbackEs&&variant.startsWith("es")?{trigger:c.trigger,feedback:c.feedbackEs,retry:c.retry}:{trigger:c.trigger,feedback:c.feedback,retry:c.retry};
+}
+export type GuideStage="intro"|"apply"|"practiceDone"|"verified"|"partial"|"preview";
+type FeedbackProfile={inconclusive?:Bilingual;spelling:Bilingual;readingListen:{text:Bilingual;onlyCorrect:boolean};chosenPrefix:boolean;recall?:Bilingual;noteKinds:"all"|"choose-listen"};
+const defaultFeedbackProfile:FeedbackProfile={spelling:b("A expressão foi reconhecida. Confira a grafia e os acentos no modelo.","The phrase was recognised. Check spelling and accents in the model."),readingListen:{text:b("A alternativa em texto não verifica sua escuta.","The text alternative does not verify your listening."),onlyCorrect:false},chosenPrefix:true,noteKinds:"all"};
+export type AuthoredLessonGuide={fixedLinePrefix?:string;lines:Partial<Record<GuideStage,Bilingual>>;achievementGroups?:readonly (readonly string[])[];feedback?:FeedbackProfile};
+export const authoredLessonGuides:Record<string,AuthoredLessonGuide>={
+ "island.greet":{fixedLinePrefix:"lesson:greet",achievementGroups:[["hello","morning","greet-afternoon","greet-evening"],["bye","greet-day"]],
+  lines:{
+   intro:b("Vamos conhecer alguém! Primeiro, observe e ouça; depois, experimente falar.","Let's meet someone! First, look and listen; then try speaking."),
+   apply:b("Agora vamos usar essas expressões numa conversa.","Now let's use these phrases in a conversation."),
+   practiceDone:b("Boa! Você praticou cumprimentos e despedidas. Agora é com você.","Nice! You've practised greetings and farewells. Now it's your turn."),
+   verified:b("Você já consegue cumprimentar e se despedir sozinho!","You can now greet people and say goodbye on your own!"),
+   partial:b("Cada tentativa ajuda. Continue praticando o que ainda falta verificar.","Every attempt helps. Keep practising what still needs checking."),
+   preview:b("Este teste mostra o percurso, não comprova domínio real.","This preview shows the journey; it does not establish real mastery.")
+  },
+  feedback:{inconclusive:b("Não deu para conferir esta resposta. Isso não significa que você errou: compare com o exemplo.","We could not check this answer. Compare it with the example and carry on."),spelling:b("A expressão foi reconhecida. Observe a grafia e os acentos no modelo.","The phrase was recognised. Notice the spelling and accents in the model."),readingListen:{text:b("Você reconheceu pelo texto; a escuta ainda não foi verificada.","You recognised the text; listening has not been checked."),onlyCorrect:true},chosenPrefix:false,recall:b("Não foi possível confirmar esta forma. Compare com o modelo e a situação.","This form could not be confirmed. Compare it with the model and the situation."),noteKinds:"choose-listen"}}
+};
 export function referenceConfusion(chunk:CoreChunk,variant:TargetLocale):Confusion{
  const id=chunk.id.replace(/^island-ref-/,"");
+ const authored=authoredConfusion(id,variant);if(authored)return authored;
  const feedback=notes[id]??(variant==="es-MX"?undefined:addedNotes[id])??(variant!=="es-MX"&&/^(one|two|three|four|five|six|seven|eight|nine|ten)$/.test(id)?b("Observe o valor ou a sequência solicitada; não troque por um número vizinho.","Check the requested value or sequence; do not substitute a neighbouring number."):undefined)??b("Observe a intenção da situação: "+chunk.context.pt,"Notice the intended action: "+chunk.context.en);
  return {trigger:b("Confusão de função ou significado: "+chunk.meaning.pt,"Confusion of function or meaning: "+chunk.meaning.en),feedback,retry:b("Compare a expressão com a situação e tente novamente.","Compare the phrase with the situation and try again.")};
 }
-export function referenceFeedback(a:EarlyActivity,variant:TargetLocale,answer:string,receipt:{result:"correct"|"incorrect"|"ungraded";feedback_note?:string|null;observed_modality?:string;assessment?:{verdict?:string}|null}):Bilingual|undefined{
- if(receipt.feedback_note==="spelling")return b("A expressão foi reconhecida. Confira a grafia e os acentos no modelo.","The phrase was recognised. Check spelling and accents in the model.");
- if(receipt.observed_modality==="reading"&&a.kind==="listen")return b("A alternativa em texto não verifica sua escuta.","The text alternative does not verify your listening.");
+// Receipt is authoritative. Select explanation only, never re-grade.
+export function referenceFeedback(a:EarlyActivity,variant:TargetLocale,answer:string,receipt:{result:"correct"|"incorrect"|"ungraded";feedback_note?:string|null;observed_modality?:string;assessment?:{verdict?:string}|null},lessonId?:string):Bilingual|undefined{
+ const profile=(lessonId&&Object.hasOwn(authoredLessonGuides,lessonId)?authoredLessonGuides[lessonId].feedback:undefined)??defaultFeedbackProfile;
+ if(receipt.assessment?.verdict==="inconclusive"&&profile.inconclusive)return profile.inconclusive;
+ if(receipt.feedback_note==="spelling")return profile.spelling;
+ if(receipt.observed_modality==="reading"&&a.kind==="listen"&&(!profile.readingListen.onlyCorrect||receipt.result==="correct"))return profile.readingListen.text;
  if(receipt.assessment?.verdict==="inconclusive"||receipt.result==="ungraded")return;
  if(receipt.result!=="incorrect")return;
  const note=referenceConfusion(a.chunk,variant).feedback;
  const chosen=a.options.find(o=>o.id===answer&&o.id!==a.chunk.id);
- if(chosen)return b("Você escolheu “"+target(chosen,variant)+"”. "+note.pt,"You chose “"+target(chosen,variant)+"”. "+note.en);
- if(a.kind==="recall")return b("Compare sua resposta com o modelo. "+note.pt,"Compare your answer with the model. "+note.en);
- return note;
+ if(profile.chosenPrefix&&chosen)return b("Você escolheu “"+target(chosen,variant)+"”. "+note.pt,"You chose “"+target(chosen,variant)+"”. "+note.en);
+ if(a.kind==="recall")return profile.recall??b("Compare sua resposta com o modelo. "+note.pt,"Compare your answer with the model. "+note.en);
+ if(chosen&&(profile.noteKinds==="all"||a.kind==="choose"||a.kind==="listen"))return note;
+ if(profile.noteKinds==="all")return note;
 }
-export function referenceGuide(id:string,stage:"intro"|"apply"|"practiceDone"):Bilingual{
+export function referenceGuide(id:string,stage:GuideStage):Bilingual{
+ const authored=Object.hasOwn(authoredLessonGuides,id)?authoredLessonGuides[id].lines[stage]:undefined;if(authored)return authored;
+ if(stage==="verified")return b("Conquista depende de evidência independente.","Achievement requires independent evidence.");
+ if(stage==="partial")return b("Cada tentativa ajuda. Continue praticando o que ainda falta verificar.","Every attempt helps. Keep practising what still needs checking.");
+ if(stage==="preview")return b("Este teste mostra o percurso, não comprova domínio real.","This preview shows the journey; it does not establish real mastery.");
  const lesson=referenceLesson(id);if(!lesson)throw Error("unknown reference lesson");
  if(stage==="intro")return b("Hoje: "+lesson.objective.pt+" Observe a situação, ouça e experimente falar.","Today: "+lesson.objective.en+" Look at the situation, listen and try speaking.");
  if(stage==="apply")return b("Agora use o que acabou de praticar em outra situação.","Now use what you've just practised in another situation.");
  return b("Boa prática! Agora vamos recuperar expressões anteriores.","Good practice! Now let's recall earlier phrases.");
+}
+type Observation={result:string;observed_modality?:string;chunkId:string;matched:boolean};
+export function referenceAchievement(lessonId:string,observations:readonly Observation[],authority:"official"|"practice"|"preview"):Bilingual{
+ if(authority==="preview")return referenceGuide(lessonId,"preview");
+ if(authority!=="official")return referenceGuide(lessonId,"partial");
+ const groups=Object.hasOwn(authoredLessonGuides,lessonId)?authoredLessonGuides[lessonId].achievementGroups:undefined;
+ const verified=observations.filter(o=>o.matched&&o.result==="correct"&&o.observed_modality==="speaking");
+ return groups?.length&&groups.every(group=>verified.some(o=>group.includes(o.chunkId)))?referenceGuide(lessonId,"verified"):referenceGuide(lessonId,"partial");
 }

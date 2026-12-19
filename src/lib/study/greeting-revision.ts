@@ -6,7 +6,7 @@ import {earlyPhases,studyActivities} from "../early-island.ts";
 import {greetingContentRevision,greetingActivities,compactGreetingPreviewRevision,compactGreetingActivities} from "../worlds/island/greet-next.ts";
 
 import {referenceLessonFromRevision,referenceActivities} from "../worlds/island/reference-lessons.ts";
-import {contextualGreetingRevision,contextualGreetingActivities} from "../worlds/island/greeting-context.ts";
+import {contextualGreetingRevision,contextualGreetingActivities} from "../worlds/island/greeting-activities.ts";
 
 export const legacyGreetingRevision="legacy-0.1.0";
 export const greetingRouteVersion="0.1.0";

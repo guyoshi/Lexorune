@@ -1,62 +1,26 @@
-// Isolated multimodal candidate for Studio. Keep legacy fixed-v1 IDs intact.
-import type {Bilingual,CoreChunk,EarlyActivity,EarlyPhase,StudyMode,TargetLocale} from "../../study/core.ts";
-import {normaliseStudyAnswer} from "../../study/core.ts";
-import {target} from "../../early-island.ts";
+// Village (world 2) configuration for the shared reference-activity
+// factory. Isolated multimodal candidate for Studio; legacy fixed-v1 IDs
+// stay intact. Sequencing/distractor/prompt logic lives in
+// ../shared/reference-activities.ts; this file declares only Village data.
+import type {Bilingual,CoreChunk} from "../../study/core.ts";
 import {villageActivities,villageAssessmentPrompt} from "../../village-study.ts";
-export const villageReferenceRevision="village-reference-preview-2";
+import {makeReferenceActivities} from "../shared/reference-activities.ts";
 const b=(pt:string,en:string):Bilingual=>({pt,en});
-export function villageReferenceScene(id:string){
- return ({"village.identity":"meetup","village.alphabet":"information","village.people":"meetup","village.description":"street","village.objects":"information","village.home":"map","village.ability":"meetup","village.questions":"meetup","village.agreement":"information","village.presentforms":"meetup","village.profile":"note"} as Record<string,string>)[id]??"information";
-}
-function optionsFor(c:CoreChunk,pool:readonly CoreChunk[],v:TargetLocale,i:number){
- const form=normaliseStudyAnswer(target(c,v)),meaning=normaliseStudyAnswer(c.meaning.pt);
- const candidates=pool.filter(x=>x.id!==c.id&&normaliseStudyAnswer(target(x,v))!==form&&normaliseStudyAnswer(x.meaning.pt)!==meaning);
- const offset=i%Math.max(1,candidates.length),selected=candidates.slice(offset).concat(candidates.slice(0,offset)).slice(0,2);
- selected.splice(i%(selected.length+1),0,c);return selected;
-}
 const isLetter=(c:CoreChunk)=>c.id.startsWith("v-letter-"),isNumber=(c:CoreChunk)=>c.id.startsWith("v-number-");
-export function villageReferenceActivities(phase:EarlyPhase,v:TargetLocale,mode:StudyMode):EarlyActivity[]{
- const pool=phase.chunks,make=(chunk:CoreChunk,kind:EarlyActivity["kind"],i:number,distractors:readonly CoreChunk[]=pool):EarlyActivity=>({id:phase.id+".preview2."+mode+"."+kind+"."+chunk.id,kind,chunk,options:kind==="listen"||kind==="choose"?optionsFor(chunk,distractors,v,i):[]});
- if(mode==="practice"){
-  // Introduce each group before testing; numbers/letters need recognition more
-  // than redundant translation. Every item has discovery and active retrieval.
-  const groups:CoreChunk[][]=[];
-  for(const kind of [pool.filter(isLetter),pool.filter(isNumber),pool.filter(c=>!isLetter(c)&&!isNumber(c))])for(let i=0;i<kind.length;i+=5)groups.push(kind.slice(i,i+5));
-  const result:EarlyActivity[]=[],known:CoreChunk[]=[];
-  for(const group of groups){
-   group.forEach((c,i)=>result.push(make(c,"discover",i)));
-   known.push(...group);
-   group.forEach((c,i)=>{
-    const similar=known.filter(x=>isLetter(x)===isLetter(c)&&isNumber(x)===isNumber(c));
-    if(!isLetter(c)&&!isNumber(c)||i===0)result.push(make(c,"repeat",i));
-    if(similar.length>=2)result.push(make(c,"listen",i,similar));
-    if(!isLetter(c)&&(!isNumber(c)||i===group.length-1))result.push(make(c,"recall",i));
-   });
-  }
-  return result;
- }
- const list=villageActivities(phase,mode).map(a=>a.chunk);
+const reference=makeReferenceActivities({
+ revision:"village-reference-preview-2",
+ scenes:{"village.identity":"meetup","village.alphabet":"information","village.people":"meetup","village.description":"street","village.objects":"information","village.home":"map","village.ability":"meetup","village.questions":"meetup","village.agreement":"information","village.presentforms":"meetup","village.profile":"note"},
+ isLetter,isNumber,
+ assessmentChunks:(phase,mode)=>villageActivities(phase,mode).map(a=>a.chunk),
+ assessmentPrompt:(id,chunkId,v,mode,ui)=>villageAssessmentPrompt(id,chunkId,v,mode,ui),
  // Include letter recognition in the assessment candidate, not in the old gate.
- if(phase.id==="village.alphabet"){
-  const letters=pool.filter(isLetter);
-  for(const i of mode==="transfer"?[1,15,20]:[4,12,24]){const c=letters[i];if(c)list.push(c);}
- }
- const kinds=["listen","repeat","recall","choose"] as const;
- return list.map((c,i)=>{
-  const kind=isLetter(c)?"listen":kinds[(i+(mode==="retention"?1:0))%kinds.length];
-  const similar=pool.filter(x=>isLetter(x)===isLetter(c)&&isNumber(x)===isNumber(c));
-  return make(c,kind,i,similar.length>=2?similar:pool);
- });
-}
-export function villageReferencePrompt(id:string,a:EarlyActivity,v:TargetLocale,mode:StudyMode):Bilingual{
- if(a.kind==="listen")return b("Ouça e escolha o significado.","Listen and choose the meaning.");
- if(a.kind==="discover")return b("Conheça a expressão.","Discover the phrase.");
- if(a.kind==="repeat"&&mode==="practice")return b("Ouça e repita em voz alta.","Listen and repeat aloud.");
- return b(villageAssessmentPrompt(id,a.chunk.id,v,mode,"pt-BR"),villageAssessmentPrompt(id,a.chunk.id,v,mode,"en-GB"));
-}
-// Contrast notes written for the actual functions, not a generic translation rubric.
-export function villageConfusion(c:CoreChunk,v:TargetLocale){
- const es=v.startsWith("es"),notes:Record<string,Bilingual>={
+ assessmentLetters:{phaseId:"village.alphabet",transfer:[1,15,20],retention:[4,12,24]},
+ confusionKindFeedback:{
+  letter:b("Escute o nome da letra, não um som da letra dentro de uma palavra.","Listen to the letter's name, not its sound inside a word."),
+  number:b("Recupere o valor indicado, não o número vizinho.","Retrieve the indicated number, not its neighbour.")
+ },
+ // Contrast notes written for the actual functions, not a generic translation rubric.
+ confusionNotes:es=>({
  "v-origin":b("Origem: "+(es?"ser de; não estar de.":"be from; não have."),"Origin: "+(es?"ser de, not estar de.":"be from, not have.")),
  "v-origin-q":b("Pergunte a origem, não onde a pessoa mora.","Ask about origin, not current residence."),
  "v-age":es?b("Em espanhol, a idade usa tener: tengo veinte años.","In Spanish age uses tener: tengo veinte años."):b("Em inglês a idade usa be, não have.","In English age uses be, not have."),
@@ -92,7 +56,11 @@ export function villageConfusion(c:CoreChunk,v:TargetLocale){
  "v-formal-work":b("Usted usa a terceira pessoa, não a forma de tú.","Usted uses the third person, not the tú form."),
  "v-profile-language":b("Contraste idioma falado e não falado: mantenha a negação após "+(es?"pero.":"but."),"Contrast spoken and unspoken languages: keep the negative after "+(es?"pero.":"but.")),
  "v-profile-help":b("Contraste duas habilidades: cozinhar sim, dirigir não.","Contrast two abilities: cooking yes, driving no.")
- };
- const feedback=isLetter(c)?b("Escute o nome da letra, não um som da letra dentro de uma palavra.","Listen to the letter's name, not its sound inside a word."):isNumber(c)?b("Recupere o valor indicado, não o número vizinho.","Retrieve the indicated number, not its neighbour."):notes[c.id]??b("Observe quem fala e a intenção: "+c.context.pt,"Notice the speaker and intention: "+c.context.en);
- return {trigger:c.meaning,feedback,retry:b("Compare com o modelo e tente em outro contexto.","Compare with the model and try in another context.")};
-}
+ })
+});
+export const villageReference=reference;
+export const villageReferenceRevision=reference.revision;
+export const villageReferenceScene=reference.scene;
+export const villageReferenceActivities=reference.activities;
+export const villageReferencePrompt=reference.prompt;
+export const villageConfusion=reference.confusion;

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {planPhaseLessons,practiceDependencies} from "../src/lib/adaptive-lesson-plan.ts";
 import {islandReferenceLessons,referenceActivities} from "../src/lib/worlds/island/reference-lessons.ts";
-import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-context.ts";
+import {contextualGreetingActivities} from "../src/lib/worlds/island/greeting-activities.ts";
 import {nextRequiredUnit} from "../src/lib/adaptive-knowledge.ts";
 import {curriculumConsumers} from "../src/lib/curriculum-consumers.ts";
 import {lessonManifestRegistry} from "../src/lib/lesson-manifests.ts";
@@ -63,15 +63,16 @@ test("consumer inventory distinguishes explicit knowledge from phase-only covera
  for(const x of graph.unresolvedConsumers)assert.ok(!graph.inventory.units.some(u=>u.locale===x.locale&&u.id===x.id));
 });
 
-import {personalisedGreetingCue} from "../src/lib/personalised-lesson-context.ts";
-import {greetingContext} from "../src/lib/worlds/island/greeting-context.ts";
-import {greetingFeedback} from "../src/lib/worlds/island/greeting-feedback.ts";
+import {personalisedSituationalCue} from "../src/lib/personalised-lesson-context.ts";
+import {lessonSituationalCue} from "../src/lib/worlds/island/reference-situational-cues.ts";
+import {referenceFeedback} from "../src/lib/worlds/island/reference-feedback.ts";
+const greetingFeedback=(a,v,answer,receipt)=>referenceFeedback(a,v,answer,receipt,"island.greet");
 test("greeting personalisation keeps every communicative cue and independent assessment unchanged",()=>{
  for(const locale of variants)for(const mode of ["practice","transfer","retention"]){
   for(const a of contextualGreetingActivities(locale,mode)){
-   const cue=greetingContext(a.chunk.id,locale,mode,a.kind,a.id.endsWith(".extra"));
+   const cue=lessonSituationalCue("island.greet",a.chunk.id,locale,mode,a.kind,a.id.endsWith(".extra"));
    for(const goal of ["travel","work","study","culture","other"]){
-    const personalised=personalisedGreetingCue({goal,detail:""},cue,mode,a.chunk.id);
+    const personalised=personalisedSituationalCue({goal,detail:""},cue,mode,a.chunk.id);
     assert.deepEqual({...personalised,scene:cue.scene},cue);
     if(mode!=="practice")assert.deepEqual(personalised,cue);
    }

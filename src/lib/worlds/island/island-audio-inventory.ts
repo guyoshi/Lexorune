@@ -5,7 +5,7 @@ import {contextualTaskData} from "./contextual-listening.ts";
 import {exerciseVariants} from "../../exercise-library.ts";
 import {greetingSegments} from "./greet-next.ts";
 import {islandReferenceLessons,referenceChunks,referenceActivities} from "./reference-lessons.ts";
-import {contextualGreetingActivities} from "./greeting-context.ts";
+import {contextualGreetingActivities} from "./greeting-activities.ts";
 import {dialogueChunk,dialogueTurns,dialogueTurn,dialogueAliases} from "./reference-dialogues.ts";
 import {target} from "../../early-island.ts";
 import {courseAudioKey} from "../../audio-key.ts";

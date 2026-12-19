@@ -1,6 +1,6 @@
 import type {TargetLocale} from "../../study/core.ts";
 import {greetingSegments} from "./greet-next.ts";
-import {contextualGreetingActivities} from "./greeting-context.ts";
+import {contextualGreetingActivities} from "./greeting-activities.ts";
 import {islandReferenceLessons,referenceActivities,referenceChunks} from "./reference-lessons.ts";
 import {dialogueChunk,islandDialogues} from "./reference-dialogues.ts";
 export function referenceInventory(locale:TargetLocale){

@@ -1,58 +1,18 @@
-// Isolated multimodal candidate for Studio. Keep legacy fixed-v1 IDs intact.
-import type {Bilingual,CoreChunk,EarlyActivity,EarlyPhase,StudyMode,TargetLocale} from "../../study/core.ts";
-import {normaliseStudyAnswer} from "../../study/core.ts";
-import {target} from "../../early-island.ts";
+// Forest (world 3) configuration for the shared reference-activity
+// factory. Isolated multimodal candidate for Studio; legacy fixed-v1 IDs
+// stay intact. Sequencing/distractor/prompt logic lives in
+// ../shared/reference-activities.ts; this file declares only Forest data.
+import type {Bilingual} from "../../study/core.ts";
 import {forestActivities,forestAssessmentPrompt} from "../../forest-study.ts";
-export const forestReferenceRevision="forest-reference-preview-1";
+import {makeReferenceActivities} from "../shared/reference-activities.ts";
 const b=(pt:string,en:string):Bilingual=>({pt,en});
-export function forestReferenceScene(id:string){
- return ({"forest.routine":"home","forest.thirdperson":"meetup","forest.time":"clock","forest.frequency":"meetup","forest.likes":"meetup","forest.now":"street","forest.weather":"information","forest.pronunciation":"information","forest.reflexive":"home","forest.schedule":"note"} as Record<string,string>)[id]??"information";
-}
-function optionsFor(c:CoreChunk,pool:readonly CoreChunk[],v:TargetLocale,i:number){
- const form=normaliseStudyAnswer(target(c,v)),meaning=normaliseStudyAnswer(c.meaning.pt);
- const candidates=pool.filter(x=>x.id!==c.id&&normaliseStudyAnswer(target(x,v))!==form&&normaliseStudyAnswer(x.meaning.pt)!==meaning);
- const offset=i%Math.max(1,candidates.length),selected=candidates.slice(offset).concat(candidates.slice(0,offset)).slice(0,2);
- selected.splice(i%(selected.length+1),0,c);return selected;
-}
-const isLetter=(_c:CoreChunk)=>false,isNumber=(_c:CoreChunk)=>false;
-export function forestReferenceActivities(phase:EarlyPhase,v:TargetLocale,mode:StudyMode):EarlyActivity[]{
- const pool=phase.chunks,make=(chunk:CoreChunk,kind:EarlyActivity["kind"],i:number,distractors:readonly CoreChunk[]=pool):EarlyActivity=>({id:phase.id+".preview2."+mode+"."+kind+"."+chunk.id,kind,chunk,options:kind==="listen"||kind==="choose"?optionsFor(chunk,distractors,v,i):[]});
- if(mode==="practice"){
-  // Introduce each group before testing; numbers/letters need recognition more
-  // than redundant translation. Every item has discovery and active retrieval.
-  const groups:CoreChunk[][]=[];
-  for(const kind of [pool.filter(isLetter),pool.filter(isNumber),pool.filter(c=>!isLetter(c)&&!isNumber(c))])for(let i=0;i<kind.length;i+=5)groups.push(kind.slice(i,i+5));
-  const result:EarlyActivity[]=[],known:CoreChunk[]=[];
-  for(const group of groups){
-   group.forEach((c,i)=>result.push(make(c,"discover",i)));
-   known.push(...group);
-   group.forEach((c,i)=>{
-    const similar=known.filter(x=>isLetter(x)===isLetter(c)&&isNumber(x)===isNumber(c));
-    if(!isLetter(c)&&!isNumber(c)||i===0)result.push(make(c,"repeat",i));
-    if(similar.length>=2)result.push(make(c,"listen",i,similar));
-    if(!isLetter(c)&&(!isNumber(c)||i===group.length-1))result.push(make(c,"recall",i));
-   });
-  }
-  return result;
- }
- const list=forestActivities(phase,mode).map(a=>a.chunk);
- // Include letter recognition in the assessment candidate, not in the old gate.
- const kinds=["listen","repeat","recall","choose"] as const;
- return list.map((c,i)=>{
-  const kind=isLetter(c)?"listen":kinds[(i+(mode==="retention"?1:0))%kinds.length];
-  const similar=pool.filter(x=>isLetter(x)===isLetter(c)&&isNumber(x)===isNumber(c));
-  return make(c,kind,i,similar.length>=2?similar:pool);
- });
-}
-export function forestReferencePrompt(id:string,a:EarlyActivity,v:TargetLocale,mode:StudyMode):Bilingual{
- if(a.kind==="listen")return b("Ouça e escolha o significado.","Listen and choose the meaning.");
- if(a.kind==="discover")return b("Conheça a expressão.","Discover the phrase.");
- if(a.kind==="repeat"&&mode==="practice")return b("Ouça e repita em voz alta.","Listen and repeat aloud.");
- return b(forestAssessmentPrompt(id,a.chunk.id,mode,"pt-BR"),forestAssessmentPrompt(id,a.chunk.id,mode,"en-GB"));
-}
-// Contrast notes written for the actual functions, not a generic translation rubric.
-export function forestConfusion(c:CoreChunk,v:TargetLocale){
- const es=v.startsWith("es"),notes:Record<string,Bilingual>={
+const reference=makeReferenceActivities({
+ revision:"forest-reference-preview-1",
+ scenes:{"forest.routine":"home","forest.thirdperson":"meetup","forest.time":"clock","forest.frequency":"meetup","forest.likes":"meetup","forest.now":"street","forest.weather":"information","forest.pronunciation":"information","forest.reflexive":"home","forest.schedule":"note"},
+ assessmentChunks:(phase,mode)=>forestActivities(phase,mode).map(a=>a.chunk),
+ assessmentPrompt:(id,chunkId,_v,mode,ui)=>forestAssessmentPrompt(id,chunkId,mode,ui),
+ // Contrast notes written for the actual functions, not a generic translation rubric.
+ confusionNotes:es=>({
  "f-wake":b("Hora exata de acordar: "+(es?"me despierto a las…":"at + hora."),"Exact waking time: "+(es?"me despierto a las…":"at + time.")),
  "f-dont-night":b("Negação de rotina: "+(es?"no + verbo.":"don't + verbo base."),"Routine negative: "+(es?"no + verb.":"don't + base verb.")),
  "f-sequence":b("Ordem de ações: "+(es?"primero… luego…":"first… then…"),"Order of actions: "+(es?"primero… luego…":"first… then…")),
@@ -92,7 +52,11 @@ export function forestConfusion(c:CoreChunk,v:TargetLocale){
  "f-not-four":b("Corrija a hora com "+(es?"no a las cuatro.":"not four."),"Correct the time with "+(es?"no a las cuatro.":"not four.")),
  "f-now-friday":b("Informe a mudança com now/ahora.","Announce the change with now/ahora."),
  "f-tell-ana":b("Fale com Ana pelo nome e dê a nova hora.","Address Ana by name and give the new time.")
- };
- const feedback=notes[c.id]??b("Observe quem fala e a intenção: "+c.context.pt,"Notice the speaker and intention: "+c.context.en);
- return {trigger:c.meaning,feedback,retry:b("Compare com o modelo e tente em outro contexto.","Compare with the model and try in another context.")};
-}
+ })
+});
+export const forestReference=reference;
+export const forestReferenceRevision=reference.revision;
+export const forestReferenceScene=reference.scene;
+export const forestReferenceActivities=reference.activities;
+export const forestReferencePrompt=reference.prompt;
+export const forestConfusion=reference.confusion;

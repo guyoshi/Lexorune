@@ -5,7 +5,8 @@ import {expectedModality,gradeLessonSpeech} from "./lesson-assessment.ts";
 import {gradeClosedOral} from "./assessment-evidence.ts";
 import type {BetaAsrModel} from "./guardian-beta-hybrid.ts";
 import {betaAsrDiagnostic,betaLanguageGate,betaStrongRecognition,betaTargetSpeechEvidence} from "./guardian-beta-hybrid.ts";
-import {contextualGreetingPrompt,greetingContext} from "../../../src/lib/worlds/island/greeting-context.ts";
+import {contextualGreetingPrompt} from "../../../src/lib/worlds/island/greeting-activities.ts";
+import {lessonSituationalCue} from "../../../src/lib/worlds/island/reference-situational-cues.ts";
 import {referencePrompt,referenceScene} from "../../../src/lib/worlds/island/reference-lessons.ts";
 import {target} from "../../../src/lib/early-island.ts";
 import type {TargetLocale,EarlyActivity} from "../../../src/lib/study/core.ts";
@@ -33,7 +34,8 @@ export async function phaseBetaHash(bank:readonly PhaseBetaTask[]){
 export function phaseBetaPublicTask(task:PhaseBetaTask,ordinal:number,locale:TargetLocale,mode:PhaseBetaMode){
  const a=task.activity,isGreeting=task.lesson==="island.greet";
  const prompt=(ui:"pt-BR"|"en-GB")=>mode==="transfer"&&task.modality==="speaking"&&a.chunk.id==="island-ref-water-please"?(ui==="pt-BR"?"Você está num balcão de café. Peça água ou café, com cortesia.":"You're at a café counter. Politely order water or coffee."):isGreeting?contextualGreetingPrompt(locale,mode,a,ui):referencePrompt(task.lesson,a,mode,ui,locale);
- return {ordinal,modality:task.modality,scene:isGreeting?null:mode==="transfer"&&a.chunk.id==="island-ref-water-please"?"cafe":referenceScene(task.lesson,mode),cue:isGreeting?greetingContext(a.chunk.id,locale,mode,a.kind,a.id.endsWith(".extra")):null,
+ const cue=lessonSituationalCue(task.lesson,a.chunk.id,locale,mode,a.kind,a.id.endsWith(".extra"))??null;
+ return {ordinal,modality:task.modality,scene:cue?null:mode==="transfer"&&a.chunk.id==="island-ref-water-please"?"cafe":referenceScene(task.lesson,mode),cue,
  prompt:task.modality==="speaking"||task.modality==="writing"?{pt:prompt("pt-BR"),en:prompt("en-GB")}:null,
  passage:task.modality==="reading"?target(a.chunk,locale):null,
  options:task.modality==="reading"||task.modality==="listening"?a.options.map(o=>o.meaning):[]};

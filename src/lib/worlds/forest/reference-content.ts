@@ -17,7 +17,7 @@ export const forestDialogues:Record<string,DialogueTurn[]>={
  "forest.reflexive":[s(["f-r-pregunta"],["f-bed"],"No Círculo das Rotinas, responda a que horas você se deita.","At the Routine Circle, say what time you go to bed."),l(["f-r-despiertan"],["5","6","7"],1,"A que horas eles acordam?","What time do they wake up?"),s([],["f-r-levanto"],"Diga a que horas você se levanta.","Say what time you get up."),s(["how"],["tired"],"Depois da trilha, um amigo pergunta como você está.","After the trail, a friend asks how you are.")],
  "forest.schedule":[s(["f-finish"],["f-half","f-quarter"],"Na Árvore dos Compromissos, diga que a aula termina às sete e meia.","At the Appointment Tree, say the class finishes at half past seven."),l(["f-class-starts"],["2:00","2:30","3:30"],1,"A que horas a aula começa?","What time does the class start?"),s([],["f-order"],"Conte a ordem do dia: café, trabalho e, por fim, almoço.","Tell the order of the day: breakfast, work and finally lunch."),s(["island-ref-look-for"],["island-ref-straight"],"Um visitante procura a estação. Oriente-o.","A visitor is looking for the station. Direct them.")]
 };
-type Composition={cue:Bilingual;first:string[];second:string[];distinct?:boolean};
+type Composition={cue:Bilingual;first:string[];second:string[];distinct?:boolean;labels?:readonly [Bilingual,Bilingual]};
 const c=(pt:string,en:string,first:string[],second:string[]):Composition=>({cue:b(pt,en),first,second});
 export const forestCompositions:Record<string,Composition>={
  "forest.routine":c("Diga a que horas acorda e a que horas vai dormir.","Say when you wake up and when you go to bed.",["f-wake"],["f-bed"]),

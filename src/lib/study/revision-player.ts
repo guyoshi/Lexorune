@@ -7,7 +7,7 @@ import {resumeGreetingActivities,legacyGreetingRevision,greetingLocales,greeting
 import {greetingContentRevision,greetingActivities,greetingSegments,greetingPrompt,compactGreetingPreviewRevision,compactGreetingActivities,compactGreetingPrompt,gradeCompactGreeting} from "../worlds/island/greet-next.ts";
 import {studyPrompt,target} from "../early-island.ts";
 import {referenceLessonFromRevision,referenceLesson,referenceRevisionFor,referenceActivities,referencePrompt} from "../worlds/island/reference-lessons.ts";
-import {contextualGreetingRevision,contextualGreetingActivities,contextualGreetingPrompt} from "../worlds/island/greeting-context.ts";
+import {contextualGreetingRevision,contextualGreetingActivities,contextualGreetingPrompt} from "../worlds/island/greeting-activities.ts";
 export const revisionContract="greeting-revision-v1";
 export type RevisionRun={id:string;phase_id:string;target_locale:TargetLocale;route_version:string;content_revision:string;mode:StudyMode;cursor:number;total:number;correct:number;completed_at:string|null;passed:boolean|null;activity_policy:"fixed-v1"|"adaptive-v1";activity_order:number[]|null};
 export type RevisionReceipt={id:string;run_id:string;ordinal:number;step_id:string;result:"correct"|"incorrect"|"ungraded";created_at:string;feedback_note?:string|null;corrected_form?:string|null;grammar_error?:string|null;assessment?:Observation;observed_modality?:"listening"|"reading"|"writing"|"speaking-attempt"|"speaking-skipped"|"speaking"};

@@ -1,4 +1,4 @@
-import {contextualGreetingActivities,contextualGreetingRevision} from "../../../src/lib/worlds/island/greeting-context.ts";
+import {contextualGreetingActivities,contextualGreetingRevision} from "../../../src/lib/worlds/island/greeting-activities.ts";
 import type {TargetLocale} from "../../../src/lib/study/core.ts";
 import {assessLessonProviderSpeech,lessonAssessmentRevision} from "./lesson-assessment.ts";
 import {betaAsrDiagnostic,betaTargetSpeechEvidence} from "./guardian-beta-hybrid.ts";

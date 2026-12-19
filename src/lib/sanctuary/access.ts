@@ -19,10 +19,10 @@ export function eligibleSanctuaryLayers(count:number,layers:readonly SanctuaryLa
 // Trilha por faixa de moradores resgatados: cada arquivo é uma mixagem completa (-14 LUFS), então toca UMA por vez (troca com crossfade), nunca empilhada.
 export type SanctuaryTrack={id:"base"|"harmony"|"rhythm"|"full";minimum:number;url:string};
 export const sanctuaryTracks:readonly SanctuaryTrack[]=[
- {id:"base",minimum:1,url:"/audio/music/lexovila/base.webm"},
- {id:"harmony",minimum:4,url:"/audio/music/lexovila/harmony.webm"},
- {id:"rhythm",minimum:7,url:"/audio/music/lexovila/rhythm.webm"},
- {id:"full",minimum:12,url:"/audio/music/lexovila/full.webm"}
+ {id:"base",minimum:1,url:"/audio/music/Lexoville%20(Layer%201%20-%20Base).m4a"},
+ {id:"harmony",minimum:4,url:"/audio/music/Lexoville%20(Layer%202%20-%20Harmony).m4a"},
+ {id:"rhythm",minimum:7,url:"/audio/music/Lexoville%20(Layer%203%20-%20Rhythm).m4a"},
+ {id:"full",minimum:12,url:"/audio/music/Lexoville%20(Full%20-%20Seamless%20Loop).m4a"}
 ];
 export function sanctuaryTrack(count:number,tracks:readonly SanctuaryTrack[]=sanctuaryTracks){
  if(!Number.isInteger(count)||count<1)return null;

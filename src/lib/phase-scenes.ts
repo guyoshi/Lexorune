@@ -20,3 +20,19 @@ export const phasePlaces:Readonly<Record<string,readonly [string,string]>>=Objec
 });
 export function phasePlace(id:string,locale:string){return Object.hasOwn(phasePlaces,id)?phasePlaces[id][locale==="en-GB"?1:0]:undefined;}
 export function worldNumber(phaseId:string){return phaseId.startsWith("forest.")?3:phaseId.startsWith("village.")?2:1;}
+
+// Discovery-only visual context per phase/chunk, shared by all curriculum
+// revisions and variants. Never infer a vocabulary answer from this
+// catalogue during assessment. Any phase may declare entries here.
+export const discoveryVisuals:Record<string,Record<string,{photo:string;fallback:string}>>={
+ "island.greet":{
+  hello:{photo:"",fallback:"meetup"},
+  morning:{photo:"greeting-morning",fallback:"bakery"},
+  "greet-afternoon":{photo:"greeting-afternoon",fallback:"street"},
+  "greet-evening":{photo:"greeting-evening",fallback:"meetup"},
+  "greet-night":{photo:"greeting-night",fallback:"meetup"},
+  bye:{photo:"greeting-bye",fallback:"departure"},
+  "greet-day":{photo:"market",fallback:"street"}
+ }
+};
+export function discoveryVisualFor(phase:string,chunk:string){return Object.hasOwn(discoveryVisuals,phase)&&Object.hasOwn(discoveryVisuals[phase],chunk)?discoveryVisuals[phase][chunk]:undefined;}

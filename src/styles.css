@@ -802,7 +802,7 @@ html[data-perf="lite"] *,html[data-perf="lite"] *::before,html[data-perf="lite"]
 html[data-perf="lite"] .sanctuary-rain,html[data-perf="lite"] .hunt-confetti,html[data-perf="lite"] #market-confetti{display:none!important}
 
 /* Contextual reference: one small visual, no paragraph or answer cue in listening/reading. */
-.greeting-context{display:grid;gap:4px;max-width:420px;width:100%;margin-inline:auto}.greeting-context .oral-scene{margin:0;max-height:clamp(72px,16dvh,124px);overflow:hidden;border-radius:12px}.greeting-context .oral-scene figcaption{display:none}.greeting-cue{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;font-size:.88rem}.greeting-cue-icons{display:flex;gap:4px;flex-shrink:0}.greeting-cue-icons .rune-icon{width:20px;height:20px}.greeting-reading-text{font-size:1.35rem;font-weight:700;text-align:center;margin:8px 0}.greeting-result-modalities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:.85rem}.greeting-result-modalities span{display:flex;align-items:center;gap:5px}.greeting-result-modalities .rune-icon{width:18px;height:18px;flex-shrink:0}
+.situational-context{display:grid;gap:4px;max-width:420px;width:100%;margin-inline:auto}.situational-context .oral-scene{margin:0;max-height:clamp(72px,16dvh,124px);overflow:hidden;border-radius:12px}.situational-context .oral-scene figcaption{display:none}.situational-cue{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;font-size:.88rem}.situational-cue-icons{display:flex;gap:4px;flex-shrink:0}.situational-cue-icons .rune-icon{width:20px;height:20px}.greeting-reading-text{font-size:1.35rem;font-weight:700;text-align:center;margin:8px 0}.greeting-result-modalities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:.85rem}.greeting-result-modalities span{display:flex;align-items:center;gap:5px}.greeting-result-modalities .rune-icon{width:18px;height:18px;flex-shrink:0}
 
 /* Optional replays stay tucked behind a native accessible disclosure. */
 .phase-replay-options{width:100%;max-width:420px;align-self:center;text-align:center;margin:2px auto}.phase-replay-options summary{font-size:.85rem;color:var(--lesson-muted);cursor:pointer;padding:9px 4px;min-height:44px;display:list-item;list-style-position:inside}.phase-replay-options[open]{border-radius:12px;border:1px solid var(--lesson-edge);padding:0 6px 6px}.phase-replay-options button{display:block;width:100%;min-height:44px;margin:2px 0}
@@ -953,3 +953,29 @@ html[data-perf="lite"] .unlock-news{animation:unlock-news-hold 3.2s linear both}
 
 /* Daily-review control belongs to the viewport, not to the moving map art or heading. */
 .world-review-frame{position:relative;min-width:0}.map-review-overlay{position:absolute;top:15px;left:15px;z-index:9;pointer-events:auto}.map-review-overlay .round-action{margin:0}.map-review-overlay .round-button{width:48px;height:48px;min-width:48px;min-height:48px}.map-review-overlay[data-pending] .round-button{animation:map-review-pulse 1.8s ease-in-out infinite}.map-review-overlay .round-badge{background:#386b4d;color:#fff;right:-5px;top:-5px}.map-review-overlay .round-button:disabled{animation:none;opacity:.65}@keyframes map-review-pulse{0%,100%{box-shadow:3px 3px 0 var(--line),0 0 0 0 rgba(255,209,102,0)}50%{box-shadow:3px 3px 0 var(--line),0 0 0 6px rgba(255,209,102,.6)}}@media(prefers-reduced-motion:reduce){.map-review-overlay[data-pending] .round-button{animation:none;outline:3px solid #FFD166;outline-offset:3px}}
+
+/* Iconografia padronizada (Gui, 18/12/2026): biblioteca src/Icon.tsx.
+   Emoji não é ícone de UI. Botões só-ícone: alvo mínimo 44px. */
+.icon-button{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;display:inline-grid;place-items:center;border-radius:50%;flex:none}
+.icon-button .rune-icon{width:20px;height:20px}
+.icon-button-secondary{background:var(--surface);color:var(--ink);border:2px solid var(--line);box-shadow:2px 2px 0 var(--line)}
+.icon-button-primary{background:var(--cta);color:var(--on-cta);border:2px solid var(--line);box-shadow:2px 2px 0 var(--line)}
+.icon-button-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);box-shadow:none}
+.icon-button:not(:disabled):active{transform:translate(1px,1px);box-shadow:none}
+.back-icon{display:inline-grid;place-items:center;line-height:0}
+/* ?/i/! (Tip): glifo compacto, área de toque expandida para ≥44px sem deslocar layout */
+.tip-button{position:relative}
+.tip-button::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+/* Indicadores antes em emoji: ponto de cor, corações e estrelas vetoriais */
+.icon-dot{display:inline-block;width:1em;height:1em;border-radius:50%;vertical-align:-.12em;border:2px solid var(--line,#333)}
+.icon-dot-red{background:#e5484d}.icon-dot-blue{background:#3e7bfa}.icon-dot-green{background:#30a46c}.icon-dot-yellow{background:#f5c518}
+.lives{display:inline-flex;gap:2px;vertical-align:middle}
+.lives .rune-icon{width:18px;height:18px}
+.lives .life-on{color:#e5484d}.lives .life-off{color:var(--muted);opacity:.45}
+.hunt-stars .rune-icon{width:22px;height:22px}
+.feedback-faces button{display:grid;place-items:center}
+.feedback-faces .rune-icon{width:30px;height:30px}
+.feedback-faces.small .rune-icon{width:24px;height:24px}
+.game-howto-art .rune-icon{width:64px;height:64px}
+.country-flag .rune-icon{width:22px;height:22px}
+.choice .rune-icon{width:20px;height:20px;vertical-align:-4px;margin-right:6px}

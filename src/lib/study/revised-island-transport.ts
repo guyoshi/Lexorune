@@ -3,7 +3,7 @@ import type {TargetLocale} from "./core";
 import type {RevisionTransport,RevisionRun,RevisionStatus,RevisionDetail,RevisionResult,PendingReceipt} from "./revision-player";
 import {resumeGreetingActivities} from "./greeting-revision";
 import {referenceLesson,referenceRevisionFor} from "../worlds/island/reference-lessons";
-import {contextualGreetingRevision} from "../worlds/island/greeting-context";
+import {contextualGreetingRevision} from "../worlds/island/greeting-activities";
 export const revisedIslandContract="island-revised-learning-v1";
 export type PracticeCompletion={runId:string;completedAt:string};
 export type RevisedLessonSummary={id:string;practiced:boolean;started:boolean;transfer:boolean;retained:boolean;practiceCompletions?:PracticeCompletion[]};

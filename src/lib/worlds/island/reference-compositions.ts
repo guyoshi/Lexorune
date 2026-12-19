@@ -3,12 +3,12 @@ import {gradeWritten} from "../../written-answer.ts";
 import {villageCompositions} from "../village/reference-content.ts";
 import {forestCompositions} from "../forest/reference-content.ts";
 import {dialogueChunk,taughtDialogueIds} from "./reference-dialogues.ts";
-type Composition={cue:Bilingual;first:string[];second:string[];distinct?:boolean};
+type Composition={cue:Bilingual;first:string[];second:string[];distinct?:boolean;labels?:readonly [Bilingual,Bilingual]};
 const c=(pt:string,en:string,first:string[],second:string[],distinct=false):Composition=>({cue:{pt,en},first,second,distinct});
 const arrival=["hello","morning","greet-afternoon"],farewell=["bye","greet-day"],clarify=["repeat","slowly","again","understand"],states=["fine","tired","happy","sad","not-well"];
 const low=["one","two","three","four","five"],high=["six","seven","eight","nine","ten"],directions=["left","right","straight","go-back"],commands=["come-in","come-on","look-out","sit-down","stand-up"];
 export const referenceCompositions:Record<string,Composition>={
- "island.greet":c("Cumprimente ao chegar e despeça-se ao sair.","Greet on arrival and say goodbye on leaving.",arrival,farewell),
+ "island.greet":{...c("Cumprimente ao chegar e despeça-se ao sair.","Greet on arrival and say goodbye on leaving.",arrival,farewell),labels:[{pt:"Cumprimentar",en:"Greet"},{pt:"Despedir-se",en:"Say goodbye"}]},
  "island.courtesy.1":c("Chame a atenção de alguém ou faça um pedido; depois agradeça.","Get someone's attention or make a request; then thank them.",["excuse","water-please"],["thanks"]),
  "island.courtesy.2":c("Peça um favor, passagem ou um instante; depois agradeça.","Ask a favour, ask to pass or ask for a moment; then thank them.",["favour","pass","moment","wait"],["thanks"]),
  "island.name.1":c("Represente Ana: apresente-se e pergunte o nome da outra pessoa.","Play Ana: introduce yourself and ask the other person's name.",["my-name"],["your-name","and-you"]),
