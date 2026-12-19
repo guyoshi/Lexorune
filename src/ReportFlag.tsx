@@ -3,6 +3,7 @@ import type {ContentReportContext,ReportKind,ContentReportTarget} from "./lib/co
 import {contentReport,contentReportReasons,validReportAsset} from "./lib/content-report";
 import {sendContentReport,useFeedbackAvailable} from "./lib/feedback";
 import {useUi} from "./lib/i18n";
+import {IconButton} from "./Icon";
 import {useBackLayer} from "./lib/use-back-history";
 import {RuneIcon} from "./RuneIcon";
 export const ContentReportScope=createContext<ContentReportContext|undefined>(undefined);
@@ -25,7 +26,7 @@ function ReportDialog({target,initialReason,title,onClose}:{target:ContentReport
  async function send(){const data=contentReport(target,reason);if(!data||lock.current)return;lock.current=true;setBusy(true);setStatus("idle");request.current??=crypto.randomUUID();try{if(!await sendContentReport(request.current,data,message))throw Error();setStatus("sent");}catch{setStatus("error");}finally{lock.current=false;setBusy(false);}}
  return <dialog ref={dialog} className="feedback-sheet content-report-dialog" data-no-page-swipe aria-label={title} onCancel={e=>{e.preventDefault();if(!busy)onClose();}} onClick={e=>{e.stopPropagation();if(e.target===e.currentTarget&&!busy){const b=e.currentTarget.getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right)onClose();}}}>
  {status==="sent"?<p className="feedback-thanks" role="status">{l("Obrigado pelo aviso!","Thanks for letting us know!")}</p>:<>
- <div className="feedback-head"><strong>{l("Qual é o problema?","What's the problem?")}</strong><button type="button" className="feedback-x" disabled={busy} aria-label={l("Fechar","Close")} onClick={onClose}>✕</button></div>
+ <div className="feedback-head"><strong>{l("Qual é o problema?","What's the problem?")}</strong><IconButton icon="close" variant="ghost" className="feedback-x" disabled={busy} label={l("Fechar","Close")} onClick={onClose}/></div>
  <div className="content-report-reasons" role="group" aria-label={l("Motivo","Reason")}>{contentReportReasons[target.kind].map(([id,pt,en])=><button type="button" key={id} disabled={busy} aria-pressed={reason===id} className={reason===id?"on":""} onClick={()=>{setReason(id);request.current=null;}}>{l(pt,en)}</button>)}</div>
  <textarea rows={2} maxLength={500} value={message} disabled={busy} aria-label={l("Comentário opcional","Optional comment")} placeholder={l("Comentário (opcional)","Comment (optional)")} onChange={e=>{setMessage(e.currentTarget.value);request.current=null;}}/>
  <small>{l("Enviado à equipe. Não inclua dados pessoais.","Sent to the team. Avoid personal details.")}</small>

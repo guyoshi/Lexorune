@@ -1,5 +1,5 @@
 import type {EarlyActivity,TargetLocale} from "./study/core.ts";
-import {contextualGreetingActivities} from "./worlds/island/greeting-context.ts";
+import {contextualGreetingActivities} from "./worlds/island/greeting-activities.ts";
 import {referenceActivities,referenceLesson} from "./worlds/island/reference-lessons.ts";
 import {personalisedPracticeCue} from "./personalised-lesson-context.ts";
 import type {PracticeContext} from "./personalised-lesson-context.ts";

@@ -10,17 +10,17 @@ import type {ComponentProps} from "react";
 import type {Adventure} from "./lib/onboarding";
 import type {TargetLocale,Bilingual} from "./lib/study/core";
 import {support} from "./lib/study/core";
-import type {ContextCue} from "./lib/worlds/island/greeting-context";
+import type {SituationalCue} from "./lib/situational-context";
 import {useUi} from "./lib/i18n";
 import {supabase} from "./lib/supabase";
 import {createCourseAudioPlayer} from "./lib/course-audio";
 import {GuardianIntentSpeech} from "./GuardianIntentSpeech";
 import {RoundAudioButton} from "./RoundAudioButton";
 import {ApplicationScene} from "./ApplicationScene";
-import {GreetingContext} from "./GreetingContext";
+import {SituationalContextCue} from "./SituationalContextCue";
 import {PageHeader} from "./PageHeader";
 type Modality="speaking"|"listening"|"reading"|"writing";
-type Task={ordinal:number;modality:Modality;scene:ComponentProps<typeof ApplicationScene>["id"]|null;cue:ContextCue|null;prompt:Bilingual|null;passage:string|null;options:Bilingual[]};
+type Task={ordinal:number;modality:Modality;scene:ComponentProps<typeof ApplicationScene>["id"]|null;cue:SituationalCue|null;prompt:Bilingual|null;passage:string|null;options:Bilingual[]};
 export type PhaseBetaStatus={state:"ready"|"task"|"passed"|"finished"|"adult_only"|"unavailable"|"preparation_required"|"recorded"|"retry";mode?:"transfer"|"retention";run?:string;total?:number;task?:Task;results?:{ordinal:number;modality:Modality;result:"correct"|"incorrect"|"unassessed";lesson:string}[];phrase?:string;reason?:string;transcript?:string};
 export async function phaseBetaCall(adventure:string,phase:string,body:Record<string,unknown>|FormData):Promise<PhaseBetaStatus>{
  if(!supabase)throw Error("offline");
@@ -86,7 +86,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance,onReinf
  {(()=>{const miss=(status.results??[]).find(r=>r.result!=="correct"&&r.lesson);return miss&&onReinforce?<button type="button" className="secondary" onClick={()=>onReinforce(miss.lesson)}>{l("Reforçar o que errei","Practise what I missed")}</button>:null;})()}
  {status.state==="passed"?<button onClick={onAdvance}>{l("Continuar aventura","Continue adventure")}</button>:<><p>{l("Reforce as competências não confirmadas antes de tentar novamente.","Revisit the unconfirmed skills before trying again.")}</p><button onClick={onExit}>{l("Voltar às aulas","Back to lessons")}</button><button className="secondary" disabled={busy} onClick={()=>void request("start")}>{l("Tentar novamente","Try again")}</button></>}</>}
  {status?.state==="task"&&task&&<><progress value={task.ordinal} max={status.total??1} aria-label={l("Progresso","Progress")}/><p>{task.ordinal+1}/{status.total} · {names[task.modality]}</p>
- {(task.modality==="speaking"||task.modality==="writing")&&<>{task.cue?<GreetingContext cue={task.cue}/>:task.scene?<ApplicationScene id={task.scene}/>:null}{task.prompt&&<p>{support(task.prompt,locale)}</p>}</>}
+ {(task.modality==="speaking"||task.modality==="writing")&&<>{task.cue?<SituationalContextCue cue={task.cue}/>:task.scene?<ApplicationScene id={task.scene}/>:null}{task.prompt&&<p>{support(task.prompt,locale)}</p>}</>}
  {task.passage&&<p lang={variant} className="greeting-reading-text">{task.passage}</p>}
  {task.modality==="listening"&&<><RoundAudioButton kind="play" active={audio==="playing"} label={audio==="playing"?l("Parar áudio","Stop audio"):l("Ouvir","Listen")} disabled={busy} onClick={()=>void listen()}/>{audio==="fallback"&&<p role="status">{l("Áudio indisponível. Tente novamente ou retome depois.","Audio unavailable. Try again or resume later.")}</p>}</>}
  {(task.modality==="reading"||task.modality==="listening")&&<ExerciseChoices key={status.run+":"+task.ordinal} options={task.options.map((o,i)=>({id:String(i),content:support(o,locale)}))} selected="" disabled={busy||task.modality==="listening"&&audio!=="played"&&audio!=="fallback"} onSelect={id=>void send("text",Number(id))}/>}

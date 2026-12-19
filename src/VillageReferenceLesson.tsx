@@ -8,8 +8,8 @@ import {taughtDialogueIds} from "./lib/worlds/island/reference-dialogues";
 import {requiresOverheard} from "./lib/worlds/island/overheard-dialogues";
 import {LessonGuide} from "./LessonGuide";
 import {LessonFeedback} from "./LessonFeedback";
-import {IslandReferenceDialogue} from "./IslandReferenceDialogue";
-import {IslandReferenceCreation} from "./IslandReferenceCreation";
+import {ReferenceDialogue} from "./ReferenceDialogue";
+import {ReferenceCreation} from "./ReferenceCreation";
 import {OverheardDialogue} from "./OverheardDialogue";
 import {ExpandedExercise} from "./ExpandedExercise";
 import {expandedTasks} from "./lib/expanded-exercises";
@@ -41,8 +41,8 @@ export function VillageReferenceLesson({phase,variant,onDone}:{phase:EarlyPhase;
  {stage==="intro"?<><ApplicationScene id={villageReferenceScene(phase.id)} compact/><LessonGuide seen={seen.current} lineId={phase.id+".intro"} line={phase.objective}/><button onClick={()=>start("practice")}>{l("Começar aula","Start lesson")}</button></>:
  a?<><progress value={cursor} max={bank.length} aria-label={l("Progresso da prática","Practice progress")}/>{stage!=="practice"&&<strong>{stage==="transfer"?l("Desafio de prévia","Preview challenge"):l("Revisão simulada · 24h","Simulated review · 24h")}</strong>}<VillageReferenceStep key={a.id} a={a} phase={phase} mode={stage as StudyMode} variant={variant} known={discovered} onDone={next}/></>:
  stage==="overheard"?<OverheardDialogue variant={variant} lessonId={phase.id} known={known} required onDone={()=>start("conversation")}/>:
- stage==="conversation"?<><h4>{l("Na vida real","Real life")}</h4><IslandReferenceDialogue lessonId={phase.id} variant={variant} knownItems={[...known]} onDone={()=>start("create")}/></>:
- stage==="create"?<><h4>{l("Crie frases","Create sentences")}</h4><IslandReferenceCreation lessonId={phase.id} variant={variant} knownItems={[...known]} onDone={()=>start(candidates.length?"extra":"celebrate")}/></>:
+ stage==="conversation"?<><h4>{l("Na vida real","Real life")}</h4><ReferenceDialogue lessonId={phase.id} variant={variant} knownItems={[...known]} onDone={()=>start("create")}/></>:
+ stage==="create"?<><h4>{l("Crie frases","Create sentences")}</h4><ReferenceCreation lessonId={phase.id} variant={variant} knownItems={[...known]} onDone={()=>start(candidates.length?"extra":"celebrate")}/></>:
  stage==="extra"?<><ExpandedExercise key={candidates[extra].id} task={candidates[extra]} variant={variant} lessonId={phase.id} onDone={()=>extra+1<candidates.length?setExtra(i=>i+1):start("celebrate")}/><button className="text-button" onClick={()=>start("celebrate")}>{l("Pular reforço opcional","Skip optional practice")}</button></>:
  stage==="celebrate"?<><LessonGuide seen={seen.current} lineId={phase.id+".practice"} line={{pt:"Prática concluída. Agora tente sem o modelo.",en:"Practice complete. Now try without the model."}} mood="encourage"/><button onClick={()=>start("transfer")}>{l("Iniciar desafio","Start challenge")}</button></>:
  stage==="review"?<><LessonFeedback kind="unassessed" variant={variant} title={l("Desafio de prévia concluído","Preview challenge complete")}>{l("Sem aprovação real. A revisão independente deve ocorrer depois de 24 horas; aqui pode simular esse momento.","No actual approval. Independent review is due after 24 hours; here you can simulate that point.")}</LessonFeedback><button onClick={()=>start("retention")}>{l("Simular revisão de 24h","Simulate 24-hour review")}</button><button className="secondary" onClick={onDone}>{l("Voltar ao mapa de prévia","Return to preview map")}</button></>:

@@ -3,7 +3,7 @@ import {sha256,canonicalAudioText} from "./audio-key.ts";
 import {lexoFishVoice,lexoVoiceIds} from "../../supabase/functions/native-ai-pilot/lexo-voice-cast.ts";
 import type {LexoVoiceLocale} from "../../supabase/functions/native-ai-pilot/lexo-voice-cast.ts";
 import {lexoEditorialCatalogue} from "./lexo-lines.ts";
-import {greetingGuideLines} from "./worlds/island/greeting-feedback.ts";
+import {authoredLessonGuides} from "./worlds/island/reference-feedback.ts";
 export const lexoVoiceSamples:Record<LexoVoiceLocale,string>={
  "pt-BR":"Ei, viajante! Eu sou Lexo. Preparado para uma aventura?",
  "en-GB":"Hello, traveller! I'm Lexo. Ready for an adventure?",
@@ -12,7 +12,7 @@ export const lexoVoiceSamples:Record<LexoVoiceLocale,string>={
 };
 const allowed=new Set(["humour","encouragement","rest"]);
 const authored=lexoEditorialCatalogue().filter(x=>allowed.has(x.category)&&!/[{}]/.test(x.pt+x.en));
-const greetingFixed=Object.entries(greetingGuideLines).filter(([id])=>["intro","apply","practiceDone","verified"].includes(id)).map(([id,line])=>({id:"lesson:greet:"+id,pt:line.pt,en:line.en}));
+const greetingFixed=Object.values(authoredLessonGuides).flatMap(g=>g.fixedLinePrefix?Object.entries(g.lines).filter(([id])=>["intro","apply","practiceDone","verified"].includes(id)).map(([id,line])=>({id:g.fixedLinePrefix+":"+id,pt:line!.pt,en:line!.en})):[]);
 export function authoredLexoLine(id:string,text:string,locale:string){
  if(locale!=="pt-BR"&&locale!=="en-GB")return false;
  return [...authored,...greetingFixed].some(x=>x.id===id&&(locale==="pt-BR"?x.pt:x.en)===text);

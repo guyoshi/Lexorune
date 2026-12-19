@@ -3,7 +3,7 @@
 // a local transport; no preview result is sent to learner storage.
 import {useEffect,useMemo,useState} from "react";
 import type {ReactNode} from "react";
-import {GreetingRevisionFlow} from "./GreetingRevisionFlow";
+import {ReferenceLessonFlow} from "./ReferenceLessonFlow";
 import {greetingReleaseEnabled} from "./lib/worlds/island/greet-next";
 import {createRevisionTransport,isCandidate} from "./lib/study/revision-player";
 import type {TargetLocale} from "./lib/study/core";
@@ -29,5 +29,5 @@ function Pilot({adventure,minutes,onExit,onFinish,onFirstLesson,fallback,oralBet
  if(selected==="error"||!transport)return <section className="practice"><p role="alert">{l("Não conseguimos carregar a aula. Seu progresso está salvo.","We could not load the lesson. Your progress is saved.")}</p><button onClick={()=>setRetry(x=>x+1)}>{l("Tentar novamente","Retry")}</button><button className="secondary" onClick={onExit}>{l("Voltar","Back")}</button></section>;
  if(selected==="loading")return <p role="status">{l("Preparando a aula…","Preparing the lesson…")}</p>;
  if(!reviewDone&&readDaily(adventure).review==="pending")return <LessonReview automatic adventure={adventure} minutes={minutes} onDone={()=>setReviewDone(true)} onExit={onExit}/>;
- return <GreetingRevisionFlow oralBetaAllowed={oralBetaAllowed} transport={transport} variant={variant} adventureId={adventure.id} onActive={setActive} onFirstLesson={onFirstLesson} onPass={()=>setPassed(true)} onExit={()=>onFinish?onFinish(passed):onExit()}/>;
+ return <ReferenceLessonFlow oralBetaAllowed={oralBetaAllowed} transport={transport} variant={variant} adventureId={adventure.id} onActive={setActive} onFirstLesson={onFirstLesson} onPass={()=>setPassed(true)} onExit={()=>onFinish?onFinish(passed):onExit()}/>;
 }

@@ -14,11 +14,11 @@ import {islandReferenceLessons} from "./lib/worlds/island/reference-lessons";
 import {earlyPhases} from "./lib/early-island";
 import {createRevisedIslandTransport,revisedOverviewWithSchedule} from "./lib/study/revised-island-transport";
 import type {RevisedLessonSummary,RevisedSchedule} from "./lib/study/revised-island-transport";
-import {GreetingRevisionFlow} from "./GreetingRevisionFlow";
+import {ReferenceLessonFlow} from "./ReferenceLessonFlow";
 import {useUi} from "./lib/i18n";
 import {useActiveStudy} from "./lib/use-daily-journey";
 import {guidedCompletionAt} from "./lib/phase-steps";
-import {GreetingContext} from "./GreetingContext";
+import {SituationalContextCue} from "./SituationalContextCue";
 import type {LessonMinutes} from "./lib/review";
 import {PageHeader} from "./PageHeader";
 import {RuneIcon} from "./RuneIcon";
@@ -51,7 +51,7 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaA
  },[scope,phase,selected,officialOpen,reload]);
  if(officialOpen)return <OfficialPhaseChallenge adventure={adventure} phase={phase} onExit={()=>{setOfficialOpen(false);setRetryNow(false);setActive(false);}} onAdvance={onAdvance??onExit} autoRetry={retryNow} onReinforce={id=>{setOfficialOpen(false);if(lessons.some(x=>x.id===id)){setRetryAfter(true);setSelected(id);}else setActive(false);}}/>;
  if(selected&&transport){
-  return <GreetingRevisionFlow key={selected} expandedPilot={expandedPilot} learnerPractice autoStartPractice goalContext={{goal:adventure.goal,detail:adventure.goal_detail,interest:personal?context.prefs.interest:null,interestDetail:personal?context.prefs.interest_detail:null}}  referenceId={selected==="island.greet"?undefined:selected} transport={transport} variant={variant} adventureId={adventure.id} oralBetaAllowed={oralBetaAllowed} onActive={setActive} onExit={()=>{setSelected(null);if(retryAfter){setRetryAfter(false);setRetryNow(true);setOfficialOpen(true);}else setActive(false);}}/>;
+  return <ReferenceLessonFlow key={selected} expandedPilot={expandedPilot} learnerPractice autoStartPractice goalContext={{goal:adventure.goal,detail:adventure.goal_detail,interest:personal?context.prefs.interest:null,interestDetail:personal?context.prefs.interest_detail:null}}  referenceId={selected==="island.greet"?undefined:selected} transport={transport} variant={variant} adventureId={adventure.id} oralBetaAllowed={oralBetaAllowed} onActive={setActive} onExit={()=>{setSelected(null);if(retryAfter){setRetryAfter(false);setRetryNow(true);setOfficialOpen(true);}else setActive(false);}}/>;
  }
  const fullyDone=(id:string)=>!!overview?.find(p=>p.id===id)?.practiceCompletions?.some(p=>guidedCompletionAt(scope.adventure,variant,id,p));
  const ready=!!overview&&lessons.length>0&&lessons.every(x=>fullyDone(x.id));
@@ -80,7 +80,7 @@ export function IslandRevisedLessons({adventure,phase,onExit,onAdvance,oralBetaA
  <span className="lesson-entry-number">{l("Aula "+(index+1),"Lesson "+(index+1))}</span>
  <h3>{support(lesson.title,locale)}</h3>
  <p>{objective}</p>
- {!locked&&!done&&<>{ref?<ApplicationScene id={ref.scenes[0]} compact/>:<GreetingContext cue={{scene:"cafe",hour:"08:00",action:"arrive"}}/>}<button className="lesson-entry-action" onClick={()=>setSelected(lesson.id)}><RuneIcon name={p?.started||p?.practiced?"play":"book"}/> {p?.started||p?.practiced?l("Continuar aula","Resume lesson"):l("Iniciar aula","Start lesson")}</button></>}
+ {!locked&&!done&&<>{ref?<ApplicationScene id={ref.scenes[0]} compact/>:<SituationalContextCue cue={{scene:"cafe",hour:"08:00",action:"arrive"}}/>}<button className="lesson-entry-action" onClick={()=>setSelected(lesson.id)}><RuneIcon name={p?.started||p?.practiced?"play":"book"}/> {p?.started||p?.practiced?l("Continuar aula","Resume lesson"):l("Iniciar aula","Start lesson")}</button></>}
  {locked&&<p className="lesson-entry-complete"><RuneIcon name="lock"/> {l("Conclua a aula disponível","Finish the available lesson")}</p>}
  {done&&<p className="lesson-entry-complete"><RuneIcon name="check"/> {l("Aula concluída","Lesson complete")}</p>}
  </article>;})}

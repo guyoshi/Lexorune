@@ -1,4 +1,5 @@
 import {Tip} from "./Tip";
+import {IconButton} from "./Icon";
 import {useMemo,useState} from "react";
 import {useUi} from "./lib/i18n";
 import {lexoEditorialCatalogue} from "./lib/lexo-lines";
@@ -19,7 +20,7 @@ export function StudioLexoCatalogue(){
  <div className="studio-fields"><label>{l("Categoria","Category")}<select value={category} onChange={e=>{setCategory(e.target.value as EditorialCategory|"all");setPage(0);setPreview(null);}}><option value="all">{l("Todas","All")} ({catalogue.length})</option>{(Object.keys(labels) as EditorialCategory[]).map(k=><option key={k} value={k}>{labels[k][i]} ({catalogue.filter(x=>x.category===k).length})</option>)}</select></label>
  <label>{l("Mundo","World")}<select value={world} onChange={e=>{setWorld(e.target.value);setPage(0);setPreview(null);}}><option value="all">{l("Todos","All")}</option><option value="global">{l("Todos os mundos (universais)","All worlds (universal)")}</option><option value="island">{l("Exclusivas do Mundo 1","World 1 only")}</option></select></label>
  <label>{l("Buscar falas, expressão, tema ou ID","Search dialogue, phrase, topic or ID")}<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(0);setPreview(null);}} placeholder={l("Ex.: bolo, mochila, games","E.g. cake, bag, games")}/></label></div>
- <div className="studio-item-nav"><button type="button" className="secondary studio-icon-btn" disabled={current===0} onClick={()=>{setPage(current-1);setPreview(null);}} aria-label={l("Anterior","Previous")}>‹</button><span role="status">{filtered.length?current+1:0}/{filtered.length}</span><button type="button" className="secondary studio-icon-btn" disabled={current+1>=pages} onClick={()=>{setPage(current+1);setPreview(null);}} aria-label={l("Próxima","Next")}>›</button></div>
+ <div className="studio-item-nav"><IconButton icon="chevronback" className="studio-icon-btn" disabled={current===0} onClick={()=>{setPage(current-1);setPreview(null);}} label={l("Anterior","Previous")}/><span role="status">{filtered.length?current+1:0}/{filtered.length}</span><IconButton icon="chevronright" className="studio-icon-btn" disabled={current+1>=pages} onClick={()=>{setPage(current+1);setPreview(null);}} label={l("Próxima","Next")}/></div>
  {filtered.slice(current*pageSize,(current+1)*pageSize).map(x=><article className="studio-card" key={x.id}><small>{labels[x.category][i]}{x.binding&&" · "+(interests[x.binding]?.[i]??x.binding)}{x.target&&" · "+x.target}</small><small>{x.worldId==="island"?l("Mundo 1 · Arquipélago","World 1 · Archipelago"):l("Todos os mundos","All worlds")} <Tip kind="info">{x.id}</Tip></small>
  {x.phrase&&<p><strong>{x.phrase}{x.alternatePhrase&&" / "+x.alternatePhrase}</strong></p>}
  <div className="studio-fields"><div><strong>PT-BR</strong><p lang="pt-BR">{x.pt}</p></div><div><strong>EN-GB</strong><p lang="en-GB">{x.en}</p></div></div>

@@ -12,7 +12,7 @@ import {LessonChunkExamples} from "./ChunkSwitcher";
 import {LessonFeedback} from "./LessonFeedback";
 import {RoundAudioButton} from "./RoundAudioButton";
 import {PronunciationPractice} from "./PronunciationPractice";
-import {GreetingSpeechCheck} from "./GreetingSpeechCheck";
+import {SpeechRecallCheck} from "./SpeechRecallCheck";
 import {Tip} from "./Tip";
 import {standardLessonState} from "./lib/standard-lesson-template";
 
@@ -47,7 +47,7 @@ export function StandardLessonTemplate(p:StandardLessonProps){
  {view.listen&&listen}
  {view.textAlternative&&<button type="button" className="text-button" disabled={busy} onClick={p.onText}>{l("Não posso ouvir agora","I can't listen now")}</button>}
  {view.textFallback&&<Tip kind="info">{l("Alternativa em texto, sem evidência de escuta.","Text alternative, not listening evidence.")}</Tip>}
- {view.record&&p.oralRecall&&<GreetingSpeechCheck key={"speech:"+p.stepKey} compact variant={variant} aliases={p.oralRecall.aliases} judge={p.oralRecall.judge} reportUnmatched={p.oralRecall.reportUnmatched} onAnswer={p.oralRecall.onAnswer} onBefore={p.onStop} disabled={busy}/>}
+ {view.record&&p.oralRecall&&<SpeechRecallCheck key={"speech:"+p.stepKey} compact variant={variant} aliases={p.oralRecall.aliases} judge={p.oralRecall.judge} reportUnmatched={p.oralRecall.reportUnmatched} onAnswer={p.oralRecall.onAnswer} onBefore={p.onStop} disabled={busy}/>}
  {view.record&&!p.oralRecall&&<PronunciationPractice key={p.stepKey} independent={independent} assessmentTask={independent&&p.speechContext!=="guided-application"} phrase={phrase} variant={variant} itemId={p.itemId} oralBetaTask={p.oralBetaTask} disabled={busy} onRecordingReady={p.onRecordingReady} onBefore={p.onStop}/>}
  {view.choices&&<ExerciseChoices options={p.options??[]} selected={answer} disabled={busy||!!feedback} onSelect={p.onAnswer}/>}
  {kind==="recall"&&<ExerciseAnswer label={l("Sua resposta","Your answer")} lang={variant} value={answer} maxLength={p.maxLength??120} multiline={p.multiline} disabled={busy||!!feedback} onChange={p.onAnswer} onEnter={()=>{if(view.canSubmit)p.onSubmit(answer);}}/>}

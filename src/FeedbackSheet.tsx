@@ -4,6 +4,7 @@ import {useBackLayer} from "./lib/use-back-history";
 import {feedbackAvailable,feedbackCategories,feedbackFaces,sendFeedback,useFeedbackAvailable} from "./lib/feedback";
 import type {FeedbackCategory} from "./lib/feedback";
 import {ReportFlag} from "./ReportFlag";
+import {Icon,IconButton} from "./Icon";
 import {authoredExerciseAsset} from "./lib/content-report";
 type Where={context?:string;phase?:string;variant?:string};
 /** Small bottom sheet: optional 1-5 face rating, category chips and an optional note. */
@@ -20,8 +21,8 @@ export function FeedbackSheet({context,phase,variant,initialRating=null,onClose}
  return <div className="feedback-overlay" data-no-page-swipe role="presentation" onClick={e=>{if(e.target===e.currentTarget&&!busy)onClose();}}>
   <section className="feedback-sheet" role="dialog" aria-modal="true" aria-label={l("Feedback para a equipe","Feedback for the team")}>
    {status==="sent"?<p className="feedback-thanks" role="status">{l("Obrigado! Isso ajuda a melhorar o Lexorune.","Thank you! This helps improve Lexorune.")}</p>:<>
-    <div className="feedback-head"><strong>{l("Como está sendo?","How is it going?")}</strong><button type="button" className="feedback-x" disabled={busy} aria-label={l("Fechar","Close")} onClick={onClose}>✕</button></div>
-    <div className="feedback-faces" role="radiogroup" aria-label={l("Sua nota","Your rating")}>{feedbackFaces.map((f,i)=><button key={f} type="button" role="radio" aria-checked={rating===i+1} aria-label={String(i+1)} className={rating===i+1?"on":""} disabled={busy} onClick={()=>{setRating(rating===i+1?null:i+1);request.current=null;}}>{f}</button>)}</div>
+    <div className="feedback-head"><strong>{l("Como está sendo?","How is it going?")}</strong><IconButton icon="close" variant="ghost" className="feedback-x" disabled={busy} label={l("Fechar","Close")} onClick={onClose}/></div>
+    <div className="feedback-faces" role="radiogroup" aria-label={l("Sua nota","Your rating")}>{feedbackFaces.map((f,i)=><button key={f} type="button" role="radio" aria-checked={rating===i+1} aria-label={String(i+1)} className={rating===i+1?"on":""} disabled={busy} onClick={()=>{setRating(rating===i+1?null:i+1);request.current=null;}}><Icon name={f} size={30}/></button>)}</div>
     <div className="feedback-chips" role="group" aria-label={l("Sobre o quê?","What about?")}>{feedbackCategories.map(c=><button key={c} type="button" aria-pressed={category===c} className={category===c?"on":""} disabled={busy} onClick={()=>{setCategory(c);request.current=null;}}>{names[c]}</button>)}</div>
     <textarea rows={3} maxLength={500} value={message} disabled={busy} aria-label={l("Seu feedback","Your feedback")} placeholder={l("Conte o que achou, o que travou ou o que melhorar (opcional)","Tell us what you thought, what got stuck or what to improve (optional)")} onChange={e=>{setMessage(e.currentTarget.value);request.current=null;}}/>
     <small>{l("Vai para a equipe, não para a IA. Não inclua dados pessoais.","Goes to the team, not AI. Avoid personal details.")}</small>
@@ -42,6 +43,6 @@ export function LessonRating({phase,variant}:{phase?:string;variant?:string}){
  useEffect(()=>useFeedbackAvailable(setAvailable),[]);
  if(!available)return null;
  async function rate(n:number){setSent(n);try{await sendFeedback({id:crypto.randomUUID(),category:"praise",message:"",rating:n,phase,variant,context:"lesson-end"});}catch{}}
- return <div className="lesson-rating" data-no-page-swipe>{sent===null?<><span>{l("Como foi esta aula?","How was this lesson?")}</span><div className="feedback-faces small">{feedbackFaces.map((f,i)=><button key={f} type="button" aria-label={String(i+1)} onClick={()=>void rate(i+1)}>{f}</button>)}</div></>:<span role="status">{l("Obrigado!","Thank you!")} <button type="button" className="product-feedback-link" onClick={()=>setMore(true)}>{l("Quer contar mais?","Want to tell us more?")}</button></span>}{more&&<FeedbackSheet context="lesson-end" phase={phase} variant={variant} initialRating={sent} onClose={()=>setMore(false)}/>}</div>;
+ return <div className="lesson-rating" data-no-page-swipe>{sent===null?<><span>{l("Como foi esta aula?","How was this lesson?")}</span><div className="feedback-faces small">{feedbackFaces.map((f,i)=><button key={f} type="button" aria-label={String(i+1)} onClick={()=>void rate(i+1)}><Icon name={f} size={24}/></button>)}</div></>:<span role="status">{l("Obrigado!","Thank you!")} <button type="button" className="product-feedback-link" onClick={()=>setMore(true)}>{l("Quer contar mais?","Want to tell us more?")}</button></span>}{more&&<FeedbackSheet context="lesson-end" phase={phase} variant={variant} initialRating={sent} onClose={()=>setMore(false)}/>}</div>;
 }
 export {feedbackAvailable};

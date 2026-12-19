@@ -8,7 +8,7 @@ import {StudioPersonalisationCatalogue} from "./StudioPersonalisationCatalogue";
 import {NativeExamplesAdmin} from "./NativeExamplesAdmin";
 import {StudioProductFeedback} from "./StudioProductFeedback";
 import {StudioLessonQuality} from "./StudioLessonQuality";
-import {StudioGreetingRevision} from "./StudioGreetingRevision";
+import {StudioReferenceLesson} from "./StudioReferenceLesson";
 import {StudioNativeAi} from "./StudioNativeAi";
 import {StudioGroqQuota} from "./StudioGroqQuota";
 import {StudioAiUses} from "./StudioAiUses";
@@ -83,7 +83,7 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  {section==="quality"&&<><StudioLessonQuality/><StudioLearningMetrics/></>}
  {section==="authoring"&&<><StudioAuthoringReadiness/><StudioLessonAuthoring/></>}
  {section==="feedback"&&<StudioProductFeedback/>}
- {section==="greetings"&&<StudioGreetingRevision initialLessonId={lessonPreview} initialVariant={sanctuaryLocale}/> }
+ {section==="greetings"&&<StudioReferenceLesson initialLessonId={lessonPreview} initialVariant={sanctuaryLocale}/> }
  {section==="exercises"&&<StudioExerciseLibrary/>}
  {section==="world-two"&&<StudioWorldCatalogue world={worldPreview} onWorld={setWorldPreview} variant={sanctuaryLocale} onVariant={v=>{setSanctuaryLocale(v);setSanctuaryState(newNpcState("studio-sanctuary-preview",v));setSanctuaryIntro(false);}} onLessons={phase=>{setLessonPreview(phase==="island.greet"?phase:islandReferenceLessons.find(x=>x.phase===phase)?.id??"island.greet");go("greetings");}} onGuardian={()=>go("guardian")}/>}
  {section==="guardian"&&<IslandCheckpointPreview variant={sanctuaryLocale}/>}

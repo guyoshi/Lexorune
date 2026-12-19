@@ -7,6 +7,7 @@ import {createCourseAudioPlayer} from "./lib/course-audio";
 import type {AudioState} from "./lib/speech";
 import {playFeedback,playSfx,prepareGameSounds} from "./lib/sfx";
 import {RuneIcon} from "./RuneIcon";
+import {Lives,StarRating} from "./Icon";
 import {perfLite} from "./lib/performance";
 import {markHowToSeenAccount as markHowToSeen} from "./lib/collections/game-howto-account";
 import "./sound-hunt.css";
@@ -101,14 +102,14 @@ export default function ForestDoors(props:GameEngineProps){
  :stage==="countdown"||stage==="end"?<div className="hunt-count" role="status">{stage==="end"?l("Fim!","Finished!"):count||"GO!"}</div>
  :stage==="results"?<div className="hunt-result">
  {!!lives&&<div className="hunt-confetti" aria-hidden="true">{Array.from({length:perfLite()?0:24},(_,i)=><i key={i} style={{left:(i*37%100)+"%",animationDelay:(i%7)*.09+"s",background:["#e2af4c","#8269c1","#55b6a2","#e97c79"][i%4]}}/>)}</div>}
- <div className="hunt-stars" aria-label={stars+"/3"}>{[0,1,2].map(i=><span key={i} className={i<stars?"on":""}>★</span>)}</div>
+ <StarRating stars={stars}/>
  <h3>{lives?l("Tesouro encontrado!","Treasure found!"):l("Vamos tentar de novo?","Try again?")}</h3>
  <strong className="hunt-result-score">{finished}/5</strong>
  <div className="hunt-result-stats"><p>{clean} {l("acertos de primeira sem texto","first-try answers without text")}</p><p>{helped} {l("com apoio escrito","with text support")}</p></div>
  <button onClick={begin}>{l("Jogar novamente","Play again")}</button>
  {onExit&&<button className="secondary" onClick={onExit}>{l("Voltar ao salão","Back to game hall")}</button>}</div>
  :<div className="ed-play">
- <div className="ed-hud">{l("Sala","Room")} {room+1}/5 <span aria-label={String(lives)}>{"❤️".repeat(lives)}{"♡".repeat(3-lives)}</span></div>
+ <div className="ed-hud">{l("Sala","Room")} {room+1}/5 <Lives lives={lives}/></div>
  <div className="ed-row">{doors.map((d,i)=><button key={i} className={"ed-choice"+(misses.includes(i)?" missed":"")+(i===answer&&(reaction==="win"||!lives)?" treasure":"")} disabled={!!reaction||seen.length<clues.length||misses.includes(i)} aria-label={[i+1,colours[d[2]][ui],doorSign(d,ui as 0|2)].join(", ")} onClick={()=>choose(i)}>
  <Portal door={d}/><span className="ed-index fd-sign" lang={item.locale}>{doorSign(d,target)}</span></button>)}</div>
  {reaction==="miss"&&<img className="ed-chase" src="/collections/games/lexo-chase.webp" alt={l("Lexo fugindo da galinha","Lexo fleeing the hen")}/>}

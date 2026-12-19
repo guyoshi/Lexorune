@@ -3,7 +3,7 @@ import {useState} from "react";
 import {ReportFlag} from "./ReportFlag";
 import {useUi} from "./lib/i18n";
 import {photoForScene} from "./lib/external-media";
-import {greetingVisualFor} from "./lib/greeting-visuals";
+import {discoveryVisualFor} from "./lib/phase-scenes";
 import {islandSceneImages} from "./lib/worlds/island/scenes";
 import {sceneForPhase} from "./lib/application-scenes";
 import {ApplicationScene} from "./ApplicationScene";
@@ -14,7 +14,7 @@ import {referenceReviewClip} from "./lib/native-review-clips";
 import type {NativeExampleKey} from "./lib/native-examples";
 
 function GreetingDiscoveryPhoto({example}:{example:NativeExampleKey}){
- const {locale}=useUi(),en=locale==="en-GB",visual=greetingVisualFor(example.phase,example.chunk),[failed,setFailed]=useState(false),[loaded,setLoaded]=useState(false);
+ const {locale}=useUi(),en=locale==="en-GB",visual=discoveryVisualFor(example.phase,example.chunk),[failed,setFailed]=useState(false),[loaded,setLoaded]=useState(false);
  if(!visual)return null;
  const photo=photoForScene(visual.photo),night=example.chunk==="greet-night"||example.chunk==="greet-evening";
  const alt=photo?.alt[en?1:0]??(en?"People meeting":"Pessoas se encontrando");

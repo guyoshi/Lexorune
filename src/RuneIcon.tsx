@@ -17,7 +17,21 @@ const paths:Record<string,string>={
  globe:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M2 12h20 M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10z",chat:"M4 5h16v11H9l-5 4z",list:"M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01",copy:"M9 9h11v11H9z M5 15V4h11",
  reviewagain:"M20 12a8 8 0 1 1-3-6.2 M20 4v5h-5",bolt:"M13 2 4 14h7l-1 8 9-12h-7z",
  expand:"M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5",focus:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v4 M12 18v4 M2 12h4 M18 12h4",
- close:"M6 6l12 12 M18 6 6 18",menu:"M4 6h16 M4 12h16 M4 18h16",home:"M3 11l9-8 9 8v10h-6v-7H9v7H3z",map:"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15",bag:"M8 7V5a4 4 0 0 1 8 0v2 M5 7h14l2 14H3z M8 12h8",settings:"M10 3h4l.7 2.8 2 .9 2.5-1.5 2 3.5-2 2v2.6l2 2-2 3.5-2.5-1.5-2 .9L14 21h-4l-.7-2.8-2-.9-2.5 1.5-2-3.5 2-2v-2.6l-2-2 2-3.5 2.5 1.5 2-.9L10 3z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",play:"M8 4l12 8-12 8z",lock:"M7 10V7a5 5 0 0 1 10 0v3 M5 10h14v11H5z M12 14v3",check:"M4 12l5 5L20 6",clock:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 6v6l4 2",wave:"M4 12c3-4 5-4 8 0s5 4 8 0 M4 17c3-4 5-4 8 0s5 4 8 0 M6 6h12",heart:"M12 21L3 12C-2 5 7 0 12 7c5-7 14-2 9 5z",user:"M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M4 21v-2a8 8 0 0 1 16 0v2z",repeat:"M5 8h14l-4-4 M19 16H5l4 4 M19 8v4 M5 16v-4",smile:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M8 15q4 5 8 0 M8 9h.01 M16 9h.01",search:"M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M15 15l6 6",drop:"M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13z",pin:"M12 22S4 14 4 10a8 8 0 0 1 16 0c0 4-8 12-8 12z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",help:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M9 8a3 3 0 1 1 5 2c-2 1-2 3-2 4 M12 18h.01",book:"M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-2-1-6-2-10 1z M12 5v15",shield:"M12 2l9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6z M8 12l3 3 5-6",sound:"M3 9h4l5-4v14l-5-4H3z M16 8a6 6 0 0 1 0 8 M19 5a10 10 0 0 1 0 14",exit:"M10 3H4v18h6 M9 12h12 M17 8l4 4-4 4",plus:"M12 4v16 M4 12h16"
+ close:"M6 6l12 12 M18 6 6 18",menu:"M4 6h16 M4 12h16 M4 18h16",home:"M3 11l9-8 9 8v10h-6v-7H9v7H3z",map:"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15",bag:"M8 7V5a4 4 0 0 1 8 0v2 M5 7h14l2 14H3z M8 12h8",settings:"M10 3h4l.7 2.8 2 .9 2.5-1.5 2 3.5-2 2v2.6l2 2-2 3.5-2.5-1.5-2 .9L14 21h-4l-.7-2.8-2-.9-2.5 1.5-2-3.5 2-2v-2.6l-2-2 2-3.5 2.5 1.5 2-.9L10 3z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",play:"M8 4l12 8-12 8z",lock:"M7 10V7a5 5 0 0 1 10 0v3 M5 10h14v11H5z M12 14v3",check:"M4 12l5 5L20 6",clock:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 6v6l4 2",wave:"M4 12c3-4 5-4 8 0s5 4 8 0 M4 17c3-4 5-4 8 0s5 4 8 0 M6 6h12",heart:"M12 21L3 12C-2 5 7 0 12 7c5-7 14-2 9 5z",user:"M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M4 21v-2a8 8 0 0 1 16 0v2z",repeat:"M5 8h14l-4-4 M19 16H5l4 4 M19 8v4 M5 16v-4",smile:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M8 15q4 5 8 0 M8 9h.01 M16 9h.01",search:"M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M15 15l6 6",drop:"M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13z",pin:"M12 22S4 14 4 10a8 8 0 0 1 16 0c0 4-8 12-8 12z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",help:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M9 8a3 3 0 1 1 5 2c-2 1-2 3-2 4 M12 18h.01",book:"M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-2-1-6-2-10 1z M12 5v15",shield:"M12 2l9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6z M8 12l3 3 5-6",sound:"M3 9h4l5-4v14l-5-4H3z M16 8a6 6 0 0 1 0 8 M19 5a10 10 0 0 1 0 14",exit:"M10 3H4v18h6 M9 12h12 M17 8l4 4-4 4",plus:"M12 4v16 M4 12h16",
+ star:"M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z",chevronright:"M9 5l7 7-7 7",
+ door:"M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17 M3 21h18 M15.5 12h.01",
+ cart:"M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6 M9 21h.01 M18 21h.01",
+ hand:"M8 12V6a1.5 1.5 0 0 1 3 0V5a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.6-3.2A1.6 1.6 0 0 1 4.5 10L8 12z",
+ ear:"M7 10a5 5 0 0 1 10 0c0 3-2 4-3.5 5.5S12 19 10 19a3 3 0 0 1-3-3 M10 10a2.5 2.5 0 0 1 5 0c0 2-1.5 2.5-2.5 4",
+ code:"M8 6 3 12l5 6 M16 6l5 6-5 6",
+ clipboard:"M7 4h10v17H7z M10 4a2 2 0 0 1 4 0 M10 11h4 M10 15h4",
+ cloud:"M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 8.5 4.5 4.5 0 0 0 7 18z",
+ "face-1":"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M8 16q4-4 8 0 M8 9h.01 M16 9h.01 M7 6l2 1 M17 6l-2 1",
+ "face-2":"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M8.5 16q3.5-3 7 0 M8 9h.01 M16 9h.01",
+ "face-3":"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M8.5 15.5h7 M8 9h.01 M16 9h.01",
+ "face-4":"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M8.5 14q3.5 3.5 7 0 M8 9h.01 M16 9h.01",
+ "face-5":"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M7.5 13.5q4.5 5 9 0 M8 9h.01 M16 9h.01",
+
 };
 const worldPaths:Record<string,string>={
  minus:"M4 12h16",tree:"M12 3 3 15h18L12 3z M12 9 6 19h12L12 9z M12 19v3",
@@ -34,6 +48,6 @@ const worldPaths:Record<string,string>={
  debate:"M3 4h8v10H7l-4 4z M13 7h8v10h-4l-4 4z M5 8h4 M15 11h4",
  telescope:"M3 19h18 M12 18v-8 M8 19l4-9 4 9 M4 8l13-5 2 4L6 12z"
 };
-export function RuneIcon({name}:{name:string}){
- return <svg className="rune-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={paths[name]??worldPaths[name]??paths.help}/></svg>;
+export function RuneIcon({name,size,className,strokeWidth=1.8}:{name:string;size?:number;className?:string;strokeWidth?:number}){
+ return <svg className={"rune-icon"+(className?" "+className:"")} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={paths[name]??worldPaths[name]??paths.help}/></svg>;
 }

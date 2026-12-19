@@ -1,7 +1,8 @@
 import {supabase} from "./supabase";
 export const feedbackCategories=["suggestion","bug","exercise","grading","praise","other"] as const;
 export type FeedbackCategory=typeof feedbackCategories[number];
-export const feedbackFaces=["😞","🙁","😐","🙂","😍"] as const;
+// Nomes de ícone da biblioteca (face-1..face-5), nunca emoji de UI.
+export const feedbackFaces=["face-1","face-2","face-3","face-4","face-5"] as const;
 let availability:Promise<boolean>|null=null;
 /** One availability check per page load; the buttons stay hidden until the server confirms the pilot is on. */
 export function feedbackAvailable():Promise<boolean>{
