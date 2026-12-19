@@ -47,7 +47,7 @@ test("official oral challenge uses only local playback and one retry message",()
  const s=read("src/GuardianIntentSpeech.tsx"),challenge=read("src/OfficialPhaseChallenge.tsx");
  const official=s.slice(s.indexOf('if(officialSubmit)return <div'));
  assert.match(s,/if\(beta\|\|officialSubmit\)\{busy.current=true/);
- assert.match(official,/LocalAudioButton src=\{previewUrl\}/);
+ assert.match(s,/button:previewUrl&&state!=="recording"&&state!=="permission"\?<LocalAudioButton src=\{previewUrl\}/);assert.match(official,/\{rows\}/);
  assert.match(official,/officialRetryMessage\?\?/);
  assert.match(challenge,/officialRetryMessage=\{/);
  assert.doesNotMatch(challenge,/\{uncertain&&<p/);

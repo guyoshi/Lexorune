@@ -1,7 +1,8 @@
 // World adapter registry for the phase study controller (Phase 5 unification).
 // Each world declares, as data/capabilities, everything the controller needs:
 // phases, activities, prompt, activity policy, expanded practice, routing and
-// legacy aids. The controller consumes the active world's adapter and never
+// legacy aids. Cumprimentos is served by the revised route (Etapa B);
+// there is no parallel greeting gate. The controller consumes the active world's adapter and never
 // branches on a world name. village-study.ts/forest-study.ts keep their paths
 // and exports (many consumers, incl. authoring source lists); the adapters
 // below absorb them as configuration. Component bindings live in
@@ -35,7 +36,6 @@ export type WorldAdapter={
  // Optional expanded practice offered after a completed practice run.
  expandedPractice:boolean;
  officialGuardian?:{phaseId:string;locales:readonly string[];world?:string};
- greetingGatePhase?:string;
  revisedLessonsLocales?:readonly string[];
  firstLessonPhase?:string;
  bossPhase?:string;
@@ -51,7 +51,6 @@ const islandAdapter:WorldAdapter={
  prompt:({activity,mode,ui,study,practiceContext,practiceSeed})=>activity.skill?studyPrompt(activity,mode,ui):study?contextualPracticePrompt(activity,practiceContext,ui,practiceSeed):studyPrompt(activity,mode,ui),
  referenceLessons:false,legacyAids:true,expandedPractice:false,
  officialGuardian:{phaseId:"island.boss",locales:["en-GB","en-US","es-ES","es-MX"]},
- greetingGatePhase:"island.greet",
  revisedLessonsLocales:["en-GB","en-US","es-ES","es-MX"],
  firstLessonPhase:"island.greet",
  bossPhase:"island.boss",

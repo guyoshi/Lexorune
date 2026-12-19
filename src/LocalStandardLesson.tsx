@@ -6,7 +6,7 @@ import {support} from "./lib/study/core";
 import {spokenMatch} from "./lib/oral-review";
 import type {EarlyActivity,StudyMode,TargetLocale} from "./lib/study/core";
 import {target} from "./lib/early-island";
-import {gradeCompactGreeting} from "./lib/worlds/island/greet-next";
+import {gradeGreetingAnswer} from "./lib/worlds/island/greet-next";
 import {createCourseAudioPlayer} from "./lib/course-audio";
 import type {AudioState} from "./lib/speech";
 import type {NativeExampleKey} from "./lib/native-examples";
@@ -26,7 +26,7 @@ export function LocalStandardLesson({activity,variant,mode="practice",lessonId,p
  function play(){stop();const mine=token.current,lines=audioLines?.length?audioLines:[phrase];function next(i:number){player.current.play(lines[i],variant,state=>{if(mine!==token.current)return;if(state==="played"&&i+1<lines.length)next(i+1);else setAudio(state);});}next(0);}
  function submit(value:string){if(feedback||feedbackLock.current)return;const fallback=audio==="fallback";token.current++;player.current.stop();
   if(activity.kind==="discover"||activity.kind==="repeat"){if(value==="skip"||activity.kind==="discover"||recordingReady||value.startsWith("speech:")){feedbackLock.current=true;onDone();}return;}
-  const result=gradeCompactGreeting(activity,variant,value);if(result.result==="ungraded")return;feedbackLock.current=true;onObservation?.(result.result,fallback);playFeedback(result.feedback_note==="spelling"?"note":result.result,crypto.randomUUID(),activity.kind==="recall"?"production":"recognition");
+  const result=gradeGreetingAnswer(activity,variant,value);if(result.result==="ungraded")return;feedbackLock.current=true;onObservation?.(result.result,fallback);playFeedback(result.feedback_note==="spelling"?"note":result.result,crypto.randomUUID(),activity.kind==="recall"?"production":"recognition");
   setFeedback({kind:result.feedback_note==="spelling"?"note":result.result==="correct"?"correct":activity.kind==="recall"?"unassessed":"incorrect",phrase:result.corrected_form??phrase,title:result.result==="incorrect"&&activity.kind==="recall"?l("Não conseguimos confirmar. Compare com uma forma possível.","We could not confirm this. Compare with one possible form."):undefined,detail:<>{activity.kind==="recall"&&<p>{l("Sua resposta:","Your answer:")} <span lang={variant}>{value}</span></p>}{contextual&&<p lang={variant}>{audioLines?.map((sentence,i)=>{const start=sentence.toLocaleLowerCase(variant).indexOf(phrase.toLocaleLowerCase(variant));return <span key={i}>{i>0?" ":""}{start<0?sentence:<>{sentence.slice(0,start)}<strong>{sentence.slice(start,start+phrase.length)}</strong>{sentence.slice(start+phrase.length)}</>}</span>;})}</p>}{result.feedback_note==="spelling"&&<p>{l("Confira a grafia no modelo.","Check the spelling in the model.")}</p>}{fallback&&<p>{l("Esta tentativa contou apenas como leitura.","This attempt counted as reading only.")}</p>}{result.result==="incorrect"&&help&&<p>{help}</p>}</>});
  }
  const aliases=[phrase,...(variant.startsWith("es")?activity.chunk.aliasesEs:activity.chunk.aliasesEn)];

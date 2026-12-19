@@ -16,6 +16,8 @@ export type PhaseBetaMode="transfer"|"retention";
 export type PhaseBetaTask={lesson:string;revision:string;activity:EarlyActivity;modality:"speaking"|"listening"|"reading"|"writing"};
 export function phaseBetaBank(phase:string,locale:TargetLocale,mode:PhaseBetaMode):PhaseBetaTask[]{
  if(!phaseBetaPhases.includes(phase)||!["transfer","retention"].includes(mode))throw Error("phase_scope");
+ // ES-MX frozen (Etapa B): no official Cumprimentos challenge in that locale.
+ if(phase==="island.greet"&&locale==="es-MX")throw Error("locale_frozen");
  const lessons=lessonIds.filter(id=>phaseFor(id)===phase);
  // Retention must not assess unstudied material from a different phase. Preserve the
  // authored current-phase tasks, with cumulative daily review handled separately.

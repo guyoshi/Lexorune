@@ -53,7 +53,7 @@ try{
    if(a.kind==="listen"){await click("Não posso ouvir agora","I can't listen now");await card.locator(".choices").getByRole("button",{name:situationalCueLabel(lessonSituationalMeaningCue("island.greet",a.chunk.id,variant),ui),exact:true}).click();}
    else if(a.kind==="choose")await card.locator(".choices").getByRole("button",{name:target(a.chunk,variant),exact:true}).click();
    else {assert.ok((await card.innerText()).includes(contextualGreetingPrompt(variant,"practice",a,ui)),"writing step states the situation and the meaning: "+variant+" "+a.chunk.id);await card.getByLabel(l("Sua resposta","Your answer"),{exact:true}).fill(target(a.chunk,variant));}
-   await click("Verificar","Check");await card.locator(".adaptive-feedback").waitFor();await click("Continuar","Continue");
+   await click("Verificar","Check");await card.locator('.adaptive-feedback.correct,.lexo-audio-feedback[data-result="correct"]').waitFor();await click("Continuar","Continue");
   }
  }
  await click("Vamos praticar","Let’s practise");

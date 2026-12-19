@@ -26,6 +26,9 @@ Deno.serve(async req=>{
   if(!b||b.contract!==contract||!uuid(b.adventure)||!localeOk(b.locale)||!["overview","status","start","get","recover","submit","history"].includes(b.action))return reply({error:"invalid"},400);
   const locale=b.locale,lesson=b.lesson,phase=b.action==="overview"?b.phase:typeof lesson==="string"?phaseFor(lesson):undefined;
   if(b.action!=="history"&&(typeof phase!=="string"||!lessonIds.some(id=>phaseFor(id)===phase)))return reply({error:"invalid_phase"},400);
+  // ES-MX frozen (Etapa B): official Cumprimentos does not serve it; stored
+  // state is preserved and history remains readable, nothing is deleted.
+  if(b.action!=="history"&&phase==="island.greet"&&locale==="es-MX")return reply({error:"locale_frozen"},403);
   const a=await learner.from("adventures").select("id,target_locale,goal,goal_detail").eq("id",b.adventure).eq("user_id",uid).maybeSingle();
   if(a.error||!a.data||a.data.target_locale!==locale)return reply({error:"scope"},403);
   const scope={adventure_id:b.adventure,user_id:uid,target_locale:locale,contract};

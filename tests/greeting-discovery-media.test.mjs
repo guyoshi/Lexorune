@@ -8,10 +8,10 @@ const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const catalogue=JSON.parse(read("src/lib/external-media.json"));
 test("all greeting discoveries in both revisions and four variants have contextual visual support",()=>{
  let count=0,video=0,photo=0;
- for(const v of nativeVariants)for(const mode of ["legacy","candidate"]){
+ for(const v of nativeVariants)for(const mode of ["legacy","official"]){
   const queries=researchQueries(v,"island.greet",mode);
   for(const q of queries){const visual=discoveryVisualFor(q.phase,q.chunk);assert.ok(visual,q.chunk);assert.ok(visual.fallback);if(visual.photo)assert.ok(catalogue.some(p=>p.sceneId===visual.photo&&p.license==="CC0-1.0"),visual.photo);
-   if(mode==="candidate"){count++;if(referenceReviewClip(q))video++;else if(visual.photo)photo++;}
+   if(mode==="official"){count++;if(referenceReviewClip(q))video++;else if(visual.photo)photo++;}
   }
  }
  assert.equal(count,26);assert.equal(video,24);assert.equal(photo,2);

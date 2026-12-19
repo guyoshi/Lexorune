@@ -1,5 +1,9 @@
-// G03-2 staged greeting curriculum. Not imported by the learner route or server.
-// Candidate content revision, NOT a new route_version or a migration.
+// Cumprimentos (island.greet) official curriculum data (Fase 6 Etapa B,
+// 19/12/2026). The shortened bank below is the learner route: practice here,
+// multimodal challenge/retention in greeting-activities.ts, served by the
+// revised-island transport and the official phase challenge. The persisted
+// content revision id stays "greet-reference-preview-3" so existing runs and
+// receipts keep resolving; only its status changed, not the bank.
 import type {TargetLocale,SupportLocale,CoreChunk,EarlyActivity,StudyMode,Bilingual} from "../../study/core.ts";
 import {support,gradeActivity} from "../../study/core.ts";
 import {gradeWritten} from "../../written-answer.ts";
@@ -7,8 +11,16 @@ import {earlyPhases,variantOverrides} from "./content.ts";
 import {productionCue} from "../../learning-cues.ts";
 const authoredForm=(chunk:CoreChunk,locale:TargetLocale)=>variantOverrides[locale]?.[chunk.id]??(locale.startsWith("es")?chunk.es:chunk.en);
 
-export const greetingContentRevision="greet-core-candidate-1";
-export const greetingReleaseEnabled=false;
+// Official activation scope. ES-MX stays frozen (Gui, 14/12/2026): its data is
+// preserved below, but the official greeting route does not serve it.
+export const greetingOfficialLocales=["en-GB","en-US","es-ES"] as const;
+export const isGreetingOfficialLocale=(locale:TargetLocale)=>greetingOfficialLocales.includes(locale as typeof greetingOfficialLocales[number]);
+// Legacy route (hello/morning/bye only) receipt mapping: the official lesson
+// kept the same chunk ids, so legacy evidence maps explicitly, id for id.
+// Legacy approvals and receipts are preserved server-side; nothing is
+// re-graded or silently dropped (see lesson-history and the Etapa B migration).
+export const legacyGreetingChunkMap:Readonly<Record<string,string>>={hello:"hello",morning:"morning",bye:"bye",goodbye:"bye"};
+export const mapLegacyGreetingChunk=(id:string)=>legacyGreetingChunkMap[id]??null;
 const b=(pt:string,en:string):Bilingual=>({pt,en});
 type Prompts={teach:Bilingual;transfer:Bilingual;retention:Bilingual};
 type Unit={chunk:CoreChunk;prompts:Prompts;source:"core"|"supplemental"|"proposed";sourceId:string};
@@ -34,8 +46,8 @@ const day=fresh("day","supplemental","Have a good day.","Que tengas un buen día
 export function greetingSegments(locale:TargetLocale):readonly (readonly Unit[])[]{
  return [[hello,morning,afternoon],locale.startsWith("es")?[bye,nightEs,day]:[bye,evening,nightEn,day]];
 }
-export function greetingActivities(locale:TargetLocale,mode:StudyMode):EarlyActivity[]{
- const make=(kind:EarlyActivity["kind"],u:Unit,options:readonly CoreChunk[]=[]):EarlyActivity=>({id:"island.greet."+greetingContentRevision+"."+mode+"."+kind+"."+u.chunk.id,kind,chunk:u.chunk,options});
+export function greetingBankActivities(locale:TargetLocale,mode:StudyMode,revision:string):EarlyActivity[]{
+ const make=(kind:EarlyActivity["kind"],u:Unit,options:readonly CoreChunk[]=[]):EarlyActivity=>({id:"island.greet."+revision+"."+mode+"."+kind+"."+u.chunk.id,kind,chunk:u.chunk.id==="bye"?{...u.chunk,aliasesEn:[...u.chunk.aliasesEn,"See you","See you later"]}:u.chunk,options});
  const segments=greetingSegments(locale);
  if(mode!=="practice"){
   const all=segments.flat();
@@ -44,33 +56,22 @@ export function greetingActivities(locale:TargetLocale,mode:StudyMode):EarlyActi
  }
  return segments.flatMap(segment=>{
   const options=segment.map(u=>u.chunk);
-  return [...segment.flatMap(u=>[make("discover",u),make("repeat",u)]),...(["listen","choose"] as const).flatMap((kind,k)=>segment.map(u=>{const shift=(k+1)%options.length;return make(kind,u,[...options.slice(shift),...options.slice(0,shift)]);})),...segment.map(u=>make("recall",u))];
+  // Fase 6, Etapa A (19/12/2026): uma só compreensão por expressão nas variantes
+  // ativas — escuta e escolha contextual alternadas por posição no segmento, com
+  // prioridade à escuta — em vez de duplicar as duas para cada expressão.
+  // Descoberta, repetição oral e recuperação escrita mantêm-se para todas.
+  // ES-MX congelado: dados preservados, rota oficial não o serve (acima).
+  const comprehension=(["listen","choose"] as const).flatMap((kind,k)=>segment.filter((u,i)=>(i%2===0)===(kind==="listen")).map(u=>{const shift=(k+1)%options.length;return make(kind,u,[...options.slice(shift),...options.slice(0,shift)]);}));
+  return [...segment.flatMap(u=>[make("discover",u),make("repeat",u)]),...comprehension,...segment.map(u=>make("recall",u))];
  });
 }
 export function greetingPrompt(locale:TargetLocale,mode:StudyMode,activity:EarlyActivity,ui:SupportLocale):string{
  const unit=greetingSegments(locale).flat().find(u=>u.chunk.id===activity.chunk.id);
- if(!unit)throw Error("unknown staged greeting unit");
+ if(!unit)throw Error("unknown greeting unit");
  const text=support(mode==="practice"?unit.prompts.teach:unit.prompts[mode],ui);
  return activity.kind==="recall"?productionCue(activity.chunk,locale,ui,text):text;
 }
-export function gradeGreetingCandidate(activity:EarlyActivity,locale:TargetLocale,answer:string){
- return gradeActivity(activity,locale,answer);
-}
-
-
-// Editorial preview v2 only. Never compile this revision into server keys without
-// a separately reviewed migration. The existing candidate and legacy stay intact.
-export const compactGreetingPreviewRevision="greet-reference-preview-2";
-export function compactGreetingActivities(locale:TargetLocale,mode:StudyMode):EarlyActivity[]{
- const old=greetingActivities(locale,mode),segments=greetingSegments(locale);
- const chosen=new Set<string>();
- if(mode==="practice")for(const segment of segments)for(const [i,u] of segment.entries()){
-  // Complement listening with contextual choice rather than duplicating both for every item.
-  chosen.add((i%2===0?"listen":"choose")+":"+u.chunk.id);
- }
- return old.filter(a=>mode!=="practice"||!["listen","choose"].includes(a.kind)||chosen.has(a.kind+":"+a.chunk.id)).map(a=>({...a,id:a.id.replace(greetingContentRevision,compactGreetingPreviewRevision),chunk:a.chunk.id==="bye"?{...a.chunk,aliasesEn:[...a.chunk.aliasesEn,"See you","See you later"]}:a.chunk}));
-}
-export function compactGreetingPrompt(locale:TargetLocale,mode:StudyMode,a:EarlyActivity,ui:SupportLocale){
+export function greetingPracticePrompt(locale:TargetLocale,mode:StudyMode,a:EarlyActivity,ui:SupportLocale){
  const authored=mode==="practice"&&a.chunk.id==="morning"?(ui==="en-GB"?"At 8 am, greet someone using the time of day.":"Às 8h, cumprimente alguém de acordo com o horário."):mode==="practice"&&a.chunk.id==="bye"?(ui==="en-GB"?"You are leaving. Give a general farewell.":"Você está indo embora. Despeça-se sem desejar algo específico."):null;
  if(authored!==null)return a.kind==="recall"?productionCue(a.chunk,locale,ui,authored):authored;
  return greetingPrompt(locale,mode,a,ui);
@@ -82,7 +83,7 @@ export function greetingNaturalVariants(locale:TargetLocale,chunk:string):readon
 }
 
  // Written recall graded by the single shared policy; a spelling variant is correct with a note.
- export function gradeCompactGreeting(a:EarlyActivity,locale:TargetLocale,answer:string,other:readonly string[]=[]){
+ export function gradeGreetingAnswer(a:EarlyActivity,locale:TargetLocale,answer:string,other:readonly string[]=[]){
   const accepted=[authoredForm(a.chunk,locale),...(locale.startsWith("es")?a.chunk.aliasesEs:a.chunk.aliasesEn)];
   if(a.kind!=="recall"){const result=gradeActivity(a,locale,answer);return {result};}
   return gradeWritten(answer,accepted,{locale,other});

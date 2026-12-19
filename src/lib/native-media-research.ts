@@ -73,7 +73,7 @@ export function sourceLeads(row:ResearchQuery):SourceLead[]{
  return leads;
 }
 export function greetingMediaQueue(){
- return nativeVariants.flatMap(variant=>researchQueries(variant,"island.greet","candidate").map(row=>({...row,priority:["hello","bye","morning","greet-afternoon"].includes(row.chunk)?"first":"later",leads:sourceLeads(row)})));
+ return nativeVariants.flatMap(variant=>researchQueries(variant,"island.greet","official").map(row=>({...row,priority:["hello","bye","morning","greet-afternoon"].includes(row.chunk)?"first":"later",leads:sourceLeads(row)})));
 }
 export type EditorialDraft={phase:string;chunk:string;variant:ResearchQuery["variant"];phrase:string;revision:string;sourceUrl:string;notes:string;status:"pending-review";approved:false};
 export function createEditorialDraft(row:ResearchQuery,sourceUrl:string,notes:string):EditorialDraft|null{
@@ -93,8 +93,10 @@ export function importEditorialDrafts(raw:string):EditorialDraft[]|null{
   const result=new Map<string,EditorialDraft>();
   for(const d of data.drafts){
    if(!d||typeof d!=="object"||d.approved!==false||d.status!=="pending-review"||!nativeVariants.includes(d.variant)||typeof d.phase!=="string"||typeof d.sourceUrl!=="string"||typeof d.notes!=="string")return null;
-   const mode=d.revision==="legacy"?"legacy":"candidate";
-   const row=researchQueries(d.variant,d.phase,mode).find(r=>r.chunk===d.chunk&&r.revision===d.revision&&r.phrase===d.phrase);
+   const mode=d.revision==="legacy"?"legacy":"official";
+   // Etapa B: drafts saved against the retired candidate id restore onto the official revision.
+   const revision=d.revision==="greet-core-candidate-1"?"greet-reference-preview-3":d.revision;
+   const row=researchQueries(d.variant,d.phase,mode).find(r=>r.chunk===d.chunk&&r.revision===revision&&r.phrase===d.phrase);
    if(!row)return null;
    const draft=createEditorialDraft(row,d.sourceUrl,d.notes);
    if(!draft)return null;

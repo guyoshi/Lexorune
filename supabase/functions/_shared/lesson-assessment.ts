@@ -1,5 +1,5 @@
 import type {EarlyActivity,TargetLocale,StudyMode,CoreChunk} from "../../../src/lib/study/core.ts";
-import {gradeCompactGreeting} from "../../../src/lib/worlds/island/greet-next.ts";
+import {gradeGreetingAnswer} from "../../../src/lib/worlds/island/greet-next.ts";
 import {variantOverrides} from "../../../src/lib/worlds/island/content.ts";
 const target=(chunk:CoreChunk,locale:TargetLocale)=>variantOverrides[locale]?.[chunk.id]??(locale.startsWith("es")?chunk.es:chunk.en);
 import {gradeClosedOral,observation,oralObservation,providerTranscript} from "./assessment-evidence.ts";
@@ -25,7 +25,7 @@ export function assessLessonAnswer(a:EarlyActivity,v:TargetLocale,mode:StudyMode
   const assessment=raw==="speech:unknown"?observation({verdict:"unassessed",expected:"speaking",observed:null,source:"self-report",authority,independent,reason:"learner_does_not_remember",orthography:"not-assessed",pronunciation:"not-assessed"}):oralObservation(verdict,"browser-asr",authority,independent);
   return {graded:{result:verdict==="correct"||verdict==="incorrect"?verdict:"ungraded" as const,feedback_note:undefined,corrected_form:undefined},observed:raw!=="speech:unknown"&&(verdict==="correct"||verdict==="incorrect")?"speaking" as const:"speaking-skipped" as const,assessment};
  }
- const graded=gradeCompactGreeting(a,v,raw);
+ const graded=gradeGreetingAnswer(a,v,raw);
  const observed=a.kind==="discover"?undefined:a.kind==="repeat"?raw==="continue"?"speaking-attempt" as const:"speaking-skipped" as const:a.kind==="listen"?fallback?"reading" as const:"listening" as const:a.kind==="choose"?"reading" as const:"writing" as const;
  let verdict:Verdict=graded.result==="ungraded"?"unassessed":graded.result;
  // A closed authored writing key can reject the match, but not every possible paraphrase.

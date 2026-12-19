@@ -1,6 +1,6 @@
 import {islandReferenceLessons,referenceChunks} from "./worlds/island/reference-lessons";
 import {revisedIslandHistory} from "./study/revised-island-transport";
-import {greetingReleaseEnabled,greetingContentRevision,greetingActivities,greetingSegments} from "./worlds/island/greet-next";
+import {greetingSegments,mapLegacyGreetingChunk} from "./worlds/island/greet-next";
 import type {TargetLocale} from "./study/core";
 import {catalogueAdmission,coreKnowledgeIds} from "./world-knowledge";
 import {lexicalCatalogue} from "./island-lexical";
@@ -35,25 +35,27 @@ async function pages<T>(get:(from:number,to:number)=>PromiseLike<Page<T>>):Promi
 export type ReviewHistory={known:string[];blockKnown:string[];events:LessonEvent[];seeds:LegacySeed[];lastActivity:number|null;reviewAttempts:LessonEvent[];extraCompleted:string[];extraStudied:string[];pendingLearning?:string[];revisedHistoryUnavailable?:boolean;practiceCompletions?:Array<{lessonId:string;runId:string;completedAt:string}>};
 export async function loadLessonHistory(adventure:Pick<Adventure,"id"|"target_locale">):Promise<ReviewHistory>{
  const client=supabase;if(!client)throw Error("offline");const variant=adventure.target_locale;
- const [history,attempts,legacy,checkpoint,blocks,revised,contextual]=await Promise.all([
+ const [history,attempts,legacy,checkpoint,blocks,contextual]=await Promise.all([
  pages<History>((from,to)=>client.rpc("lexorune_lesson_review_history_v2",{p_adventure_id:adventure.id,p_target_locale:variant,p_route_version:reviewVersion}).order("created_at").order("id").range(from,to)),
  pages<LessonEvent>((from,to)=>client.from("lesson_review_attempts").select("id,item_id,modality,result,created_at,elapsed_ms,timing_policy,error_kind").eq("adventure_id",adventure.id).eq("target_locale",variant).eq("route_version",reviewVersion).order("created_at").order("id").range(from,to)),
  client.from("review_cards").select("item_id,modality,revision,card,last_result,consecutive_delayed,due_at,reviewed_at").eq("adventure_id",adventure.id),
  client.from("practice_checkpoints").select("snapshot").eq("adventure_id",adventure.id).eq("phase_id","island.greet").maybeSingle(),
  pages<{id:string;exercise_id:string;mode:string;result:"correct"|"incorrect"|"ungraded";grammar_error:GrammarError|null;feedback_note:"spelling"|null;created_at:string}>((from,to)=>client.from("island_block_attempts").select("id,exercise_id,mode,result,grammar_error,feedback_note,created_at").eq("adventure_id",adventure.id).eq("target_locale",variant).eq("route_version",reviewVersion).order("created_at").order("id").range(from,to))
 ,
- greetingReleaseEnabled?pages<History>((from,to)=>client.rpc("lexorune_greeting_history_v1",{p_adventure_id:adventure.id,p_target_locale:variant,p_contract:"greeting-revision-v1"}).order("created_at").order("id").range(from,to)):Promise.resolve([] as History[]),
  revisedIslandHistory({adventure:adventure.id,locale:variant as TargetLocale}).catch(()=>null)
  ]);
  if(legacy.error||checkpoint.error)throw Error("legacy history");
  const known=new Set<string>(),blockKnown=new Set<string>(),events:LessonEvent[]=[],seeds:LegacySeed[]=[];
- const catalogue=reviewCatalogueFor(variant as TargetLocale),revisionActivities=new Map(greetingReleaseEnabled?(["practice","transfer","retention"] as const).flatMap(mode=>greetingActivities(variant as TargetLocale,mode).map(a=>[mode+":"+a.id,a] as const)):[]);
- const allHistory=[...history,...revised];
- for(const h of allHistory){const candidate=h.content_revision===greetingContentRevision;const a=candidate?revisionActivities.get(h.mode+":"+h.step_id):activities.get(h.phase_id+":"+h.mode+":"+h.step_id);if(!a||!catalogue.has(a.chunk.id)||a.passage)continue;
- if(a.kind==="discover"||a.kind==="repeat"||h.result==="correct")known.add(a.chunk.id);
+ const catalogue=reviewCatalogueFor(variant as TargetLocale);
+ const allHistory=history;
+ for(const h of allHistory){const a=activities.get(h.phase_id+":"+h.mode+":"+h.step_id);if(!a||!catalogue.has(a.chunk.id)||a.passage)continue;
+ // Legacy Cumprimentos receipts (hello/morning/bye) map explicitly onto the
+ // official lesson's identical chunk ids; evidence is carried, not re-graded.
+ const chunkId=h.phase_id==="island.greet"?mapLegacyGreetingChunk(a.chunk.id)??a.chunk.id:a.chunk.id;
+ if(a.kind==="discover"||a.kind==="repeat"||h.result==="correct")known.add(chunkId);
  // Same scope as the authoritative block trigger: current-variant ordinary practice receipts only.
- if(!candidate&&h.mode==="practice"&&h.phase_id!=="island.book"&&h.phase_id!=="island.boss"&&(a.kind==="discover"||h.result==="correct"))blockKnown.add(a.chunk.id);
- if(h.result!=="ungraded"&&(a.kind==="recall"||a.kind==="choose"))events.push({id:h.id,item_id:a.chunk.id,modality:a.kind==="recall"?"writing":"recognition",result:h.feedback_note==="spelling"?"incorrect":h.result,error_kind:h.feedback_note==="spelling"?"spelling":h.result==="incorrect"?"unclassified":undefined,grammar_error:h.grammar_error,created_at:h.created_at});
+ if(h.mode==="practice"&&h.phase_id!=="island.book"&&h.phase_id!=="island.boss"&&(a.kind==="discover"||h.result==="correct"))blockKnown.add(chunkId);
+ if(h.result!=="ungraded"&&(a.kind==="recall"||a.kind==="choose"))events.push({id:h.id,item_id:chunkId,modality:a.kind==="recall"?"writing":"recognition",result:h.feedback_note==="spelling"?"incorrect":h.result,error_kind:h.feedback_note==="spelling"?"spelling":h.result==="incorrect"?"unclassified":undefined,grammar_error:h.grammar_error,created_at:h.created_at});
  }
  if(contextual){for(const id of contextual.known)if(catalogue.has(id))known.add(id);for(const event of contextual.events)if(catalogue.has(event.item_id))events.push(event);}
  // Old greetings share written/recognition forms across variants of the same language.
