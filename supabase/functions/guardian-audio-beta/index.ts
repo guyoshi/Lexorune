@@ -1,8 +1,9 @@
+import {recogniseSpeech,speechRecognitionModel} from "../_shared/speech-recognition.ts";
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {gradeGuardianProviderAudio} from "../_shared/guardian-audio.ts";
 import {guardianIntentRevision,oralIntent} from "../_shared/guardian-intent.ts";
 import {guardianWavDuration} from "../_shared/guardian-wav.ts";
-import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,betaSemanticModel,betaAsrDiagnostic,betaAsrAgreement,betaNeedsSecond,betaOtherModel,betaIndirectWater,betaChooseRecognition,betaLanguageGate,betaLanguageEvidence,betaTargetSpeechEvidence,guideTargetSpeech} from "../_shared/guardian-beta-hybrid.ts";
+import {betaAsrModel,betaNearSilence,betaSemanticMessages,parseBetaSemantic,betaSemanticModel,betaAsrDiagnostic,betaStrongRecognition,betaAsrAgreement,betaNeedsSecond,betaOtherModel,betaIndirectWater,betaChooseRecognition,betaLanguageGate,betaLanguageEvidence,betaTargetSpeechEvidence} from "../_shared/guardian-beta-hybrid.ts";
 import type {BetaSemanticVerdict,BetaAsrDiagnostic,BetaAsrModel} from "../_shared/guardian-beta-hybrid.ts";
 import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
 import {betaReferenceFixture,betaReferenceKey,betaReferenceFreeAllowed} from "../_shared/guardian-beta-reference.ts";
@@ -73,6 +74,27 @@ Deno.serve(async(req)=>{
  if(!enabled)return reply({error:"asr_disabled"},409);
  const form=await new Response(bytes,{headers:{"Content-Type":contentType}}).formData();
  const requestId=form.get("requestId"),f=form.get("guardianForm"),o=form.get("guardianOrdinal"),locale=form.get("guardianLocale"),audio=form.get("audio");
+ // Generic training recognition uses the same quota and target-language policy, not a fictional guardian task.
+ if(form.get("action")==="speech-recognise"){
+  if(form.get("confirm")!=="true"||!uuid(requestId)||typeof locale!=="string"||!["en-GB","en-US","es-ES","es-MX"].includes(locale)||!(audio instanceof File)||audio.size<64||audio.size>480044)return reply({error:"invalid"},400);
+  const own=await learner.from("adventures").select("id").eq("user_id",uid).eq("target_locale",locale).limit(1);
+  if(own.error)return reply({error:"adventure_unavailable"},503);
+  if(!own.data?.length&&!owner)return reply({error:"adventure_forbidden"},403);
+  const wav=new Uint8Array(await audio.arrayBuffer()),ms=audio.type==="audio/wav"?guardianWavDuration(wav):null;if(ms===null)return reply({error:"invalid_audio"},400);
+  if(betaNearSilence(wav))return reply({quality:"uncertain",reason:"no_speech",transcript:null,official:false});
+  const model=speechRecognitionModel,wait=await retry(model);if(wait>0)return reply({error:"provider_rate_limit",retryAfter:wait},429);
+  const reserved=await admin.rpc("lexorune_speech_practice_reserve",{p_user:uid,p_request:requestId,p_locale:locale,p_audio_ms:ms});
+  if(reserved.error||reserved.data!=="reserved")return reply({error:["daily_limit","global_limit","busy","duplicate"].includes(reserved.data)?reserved.data:"not_reserved"},429);
+  const start=Date.now();let transcript:string|null=null,quality:"usable"|"uncertain"|"unavailable"="unavailable",reason="provider_unavailable",limited=false;
+  try{
+   const response=await recogniseSpeech({audio,locale,key:key!,model});await observe(model,response);limited=response.status===429;
+   if(response.ok){const diagnostic=betaAsrDiagnostic(model,await response.json(),Date.now()-start,locale);transcript=diagnostic.transcript;quality=betaStrongRecognition(diagnostic)&&betaTargetSpeechEvidence(diagnostic,locale,true)?"usable":"uncertain";reason=quality==="usable"?"checked":"audio_uncertain";}
+  }catch{/* No retry or stored transcript. */}
+  const settled=await admin.from("guardian_beta_attempts").update({status:quality==="unavailable"?"unavailable":"uncertain",reason,elapsed_ms:Math.min(120000,Date.now()-start)}).eq("request_id",requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
+  if(settled.error||!settled.data)return reply({error:"ledger_unavailable"},503);
+  if(limited)return reply({error:"provider_rate_limit"},429);
+  return reply({quality,reason,transcript,official:false});
+ }
  const guardianForm=typeof f==="string"&&/^[0-3]$/.test(f)?Number(f):-1,ordinal=typeof o==="string"&&/^(0|2|3|7|9)$/.test(o)?Number(o):-1;
  if(form.get("action")!=="guardian-transcribe"||form.get("confirm")!=="true"||!uuid(requestId)||!oralIntent(guardianForm,ordinal)||typeof locale!=="string"||!["en-GB","en-US","es-ES","es-MX"].includes(locale)||!(audio instanceof File)||audio.size<64||audio.size>480044)return reply({error:"invalid"},400);
  const wav=new Uint8Array(await audio.arrayBuffer()),ms=audio.type==="audio/wav"?guardianWavDuration(wav):null;if(ms===null)return reply({error:"invalid_audio"},400);
@@ -103,9 +125,7 @@ Deno.serve(async(req)=>{
  try{
   const configured=await admin.from("guardian_beta_attempts").update({asr_model:model}).eq("request_id",requestId).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();if(configured.error||!configured.data)throw Error("ledger");
   async function recognise(which:BetaAsrModel){
-   const start=Date.now();const upload=new FormData();upload.set("file",audio as File,"recording.wav");upload.set("model",which);upload.set("response_format","verbose_json");upload.set("temperature","0");
-   if(!automatic)guideTargetSpeech(upload,locale);
-   const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(hybrid?15000:25000)});
+   const start=Date.now();const response=await recogniseSpeech({audio:audio as File,locale,key:key!,model:which,automatic,timeoutMs:hybrid?15000:25000});
    const snapshot=await observe(which,response);const data=response.ok?await response.json():null;
    const diagnostic=betaAsrDiagnostic(which,data,Date.now()-start,locale);diagnostics.push(diagnostic);
    return {diagnostic,grade:data?gradeGuardianProviderAudio(guardianForm,ordinal,locale,data):null,limited:response.status===429,retryAfter:snapshot?.retry_after??null};
@@ -113,6 +133,7 @@ Deno.serve(async(req)=>{
   const first=await recognise(model);providerLimited=first.limited;retryAfter=first.retryAfter;
   if(first.grade){result=first.grade;transcript=first.diagnostic.transcript;
    if(hybrid&&first.diagnostic.quality!=="usable")result=uncertain;
+   if(!hybrid&&(!betaStrongRecognition(first.diagnostic)||!betaTargetSpeechEvidence(first.diagnostic,locale,result.result==="correct")))result=uncertain;
    if(hybrid&&owner&&!fishCompare&&!providerLimited&&(compare||automatic&&betaLanguageEvidence(first.diagnostic,locale)!=="other")&&(betaNeedsSecond(compare,first.diagnostic.quality,result.result)||first.diagnostic.avgLogprob!==null&&first.diagnostic.avgLogprob<-.65)){
     const alternate=betaOtherModel(model);
     // Each additional provider attempt has its own metadata row, under the authenticated creator's original reservation.

@@ -1,8 +1,9 @@
+import {recogniseSpeech} from "../_shared/speech-recognition.ts";
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {phaseBetaRevision,phaseBetaPhases,phaseBetaBank,phaseBetaHash,phaseBetaPublicTask,phaseBetaStimulus,gradePhaseBetaText,gradePhaseBetaSpeechDetailed,phaseBetaSpeechModel} from "../_shared/phase-beta.ts";
 import {uuid,localeOk} from "../_shared/island-revised-learning.ts";
 import {guardianWavDuration} from "../_shared/guardian-wav.ts";
-import {betaNearSilence,guideTargetSpeech} from "../_shared/guardian-beta-hybrid.ts";
+import {betaNearSilence} from "../_shared/guardian-beta-hybrid.ts";
 import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]),table="island_phase_beta_runs",attempts="island_phase_beta_audio_attempts";
 Deno.serve(async req=>{
@@ -86,9 +87,7 @@ Deno.serve(async req=>{
   request=b.request;const reserved=await admin.rpc("lexorune_phase_beta_reserve",{p_run:row.id,p_user:uid,p_request:request,p_ordinal:ordinal,p_audio_ms:ms});if(reserved.error||reserved.data!=="reserved")return reply({error:"quota_or_busy"},429);
   const begin=Date.now();let checked:"correct"|"incorrect"|"inconclusive"|null=null;
   try{
-   const upload=new FormData();upload.set("file",audio,"answer.wav");upload.set("model",model);upload.set("response_format","verbose_json");upload.set("temperature","0");
-   guideTargetSpeech(upload,locale); // target locale from owned adventure, never the expected answer.
-   const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});
+   const response=await recogniseSpeech({audio,locale,key:key!,model});
    await observeGroqQuota(model,response,x=>admin.from("lexorune_groq_quota_latest").upsert(x,{onConflict:"model"}));
    if(response.ok){const body=await response.json();const evidence=gradePhaseBetaSpeechDetailed(task,bank,locale,body,Math.min(120000,Date.now()-begin),model,true);heard=evidence.transcript;checked=evidence.result;retryReason=evidence.reason;
     if(checked==="inconclusive")console.info("phase speech retry",model,retryReason);}

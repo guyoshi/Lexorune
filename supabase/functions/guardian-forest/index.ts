@@ -1,7 +1,8 @@
+import {recogniseSpeech} from "../_shared/speech-recognition.ts";
 import {createClient} from "npm:@supabase/supabase-js@2.108.1";
 import {officialRevision,officialLocale,officialTask,publicTask,audioPhrases,gradeOfficialText,gradeForestSpeech,forestTaskCount} from "../_shared/guardian-forest.ts";
 import {guardianWavDuration} from "../_shared/guardian-wav.ts";
-import {betaNearSilence,betaAsrDiagnostic,betaStrongRecognition,betaTargetSpeechEvidence,guideTargetSpeech} from "../_shared/guardian-beta-hybrid.ts";
+import {betaNearSilence,betaAsrDiagnostic,betaStrongRecognition,betaTargetSpeechEvidence} from "../_shared/guardian-beta-hybrid.ts";
 import {observeGroqQuota,quotaRetrySeconds} from "../_shared/groq-quota.ts";
 import {courseAudioBucket,courseAudioKey} from "../../../src/lib/audio-key.ts";
 const origins=new Set(["https://lexorune.pages.dev","http://localhost:5173"]);
@@ -93,8 +94,7 @@ Deno.serve(async req=>{
   // Shared hard cap; no new paid service. Reservations are never reused for approval.
   const reserved=await admin.rpc("lexorune_forest_guardian_beta_reserve",{p_user:uid,p_request:b.request,p_locale:locale,p_form:f,p_ordinal:ordinal,p_audio_ms:ms});if(reserved.error||reserved.data!=="reserved")return reply({error:"quota_or_busy"},429);
   const begin=Date.now();let checked:ReturnType<typeof gradeForestSpeech>|null=null;
-  try{const upload=new FormData();upload.set("file",audio,"answer.wav");upload.set("model",model);upload.set("response_format","verbose_json");upload.set("temperature","0");guideTargetSpeech(upload,locale);
-   const response=await fetch("https://api.groq.com/openai/v1/audio/transcriptions",{method:"POST",headers:{Authorization:"Bearer "+key},body:upload,signal:AbortSignal.timeout(25000)});await observeGroqQuota(model,response,x=>admin.from("lexorune_groq_quota_latest").upsert(x,{onConflict:"model"}));if(response.ok){const payload=await response.json(),d=betaAsrDiagnostic(model,payload,Math.min(120000,Date.now()-begin),locale);const candidate=gradeForestSpeech(f,ordinal,locale,payload);checked=betaStrongRecognition(d)&&betaTargetSpeechEvidence(d,locale,candidate.result==="correct")?candidate:{result:"uncertain",reason:"audio_uncertain"};}
+  try{const response=await recogniseSpeech({audio,locale,key:key!,model});await observeGroqQuota(model,response,x=>admin.from("lexorune_groq_quota_latest").upsert(x,{onConflict:"model"}));if(response.ok){const payload=await response.json(),d=betaAsrDiagnostic(model,payload,Math.min(120000,Date.now()-begin),locale);const candidate=gradeForestSpeech(f,ordinal,locale,payload);checked=betaStrongRecognition(d)&&betaTargetSpeechEvidence(d,locale,candidate.result==="correct")?candidate:{result:"uncertain",reason:"audio_uncertain"};}
   }catch{}
   const settled=await admin.from("guardian_beta_attempts").update({status:checked?.result??"unavailable",reason:checked?.reason??"provider_unavailable",elapsed_ms:Math.min(120000,Date.now()-begin)}).eq("request_id",b.request).eq("user_id",uid).eq("status","reserved").select("request_id").maybeSingle();
   if(settled.error||!settled.data||!checked)return reply({state:"retry"});

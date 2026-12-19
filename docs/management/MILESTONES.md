@@ -3,6 +3,8 @@ Status: vigente — fonte central de ordem, próxima ação, metas e gates/evid�
 
 **Áudio e diagnóstico de fala (19/12/2026):** setinha única e recolhida por padrão para transcrição real em pronúncia, recuperação oral, revisão e desafios; indisponibilidade explícita quando não há transcrição, sem armazenar dados nem mudar a avaliação. Corrigida chave global do som de acerto. Lexovila mantém as quatro faixas oficiais como prioridade; ambiente existente a .24 somente quando a faixa não carregar. Validar volume e microfone em aparelho real.
 
+**Motor central de fala (19/12/2026):** transporte Whisper/Groq centralizado para avaliações, Guardiões, revisão, chat e prática; captura da revisão passa pelo mesmo reconhecimento. Prática genérica usa reserva compartilhada, sem autoridade oficial. Migração `20261219012539_shared_speech_practice.sql` aplicada e permissões verificadas; redeploy das sete funções ativas concluído; Guardião da Vila permanece não implantado (gate original). Próximo: validar quatro variantes, consentimento e reconhecimento em aparelho real. Sem ampliar cotas ou ativar serviço pago.
+
 ## Cronograma mestre de execução até 1.0 — 14/12/2026
 
 **Aplicação oral e expressões naturais (18/12/2026):** modelos comuns também nessas etapas; mantida fala pendente do modo silencioso e sem converter autorrelato em aprovação. Na segunda CI Foundation restou apenas uma asserção de seleção antiga da coleção, atualizada; smoke público Studio passou e fixture de jogos foi ajustada para o seletor de nível atual. Verificações finais de CI/dispositivo pendentes.
