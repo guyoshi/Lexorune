@@ -10,10 +10,10 @@ test("Village and Forest share one learner-map engine with distinct configs",()=
  assert.equal(existsSync(new URL("../src/ForestLearnerMap.tsx",import.meta.url)),false);
  const engine=read("src/WorldLearnerMap.tsx"),village=read("src/lib/village-learner-map-config.tsx"),forest=read("src/lib/forest-learner-map-config.tsx"),adventure=read("src/AdventureMap.tsx");
  assert.match(engine,/export function WorldLearnerMap\(/);
- assert.equal((adventure.match(/<WorldLearnerMap config=/g)||[]).length,2);
- assert.match(adventure,/<WorldLearnerMap config=\{villageLearnerMapConfig\} /);
- assert.match(adventure,/<WorldLearnerMap config=\{forestLearnerMapConfig\} key="forest" /);
- assert.match(adventure,/<WorldLearnerMap config=\{villageLearnerMapConfig\} key="village" /);
+ assert.equal((adventure.match(/<WorldLearnerMap config=/g)||[]).length,1);
+ assert.match(adventure,/<WorldLearnerMap config=\{forest\?forestLearnerMapConfig:villageLearnerMapConfig\} key=\{localWorld\}/);
+ assert.match(adventure,/pack=\{forest\?!!remote\?\.forestPack:!!remote\?\.villagePack\}/);
+ assert.match(adventure,/\{news:!forest\}/);
  assert.doesNotMatch(adventure,/VillageLearnerMap|ForestLearnerMap/);
  // The engine branches on capabilities/data, never on the world name.
  assert.doesNotMatch(engine,/world==="(?:village|forest)"/);

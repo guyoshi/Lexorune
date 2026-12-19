@@ -22,6 +22,6 @@ test("all four main tabs share a single silent control between flag and menu",()
  const menu=read("src/AccountMenu.tsx"),home=read("src/AdventureView.tsx"),learner=read("src/LearnerApp.tsx");
  assert.match(menu,/header-flag[\s\S]*showSilent&&active&&<SilentToggle[\s\S]*className="menu-button header-settings"/);
  assert.doesNotMatch(home,/<SilentToggle/);
- assert.match(learner,/<AccountMenu showSilent=\{\["home","map","sanctuary","review"\]\.includes\(view\)\}/);
+ assert.match(learner,/<AccountMenu showSilent=\{isMainTab\(view\)\}/);
  for(const path of ["src/AdventureMap.tsx","src/Review.tsx","src/SanctuaryLearner.tsx"])assert.doesNotMatch(read(path),/<SilentToggle/);
 });

@@ -1,5 +1,7 @@
 # Design
 
+> **Reuso estrutural (19/12/2026, Gui):** as quatro abas principais compartilham um registro de destinos (`main-navigation.ts`), usado pela barra de navegação, gesto e visibilidade do modo silencioso; o cabeçalho permanece único. Os mapas compartilham moldura, navegação e transição de saída; Vila e Floresta usam uma chamada do mesmo motor com configuração por mundo. Preferir sempre a fonte comum para componentes equivalentes, sem apagar diferenças funcionais.
+
 > **Abertura e cabeçalho da Aventura (19/12/2026, Gui):** manter o Lexo e três bolinhas, sem fala de preparação, até o contexto inicial, saudação final e consulta da nota de versão estarem resolvidos (ou falha tratada). Na abertura, revelar a tela e a nota não lida na mesma pintura, sem saudação provisória. No cabeçalho compartilhado das quatro telas principais (Aventura, Mapa, Lexovila e Mochila) a ordem é bandeira, seletor de modo silencioso (microfone), menu; não duplicar o seletor junto ao título. O modo permanece associado à aventura/variante ativa ao trocar de aba. Preservar estados e acessibilidade.
 
 > **Carregamento de aulas (19/12/2026, Gui):** iniciar, continuar, buscar dados e recuperar aulas usa exclusivamente `LexoLoading`, com o Lexo e as três bolinhas, sem cartão anterior com texto “Preparando”. Na troca efetiva entre Aula, Na vida real e Crie frases, a transição de etapas pode permanecer visível até os dados chegarem; acesso direto/retomada utiliza o carregador global. Manter falhas reais e ação de tentar novamente, assim como movimento reduzido.

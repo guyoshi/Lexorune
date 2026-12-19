@@ -1,5 +1,6 @@
-export const tabs=["home","map","sanctuary","review"] as const;
-export type SwipeTab=typeof tabs[number];
+import {mainTabs,type MainTab} from "./main-navigation.ts";
+export const tabs=mainTabs;
+export type SwipeTab=MainTab;
 export function swipeDestination(current:string,dx:number,dy:number,elapsed:number,width:number):SwipeTab|null{
  const i=tabs.indexOf(current as SwipeTab);
  if(i<0||elapsed<0||elapsed>1200||Math.abs(dx)<Math.max(65,Math.min(110,width*.16))||Math.abs(dx)<Math.abs(dy)*1.6)return null;

@@ -1,3 +1,4 @@
+import {mainNavigation,type MainNavId,type MainTab} from "./lib/main-navigation";
 import {LexoLoading,useLexoTransitionReady} from "./LexoTransition";
 import {VillageLandscape} from "./VillageLandscape";
 import {villageUnlocked} from "./lib/world-route";
@@ -19,10 +20,11 @@ import {RuneIcon} from "./RuneIcon";
 import {sanctuaryName} from "./lib/sanctuary/access";
 import {islandPhases as phaseRegistry} from "./lib/island-phases";
 export const islandPhases=phaseRegistry.map(p=>p.title);
-type NavProps={target?:Adventure["target_locale"];current:"home"|"map"|"bag"|"settings"|"sanctuary";onHome:()=>void;onMap:()=>void;onBag:()=>void;onSettings:()=>void;onSanctuary:()=>void;sanctuaryLocked?:boolean};
+type NavProps={target?:Adventure["target_locale"];current:MainNavId|"settings";onHome:()=>void;onMap:()=>void;onBag:()=>void;onSettings:()=>void;onSanctuary:()=>void;sanctuaryLocked?:boolean};
 export function Nav({target,current,onHome,onMap,onBag,onSanctuary,sanctuaryLocked=false}:NavProps){
  const {t}=useUi();
- return <nav className="rune-nav" aria-label={t("Navegação da aventura")}>{([{id:"home",label:"Aventura",glyph:"home",fn:onHome},{id:"map",label:"Mapa",glyph:"map",fn:onMap},{id:"sanctuary",label:sanctuaryName(target??"pt-BR"),glyph:"town",fn:onSanctuary},{id:"bag",label:"Mochila",glyph:"bag",fn:onBag}]).map(n=><button key={n.id} className={"nav-item"+(n.id==="sanctuary"&&sanctuaryLocked?" nav-locked":"")} aria-label={t(n.label)} title={t(n.label)} aria-description={n.id==="sanctuary"&&sanctuaryLocked?(target?.startsWith("en")?"Locked":"Bloqueada"):undefined} aria-current={current===n.id?"page":undefined} disabled={current===n.id} onClick={n.fn}><span className="nav-glyph"><RuneIcon name={n.glyph}/>{n.id==="sanctuary"&&sanctuaryLocked&&<span className="nav-lock" aria-hidden="true"><RuneIcon name="lock"/></span>}</span><span className="nav-caption">{t(n.label)}</span></button>)}{target&&<div className="desktop-only desktop-nav-language"><TargetDisplay code={target}/></div>}</nav>;
+ const actions:Record<MainTab,()=>void>={home:onHome,map:onMap,sanctuary:onSanctuary,review:onBag};
+ return <nav className="rune-nav" aria-label={t("Navegação da aventura")}>{mainNavigation.map(tab=>({...tab,label:tab.label??sanctuaryName(target??"pt-BR"),fn:actions[tab.view]})).map(n=><button key={n.id} className={"nav-item"+(n.id==="sanctuary"&&sanctuaryLocked?" nav-locked":"")} aria-label={t(n.label)} title={t(n.label)} aria-description={n.id==="sanctuary"&&sanctuaryLocked?(target?.startsWith("en")?"Locked":"Bloqueada"):undefined} aria-current={current===n.id?"page":undefined} disabled={current===n.id} onClick={n.fn}><span className="nav-glyph"><RuneIcon name={n.glyph}/>{n.id==="sanctuary"&&sanctuaryLocked&&<span className="nav-lock" aria-hidden="true"><RuneIcon name="lock"/></span>}</span><span className="nav-caption">{t(n.label)}</span></button>)}{target&&<div className="desktop-only desktop-nav-language"><TargetDisplay code={target}/></div>}</nav>;
 }
 export type Shared={adventure:Adventure;progress:number|null;total:number;progressError:boolean;onContinue:()=>void;onBag:()=>void;onSettings:()=>void;onSanctuary:()=>void;sanctuaryLocked:boolean};
 function Progress({progress,total,progressError}:{progress:number|null;total:number;progressError:boolean}){
