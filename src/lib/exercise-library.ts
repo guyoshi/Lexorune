@@ -25,13 +25,30 @@ export const exerciseTemplates=[
  {id:"contextual-listen-identify",version:1,title:b("Identificação auditiva contextual","Contextual listening recognition"),purpose:b("Reconhecer uma expressão conhecida dentro de uma frase natural e recuperar vocabulário de aulas anteriores.","Recognise a familiar expression in a natural sentence and revisit earlier vocabulary."),rubric:b("Escolher a expressão realmente ouvida; transcrição só após resposta ou alternativa explícita de leitura. Não mede ortografia nem domínio de toda a frase.","Choose the phrase actually heard; transcript only after answering or explicit reading fallback. Does not assess spelling or mastery of the whole sentence."),modalities:["listening"],demo:"micro",lessonId:"island.location.1"}
 ] as const satisfies readonly Template[];
 export type ExerciseTemplate=typeof exerciseTemplates[number];
-// Official component binding per template: the named shared component is the
-// only renderer for that model; lessons configure aliases/judge/reporting as
-// data and must not fork its controls or feedback. oral-recall is rendered by
-// SpeechRecallCheck (src/SpeechRecallCheck.tsx) wherever it appears —
-// StandardLessonTemplate, expanded exercises, dialogue and checkpoint
-// previews mount the same component.
-export const exerciseComponentBindings={"oral-recall":"SpeechRecallCheck"} as const;
+// Central source of truth for the 15 approved modes. Name the shared
+// presentation owner, not the Studio transport or demo data. The type requires
+// every catalogue ID to have a binding before a new mode can compile.
+export const exerciseComponentBindings={
+ "native-discovery":"StandardLessonTemplate",
+ "listen-imitate":"PronunciationPractice",
+ "oral-recall":"SpeechRecallCheck",
+ "situational-conversation":"ReferenceDialogue",
+ "combine-chunks":"ReferenceCreation",
+ "listen-act":"ExerciseMicroTask",
+ "repair-conversation":"ReferenceDialogue",
+ "listen-identify":"StandardLessonTemplate",
+ "functional-contrast":"StandardLessonTemplate",
+ "chunk-transformation":"StandardLessonTemplate",
+ "read-act":"ExerciseMicroTask",
+ "information-gap":"ReferenceDialogue",
+ "cumulative-recall":"StandardLessonTemplate",
+ "retell-experience":"RetellExercise",
+ "contextual-listen-identify":"StandardLessonTemplate"
+} as const satisfies Record<ExerciseTemplate["id"],string>;
+export function exerciseUsesStandardFrame(id:ExerciseTemplate["id"]){
+ const owner=exerciseComponentBindings[id];
+ return owner==="StandardLessonTemplate"||owner==="PronunciationPractice"||owner==="SpeechRecallCheck";
+}
 export const exerciseReviewStates=["pending","approved","revise","rejected"] as const;
 export type ExerciseReviewState=typeof exerciseReviewStates[number];
 export type ExerciseReviews=Record<string,ExerciseReviewState>;

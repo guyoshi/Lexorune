@@ -2,7 +2,8 @@ import {SpeechTranscript} from "./SpeechTranscript";
 import {useEffect,useRef,useState} from "react";
 import type {ReactNode} from "react";
 import {useUi} from "./lib/i18n";
-import {support,normaliseStudyAnswer} from "./lib/study/core";
+import {support} from "./lib/study/core";
+import {spokenMatch} from "./lib/oral-review";
 import type {EarlyActivity,StudyMode,TargetLocale} from "./lib/study/core";
 import {target} from "./lib/early-island";
 import {gradeCompactGreeting} from "./lib/worlds/island/greet-next";
@@ -31,6 +32,6 @@ export function LocalStandardLesson({activity,variant,mode="practice",lessonId,p
  const aliases=[phrase,...(variant.startsWith("es")?activity.chunk.aliasesEs:activity.chunk.aliasesEn)];
  return <StandardLessonTemplate kind={activity.kind} mode={mode} variant={variant} itemId={activity.chunk.id} stepKey={activity.id} phrase={phrase} meaning={support(activity.chunk.meaning,locale)} prompt={<>{prompt}{activity.kind!=="discover"&&help&&<Tip>{help}</Tip>}</>} notes={help} report={{phase:lessonId?.split(".").slice(0,2).join("."),lesson:lessonId,item:activity.id,variant,phrase}} known={known??new Set([activity.chunk.id])} nativeExample={nativeExample} previewNative
  options={activity.options.map(o=>({id:o.id,content:activity.kind==="listen"&&!contextual?support(o.meaning,locale):target(o,variant),lang:activity.kind==="listen"&&!contextual?locale:variant,feedback:feedback?o.id===activity.chunk.id?"correct":o.id===answer?"incorrect":undefined:undefined}))} supportModel={supportModel} listeningText={audioLines?.join(" ")} answer={answer} audio={audio} recordingReady={recordingReady} feedback={feedback} multiline={activity.kind==="recall"} maxLength={240}
- oralRecall={activity.kind==="repeat"&&mode!=="practice"?{aliases,reportUnmatched:true,onAnswer:value=>{if(feedbackLock.current)return;feedbackLock.current=true;if(value==="speech:unknown"){onDone();return;}const text=value.replace(/^speech:/,""),correct=aliases.some(x=>normaliseStudyAnswer(x)===normaliseStudyAnswer(text));if(correct)playFeedback("correct",crypto.randomUUID(),"production");setFeedback({kind:correct?"correct":"unassessed",detail:<><SpeechTranscript text={text} variant={variant}/><p>{l("A transcrição não é nota de pronúncia.","A transcript is not a pronunciation score.")}</p></>});}}:undefined}
+ oralRecall={activity.kind==="repeat"&&mode!=="practice"?{aliases,reportUnmatched:true,onAnswer:value=>{if(feedbackLock.current)return;feedbackLock.current=true;if(value==="speech:unknown"){onDone();return;}const text=value.replace(/^speech:/,""),correct=spokenMatch(text,aliases);if(correct)playFeedback("correct",crypto.randomUUID(),"production");setFeedback({kind:correct?"correct":"unassessed",detail:<><SpeechTranscript text={text} variant={variant}/><p>{l("A transcrição não é nota de pronúncia.","A transcript is not a pronunciation score.")}</p></>});}}:undefined}
  onPlay={play} onStop={stop} onText={()=>{stop();setAudio("fallback");}} onAnswer={setAnswer} onRecordingReady={setRecordingReady} onSubmit={submit} onContinue={onDone} onRetry={()=>{feedbackLock.current=false;stop();setAnswer("");setFeedback(undefined);}}/>;
 }

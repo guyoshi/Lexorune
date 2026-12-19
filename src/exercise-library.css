@@ -1,1 +1,6 @@
 .exercise-route-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:250px;margin:12px auto}.exercise-route-grid span{display:grid;place-items:center;aspect-ratio:1;border:1px solid currentColor;border-radius:8px;opacity:.65}.exercise-route-grid .exercise-route-marker{opacity:1;font-size:1.35rem;outline:2px solid currentColor}.exercise-route-grid+.choices{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+/* The isolated standard example imports the learner theme/frame. Only anchor the
+   continue button inside the Studio card instead of the full-screen viewport. */
+.studio-exercise-preview.lesson-fit:has(.lesson-primary){padding-bottom:20px}
+.studio-exercise-preview.lesson-fit .lesson-primary{position:static;transform:none;width:100%;margin:0}
+.studio-exercise-preview.lesson-fit .lesson-primary:not(:disabled):active{transform:none}

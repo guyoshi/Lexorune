@@ -84,7 +84,7 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  {section==="authoring"&&<><StudioAuthoringReadiness/><StudioLessonAuthoring/></>}
  {section==="feedback"&&<StudioProductFeedback/>}
  {section==="greetings"&&<StudioReferenceLesson initialLessonId={lessonPreview} initialVariant={sanctuaryLocale}/> }
- {section==="exercises"&&<StudioExerciseLibrary/>}
+ {section==="exercises"&&<StudioExerciseLibrary onReference={(id,variant)=>{setLessonPreview(id);setSanctuaryLocale(variant);go("greetings");}}/>}
  {section==="world-two"&&<StudioWorldCatalogue world={worldPreview} onWorld={setWorldPreview} variant={sanctuaryLocale} onVariant={v=>{setSanctuaryLocale(v);setSanctuaryState(newNpcState("studio-sanctuary-preview",v));setSanctuaryIntro(false);}} onLessons={phase=>{setLessonPreview(phase==="island.greet"?phase:islandReferenceLessons.find(x=>x.phase===phase)?.id??"island.greet");go("greetings");}} onGuardian={()=>go("guardian")}/>}
  {section==="guardian"&&<IslandCheckpointPreview variant={sanctuaryLocale}/>}
  {section==="spaces"&&<StudioSpaces onAudio={()=>go("media")} variant={sanctuaryLocale} onVariant={v=>{setSanctuaryLocale(v);setSanctuaryState(newNpcState("studio-sanctuary-preview",v));setSanctuaryIntro(false);}}/>}

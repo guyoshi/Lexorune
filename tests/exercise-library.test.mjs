@@ -58,3 +58,18 @@ test("oral-recall is bound to the shared SpeechRecallCheck component",()=>{
   assert.match(src,/<SpeechRecallCheck/,file);
  }
 });
+
+test("each approved model has a single named shared owner and the Studio exposes its reference lesson",()=>{
+ assert.deepEqual(Object.keys(exerciseComponentBindings).sort(),exerciseTemplates.map(t=>t.id).sort());
+ for(const component of new Set(Object.values(exerciseComponentBindings))){
+  assert.match(readFileSync(new URL("../src/"+component+".tsx",import.meta.url),"utf8"),new RegExp("export function "+component+"\\b"));
+ }
+ const studio=readFileSync(new URL("../src/StudioExerciseLibrary.tsx",import.meta.url),"utf8");
+ assert.match(studio,/data-exercise-renderer=\{exerciseComponentBindings\[template.id\]\}/);
+ assert.match(studio,/exerciseUsesStandardFrame\(template.id\)\?" mobile-lesson lesson-fit"/);
+ assert.match(studio,/onReference\(template.lessonId,variant\)/);
+ assert.match(studio,/<ExerciseMicroTask [^\n]*lessonId=\{template.lessonId\}/);
+ const navigation=readFileSync(new URL("../src/Studio.tsx",import.meta.url),"utf8");
+ assert.match(navigation,/setLessonPreview\(id\);setSanctuaryLocale\(variant\);go\("greetings"\)/);
+ assert.match(readFileSync(new URL("../src/LocalStandardLesson.tsx",import.meta.url),"utf8"),/correct=spokenMatch\(text,aliases\)/);
+});

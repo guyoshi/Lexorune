@@ -598,8 +598,8 @@ button.hold-record{touch-action:none;user-select:none;-webkit-user-select:none;-
  .lesson-fit .rune-bubble p,.lesson-fit .adaptive-feedback p{margin:4px 0}
  .lesson-fit .choices{gap:6px}
  .lesson-fit .choices .choice{padding-top:8px;padding-bottom:8px;min-height:44px}
- .lesson-fit[data-feedback=true] .choices .choice:not([aria-pressed=true]):not(.feedback-correct){display:none}
- .lesson-fit[data-feedback=true] .adaptive-feedback{margin-top:8px;padding:10px}
+ .lesson-fit[data-feedback=true] .choices .choice:not([aria-pressed=true]):not(.feedback-correct),.studio-exercise-preview.lesson-fit:has(.lesson-feedback,.lesson-feedback-detail) .choices .choice:not([aria-pressed=true]):not(.feedback-correct){display:none}
+ .lesson-fit[data-feedback=true] .adaptive-feedback,.studio-exercise-preview.lesson-fit:has(.lesson-feedback) .adaptive-feedback{margin-top:8px;padding:10px}
  :root[data-keyboard-open] .lesson-fit .lesson-primary{position:sticky;left:auto;bottom:0;transform:none;width:100%;margin:8px 0}
  :root[data-keyboard-open] .lesson-fit:has(.lesson-primary){padding-bottom:12px}
  :root[data-keyboard-open] .lesson-fit .lesson-primary:not(:disabled):active{transform:none}
@@ -659,7 +659,7 @@ button.hold-record{touch-action:none;user-select:none;-webkit-user-select:none;-
  .lesson-fit .lesson-expression{padding:10px 14px}
  .lesson-fit .lesson-mentor img{width:32px;height:32px}
  .lesson-fit .lesson-expression .phrase{padding:5px 0 0}
- .lesson-fit[data-feedback=true] .choices .choice:not([aria-pressed=true]):not(.feedback-correct){display:none}
+ .lesson-fit[data-feedback=true] .choices .choice:not([aria-pressed=true]):not(.feedback-correct),.studio-exercise-preview.lesson-fit:has(.lesson-feedback,.lesson-feedback-detail) .choices .choice:not([aria-pressed=true]):not(.feedback-correct){display:none}
  :root[data-keyboard-open] .lesson-fit{min-height:var(--visual-height,100dvh)}
  :root[data-keyboard-open] .lesson-fit:has(.lesson-primary){padding-bottom:12px}
 }
