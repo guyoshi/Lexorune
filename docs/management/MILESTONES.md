@@ -674,3 +674,5 @@ Atualizar a linha existente por gate; status comprovado exige link/commit/data e
 - 19/12/2026 — Gui solicitou cartões de aulas concluídas verdes e bloqueadas cinza; desafio oficial com a matriz de áudio em duas linhas, sem expor gabarito. ASR de confirmação de identidade em espanhol aceita ausência do acento escrito em resposta oral completa (Si soy Ana), mantendo qualidade acústica e autoridade servidor. Regressões adicionadas; CI, publicação Edge e aparelho pendentes. P03-01 preservada.
 
 - 19/12/2026 — Gui pediu carregamento único de aulas e retomadas: `LexoLoading` substitui telas de preparação em aulas de referência, controlador comum, blocos e revisão; transição entre etapas pode aguardar dados com bolinhas. Falhas e retry mantidos; validar aparência no dispositivo e CI.
+
+- 19/12/2026 — Revisão de clareza dos enunciados de referência de Ilha, Vila e Floresta: explicitar papéis, interlocutores e dados necessários; alinhar cenário e instrução; aceitar expressão equivalente de origem em comunicação sem alterar os gates. Validar CI, publicação Edge e aparelho.

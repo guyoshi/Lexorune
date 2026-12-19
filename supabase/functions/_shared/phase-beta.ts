@@ -7,7 +7,9 @@ import type {BetaAsrModel} from "./guardian-beta-hybrid.ts";
 import {betaAsrDiagnostic,betaLanguageGate,betaStrongRecognition,betaTargetSpeechEvidence} from "./guardian-beta-hybrid.ts";
 import {contextualGreetingPrompt} from "../../../src/lib/worlds/island/greeting-activities.ts";
 import {lessonSituationalCue} from "../../../src/lib/worlds/island/reference-situational-cues.ts";
-import {referencePrompt,referenceScene} from "../../../src/lib/worlds/island/reference-lessons.ts";
+import {referenceContextScene} from "../../../src/lib/worlds/island/reference-context-prompts.ts";
+import {contextualOriginAliases} from "../../../src/lib/study/contextual-answer-variants.ts";
+import {referencePrompt} from "../../../src/lib/worlds/island/reference-lessons.ts";
 import {target} from "../../../src/lib/early-island.ts";
 import type {TargetLocale,EarlyActivity} from "../../../src/lib/study/core.ts";
 export const phaseBetaRevision="island-phase-multimodal-v1";
@@ -37,8 +39,8 @@ export function phaseBetaPublicTask(task:PhaseBetaTask,ordinal:number,locale:Tar
  const a=task.activity,isGreeting=task.lesson==="island.greet";
  const prompt=(ui:"pt-BR"|"en-GB")=>mode==="transfer"&&task.modality==="speaking"&&a.chunk.id==="island-ref-water-please"?(ui==="pt-BR"?"Você está num balcão de café. Peça água ou café, com cortesia.":"You're at a café counter. Politely order water or coffee."):isGreeting?contextualGreetingPrompt(locale,mode,a,ui):referencePrompt(task.lesson,a,mode,ui,locale);
  const cue=lessonSituationalCue(task.lesson,a.chunk.id,locale,mode,a.kind,a.id.endsWith(".extra"))??null;
- return {ordinal,modality:task.modality,scene:cue?null:mode==="transfer"&&a.chunk.id==="island-ref-water-please"?"cafe":referenceScene(task.lesson,mode),cue,
- prompt:task.modality==="speaking"||task.modality==="writing"?{pt:prompt("pt-BR"),en:prompt("en-GB")}:null,
+ return {ordinal,modality:task.modality,scene:cue?null:mode==="transfer"&&a.chunk.id==="island-ref-water-please"?"cafe":referenceContextScene(a.chunk.id,mode),cue,
+ prompt:task.modality==="speaking"||task.modality==="writing"?{pt:prompt("pt-BR"),en:prompt("en-GB")}:task.modality==="listening"?{pt:"Ouça o áudio e escolha a opção que corresponde ao que ouviu.",en:"Listen to the audio and choose the matching option."}:{pt:"Leia a expressão e escolha a opção que corresponde ao seu significado.",en:"Read the expression and choose the matching meaning."},
  passage:task.modality==="reading"?target(a.chunk,locale):null,
  options:task.modality==="reading"||task.modality==="listening"?a.options.map(o=>o.meaning):[]};
 }
@@ -50,7 +52,7 @@ export function gradePhaseBetaText(task:PhaseBetaTask,bank:readonly PhaseBetaTas
   if(typeof value!=="number"||!Number.isInteger(value)||!a.options[value])throw Error("option");
   return a.options[value].id===a.chunk.id?"correct":"incorrect";
  }
- const aliases=(c:EarlyActivity["chunk"])=>[target(c,locale),...(locale.startsWith("es")?c.aliasesEs:c.aliasesEn)];
+ const aliases=(c:EarlyActivity["chunk"])=>[target(c,locale),...(locale.startsWith("es")?c.aliasesEs:c.aliasesEn),...contextualOriginAliases(c.id,locale)];
  const result=gradeClosedOral(value,aliases(a.chunk),bank.filter(t=>t.activity.chunk.id!==a.chunk.id).flatMap(t=>aliases(t.activity.chunk)));
  return result==="unassessed"?"inconclusive":result;
 }
@@ -70,7 +72,8 @@ export function gradePhaseBetaSpeechDetailed(task:PhaseBetaTask,bank:readonly Ph
  const coffeeAliases=locale.startsWith("es")?["Un café por favor","Café por favor","Por favor un café","Quisiera un café por favor","Quiero un café por favor","Me da un café por favor","Me puede dar un café por favor"]:["A coffee please","Coffee please","One coffee please","Please a coffee","I'd like a coffee please","Can I have a coffee please","Could I have a coffee please"];
  const isWater=task.activity.chunk.id==="island-ref-water-please";
  const extra=isWater&&(locale.startsWith("es")&&gradeClosedOral(d.transcript,waterAliases,[],true)==="correct"||task.activity.id.includes(".transfer.")&&gradeClosedOral(d.transcript,coffeeAliases,[],true)==="correct");
- const result=extra?"correct":gradeLessonSpeech(task.activity,locale,d.transcript,bank.map(t=>t.activity));
+ const origin=contextualOriginAliases(task.activity.chunk.id,locale),originMatch=origin.length>0&&gradeClosedOral(d.transcript,origin,[],true)==="correct";
+ const result=extra||originMatch?"correct":gradeLessonSpeech(task.activity,locale,d.transcript,bank.map(t=>t.activity));
  if(!targetGuided&&betaLanguageGate(true,[d],model,locale,result==="correct")!=="confirmed")return uncertain("language_uncertain");
  if(targetGuided&&!betaTargetSpeechEvidence(d,locale,result==="correct"))return uncertain(d.quality==="usable"&&d.language&&d.coherence==="suspect"?"language_uncertain":"audio_uncertain");
  if(d.quality!=="usable")return uncertain("audio_uncertain");

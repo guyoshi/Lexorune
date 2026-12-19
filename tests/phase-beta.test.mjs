@@ -84,3 +84,23 @@ test("target-guided speech accepts both authorised requests, not unrelated repli
 
 
 test("Spanish identity confirmation accepts ASR punctuation and omitted accent, never weak audio",()=>{const locale="es-ES",bank=phaseBetaBank("island.name",locale,"transfer"),task=bank.find(t=>t.modality==="speaking"&&t.activity.chunk.id==="island-ref-yes-ana");assert.ok(task);for(const phrase of ["Sí, soy Ana.","Si soy Ana.","Si me llamo Ana."])assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload(phrase,"spanish"),500,phaseBetaSpeechModel(false),true),"correct",phrase);assert.notEqual(gradePhaseBetaSpeech(task,bank,locale,payload("Si soy Ana.","spanish",.9),500,phaseBetaSpeechModel(false),true),"correct");assert.notEqual(gradePhaseBetaSpeech(task,bank,locale,payload("No soy Ana.","spanish"),500,phaseBetaSpeechModel(false),true),"correct");});
+
+
+test("contextual origin instructions and equivalent first-person responses",()=>{
+ const locale="es-ES";
+ for(const phase of phaseBetaPhases)for(const mode of modes){
+  const bank=phaseBetaBank(phase,locale,mode);
+  for(const task of bank){
+   const pub=phaseBetaPublicTask(task,0,locale,mode);
+   assert.ok(pub.prompt?.pt&&pub.prompt?.en);
+   if(task.activity.chunk.id!=="island-ref-from")continue;
+   if(task.modality==="speaking"){
+    assert.match(pub.prompt.pt,/Brasil/);
+    for(const answer of ["Soy brasileño","Soy brasileña","Soy de Brasil"])assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload(answer,"spanish"),500),"correct");
+    for(const answer of ["Soy mexicano","No soy brasileño","Ella es brasileña"])assert.notEqual(gradePhaseBetaSpeech(task,bank,locale,payload(answer,"spanish"),500),"correct");
+    assert.equal(gradePhaseBetaSpeech(task,bank,locale,payload("Soy brasileño","spanish",.9),500),"inconclusive");
+   }
+   if(task.modality==="writing")assert.equal(gradePhaseBetaText(task,bank,locale,"Soy brasileña"),"correct");
+  }
+ }
+});

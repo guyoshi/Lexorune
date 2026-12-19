@@ -1,3 +1,4 @@
+import {contextualOriginAliases} from "../../study/contextual-answer-variants.ts";
 import type {TargetLocale,Bilingual} from "../../study/core.ts";
 import {gradeWritten} from "../../written-answer.ts";
 import {villageCompositions} from "../village/reference-content.ts";
@@ -45,7 +46,7 @@ const nounSlots=[
 export function compositionVariants(lessonId:string,variant:TargetLocale,key:string,repertoire?:ReadonlySet<string>):string[]{
  const chunk=dialogueChunk(key,variant),es=variant.startsWith("es"),known=taughtDialogueIds(lessonId,variant);
  if(repertoire&&!repertoire.has(chunk.id))return [];
- const base=es?[chunk.es,...chunk.aliasesEs]:[chunk.en,...chunk.aliasesEn];
+ const base=[...(es?[chunk.es,...chunk.aliasesEs]:[chunk.en,...chunk.aliasesEn]),...contextualOriginAliases(chunk.id,variant)];
  if(!["have-map","no-ticket","need-water","like-water","want-map","coffee","bread","two-coffees","more-water","only-water"].includes(key))return base;
  const generate=(enNoun:string,esNoun:string)=>{
   const noun=es?esNoun:enNoun;
