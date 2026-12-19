@@ -32,6 +32,8 @@ Status: vigente — fonte central de ordem, próxima ação, metas e gates/evid�
 **Recuperação do postal (18/12/2026):** Gui relata tela de falha ao abrir postal mexicano. A origem específica não foi reproduzida; adicionada rota alternativa para reproduzir o renderer e áudio e opção de retentar a tela, preservando saída. Reprodução real no celular, legendas no fallback e publicação ainda pendentes.
 
 
+**Normalização oral central (19/12/2026):** pedido de Gui para não ajustar cada frase. `gradeClosedOral` generaliza ausência de acentos agudos em expressões completas reconhecidas: somente em fala, sem trocar letras, ñ/ü, palavras ou sentido conhecido conflitante. A revisão oral reutiliza a regra; escrita, qualidade acústica, gates e contrato oficial preservados. Testes puros de regressão; deploy das funções e CI a confirmar.
+
 **Auditoria do padrão de gravação (19/12/2026):** revisão diária oral, Guardiões oficiais e laboratório/piloto de fala agora reutilizam `AudioPracticeRows`. A correção restaura o play do estímulo oficial dos Guardiões, sem alterar gates; revisão de recuperação não revela gabarito antes da resposta. Ondas reais, reprodução local, exclusão e gesto compartilhado. Chat, cápsula e formulário de ajuda são fluxos próprios, não exercícios. Validação de CI e aparelho pendente.
 
 **Cabeçalho de aula (19/12/2026):** pedido de Gui: instrução em balão compacto ao lado do retrato de Lexo, sem nome repetido, no componente compartilhado. Conteúdo de exercício permanece em largura total; relato, personagens distintos, acessibilidade e gates preservados. Testes de partição e composição; CI e aparelho pendentes. Corrigida ordem de descarte da gravação para preservar o teste de regressão do feedback anterior. P03-01 continua próxima unidade global.

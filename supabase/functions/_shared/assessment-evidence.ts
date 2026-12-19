@@ -30,14 +30,29 @@ export function sharedSpokenLanguage(raw:unknown,locale:string,label:unknown):bo
  const target=locale.slice(0,2),langs=sharedLanguages(raw);
  return !!lang&&lang!==target&&langs.includes(target)&&langs.includes(lang);
 }
+// ASR is not a spelling test. Permit omitted acute accents in a complete
+// authored utterance, but never substitute letters, move/add accents or erase ñ/ü.
+// Single-word ambiguous forms require an explicit alias or the reviewed overlap list.
+function omittedAcute(observed:string,expected:string):boolean{
+ if(!observed.includes(" ")||!expected.includes(" "))return false;
+ const a=Array.from(observed.normalize("NFD")),b=Array.from(expected.normalize("NFD"));let i=0,omitted=false;
+ for(const ch of b){if(ch===a[i]){i++;continue;}if(ch==="\u0301"){omitted=true;continue;}return false;}
+ return omitted&&i===a.length;
+}
 // Complete utterances, not substrings or guesswork. A different authored function is a
 // known mismatch. Unrecognised paraphrases remain inconclusive, not wrong by default.
-export function gradeClosedOral(raw:unknown,accepted:readonly string[],other:readonly string[]=[],spoken=false):Verdict{
- const n=normalizeOralAnswer(raw);if(!n)return "inconclusive";
- // ASR may omit the written accent in a complete affirmative identity reply; never for writing or standalone si/sí.
- const affirmative=spoken&&/^si (?:soy|me llamo) .+$/u.test(n)?n.replace(/^si /u,"sí "):null;
- if(accepted.some(a=>normalizeOralAnswer(a)===n||affirmative!==null&&normalizeOralAnswer(a)===affirmative||spoken&&sharedSpokenKey(raw)!==null&&sharedSpokenKey(raw)===sharedSpokenKey(a)))return "correct";
- if(other.some(a=>normalizeOralAnswer(a)===n))return "incorrect";
+export function gradeClosedOral(raw:unknown,accepted:readonly string[],other:readonly string[]=[],spoken=false,allowSharedOverlap=true):Verdict{
+ const normalize=(value:unknown)=>normalizeOralAnswer(spoken&&typeof value==="string"?value.replace(/[,;:]/g," "):value);
+ const n=normalize(raw);if(!n)return "inconclusive";
+ const expected=accepted.map(normalize).filter((x):x is string=>x!==null);
+ const alternatives=other.map(normalize).filter((x):x is string=>x!==null);
+ if(expected.includes(n))return "correct";
+ // A conflicting exact or accent-omitted authored alternative means we cannot
+ // establish the intended meaning from a transcription alone.
+ const accentMatch=spoken&&expected.some(a=>omittedAcute(n,a));
+ if(accentMatch&&(alternatives.includes(n)||alternatives.some(a=>omittedAcute(n,a))))return "inconclusive";
+ if(alternatives.includes(n))return "incorrect";
+ if(accentMatch||spoken&&allowSharedOverlap&&sharedSpokenKey(raw)!==null&&accepted.some(a=>sharedSpokenKey(raw)===sharedSpokenKey(a)))return "correct";
  return "inconclusive";
 }
 export function providerTranscript(payload:unknown):string|null{

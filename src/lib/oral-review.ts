@@ -1,8 +1,9 @@
+import {gradeClosedOral} from "../../supabase/functions/_shared/assessment-evidence.ts";
 import {recordingLimitMs} from "./recording-preference.ts";
 import {beginSpeechDucking} from "./sfx.ts";
 // Microphone capture for retrieval exercises: same ASR as pronunciation, never browser ASR.
 export function oralAvailable(){return typeof MediaRecorder!=="undefined"&&typeof navigator!=="undefined"&&typeof navigator.mediaDevices?.getUserMedia==="function";}
-export function spokenMatch(transcript:string,aliases:readonly string[]){const clean=(s:string)=>s.normalize("NFC").toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?¡¿,;:]/g,"").replace(/\s+/g," ").trim();return !!clean(transcript)&&aliases.some(x=>clean(x)===clean(transcript));}
+export function spokenMatch(transcript:string,aliases:readonly string[]){return gradeClosedOral(transcript,aliases,[],true,false)==="correct";}
 export function createOralCapture(){
  let epoch=0,stream:MediaStream|null=null,recorder:MediaRecorder|null=null,context:AudioContext|null=null,levelTimer:ReturnType<typeof setInterval>|null=null,timer:ReturnType<typeof setTimeout>|null=null,release:(()=>void)|null=null,requestFinish:(()=>void)|null=null;
  function clean(){if(levelTimer!==null)clearInterval(levelTimer);levelTimer=null;if(context){void context.close().catch(()=>{});context=null;}if(timer!==null)clearTimeout(timer);timer=null;stream?.getTracks().forEach(t=>t.stop());stream=null;release?.();release=null;requestFinish=null;}
