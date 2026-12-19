@@ -41,10 +41,10 @@ test("decoding missing audio returns no peaks instead of throwing",async()=>{
 });
 
 test("two aligned audio lines reserve their slots and follow real capture and playback",()=>{
- const ui=read("src/PronunciationPractice.tsx"),wave=read("src/AudioWaveform.tsx"),audio=read("src/round-audio.css"),player=read("src/lib/course-audio.ts"),css=read("src/styles.css");
+ const ui=read("src/PronunciationPractice.tsx"),rows=read("src/AudioPracticeRows.tsx"),wave=read("src/AudioWaveform.tsx"),audio=read("src/round-audio.css"),player=read("src/lib/course-audio.ts"),css=read("src/styles.css");
  // Row 1 model, row 2 learner; hidden placeholders keep the same positions before/after recording.
- assert.match(ui,/pronunciation-row pronunciation-row-model/);assert.match(ui,/pronunciation-row pronunciation-row-own/);
- assert.match(ui,/record-slot-model/);assert.match(ui,/record-slot-own/);assert.match(ui,/record-slot-delete/);
+ assert.match(rows,/pronunciation-row pronunciation-row-model/);assert.match(rows,/pronunciation-row pronunciation-row-own/);
+ assert.match(rows,/slot\("model"\)/);assert.match(rows,/slot\("own"\)/);assert.match(rows,/slot\("delete"\)/);assert.match(ui,/<AudioPracticeRows /);assert.match(read("src/SpeechRecallCheck.tsx"),/<AudioPracticeRows /);
  assert.match(audio,/grid-template-columns:44px minmax\(0,1fr\) 44px 56px/);assert.match(audio,/grid-template-columns:44px minmax\(0,1fr\)/);
  // Lower wave reacts to the real microphone RMS; after recording it uses the decoded peaks.
  assert.match(ui,/liveWaveLevel\(frame\.rms\)/);assert.match(ui,/waveformFromBlob\(blob\)/);assert.match(wave,/data-played=\{progress!==null&&i<reached/);
@@ -52,7 +52,7 @@ test("two aligned audio lines reserve their slots and follow real capture and pl
  // Progress comes from the shared player and resets when playback stops.
  assert.match(player,/export type PlaybackHooks/);assert.match(player,/progressSink=null;sink\?\.\(null\)/);assert.match(player,/const started=context\.currentTime,duration/);assert.match(player,/el\.currentTime\/d/);
  // The learner line advances with the measured capture length when the blob has no duration header.
- assert.match(ui,/ownSeconds\.current=ms\/1000/);assert.match(ui,/const fraction=playbackFraction\(el\.currentTime,el\.duration,ownSeconds\.current\);if\(fraction!==null\)setOwnProgress\(fraction\)/);assert.match(ui,/progress=\{audio==="playing"\?modelProgress:null\}/);assert.match(ui,/progress=\{ownPlaying\?ownProgress:null\}/);
+ assert.match(ui,/ownSeconds\.current=ms\/1000/);assert.match(ui,/const fraction=playbackFraction\(el\.currentTime,el\.duration,ownSeconds\.current\);if\(fraction!==null\)setOwnProgress\(fraction\)/);assert.match(ui,/progress:audio==="playing"\?modelProgress:null/);assert.match(ui,/progress:ownPlaying\?ownProgress:null/);
  // One playback replaces the other and recording still uses the shared hold/click contract.
  assert.match(ui,/if\(audio==="playing"\)\{player\.current\.stop\(\);setAudio\("idle"\);return;\}onBefore\?\.\(\);stopPlayback\(\)/);
  assert.match(ui,/if\(!el\.paused\)\{el\.pause\(\);return;\}onBefore\?\.\(\);player\.current\.stop\(\)/);

@@ -20,7 +20,7 @@ import {createCourseAudioPlayer} from "./lib/course-audio";
 import {useAutoPlayback} from "./lib/use-auto-playback";
 import {beginSpeechDucking,playSfx} from "./lib/sfx";
 import {recordingQuality,acousticFrame,pronunciationTip,recordingAttemptReady} from "./lib/pronunciation-practice";
-import {AudioWaveform} from "./AudioWaveform";
+import {AudioPracticeRows} from "./AudioPracticeRows";
 import {WAVE_BARS,phraseWaveform,waveformFromBlob,liveWaveLevel,playbackFraction} from "./lib/audio-waveform";
 const EMPTY_WAVE=Array<number>(WAVE_BARS).fill(0);
 export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=false,independent=false,assessmentTask=false,lab,onRecordingReady,oralBetaTask}:{phrase:string;variant:TargetLocale;itemId:string;onBefore?:()=>void;disabled?:boolean;independent?:boolean;assessmentTask?:boolean;oralBetaTask?:LessonOralBetaTask;onRecordingReady?:(ready:boolean)=>void;lab?:{strictness:number;threshold:number;references?:readonly string[];onTest?:VoiceHistorySink}}){
@@ -113,18 +113,7 @@ export function PronunciationPractice({phrase,variant,itemId,onBefore,disabled=f
  const modelLabel=audio==="playing"?l("Pausar modelo","Pause model"):l("Ouvir modelo","Listen to model"),recordLabel=state==="recording"?l("Solte para parar","Release to stop"):state==="permission"?l("Solte para cancelar","Release to cancel"):url?l("Segure para gravar novamente","Hold to record again"):l("Segure para gravar minha voz","Hold to record my voice"),ownLabel=ownPlaying?l("Pausar gravação","Pause recording"):l("Ouvir minha gravação","Listen to my recording"),deleteLabel=l("Apagar gravação","Delete recording");
  return <section className="notice pronunciation-practice" aria-label={l("Praticar pronúncia","Practise pronunciation")}>
  <div className="pronunciation-heading"><strong>{independent?l("Sua vez de falar","Your turn to speak"):l("Pronúncia","Pronunciation")}</strong><span className="tip-pair">{modelVisible&&pronunciationTip(itemId,variant,locale)&&<Tip kind="note" key={variant+":"+itemId}>{pronunciationTip(itemId,variant,locale)}</Tip>}<Tip>{l("Avaliação de pronúncia em desenvolvimento (beta).","Pronunciation assessment is in development (beta).")}</Tip></span></div>
- <div className="pronunciation-rows" role="group" aria-label={l("Controles de áudio","Audio controls")}>
- <div className="pronunciation-row pronunciation-row-model">
- {modelVisible?<RoundAudioButton kind="play" label={modelLabel} active={audio==="playing"} disabled={disabled||locked} onClick={listenModel}/>:<span className="record-slot record-slot-model" aria-hidden="true"/>}
- <AudioWaveform levels={modelVisible?modelBars:EMPTY_WAVE} progress={audio==="playing"?modelProgress:null} active={audio==="playing"}/>
- </div>
- <div className="pronunciation-row pronunciation-row-own">
- {url?<RoundAudioButton kind="play" label={ownLabel} active={ownPlaying} disabled={disabled||locked} onClick={listenOwn}/>:<span className="record-slot record-slot-own" aria-hidden="true"/>}
- <AudioWaveform levels={ownBars} progress={ownPlaying?ownProgress:null} active={state==="recording"}/>
- {url?<button type="button" className="secondary pronunciation-button pronunciation-delete" disabled={disabled} aria-label={deleteLabel} title={deleteLabel} onClick={()=>{discard();setUrl("");setState("idle");setAudio("idle");setPlayError(false);}}><RuneIcon name="trash"/></button>:<span className="record-slot record-slot-delete" aria-hidden="true"/>}
- <RoundAudioButton kind="record" label={recordLabel} active={state==="recording"} pending={state==="permission"} disabled={disabled||state==="processing"} {...hold}/>
- </div>
- </div><span className="lexo-voice-sr-only" role="status">{state==="recording"?l("Gravando","Recording"):state==="permission"?l("Aguardando microfone","Waiting for microphone"):""}</span>
+ <AudioPracticeRows model={{button:modelVisible?<RoundAudioButton kind="play" label={modelLabel} active={audio==="playing"} disabled={disabled||locked} onClick={listenModel}/>:undefined,levels:modelVisible?modelBars:EMPTY_WAVE,progress:audio==="playing"?modelProgress:null,active:audio==="playing"}} own={{button:url?<RoundAudioButton kind="play" label={ownLabel} active={ownPlaying} disabled={disabled||locked} onClick={listenOwn}/>:undefined,levels:ownBars,progress:ownPlaying?ownProgress:null,active:state==="recording"}} remove={url?<button type="button" className="secondary pronunciation-button pronunciation-delete" disabled={disabled} aria-label={deleteLabel} title={deleteLabel} onClick={()=>{discard();setUrl("");setState("idle");setAudio("idle");setPlayError(false);}}><RuneIcon name="trash"/></button>:undefined} microphone={<RoundAudioButton kind="record" label={recordLabel} active={state==="recording"} pending={state==="permission"} disabled={disabled||state==="processing"} {...hold}/>}/><span className="lexo-voice-sr-only" role="status">{state==="recording"?l("Gravando","Recording"):state==="permission"?l("Aguardando microfone","Waiting for microphone"):""}</span>
  {independent&&!assessmentTask&&!revealed&&!locked&&<button className="text-button" type="button" onClick={()=>setRevealed(true)}>{l("Não posso gravar agora · ver exemplo","I cannot record now · see example")}</button>}
  {independent&&revealed&&<p className="phrase" lang={variant}>{phrase}</p>}
  {independent&&revealed&&!modelPractice&&localPronunciationSupported()&&<button type="button" className="secondary text-button" disabled={disabled||locked} onClick={()=>{discard();setUrl("");setState("idle");setAudio("idle");setQuality("unknown");setModelPractice(true);}}>{l("Praticar a pronúncia do modelo","Practise pronunciation of the model")}</button>}

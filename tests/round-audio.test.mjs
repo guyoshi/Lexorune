@@ -14,7 +14,7 @@ test("recorder defaults by pointer, offers contextual help on third short tap an
  const hook=read("src/lib/use-hold-recording.ts"),css=read("src/round-audio.css");
  assert.match(hook,/attempts.current>=hintAfterAttempts/);assert.match(hook,/setHint\(false\)/);assert.match(hook,/recordingMode\(e.pointerType\)/);assert.match(hook,/if\(pointer==="hold"\)return/);assert.match(hook,/setEngaged\(false\)/);
  assert.match(css,/grid-template-columns:44px minmax\(0,1fr\) 44px 56px/);assert.match(css,/record-mic-pulse/);assert.match(css,/record-gesture-hint\{position:absolute/);assert.match(css,/-webkit-tap-highlight-color:transparent/);assert.match(css,/prefers-reduced-motion:reduce/);
- const practice=read("src/PronunciationPractice.tsx");assert.match(practice,/record-slot-model/);assert.match(practice,/recordingLimitMs\(phrase\)/);assert.doesNotMatch(practice,/className="round-audio-hint"/);
+ const practice=read("src/PronunciationPractice.tsx");assert.match(read("src/AudioPracticeRows.tsx"),/slot\("model"\)/);assert.match(practice,/recordingLimitMs\(phrase\)/);assert.doesNotMatch(practice,/className="round-audio-hint"/);
  assert.match(read("src/SettingsView.tsx"),/setRecordingMode/);assert.match(read("src/GuardianIntentSpeech.tsx"),/recordingLimitMs\(recordingExamples\)/);
 });
 

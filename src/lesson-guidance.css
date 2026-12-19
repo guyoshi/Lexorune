@@ -29,3 +29,5 @@
 .practice .rune-dialogue[data-speaker=lexo] .rune-name,.lesson-guide .rune-name{display:none}
 .lesson-guide .rune-heading{justify-content:flex-end}
 @media(max-width:999px) and (max-height:650px){.lesson-mentor .rune-portrait{flex-basis:28px;width:28px}.lesson-mentor .rune-portrait img{width:28px;height:28px}.lesson-mentor .rune-dialogue .rune-bubble{padding:6px 9px}}
+
+.lexo-feedback-mark{display:inline-flex;vertical-align:middle;align-items:center;color:var(--accent);margin-inline-end:6px;animation:lexo-success-pop .48s cubic-bezier(.2,.8,.2,1.3) both}.lexo-feedback-mark .rune-icon{width:20px;height:20px}.lexo-audio-feedback[data-result=correct] .rune-portrait{animation:lexo-success-pop .48s cubic-bezier(.2,.8,.2,1.3) both}@keyframes lexo-success-pop{0%{opacity:0;transform:scale(.75)}65%{opacity:1;transform:scale(1.13)}100%{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.lexo-feedback-mark,.lexo-audio-feedback[data-result=correct] .rune-portrait{animation:none}}[data-perf=lite] .lexo-feedback-mark,[data-perf=lite] .lexo-audio-feedback[data-result=correct] .rune-portrait{animation:none}
