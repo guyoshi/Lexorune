@@ -5,8 +5,9 @@ import {islandPhoneticSlot} from "./lib/phonetic-discovery";
 export type MapExtra=ExtraStage|typeof islandPhoneticSlot;
 import {useMapPinch} from "./lib/use-map-pinch";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
+import type {CSSProperties} from "react";
 import type {RoutePhase} from "./lib/locale-route";
-import {worldMap,worldPoint,visualEdges,focusBox,boxCenter,defaultLocalMapZoom,overviewZoom,cameraScroll,isOpen} from "./lib/world-map";
+import {worldMap,worldPoint,visualEdges,focusBox,boxCenter,defaultLocalMapZoom,overviewZoom,overviewNodeScale,cameraScroll,isOpen} from "./lib/world-map";
 import {Tip} from "./Tip";
 import {RoundAction} from "./RoundAction";
 import {useUi} from "./lib/i18n";
@@ -27,10 +28,11 @@ export function ArchipelagoMap({route,visible,current,label,onSelect,opening,onW
  const {t,locale}=useUi(),en=locale==="en-GB",viewport=useRef<HTMLDivElement>(null),last=useRef<string|null>(null),lastZoom=useRef<number|null>(null),anim=useRef(0);
  const [size,setSize]=useState({w:360,h:420}),[mode,setMode]=useState<Mode>({kind:"focus"}),[loaded,setLoaded]=useState(false),[pinch,setPinch]=useState(1);
  useMapPinch(viewport,pinch,setPinch);
- const edges=visualEdges(route,visible),box=focusBox(current,visible,edges),center=boxCenter(box);
+ const overview=mode.kind==="all",edges=visualEdges(route,visible),box=focusBox(current,visible,edges),center=boxCenter(box);
  // Zoom de foco constante (não depende da fase): se mudasse junto com a fase, o mapa redimensionava de uma vez e a câmera parecia pular.
- // Visão geral nunca afasta além da escala legível: nós não se sobrepõem e cada fase continua selecionável.
- const zoom=(mode.kind==="all"?overviewZoom(size.w,size.h):defaultLocalMapZoom(size.w,size.h))*pinch;
+ // Visão geral: afasta até a ilha inteira caber no visor; as fases viram pontos pequenos, os caminhos viram linhas e o palco fica inerte.
+ const zoom=(overview?overviewZoom(size.w,size.h):defaultLocalMapZoom(size.w,size.h))*pinch;
+ const ns=overview?overviewNodeScale(size.w,size.h):1,lineK=overview?Math.max(.5,ns):1;
  const W=worldMap.width*zoom,H=worldMap.height*zoom;
  useLayoutEffect(()=>{const el=viewport.current;if(!el)return;const read=()=>setSize({w:el.clientWidth,h:el.clientHeight});read();if(typeof ResizeObserver==="undefined")return;const o=new ResizeObserver(read);o.observe(el);return()=>o.disconnect();},[]);
  useLayoutEffect(()=>{const el=viewport.current;if(!el||size.w===0||(mode.kind!=="all"&&!current))return;const s=cameraScroll(center,zoom,size.w,size.h);
@@ -41,8 +43,6 @@ export function ArchipelagoMap({route,visible,current,label,onSelect,opening,onW
   [current?.id,visible.length,zoom,size.w,size.h,mode.kind]);
  useEffect(()=>()=>{last.current=null;},[]);
  useEffect(()=>{setMode({kind:"focus"});setPinch(1);},[current?.id]);
- // Na visão geral, escolher qualquer fase (mesmo a atual) volta à câmera de foco nela.
- function select(id:string){if(mode.kind==="all"){setMode({kind:"focus"});setPinch(1);}onSelect(id);}
  const L=(pt:string,en_:string)=>en?en_:pt,ids=new Set(visible.map(p=>p.id));
  const pt=current?worldPoint(current):null;
  const discovered=extras.filter(s=>revealedExtras.includes(s.id)||visitedExtras.includes(s.id));
@@ -50,8 +50,8 @@ export function ArchipelagoMap({route,visible,current,label,onSelect,opening,onW
  const orderedExtras=[...extras].sort((a,b)=>(route.find(p=>p.id===a.anchor)?.order??0)-(route.find(p=>p.id===b.anchor)?.order??0));
  const shownExtras=visibleSecretClues(orderedExtras,discovered.map(s=>s.id),!!freshExtra||!!foundExtra);
  return <div className="world-map">
- <div className={"world-viewport"+(mode.kind==="all"?" overview":"")} ref={viewport} role="region" aria-label={L("Mapa navegável do Arquipélago das Primeiras Palavras","Scrollable map of the Archipelago of First Words")}>
- <div className={"world-stage"+(loaded?" loaded":"")} style={{width:W,height:H}}>
+ <div className={"world-viewport"+(overview?" overview":"")} ref={viewport} role="region" aria-label={overview?L("Visão geral do Arquipélago das Primeiras Palavras; use o botão Fase atual para voltar ao foco","Overview of the Archipelago of First Words; use the Current stage button to zoom back in"):L("Mapa navegável do Arquipélago das Primeiras Palavras","Scrollable map of the Archipelago of First Words")}>
+ <div className={"world-stage"+(loaded?" loaded":"")} style={{width:W,height:H,"--ns":ns} as CSSProperties} inert={overview||undefined}>
   <img className="world-art" src={worldMap.src} width={worldMap.width} height={worldMap.height} alt="" decoding="async" onLoad={()=>setLoaded(true)} draggable={false}/>
   <svg className="world-layer" viewBox={`0 0 ${worldMap.width} ${worldMap.height}`} width={W} height={H} aria-hidden="true">
    <g className="world-ambient"><ellipse className="world-glow" cx="1445" cy="212" rx="30" ry="26"/>
@@ -61,12 +61,12 @@ export function ArchipelagoMap({route,visible,current,label,onSelect,opening,onW
    {extraStages.map(s=><g key={s.id} transform={`translate(${s.position.x} ${s.position.y})`}><OptionalProp id={s.id}/></g>)}
    <g transform={`translate(${islandPhoneticSlot.position.x} ${islandPhoneticSlot.position.y})`}><OptionalProp id={islandPhoneticSlot.id}/></g>
    {edges.map(e=>{const a=worldPoint(e.from),b=worldPoint(e.to),done=e.to.state==="approved",mx=(a.x+b.x)/2,my=(a.y+b.y)/2-Math.min(60,Math.hypot(a.x-b.x,a.y-b.y)*.12),d=`M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}`;
-    return <g key={e.from.id+":"+e.to.id} className={justApproved===e.from.id&&isOpen(e.to)?"newly-open-path":undefined}><path d={d} fill="none" stroke="#2B2D42" strokeWidth="11" strokeLinecap="round" opacity=".35" vectorEffect="non-scaling-stroke"/><path d={d} fill="none" stroke={done?"#FFD166":"#FFFFFF"} strokeWidth="6" strokeLinecap="round" strokeDasharray={done?undefined:"2 12"} vectorEffect="non-scaling-stroke"/></g>;})}
-   {discovered.map(s=>{const anchor=route.find(p=>p.id===s.anchor);if(!anchor)return null;const p=worldPoint(anchor);return <path key={s.id} className={freshExtra===s.id?"extra-reveal-path":undefined} d={`M${p.x} ${p.y} Q${(p.x+s.position.x)/2+22} ${(p.y+s.position.y)/2} ${s.position.x} ${s.position.y}`} fill="none" stroke="#FFF1AA" strokeWidth="4" strokeDasharray="4 7" vectorEffect="non-scaling-stroke"/>;})}
-   {gamesEligible&&<path d="M545 625 Q605 685 650 725" fill="none" stroke="#FFF1AA" strokeWidth="4" strokeDasharray="4 7" vectorEffect="non-scaling-stroke"/>}
+    return <g key={e.from.id+":"+e.to.id} className={justApproved===e.from.id&&isOpen(e.to)?"newly-open-path":undefined}><path d={d} fill="none" stroke="#2B2D42" strokeWidth={11*lineK} strokeLinecap="round" opacity=".35" vectorEffect="non-scaling-stroke"/><path d={d} fill="none" stroke={done?"#FFD166":"#FFFFFF"} strokeWidth={6*lineK} strokeLinecap="round" strokeDasharray={done?undefined:"2 12"} vectorEffect="non-scaling-stroke"/></g>;})}
+   {discovered.map(s=>{const anchor=route.find(p=>p.id===s.anchor);if(!anchor)return null;const p=worldPoint(anchor);return <path key={s.id} className={freshExtra===s.id?"extra-reveal-path":undefined} d={`M${p.x} ${p.y} Q${(p.x+s.position.x)/2+22} ${(p.y+s.position.y)/2} ${s.position.x} ${s.position.y}`} fill="none" stroke="#FFF1AA" strokeWidth={4*lineK} strokeDasharray="4 7" vectorEffect="non-scaling-stroke"/>;})}
+   {gamesEligible&&<path d="M545 625 Q605 685 650 725" fill="none" stroke="#FFF1AA" strokeWidth={4*lineK} strokeDasharray="4 7" vectorEffect="non-scaling-stroke"/>}
   </svg>
   {gamesEligible&&<button type="button" className="world-node extra-node" style={{left:650*zoom,top:725*zoom}} aria-label={L("Salão de Jogos","Game Hall")} title={L("Salão de Jogos","Game Hall")} disabled={opening||extrasDisabled} onClick={onGames}><MapNodeIcon kind="games"/></button>}
-  {visible.map(p=>{const c=worldPoint(p),open=isOpen(p),selected=current?.id===p.id,guardian=p.id.endsWith(".boss");return <button key={p.id} type="button" className={`archipelago-node world-node ${p.state} ${guardian?"guardian-node":""} ${justApproved===p.id?"just-approved":""} ${selected?"selected":""} ${selected&&opening?"opening":""}`} style={{left:c.x*zoom,top:c.y*zoom}} disabled={!open||opening} aria-pressed={selected} aria-label={open?`${p.order}. ${label(p)} · ${t(p.state==="approved"?"Aplicação escrita aprovada":"Disponível")}${due.has(p.id)?" · "+L("Revisão de 24h","24-hour review"):""}`:`${p.order}. ${t("Próxima descoberta")}`} onClick={()=>select(p.id)}><MapNodeIcon kind={guardian?"guardian":"phase"} large={guardian} number={guardian?undefined:p.order} reviewDue={due.has(p.id)} selected={selected&&open} state={!open?"locked":p.state==="approved"?"completed":"available"}/></button>;})}
+  {visible.map(p=>{const c=worldPoint(p),open=isOpen(p),selected=current?.id===p.id,guardian=p.id.endsWith(".boss");return <button key={p.id} type="button" className={`archipelago-node world-node ${p.state} ${guardian?"guardian-node":""} ${justApproved===p.id?"just-approved":""} ${selected?"selected":""} ${selected&&opening?"opening":""}`} style={{left:c.x*zoom,top:c.y*zoom}} disabled={!open||opening} aria-pressed={selected} aria-label={open?`${p.order}. ${label(p)} · ${t(p.state==="approved"?"Aplicação escrita aprovada":"Disponível")}${due.has(p.id)?" · "+L("Revisão de 24h","24-hour review"):""}`:`${p.order}. ${t("Próxima descoberta")}`} onClick={()=>onSelect(p.id)}><MapNodeIcon kind={guardian?"guardian":"phase"} large={guardian} number={guardian?undefined:p.order} reviewDue={due.has(p.id)} selected={selected&&open} state={!open?"locked":p.state==="approved"?"completed":"available"}/></button>;})}
   {shownExtras.map(s=>{const known=discovered.some(d=>d.id===s.id),done=visitedExtras.includes(s.id),kind:MapNodeKind=s.id===islandPhoneticSlot.id?"phonetic":s.id.includes(".postcard.")?"postcard":"secret";return <button key={s.id} type="button" data-sfx="none" className={"world-node extra-node"+(!known?" extra-secret":done?" extra-visited":"")+(freshExtra===s.id?" extra-revealing":"")} style={{left:s.position.x*zoom,top:s.position.y*zoom}} aria-label={known?L("Descoberta opcional: ","Optional discovery: ")+s.title[en?1:0]+(done?L(" · Concluída"," · Completed"):""):L("Luz cintilante","Shimmering light")} title={known?s.title[en?1:0]:undefined} disabled={opening||extrasDisabled} onClick={()=>onExtra?.(s)}>{known?<MapNodeIcon kind={kind} state={done?"completed":"available"}/>:<MapSecretGlimmer/>}</button>;})}{foundExtra&&(()=>{const s=extras.find(x=>x.id===foundExtra);if(!s)return null;return <div className="secret-found" aria-hidden="true" style={{left:s.position.x*zoom,top:s.position.y*zoom}}><i/><i/><i/><i/><i/><i/><span className="secret-found-bubble"><img src="/mascot/lexo-head-happy.webp" alt="" width="26" height="26"/>{en?"You found a secret!":"Você descobriu um segredo!"}</span></div>;})()}{pt&&<div className={"archipelago-pointer world-pointer "+(opening?"opening":"")} style={{left:pt.x*zoom,top:pt.y*zoom-26}} aria-hidden="true"><img className="map-lexo-marker" src="/mascot/lexo-head-happy.webp" alt="" width="38" height="38" draggable={false}/></div>}
  </div></div>
  {reviewControl}<div className="map-help" data-no-page-swipe><Tip label={en?"Map help":"Ajuda do mapa"}>{mapHint(en)}</Tip></div><div className="map-actions"><RoundAction icon={mode.kind==="all"?"focus":"expand"} label={mode.kind==="all"?L("Fase atual","Current stage"):L("Ver tudo","See all")} onClick={()=>{setPinch(1);setMode(x=>x.kind==="all"?{kind:"focus"}:{kind:"all"});}}/>{onWorld&&<RoundAction tone="secondary" icon="map" label="Lexoland" onClick={onWorld}/>}</div></div>;
