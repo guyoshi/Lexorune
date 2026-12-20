@@ -40,6 +40,19 @@ export const LOCAL_MAP_FOCUS_FACTOR=.76;
 export function defaultLocalMapZoom(vw:number,vh:number){
  return Math.max(fitZoom(vw,vh),focusZoom({x0:0,y0:0,x1:700,y1:520},vw,vh)*LOCAL_MAP_FOCUS_FACTOR);
 }
+// Visão geral legível do mapa local: o mapa inteiro só cabe se os nós de 48 px
+// (e o anel de seleção a 1,14) continuarem separados no par de marcos mais próximo.
+// Em telas estreitas a câmera para nessa escala mínima e o restante é alcançado arrastando.
+export const NODE_SIZE=48,SELECTED_NODE_SCALE=1.14,OVERVIEW_NODE_GAP=4;
+function closestLandmarks(){
+ const pts=Object.values(worldLandmarks);let min=Infinity;
+ for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++)min=Math.min(min,Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y));
+ return min;
+}
+export const OVERVIEW_MIN_ZOOM=(NODE_SIZE/2+NODE_SIZE*SELECTED_NODE_SCALE/2+OVERVIEW_NODE_GAP)/closestLandmarks();
+export function overviewZoom(vw:number,vh:number){
+ return Math.max(fitZoom(vw,vh),OVERVIEW_MIN_ZOOM);
+}
 export function cameraScroll(c:WorldPoint,zoom:number,vw:number,vh:number){
  return {left:clamp(c.x*zoom-vw/2,0,Math.max(0,worldMap.width*zoom-vw)),top:clamp(c.y*zoom-vh/2,0,Math.max(0,worldMap.height*zoom-vh))};
 }

@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";
-import {worldMap,worldLandmarks,worldPoint,visualEdges,focusBox,focusZoom,defaultLocalMapZoom,LOCAL_MAP_FOCUS_FACTOR,fitZoom,cameraScroll,zoomStep} from "../src/lib/world-map.ts";
+import {worldMap,worldLandmarks,worldPoint,visualEdges,focusBox,focusZoom,defaultLocalMapZoom,LOCAL_MAP_FOCUS_FACTOR,fitZoom,overviewZoom,OVERVIEW_MIN_ZOOM,NODE_SIZE,SELECTED_NODE_SCALE,cameraScroll,zoomStep} from "../src/lib/world-map.ts";
 import {revealedChart} from "../src/lib/archipelago.ts";
 const data=JSON.parse(readFileSync(new URL("../curriculum/v1/island-locale-routes.json",import.meta.url),"utf8"));
 function route(locale,approved=[]){return data.routes[locale].map(p=>({id:p.phase_id,order:p.display_order,groups:p.requirement_groups,state:approved.includes(p.phase_id)?"approved":p.requirement_groups.every(g=>g.some(id=>approved.includes(id)))?"available":"locked"}));}
@@ -42,11 +42,31 @@ test("default local focus is wider than before and keeps the selected route visi
 });
 test("local landscape remains clear while progression and secret markers stay gated",()=>{
  const src=readFileSync(new URL("../src/ArchipelagoMap.tsx",import.meta.url),"utf8"),css=readFileSync(new URL("../src/styles.css",import.meta.url),"utf8");
- assert.match(src,/mode.kind==="all"\?fitZoom\(size.w,size.h\):defaultLocalMapZoom\(size.w,size.h\)/);
+ assert.match(src,/mode.kind==="all"\?overviewZoom\(size.w,size.h\):defaultLocalMapZoom\(size.w,size.h\)/);
  assert.doesNotMatch(src,/world-fog|fogId|feGaussianBlur/);
  assert.doesNotMatch(css,/\.world-fog\b/);
  assert.match(src,/visible.map\(p=>/);
  assert.match(src,/disabled=\{!open\|\|opening\}/);
  assert.match(src,/revealedExtras.includes\(s.id\)\|\|visitedExtras.includes\(s.id\)/);
  assert.match(src,/L\("Luz cintilante","Shimmering light"\)/);
+});
+test("ver tudo nunca afasta além da escala legível e escolher uma fase volta ao foco",()=>{
+ // O mapa inteiro cabe quando isso ainda mantém os nós separados; no celular a câmera para no piso legível.
+ assert.equal(overviewZoom(753,649),fitZoom(753,649));
+ for(const [w,h] of [[390,591],[360,384],[320,300]])assert.equal(overviewZoom(w,h),OVERVIEW_MIN_ZOOM);
+ assert.ok(OVERVIEW_MIN_ZOOM>fitZoom(390,591)&&OVERVIEW_MIN_ZOOM<defaultLocalMapZoom(390,591));
+ // No piso, os nós de 48 px e o anel de seleção (1,14) nunca se sobrepõem no par de marcos mais próximo.
+ for(const a of ids)for(const b of ids)if(a<b){
+  const d=Math.hypot(worldLandmarks[a].x-worldLandmarks[b].x,worldLandmarks[a].y-worldLandmarks[b].y);
+  assert.ok(d*OVERVIEW_MIN_ZOOM>=NODE_SIZE/2+NODE_SIZE*SELECTED_NODE_SCALE/2,a+" "+b);
+ }
+ const src=readFileSync(new URL("../src/ArchipelagoMap.tsx",import.meta.url),"utf8"),css=readFileSync(new URL("../src/styles.css",import.meta.url),"utf8");
+ // Escolher qualquer fase na visão geral (inclusive a atual) seleciona e devolve a câmera de foco.
+ assert.match(src,/onClick=\{\(\)=>select\(p\.id\)\}/);
+ assert.match(src,/function select\(id:string\)\{if\(mode\.kind==="all"\)\{setMode\(\{kind:"focus"\}\);setPinch\(1\);\}onSelect\(id\);\}/);
+ assert.match(src,/className=\{"world-viewport"\+\(mode\.kind==="all"\?" overview":""\)\}/);
+ assert.match(css,/\.world-viewport\.overview\{overflow:auto;touch-action:pan-x pan-y\}/);
+ // Área de toque redonda: os cantos transparentes do medalhão não roubam o toque do vizinho.
+ assert.match(css,/\.map-medallion\{[^}]*border-radius:50%\}/);
+ assert.match(css,/\.map-medallion>img\{[^}]*border-radius:50%/);
 });
