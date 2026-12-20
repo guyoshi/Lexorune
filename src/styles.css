@@ -997,12 +997,12 @@ html[data-perf="lite"] .unlock-news{animation:unlock-news-hold 3.2s linear both}
 .map-medallion.state-locked>img{filter:grayscale(1);opacity:.55}
 .map-medallion.is-selected{transform:scale(1.14)}
 .map-medallion.is-selected>img{filter:drop-shadow(0 0 7px #8B5CF6) drop-shadow(0 3px 5px #203b4f66);animation:map-node-glow 1.8s ease-in-out infinite}
-.map-medallion.is-selected::after{content:"";position:absolute;inset:-4px;border:4px solid #7C3AED;border-radius:50%;pointer-events:none}
+.map-medallion.is-selected::after{content:"";position:absolute;z-index:1;inset:-4px;border:4px solid #7C3AED;border-radius:50%;pointer-events:none}
 @keyframes map-node-glow{0%,100%{filter:drop-shadow(0 0 4px #8B5CF6) drop-shadow(0 3px 5px #203b4f66)}50%{filter:drop-shadow(0 0 11px #8B5CF6) drop-shadow(0 3px 5px #203b4f66)}}
 .map-medallion.state-completed>img{filter:drop-shadow(0 0 5px #E8A81299) drop-shadow(0 3px 5px #203b4f66)}
 .map-node-badge{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#FFF8E6;border:2px solid #2B2D42;box-shadow:0 2px 4px #203b4f55}
 .map-node-number{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);display:grid;place-items:center;min-width:17px;height:17px;padding:0 3px;border-radius:50%;background:#2B2D42;color:#FFF3D6;border:2px solid #FFF8E6;font-size:.66rem;font-weight:800;line-height:1;box-shadow:0 1px 3px #203b4f66}
-.map-node-review{position:absolute;top:-3px;right:-3px;display:block;line-height:0;filter:drop-shadow(0 2px 3px #203b4f55);animation:map-review-seal-pulse 1.8s ease-in-out infinite;transform-origin:center}
+.map-node-review{position:absolute;z-index:2;top:-3px;right:-3px;display:block;line-height:0;filter:drop-shadow(0 2px 3px #203b4f55);animation:map-review-seal-pulse 1.8s ease-in-out infinite;transform-origin:center}
 @keyframes map-review-seal-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 /* Ícone de revisão na cor única turquesa em todo o app (nunca dourado). */
 .recommended-review:not(.review-done)>.rune-icon,.pack-review .pack-card-stack-title>.rune-icon,.stage-achievement.retry>.rune-icon{color:var(--review)}

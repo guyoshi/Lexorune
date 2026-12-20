@@ -63,7 +63,7 @@ test("review colour is turquoise everywhere, never gold, seal glued and pulsing 
  assert.doesNotMatch(icon,/FFD166/,"seal must not be gold: gold means completed");
  assert.match(css,/--review:#0E9594/);
  // glued to the medallion edge, gentle pulse, reduced motion respected
- assert.match(css,/\.map-node-review\{position:absolute;top:-3px;right:-3px;[^}]*animation:map-review-seal-pulse/);
+ assert.match(css,/\.map-node-review\{position:absolute;z-index:2;top:-3px;right:-3px;[^}]*animation:map-review-seal-pulse/);
  assert.match(css,/@keyframes map-review-seal-pulse/);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\.map-node-review\{animation:none/);
  // every review icon surface uses the single colour; no gold review leftovers
@@ -97,6 +97,9 @@ test("completed + selected stays gold with the selection ring (Gui bug)",()=>{
  const island=read("src/ArchipelagoMap.tsx"),world=read("src/WorldLearnerMap.tsx");
  assert.match(island,/selected=\{selected&&open\} state=\{!open\?"locked":p\.state==="approved"\?"completed":"available"\}/);
  assert.match(island,/reviewDue=\{due\.has\(p\.id\)\} selected=/,"review seal survives completed+selected");
+ // review seal paints above the selection ring/glow, whole and legible (Gui)
+ assert.match(css,/\.map-medallion\.is-selected::after\{[^}]*z-index:1/);
+ assert.match(css,/\.map-node-review\{position:absolute;z-index:2;/);
  assert.match(world,/selected=\{selected\} state=\{state==="approved"\?"completed":"available"\}/);
  assert.match(world,/selected=\{current\?\.id===extra\.phaseId\} state=\{b\.state==="approved"\?"completed":"available"\}/);
  for(const f of ["ArchipelagoMap","WorldLearnerMap","VillagePreview","UpcomingWorldPreview"])
