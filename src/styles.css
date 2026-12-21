@@ -1029,3 +1029,31 @@ html[data-perf="lite"] .unlock-news{animation:unlock-news-hold 3.2s linear both}
 /* Competência da fase: aparece logo abaixo do nome poético, mesmo com a folha do mapa recolhida (a .hint some no modo peek). */
 .phase-competency{margin:0;font-size:.95rem;line-height:1.3;font-weight:600;color:var(--ink)}
 .map-screen .phase-detail>.phase-competency{order:-3}
+
+/* Shared map visual tokens: adjust these once for every learner map. */
+:root{--map-ink:#1f2a37;--map-paper:#f6f3ec;--map-available:#fffaf0;--map-complete:#dcefd3;--map-locked:#d9d9d9;--map-current:#c9efeb;--map-accent:#0f766e;--map-extra-size:30px}
+.map-medallion{position:relative;display:grid;place-items:center;isolation:isolate;width:48px;height:48px;transform:none!important}
+.map-medallion.large{width:52px;height:52px}
+.map-medallion.is-selected::after{display:none}
+.map-stamp{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--map-ink);border-radius:50%;background:var(--map-available);color:var(--map-ink);box-shadow:0 1px 3px #0005;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:21px;line-height:1}
+.state-completed .map-stamp{background:var(--map-complete);border-style:double;border-width:4px}
+.state-locked .map-stamp{background:var(--map-locked);color:#333;border-color:#555;border-style:dashed}
+.state-available.is-selected .map-stamp{background:var(--map-current);border-color:var(--map-accent);outline:2px dashed var(--map-accent);outline-offset:2px}
+.state-completed.is-selected .map-stamp{outline:2px dashed var(--map-accent);outline-offset:2px}
+.stamp-lantern{width:25px;height:25px}
+.map-extra-glyph{display:grid;place-items:center;width:var(--map-extra-size);height:var(--map-extra-size);color:var(--map-ink);background:var(--map-paper);border:1.5px solid var(--map-ink);border-radius:50%;box-shadow:0 1px 3px #0005}
+.map-extra-glyph .rune-icon{width:17px;height:17px}
+.map-fox{position:absolute;inset:0;z-index:0;pointer-events:none}
+.map-fox i{position:absolute;top:-7px;width:13px;height:18px;border:1.5px solid #6c331e;background:#d96625;border-radius:90% 15% 0 0;transform:rotate(-25deg)}
+.map-fox i:first-child{left:8px}.map-fox i:nth-child(2){right:8px;transform:scaleX(-1) rotate(-25deg)}
+.map-fox b{position:absolute;right:-8px;bottom:0;width:17px;height:22px;border:1.5px solid #6c331e;border-radius:10% 90% 65% 80%;background:linear-gradient(145deg,#fff1d2 0 30%,#d96625 32%);transform:rotate(-20deg)}
+.map-node-review{animation:none;top:auto;bottom:-4px;right:-5px}.map-node-badge{z-index:3;box-shadow:none}
+.world-stage .archipelago-node,.world-stage .world-node.extra-node,.village-map .village-node{min-width:48px;min-height:48px}
+.world-node.extra-node:focus-visible,.village-node:focus-visible,.archipelago-node:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* Approved adult-facing palette. Common semantic variables also style shared lesson controls. */
+:root:not([data-theme=dark]):not([data-theme=auto]){--display:"Nunito",system-ui,sans-serif;--bg:#f6f3ec;--surface:#fffdf9;--surface-2:#f6f3ec;--surface-3:#f1eee7;--soft:#e6f3f0;--field:#fff;--ink:#1f2a37;--muted:#4b5563;--accent:#0f766e;--accent-hover:#0b5d57;--on-accent:#fff;--cta:#0f766e;--cta-hover:#0b5d57;--on-cta:#fff;--line:#1f2a37;--border:#b8c2c0;--pop-c:#1f2a37;--shadow:0 2px 6px #1f2a3726;--pop:0 2px 6px #1f2a3726;--radius:12px}
+.map-screen .phase-detail,.map-screen .map-heading{border-radius:12px;background:var(--surface);box-shadow:0 2px 6px #0002}
+.map-screen .map-primary{border-radius:12px}
+@media(prefers-reduced-motion:reduce){.map-fox,.map-node-review{animation:none!important}}
+
+@media (prefers-color-scheme:light){:root[data-theme=auto]{--display:"Nunito",system-ui,sans-serif;--bg:#f6f3ec;--surface:#fffdf9;--surface-2:#f6f3ec;--surface-3:#f1eee7;--soft:#e6f3f0;--field:#fff;--ink:#1f2a37;--muted:#4b5563;--accent:#0f766e;--accent-hover:#0b5d57;--on-accent:#fff;--cta:#0f766e;--cta-hover:#0b5d57;--on-cta:#fff;--line:#1f2a37;--border:#b8c2c0;--pop-c:#1f2a37;--shadow:0 2px 6px #1f2a3726;--pop:0 2px 6px #1f2a3726;--radius:12px}}
