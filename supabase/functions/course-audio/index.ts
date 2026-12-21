@@ -53,7 +53,16 @@ Deno.serve(async req=>{
    return reply({admin:false},probe==="plan"?200:403);
   }
   const raw=await req.text();if(raw.length>1024)return reply({error:"size"},400);
-  const body=JSON.parse(raw);const cat=await cache;
+  const body=JSON.parse(raw);
+  if(body.action==="credits"){
+   // Read-only balance probe (free call). The key stays on the server; only the number goes back to the owner's Studio.
+   const key=Deno.env.get("FISH_AUDIO_API_KEY")?.trim();if(!key)return reply({credit:null,reason:"key_missing"});
+   try{const r=await fetch("https://api.fish.audio/wallet/self/api-credit",{headers:{Authorization:"Bearer "+key},signal:AbortSignal.timeout(10000)});
+    if(!r.ok)return reply({credit:null,reason:r.status===401?"key_invalid":"provider"});
+    const credit=Number((await r.json())?.credit);return reply(Number.isFinite(credit)?{credit}:{credit:null,reason:"provider"});
+   }catch{return reply({credit:null,reason:"provider"});}
+  }
+  const cat=await cache;
   const reviews=await admin.from("studio_voice_choices").select("role,locale,selected_id,rejected_ids").order("role");
   if(reviews.error)return reply({error:"voice_reviews"},503);
   const c=applyVoiceReviews(config(),reviews.data??[]);
