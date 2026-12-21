@@ -18,3 +18,16 @@ Se qualquer item falhar, não publica. Criar e rodar a lista é a unidade P03-10
 - [ ] Auditoria da base — reenvio após queda de internet, inclusive duplo, não duplica pontos/recibo/progresso/evidência.
 - [ ] Auditoria da base — trocar de conta no mesmo aparelho não vaza progresso, frases, memória nem dados.
 - [ ] Auditoria da base — sessão vencida pede login de novo sem apagar progresso, resposta nem configuração.
+
+### Resultado P03-10 — 21/12/2026, versão 0.3 em desenvolvimento
+| Item | Resultado | Evidência |
+|---|---|---|
+| Reenvio e reenvio duplo sem duplicar | passou (automático, núcleo do cliente) | `tests/base-audit.test.mjs` teste 1; servidor só estático |
+| Troca de conta sem vazar | passou (automático) | testes 2 e 2b |
+| Sessão vencida sem perder | passou (automático) | teste 3 |
+| Perda de progresso (fechar/trocar aparelho/cair rede) | parcial: cliente testado; aparelho real pendente | roteiro abaixo |
+| Acesso entre contas no servidor (RLS) | não verificado contra o banco | Gui roda |
+| Cobrança duplicada | não se aplica ainda | sem cobrança |
+| Aula impossível de concluir | não verificado | pendente |
+
+**Roteiro manual no aparelho (Gui):** (1) responda uma atividade, ative modo avião antes de concluir, reabra online: o progresso deve aparecer uma vez; (2) saia da conta A, entre na B no mesmo aparelho: nada de A aparece; volte à A: tudo igual; (3) apague o token de sessão (ou espere vencer), responda, entre de novo: a resposta e as configurações continuam.

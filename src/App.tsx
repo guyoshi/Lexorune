@@ -1,4 +1,4 @@
-import {startAccountState} from "./lib/account-state";
+import {startAccountState,stopAccountState} from "./lib/account-state";
 import {lazy,Suspense} from "react";
 import {isDemoRequest} from "./lib/demo-mission";
 const DemoMission=lazy(()=>import("./DemoMission").then(m=>({default:m.DemoMission})));
@@ -34,7 +34,7 @@ function AppContent(){
  const [busy,setBusy]=useState(false);
  const [notice,setNotice]=useState("");
  const [stateUser,setStateUser]=useState<string|null>(null);
- useEffect(()=>{const id=session?.user.id??null;if(!id){setStateUser(null);return;}let alive=true;void startAccountState(id).finally(()=>{if(alive)setStateUser(id);});return()=>{alive=false;};},[session?.user.id]);
+ useEffect(()=>{const id=session?.user.id??null;if(!id){stopAccountState();setStateUser(null);return;}let alive=true;void startAccountState(id).finally(()=>{if(alive)setStateUser(id);});return()=>{alive=false;};},[session?.user.id]);
  const recovering=mode==="recovery";
  async function restoreSession(){
    const client=supabase;if(!client)return;
