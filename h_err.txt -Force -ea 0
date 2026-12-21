@@ -1,0 +1,25 @@
+[33m9b363f7d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Consolidate lesson rendering across world adapters and Studio
+[33m2cf7fd37[m Align browser fixtures with shuffled choices and adaptive recording
+[33mdf1b3aff[m Unify lesson phrase exploration and repair stale acceptance checks
+[33mc706a467[m Apply reusable phrase exploration pattern across lessons
+[33md9e70551[m Clarify name variation teaching
+[33m30595b8a[m Provide recovery player when postcard screen fails
+[33m5cfe7384[m Explain unavailable pronunciation assessment
+[33m0f6e7a2b[m Celebrate completed optional discoveries
+[33m8be3151f[m Simplify pronunciation help and contextualise Mexican postcard
+[33m10f31e13[m Make postcard discovery flow linear
+[33m6f206ee9[m Simplify postcard journey and video player controls
+[33md805519e[m Unify optional discovery lessons and repair postcard playback
+[33mc4173e30[m Reveal one subtle secret at a time and refine shop owner names
+[33ma128af36[m Move review into maps and add repertoire-gated Lexovila invitations
+[33m0a9f97dc[m Teste de chat-audio: aventura agora seleciona id,target_locale
+[33m13e829c9[m Merge branch 'main' of https://github.com/guyoshi/Lexorune
+[33mb4ca0a29[m ad
+[33mc8057fdb[m Remove redundant launch type check blocking the build
+[33mad660e3c[m Show three lesson steps and persistent locked stage challenge
+[33m9acde884[m Record verified target-language speech deployments
+[33m6509f65b[m Prioritise adventure target language in speech recognition and accept courtesy drink choices
+[33m1204a18c[m Adapt microphone gesture to touch and mouse; play opening only at startup
+[33mc73b4a18[m Record verified shared-speech Supabase deployments
+[33mdf8eb29d[m Accept task-correct shared spoken expressions despite ASR language ambiguity
+[33m9443fd88[m Diagnose inconclusive speech and retry with full automatic ASR
