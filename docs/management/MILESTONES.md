@@ -1,6 +1,8 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 Status: vigente — fonte central de ordem, próxima ação, metas e gates/evidências (política aprovada 09/12/2026).
 
+**Atlas e personagens (21/12/2026):** atlas redesenhado com referências à Ilha, Vila, Floresta e Cidade; removidos tracejados desenhados no mar do atlas e da Ilha, preservando linhas dinâmicas e coordenadas. Lexo tem retrato próprio de perfil; borboleta usa retrato de inseto e sprites 3×4 com linhas na ordem do motor, sem corpo humanoide. Checklist `atlas-butterfly-profile-art`; testes de dados e verificação de dimensões não substituem conferência em aparelho. Sem alteração de gates ou progressão.
+
 **Mapa — marcador selecionado (21/12/2026):** fase selecionada fica acima dos outros pontos nos mapas da Ilha, Vila e Floresta, mantendo os controles da interface acima. Checklist `map-selected-layer`; confirmar toque e empilhamento em aparelho. Sem mudança nos gates nem na ordem dos mundos.
 
 **UI e mapa (21/12/2026):** tokens semânticos claros centralizados e marcadores partilhados com fases cinzas bloqueadas, verdes concluídas, revisão e orelhas/cauda na selecionada. Pontos da Ilha ajustados sobre a arte de entardecer; arestas seguem a rota existente. Checklist `map-ui-adult`; confirmar contraste, posicionamento e toque em aparelho. Sem alteração de gates ou progressão. A consolidação integral de estilos específicos continua pendente; fila P03-01 preservada.

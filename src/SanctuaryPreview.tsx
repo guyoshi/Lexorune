@@ -128,6 +128,7 @@ export function SanctuaryPreview({npc,worldTitle,target,state,onState,introSeen,
 type Face={style:CSSProperties};
 const portraitOrder:ResidentId[]=["rabbit","dog","squirrel","cat","camel","goat","butterfly","otter","beaver","wolf","elephant","parrot","octopus","raven","owl"];
 function faceOf(id:ResidentId):Face{
+ if(id==="butterfly")return {style:{backgroundImage:'url("/worlds/02-village/lexovila/npc/faces/butterfly-portrait.webp")',backgroundSize:"cover",backgroundPosition:"center"}};
  if(id==="octopus")return {style:{backgroundImage:'url("/worlds/02-village/lexovila/npc/faces/octopus-portrait.webp")',backgroundSize:"cover",backgroundPosition:"center"}};
  const cell=portraitOrder.indexOf(id);
  return {style:{backgroundImage:'url("/worlds/02-village/lexovila/npc/faces/portrait-atlas.webp")',backgroundSize:"500% 300%",backgroundPosition:`${(cell%5)*25}% ${Math.floor(cell/5)*50}%`}};
