@@ -1,6 +1,8 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 Status: vigente — fonte central de ordem, próxima ação, metas e gates/evidências (política aprovada 09/12/2026).
 
+**Mapa da Ilha — clareza e espaçamento (21/12/2026):** preenchidas apenas lacunas de numeração até a fase aberta de número mais alto, mantendo fases e pré-requisitos bloqueados; extras reposicionados fora das fases e das curvas principais, discos decorativos legados removidos e zoom interativo limitado para manter separação. Checklist `island-map-clearance`; confirmar em aparelho. Sem alteração de gates ou progressão.
+
 **Sugestões do Davi registradas por versão (21/12/2026):** itens aprovados pelo Gui a partir dos documentos do Davi de 20/12/2026 entram como unidades P03-06–P03-11 no refinamento 0.3.x, preparação Play e custos/gargalos na 0.8, teste fechado e decisão de preço na 0.9, produção só na 1.0 e Instagram/automação pós-1.0; decisões de não fazer preservadas. Detalhe executável único em [DAVI_SUGGESTIONS_PLAN](DAVI_SUGGESTIONS_PLAN.md), ideias I-105–I-120 em [IDEAS](IDEAS.md). Nenhuma unidade está implementada por este registro; fila P03-01 e gates preservados.
 
 **Atlas e personagens (21/12/2026):** atlas redesenhado com referências à Ilha, Vila, Floresta e Cidade; removidos tracejados desenhados no mar do atlas e da Ilha, preservando linhas dinâmicas e coordenadas. Lexo tem retrato próprio de perfil; borboleta usa retrato de inseto e sprites 3×4 com linhas na ordem do motor, sem corpo humanoide. Checklist `atlas-butterfly-profile-art`; testes de dados e verificação de dimensões não substituem conferência em aparelho. Sem alteração de gates ou progressão.

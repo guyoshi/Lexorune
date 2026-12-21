@@ -1,6 +1,8 @@
 import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";
-import {worldMap,worldLandmarks,worldPoint,visualEdges,focusBox,focusZoom,defaultLocalMapZoom,LOCAL_MAP_FOCUS_FACTOR,fitZoom,overviewZoom,overviewNodeScale,OVERVIEW_NODE_SHARE,NODE_SIZE,CLOSEST_LANDMARKS,cameraScroll,zoomStep} from "../src/lib/world-map.ts";
-import {revealedChart} from "../src/lib/archipelago.ts";
+import {worldMap,worldLandmarks,islandGameHall,minimumInteractiveMapZoom,worldPoint,visualEdges,focusBox,focusZoom,defaultLocalMapZoom,LOCAL_MAP_FOCUS_FACTOR,fitZoom,overviewZoom,overviewNodeScale,OVERVIEW_NODE_SHARE,NODE_SIZE,CLOSEST_LANDMARKS,cameraScroll,zoomStep} from "../src/lib/world-map.ts";
+import {revealedChart,chartEdges} from "../src/lib/archipelago.ts";
+import {extraStages} from "../src/lib/expression-extras.ts";
+import {islandPhoneticSlot} from "../src/lib/phonetic-discovery.ts";
 const data=JSON.parse(readFileSync(new URL("../curriculum/v1/island-locale-routes.json",import.meta.url),"utf8"));
 function route(locale,approved=[]){return data.routes[locale].map(p=>({id:p.phase_id,order:p.display_order,groups:p.requirement_groups,state:approved.includes(p.phase_id)?"approved":p.requirement_groups.every(g=>g.some(id=>approved.includes(id)))?"available":"locked"}));}
 const ids=Object.keys(worldLandmarks);
@@ -42,13 +44,15 @@ test("default local focus is wider than before and keeps the selected route visi
 });
 test("local landscape remains clear while progression and secret markers stay gated",()=>{
  const src=readFileSync(new URL("../src/ArchipelagoMap.tsx",import.meta.url),"utf8"),css=readFileSync(new URL("../src/styles.css",import.meta.url),"utf8");
- assert.match(src,/overview\?overviewZoom\(size\.w,size\.h\):defaultLocalMapZoom\(size\.w,size\.h\)/);
+ assert.match(src,/Math\.max\(minimumInteractiveMapZoom,defaultLocalMapZoom\(size\.w,size\.h\)\*pinch\)/);
  assert.doesNotMatch(src,/world-fog|fogId|feGaussianBlur/);
  assert.doesNotMatch(css,/\.world-fog\b/);
  assert.match(src,/visible.map\(p=>/);
  assert.match(src,/onClick=\{\(\)=>open\?onSelect\(p.id\):onPeek\?\.\(p.id\)\}/);
  assert.match(src,/revealedExtras.includes\(s.id\)\|\|visitedExtras.includes\(s.id\)/);
  assert.match(src,/L\("Luz cintilante","Shimmering light"\)/);
+ assert.doesNotMatch(src,/className=\{freshExtra===s.id\?"extra-reveal-path"/);
+ assert.doesNotMatch(src,/gamesEligible&&<path/);
 });
 test("ver tudo afasta até a ilha inteira com fases como pontos inertes e o botão devolve o foco",()=>{
  // Visão geral é o fit exato da arte: o mapa inteiro aparece em qualquer visor.
@@ -76,4 +80,34 @@ test("ver tudo afasta até a ilha inteira com fases como pontos inertes e o bot�
  // Área de toque redonda: os cantos transparentes do medalhão não roubam o toque do vizinho.
  assert.match(css,/\.map-medallion\{[^}]*border-radius:50%\}/);
  assert.match(css,/\.map-medallion>img\{[^}]*border-radius:50%/);
+});
+
+test("lacunas numéricas entre fases visíveis são exibidas bloqueadas sem liberar conteúdo",()=>{
+ for(const locale of Object.keys(data.routes)){
+  const r=route(locale,["island.greet","island.courtesy"]), visible=revealedChart(r);
+  assert.deepEqual(visible.map(p=>p.order),[1,2,3,4,5,6,7],locale);
+  assert.equal(visible.find(p=>p.order===5)?.state,"locked");
+  assert.ok(!visible.some(p=>p.order===8));
+ }
+});
+
+// At the smallest interactive zoom, optional touch targets stay away from
+// every phase, each other and every possible main-route curve.
+test("Island extras clear phases, other extras and primary paths at interactive zoom",()=>{
+ const optional=[...extraStages,islandPhoneticSlot].map(s=>({id:s.id,...s.position}));
+ optional.push({id:"games",...islandGameHall});
+ const phases=Object.entries(worldLandmarks).map(([id,p])=>({id,...p}));
+ const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ for(const a of optional){
+  for(const b of phases)assert.ok(d(a,b)*minimumInteractiveMapZoom>=52,a.id+" near "+b.id);
+  for(const b of optional)if(a.id<b.id)assert.ok(d(a,b)*minimumInteractiveMapZoom>=52,a.id+" near "+b.id);
+ }
+ for(const locale of Object.keys(data.routes)){
+  const r=route(locale), curves=chartEdges(r,r);
+  for(const e of curves){const a=worldPoint(e.from),b=worldPoint(e.to),mx=(a.x+b.x)/2,my=(a.y+b.y)/2-Math.min(60,d(a,b)*.12);
+   for(let i=0;i<=200;i++){const t=i/200,p={x:(1-t)**2*a.x+2*(1-t)*t*mx+t*t*b.x,y:(1-t)**2*a.y+2*(1-t)*t*my+t*t*b.y};
+    for(const o of optional)assert.ok(d(p,o)*minimumInteractiveMapZoom>=30,o.id+" near path "+e.from.id+" → "+e.to.id);
+   }
+  }
+ }
 });

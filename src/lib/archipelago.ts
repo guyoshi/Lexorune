@@ -17,6 +17,10 @@ export function revealedChart(route:readonly RoutePhase[]){
  const open=route.filter(isOpen),frontier=open.length?open:route.slice(0,1);
  const visible=new Set(frontier.map(p=>p.id));
  for(const p of route)if(frontier.some(f=>p.id!==f.id&&p.groups.some(g=>g.includes(f.id))&&p.groups.every(g=>g.some(id=>id===f.id||approved.has(id)))))visible.add(p.id);
+ // Fill numbering gaps up to the highest open phase, not later locked forks. This is purely
+ // presentation: a locked phase stays locked and its prerequisites are unchanged.
+ const lastVisible=Math.max(0,...frontier.map(p=>p.order));
+ for(const p of route)if(p.state==="locked"&&p.order<=lastVisible)visible.add(p.id);
  return route.filter(p=>visible.has(p.id));
 }
 export function chartFocus(route:readonly RoutePhase[],id?:string){return route.find(p=>p.id===id&&isOpen(p))??route.find(p=>p.state==="available")??route.filter(p=>p.state==="approved").at(-1)??route[0];}

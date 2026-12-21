@@ -25,13 +25,8 @@
 
 /* Slightly smaller visible circles; do not shrink the 44px touch targets. */
 .world-node.extra-node:not(.extra-secret){background:transparent;border:0;box-shadow:none}
-.world-node.extra-node:not(.extra-secret)::before{content:"";position:absolute;inset:3px;border:2px solid #8B6731;border-radius:50%;background:#FFE8A1;box-shadow:0 2px 0 #75592A,0 0 0 2px #FFE8A144;pointer-events:none}
-.world-node.extra-node.extra-visited::before{background:#DCE9F9;border-color:#79639D}
 .world-node.extra-node .extra-emblem{z-index:1}
 .learner-map .village-node:not(.secret-clue){width:44px;height:44px;background:transparent;border:0;box-shadow:none;isolation:isolate;display:grid;place-items:center}
-.learner-map .village-node:not(.secret-clue)::before{content:"";position:absolute;inset:3px;border:2px solid #fff4d2;border-radius:50%;background:#6650a3;box-shadow:0 2px 5px #263b3680;pointer-events:none;z-index:-1}
-.learner-map .village-node.done::before{background:#386b4d}
-.learner-map .village-secret.revealed:not(.done)::before{background:#86674a;border-color:#ffebba}
 
 .film-loading{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#fff4e8;background:#142326}
 

@@ -22,11 +22,17 @@ test("each discoverable scene has a small light and dark WebP, loaded only in it
 });
 
 test("optional props have mapped island locations and secrets reveal before entry",()=>{
- for(const stage of extraStages){assert.ok(stage.position.x>=300&&stage.position.x<=700);assert.ok(stage.position.y>=450&&stage.position.y<=820);}
+ for(const stage of extraStages){assert.ok(stage.position.x>0&&stage.position.x<1672);assert.ok(stage.position.y>0&&stage.position.y<941);}
  const map=readFileSync(new URL("../src/ArchipelagoMap.tsx",import.meta.url),"utf8");
  const view=[readFileSync(new URL("../src/AdventureView.tsx",import.meta.url),"utf8"),readFileSync(new URL("../src/AdventureMap.tsx",import.meta.url),"utf8")].join("\n");
  assert.match(map,/extraStages\.map\(s=><g/);
  assert.match(map,/extra-revealing/);
  assert.match(view,/playSfxOnce\("discovery",key\+":reveal:"\+s\.id\)/);
  assert.match(view,/if\(!revealed\.includes\(s\.id\)\)/);
+});
+
+test("optional markers keep their touch area without legacy decorative discs",()=>{
+ const css=readFileSync(new URL("../src/optional-discovery.css",import.meta.url),"utf8");
+ assert.doesNotMatch(css,/\.world-node\.extra-node:not\(\.extra-secret\)::before/);
+ assert.doesNotMatch(css,/\.learner-map \.village-node:not\(\.secret-clue\)::before/);
 });
