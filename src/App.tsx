@@ -1,4 +1,7 @@
 import {startAccountState} from "./lib/account-state";
+import {lazy,Suspense} from "react";
+import {isDemoRequest} from "./lib/demo-mission";
+const DemoMission=lazy(()=>import("./DemoMission").then(m=>({default:m.DemoMission})));
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
@@ -15,7 +18,7 @@ import {recoveryMarker,validNewPassword,recoverForUser,startupDisposition,readSe
 type Mode="welcome"|"target"|"login"|"register"|"confirm"|"forgot"|"sent"|"recovery";
 function readRecovery(){try{return sessionStorage.getItem(recoveryMarker);}catch{return null;}}
 function writeRecovery(id:string|null){try{if(id)sessionStorage.setItem(recoveryMarker,id);else sessionStorage.removeItem(recoveryMarker);}catch{}}
-export function App(){return <UiProvider><LexoTransitionProvider><AppContent/></LexoTransitionProvider></UiProvider>}
+export function App(){return <UiProvider><LexoTransitionProvider>{isDemoRequest(location.search)?<Suspense fallback={<LexoLoading/>}><DemoMission/></Suspense>:<AppContent/>}</LexoTransitionProvider></UiProvider>}
 function AppContent(){
  const {locale,setLocale,t}=useUi();
  const [session,setSession]=useState<Session|null>(null);
