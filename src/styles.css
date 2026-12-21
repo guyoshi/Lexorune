@@ -1057,3 +1057,9 @@ html[data-perf="lite"] .unlock-news{animation:unlock-news-hold 3.2s linear both}
 @media(prefers-reduced-motion:reduce){.map-fox,.map-node-review{animation:none!important}}
 
 @media (prefers-color-scheme:light){:root[data-theme=auto]{--display:"Nunito",system-ui,sans-serif;--bg:#f6f3ec;--surface:#fffdf9;--surface-2:#f6f3ec;--surface-3:#f1eee7;--soft:#e6f3f0;--field:#fff;--ink:#1f2a37;--muted:#4b5563;--accent:#0f766e;--accent-hover:#0b5d57;--on-accent:#fff;--cta:#0f766e;--cta-hover:#0b5d57;--on-cta:#fff;--line:#1f2a37;--border:#b8c2c0;--pop-c:#1f2a37;--shadow:0 2px 6px #1f2a3726;--pop:0 2px 6px #1f2a3726;--radius:12px}}
+
+/* The selected stage, including Lexo's ears and tail, sits above neighbouring nodes. */
+.world-stage .archipelago-node[aria-pressed="true"],
+.village-map .village-node[aria-pressed="true"]{z-index:6}
+/* Keep map controls above the selected stage when their bounds meet. */
+.map-screen .map-actions{z-index:8}

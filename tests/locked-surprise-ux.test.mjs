@@ -35,3 +35,9 @@ test("selected marker keeps Lexo ears and tail decorative and non-interactive",(
  assert.match(css,/\.map-fox\{[^}]*pointer-events:none/);
  assert.match(css,/\.state-completed\.is-selected \.map-stamp/);
 });
+
+// The whole selected button must be above sibling phases and optional nodes.
+test("selected learner map node stacks above neighbouring nodes",()=>{
+ const css=read("src/styles.css");
+ assert.match(css,/\.world-stage \.archipelago-node\[aria-pressed="true"\],[\s\S]*?\.village-map \.village-node\[aria-pressed="true"\]\{z-index:6\}/);
+});

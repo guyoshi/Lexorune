@@ -1,6 +1,8 @@
 # Marcos verificáveis — política aprovada 09/12/2026
 Status: vigente — fonte central de ordem, próxima ação, metas e gates/evidências (política aprovada 09/12/2026).
 
+**Mapa — marcador selecionado (21/12/2026):** fase selecionada fica acima dos outros pontos nos mapas da Ilha, Vila e Floresta, mantendo os controles da interface acima. Checklist `map-selected-layer`; confirmar toque e empilhamento em aparelho. Sem mudança nos gates nem na ordem dos mundos.
+
 **UI e mapa (21/12/2026):** tokens semânticos claros centralizados e marcadores partilhados com fases cinzas bloqueadas, verdes concluídas, revisão e orelhas/cauda na selecionada. Pontos da Ilha ajustados sobre a arte de entardecer; arestas seguem a rota existente. Checklist `map-ui-adult`; confirmar contraste, posicionamento e toque em aparelho. Sem alteração de gates ou progressão. A consolidação integral de estilos específicos continua pendente; fila P03-01 preservada.
 
 **Reuso estrutural (19/12/2026):** um registro de quatro abas alimenta navegação, gesto e visibilidade do cabeçalho; ações de navegação centralizadas no LearnerApp; moldura dos mapas e chamada de WorldLearnerMap únicas, mantendo configurações, packs, notícias e transições específicas. Sem alteração de gates ou progressão. Checklist `home-ready-and-silent-header` ampliado; validação visual em aparelho pendente. Fila P03-01 preservada.
