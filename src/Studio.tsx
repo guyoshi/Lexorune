@@ -32,6 +32,7 @@ const GuardianAudioBeta=lazy(()=>import("./GuardianAudioBeta").then(m=>({default
 import {StudioVoiceHistory} from "./StudioVoiceHistory";
 import type {VoiceTest} from "./lib/studio-voice-types";
 import {useUi} from "./lib/i18n";
+import {devToolsEnabled} from "./lib/dev-tools";
 import {LexoLoading} from "./LexoTransition";
 import {supabase} from "./lib/supabase";
 import {invokeStudio,checkStudioAccess} from "./lib/studio-access";
@@ -78,7 +79,7 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  {section===activeGroup.landing&&group!=="home"&&<section className="studio-group-page"><h3>{l(activeGroup.pt,activeGroup.en)}</h3><div className="studio-tool-grid">{studioPrimaryTools(group).map(t=>toolButton(t.id))}</div></section>}
  {section==="oral"&&<>{oralBetaAllowed?<Suspense fallback={<LexoLoading/>}><GuardianAudioBeta initialVariant={oralVariant??"en-GB"} owner embedded onExit={()=>go("learning-home")}/></Suspense>:<div className="studio-card"><h3>{l("Avaliação oral","Oral assessment")}</h3><p role="status">{l("Requer conta adulta com cadastro completo e uma aventura ativa.","Requires an adult account with completed onboarding and an active adventure.")}</p><button type="button" className="secondary" onClick={onExit}>{l("Abrir jogo","Open game")}</button></div>}</>}
  {section==="diagnostics"&&<><DeviceDiagnostics/><small>{l("Build","Build")}: {buildId}</small></>}
- {section==="validation"&&<><div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div><ValidationPanel rows={snapshot.validations} onSave={update}/></>}
+ {section==="validation"&&<>{devToolsEnabled&&<div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div>}<ValidationPanel rows={snapshot.validations} onSave={update}/></>}
  {section==="voice"&&<VoiceLab/>}
  {section==="quality"&&<><StudioLessonQuality/><StudioLearningMetrics/></>}
  {section==="authoring"&&<><StudioAuthoringReadiness/><StudioLessonAuthoring/></>}

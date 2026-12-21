@@ -1,5 +1,6 @@
 import type {Bilingual,CoreChunk,EarlyActivity,TargetLocale} from "../../study/core.ts";
 import {target} from "../../early-island.ts";
+import {lexoVoice} from "../../lexo-voice.ts";
 import {referenceLesson} from "./reference-lessons.ts";
 const b=(pt:string,en:string):Bilingual=>({pt,en});
 type Confusion={trigger:Bilingual;feedback:Bilingual;retry:Bilingual};
@@ -152,7 +153,7 @@ export type AuthoredLessonGuide={fixedLinePrefix?:string;lines:Partial<Record<Gu
 export const authoredLessonGuides:Record<string,AuthoredLessonGuide>={
  "island.greet":{fixedLinePrefix:"lesson:greet",achievementGroups:[["hello","morning","greet-afternoon","greet-evening"],["bye","greet-day"]],
   lines:{
-   intro:b("Vamos conhecer alguém! Primeiro, observe e ouça; depois, experimente falar.","Let's meet someone! First, look and listen; then try speaking."),
+   intro:b(lexoVoice("meet","pt-BR").say+" Primeiro, observe e ouça; depois, experimente falar.",lexoVoice("meet","en-GB").say+" First, look and listen; then try speaking."),
    apply:b("Agora vamos usar essas expressões numa conversa.","Now let's use these phrases in a conversation."),
    practiceDone:b("Boa! Você praticou cumprimentos e despedidas. Agora é com você.","Nice! You've practised greetings and farewells. Now it's your turn."),
    verified:b("Você já consegue cumprimentar e se despedir sozinho!","You can now greet people and say goodbye on your own!"),

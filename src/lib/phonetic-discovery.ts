@@ -1,5 +1,5 @@
 // Optional Island phonetics pilot. No curriculum or guardian approval authority.
-export const islandPhoneticSlot={id:"island.secret.phonetics.01",anchor:"island.courtesy",position:{x:260,y:735},title:["A concha dos sons","The shell of sounds"] as const} as const;
+export const islandPhoneticSlot={id:"island.secret.phonetics.01",anchor:"island.courtesy",position:{x:250,y:780},title:["A concha dos sons","The shell of sounds"] as const} as const;
 export const villagePhoneticSlot={id:"village.secret.phonetics.01",anchor:"village.description",position:{x:52,y:53},title:["A janela de ecos","The window of echoes"] as const} as const;
 export type PhoneticLocale="en-GB"|"en-US"|"es-ES"|"es-MX";
 type Pair=readonly [string,string];

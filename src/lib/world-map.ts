@@ -5,11 +5,11 @@ export type WorldBox={x0:number;y0:number;x1:number;y1:number};
 // Mundo 1 — Arquipélago das Primeiras Palavras. Coordenadas em pixels da imagem original.
 export const worldMap=Object.freeze({id:"island",width:1672,height:941,src:"/worlds/01-island/map/map.webp",minZoom:.3,maxZoom:1.6,focusMin:.55,focusMax:1.25,reveal:175});
 export const worldLandmarks:Readonly<Record<string,WorldPoint>>=Object.freeze({
- "island.greet":{x:135,y:680},"island.courtesy":{x:335,y:610},
- "island.name":{x:210,y:490},"island.identify":{x:545,y:625},
- "island.repair":{x:520,y:470},"island.have":{x:750,y:525},
- "island.state":{x:655,y:335},"island.need":{x:905,y:630},
- "island.location":{x:1120,y:195},"island.help":{x:1440,y:275},
+ "island.greet":{x:340,y:615},"island.courtesy":{x:125,y:530},
+ "island.name":{x:225,y:415},"island.identify":{x:548,y:635},
+ "island.repair":{x:550,y:465},"island.have":{x:755,y:530},
+ "island.state":{x:650,y:330},"island.need":{x:935,y:640},
+ "island.location":{x:1120,y:200},"island.help":{x:1455,y:265},
  "island.book":{x:1135,y:490},"island.boss":{x:1465,y:600}
 });
 export const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v));

@@ -6,6 +6,7 @@ import {useEffect,useRef,useState} from "react";
 import {ExerciseChoices} from "./ExerciseControls";
 import {RuneIcon} from "./RuneIcon";
 import {RuneCompanion} from "./RuneCompanion";
+import {lexoVoice} from "./lib/lexo-voice";
 import type {ComponentProps} from "react";
 import type {Adventure} from "./lib/onboarding";
 import type {TargetLocale,Bilingual} from "./lib/study/core";
@@ -80,7 +81,7 @@ export function OfficialPhaseChallenge({adventure,phase,onExit,onAdvance,onReinf
  {(()=>{const rs=status.results??[],ok=rs.filter(r=>r.result==="correct").length,need=Math.ceil(rs.length*0.7);return rs.length>0?<p className="official-score" role="status"><strong>{ok}/{rs.length}</strong> · {status.state==="passed"?l("aprovado","passed"):l(`faltaram ${Math.max(0,need-ok)} para aprovar (mínimo ${need})`,`${Math.max(0,need-ok)} short of passing (minimum ${need})`)}</p>:null;})()}
  {(()=>{const icons:Record<Modality,string>={speaking:"mic",listening:"sound",reading:"book",writing:"edit"},rate=(m:Modality)=>{const rows=(status.results??[]).filter(r=>r.modality===m);return rows.length?rows.filter(r=>r.result==="correct").length/rows.length:null;},scored=modalities.map(m=>({m,r:rate(m)})).filter((x):x is {m:Modality;r:number}=>x.r!==null),best=scored.length?scored.reduce((a,b)=>b.r>a.r?b:a):null,worst=scored.length?scored.reduce((a,b)=>b.r<a.r?b:a):null,spread=!!best&&!!worst&&best.r>worst.r;
  // O Lexo só comenta a melhor e a pior habilidade, e só quando há diferença entre elas.
- const say=spread&&best&&worst?l(`Você foi melhor em ${names[best.m].toLowerCase()}. Vale reforçar ${names[worst.m].toLowerCase()}.`,`You did best in ${names[best.m].toLowerCase()}. Worth practising ${names[worst.m].toLowerCase()}.`):status.state==="passed"?l("Muito bem! Você foi bem em tudo.","Well done! You did well across the board."):l("Vamos reforçar um pouco e tentar de novo.","Let's practise a little and try again.");
+ const say=spread&&best&&worst?l(`Você foi melhor em ${names[best.m].toLowerCase()}. Vale reforçar ${names[worst.m].toLowerCase()}.`,`You did best in ${names[best.m].toLowerCase()}. Worth practising ${names[worst.m].toLowerCase()}.`):status.state==="passed"?lexoVoice("challenge.allgood",locale).say:lexoVoice("stage.retry",locale).say;
  return <><RuneCompanion say={say}/><div className="official-skills" role="list">{scored.map(x=><span role="listitem" className="official-skill" data-mark={spread&&best&&worst?(x.m===best.m?"best":x.m===worst.m?"worst":undefined):undefined} key={x.m}><RuneIcon name={icons[x.m]}/><span className="official-skill-name">{names[x.m]}</span></span>)}</div></>;})()}
  {(status.results??[]).length>0&&<details className="official-more"><summary>{l("Mais informações","More info")}</summary><ul>{(status.results??[]).map(r=><li key={r.ordinal} data-result={r.result}><RuneIcon name={r.result==="correct"?"check":"repeat"}/><span>{names[r.modality]}</span>{r.modality==="speaking"&&<SpeechTranscript text={heard[r.ordinal]} variant={variant}/>}</li>)}</ul></details>}
  {(()=>{const miss=(status.results??[]).find(r=>r.result!=="correct"&&r.lesson);return miss&&onReinforce?<button type="button" className="secondary" onClick={()=>onReinforce(miss.lesson)}>{l("Reforçar o que errei","Practise what I missed")}</button>:null;})()}

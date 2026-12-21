@@ -253,7 +253,6 @@ export const english:Record<string,string>={
   "Leia e escolha o significado": "Read and choose the meaning",
   "Sua resposta": "Your answer",
   "Sem áudio disponível. Pule sem perder progresso.": "Audio unavailable. Skip without losing progress.",
-  "Muito bem!": "Well done!",
   "Veja a expressão:": "Here is the phrase:",
   "Pular sem avaliar": "Skip without assessment",
   "Encerrar revisão": "End review",

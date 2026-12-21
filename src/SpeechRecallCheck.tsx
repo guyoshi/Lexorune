@@ -5,6 +5,7 @@ import {AudioPracticeRows} from "./AudioPracticeRows";
 import {LexoAudioFeedback} from "./LexoAudioFeedback";
 import {useEffect,useRef,useState} from "react";
 import {useUi} from "./lib/i18n";
+import {lexoVoice} from "./lib/lexo-voice";
 import {createOralCapture,oralAvailable,spokenMatch} from "./lib/oral-review";
 import {useHoldRecording} from "./lib/use-hold-recording";
 import {RuneIcon} from "./RuneIcon";
@@ -36,7 +37,7 @@ export function SpeechRecallCheck({variant,aliases,onAnswer,onBefore,disabled=fa
  {speechConsent===false&&recordEnabled&&<button type="button" className="secondary text-button" onClick={()=>void authorizeSpeech()} disabled={disabled}>{l("Autorizar envio do áudio à Groq","Allow sending audio to Groq")}</button>}
  {state==="processing"&&<p role="status">{l("Analisando sua voz…","Analysing your voice…")}</p>}
  {(state==="uncertain"||state==="unavailable")&&<LexoAudioFeedback kind="unassessed">{l("Não consegui confirmar sua fala. Você pode tentar novamente.","I couldn't confirm your speech. You can try again.")}</LexoAudioFeedback>}
- {pending&&<LexoAudioFeedback kind={pending.kind} temporary={pending.kind==="correct"}>{pending.kind==="correct"?l("Muito bem!","Well done!"):pending.kind==="incorrect"?l("Quase! Vamos ajustar.","Nearly there! Let's adjust."):l("Sem confirmação.","Unconfirmed.")}</LexoAudioFeedback>}
+ {pending&&<LexoAudioFeedback kind={pending.kind} temporary={pending.kind==="correct"}>{pending.kind==="correct"?lexoVoice("answer.correct",locale).say:pending.kind==="incorrect"?l("Quase! Vamos ajustar.","Nearly there! Let's adjust."):l("Sem confirmação.","Unconfirmed.")}</LexoAudioFeedback>}
  {transcript!==undefined&&<SpeechTranscript text={transcript} variant={variant}/>}
  {url&&<audio key={url} ref={element} src={url} preload="metadata" onPlay={()=>{setOwnPlaying(true);release.current?.();release.current=beginSpeechDucking();}} onPause={pause} onEnded={pause} onError={pause}/>}
  {pending?<button className="lesson-primary" onClick={()=>{pause();onAnswer(pending.answer);}} disabled={locked}>{l("Continuar","Continue")}</button>:<button type="button" className="text-button speech-skip" disabled={locked||!recordEnabled} onClick={()=>{cancel();onAnswer("speech:unknown");}}>{l("Não lembro","I can't remember")}</button>}
