@@ -46,7 +46,7 @@ test("local landscape remains clear while progression and secret markers stay ga
  assert.doesNotMatch(src,/world-fog|fogId|feGaussianBlur/);
  assert.doesNotMatch(css,/\.world-fog\b/);
  assert.match(src,/visible.map\(p=>/);
- assert.match(src,/disabled=\{!open\|\|opening\}/);
+ assert.match(src,/onClick=\{\(\)=>open\?onSelect\(p.id\):onPeek\?\.\(p.id\)\}/);
  assert.match(src,/revealedExtras.includes\(s.id\)\|\|visitedExtras.includes\(s.id\)/);
  assert.match(src,/L\("Luz cintilante","Shimmering light"\)/);
 });
@@ -67,7 +67,7 @@ test("ver tudo afasta atÃ© a ilha inteira com fases como pontos inertes e o botÃ
  assert.match(src,/inert=\{overview\|\|undefined\}/);
  assert.match(src,/"--ns":ns/);
  assert.match(src,/strokeWidth=\{11\*lineK\}/);
- assert.match(src,/onClick=\{\(\)=>onSelect\(p\.id\)\}/);
+ assert.match(src,/onClick=\{\(\)=>open\?onSelect\(p.id\):onPeek\?\.\(p.id\)\}/);
  assert.doesNotMatch(src,/function select\(/);
  assert.match(src,/setMode\(x=>x\.kind==="all"\?\{kind:"focus"\}:\{kind:"all"\}\)/);
  assert.match(src,/className=\{"world-viewport"\+\(overview\?" overview":""\)\}/);
