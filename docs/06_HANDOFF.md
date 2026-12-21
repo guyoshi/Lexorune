@@ -17,6 +17,8 @@ Status: 09/12/2026. CI final da governança aprovado (48338220077); G03-1 ainda 
 ## Próxima unidade
 A ordem, a próxima unidade global e o destino de cada ideia estão em [marcos](management/MILESTONES.md): **P03-01**, terminar a aula-modelo de Cumprimentos e a integração dos essenciais da Ilha. Versão oficial 0.3.0 desde 16/12, com G03-1–G03-5 no ledger de marcos; a promoção seguinte segue a [política de versões](releases/VERSION_POLICY.md).
 
+**Sugestões do Davi por versão (21/12/2026):** unidades P03-06–P03-11 no refinamento 0.3.x, Play/custos na 0.8, teste fechado e decisão de preço na 0.9, produção só na 1.0 e Instagram/automação pós-1.0, sem deslocar P03-01. Detalhe executável único em [DAVI_SUGGESTIONS_PLAN](management/DAVI_SUGGESTIONS_PLAN.md); ideias I-105–I-120 em [IDEAS](management/IDEAS.md).
+
 Continuidade desta frente, ainda aberta:
 1. `node scripts/check-world-art-live.mjs` em ambiente com acesso a lexorune.pages.dev; se indisponível, manter o bloqueio HTTP e não inferir falha do site.
 2. [Entrega consolidada de Cumprimentos](pedagogy/ISLAND_CORE_AUDIT.md#integração-08--entrega-consolidada-do-motor-e-percurso-jogável-09122026): validar experiência/piloto físico, revisar instalação e ativação controladas e reaproveitar a estrutura em Cortesia, Esclarecimento e demais fases.

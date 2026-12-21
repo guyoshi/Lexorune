@@ -95,6 +95,7 @@ Base Git f18392f6f3d0922c20e1cba8e075f4208b4f9887; inventário de caminhos, não
 - [history/DEVELOPMENT_RECORDS_2026-12-09.md](history/DEVELOPMENT_RECORDS_2026-12-09.md)
 - [history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md](history/GOVERNANCE_ROUTING_VALIDATION_2026-12-09.md)
 - [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
+- [management/DAVI_SUGGESTIONS_PLAN.md](management/DAVI_SUGGESTIONS_PLAN.md)
 - [management/FISH_AUDIO_COSTS.md](management/FISH_AUDIO_COSTS.md)
 - [management/IDEAS.md](management/IDEAS.md)
 - [management/LESSON_CONSOLIDATION_PLAN.md](management/LESSON_CONSOLIDATION_PLAN.md)
