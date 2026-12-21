@@ -5,6 +5,8 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 
 import "./styles.css";
+import {captureFunnelSource,markFunnelOpened} from "./lib/funnel-events";
+captureFunnelSource();markFunnelOpened();
 import {installSfx} from "./lib/sfx";
 import {applyPerf} from "./lib/performance";
 applyPerf();

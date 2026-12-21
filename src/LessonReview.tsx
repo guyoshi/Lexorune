@@ -35,6 +35,7 @@ import {useConfirmExit} from "./ConfirmExit";
 import type {Adventure} from "./lib/onboarding";
 import {useUi} from "./lib/i18n";
 import {supabase} from "./lib/supabase";
+import {recordFunnel} from "./lib/funnel-events";
 import {support,target,gradeActivity} from "./lib/early-island";
 import type {CoreChunk,TargetLocale} from "./lib/early-island";
 import {dailyRetentionKeys} from "./lib/daily-retention";
@@ -82,7 +83,7 @@ export function LessonReview({adventure,minutes,onDone,onExit,only,quick=false,a
  eligible.current=!!current&&!busy&&!result;
  useEffect(()=>{const active=()=>eligible.current&&!document.hidden&&document.hasFocus();const tick=()=>clock.current.sample(performance.now(),active());const touch=()=>clock.current.interact(performance.now(),active());const timer=setInterval(tick,250);window.addEventListener("pointerdown",touch);window.addEventListener("keydown",touch);window.addEventListener("focus",touch);window.addEventListener("blur",tick);document.addEventListener("visibilitychange",tick);return()=>{clearInterval(timer);window.removeEventListener("pointerdown",touch);window.removeEventListener("keydown",touch);window.removeEventListener("focus",touch);window.removeEventListener("blur",tick);document.removeEventListener("visibilitychange",tick);};},[]);
  useActiveStudy(adventure,!!current&&!busy);
- function finish(){if(!only&&!quick&&!isSilent(adventure)){const pending=new Set(deferredSpeech(adventure).map(x=>x.item_id));const entry=naturalExpressions(variant).find(x=>pending.has(x.id));if(entry){persist.current.loaded=false;setNaturalRecorded(false);setNaturalPending(entry);return;}}finishReview();}
+ function finish(){void recordFunnel("review_completed",{locale:variant});if(!only&&!quick&&!isSilent(adventure)){const pending=new Set(deferredSpeech(adventure).map(x=>x.item_id));const entry=naturalExpressions(variant).find(x=>pending.has(x.id));if(entry){persist.current.loaded=false;setNaturalRecorded(false);setNaturalPending(entry);return;}}finishReview();}
  function finishReview(){closeReview();}
  function closeReview(){persist.current.loaded=false;if(!only){clearReviewDraft(adventure);persistReviewSync(adventure,reviewSync.current,null);if(gradedCount.current>0)completeDailyReview(adventure,gradedCount.current,draftQuick.current);void syncDaily(adventure).catch(()=>{});}if(gradedCount.current>0)playSfxOnce("reviewComplete",reviewSoundKey.current);onDone();}
  useEffect(()=>{if(automatic&&queue&&queue.length===0)finish();},[automatic,queue]);

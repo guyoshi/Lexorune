@@ -183,6 +183,7 @@ Base Git f18392f6f3d0922c20e1cba8e075f4208b4f9887; inventário de caminhos, não
 - [technical/PRONUNCIADA_PILOT.md](technical/PRONUNCIADA_PILOT.md)
 - [technical/RESEARCH_REFERENCES.md](technical/RESEARCH_REFERENCES.md)
 - [technical/SECURITY.md](technical/SECURITY.md)
+- [technical/FUNNEL_EVENTS_PRIVACY.md](technical/FUNNEL_EVENTS_PRIVACY.md)
 - [technical/STUDIO_AI_AND_LEXO.md](technical/STUDIO_AI_AND_LEXO.md)
 - [technical/STUDIO_IMPLEMENTATION.md](technical/STUDIO_IMPLEMENTATION.md)
 - [technical/STUDIO_PROPOSAL.md](technical/STUDIO_PROPOSAL.md)

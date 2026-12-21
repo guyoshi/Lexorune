@@ -20,6 +20,7 @@ import {usePageSwipe} from "./lib/use-page-swipe";
 import {Suspense,lazy,useEffect,useLayoutEffect,useRef,useState} from "react";
 import type {ReactNode,CSSProperties} from "react";
 import {supabase} from "./lib/supabase";
+import {recordFunnel} from "./lib/funnel-events";
 import {TargetDisplay} from "./TargetDisplay";
 import {CountrySelect} from "./CountrySelect";
 import {AdventureHome,Nav} from "./AdventureView";
@@ -170,6 +171,8 @@ export function LearnerApp({userId,onLogout,requestedLocale,onLocaleApplied,init
  useEffect(()=>{if(view!=="home"&&view!=="study")setDailyGuideScope("");},[view]);
  function introduceDailyGoal(){if(!active||!claimDailyGuide(active))return;setDailyGuideScope(activeKey);setGoalOpen(false);setMapMemory({key:activeKey,id:studyPhase});setView("home");}
  useEffect(()=>{if(goalScope.current!==activeKey){goalScope.current=activeKey;setGoalOpen(false);}},[activeKey]);
+ const wasOnboarding=useRef<boolean|null>(null);
+ useEffect(()=>{if(!profile||loading)return;if(wasOnboarding.current===false&&profile.onboarding_complete)void recordFunnel("account_created");wasOnboarding.current=!!profile.onboarding_complete;},[profile?.onboarding_complete,loading]);
  useEffect(()=>{if(!active||!profile?.onboarding_complete||loading||error||!["home","map"].includes(view)||guideVisible||daily.celebrated||!dailyGoalReached(daily,active.daily_minutes))return;if(claiming.current)return;claiming.current=true;const scope=activeKey;void claimDailyCelebration(active,active.daily_minutes).then(ok=>{if(ok&&goalScope.current===scope)setGoalOpen(true);}).catch(()=>{}).finally(()=>{claiming.current=false;});},[activeKey,active?.daily_minutes,daily,view,loading,error,profile?.onboarding_complete,guideVisible]);
  const [progress,setProgress]=useState<number|null>(null),[progressError,setProgressError]=useState(false);
  useEffect(()=>{let cancelled=false;setProgress(null);setProgressError(false);if(!active||!supabase||!(view==="home"||view==="map"))return;const client=supabase;void (async()=>{try{const r=await client.from("practice_checkpoints").select("snapshot").eq("adventure_id",active.id).eq("phase_id","island.greet").maybeSingle();if(r.error||r.data&&!validSnapshot(r.data.snapshot))throw Error();if(!cancelled)setProgress(r.data?.snapshot?.cursor??0);}catch{if(!cancelled)setProgressError(true);}})();return()=>{cancelled=true;};},[active?.id,view]);

@@ -70,6 +70,7 @@ Deno.serve(async(req)=>{
    return reply({status:"ready"});
   }catch{await admin.from("audio_generation_ledger").update({state:"failed"}).eq("asset_key",assetKey).eq("state","reserved");return reply({error:"reference_generation_failed"},502);}
  }
+ if(body?.action==="funnel-summary"){if(!owner)return reply({error:"forbidden"},403);const days=Number.isInteger(body.days)&&body.days>=1&&body.days<=400?body.days:30;const f=await admin.rpc("lexorune_funnel_summary",{p_days:days});if(f.error)return reply({error:"funnel_unavailable"},503);return reply({funnel:f.data,ownerDevelopment:true});}
  if(body?.action!=="quota-status")return reply({error:"invalid"},400);const [quota,usage]=await Promise.all([admin.from("lexorune_groq_quota_latest").select("*").order("model"),admin.rpc("lexorune_guardian_beta_usage_today")]);if(quota.error||usage.error)return reply({error:"ledger_unavailable"},503);return reply({quotas:quota.data??[],betaToday:usage.data??[],enabled,ownerDevelopment:true});}
  if(!enabled)return reply({error:"asr_disabled"},409);
  const form=await new Response(bytes,{headers:{"Content-Type":contentType}}).formData();

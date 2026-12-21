@@ -44,6 +44,7 @@ import type {ActivityPolicy} from "./lib/world-adapters";
 import {WorldRoute,WorldStageScene} from "./lib/world-adapter-views";
 import type {Adventure,Profile} from "./lib/onboarding";
 import {supabase} from "./lib/supabase";
+import {recordFunnel} from "./lib/funnel-events";
 import {useUi} from "./lib/i18n";
 import {RuneCompanion} from "./RuneCompanion";
 import {lexoVoice} from "./lib/lexo-voice";
@@ -147,6 +148,7 @@ function PhaseStudyAdapter({guardianPreparation=false,revisedTeachingCompleted=f
  function finishGuided(step:"oral"|"create"){const updated={...done,[step]:true};savePhaseSteps(guideKey,updated);setCheckpoint({key:guideKey,steps:updated});setOralOpen(false);setBlockOpen(false);}
  const waitingForGuide=practiced&&!revisedTeachingCompleted&&!approval&&!existingChallenge&&!readyGuide;
  const lessonComplete=practiced&&!waitingForGuide&&(guided==="challenge"||guided==="map"||guided==="retention");
+ useEffect(()=>{if(lessonComplete)void recordFunnel("mission_completed",{locale:variant});},[lessonComplete]);
  const challengeLocked=!approval&&!existingChallenge&&(!lessonComplete||busy);
  const guideError=guide?.key===guideKey&&guide.failed;
  function guidedAction(){if(guided==="oral")setOralOpen(true);else if(guided==="create")setBlockOpen(true);else if(guided==="challenge")void start("transfer");else if(guided==="retention")void start("retention");else if(guided==="map")onExit();else void start("practice");}

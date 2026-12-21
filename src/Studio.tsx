@@ -1,5 +1,6 @@
 import {Tip} from "./Tip";
 import {StudioLearningMetrics} from "./StudioLearningMetrics";
+import {StudioFunnel} from "./StudioFunnel";
 import {IslandCheckpointPreview} from "./IslandCheckpointPreview";
 import {StudioAuthoringReadiness} from "./StudioAuthoringReadiness";
 import {referenceInventory} from "./lib/worlds/island/reference-inventory";
@@ -81,7 +82,7 @@ export function Studio({onExit,onLogout,initialSanctuary=false,initialSanctuaryL
  {section==="diagnostics"&&<><DeviceDiagnostics/><small>{l("Build","Build")}: {buildId}</small></>}
  {section==="validation"&&<>{devToolsEnabled&&<div className="studio-card"><h3>{l("Abertura do jogo","Game opening")}</h3><button type="button" className="secondary icon-action" disabled={replayBusy} onClick={()=>void openReplay()}><RuneIcon name="play"/>{l("Rever abertura (teste)","Replay opening (test)")}</button>{replayError&&<p role="alert">{l("Não foi possível confirmar o acesso de administrador.","Could not verify administrator access.")}</p>}</div>}<ValidationPanel rows={snapshot.validations} onSave={update}/></>}
  {section==="voice"&&<VoiceLab/>}
- {section==="quality"&&<><StudioLessonQuality/><StudioLearningMetrics/></>}
+ {section==="quality"&&<><StudioLessonQuality/><StudioLearningMetrics/><StudioFunnel/></>}
  {section==="authoring"&&<><StudioAuthoringReadiness/><StudioLessonAuthoring/></>}
  {section==="feedback"&&<StudioProductFeedback/>}
  {section==="greetings"&&<StudioReferenceLesson initialLessonId={lessonPreview} initialVariant={sanctuaryLocale}/> }
