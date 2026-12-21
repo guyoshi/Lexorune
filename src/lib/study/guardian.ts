@@ -17,7 +17,7 @@ export function guardianFeedback(def:GuardianDefinition,steps:readonly GuardianS
 }
 export function guardianMessage(result:GuardianFeedback,passed:boolean):Bilingual{
  if(result.status==="incomplete")return b("Ainda não conseguimos consultar todos os resultados. Você pode rever a prática ou tentar novamente.","We couldn't retrieve all the results yet. You can review the practice or try again.");
- if(result.status==="strong"&&passed)return b("Muito bem! Você completou estas tarefas por conta própria. Continue praticando.","Well done! You completed these tasks independently. Keep practising.");
+ if(result.status==="strong"&&passed)return b("Você completou estas tarefas por conta própria. Continue praticando.","You completed these tasks independently. Keep practising.");
  if(result.status==="strong")return b("Você respondeu corretamente aos itens observados. Ainda não temos confirmação de aprovação.","You answered the observed items correctly. We do not yet have confirmation that you passed.");
  if(result.status==="focused")return b(passed?"Você avançou! Vale reforçar alguns pontos específicos.":"Você acertou várias tarefas! Só precisamos reforçar os pontos abaixo.",passed?"You progressed! A few specific areas are worth revisiting.":"You got several tasks right! Let's revisit the areas below.");
  if(result.correct===0)return b("Obrigado por tentar! Vamos voltar aos pontos principais, um de cada vez.","Thank you for trying! Let's revisit the main areas, one at a time.");

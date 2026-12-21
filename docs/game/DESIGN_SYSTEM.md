@@ -1,4 +1,5 @@
 # Design
+Status: vigente — sistema de design; decisões datadas abaixo, a mais recente prevalece.
 
 > **Reuso estrutural (19/12/2026, Gui):** as quatro abas principais compartilham um registro de destinos (`main-navigation.ts`), usado pela barra de navegação, gesto e visibilidade do modo silencioso; o cabeçalho permanece único. Os mapas compartilham moldura, navegação e transição de saída; Vila e Floresta usam uma chamada do mesmo motor com configuração por mundo. Preferir sempre a fonte comum para componentes equivalentes, sem apagar diferenças funcionais.
 

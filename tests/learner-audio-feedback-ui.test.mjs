@@ -24,7 +24,7 @@ test("feedback distinguishes clear suggestion, uncertainty and no suggestion wit
  const s=read("src/PronunciationPractice.tsx");
  assert.match(s,/pronunciation-loading.*role="status"/);
  assert.match(s,/assessmentProgress!==undefined&&<><progress max=\{100\}/);
- assert.match(s,/Muito bem!/);
+ assert.match(s,/lexoVoice\("speech\.recognised",locale\)/);assert.doesNotMatch(s,/Muito bem!/);
  assert.doesNotMatch(s,/Não encontrei nenhum ajuste claro|No clear adjustment suggested/);
  assert.match(s,/resultKind==="practice"&&focus!==null/);assert.match(s,/<LexoAudioFeedback/);
  assert.match(s,/if\(!lab&&resultKind==="no-signal"\)playSfx\("correctAlt"\)/);
